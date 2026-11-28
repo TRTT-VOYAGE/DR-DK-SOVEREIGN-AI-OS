@@ -8,6 +8,7 @@ on:
       - "contracts/**"
       - "registry/repositories.json"
       - ".github/workflows/sovereign-command-router.yml"
+      - ".github/workflows/core-metadata-pilot.yml"
   workflow_dispatch:
     inputs:
       repository:
