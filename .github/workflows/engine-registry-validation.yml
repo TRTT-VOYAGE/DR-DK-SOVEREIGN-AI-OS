@@ -1,0 +1,27 @@
+name: DR-DK Engine Registry Validation
+on:
+  pull_request:
+    paths:
+      - "registry/repositories.json"
+      - "registry/engine-map.json"
+      - "registry/repository-provenance.json"
+      - "scripts/validate_engine_registry.py"
+      - "tests/test_engine_registry.py"
+      - ".github/workflows/engine-registry-validation.yml"
+permissions:
+  contents: read
+concurrency:
+  group: drdk-engine-registry-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate registry and engine contracts
+        run: |
+          python -m py_compile scripts/validate_engine_registry.py
+          python scripts/validate_engine_registry.py
+          python -m unittest tests.test_engine_registry -v
