@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -12,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT_TYPES = {"static_web", "content_site", "saas_blueprint"}
+ALLOWED_BRIEF_KEYS = {"product_name", "summary", "product_type", "audience", "success_metric", "version", "brand", "constraints"}
 FORBIDDEN_KEYS = {"api_key", "token", "password", "secret", "private_key"}
 PIPELINE = ["INTAKE", "PLANNED", "SCAFFOLDED", "VERIFIED", "PACKAGED"]
 
@@ -45,6 +47,9 @@ def validate_brief(brief: dict) -> dict:
     if not isinstance(brief, dict):
         raise FactoryError("Product brief must be a JSON object")
     _scan_secrets(brief)
+    unknown = sorted(set(brief) - ALLOWED_BRIEF_KEYS)
+    if unknown:
+        raise FactoryError("Unknown brief fields: " + ", ".join(unknown))
     required = ("product_name", "summary", "product_type", "audience", "success_metric")
     missing = [key for key in required if not isinstance(brief.get(key), str) or not brief[key].strip()]
     if missing:
@@ -90,8 +95,11 @@ def make_plan(brief: dict) -> dict:
 
 
 def _starter_html(brief: dict) -> str:
-    title = brief["product_name"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    summary = brief["summary"].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    title = html.escape(brief["product_name"], quote=True)
+    summary = html.escape(brief["summary"], quote=True)
+    audience = html.escape(brief["audience"], quote=True)
+    success_metric = html.escape(brief["success_metric"], quote=True)
+    brand = html.escape(brief.get("brand", "TRTT Voyage"), quote=True)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -109,11 +117,11 @@ def _starter_html(brief: dict) -> str:
 </head>
 <body>
   <main>
-    <p class="brand">{brief.get("brand", "TRTT Voyage")}</p>
+    <p class="brand">{brand}</p>
     <h1>{title}</h1>
     <p>{summary}</p>
-    <p>Audience: {brief["audience"]}</p>
-    <p>Success measure: {brief["success_metric"]}</p>
+    <p>Audience: {audience}</p>
+    <p>Success measure: {success_metric}</p>
   </main>
 </body>
 </html>
