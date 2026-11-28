@@ -1,0 +1,4773 @@
+{
+  "schema_version": 1,
+  "project_code": "DR-TRTT-OPS-001",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "inventory_source": "GitHub organization repository search (org:TRTT-VOYAGE), pages 1-2, 190 results returned on 2026-11-28",
+  "inventory_count": 190,
+  "inventory_complete": false,
+  "source_of_truth": "GitHub",
+  "default_mode": "discovery_and_dry_run",
+  "runtime_enabled": false,
+  "global_safety": {
+    "delete_operations_enabled": false,
+    "force_push_enabled": false,
+    "default_branch_writes_allowed": false,
+    "automatic_overwrite_allowed": false,
+    "secret_values_accessed": false,
+    "live_publishing_enabled": false,
+    "production_deployment_enabled": false
+  },
+  "enrollment_policy": "Discovery never enrolls a repository. Each repository requires owner/maintainer identity, fork/upstream and license review, default-branch and CI inspection, security review, capability contract, and explicit allowlist enrollment.",
+  "repository_records": [
+    {
+      "repository": "TRTT-VOYAGE/opencv",
+      "default_branch": "5.x",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/free-programming-books",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/project-based-learning",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/computer-science-flash-cards",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/code-catalog-python",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/CS-Notes",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Python",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/javascript-algorithms",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/pytorch",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/courses",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/opensre",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/instagram-agent-skill",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/stitch-skills",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/diagram-design",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/posthog-js",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/gitignore",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/bootstrap",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/awesome-python",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Python-100-Days",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/spring-framework",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "sovereign-control-plane",
+      "integration_status": "core_repository",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Diamond-King-trttmagic.html",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/ARTEX",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/You-Dont-Know-JS",
+      "default_branch": "2nd-ed",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Trtt-frok-from-skill",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/github-readme-stats",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/swot",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/nginx",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/AFFiNE",
+      "default_branch": "canary",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/odoo",
+      "default_branch": "20.0",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/agency-agents",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/AvaTax-Calc-REST-PHP",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/register",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trtt-rise-from-ashes-studio",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/minimind",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/kickstart.nvim",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/patchwork",
+      "default_branch": "gh-pages",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/core",
+      "default_branch": "dev",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/MoonTV",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "gitops-command-center",
+      "integration_status": "pilot_candidate",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/CLI-Anything",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/cluster-api",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/edgetunnel",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/LibreTV",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Travelpayout",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/AntennaPod",
+      "default_branch": "develop",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/DeepTutor",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/sherlock",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/ant-design",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/next.js",
+      "default_branch": "canary",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/stable-diffusion-webui",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/BPB-Worker-Panel",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/machine-learning",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/analytics",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Premium-blogger-templates",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/javascript-exercises",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/skills",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/magpie",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/hallmark",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/DietPi",
+      "default_branch": "dev",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/machine-learning-for-software-engineers",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/cpp-experiments",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/awesome",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/JavaScript30",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/practice-cpp",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/octocat.github.io",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trtt-voyage-affiliate-compass",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/security-audit-skill",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot-fix",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/node",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/c-note",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/cgm-remote-monitor",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/vue-element-admin",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/django",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/system-design-primer",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/plannotator",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/freeradius-server",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/firecrawl",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/scikit-learn",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/material-ui",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "content-publishing-project",
+      "integration_status": "review_required",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trttvoyage-smart-invoice-saas",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/openvino",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trtt-ai",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/NextChat",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/coding-interview-university",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/claw-code",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/vue",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/transformers",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/cpp-practice",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/RepData_PeerAssessment1",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/newspaper-bot-tg",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "newspaper-bot-fork-candidate",
+      "integration_status": "security_review_required",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/kubernetes",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/three.js",
+      "default_branch": "dev",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/genomic-read-matching",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/angular",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trttvoyage--muse-diary",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "creative-project",
+      "integration_status": "review_required",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "learning-project",
+      "integration_status": "review_required",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/autoclip",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/vscode",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/system-prompts-and-models-of-ai-tools",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/spring-petclinic",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/practice-python",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/simple-java-maven-app",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/kubevirt",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/agent-browser",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/rea",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/SmartThingsPublic",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/hermes-agent",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/build-your-own-x",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/dsh-our-free-model",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/lubanovic-python",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/awesome-travel-blogging",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/IPSender",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Hello-World",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/git",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/opencode",
+      "default_branch": "dev",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/claude-mem",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/jekyll-now",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/linux",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/barebones",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/ECC",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/public-apis",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Claude-BugHunter",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/OpenMausBot",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trtt-muse-gift",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "creative-project",
+      "integration_status": "review_required",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/models",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/DO180-apps",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/docker-ghost-template",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/casper-startup-next-door",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/css-exercises",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/docs",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/deepseek-harness",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/assembly-and-c",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/websites",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/practice-go",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/daily_stock_analysis",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/free-programming-books-zh_CN",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/generative-ai-for-beginners",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/it-cert-automation-practice",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/gatherpress",
+      "default_branch": "develop",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/impeccable",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/framework",
+      "default_branch": "13.x",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/JavaGuide",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/flutter",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Complete-Python-3-Bootcamp",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/spring-boot",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/freeCodeCamp",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/mall",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/avatar-service",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/AMAZON",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trtt-diamond-king-private-vault",
+      "default_branch": "main",
+      "visibility": "private",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/superpowers",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/awesome-cheatsheet",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/bengalgram-ai-automation",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/plugins",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/last30days-skill",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/app-store-compliance",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/t3code",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/dio-lab-open-source",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/cpython",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/react",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/tutorials",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/abu-taher",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "profile-hub",
+      "integration_status": "pilot_candidate",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/spark",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/digraph-degree-distribution",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/sentiment-classifier-service",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/qmk_firmware",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/lecture-reference",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/openclaw",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/bitcoin",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Ghost-Downloader-3",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/practice-c",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/tensorflow",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/ProgrammingAssignment2",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Spoon-Knife",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/datasharing",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/dotfiles",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/developer-roadmap",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/undici",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/trttvoyage-ashes-fall-king",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "creative-project",
+      "integration_status": "review_required",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "news-bot-project",
+      "integration_status": "security_review_required",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/docker-nuke",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/ExData_Plotting1",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/casper-gah",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/Casper",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/n8n",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/DefinitelyTyped",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    },
+    {
+      "repository": "TRTT-VOYAGE/AutoGPT",
+      "default_branch": "master",
+      "visibility": "public",
+      "archived": false,
+      "description": null,
+      "role": "unclassified",
+      "integration_status": "discovered_not_enrolled",
+      "runtime_enabled": false,
+      "origin_and_license_review": "required",
+      "permissions_review": "required",
+      "allowed_operations": [
+        "inspect",
+        "dry_run"
+      ],
+      "forbidden_operations": [
+        "delete",
+        "force_push",
+        "direct_default_branch_write",
+        "automatic_overwrite",
+        "secret_read_or_export",
+        "live_publish",
+        "production_deploy"
+      ]
+    }
+  ]
+}
