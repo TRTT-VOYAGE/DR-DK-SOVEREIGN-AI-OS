@@ -101,6 +101,86 @@
           "status": "review_required"
         }
       ]
+    },
+    {
+      "id": "BATCH-03-ENGINE-FOUNDATION",
+      "name": "Third-party AI and Developer Engine Adapters",
+      "priority": 3,
+      "status": "metadata_only_review_queue",
+      "repositories": [
+        {
+          "repository": "TRTT-VOYAGE/react",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "react/react",
+          "license_metadata": "MIT",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        },
+        {
+          "repository": "TRTT-VOYAGE/vscode",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "microsoft/vscode",
+          "license_metadata": "MIT",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        },
+        {
+          "repository": "TRTT-VOYAGE/ollama",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "ollama/ollama",
+          "license_metadata": "MIT",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        },
+        {
+          "repository": "TRTT-VOYAGE/langchain",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "langchain-ai/langchain",
+          "license_metadata": "MIT",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        },
+        {
+          "repository": "TRTT-VOYAGE/n8n",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "n8n-io/n8n",
+          "license_metadata": "NOASSERTION",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        },
+        {
+          "repository": "TRTT-VOYAGE/openclaw",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "openclaw/openclaw",
+          "license_metadata": "MIT",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        },
+        {
+          "repository": "TRTT-VOYAGE/AutoGPT",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "Significant-Gravitas/AutoGPT",
+          "license_metadata": "NOASSERTION",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        },
+        {
+          "repository": "TRTT-VOYAGE/NextChat",
+          "role": "upstream-fork-engine-adapter",
+          "upstream": "ChatGPTNextWeb/NextChat",
+          "license_metadata": "MIT",
+          "status": "provisional_read_only",
+          "allowed_stage": "inspect,dry_run",
+          "runtime_enabled": false
+        }
+      ]
     }
   ],
   "excluded_from_automatic_enrollment": "Third-party source forks, upstream mirrors, templates, copied open-source projects and repositories with unclear provenance remain discovery-only until origin, license, maintenance and security reviews are complete."

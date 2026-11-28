@@ -1,0 +1,43 @@
+name: DR-DK Engine Foundation Metadata Pilot
+on:
+  pull_request:
+    paths:
+      - "contracts/engine-foundation/**"
+      - "registry/repositories.json"
+      - "scripts/**"
+      - ".github/workflows/engine-foundation-metadata-pilot.yml"
+permissions:
+  contents: read
+concurrency:
+  group: drdk-engine-foundation-metadata
+  cancel-in-progress: false
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run governed router tests
+        run: python -m unittest discover -s tests -v
+  public-metadata:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - TRTT-VOYAGE/react
+          - TRTT-VOYAGE/vscode
+          - TRTT-VOYAGE/ollama
+          - TRTT-VOYAGE/langchain
+          - TRTT-VOYAGE/n8n
+          - TRTT-VOYAGE/openclaw
+          - TRTT-VOYAGE/AutoGPT
+          - TRTT-VOYAGE/NextChat
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch allowlisted public metadata (GET only)
+        env:
+          TARGET_REPOSITORY: ${{ matrix.repository }}
+        run: python scripts/sovereign_router.py --repository "$TARGET_REPOSITORY" --task inspect
