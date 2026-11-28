@@ -9,6 +9,9 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
 - [Autonomous Product Factory Architecture](docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md)
 - [Six-Trigger Delivery Roadmap](docs/DR-DK-SIX-TRIGGER-ROADMAP.md)
+- [Engine Connection Matrix](docs/ENGINE-CONNECTION-MATRIX.md)
+- [Engine Integration Map](registry/engine-map.json)
+- [Repository Provenance Snapshot](registry/repository-provenance.json)
 - [Repository Discovery Registry](registry/repositories.json)
 
 **Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
