@@ -10,3 +10,38 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [Repository Discovery Registry](registry/repositories.json)
 
 **Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
+
+
+---
+
+## Unified Local Diamond Brain Starter
+
+Project: DR-TRTT-OPS-001  
+Founder: Diamond Raja (Abu Taher)  
+Chief AI Architect: Diamond King  
+Brand: TRTT-VOYAGE
+
+### Included files
+- main.py — Python standard-library local web gateway and Ollama API proxy.
+- diamond_brain.py — local model adapter; uses LangChain Ollama when optionally installed, otherwise direct Ollama HTTP.
+- index.html — no-build browser entry point.
+- app.jsx — React chat interface.
+
+### Mobile / install-free boundary
+GitHub Pages can display the static interface without installing software on the phone. GitHub Pages does not execute Python or host the Llama model. Actual local inference requires Ollama, the Llama 3 model, and the Python gateway running on the same computer/device.
+
+### Run locally (computer with Python 3)
+1. Install and start Ollama.
+2. Run: ollama run llama3
+3. Run from this repository folder: python main.py
+4. Open http://127.0.0.1:8000 on that same computer.
+
+The baseline direct Ollama HTTP fallback uses Python's standard library. Optional LangChain integration can be enabled with: python -m pip install langchain-ollama
+
+### Integration model
+React is the browser UI; VS Code is an optional editor; Ollama is the local model runtime; LangChain is an optional orchestration adapter; this repository remains the federated control plane. Upstream repositories are not copied or physically merged because each has independent source history, build systems, licenses, and release processes.
+
+The three named TRTT modules DR-DK-DIAMOND-BRAIN, DR-DK-CRYSTAL, and DR-DK-NEURAL-CORE were not found under the supplied TRTT-VOYAGE owner during initial metadata lookup; exact paths remain NOT VERIFIED.
+
+### Safety and verification
+The gateway binds to 127.0.0.1 only. No secrets, remote repository writes, cross-repository dispatch, publishing, Telegram send, or production deployment are implemented. The files are a source scaffold; CI, browser runtime, Android physical testing, GitHub Pages deployment, and actual Ollama inference remain NOT TESTED.

@@ -1,0 +1,42 @@
+name: Local Brain Starter CI
+on:
+  pull_request:
+    paths:
+      - "main.py"
+      - "diamond_brain.py"
+      - "app.jsx"
+      - "index.html"
+      - "tests/**"
+      - ".github/workflows/local-brain-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "main.py"
+      - "diamond_brain.py"
+      - "app.jsx"
+      - "index.html"
+      - "tests/**"
+      - ".github/workflows/local-brain-ci.yml"
+permissions:
+  contents: read
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python sources
+        run: python -m py_compile main.py diamond_brain.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+  jsx-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate React JSX syntax
+        run: npx --yes esbuild@0.24.2 app.jsx --loader:.jsx=jsx --outfile=/tmp/drdk-app-check.js
