@@ -7,6 +7,11 @@ import json
 import sys
 from pathlib import Path
 
+# Support both direct-file execution and package execution from the repository root.
+REPOSITORY_ROOT = str(Path(__file__).resolve().parents[1])
+if REPOSITORY_ROOT not in sys.path:
+    sys.path.insert(0, REPOSITORY_ROOT)
+
 from scripts.github_readonly_adapter import (
     AdapterError,
     fetch_repository_metadata,
