@@ -5,6 +5,7 @@ on:
     paths:
       - "scripts/**"
       - "tests/**"
+      - "contracts/**"
       - "registry/repositories.json"
       - ".github/workflows/sovereign-command-router.yml"
   workflow_dispatch:
@@ -14,7 +15,7 @@ on:
         required: true
         type: string
       task:
-        description: Policy validation only
+        description: Read-only public metadata inspection or policy-only dry run
         required: true
         type: choice
         options:
@@ -30,13 +31,13 @@ concurrency:
 
 jobs:
   validate-route:
-    name: Test and validate policy route (no target access)
+    name: Test and validate governed route
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Checkout Sovereign OS
         uses: actions/checkout@v4
-      - name: Run router unit tests
+      - name: Run router and adapter unit tests
         run: python -m unittest discover -s tests -v
       - name: Validate requested route
         if: github.event_name == 'workflow_dispatch'
