@@ -13,7 +13,6 @@ on:
       - "scripts/**"
       - "contracts/core/**"
       - "registry/repositories.json"
-      - ".github/workflows/core-metadata-pilot.yml"
   workflow_dispatch:
 
 permissions:
