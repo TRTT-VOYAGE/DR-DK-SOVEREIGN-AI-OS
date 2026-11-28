@@ -9,6 +9,12 @@ on:
       - "contracts/**"
       - "registry/repositories.json"
       - ".github/workflows/core-metadata-pilot.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "contracts/**"
+      - "registry/repositories.json"
+      - ".github/workflows/core-metadata-pilot.yml"
   workflow_dispatch:
 
 permissions:
