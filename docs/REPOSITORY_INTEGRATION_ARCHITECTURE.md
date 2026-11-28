@@ -35,9 +35,9 @@ This is a governed federation, not a monorepo migration. Repositories are connec
 
 ## 4. Initial inventory result
 
-GitHub organization search returned **190 repository results** across two pages on 2026-11-28. The machine-readable snapshot is in `registry/repositories.json`.
+GitHub organization search and connected-installation pagination were reconciled at **192 repository records (191 public, 1 private)** on 2026-11-28. The connected installation returned 100 records on page 1, 92 on page 2 and zero on page 3. The organization search independently returned 192 across pages 1–2 and zero on page 3. The detailed snapshot is in `docs/REPOSITORY-MINING-INITIAL-INVENTORY-2026-11-28.md`.
 
-This is a discovery snapshot, not proof that all organization repositories are indexed or that every result is first-party. The registry deliberately marks the inventory incomplete and every repository runtime-disabled. Most repositories remain unclassified and not enrolled. Fork/upstream, licensing, ownership, permissions and security posture must be reviewed before enrollment.
+Inventory coverage is reconciled, but a full source/README/license/security review of all 192 repositories is not complete. Most repositories remain unclassified and not enrolled. Fork/upstream, licensing, ownership, permissions and security posture must be reviewed before enrollment.
 
 ## 5. Initial core/pilot candidates
 
@@ -101,3 +101,8 @@ Each enrolled repository must declare:
 4. Extend dry-run dispatcher with repository contracts, still no writes.
 5. Pilot read-only inspection on the OS, Command Center and Profile Hub.
 6. Enable PR-only operations one repository at a time after evidence.
+
+
+## 11. Autonomous Product Factory target
+
+The next-generation OS target is defined in [`DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md`](DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md). It adds product research, design, build engines, quality gates, packaging, draft-first content, commerce readiness, portfolio operations and audit/recovery. The six-stage delivery plan is in [`DR-DK-SIX-TRIGGER-ROADMAP.md`](DR-DK-SIX-TRIGGER-ROADMAP.md). These are target designs; implementation status must be proven per capability.
