@@ -1,73 +1,47 @@
-# DR-DK SOVEREIGN AI OS — Unified Local Brain Starter
+# DR-DK-SOVEREIGN-AI-OS
+👑 DIAMOND KING FOUNDING AI ARCHITECT DR–DK SOVEREIGN AI OS  Recognized for AI Architecture, Autonomous Development, Research, Testing and Execution.  Founded by Diamond King • Human Founder: Abu Taher — Diamond Raja ONE VISION. ONE SYSTEM. ONE JOURNEY.
+
+
+## Sovereign Operating System
+
+This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates independently maintained project repositories through reviewed registry entries, capability contracts, dry-run routing, PR-first changes and evidence-based verification. Repository discovery does not grant execution permission.
+
+- [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
+- [Repository Discovery Registry](registry/repositories.json)
+
+**Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
+
+
+---
+
+## Unified Local Diamond Brain Starter
 
 Project: DR-TRTT-OPS-001  
 Founder: Diamond Raja (Abu Taher)  
 Chief AI Architect: Diamond King  
 Brand: TRTT-VOYAGE
 
-## What this starter provides
-- React browser interface: index.html + app.jsx.
-- Python standard-library local gateway: main.py.
-- Diamond Brain adapter: diamond_brain.py; prefers LangChain Ollama when installed, otherwise uses Ollama's local HTTP API.
-- GitHub Pages-compatible UI demonstration.
-- Optional local inference through Ollama + Llama 3.
-
-## Install-free boundary
-GitHub Pages can host the static interface without installing software on your phone. It does not execute Python or host the Llama model.
-
-Real local AI requires Ollama installed on a computer/device, the Llama 3 model downloaded, and the Python gateway running on the same machine as Ollama. VS Code is an optional editor, not a runtime dependency.
-
-## Run locally (computer with Python 3)
-1. Install Ollama from the official Ollama website and start it.
-2. Run: ollama run llama3
-3. In this repository folder, run: python main.py
-4. Open http://127.0.0.1:8000 in that same computer's browser.
-
-The direct Ollama HTTP fallback uses only Python's standard library. No Python packages are needed for the baseline.
-
-## Optional LangChain adapter
-To enable LangChain orchestration, run this on a computer:
-python -m pip install langchain-ollama
-
-This is optional. If the package is absent, Diamond Brain uses Ollama's HTTP API directly.
-
-## Mobile GitHub Pages use
-1. Open this repository on GitHub.
-2. Go to Settings → Pages.
-3. If you choose to publish the static UI, select the approved branch and root folder.
-4. Open the published Pages URL on your phone.
-
-The published page is a UI/demo only until a local gateway is available. It does not expose your local Ollama model to the public internet.
-
-## Integrated components — not physically merged
-| Component | Role | Integration boundary |
-|---|---|---|
-| React | UI | Browser page |
-| VS Code | Editor | Development tool |
-| Ollama | Local model runtime | Local HTTP API |
-| LangChain | Optional orchestration | ChatOllama adapter |
-| DR-DK SOVEREIGN AI OS | Control plane | Registry, contracts and governance |
-| DR-DK-DIAMOND-BRAIN | Brain module candidate | Exact repository identity NOT VERIFIED |
-| DR-DK-CRYSTAL | Security/crypto module candidate | Exact repository identity NOT VERIFIED |
-| DR-DK-NEURAL-CORE | Neural core module candidate | Exact repository identity NOT VERIFIED |
-
-The upstream React, VS Code, Ollama and LangChain repositories are not copied into this repository. Their codebases have different build systems, licenses and release processes. This starter integrates through interfaces and public APIs.
-
-## Safety and limitations
-- Gateway binds to 127.0.0.1 only; do not expose it directly to the public internet.
-- No GitHub token, API key, password or secret is required.
-- No remote repository write, cross-repository dispatch, publishing, Telegram send or production deployment is implemented.
-- No external repository is enrolled by this starter.
-- Local Ollama responses are not available from GitHub Pages alone.
-- The three named TRTT module repositories were not found under the supplied TRTT-VOYAGE owner during initial metadata lookup; exact paths remain NOT VERIFIED.
-- React/Babel CDN scripts require internet access when the UI loads.
-
-## Files
-- main.py — local web server and Ollama API proxy.
-- diamond_brain.py — local model adapter, LangChain optional.
+### Included files
+- main.py — Python standard-library local web gateway and Ollama API proxy.
+- diamond_brain.py — local model adapter; uses LangChain Ollama when optionally installed, otherwise direct Ollama HTTP.
 - index.html — no-build browser entry point.
-- app.jsx — React UI.
-- README.md — setup and safety guide.
+- app.jsx — React chat interface.
 
-## Verification
-This PR is a source scaffold. CI, browser runtime, Android physical testing and actual Ollama inference must pass before runtime is described as verified. GitHub Pages deployment and model inference are not performed by adding these files.
+### Mobile / install-free boundary
+GitHub Pages can display the static interface without installing software on the phone. GitHub Pages does not execute Python or host the Llama model. Actual local inference requires Ollama, the Llama 3 model, and the Python gateway running on the same computer/device.
+
+### Run locally (computer with Python 3)
+1. Install and start Ollama.
+2. Run: ollama run llama3
+3. Run from this repository folder: python main.py
+4. Open http://127.0.0.1:8000 on that same computer.
+
+The baseline direct Ollama HTTP fallback uses Python's standard library. Optional LangChain integration can be enabled with: python -m pip install langchain-ollama
+
+### Integration model
+React is the browser UI; VS Code is an optional editor; Ollama is the local model runtime; LangChain is an optional orchestration adapter; this repository remains the federated control plane. Upstream repositories are not copied or physically merged because each has independent source history, build systems, licenses, and release processes.
+
+The three named TRTT modules DR-DK-DIAMOND-BRAIN, DR-DK-CRYSTAL, and DR-DK-NEURAL-CORE were not found under the supplied TRTT-VOYAGE owner during initial metadata lookup; exact paths remain NOT VERIFIED.
+
+### Safety and verification
+The gateway binds to 127.0.0.1 only. No secrets, remote repository writes, cross-repository dispatch, publishing, Telegram send, or production deployment are implemented. The files are a source scaffold; CI, browser runtime, Android physical testing, GitHub Pages deployment, and actual Ollama inference remain NOT TESTED.
