@@ -1,29 +1,35 @@
-# DR-DK Central Command Router — v1
+# DR-DK Contract-Aware Central Router — v2
 
-## Purpose
-Provide one governed entry point for validating a repository task against the Sovereign OS registry. Version 1 is policy-only: it does not call GitHub APIs, dispatch workflows in target repositories, create branches, write files, read secrets, publish content or deploy software.
+## Supported operations
 
-## Inputs
-- Exact canonical repository name (owner/name).
-- Task: inspect or dry_run.
-- Registry: registry/repositories.json.
+- `dry_run`: validates the registry and global safety gates only. It does not contact the target repository.
+- `inspect`: requires one exact registry record and exactly one matching capability contract. It then uses the read-only adapter for one unauthenticated public GitHub API request: `GET /repos/{owner}/{repo}`.
 
-## Routing rules
-1. Reject any task outside the safe task set.
-2. Require every global destructive/high-impact gate to exist and be explicitly false.
-3. Require exactly one matching repository registry record.
-4. Require the task in that record's allowed_operations.
-5. Return a JSON decision marked DRY_RUN_ONLY and explicitly report that no target access or write occurred.
-6. Runtime-disabled or discovery-only repositories remain disabled. Successful validation is not enrollment or remote inspection.
+## Inspection boundary
 
-## Local verification
-```bash
-python -m unittest discover -s tests -v
-python scripts/sovereign_router.py --repository TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS --task dry_run
-```
+The adapter returns only public repository metadata (canonical name, repository ID, default branch, visibility and archived state). It does not read repository contents, issues, pull requests, Actions, secrets or private metadata. It sends no authorization header and exposes no write method.
+
+The matching contract must:
+- use schema version 1 and project code `DR-TRTT-OPS-001`;
+- match the exact canonical owner/name in the registry;
+- explicitly allow `inspect_metadata` and GET only;
+- keep runtime disabled and every safety gate false;
+- have a valid provisional/read-only contract status.
+
+A contract with `enrollment_status: not_enrolled` can authorize this narrow public-metadata check only. This is not enrollment and does not grant source access or write access.
 
 ## GitHub Actions
-The manual workflow accepts only the two safe tasks and an exact repository name. It has read-only repository permissions and runs the policy validator in this repository. It does not use a PAT, repository secret, cross-repository dispatch or external service.
 
-## Exit criteria for a future adapter
-A separate stage must add a versioned capability contract, explicit enrollment, target permission verification, least-privilege adapter, negative tests and audit evidence. PR-only changes remain the maximum initial write capability. Live publishing, Telegram distribution, production deployment, DNS/security changes and destructive operations remain owner-approval gated.
+The manual workflow accepts exact repository name and task. Pull-request runs execute all unit tests. A manually dispatched `inspect` performs a public metadata GET; `dry_run` remains local policy validation. Workflow permissions are `contents: read`. No PAT, repository secret, cross-repository dispatch, target write, publish or deploy action is used.
+
+## Safety and next gates
+
+Runtime remains disabled. No repo is enrolled by a successful inspection. Before any broader capability: verify owner/provenance, license, permissions, workflows, dependencies and security, then obtain explicit owner approval for enrollment. PR-only changes, live publishing, Telegram distribution, production deployment, DNS/security changes and destructive operations remain separate approval-gated actions.
+
+## Local verification
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/sovereign_router.py --repository TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6 --task dry_run
+python scripts/sovereign_router.py --repository TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6 --task inspect
+```
