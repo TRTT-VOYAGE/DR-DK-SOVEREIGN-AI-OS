@@ -7,6 +7,8 @@
 This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates independently maintained project repositories through reviewed registry entries, capability contracts, dry-run routing, PR-first changes and evidence-based verification. Repository discovery does not grant execution permission.
 
 - [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
+- [Autonomous Product Factory Architecture](docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md)
+- [Six-Trigger Delivery Roadmap](docs/DR-DK-SIX-TRIGGER-ROADMAP.md)
 - [Repository Discovery Registry](registry/repositories.json)
 
 **Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
