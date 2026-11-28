@@ -1,0 +1,49 @@
+name: DR-DK Sovereign Command Router
+
+on:
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "registry/repositories.json"
+      - ".github/workflows/sovereign-command-router.yml"
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: Exact owner/name from registry/repositories.json
+        required: true
+        type: string
+      task:
+        description: Policy validation only
+        required: true
+        type: choice
+        options:
+          - inspect
+          - dry_run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-sovereign-router
+  cancel-in-progress: false
+
+jobs:
+  validate-route:
+    name: Test and validate policy route (no target access)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Sovereign OS
+        uses: actions/checkout@v4
+      - name: Run router unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate requested route
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          REQUESTED_REPOSITORY: ${{ inputs.repository }}
+          REQUESTED_TASK: ${{ inputs.task }}
+        run: |
+          python scripts/sovereign_router.py \
+            --repository "$REQUESTED_REPOSITORY" \
+            --task "$REQUESTED_TASK"
