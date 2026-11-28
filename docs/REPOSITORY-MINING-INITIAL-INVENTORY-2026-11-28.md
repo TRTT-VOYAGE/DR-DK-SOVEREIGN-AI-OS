@@ -4,7 +4,7 @@
 - Audit date: 2026-11-28
 - Source: GitHub repository search scoped to organization `TRTT-VOYAGE`, pages 1–2, 100 results per page.
 - Search result count: **192 repository records: 191 public and 1 private**.
-- Scope limitation: This is an initial organization search snapshot, not yet a complete account-wide inventory. The connected installation search returned 100 records on its first page; pagination and reconciliation remain pending. The one private repository in this search is [trtt-diamond-king-private-vault](https://github.com/TRTT-VOYAGE/trtt-diamond-king-private-vault), repository ID `1471738231`, default branch `main`, private visibility.
+- Coverage: Organization search pages 1–2 returned 192 records (191 public, 1 private), page 3 returned 0; connected-installation search pages 1–2 returned 100 + 92 = 192, page 3 returned 0. These counts reconcile for the repositories visible to the connected GitHub installation under TRTT-VOYAGE. This confirms inventory coverage, not a full source/README/license audit of every repository; purpose and technical classification remain provisional where not individually inspected. The one private repository in this search is [trtt-diamond-king-private-vault](https://github.com/TRTT-VOYAGE/trtt-diamond-king-private-vault), repository ID `1471738231`, default branch `main`, private visibility.
 - Important: Repository names and GitHub size metadata do not prove purpose, source authorship, completeness, license rights or commercial value. Classifications below are triage hints only. No repository is approved for deletion, archive, transfer, rename, or visibility change by this report.
 
 ## Repository inventory
