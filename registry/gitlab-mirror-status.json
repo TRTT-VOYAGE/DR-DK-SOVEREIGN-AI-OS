@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "project_code": "DR-TRTT-OPS-001",
+  "checked_on": "2026-11-28",
+  "policy": "A GitLab project is considered a verified backup only when the intended source repository is unambiguous and commit/file parity is verified. Search match alone is not proof of synchronization.",
+  "findings": [
+    {
+      "source": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "source_commit": "42064fdfa651a93526925dbbd573bc4c396466b9",
+      "gitlab_project": null,
+      "status": "NO_MATCH_FOUND",
+      "action": "Do not create a duplicate mirror until a canonical GitLab namespace/target is selected."
+    },
+    {
+      "source": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "source_commit": null,
+      "gitlab_project": null,
+      "status": "NO_MATCH_FOUND",
+      "action": "No matching GitLab project found by exact search."
+    },
+    {
+      "source": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "source_repository_id": 1397728099,
+      "source_commit": "a39bc944744c806801c233141b650490a2024565",
+      "gitlab_project": "trttnews24bd-group/Cocvghuj-trtt-news-bot",
+      "gitlab_project_id": 88270725,
+      "gitlab_visibility": "private",
+      "gitlab_commit": "95cff41c0ca8453c6e8519f6f59899d5b576edc5",
+      "gitlab_import_source": "Cocvghuj/Cocvghuj-trtt-news-bot",
+      "status": "DIVERGED_NOT_VERIFIED",
+      "action": "Do not treat as backup; source path and main commit differ. Reconcile canonical source and import lineage before any write."
+    },
+    {
+      "source": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "gitlab_project": "Cocvghuj/Cocvghuj-trtt-news-bot-fix-deletion_scheduled-88270736",
+      "gitlab_project_id": 88270736,
+      "status": "DUPLICATE_MARKED_FOR_DELETION",
+      "action": "No changes made; preserve evidence and confirm whether project is intentionally pending deletion."
+    }
+  ],
+  "security_note": "GitLab project metadata response included a sensitive runner-token field. The value was not copied into repository files, logs or memory. Treat the exposed token as potentially compromised and rotate/revoke it in GitLab project settings. No credential rotation or settings change was performed.",
+  "overall": "NO_VERIFIED_GITLAB_BACKUP"
+}
