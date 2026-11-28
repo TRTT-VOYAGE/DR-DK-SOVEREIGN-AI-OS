@@ -542,6 +542,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -850,8 +858,8 @@
       "visibility": "public",
       "archived": false,
       "description": null,
-      "role": "unclassified",
-      "integration_status": "discovered_not_enrolled",
+      "role": "creative-production-candidate",
+      "integration_status": "review_required",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
@@ -867,6 +875,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -1042,6 +1058,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -1700,8 +1724,8 @@
       "visibility": "public",
       "archived": false,
       "description": null,
-      "role": "unclassified",
-      "integration_status": "discovered_not_enrolled",
+      "role": "affiliate-tool-candidate",
+      "integration_status": "review_required",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
@@ -1717,6 +1741,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -2067,6 +2099,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -2075,8 +2115,8 @@
       "visibility": "public",
       "archived": false,
       "description": null,
-      "role": "unclassified",
-      "integration_status": "discovered_not_enrolled",
+      "role": "saas-product-candidate",
+      "integration_status": "review_required",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
@@ -2092,6 +2132,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -2125,8 +2173,8 @@
       "visibility": "public",
       "archived": false,
       "description": null,
-      "role": "unclassified",
-      "integration_status": "discovered_not_enrolled",
+      "role": "ai-project-candidate",
+      "integration_status": "review_required",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
@@ -2142,6 +2190,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -2342,6 +2398,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -2467,6 +2531,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -2492,6 +2564,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -3192,6 +3272,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -4142,6 +4230,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -4567,6 +4663,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -4592,6 +4696,14 @@
         "secret_read_or_export",
         "live_publish",
         "production_deploy"
+      ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
       ]
     },
     {
@@ -4769,5 +4881,33 @@
         "production_deploy"
       ]
     }
-  ]
+  ],
+  "inventory_reconciliation": {
+    "checked_at": "2026-11-28",
+    "organization_search_results": 190,
+    "connected_owner_listing_page_1_results": 100,
+    "connected_owner_listing_page_2_results": 0,
+    "reconciliation_status": "not_reconciled",
+    "completeness_claimed": false,
+    "note": "The organization search and connected owner listing produced different result counts. Search results may include repositories not represented in the connected owner's listing. Do not treat either count as a verified complete inventory until a full paginated organization API listing is obtained."
+  },
+  "integration_policy": {
+    "control_plane": "DR-DK-SOVEREIGN-AI-OS",
+    "command_center": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+    "integration_model": "federated_repository_control",
+    "repository_source_of_truth": "each repository retains its own default branch and history",
+    "stages": [
+      "discovered",
+      "classified",
+      "review_required",
+      "contracted",
+      "owner_approved",
+      "read_only",
+      "dry_run",
+      "pr_enabled"
+    ],
+    "default_enrollment": "none",
+    "runtime_enabled": false,
+    "bulk_enrollment_allowed": false
+  }
 }
