@@ -6,15 +6,13 @@ on:
       - feature/drdk-core-metadata-pilot-20261128
     paths:
       - "scripts/**"
-      - "contracts/**"
+      - "contracts/core/**"
       - "registry/repositories.json"
-      - ".github/workflows/core-metadata-pilot.yml"
   pull_request:
     paths:
       - "scripts/**"
-      - "contracts/**"
+      - "contracts/core/**"
       - "registry/repositories.json"
-      - ".github/workflows/core-metadata-pilot.yml"
   workflow_dispatch:
 
 permissions:

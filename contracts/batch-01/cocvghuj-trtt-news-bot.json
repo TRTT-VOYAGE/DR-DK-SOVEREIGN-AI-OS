@@ -18,9 +18,16 @@
   ],
   "evidence": {
     "checked_on": "2026-11-28",
-    "repository_metadata_fetched": false,
+    "repository_metadata_fetched": true,
     "source_contents_reviewed": false,
-    "identity_provenance_license_and_platform_security_review": "not_complete"
+    "identity_provenance_license_and_platform_security_review": "not_complete",
+    "metadata_verified_at": "2026-11-28",
+    "metadata": {
+      "repository_id": 1397728099,
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false
+    }
   },
   "safety": {
     "writes": false,
