@@ -67,6 +67,19 @@ class ProductFactoryTests(unittest.TestCase):
             result = verify_product(product)
             self.assertEqual(result["decision"], "VERIFIED")
 
+    def test_unknown_brief_fields_are_rejected(self):
+        with self.assertRaises(FactoryError):
+            validate_brief({**BRIEF, "unexpected": "value"})
+
+    def test_html_content_is_escaped(self):
+        brief = {**BRIEF, "product_name": "<script>alert(1)</script>", "audience": "<img src=x>"}
+        with tempfile.TemporaryDirectory() as tmp:
+            product = build_product(brief, Path(tmp))
+            html = (product / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("<script>", html)
+            self.assertNotIn("<img", html)
+            self.assertIn("&lt;script&gt;", html)
+
     def test_version_format_is_enforced(self):
         with self.assertRaises(FactoryError):
             validate_brief({**BRIEF, "version": "latest"})
