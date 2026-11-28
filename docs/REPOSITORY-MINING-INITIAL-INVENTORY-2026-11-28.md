@@ -3,8 +3,8 @@
 - Project: DR-TRTT-OPS-001 / DR-DK SOVEREIGN AI OS
 - Audit date: 2026-11-28
 - Source: GitHub repository search scoped to organization `TRTT-VOYAGE`, pages 1–2, 100 results per page.
-- Search result count: **192 public repository records**.
-- Scope limitation: This is an initial public organization search snapshot, not yet a complete account-wide inventory. The connected installation search returned 100 records on its first page; pagination and reconciliation remain pending. A separate confirmed private repository exists: [trtt-diamond-king-private-vault](https://github.com/TRTT-VOYAGE/trtt-diamond-king-private-vault), default branch `main`, private visibility.
+- Search result count: **192 repository records: 191 public and 1 private**.
+- Scope limitation: This is an initial organization search snapshot, not yet a complete account-wide inventory. The connected installation search returned 100 records on its first page; pagination and reconciliation remain pending. A separate confirmed private repository exists: [trtt-diamond-king-private-vault](https://github.com/TRTT-VOYAGE/trtt-diamond-king-private-vault), default branch `main`, private visibility.
 - Important: Repository names and GitHub size metadata do not prove purpose, source authorship, completeness, license rights or commercial value. Classifications below are triage hints only. No repository is approved for deletion, archive, transfer, rename, or visibility change by this report.
 
 ## Repository inventory
