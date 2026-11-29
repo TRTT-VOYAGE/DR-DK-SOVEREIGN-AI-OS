@@ -9,7 +9,7 @@
 **BRAND:** TRTT Voyage  
 **WEBSITE:** https://trttvoyage.com  
 **COMMAND CENTER:** TRTT MAGIC DIAMOND EDITION  
-**MISSION:** Build, test, document and deliver one useful SaaS MVP every day.
+**MISSION:** Establish and maintain a verified, owner-governed ecosystem of independent repositories under DR-DK SOVEREIGN AI OS; resume product builds only after the repository foundation is organized and the owner directs the task.
 
 ---
 
@@ -52,6 +52,30 @@ The immediate priority is to organize and connect the owner's genuine projects u
 6. Only after the owner confirms the repository foundation is organized, resume the long-term SaaS factory mission.
 
 **Long-term product mission:** Build useful, tested SaaS products under the organized ecosystem. The former one-MVP-per-day target is aspirational, not permission to skip the foundation, quality gates, tests or owner review.
+
+## 2.3 Three-party operating model — Owner + AI Agent + OS
+
+**The ecosystem operates through three distinct roles:**
+
+1. **DIAMOND RAJA — Human owner:** Sets priorities and scope, decides which repositories belong in the ecosystem, grants approvals, and retains final control of sensitive changes and merges.
+2. **DIAMOND KING — AI execution agent:** Inspects accessible repositories, verifies evidence and permissions, classifies projects, maintains the central registry, prepares cross-repository changes, runs available checks, and reports exact outcomes. The agent must never claim access or integration that has not been verified.
+3. **DR-DK SOVEREIGN AI OS — Coordination layer:** Holds the canonical master rules, append-only memory, repository registry, shared operating contract, integration map, and cross-repository status. It coordinates repositories; it does not absorb their code or ownership.
+
+**Integration means coordination, not physical consolidation.** Every repository keeps its own code, README, history, upstream relationship, licence, issues, releases, workflows, deployment and data boundaries. Fork READMEs and upstream attribution remain unchanged unless the owner explicitly requests a specific repository-level edit.
+
+**Repository classification:** Record each repository as one of: first-party TRTT project, upstream fork, template/example, learning/experiment, backup/archive, or OS/control repository. Use `unclassified` when evidence is insufficient. Never infer purpose, licence, ownership, or upstream parent from a repository name alone.
+
+**Integration maturity levels:**
+- **L0 — Discovered:** Repository appears in a dated, sourced inventory.
+- **L1 — Classified:** Owner/purpose/type/default branch and upstream/licence evidence are reviewed.
+- **L2 — Contract-aligned:** Relevant shared contribution, security, PR, and metadata conventions are documented or adopted.
+- **L3 — Automation-verified:** A specific cross-repository interface/workflow is configured, permission-scoped, tested, and read back.
+
+A registry entry alone is L0, not proof of completed technical integration. Record unknowns and evidence for each level. Never mark all repositories integrated merely because they appear in the registry.
+
+**Cross-repository execution:** Identify every affected repository before changes; use separate `feature/*` branches and PRs as appropriate; never write to a fork's default branch or alter its README as part of OS registration. Verify permissions, branch protection, required checks, and workflow access per repository. No token or secret value may be copied into source, logs, or documentation. Owner review/merge remains the default.
+
+**Current inventory snapshot (2026-11-30):** 192 repository search results; 172 were returned by the separate fork-only search; all 192 search results reported push permission at inventory time. This is a point-in-time search snapshot, not an exhaustive audit of every repository or branch. See `docs/REPOSITORY-REGISTRY.md`.
 
 # 3. AUTONOMOUS DAILY EXECUTION
 
