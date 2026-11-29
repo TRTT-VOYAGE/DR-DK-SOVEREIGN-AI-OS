@@ -78,3 +78,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Additional matches:** None found in the additional files scanned.
 - **Known matching locations remain:** The two previously cleaned article drafts in TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT; both are clean on main after PR #159 merge.
 - **Coverage remains limited:** This is a selected project-repository scan, not all 194 organization repositories or every non-default branch. Organization-wide all-branches removal remains NOT VERIFIED.
+
+## 2026-11-29 — Hashtag retirement outcome
+
+- **Requested strings:** #Automated_GitOps_&_AI-Driven_Workflow; #Headless_AI-Powered_Content_Pipeline.
+- **Organization search:** GitHub code search returned no matches for either distinctive phrase after cleanup. This search covers indexed/default-branch code; it does not prove absence from every non-default branch, fork, archive, or external system.
+- **Affected files verified on main:** `blog/drafts/2026-11-29-github-agentic-workflows.html` and `blog/drafts/2026-11-29-github-agentic-workflows-trtt-guide.html`; both were read back with neither string present. Founder attribution and Diamond King branding remain.
+- **Cleanup PR:** https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/159 — GitHub now reports MERGED; merge commit `362c76dd0afdf970094468b917b5f45c6735aec8`.
+- **DR-DK files PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/23 — GitHub now reports MERGED; merge commit `846359a625853d50d0d25d9b4f5765f8b0feeb28`.
+- **Attribution:** The current API evidence confirms both PRs are merged, but does not establish that the assistant performed the merge action.
+- **Live publishing:** No Blogger or public-site publishing was performed.
+- **Status:** Main-branch read-back PASS for both edited drafts; organization indexed-code search returned zero matches. Non-default branches/forks remain outside this verification.
