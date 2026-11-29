@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11152D">
+  <meta name="description" content="DR-DK Sovereign AI OS operational command dashboard for TRTT Voyage.">
+  <title>TRTT MAGIC | Diamond King Command Center</title>
+  <style>
+    :root{color-scheme:dark;--pink:#E98BAF;--rose:#B77991;--gold:#D6A542;--midnight:#11152D;--white:#FFFFFF;--cyan:#67E8F9;--yellow:#FFD700}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--midnight);color:var(--white);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(980px,100% - 32px);margin:32px auto}
+    header,.panel{border:1px solid #B7799166;border-radius:18px;padding:22px;margin-bottom:18px;background:#ffffff08}
+    .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+    h1{margin:.35rem 0;color:var(--pink);font-size:clamp(2rem,7vw,3.3rem);line-height:1.1}
+    h2{color:var(--gold);font-size:1.15rem;margin:0 0 12px}
+    p{margin:.45rem 0}
+    a{color:var(--cyan);overflow-wrap:anywhere}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .tile{padding:15px;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff20}
+    .key{color:var(--rose);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+    .value{font-weight:700}
+    .status{color:var(--yellow)}
+    footer{color:#ffffffa8;text-align:center;padding:18px;font-size:.9rem}
+    code{color:var(--cyan);overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">DR-DK Sovereign AI OS · DR-TRTT-OPS-001</div>
+    <h1>TRTT MAGIC</h1>
+    <p><strong>DIAMOND RAJA</strong> · Human owner</p>
+    <p><strong>DIAMOND KING</strong> · AI execution agent</p>
+    <p>TRTT Voyage — From Vision to Global Brand! Explore Beyond. Discover Everything.</p>
+  </header>
+  <section class="panel">
+    <h2>Operating status</h2>
+    <div class="grid">
+      <div class="tile"><div class="key">GitHub source of truth</div><div class="value status">Feature-branch workflow</div></div>
+      <div class="tile"><div class="key">Daily SaaS queue</div><div class="value">Scheduled issue workflow</div></div>
+      <div class="tile"><div class="key">Owner merge</div><div class="value">Required</div></div>
+      <div class="tile"><div class="key">GitLab / Blogger / Telegram</div><div class="value">Separate approval stages</div></div>
+    </div>
+    <p class="status">Automation boundary: the scheduled workflow opens a daily task issue. It does not itself build or deploy a SaaS.</p>
+  </section>
+  <section class="panel">
+    <h2>Command documents</h2>
+    <ul>
+      <li><a href="../docs/DR-DK-MASTER-OPERATING-PROMPT.md">Master Operating Prompt</a></li>
+      <li><a href="../docs/SAAS-ROADMAP.md">SaaS Roadmap</a></li>
+      <li><a href="../docs/DAILY-SAAS-BUILD-LOG.md">Daily SaaS Build Log</a></li>
+      <li><a href="memory/trtt_memory_log.md">Append-only Memory Log</a></li>
+      <li><a href="../.github/workflows/daily-saas.yml">Daily SaaS Workflow</a></li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Execution rules</h2>
+    <ol>
+      <li>Inspect the repository and existing work before every task.</li>
+      <li>Use a feature/* branch; never push directly to main.</li>
+      <li>Test and read back changed files before opening a PR.</li>
+      <li>Stop for owner review and merge.</li>
+      <li>Never claim unverified builds, backups, drafts, or publications.</li>
+    </ol>
+  </section>
+  <section class="panel">
+    <h2>Branding update</h2>
+    <p>Two retired founder hashtags are being removed from identified repository drafts. Cleanup is tracked in <a href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/159">PR #159</a>; merge awaits status verification.</p>
+  </section>
+  <footer>Designed with ♥ by TRTT Voyage · ONE TEAM. ONE VISION. ONE JOURNEY.</footer>
+</main>
+</body>
+</html>
