@@ -2,7 +2,7 @@
 
 **Purpose:** Integrate independently maintained repositories into the DR-DK SOVEREIGN AI OS without flattening codebases, rewriting history, transferring ownership, or removing upstream attribution.
 
-**Inventory snapshot:** 2026-11-30. Source: GitHub repository search query `fork:true user:TRTT-VOYAGE`, pages 1–2. Returned **194 fork repositories**. The authenticated connector reported `push: true` for all 194 results at inventory time. This is a permission snapshot, not a guarantee of future access.
+**Inventory snapshot:** 2026-11-30. Source: GitHub repository search query `user:TRTT-VOYAGE`, pages 1–2. Returned **192 repository results**. A separate `fork:only user:TRTT-VOYAGE` search returned **172 fork-only results**; 20 results were not included by that fork-only query. The authenticated connector reported `push: true` for all 192 search results at inventory time. These are search and permission snapshots, not guarantees of future access or an exhaustive inventory of every account, organization, branch, or hidden repository.
 
 ## Integration contract
 
@@ -13,9 +13,9 @@
 5. Any future repository-level changes must use a dedicated `feature/*` branch and Pull Request, with tests/read-back before owner review.
 6. Classify each repository by purpose, upstream identity, licence, activity, and TRTT relevance before enabling automation or branding.
 7. Do not sync upstream blindly; review conflicts and security changes first.
-8. This registry records the fork inventory and access snapshot. It does not claim that all 194 projects have completed individual technical, licence, or upstream-parent audits.
+8. This registry records the current repository-search inventory and access snapshot. It does not claim that all 192 projects have completed individual technical, licence, security, README, or upstream-parent audits.
 
-## Fork inventory
+## Repository inventory (192 search results)
 
 | # | Repository | Default branch | Push access at snapshot |
 |---:|---|---|---|
@@ -134,90 +134,91 @@
 | 113 | [hermes-agent](https://github.com/TRTT-VOYAGE/hermes-agent) | `main` | Confirmed |
 | 114 | [build-your-own-x](https://github.com/TRTT-VOYAGE/build-your-own-x) | `master` | Confirmed |
 | 115 | [dsh-our-free-model](https://github.com/TRTT-VOYAGE/dsh-our-free-model) | `main` | Confirmed |
-| 116 | [Hello-World](https://github.com/TRTT-VOYAGE/Hello-World) | `master` | Confirmed |
-| 117 | [git](https://github.com/TRTT-VOYAGE/git) | `master` | Confirmed |
-| 118 | [lubanovic-python](https://github.com/TRTT-VOYAGE/lubanovic-python) | `master` | Confirmed |
-| 119 | [awesome-travel-blogging](https://github.com/TRTT-VOYAGE/awesome-travel-blogging) | `main` | Confirmed |
-| 120 | [IPSender](https://github.com/TRTT-VOYAGE/IPSender) | `master` | Confirmed |
-| 121 | [opencode](https://github.com/TRTT-VOYAGE/opencode) | `dev` | Confirmed |
-| 122 | [claude-mem](https://github.com/TRTT-VOYAGE/claude-mem) | `main` | Confirmed |
-| 123 | [jekyll-now](https://github.com/TRTT-VOYAGE/jekyll-now) | `master` | Confirmed |
-| 124 | [linux](https://github.com/TRTT-VOYAGE/linux) | `master` | Confirmed |
-| 125 | [barebones](https://github.com/TRTT-VOYAGE/barebones) | `master` | Confirmed |
-| 126 | [ECC](https://github.com/TRTT-VOYAGE/ECC) | `main` | Confirmed |
-| 127 | [public-apis](https://github.com/TRTT-VOYAGE/public-apis) | `master` | Confirmed |
-| 128 | [Claude-BugHunter](https://github.com/TRTT-VOYAGE/Claude-BugHunter) | `main` | Confirmed |
-| 129 | [OpenMausBot](https://github.com/TRTT-VOYAGE/OpenMausBot) | `main` | Confirmed |
-| 130 | [css-exercises](https://github.com/TRTT-VOYAGE/css-exercises) | `main` | Confirmed |
-| 131 | [docs](https://github.com/TRTT-VOYAGE/docs) | `main` | Confirmed |
-| 132 | [models](https://github.com/TRTT-VOYAGE/models) | `master` | Confirmed |
-| 133 | [DO180-apps](https://github.com/TRTT-VOYAGE/DO180-apps) | `master` | Confirmed |
-| 134 | [docker-ghost-template](https://github.com/TRTT-VOYAGE/docker-ghost-template) | `master` | Confirmed |
-| 135 | [casper-startup-next-door](https://github.com/TRTT-VOYAGE/casper-startup-next-door) | `master` | Confirmed |
-| 136 | [TRTT-VOYAGE-MUSE-GIFT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-MUSE-GIFT) | `main` | Confirmed |
-| 137 | [deepseek-harness](https://github.com/TRTT-VOYAGE/deepseek-harness) | `master` | Confirmed |
-| 138 | [assembly-and-c](https://github.com/TRTT-VOYAGE/assembly-and-c) | `master` | Confirmed |
-| 139 | [websites](https://github.com/TRTT-VOYAGE/websites) | `master` | Confirmed |
-| 140 | [practice-go](https://github.com/TRTT-VOYAGE/practice-go) | `master` | Confirmed |
-| 141 | [daily_stock_analysis](https://github.com/TRTT-VOYAGE/daily_stock_analysis) | `main` | Confirmed |
-| 142 | [free-programming-books-zh_CN](https://github.com/TRTT-VOYAGE/free-programming-books-zh_CN) | `main` | Confirmed |
-| 143 | [generative-ai-for-beginners](https://github.com/TRTT-VOYAGE/generative-ai-for-beginners) | `main` | Confirmed |
-| 144 | [it-cert-automation-practice](https://github.com/TRTT-VOYAGE/it-cert-automation-practice) | `master` | Confirmed |
-| 145 | [gatherpress](https://github.com/TRTT-VOYAGE/gatherpress) | `develop` | Confirmed |
-| 146 | [impeccable](https://github.com/TRTT-VOYAGE/impeccable) | `main` | Confirmed |
-| 147 | [framework](https://github.com/TRTT-VOYAGE/framework) | `13.x` | Confirmed |
-| 148 | [JavaGuide](https://github.com/TRTT-VOYAGE/JavaGuide) | `main` | Confirmed |
-| 149 | [flutter](https://github.com/TRTT-VOYAGE/flutter) | `master` | Confirmed |
-| 150 | [Complete-Python-3-Bootcamp](https://github.com/TRTT-VOYAGE/Complete-Python-3-Bootcamp) | `master` | Confirmed |
-| 151 | [spring-boot](https://github.com/TRTT-VOYAGE/spring-boot) | `main` | Confirmed |
-| 152 | [freeCodeCamp](https://github.com/TRTT-VOYAGE/freeCodeCamp) | `main` | Confirmed |
-| 153 | [mall](https://github.com/TRTT-VOYAGE/mall) | `master` | Confirmed |
-| 154 | [avatar-service](https://github.com/TRTT-VOYAGE/avatar-service) | `master` | Confirmed |
-| 155 | [AMAZON](https://github.com/TRTT-VOYAGE/AMAZON) | `main` | Confirmed |
-| 156 | [bengalgram-ai-automation](https://github.com/TRTT-VOYAGE/bengalgram-ai-automation) | `main` | Confirmed |
-| 157 | [superpowers](https://github.com/TRTT-VOYAGE/superpowers) | `main` | Confirmed |
-| 158 | [awesome-cheatsheet](https://github.com/TRTT-VOYAGE/awesome-cheatsheet) | `master` | Confirmed |
-| 159 | [TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT) | `main` | Confirmed |
-| 160 | [plugins](https://github.com/TRTT-VOYAGE/plugins) | `main` | Confirmed |
-| 161 | [last30days-skill](https://github.com/TRTT-VOYAGE/last30days-skill) | `main` | Confirmed |
-| 162 | [app-store-compliance](https://github.com/TRTT-VOYAGE/app-store-compliance) | `main` | Confirmed |
-| 163 | [t3code](https://github.com/TRTT-VOYAGE/t3code) | `main` | Confirmed |
-| 164 | [dio-lab-open-source](https://github.com/TRTT-VOYAGE/dio-lab-open-source) | `main` | Confirmed |
-| 165 | [cpython](https://github.com/TRTT-VOYAGE/cpython) | `main` | Confirmed |
-| 166 | [react](https://github.com/TRTT-VOYAGE/react) | `main` | Confirmed |
-| 167 | [tutorials](https://github.com/TRTT-VOYAGE/tutorials) | `master` | Confirmed |
-| 168 | [abu-taher](https://github.com/TRTT-VOYAGE/abu-taher) | `main` | Confirmed |
-| 169 | [spark](https://github.com/TRTT-VOYAGE/spark) | `master` | Confirmed |
-| 170 | [digraph-degree-distribution](https://github.com/TRTT-VOYAGE/digraph-degree-distribution) | `master` | Confirmed |
-| 171 | [sentiment-classifier-service](https://github.com/TRTT-VOYAGE/sentiment-classifier-service) | `master` | Confirmed |
-| 172 | [qmk_firmware](https://github.com/TRTT-VOYAGE/qmk_firmware) | `master` | Confirmed |
-| 173 | [lecture-reference](https://github.com/TRTT-VOYAGE/lecture-reference) | `master` | Confirmed |
-| 174 | [openclaw](https://github.com/TRTT-VOYAGE/openclaw) | `main` | Confirmed |
-| 175 | [bitcoin](https://github.com/TRTT-VOYAGE/bitcoin) | `master` | Confirmed |
-| 176 | [Ghost-Downloader-3](https://github.com/TRTT-VOYAGE/Ghost-Downloader-3) | `main` | Confirmed |
-| 177 | [practice-c](https://github.com/TRTT-VOYAGE/practice-c) | `master` | Confirmed |
-| 178 | [tensorflow](https://github.com/TRTT-VOYAGE/tensorflow) | `master` | Confirmed |
-| 179 | [ProgrammingAssignment2](https://github.com/TRTT-VOYAGE/ProgrammingAssignment2) | `master` | Confirmed |
-| 180 | [Spoon-Knife](https://github.com/TRTT-VOYAGE/Spoon-Knife) | `main` | Confirmed |
-| 181 | [datasharing](https://github.com/TRTT-VOYAGE/datasharing) | `master` | Confirmed |
-| 182 | [dotfiles](https://github.com/TRTT-VOYAGE/dotfiles) | `master` | Confirmed |
-| 183 | [developer-roadmap](https://github.com/TRTT-VOYAGE/developer-roadmap) | `master` | Confirmed |
-| 184 | [undici](https://github.com/TRTT-VOYAGE/undici) | `main` | Confirmed |
-| 185 | [TRTT-VOYAGE-ASHES-FALL-KING](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ASHES-FALL-KING) | `main` | Confirmed |
-| 186 | [TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT) | `main` | Confirmed |
-| 187 | [docker-nuke](https://github.com/TRTT-VOYAGE/docker-nuke) | `master` | Confirmed |
-| 188 | [ExData_Plotting1](https://github.com/TRTT-VOYAGE/ExData_Plotting1) | `master` | Confirmed |
-| 189 | [casper-gah](https://github.com/TRTT-VOYAGE/casper-gah) | `master` | Confirmed |
-| 190 | [Casper](https://github.com/TRTT-VOYAGE/Casper) | `master` | Confirmed |
-| 191 | [n8n](https://github.com/TRTT-VOYAGE/n8n) | `master` | Confirmed |
-| 192 | [DefinitelyTyped](https://github.com/TRTT-VOYAGE/DefinitelyTyped) | `master` | Confirmed |
-| 193 | [AutoGPT](https://github.com/TRTT-VOYAGE/AutoGPT) | `master` | Confirmed |
-| 194 | [TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE) | `main` | Confirmed |
+| 116 | [git](https://github.com/TRTT-VOYAGE/git) | `master` | Confirmed |
+| 117 | [lubanovic-python](https://github.com/TRTT-VOYAGE/lubanovic-python) | `master` | Confirmed |
+| 118 | [awesome-travel-blogging](https://github.com/TRTT-VOYAGE/awesome-travel-blogging) | `main` | Confirmed |
+| 119 | [IPSender](https://github.com/TRTT-VOYAGE/IPSender) | `master` | Confirmed |
+| 120 | [opencode](https://github.com/TRTT-VOYAGE/opencode) | `dev` | Confirmed |
+| 121 | [claude-mem](https://github.com/TRTT-VOYAGE/claude-mem) | `main` | Confirmed |
+| 122 | [jekyll-now](https://github.com/TRTT-VOYAGE/jekyll-now) | `master` | Confirmed |
+| 123 | [linux](https://github.com/TRTT-VOYAGE/linux) | `master` | Confirmed |
+| 124 | [barebones](https://github.com/TRTT-VOYAGE/barebones) | `master` | Confirmed |
+| 125 | [ECC](https://github.com/TRTT-VOYAGE/ECC) | `main` | Confirmed |
+| 126 | [public-apis](https://github.com/TRTT-VOYAGE/public-apis) | `master` | Confirmed |
+| 127 | [Claude-BugHunter](https://github.com/TRTT-VOYAGE/Claude-BugHunter) | `main` | Confirmed |
+| 128 | [OpenMausBot](https://github.com/TRTT-VOYAGE/OpenMausBot) | `main` | Confirmed |
+| 129 | [css-exercises](https://github.com/TRTT-VOYAGE/css-exercises) | `main` | Confirmed |
+| 130 | [docs](https://github.com/TRTT-VOYAGE/docs) | `main` | Confirmed |
+| 131 | [models](https://github.com/TRTT-VOYAGE/models) | `master` | Confirmed |
+| 132 | [DO180-apps](https://github.com/TRTT-VOYAGE/DO180-apps) | `master` | Confirmed |
+| 133 | [docker-ghost-template](https://github.com/TRTT-VOYAGE/docker-ghost-template) | `master` | Confirmed |
+| 134 | [casper-startup-next-door](https://github.com/TRTT-VOYAGE/casper-startup-next-door) | `master` | Confirmed |
+| 135 | [TRTT-VOYAGE-MUSE-GIFT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-MUSE-GIFT) | `main` | Confirmed |
+| 136 | [deepseek-harness](https://github.com/TRTT-VOYAGE/deepseek-harness) | `master` | Confirmed |
+| 137 | [assembly-and-c](https://github.com/TRTT-VOYAGE/assembly-and-c) | `master` | Confirmed |
+| 138 | [websites](https://github.com/TRTT-VOYAGE/websites) | `master` | Confirmed |
+| 139 | [practice-go](https://github.com/TRTT-VOYAGE/practice-go) | `master` | Confirmed |
+| 140 | [daily_stock_analysis](https://github.com/TRTT-VOYAGE/daily_stock_analysis) | `main` | Confirmed |
+| 141 | [free-programming-books-zh_CN](https://github.com/TRTT-VOYAGE/free-programming-books-zh_CN) | `main` | Confirmed |
+| 142 | [generative-ai-for-beginners](https://github.com/TRTT-VOYAGE/generative-ai-for-beginners) | `main` | Confirmed |
+| 143 | [it-cert-automation-practice](https://github.com/TRTT-VOYAGE/it-cert-automation-practice) | `master` | Confirmed |
+| 144 | [gatherpress](https://github.com/TRTT-VOYAGE/gatherpress) | `develop` | Confirmed |
+| 145 | [impeccable](https://github.com/TRTT-VOYAGE/impeccable) | `main` | Confirmed |
+| 146 | [framework](https://github.com/TRTT-VOYAGE/framework) | `13.x` | Confirmed |
+| 147 | [JavaGuide](https://github.com/TRTT-VOYAGE/JavaGuide) | `main` | Confirmed |
+| 148 | [flutter](https://github.com/TRTT-VOYAGE/flutter) | `master` | Confirmed |
+| 149 | [Complete-Python-3-Bootcamp](https://github.com/TRTT-VOYAGE/Complete-Python-3-Bootcamp) | `master` | Confirmed |
+| 150 | [spring-boot](https://github.com/TRTT-VOYAGE/spring-boot) | `main` | Confirmed |
+| 151 | [freeCodeCamp](https://github.com/TRTT-VOYAGE/freeCodeCamp) | `main` | Confirmed |
+| 152 | [mall](https://github.com/TRTT-VOYAGE/mall) | `master` | Confirmed |
+| 153 | [avatar-service](https://github.com/TRTT-VOYAGE/avatar-service) | `master` | Confirmed |
+| 154 | [AMAZON](https://github.com/TRTT-VOYAGE/AMAZON) | `main` | Confirmed |
+| 155 | [bengalgram-ai-automation](https://github.com/TRTT-VOYAGE/bengalgram-ai-automation) | `main` | Confirmed |
+| 156 | [superpowers](https://github.com/TRTT-VOYAGE/superpowers) | `main` | Confirmed |
+| 157 | [awesome-cheatsheet](https://github.com/TRTT-VOYAGE/awesome-cheatsheet) | `master` | Confirmed |
+| 158 | [TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT) | `main` | Confirmed |
+| 159 | [plugins](https://github.com/TRTT-VOYAGE/plugins) | `main` | Confirmed |
+| 160 | [last30days-skill](https://github.com/TRTT-VOYAGE/last30days-skill) | `main` | Confirmed |
+| 161 | [app-store-compliance](https://github.com/TRTT-VOYAGE/app-store-compliance) | `main` | Confirmed |
+| 162 | [t3code](https://github.com/TRTT-VOYAGE/t3code) | `main` | Confirmed |
+| 163 | [dio-lab-open-source](https://github.com/TRTT-VOYAGE/dio-lab-open-source) | `main` | Confirmed |
+| 164 | [cpython](https://github.com/TRTT-VOYAGE/cpython) | `main` | Confirmed |
+| 165 | [react](https://github.com/TRTT-VOYAGE/react) | `main` | Confirmed |
+| 166 | [tutorials](https://github.com/TRTT-VOYAGE/tutorials) | `master` | Confirmed |
+| 167 | [abu-taher](https://github.com/TRTT-VOYAGE/abu-taher) | `main` | Confirmed |
+| 168 | [spark](https://github.com/TRTT-VOYAGE/spark) | `master` | Confirmed |
+| 169 | [digraph-degree-distribution](https://github.com/TRTT-VOYAGE/digraph-degree-distribution) | `master` | Confirmed |
+| 170 | [sentiment-classifier-service](https://github.com/TRTT-VOYAGE/sentiment-classifier-service) | `master` | Confirmed |
+| 171 | [qmk_firmware](https://github.com/TRTT-VOYAGE/qmk_firmware) | `master` | Confirmed |
+| 172 | [lecture-reference](https://github.com/TRTT-VOYAGE/lecture-reference) | `master` | Confirmed |
+| 173 | [openclaw](https://github.com/TRTT-VOYAGE/openclaw) | `main` | Confirmed |
+| 174 | [bitcoin](https://github.com/TRTT-VOYAGE/bitcoin) | `master` | Confirmed |
+| 175 | [Ghost-Downloader-3](https://github.com/TRTT-VOYAGE/Ghost-Downloader-3) | `main` | Confirmed |
+| 176 | [practice-c](https://github.com/TRTT-VOYAGE/practice-c) | `master` | Confirmed |
+| 177 | [tensorflow](https://github.com/TRTT-VOYAGE/tensorflow) | `master` | Confirmed |
+| 178 | [ProgrammingAssignment2](https://github.com/TRTT-VOYAGE/ProgrammingAssignment2) | `master` | Confirmed |
+| 179 | [datasharing](https://github.com/TRTT-VOYAGE/datasharing) | `master` | Confirmed |
+| 180 | [dotfiles](https://github.com/TRTT-VOYAGE/dotfiles) | `master` | Confirmed |
+| 181 | [developer-roadmap](https://github.com/TRTT-VOYAGE/developer-roadmap) | `master` | Confirmed |
+| 182 | [undici](https://github.com/TRTT-VOYAGE/undici) | `main` | Confirmed |
+| 183 | [TRTT-VOYAGE-ASHES-FALL-KING](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ASHES-FALL-KING) | `main` | Confirmed |
+| 184 | [TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT) | `main` | Confirmed |
+| 185 | [docker-nuke](https://github.com/TRTT-VOYAGE/docker-nuke) | `master` | Confirmed |
+| 186 | [ExData_Plotting1](https://github.com/TRTT-VOYAGE/ExData_Plotting1) | `master` | Confirmed |
+| 187 | [casper-gah](https://github.com/TRTT-VOYAGE/casper-gah) | `master` | Confirmed |
+| 188 | [Casper](https://github.com/TRTT-VOYAGE/Casper) | `master` | Confirmed |
+| 189 | [n8n](https://github.com/TRTT-VOYAGE/n8n) | `master` | Confirmed |
+| 190 | [DefinitelyTyped](https://github.com/TRTT-VOYAGE/DefinitelyTyped) | `master` | Confirmed |
+| 191 | [AutoGPT](https://github.com/TRTT-VOYAGE/AutoGPT) | `master` | Confirmed |
+| 192 | [TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE) | `main` | Confirmed |
 
 ## Audit status
 
-- Fork search inventory: **PASS — 194 results**.
-- Push permission snapshot: **PASS — 194/194 returned `push: true`**.
+- Current repository search inventory: **PASS — 192 unique results**.
+- Fork-only subset: **PASS — 172 unique results** from the separate `fork:only` query.
+- Results not included by the fork-only query: **20**; do not assume these are forks.
+- Push permission snapshot: **PASS — 192/192 results returned `push: true`** at inventory time.
 - README existence/content per repository: **NOT TESTED**.
 - Upstream parent, licence, security, and project-purpose review: **NOT TESTED**.
-- Cross-repository automation: **NOT TESTED**.
+- Cross-repository automation and live integration tests: **NOT TESTED**.
+- Coverage limitation: GitHub search is a snapshot, not proof of exhaustive coverage across every owner affiliation, organization, branch, archive, or hidden repository.
