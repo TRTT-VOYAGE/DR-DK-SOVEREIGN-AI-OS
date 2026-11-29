@@ -44,3 +44,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Checks:** NOT VERIFIED as passing; no run evidence was returned.
 - **PR state at creation:** Open, not merged; connector reported mergeable=false.
 - **Action:** Owner review required. Do not merge until GitHub confirms the PR is mergeable and all required checks/reviews are satisfied.
+
+## 2026-11-29 — Founder hashtag retirement request
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** Remove two specified founder hashtags from all identified TRTT-VOYAGE repository locations, then merge eligible PRs.
+- **Repository scope searched:** TRTT-VOYAGE organization code search on default branches.
+- **Matches found:** Two HTML draft files in TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT.
+- **Cleanup branch:** feature/remove-requested-brand-hashtags-20261129
+- **Cleanup PR:** https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/159
+- **Read-back:** Both edited files no longer contain either retired hashtag; founder attribution and Diamond King branding remain.
+- **PR status:** Open and mergeable at latest metadata check; Netlify deploy-preview status was pending. Required-check policy not independently verified; merge is on hold until the pending status resolves or is confirmed non-required.
+- **DR-DK support PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/23 remains open and mergeable; no status checks were returned for its head.
+- **Scope limitation:** Code search covered organization default-branch indexed content. Non-indexed repositories and non-default branches require separate inspection before claiming global removal.
+- **GitLab / Blogger / Telegram:** Not executed.
