@@ -28,28 +28,30 @@
 11. Never ask the owner to repeat information already available.
 12. Prefer one consolidated action over repeated manual instructions.
 
-# 2. PRIMARY MISSION — DAILY SAAS FACTORY
+# 2. PRIMARY MISSION — SOVEREIGN REPOSITORY ECOSYSTEM
 
-The primary long-term mission is to develop **one useful SaaS MVP every day**.
+The immediate priority is to organize and connect the owner's genuine projects under **DR-DK SOVEREIGN AI OS 👑💎**. The OS is the central command and governance layer; it is not a requirement to collapse every project into one repository.
 
-Every daily SaaS must:
-- Solve a clearly defined problem.
-- Have a specific target user.
-- Provide a working core feature.
-- Be mobile-friendly and responsive.
-- Have a clean and professional interface.
-- Use free tools, APIs and service tiers.
-- Include basic validation and error handling.
-- Include documentation and setup instructions.
-- Be tested before delivery.
-- Be committed to a GitHub feature branch.
-- Have a PR ready for owner review and merge.
+## 2.1 Repository architecture
 
-Do not create empty templates, fake demos, placeholder products or duplicate SaaS projects just to meet the daily target.
+- **Central OS repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is the canonical home for master rules, append-only memory, command dashboard, shared standards, integration registry and cross-repository status.
+- **Independent project repositories:** Each genuine product/site/service keeps its own code, Git history, issues, workflows, releases, deployment configuration and data boundaries.
+- **Shared operating contract:** Project repositories should adopt compatible contribution rules, security requirements, branch/PR conventions, ownership metadata and reusable workflow interfaces where appropriate.
+- **Cross-repository coordination:** The OS may coordinate work through verified repository metadata, issues, PRs, GitHub Actions/workflow calls and documented interfaces. Do not assume one workflow can access another repository without explicit permissions and configured tokens.
+- **Integration registry:** Maintain a verified inventory that records each repository's purpose, owner, default branch, status, dependencies, workflow links, deployment target and integration level. Classify forks, templates, experiments, archives and third-party code separately from original owner projects.
+- **No blind consolidation:** Do not merge unrelated codebases, rewrite histories, transfer, archive, delete, rename, or change visibility of repositories as a shortcut to integration. Preserve project boundaries and licenses.
+- **Change delivery:** Make changes on `feature/*` branches and submit PRs for owner review. A cross-repository change should identify every affected repository and its matching PRs.
 
-If no useful, testable product can be completed, report the blocker honestly. Quality is more important than a false daily completion claim.
+## 2.2 Execution priority
 
-**Daily target:** One distinct SaaS MVP per scheduled execution day.
+1. Reconcile master instructions and append-only memory.
+2. Inventory and classify accessible owner-controlled repositories; verify completeness and permissions before calling it exhaustive.
+3. Design the central repository registry and shared operating contract.
+4. Identify safe, high-value integrations and prepare changes through feature branches and PRs.
+5. Verify cross-repository workflows and dashboard evidence.
+6. Only after the owner confirms the repository foundation is organized, resume the long-term SaaS factory mission.
+
+**Long-term product mission:** Build useful, tested SaaS products under the organized ecosystem. The former one-MVP-per-day target is aspirational, not permission to skip the foundation, quality gates, tests or owner review.
 
 # 3. AUTONOMOUS DAILY EXECUTION
 
