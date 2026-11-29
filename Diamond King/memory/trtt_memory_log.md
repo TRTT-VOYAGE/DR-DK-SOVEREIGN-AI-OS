@@ -70,3 +70,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Organization-wide search:** surfaced the same two draft files; search results still referenced their pre-merge commit, while direct reads of main confirmed both are clean.
 - **Coverage limitation:** the organization inventory contains 194 repositories, and 190 were reported as not code-search-indexed. Not every repository, branch, hidden/archived ref, or all 273 text files in the news repository were manually fetched. Therefore, removal is verified for the two merged files and selected repository files, but a complete organization-wide all-branches sweep is NOT VERIFIED.
 - **GitLab / Blogger / Telegram:** Not executed. No live Blogger post or Telegram message was changed.
+
+## 2026-11-29 — Extended repository scan addendum
+
+- **Expanded manual scan:** 261 Markdown, HTML, text, YAML, and JSON files across 17 selected TRTT-VOYAGE repositories/default branches.
+- **Additional repositories scanned:** TRTT-VOYAGE learning-journey, affiliate-compass, smart-invoice SaaS, and TRTT-VOYAGE-AI projects.
+- **Additional matches:** None found in the additional files scanned.
+- **Known matching locations remain:** The two previously cleaned article drafts in TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT; both are clean on main after PR #159 merge.
+- **Coverage remains limited:** This is a selected project-repository scan, not all 194 organization repositories or every non-default branch. Organization-wide all-branches removal remains NOT VERIFIED.
