@@ -50,3 +50,14 @@ The three named TRTT modules DR-DK-DIAMOND-BRAIN, DR-DK-CRYSTAL, and DR-DK-NEURA
 
 ### Safety and verification
 The gateway binds to 127.0.0.1 only. No secrets, remote repository writes, cross-repository dispatch, publishing, Telegram send, or production deployment are implemented. The files are a source scaffold; CI, browser runtime, Android physical testing, GitHub Pages deployment, and actual Ollama inference remain NOT TESTED.
+
+
+## Project identity — DR–DK SOVEREIGN AI OS
+
+**TRTT VOYAGE 🚢 · Diamond King 👑 | Abu Taher**  
+**DR–DK SOVEREIGN AI OS 👑💎**  
+**“We are not a user. We are the OS!”**
+
+This is our north-star identity: one governed AI control plane coordinating specialized engines and independent project repositories. It is an architectural ambition, not a claim of fully autonomous runtime. Human authority, repository boundaries, security gates and evidence-based verification remain in force.
+
+See [Identity and Operating Principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md).
