@@ -151,3 +151,27 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **GitHub changes:** Feature branch only; PR to be created after read-back verification. No merge, transfer, archive, deletion, default-branch README edit, production deployment, GitLab backup, Blogger draft, or Telegram publication performed.
 - **Verification:** Pending post-write read-back and PR metadata/check review.
 - **Status:** IN PROGRESS — owner review required.
+
+
+## 2026-11-30 — First-party TRTT sovereign core policy
+
+- **Trigger:** Owner clarified that the identity and operating principle should apply only to our own repositories; third-party work must remain untouched and may be used only as idea/inspiration, with independent implementation.
+- **Decision:** Apply the core identity, owner-agent-OS governance, independent-use-only external ideas rule, upstream preservation, feature-branch/PR workflow, and short public-news signature rule only to the initial non-fork repository set.
+- **Canonical identity:** 🦅🔥 #TRTT VOYAGE 🔥🦅; RISE FROM ASHES | Founder; DR-DK SOVEREIGN AI OS 👑💎; We are not a user. We are the OS!; TRTT VOYAGE 🚢; Diamond King 👑 | Abu Taher.
+- **Repository-only governance hashtags:** #Automated_GitOps_&_AI-Driven_Workflow and #Headless_AI-Powered_Content_Pipeline. Do not include them in public news signatures.
+- **Inventory:** 21 non-fork search results (20 under TRTT-VOYAGE and 1 under Trttvoyage). This is a search snapshot, not proof every result is a project intended for active development.
+- **Changes:** Added .github/TRTT-SOVEREIGN-CORE.md on feature branches for 20 repositories; created 20 PRs. One organization-member repository was blocked by GitHub integration 403 when creating its branch.
+- **Verification:** New policy files were fetched back from their feature branches; identity and news-signature rules matched. All 20 PRs were created open and unmerged. Central master prompt update succeeded; dashboard update pending.
+- **Preservation:** No third-party fork, upstream repository, README, source code, default branch, production deployment, or public publishing was changed.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** PRs awaiting owner review; 20 repository changes are proposed, not merged.
+
+
+### Verification addendum — 2026-11-30
+
+- Central master operating prompt read back: PASS; canonical identity, both repository-only hashtags, external-project boundary, and public-news signature rule are present.
+- TRTT MAGIC dashboard read back: PASS; sovereign core panel and first-party-only scope are present.
+- Append-only memory log read back: PASS; this entry is present and prior history remains intact.
+- Central PR #31 includes the policy file, master prompt, memory log, and dashboard. GitHub reports open, unmerged, and mergeable at the latest metadata check.
+- All 20 first-party repository PRs remain proposals awaiting owner review; no PR was merged.
+- One additional organization-member non-fork repository remains BLOCKED because GitHub returned 403 when creating its feature branch.
