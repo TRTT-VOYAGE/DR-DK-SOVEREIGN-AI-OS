@@ -58,3 +58,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **DR-DK support PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/23 remains open and mergeable; no status checks were returned for its head.
 - **Scope limitation:** Code search covered organization default-branch indexed content. Non-indexed repositories and non-default branches require separate inspection before claiming global removal.
 - **GitLab / Blogger / Telegram:** Not executed.
+
+## 2026-11-29 — Cleanup and merge completion
+
+- **Founder hashtag cleanup PR:** https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/159
+- **Cleanup result:** MERGED; merge commit 362c76dd0afdf970094468b917b5f45c6735aec8.
+- **Verified default-branch files:** blog/drafts/2026-11-29-github-agentic-workflows.html and blog/drafts/2026-11-29-github-agentic-workflows-trtt-guide.html. Both retired tags absent after merge.
+- **DR-DK operating files PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/23
+- **Operating files result:** MERGED; merge commit 846359a625853d50d0d25d9b4f5765f8b0feeb28.
+- **Manual scan:** 204 text files across 13 selected TRTT-VOYAGE repositories/default branches; no further matches found in those scanned files.
+- **Organization-wide search:** surfaced the same two draft files; search results still referenced their pre-merge commit, while direct reads of main confirmed both are clean.
+- **Coverage limitation:** the organization inventory contains 194 repositories, and 190 were reported as not code-search-indexed. Not every repository, branch, hidden/archived ref, or all 273 text files in the news repository were manually fetched. Therefore, removal is verified for the two merged files and selected repository files, but a complete organization-wide all-branches sweep is NOT VERIFIED.
+- **GitLab / Blogger / Telegram:** Not executed. No live Blogger post or Telegram message was changed.
