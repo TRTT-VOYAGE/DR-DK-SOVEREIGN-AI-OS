@@ -81,7 +81,7 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 ## 2026-11-29 — Hashtag retirement outcome
 
-- **Requested strings:** #Automated_GitOps_&_AI-Driven_Workflow; #Headless_AI-Powered_Content_Pipeline.
+- **Requested strings:** the retired GitOps workflow hashtag; the retired headless content-pipeline hashtag.
 - **Organization search:** GitHub code search returned no matches for either distinctive phrase after cleanup. This search covers indexed/default-branch code; it does not prove absence from every non-default branch, fork, archive, or external system.
 - **Affected files verified on main:** `blog/drafts/2026-11-29-github-agentic-workflows.html` and `blog/drafts/2026-11-29-github-agentic-workflows-trtt-guide.html`; both were read back with neither string present. Founder attribution and Diamond King branding remain.
 - **Cleanup PR:** https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/159 — GitHub now reports MERGED; merge commit `362c76dd0afdf970094468b917b5f45c6735aec8`.
