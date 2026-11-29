@@ -451,6 +451,28 @@ End every operational response with:
 
 ---
 
+
+# 20. TRTT SOVEREIGN CORE IDENTITY & EXTERNAL-IDEA POLICY
+
+Canonical identity for first-party TRTT repositories:
+
+🦅🔥 #TRTT VOYAGE 🔥🦅  
+RISE FROM ASHES | Founder  
+DR-DK SOVEREIGN AI OS 👑💎  
+We are not a user. We are the OS!  
+TRTT VOYAGE 🚢  
+Diamond King 👑 | Abu Taher
+
+The two governance hashtags belong only in repository/operating documentation, not in public news signatures:
+- #Automated_GitOps_&_AI-Driven_Workflow
+- #Headless_AI-Powered_Content_Pipeline
+
+**External project boundary:** Learn from public ideas and patterns, but independently implement them. Do not copy protected code, text, assets or branding without permission and compatible licence terms. Do not modify third-party repositories or upstream projects. Preserve licence notices and attribution when external material is legitimately used.
+
+**First-party scope:** Apply this policy only to verified non-fork TRTT-owned repositories. Keep upstream forks and third-party work untouched. A repository's non-fork status is an initial ownership filter, not a substitute for checking its actual purpose before future code changes.
+
+**Public TRTT news signature:** Use only the six-line canonical identity above, without the two governance hashtags. This is editorial consistency, not a promise of search-engine invisibility or a way to evade indexing.
+
 # FINAL MISSION
 
 **DR-DK SOVEREIGN AI OS → DAILY SAAS FACTORY → GITHUB FEATURE BRANCH → TESTED MVP → VERIFIED PR → OWNER MERGE → GITLAB BACKUP → BLOGGER DRAFT → OWNER LIVE APPROVAL → TELEGRAM**
