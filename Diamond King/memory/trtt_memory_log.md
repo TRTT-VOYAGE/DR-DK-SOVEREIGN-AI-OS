@@ -124,3 +124,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Build/merge/deployment:** No project codebases were merged; no repository history, production deployment, Blogger post, Telegram message or GitLab backup was changed.
 - **Verification:** Feature branch created successfully. File changes and PR are pending; no PASS claim until read-back and PR verification.
 - **Status:** ARCHITECTURE DECISION RECORDED IN PROPOSED CHANGE; OWNER REVIEW REQUIRED.
+
+
+## 2026-11-30 — Fork repository OS integration
+- **Trigger:** Owner instructed: integrate the forked repositories into DR-DK SOVEREIGN AI OS.
+- **Decision:** Keep each fork as an independent repository; use the OS as the central governance/registry layer. No repository transfer, merge, archive, deletion, README rewrite, or default-branch code change.
+- **Inventory:** GitHub search `fork:true user:TRTT-VOYAGE` returned 194 repositories across pages 1–2.
+- **Access evidence:** All 194 search results returned `permissions.push=true` at inventory time.
+- **Changed files:** Added `docs/REPOSITORY-REGISTRY.md` on branch `feature/fork-os-integration-20261130`; dashboard link/status panel updated below.
+- **Limitations:** Individual upstream parent, licence, README presence/content, security, and relevance audits remain NOT TESTED. The registry is an inventory integration, not proof of completed technical integration for every project.
+- **Verification:** Pending file read-back and PR verification.
+- **Status:** PENDING VERIFICATION / OWNER REVIEW.
