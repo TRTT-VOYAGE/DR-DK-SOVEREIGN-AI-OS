@@ -61,3 +61,12 @@ The gateway binds to 127.0.0.1 only. No secrets, remote repository writes, cross
 This is our north-star identity: one governed AI control plane coordinating specialized engines and independent project repositories. It is an architectural ambition, not a claim of fully autonomous runtime. Human authority, repository boundaries, security gates and evidence-based verification remain in force.
 
 See [Identity and Operating Principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md).
+
+
+## DR-DK Project Spawner
+
+The first governed spawned product is a local-first project starter generator. It creates a project brief, a safe-default capability contract and an acceptance checklist without network calls, accounts, API keys or external dependencies. It does not create repositories, enroll engines or deploy products.
+
+- [Open Project Spawner MVP](apps/project-spawner/index.html)
+- [Project Spawner MVP specification](docs/PROJECT-SPAWNER-MVP.md)
+- [Project capability contract schema](schemas/project-capability-contract.schema.json)
