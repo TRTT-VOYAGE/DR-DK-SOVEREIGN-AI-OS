@@ -332,3 +332,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **PR #37 note:** Its live metadata head is `b7d7b9793ffe7eccc88f19257404b9c962189aff`, while the PR description still references an older head `948c1e2d0fb8a123042521b27460fe2fa243d190`. Treat the PR description's head reference as stale; do not silently present it as current. No PR #37 edits were made.
 - **Read-back:** Both append-only memory files were fetched from the new branch after the first write and the appended audit entries matched exactly. This follow-up records the PR link and self-referential evidence.
 - **No merge performed.** Owner's explicit per-PR merge instruction remains required.
+
+
+### Audited repository scope document added — 2026-11-30
+
+- **Owner instruction:** Add the owner's explicit repository-scope and provenance statement: TRTT Voyage is the original brand/project; `abu-taher` is the personal profile/portfolio; third-party repositories must be identified as forks/adaptations or experiments where applicable; no claims of a finished commercial OS, model-weight training, or 10+ years of enterprise SEO results.
+- **Documentation:** Added `docs/AUDITED-REPOSITORY-SCOPE.md` and linked it from the central OS README.
+- **Truth correction:** PR #37 is OPEN and unmerged. Latest inspected head was `b7d7b9793ffe7eccc88f19257404b9c962189aff`; recorded latest-head run #21 (`46387613753`) showed Android JNI emulator and macOS CMake/CTest/benchmark jobs SUCCESS. Physical Android testing remains NOT TESTED; branch protection / required-review rules remain NOT VERIFIED. Do not describe CI as pending based on this audit snapshot.
+- **Decision:** Keep PR #37 separate; no merge or PR #37 modification performed. Owner-specific explicit merge instruction remains required.
+- **Brand and workstreams:** Recorded the requested TRTT Voyage / Rise From Ashes / DR-DK identity and the two automation/content-pipeline workstream hashtags in repository documentation.
+- **Branch:** `feature/trtt-github-housekeeping-audit-memory-20261130`; documentation is being added to existing open PR #38 rather than creating a duplicate PR.
+- **Verification:** New document and README link are to be fetched back from this branch before reporting PASS.
+- **No GitLab backup, Blogger draft, Telegram publication, production deployment, or repository deletion performed.
