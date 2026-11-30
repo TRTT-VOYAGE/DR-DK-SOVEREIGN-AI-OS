@@ -429,3 +429,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Merge authority: owner authorizes Diamond King to merge when necessary only after exact diff, fresh head SHA, mergeability, reviews and required checks are verified; never bypass GitHub protections.
 - Branch: feature/trtt-owner-only-trigger-console-20261130. This task is being prepared for PR; no default-branch changes, external repository writes, merges, deployments, publishing, or secret access performed.
 - Trigger workflow execution and Agent Bridge: NOT TESTED / NOT VERIFIED.
+
+
+### Owner-only scope and trigger correction — 2026-11-30
+- **Owner correction:** Work only on repositories owned or controlled by TRTT-VOYAGE. Do not audit, clone, modify, dispatch to, or open issues/PRs in repositories owned by other people or organizations. Do not inspect upstream sources. Bring in a minimum external dependency only when necessary for one task, after explaining the reason and receiving owner approval.
+- **Execution rule:** One trigger = one task. No unrelated work is bundled into a trigger.
+- **PR #41:** Rechecked after owner merge. State CLOSED / MERGED; merge commit `6ca8ead5b9efabe85563fca586d902773989cf4e`; default branch main head read back as the same merge commit.
+- **Trigger console:** Added `.github/workflows/trtt-sovereign-trigger.yml`, `docs/TRTT-OWNER-ONLY-TRIGGER-OPERATING-MODE.md`, README links and a live Actions status panel in `Diamond King/trttmagic.html`.
+- **Actual trigger behavior:** The GitHub Actions workflow accepts one command, enforces the TRTT-VOYAGE owner namespace, reads PR metadata for VERIFY_PR / MERGE_RETRY, and creates a durable issue in this Sovereign OS repository. It does not write to other repositories or merge.
+- **Critical limitation:** GitHub Actions does not wake ChatGPT. Agent Bridge is NOT VERIFIED / BLOCKED pending a separately authorized and tested integration. Do not report AI execution as live.
+- **Merge authority update:** Abu Taher authorizes Diamond King to merge when necessary after exact diff, fresh head SHA, mergeability, reviews, required checks and GitHub branch protections are verified. No bypass.
+- **Retry guidance:** If required checks are pending, wait 5 minutes and re-trigger. If GitHub blocks due to review, branch protection or permission, report the specific blocker; waiting alone will not fix it.
+- **Branch:** `feature/trtt-owner-only-trigger-console-20261130`. PR creation and all changed-file read-backs are pending. Trigger workflow execution NOT TESTED; no main-branch change, external repository write, deployment, publishing or secret access performed.
