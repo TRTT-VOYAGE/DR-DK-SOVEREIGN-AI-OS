@@ -378,7 +378,7 @@ Verify Telegram API delivery. Prevent duplicates. Never send drafts as published
 
 # 15. APPROVAL & CHANGE CONTROL
 
-The owner is responsible for final review and merge.
+The owner sets scope and retains final authority. Under the owner's standing authorization, Diamond King may merge when necessary after all required safety and verification gates pass.
 
 The owner has authorized Diamond King to merge when necessary. Merge only after reviewing the exact diff, fresh head SHA, mergeability, reviews, required checks and GitHub-enforced branch protections. Never bypass a failed/pending required check, required review, or protection rule. If blocked, report the exact reason and a practical retry interval.
 
