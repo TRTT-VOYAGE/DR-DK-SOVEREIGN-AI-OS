@@ -420,3 +420,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Memory read-back:** Both `Diamond King/memory/trtt_memory_log.md` and `Diamond King/trttmagic.html` were read back from this branch; the new GitHub organization entry is present in both.
 - **Pull request:** Created PR #41 — https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/41 — branch `feature/github-repository-map-foundation-20261130`, base `main`; 3 files changed, 109 additions, 0 deletions. Latest fetch: OPEN, unmerged, mergeable=true; no review submissions or review threads returned; no PR-triggered workflow runs returned. Branch protection remains NOT VERIFIED.
 - **Final status:** Documentation and memory changes PASS read-back verification. Full inventory reconciliation, per-repository audit, CI requirements, branch protection, and cleanup remain NOT TESTED / NOT VERIFIED. Owner review/merge required.
+
+
+## 2026-11-30 — Owner-only trigger console
+- Owner decision: restrict all active work to TRTT-VOYAGE-owned repositories; do not audit or operate on third-party-owned repositories. External dependencies may be brought in only when required for one approved task.
+- One trigger = one task. Added the owner-only trigger operating specification and a GitHub Actions manual trigger workflow that creates a durable queue issue and reads PR evidence.
+- Explicit limitation: GitHub Actions does not wake ChatGPT. Agent Bridge remains NOT VERIFIED until separately configured and tested.
+- Merge authority: owner authorizes Diamond King to merge when necessary only after exact diff, fresh head SHA, mergeability, reviews and required checks are verified; never bypass GitHub protections.
+- Branch: feature/trtt-owner-only-trigger-console-20261130. This task is being prepared for PR; no default-branch changes, external repository writes, merges, deployments, publishing, or secret access performed.
+- Trigger workflow execution and Agent Bridge: NOT TESTED / NOT VERIFIED.
