@@ -335,3 +335,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** This is a CI infrastructure correction based on the exact runner log and Android emulator command-line requirements. A fresh completed CI run must verify whether KVM or TCG can boot this emulator and complete instrumentation. No Android PASS claimed. Physical Android device testing remains NOT TESTED.
 - **Scope:** Android CI workflow and append-only memory only. No Brain runtime, JNI source, main branch, secrets, or production deployment changed.
 - **Sources reviewed:** Android Emulator command-line acceleration documentation; ReactiveCircus android-emulator-runner action README and source; GitHub Actions runner log.
+
+
+### Reliability-first engineering principle and PR #37 verification — 2026-11-30
+
+- **Owner principle:** Prefer dependable, durable, maintainable, well-tested engineering over headline speed or novelty. The owner's analogy is "আমার Tesla লাগবো না, আমার Tata লাগবো! স্পিড কম হউক, কিন্তু মাল ১ নাম্বার হউক, আজীবন চলবো!" Apply this as a quality principle: reliability, safety, serviceability, compatibility, and long-term maintainability before raw performance. Do not claim speed gains without benchmark evidence.
+- **PR #37 verification evidence:** Workflow run `46374256136` (run #13) is associated with PR head `b92aa4de4f220cdb45c515302e73a87999a37a1c`. Both jobs completed with conclusion `success`: Android JNI instrumented emulator test and macOS CMake/CTest/benchmark.
+- **Android log:** `Starting 3 tests on emulator-5554 - 15`; `Finished 3 tests on emulator-5554 - 15`; Gradle reported `BUILD SUCCESSFUL in 2m 40s`.
+- **macOS log:** native core and test targets built; CTest reported `100% tests passed out of 1`. Benchmark: C via ctypes median `2,131,186.61 ops/s`; Python fallback median `4,204,672.21 ops/s`; ratio `0.507x`. This narrow UTF-8 validation benchmark shows the C/ctypes path is slower for this workload; it does not measure model inference or full Brain latency.
+- **Status boundary:** GitHub-hosted Android virtual emulator test PASS; physical Android device test remains NOT TESTED. PR #37 remains open, unmerged, and owner review/merge is required.
+- **Evidence URL:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46374256136
