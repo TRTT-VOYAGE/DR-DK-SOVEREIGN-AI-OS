@@ -206,3 +206,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Third-party boundary:** No changes to the Ollama fork, upstream Ollama, or other external repositories.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Status:** C runtime source and Python integration implemented on a feature branch; PR and remote read-back verification pending.
+
+## 2026-11-30 — C native CI test-fixture correction
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/33
+- **Observed CI result:** The C build, C sanitizer test, Python compilation, and JSX validation passed. The Python unit-test job and the central router workflow failed because the new NUL-boundary regression test contained a double-escaped literal, so it did not send an actual NUL character to the adapter.
+- **Correction:** Updated tests/test_diamond_brain.py to use a real Python NUL escape in the test string. The production validator was not the cause of the failure.
+- **Next verification:** Wait for the new pull-request workflow runs and inspect their job results before reporting CI PASS.
+- **Status:** Test fixture corrected on the feature branch; CI rerun pending.
