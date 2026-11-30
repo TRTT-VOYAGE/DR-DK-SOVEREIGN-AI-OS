@@ -225,3 +225,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Owner gate:** Do not merge automatically; owner review and merge remain required.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Status:** C native implementation and PR-triggered CI verified PASS; Android/mobile and live Ollama inference remain NOT TESTED.
+
+## 2026-11-30 — Shared C native core platform build expansion
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** Owner approved adding the shared C Native Core across all applicable first-party software/runtime locations.
+- **Repository audit:** The accessible TRTT-VOYAGE owner listing returned 100 repositories at offset 0 and zero at offset 100. The set includes upstream-derived forks, third-party projects, learning repositories, static sites and non-runtime projects; repository access/push permission alone is not evidence that a repository is first-party or a suitable native runtime.
+- **Scope decision:** The confirmed DR-DK Brain runtime in this central OS repository is the only inspected repository in this pass with an actual C native runtime integration. The standalone TRTT MAGIC HTML dashboard, Travelpayout static directory, Affiliate Compass repository (README-only at inspection), family project, blog/news, diary and gift/static projects were not given arbitrary C code. The upstream-derived Ollama fork and third-party repositories remain untouched.
+- **Existing foundation:** C native runtime PR #33 is already merged on main (merge commit `8ef443191959c1e6e5bf225bc774eec03883acf2`); architecture PR #32 is also merged (merge commit `e723933a731e6a1ea509c4216dbf8ef3f6853f26`).
+- **New branch:** `feature/drdk-native-platform-matrix-20261130`.
+- **Changes proposed:** Add Windows/Linux CMake build-and-test matrix; add Android NDK arm64-v8a cross-build; document shared-source/platform build strategy and Android integration boundary.
+- **Files:** `.github/workflows/native-core-platform-ci.yml`; `core/native/android/README.md`; `docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md`; this append-only memory log.
+- **Important limitation:** Android NDK cross-compilation is not the same as JNI integration or an Android app. No APK, JNI bridge, emulator/device test, or mobile process-isolation change is claimed. Actual app package/class was not identified in this repository.
+- **Third-party boundary:** No fork, upstream, or unrelated repository was modified. No existing source history or README in unrelated projects was changed.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Verification:** Pending file writes, read-back, PR creation and CI runs.
+- **Status:** Platform build expansion proposed on a feature branch; owner review required.
