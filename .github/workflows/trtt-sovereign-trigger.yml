@@ -79,7 +79,7 @@ jobs:
 
             let prEvidence = "Not requested.";
             if (command === "VERIFY_PR" || command === "MERGE_RETRY") {
-              if (!/^\\d+$/.test(rawPr) || Number(rawPr) < 1) {
+              if (!/^\d+$/.test(rawPr) || Number(rawPr) < 1) {
                 core.setFailed("A valid PR number is required for this command.");
                 return;
               }
@@ -104,7 +104,7 @@ jobs:
                 `Reviews returned: ${reviews.data.length}`,
                 `Checks: ${conclusions.length ? conclusions.join("; ") : "No check runs returned"}`,
                 "Branch protection and required-review rules are enforced by GitHub at merge time; this workflow does not bypass them."
-              ].join("\\n");
+              ].join("\n");
             }
 
             const stamp = new Date().toISOString().slice(0, 10);
@@ -129,7 +129,7 @@ jobs:
               "- It does not modify another repository, create branches/commits/PRs, merge, deploy, publish, or access secrets.",
               "- A GitHub Actions run does not automatically wake ChatGPT. Agent Bridge status remains NOT VERIFIED until a separately authorized bridge is configured and tested.",
               "- Diamond King must inspect this record, execute one task only, and append evidence to the GitHub memory log."
-            ].join("\\n");
+            ].join("\n");
 
             const issue = await github.rest.issues.create({
               owner, repo, title, body
