@@ -8,6 +8,9 @@
 
 ## 1. Objective
 
+**Owner-only scope lock (2026-11-30):** This architecture coordinates only repositories owned or controlled by `TRTT-VOYAGE`. Repositories belonging to other people or organizations are out of scope. Upstream projects are not audit targets or execution targets; a minimum external dependency may be considered only when required by one explicitly scoped task and approved by Abu Taher. TRTT-owned forks/adaptations are not automatically enrolled or modified.
+
+
 Make the DR–DK SOVEREIGN AI OS the central control plane for coordinating TRTT projects while every project repository retains its own source of truth, maintainers, history, tests, and deployment boundaries.
 
 This is a governed federation, not a monorepo migration. Repositories are connected through metadata, task contracts, scoped GitHub Actions dispatch, pull requests, verification, audit records, and approved integrations.
