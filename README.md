@@ -4,7 +4,17 @@
 
 ## Sovereign Operating System
 
-This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates independently maintained project repositories through reviewed registry entries, capability contracts, dry-run routing, PR-first changes and evidence-based verification. Repository discovery does not grant execution permission.
+🦅🔥 **#TRTT VOYAGE 🔥🦅**  
+**RISE FROM ASHES | Founder**  
+**DR-DK SOVEREIGN AI OS 👑💎**  
+**We are not a user. We are the OS!**  
+**TRTT VOYAGE 🚢**  
+**Diamond King 👑 | Abu Taher**  
+`#Automated_GitOps_&_AI-Driven_Workflow`  
+`#Headless_AI-Powered_Content_Pipeline`
+
+
+This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
 
 - [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
 - [Autonomous Product Factory Architecture](docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md)
@@ -16,6 +26,8 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [Audited Repository Scope — TRTT Voyage / DR-DK](docs/AUDITED-REPOSITORY-SCOPE.md)
 - [👑💎 TRTT MAGIC COMMAND CENTER — Diamond Version](Diamond%20King/trttmagic.html)
 - [Manual Repository Inventory Trigger](.github/workflows/diamond-repository-inventory.yml)
+- [👑💎 TRTT Sovereign Trigger Console](.github/workflows/trtt-sovereign-trigger.yml)
+- [Owner-Only Trigger Operating Mode](docs/TRTT-OWNER-ONLY-TRIGGER-OPERATING-MODE.md)
 
 **Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
 

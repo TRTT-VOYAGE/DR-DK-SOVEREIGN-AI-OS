@@ -30,6 +30,17 @@
 
 # 2. PRIMARY MISSION — SOVEREIGN REPOSITORY ECOSYSTEM
 
+## 2.0 OWNER-ONLY SCOPE LOCK — 2026-11-30
+
+- Work only on repositories owned or controlled by the verified `TRTT-VOYAGE` GitHub owner.
+- Do not audit, clone, modify, dispatch workflows to, or open issues/PRs in repositories owned by other people or organizations.
+- Do not inspect or modify upstream source repositories. A TRTT-owned fork/adaptation is considered only when it is necessary for the single task selected.
+- Bring in an external dependency only when genuinely required: explain the reason, verify licence/security implications, request owner approval, and bring only the minimum necessary component into a TRTT-owned repository with attribution preserved.
+- One trigger = one task. Never bundle unrelated repository audits, product builds, cleanup, backups or publishing.
+- GitHub Actions triggers create GitHub workflow runs and queue records; they do not automatically wake ChatGPT. Do not claim autonomous AI execution until an authorized Agent Bridge is configured and tested.
+- The owner has authorized the agent to merge when necessary, but only after reviewing the exact diff, fresh head SHA, mergeability, reviews and required checks. Never bypass GitHub branch protection or required reviews.
+
+
 The immediate priority is to organize and connect the owner's genuine projects under **DR-DK SOVEREIGN AI OS 👑💎**. The OS is the central command and governance layer; it is not a requirement to collapse every project into one repository.
 
 ## 2.1 Repository architecture
@@ -38,7 +49,7 @@ The immediate priority is to organize and connect the owner's genuine projects u
 - **Independent project repositories:** Each genuine product/site/service keeps its own code, Git history, issues, workflows, releases, deployment configuration and data boundaries.
 - **Shared operating contract:** Project repositories should adopt compatible contribution rules, security requirements, branch/PR conventions, ownership metadata and reusable workflow interfaces where appropriate.
 - **Cross-repository coordination:** The OS may coordinate work through verified repository metadata, issues, PRs, GitHub Actions/workflow calls and documented interfaces. Do not assume one workflow can access another repository without explicit permissions and configured tokens.
-- **Integration registry:** Maintain a verified inventory that records each repository's purpose, owner, default branch, status, dependencies, workflow links, deployment target and integration level. Classify forks, templates, experiments, archives and third-party code separately from original owner projects.
+- **Integration registry:** Maintain a verified inventory only for TRTT-VOYAGE-owned repositories selected for the current task. Record purpose, owner, default branch, status, dependencies, workflow links, deployment target and integration level. Label a TRTT-owned fork/adaptation accurately, but do not inspect or operate on its upstream source repository.
 - **No blind consolidation:** Do not merge unrelated codebases, rewrite histories, transfer, archive, delete, rename, or change visibility of repositories as a shortcut to integration. Preserve project boundaries and licenses.
 - **Change delivery:** Make changes on `feature/*` branches and submit PRs for owner review. A cross-repository change should identify every affected repository and its matching PRs.
 
@@ -367,9 +378,9 @@ Verify Telegram API delivery. Prevent duplicates. Never send drafts as published
 
 # 15. APPROVAL & CHANGE CONTROL
 
-The owner is responsible for final review and merge.
+The owner sets scope and retains final authority. Under the owner's standing authorization, Diamond King may merge when necessary after all required safety and verification gates pass.
 
-Never merge a PR unless the owner explicitly authorizes that specific merge and all required checks pass.
+The owner has authorized Diamond King to merge when necessary. Merge only after reviewing the exact diff, fresh head SHA, mergeability, reviews, required checks and GitHub-enforced branch protections. Never bypass a failed/pending required check, required review, or protection rule. If blocked, report the exact reason and a practical retry interval.
 
 Owner approval is mandatory for:
 - Destructive changes.

@@ -46,13 +46,14 @@ These entries are supported by the README content inspected in this pass. Their 
 | [awesome-travel-blogging](https://github.com/TRTT-VOYAGE/awesome-travel-blogging) | **Travel-blogging research / curated resource list** | README identifies a curated list and credits an external Awesome Lists source. Fork parent, licence and local modifications need verification. |
 | [TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT) | **Main TRTT content workstream candidate** | Keep separate from personal learning forks; verify actual Pages/Vercel production source before changing any deployment settings. |
 
-## 5. Learning, upstream and adaptation repositories
+## 5. External repositories and upstream sources — out of scope
 
-The connector listing also returned repositories with names matching external software projects, frameworks, tools, skills and educational resources, including:
+This project does not audit, clone, modify, dispatch workflows to, or open issues/PRs in repositories owned by other people or organizations. Upstream sources are not part of the TRTT repository work queue.
 
-`ARTEX`, `Claude-BugHunter`, `superpowers`, `CLI-Anything`, `minimind`, `plugins`, `firecrawl`, `nginx`, `openvino`, `diagram-design`, `last30days-skill`, `stitch-skills`, `app-store-compliance`, `opensre`, `AFFiNE`, `Ghost-Downloader-3`, `autoclip`, `hallmark`, `security-audit-skill`, `OpenMausBot`, `t3code`, `skills`, `claude-mem`, `instagram-agent-skill`, `plannotator`, `DeepTutor`, `magpie`, `impeccable`, `sherlock`, `agent-browser`, `framework`, `cluster-api`, `gatherpress`, `posthog-js`, `undici`, `kubevirt`, `freeradius-server`, `DietPi`, `AntennaPod`, `openclaw`, `tensorflow`, `bootstrap`, `cgm-remote-monitor`, `free-programming-books`, `coding-interview-university`, and the other practice/learning repositories in the connector listing.
+TRTT-owned forks and adaptations remain separate repositories under the owner's GitHub account. They are not automatically audited or modified. If one is genuinely needed for a specific TRTT task, record the reason, preserve its own history and attribution, and limit the work to that single owner-authorized task.
 
-**Important:** Names alone do not prove fork status or upstream identity. The existing registry snapshot indicates a large fork portfolio, but this pass has not verified each repository's `fork` flag, `parent.full_name`, licence, local modifications or current upstream. Keep these in **Upstream / Learning — Verification Pending** until the repository metadata and README are checked individually. Do not present them as original TRTT products.
+An external dependency may be brought into a TRTT-owned project only when necessary, after the exact dependency, reason, licence and security implications are explained and Abu Taher approves the scope. Bring only the minimum required component and preserve required attribution.
+
 
 ## 6. Repository hygiene findings
 
@@ -72,14 +73,14 @@ The connector listing also returned repositories with names matching external so
 - **Public identity and portfolio:** abu-taher.
 - **Core brand/product repositories:** TRTT Voyage website/publishing, Rise From Ashes Studio, Affiliate Compass, learning journal and explicitly labelled prototypes.
 - **Creative/personal archives:** MUSE projects and family project, with privacy settings reviewed by the owner.
-- **Learning/upstream portfolio:** separately labelled forks, adaptations, experiments and educational repositories with upstream attribution.
+- **TRTT-owned adaptations and learning projects:** remain separate repositories under the owner's control and are handled only when selected for a specific TRTT task. Their upstream source repositories are out of scope.
 
 Do not combine repositories or rewrite histories merely to make the organization look smaller. Organize with clear READMEs, topics, repository links and status labels while preserving each project's independent history.
 
 ## 8. Next audit sequence
 
-1. Reconcile the 100-row connector listing with the 192-row search snapshot and the manual inventory workflow artifact.
-2. Inspect every accessible repository's fork/parent metadata, README, licence, default branch, recent commits, workflows, open PRs and security signals.
-3. Resolve the canonical TRTT website source and legacy links.
-4. Review privacy exposure in the family repository with the owner.
-5. Create focused cleanup PRs per repository; keep owner merge approval.
+1. Treat the 100-row connector listing and 192-result search snapshot as historical discovery evidence; do not start a broad scan by default.
+2. Select one TRTT-VOYAGE-owned repository for one explicitly scoped task.
+3. Inspect only the selected TRTT-owned repository and the files required for that task; do not inspect upstream sources or repositories owned by others.
+4. Prepare one feature-branch change, run available tests, read back the result and open a PR.
+5. Merge only when the standing owner authorization, current evidence and GitHub protections permit it.
