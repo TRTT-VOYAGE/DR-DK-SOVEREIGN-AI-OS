@@ -23,5 +23,9 @@ class DiamondBrainTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ask_brain("x" * 8001)
 
+    def test_embedded_nul_is_rejected_before_runtime(self):
+        with self.assertRaisesRegex(ValueError, "NUL"):
+            ask_brain("hello\\x00world")
+
 if __name__ == "__main__":
     unittest.main()
