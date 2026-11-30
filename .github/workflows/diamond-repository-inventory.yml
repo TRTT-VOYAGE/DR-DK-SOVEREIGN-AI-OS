@@ -1,0 +1,106 @@
+name: "👑💎 Diamond King — Repository Inventory"
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Inventory scope"
+        required: true
+        default: "owner-visible-repositories"
+        type: choice
+        options:
+          - owner-visible-repositories
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diamond-repository-inventory-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    name: "👑💎 Inventory TRTT-VOYAGE repositories"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect paginated owner repository metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: TRTT-VOYAGE
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs/promises');
+          const owner = process.env.OWNER;
+          const token = process.env.GH_TOKEN;
+          const all = [];
+          for (let page = 1; page <= 30; page++) {
+            const url = `https://api.github.com/users/${owner}/repos?type=owner&sort=updated&per_page=100&page=${page}`;
+            const response = await fetch(url, {
+              headers: {
+                Accept: 'application/vnd.github+json',
+                Authorization: `Bearer ${token}`,
+                'X-GitHub-Api-Version': '2022-11-28'
+              }
+            });
+            if (!response.ok) throw new Error(`GitHub API returned ${response.status} on page ${page}`);
+            const rows = await response.json();
+            all.push(...rows);
+            if (rows.length < 100) break;
+            if (page === 30) throw new Error('Safety stop: repository pagination exceeded 30 pages');
+          }
+          const repositories = all.map(r => ({
+            name: r.name,
+            full_name: r.full_name,
+            html_url: r.html_url,
+            visibility: r.visibility || (r.private ? 'private' : 'public'),
+            default_branch: r.default_branch,
+            archived: r.archived,
+            fork: r.fork,
+            parent: r.parent?.full_name || null,
+            pushed_at: r.pushed_at,
+            updated_at: r.updated_at,
+            license_spdx: r.license?.spdx_id || null,
+            topics: r.topics || []
+          }));
+          const counts = {
+            total_returned: repositories.length,
+            public: repositories.filter(r => r.visibility === 'public').length,
+            private: repositories.filter(r => r.visibility === 'private').length,
+            forks: repositories.filter(r => r.fork).length,
+            non_forks: repositories.filter(r => !r.fork).length,
+            archived: repositories.filter(r => r.archived).length
+          };
+          const report = {
+            generated_at: new Date().toISOString(),
+            owner,
+            source: 'GitHub REST API: users/{owner}/repos with pagination',
+            scope: 'Repositories visible to this workflow token; this does not prove complete private-repository coverage.',
+            counts,
+            repositories
+          };
+          await fs.writeFile('trtt-repository-inventory.json', JSON.stringify(report, null, 2) + '\n');
+          const summary = [
+            '# 👑💎 TRTT Voyage — Repository Inventory',
+            '',
+            `- Generated: ${report.generated_at}`,
+            `- Owner queried: ${owner}`,
+            `- Total returned: **${counts.total_returned}**`,
+            `- Public: ${counts.public} · Private visible to token: ${counts.private}`,
+            `- Forks: ${counts.forks} · Non-forks (authorship still unverified): ${counts.non_forks}`,
+            `- Archived: ${counts.archived}`,
+            '',
+            '> **Coverage boundary:** GitHub Actions GITHUB_TOKEN is scoped to this repository. Private repositories outside that token scope may be omitted. This metadata inventory is not a source-code, licence, security, originality, or quality audit.',
+            '',
+            'The full machine-readable inventory is attached as the workflow artifact.'
+          ].join('\n');
+          await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
+          console.log(JSON.stringify({ generated_at: report.generated_at, counts }, null, 2));
+          NODE
+
+      - name: Upload machine-readable inventory
+        uses: actions/upload-artifact@65462800FD760344B1A7B4382951275A0ABB4808
+        with:
+          name: trtt-repository-inventory-${{ github.run_number }}
+          path: trtt-repository-inventory.json
+          if-no-files-found: error
+          retention-days: 30
