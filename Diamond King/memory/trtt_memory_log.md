@@ -175,3 +175,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Central PR #31 includes the policy file, master prompt, memory log, and dashboard. GitHub reports open, unmerged, and mergeable at the latest metadata check.
 - All 20 first-party repository PRs remain proposals awaiting owner review; no PR was merged.
 - One additional organization-member non-fork repository remains BLOCKED because GitHub returned 403 when creating its feature branch.
+
+## 2026-11-30 — C native core layer architecture
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** BUILD — add C to the DR-DK Brain technology architecture.
+- **Decision:** Approve C only as an isolated, bounded native-performance layer; not the entire AI Brain. Keep orchestration and model interaction in the application layer; use Ollama through its local API when configured. Treat llama.cpp as a distinct C/C++ backend option.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/drdk-c-native-core-20261130
+- **Files changed:** docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md (new); docs/DR-DK-MASTER-OPERATING-PROMPT.md; Diamond King/trttmagic.html; this append-only memory log.
+- **Third-party boundary:** TRTT-VOYAGE/ollama was inspected as an upstream-derived fork and was not modified. No upstream repository was changed.
+- **Safety requirements:** Narrow C ABI, opaque handles, explicit ownership, bounds validation, bounded resources, process isolation where appropriate, unit/fuzz/sanitizer tests, target-device tests, and owner approval before rollout.
+- **Implementation boundary:** This PR is architecture/documentation only. No C runtime module, binary, Android NDK package, Ollama deployment, model download, benchmark, or device test was built or run.
+- **Verification:** Pending feature-branch read-back and PR metadata checks.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** Documentation change prepared for owner review; native implementation remains a separate future task.
