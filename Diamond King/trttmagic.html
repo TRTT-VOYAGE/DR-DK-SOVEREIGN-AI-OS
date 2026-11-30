@@ -258,30 +258,8 @@
   <p class="status">Boundary: TRTT-VOYAGE-owned repositories only. The workflow queues work; it does not automatically wake ChatGPT or merge a PR. Agent Bridge: NOT VERIFIED.</p>
   <p><a href="../docs/TRTT-OWNER-ONLY-TRIGGER-OPERATING-MODE.md">Read the trigger rules and retry guidance</a></p>
 </section>
-<script>
-(async function () {
-  const status = document.getElementById("trtt-trigger-status");
-  const time = document.getElementById("trtt-trigger-time");
-  try {
-    const response = await fetch("https://api.github.com/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/workflows/trtt-sovereign-trigger.yml/runs?per_page=1", {
-      headers: { "Accept": "application/vnd.github+json" }
-    });
-    if (!response.ok) throw new Error("GitHub API " + response.status);
-    const data = await response.json();
-    const run = data.workflow_runs && data.workflow_runs[0];
-    if (!run) {
-      status.textContent = "NO RUN YET";
-      time.textContent = "Not triggered";
-      return;
-    }
-    status.textContent = (run.status || "unknown").toUpperCase() + (run.conclusion ? " / " + run.conclusion.toUpperCase() : "");
-    time.textContent = new Date(run.created_at).toLocaleString();
-  } catch (error) {
-    status.textContent = "NOT VERIFIED";
-    time.textContent = "GitHub status unavailable";
-  }
-})();
-</script>
+<p class="status">This repository is private. Live run details are available after opening the authenticated GitHub Actions page; the dashboard does not request private API data or expose credentials.</p>
+
 
 
 <section class="panel" id="owner-only-trigger-console-memory-20261130" aria-label="Owner-only trigger console memory">
@@ -290,6 +268,7 @@
     <li><strong>Scope:</strong> TRTT-VOYAGE-owned repositories only. No work on repositories owned by other people or organizations; upstream sources remain untouched.</li>
     <li><strong>Execution:</strong> One trigger = one task. GitHub Actions creates a visible queue issue and reads PR evidence; it does not wake ChatGPT.</li>
     <li><strong>Agent Bridge:</strong> NOT VERIFIED until a separate authorized bridge is configured and tested.</li>
+    <li><strong>Private status:</strong> This repository is private; live workflow runs are viewed through the authenticated GitHub Actions page, not an unauthenticated browser API call.</li>
     <li><strong>Merge:</strong> Diamond King may merge when necessary only after reviewing the exact diff, fresh head SHA, mergeability, reviews, required checks and GitHub protections.</li>
     <li><strong>Retry:</strong> If checks are pending, wait 5 minutes and trigger again; if a protection/review/permission rule blocks the merge, waiting alone will not resolve it.</li>
     <li><strong>PR #41:</strong> CLOSED / MERGED. Merge commit <code>6ca8ead5b9efabe85563fca586d902773989cf4e</code>.</li>
