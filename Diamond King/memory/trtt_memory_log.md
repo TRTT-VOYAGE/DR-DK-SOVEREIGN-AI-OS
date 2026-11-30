@@ -241,3 +241,22 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Verification:** Pending file writes, read-back, PR creation and CI runs.
 - **Status:** Platform build expansion proposed on a feature branch; owner review required.
+
+
+## 2026-11-30 — Android JNI harness, emulator tests, macOS build and performance benchmark
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** Owner requested Android JNI/device testing, macOS testing, and performance benchmarking.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base:** main (PR #34 platform-matrix changes are confirmed merged; merge commit `acfb99a18b5ca2e9d6f2b8990697f1d54a374622`).
+- **Branch:** `feature/drdk-android-jni-macos-benchmark-20261130`.
+- **Android work:** Added a test-only Android Gradle application harness with JNI bridge to the existing C11 source and Android instrumentation tests for ABI version, ASCII, Bengali UTF-8, and empty input. GitHub Actions is configured to run those tests on an API 35 x86_64 Android emulator.
+- **Android boundary:** This is an emulator-based JNI harness, not integration into a production Android Brain app. No physical device is attached to the GitHub runner; physical-device testing remains NOT TESTED. JNI uses Android's modified UTF-8 string conversion; tests cover ASCII/Bengali basic text, not embedded Java NUL or supplementary-plane code points.
+- **macOS work:** Added a macOS 14 CMake build and CTest job using the existing shared C source.
+- **Benchmark work:** Added `benchmarks/benchmark_native_core.py` to compare C ABI validation through ctypes against the Python fallback validation loop. CI runs 250,000 iterations across five rounds and stores JSON output as a workflow artifact. This is a narrow validation microbenchmark, not a full Brain/Ollama latency or model benchmark; ctypes call overhead is included.
+- **Files added:** Android harness Gradle settings/build files, manifest, Java JNI bridge/activity, native CMake/JNI bridge, instrumented test; benchmark script; CI workflow.
+- **Files updated:** Android native-core README and this memory log.
+- **Verification:** Files are being read back from the feature branch. Android emulator tests, macOS CMake/CTest, and benchmark numbers remain PENDING until GitHub Actions completes.
+- **Not tested:** Physical Android device, production Android app integration, JNI behavior for embedded NUL/supplementary-plane strings, macOS physical Apple Silicon runner, full Brain/Ollama benchmark, power/memory profiling.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** Test harness and CI automation implemented on feature branch; PR and remote test evidence pending.
