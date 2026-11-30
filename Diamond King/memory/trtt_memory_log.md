@@ -284,3 +284,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction:** Undefine `NDEBUG` in the C test translation unit before including `<assert.h>`, so CTest assertions remain active in Release builds on macOS and Windows. Production library compilation is unchanged.
 - **Android emulator:** Run 3 was still being provisioned at the time of this correction; results are pending.
 - **Benchmark:** Skipped because the macOS build stopped before CTest/benchmark steps.
+
+
+### Platform matrix CI correction — Android SDK legacy tools package
+
+- **Run:** Native Core Platform Matrix run `46329813746`.
+- **Windows:** CMake configure, build and CTest PASS.
+- **Linux:** CMake configure, build and CTest PASS.
+- **Android NDK job:** Failed during `android-actions/setup-android@v3` for the same obsolete `tools` SDK package; the NDK install/build steps were skipped.
+- **Correction:** Apply `packages: platform-tools` to the existing platform-matrix workflow as well. The dedicated JNI workflow already uses this fix.
+- **Status:** Android NDK cross-build rerun pending; no Android NDK PASS claimed yet.
