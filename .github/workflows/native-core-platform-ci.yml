@@ -23,7 +23,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: lukka/get-cmake@latest
       - name: Configure
         run: cmake -S core/native/c -B build -DBUILD_TESTING=ON
       - name: Build
