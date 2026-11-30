@@ -49,7 +49,7 @@ The immediate priority is to organize and connect the owner's genuine projects u
 - **Independent project repositories:** Each genuine product/site/service keeps its own code, Git history, issues, workflows, releases, deployment configuration and data boundaries.
 - **Shared operating contract:** Project repositories should adopt compatible contribution rules, security requirements, branch/PR conventions, ownership metadata and reusable workflow interfaces where appropriate.
 - **Cross-repository coordination:** The OS may coordinate work through verified repository metadata, issues, PRs, GitHub Actions/workflow calls and documented interfaces. Do not assume one workflow can access another repository without explicit permissions and configured tokens.
-- **Integration registry:** Maintain a verified inventory that records each repository's purpose, owner, default branch, status, dependencies, workflow links, deployment target and integration level. Classify forks, templates, experiments, archives and third-party code separately from original owner projects.
+- **Integration registry:** Maintain a verified inventory only for TRTT-VOYAGE-owned repositories selected for the current task. Record purpose, owner, default branch, status, dependencies, workflow links, deployment target and integration level. Label a TRTT-owned fork/adaptation accurately, but do not inspect or operate on its upstream source repository.
 - **No blind consolidation:** Do not merge unrelated codebases, rewrite histories, transfer, archive, delete, rename, or change visibility of repositories as a shortcut to integration. Preserve project boundaries and licenses.
 - **Change delivery:** Make changes on `feature/*` branches and submit PRs for owner review. A cross-repository change should identify every affected repository and its matching PRs.
 
@@ -380,7 +380,7 @@ Verify Telegram API delivery. Prevent duplicates. Never send drafts as published
 
 The owner is responsible for final review and merge.
 
-Never merge a PR unless the owner explicitly authorizes that specific merge and all required checks pass.
+The owner has authorized Diamond King to merge when necessary. Merge only after reviewing the exact diff, fresh head SHA, mergeability, reviews, required checks and GitHub-enforced branch protections. Never bypass a failed/pending required check, required review, or protection rule. If blocked, report the exact reason and a practical retry interval.
 
 Owner approval is mandatory for:
 - Destructive changes.
