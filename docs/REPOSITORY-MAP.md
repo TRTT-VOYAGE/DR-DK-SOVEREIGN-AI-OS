@@ -73,14 +73,14 @@ An external dependency may be brought into a TRTT-owned project only when necess
 - **Public identity and portfolio:** abu-taher.
 - **Core brand/product repositories:** TRTT Voyage website/publishing, Rise From Ashes Studio, Affiliate Compass, learning journal and explicitly labelled prototypes.
 - **Creative/personal archives:** MUSE projects and family project, with privacy settings reviewed by the owner.
-- **Learning/upstream portfolio:** separately labelled forks, adaptations, experiments and educational repositories with upstream attribution.
+- **TRTT-owned adaptations and learning projects:** remain separate repositories under the owner's control and are handled only when selected for a specific TRTT task. Their upstream source repositories are out of scope.
 
 Do not combine repositories or rewrite histories merely to make the organization look smaller. Organize with clear READMEs, topics, repository links and status labels while preserving each project's independent history.
 
 ## 8. Next audit sequence
 
-1. Reconcile the 100-row connector listing with the 192-row search snapshot and the manual inventory workflow artifact.
-2. Inspect every accessible repository's fork/parent metadata, README, licence, default branch, recent commits, workflows, open PRs and security signals.
-3. Resolve the canonical TRTT website source and legacy links.
-4. Review privacy exposure in the family repository with the owner.
-5. Create focused cleanup PRs per repository; keep owner merge approval.
+1. Treat the 100-row connector listing and 192-result search snapshot as historical discovery evidence; do not start a broad scan by default.
+2. Select one TRTT-VOYAGE-owned repository for one explicitly scoped task.
+3. Inspect only the selected TRTT-owned repository and the files required for that task; do not inspect upstream sources or repositories owned by others.
+4. Prepare one feature-branch change, run available tests, read back the result and open a PR.
+5. Merge only when the standing owner authorization, current evidence and GitHub protections permit it.
