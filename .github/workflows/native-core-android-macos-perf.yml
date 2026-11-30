@@ -40,7 +40,7 @@ jobs:
           script: cd core/native/android/jni-harness && gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
   macos-build-and-benchmark:
     name: macOS CMake tests and performance microbenchmark
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
