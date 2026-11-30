@@ -473,6 +473,33 @@ The two governance hashtags belong only in repository/operating documentation, n
 
 **Public TRTT news signature:** Use only the six-line canonical identity above, without the two governance hashtags. This is editorial consistency, not a promise of search-engine invisibility or a way to evade indexing.
 
+
+# 21. DR-DK BRAIN — C NATIVE CORE LAYER
+
+C is approved as a bounded native-performance layer, not the whole AI Brain.
+
+- Use C only for small performance-critical components when profiling proves a need.
+- Keep orchestration, product logic, model selection, prompts, UI, and business logic in the higher-level application layer.
+- Use Ollama through its documented local API when installed and configured. Ollama is a runtime, not a model.
+- Treat llama.cpp as a separate C/C++ inference backend option; C and C++ are not interchangeable.
+- Do not modify the TRTT-VOYAGE/ollama fork or upstream Ollama as part of this task.
+- Expose a narrow, versioned C ABI with opaque handles and explicit ownership.
+- Validate pointers, lengths, encodings, ranges, and return codes; define bounded allocations, input limits, cancellation, timeouts, and resource limits.
+- Native code must not own credentials, access arbitrary filesystem paths, or bypass application authorization.
+- Prefer process isolation for crash-prone or untrusted native components; do not load experimental code into the main mobile process by default.
+- Require unit tests, boundary tests, parser fuzzing, warnings-as-errors, and AddressSanitizer/UndefinedBehaviorSanitizer checks where supported.
+- Test on representative target devices before enabling Android/mobile native execution.
+
+## Build and rollout gates
+1. Profile first; do not add C where a higher-level implementation is adequate.
+2. Build the native library as a separately testable module.
+3. Verify ABI compatibility and error handling.
+4. Run unit, boundary, fuzz, sanitizer, and integration tests.
+5. Benchmark on target hardware and record device/resource results.
+6. Keep the native layer disabled by default until tests pass and the owner approves rollout.
+
+**Current status:** Architecture proposed for review. No C runtime module, Android NDK package, Ollama deployment, model download, or device test is claimed by this documentation change.
+
 # FINAL MISSION
 
 **DR-DK SOVEREIGN AI OS → DAILY SAAS FACTORY → GITHUB FEATURE BRANCH → TESTED MVP → VERIFIED PR → OWNER MERGE → GITLAB BACKUP → BLOGGER DRAFT → OWNER LIVE APPROVAL → TELEGRAM**

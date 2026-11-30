@@ -73,9 +73,22 @@
     <p><strong>Maturity:</strong> L0 Discovered → L1 Classified → L2 Contract-aligned → L3 Automation-verified. A registry entry alone is L0.</p>
   </section>
   <section class="panel">
+    <h2>DR-DK Brain · C Native Core Layer</h2>
+    <p><strong>C is a bounded performance layer—not the whole AI Brain.</strong></p>
+    <div class="grid">
+      <div class="tile"><div class="key">C native layer</div><div class="value">Small, profiled performance-critical components</div></div>
+      <div class="tile"><div class="key">AI runtime</div><div class="value">Ollama local API when installed and configured</div></div>
+      <div class="tile"><div class="key">Inference backend option</div><div class="value">llama.cpp (C/C++) — separately reviewed</div></div>
+      <div class="tile"><div class="key">Safety gate</div><div class="value">ABI boundary · limits · fuzzing · sanitizers · device tests</div></div>
+    </div>
+    <p>Native code stays isolated and disabled by default until target-device testing and owner approval. No runtime or Android package has been built in this documentation change.</p>
+    <p><a href="../docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md">C Native Core Architecture</a></p>
+  </section>
+  <section class="panel">
     <h2>Command documents</h2>
     <ul>
       <li><a href="../docs/DR-DK-MASTER-OPERATING-PROMPT.md">Master Operating Prompt</a></li>
+      <li><a href="../docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md">C Native Core Architecture</a></li>
       <li><a href="../docs/SAAS-ROADMAP.md">SaaS Roadmap</a></li>
       <li><a href="../docs/DAILY-SAAS-BUILD-LOG.md">Daily SaaS Build Log</a></li>
       <li><a href="memory/trtt_memory_log.md">Append-only Memory Log</a></li>
