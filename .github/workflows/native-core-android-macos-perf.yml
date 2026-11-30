@@ -35,8 +35,7 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
-          script: gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
-          working-directory: core/native/android/jni-harness
+          script: cd core/native/android/jni-harness && gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
   macos-build-and-benchmark:
     name: macOS CMake tests and performance microbenchmark
     runs-on: macos-14
