@@ -276,3 +276,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction:** Change the macOS benchmark job to the supported `macos-15` arm64 runner.
 - **Source:** GitHub `actions/runner-images` availability table and retirement notice (macOS 14 retired November 2, 2026).
 - **Verification:** macOS build/CTest and benchmark remain pending a successful rerun.
+
+
+### CI correction — keep C assertions enabled in Release test builds
+
+- **macOS run:** The macOS 15 CMake configure step passed, but the Release build failed because `NDEBUG` disabled `assert()` in the C test executable; test fixture arrays were then reported as unused under `-Werror`.
+- **Correction:** Undefine `NDEBUG` in the C test translation unit before including `<assert.h>`, so CTest assertions remain active in Release builds on macOS and Windows. Production library compilation is unchanged.
+- **Android emulator:** Run 3 was still being provisioned at the time of this correction; results are pending.
+- **Benchmark:** Skipped because the macOS build stopped before CTest/benchmark steps.
