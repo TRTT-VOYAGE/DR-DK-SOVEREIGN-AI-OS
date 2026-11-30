@@ -399,3 +399,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Assistant's requested support role: TRTT Voyage growth/marketing partner, supporting B2B (business-to-business), marketing strategy, SEO (search engine optimization), and AEO (answer engine optimization). Treat these as requested responsibilities, not proof of any ranking, revenue, reach, or performance outcome.
 - Continue to avoid fabricated claims, unsupported guarantees, secret disclosure, and unverified completion reports.
 - This is a memory/documentation update only. No PR was merged; no GitLab backup, Blogger draft, Telegram publication, or production deployment was performed.
+
+
+## Owner instruction — GitHub as sole application portfolio — 2026-11-30
+
+- **Trigger:** Owner clarified how to prepare the OpenAI Growth Marketing Manager, B2B SEO & AEO stretch application.
+- **Decision:** Use the owner's GitHub repository/repositories as the sole portfolio and primary evidence source in the application. Do not request or add a separate CV, LinkedIn profile, client history, or employment claims unless the owner later changes this instruction.
+- **Evidence standard:** Inspect actual accessible GitHub repositories, files, commits, pull requests, workflow runs, tests, and measurable outcomes before citing them. Link only verified repositories and artifacts. Do not claim all repositories were inspected when coverage is partial.
+- **Truth boundary:** The owner has stated that they have no prior SEO job or SEO clients. Do not invent professional employment, clients, years of experience, rankings, leads, revenue, or AEO outcomes. Present TRTT Voyage and DR-DK OS work only as the evidence supports it; distinguish founder/project-building experience from formal employment.
+- **Application status:** Stretch application intent confirmed by owner. Application has not yet been drafted or submitted in this memory update.
+- **Scope:** Documentation-only. No PR merge, GitLab backup, Blogger draft, Telegram publication, or production deployment performed.
