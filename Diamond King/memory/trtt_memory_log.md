@@ -356,3 +356,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Review state:** No PR reviews and no inline review threads were returned by GitHub at inspection. Mergeability was true and PR was open/unmerged. Branch protection / required-review policy was not independently verified.
 - **Scope:** No merge performed. Wait for Android job and overall run conclusion, then re-check PR head/status/reviews/required checks before any merge decision. Owner retains merge approval.
 - **Evidence:** PR https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37 ; Run #14 https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376332120
+
+
+### Owner reiteration — training and PR #37 Tata merge decision — 2026-11-30
+
+- **Owner instruction:** The owner reiterates that ChatGPT is being trained through explicit instructions, not merely used, and that each meaningful instruction, decision, action, and verification should be preserved in the append-only project memory and carried into the relevant PR history. Preserve prior entries; do not erase history. Record operationally relevant decisions rather than secrets or unnecessary verbatim personal content.
+- **Decision:** Do NOT merge PR #37 yet under the reliability-first Tata principle. Wait for the latest-head CI run to complete, then verify all required checks, review state, and mergeability.
+- **PR state at inspection:** PR #37 is open, unmerged, and reported mergeable=true. Latest head: `4967529f9e0b53c9c3047e5172853c4e51f3d6f3`. No submitted PR reviews were returned.
+- **Latest-head CI:** Workflow run #15, ID `46376817914`, is associated with the latest head. macOS CMake/CTest/benchmark job `141706165499` completed success. Android JNI emulator job `141706165074` remains in progress at inspection; instrumentation test step is still running. Therefore latest-head verification is incomplete.
+- **Branch protection:** Direct branch-protection API read returned HTTP 403 (resource not accessible by integration). Required-review/branch-protection rules are NOT VERIFIED; do not infer that no protection exists.
+- **Scope:** No merge, deployment, GitLab backup, Blogger draft, or Telegram publication performed. Owner approval remains required for merge.
+- **Evidence:** PR https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37 ; Run #15 https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376817914
