@@ -325,3 +325,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** This is a hypothesis-driven CI infrastructure correction. A fresh workflow run must prove emulator boot and instrumentation success; no Android PASS claimed yet. Physical Android device testing remains NOT TESTED.
 - **Scope:** Android CI workflow and append-only memory only. No main-branch change, production deployment, secrets, or live publishing.
 - **Sources reviewed:** ReactiveCircus android-emulator-runner action README/action inputs; Android emulator system-image target options.
+
+
+### Android emulator CPU acceleration correction — 2026-11-30
+
+- **Run:** PR #37 workflow run `46371566335`; macOS CMake/CTest/benchmark PASS; Android emulator job FAIL.
+- **Failure evidence:** The `google_atd` image and 4G userdata partition were created successfully; emulator log confirmed disk requirements were met. The action could not access `/dev/kvm`, selected `-accel off`, and the Android Emulator rejected software CPU emulation because `ANDROID_I_WANT_MY_TCG` was not set. JNI instrumentation tests were not reached.
+- **Correction on PR #37 branch:** Add a pre-launch step that applies the documented KVM udev permissions when `/dev/kvm` exists. If KVM is still unavailable, explicitly export `ANDROID_I_WANT_MY_TCG=yes` so current emulator versions permit the action's software-acceleration fallback. Retain the `google_atd` target, 4G partition, and 600-second boot timeout.
+- **Verification:** This is a CI infrastructure correction based on the exact runner log and Android emulator command-line requirements. A fresh completed CI run must verify whether KVM or TCG can boot this emulator and complete instrumentation. No Android PASS claimed. Physical Android device testing remains NOT TESTED.
+- **Scope:** Android CI workflow and append-only memory only. No Brain runtime, JNI source, main branch, secrets, or production deployment changed.
+- **Sources reviewed:** Android Emulator command-line acceleration documentation; ReactiveCircus android-emulator-runner action README and source; GitHub Actions runner log.
