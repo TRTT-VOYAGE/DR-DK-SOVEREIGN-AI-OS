@@ -29,6 +29,7 @@ Brand: TRTT-VOYAGE
 ### Included files
 - main.py — Python standard-library local web gateway and Ollama API proxy.
 - diamond_brain.py — local model adapter; uses LangChain Ollama when optionally installed, otherwise direct Ollama HTTP.
+- native_core.py and `core/native/c/` — optional C11 native input-validation module with a Python safety fallback.
 - index.html — no-build browser entry point.
 - app.jsx — React chat interface.
 
@@ -42,6 +43,19 @@ GitHub Pages can display the static interface without installing software on the
 4. Open http://127.0.0.1:8000 on that same computer.
 
 The baseline direct Ollama HTTP fallback uses Python's standard library. Optional LangChain integration can be enabled with: python -m pip install langchain-ollama
+
+### C native core
+The Brain includes an optional C11 native validation library at `core/native/c/`. It validates bounded UTF-8 chat input through a versioned C ABI before the Python adapter calls Ollama. The Python standard-library fallback remains active when the shared library is not built or configured. See [Core Engine](core/README.md) and [C Native Core Architecture](docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md).
+
+Build and test the C module with CMake:
+
+```sh
+cmake -S core/native/c -B core/native/c/build -DBUILD_TESTING=ON
+cmake --build core/native/c/build --config Release
+ctest --test-dir core/native/c/build --output-on-failure
+```
+
+To activate the compiled library in the Python Brain, set `DRDK_C_CORE_LIBRARY` to the built shared-library path before starting `python main.py`. The `/api/health` response reports whether C or the Python fallback is active.
 
 ### Integration model
 React is the browser UI; VS Code is an optional editor; Ollama is the local model runtime; LangChain is an optional orchestration adapter; this repository remains the federated control plane. Upstream repositories are not copied or physically merged because each has independent source history, build systems, licenses, and release processes.

@@ -74,15 +74,15 @@
   </section>
   <section class="panel">
     <h2>DR-DK Brain · C Native Core Layer</h2>
-    <p><strong>C is a bounded performance layer—not the whole AI Brain.</strong></p>
+    <p><strong>C is now implemented as an optional C11 native input-validation module.</strong></p>
     <div class="grid">
-      <div class="tile"><div class="key">C native layer</div><div class="value">Small, profiled performance-critical components</div></div>
+      <div class="tile"><div class="key">C native layer</div><div class="value">UTF-8 validation · bounded input · C ABI v1</div></div>
       <div class="tile"><div class="key">AI runtime</div><div class="value">Ollama local API when installed and configured</div></div>
       <div class="tile"><div class="key">Inference backend option</div><div class="value">llama.cpp (C/C++) — separately reviewed</div></div>
       <div class="tile"><div class="key">Safety gate</div><div class="value">ABI boundary · limits · fuzzing · sanitizers · device tests</div></div>
     </div>
-    <p>Native code stays isolated and disabled by default until target-device testing and owner approval. No runtime or Android package has been built in this documentation change.</p>
-    <p><a href="../docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md">C Native Core Architecture</a></p>
+    <p>Python Brain loads the shared library through ctypes when configured; otherwise its Python safety fallback remains active. C does not perform model inference. Android NDK/device integration remains NOT TESTED.</p>
+    <p><a href="../docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md">C Native Core Architecture</a> · <a href="../core/README.md">Core Engine</a></p>
   </section>
   <section class="panel">
     <h2>Command documents</h2>

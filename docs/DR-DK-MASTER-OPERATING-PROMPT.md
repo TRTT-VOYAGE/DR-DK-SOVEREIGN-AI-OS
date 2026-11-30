@@ -498,7 +498,9 @@ C is approved as a bounded native-performance layer, not the whole AI Brain.
 5. Benchmark on target hardware and record device/resource results.
 6. Keep the native layer disabled by default until tests pass and the owner approves rollout.
 
-**Current status:** Architecture proposed for review. No C runtime module, Android NDK package, Ollama deployment, model download, or device test is claimed by this documentation change.
+**Current implementation:** A C11 shared-library source module lives at `core/native/c/`. The Python Brain adapter calls it through `ctypes` when `DRDK_C_CORE_LIBRARY` points to a compatible ABI-v1 library, and safely falls back to Python validation when the optional library is absent. The local gateway health endpoint reports the active validation backend.
+
+**Rollout boundary:** The C module currently validates bounded UTF-8 chat input; it does not run model inference or replace Ollama. Android NDK packaging, Android device testing, process-isolated mobile deployment, performance benchmarking, and actual Ollama inference remain separate and NOT TESTED. Do not enable mobile native execution until target-device tests and owner approval.
 
 # FINAL MISSION
 

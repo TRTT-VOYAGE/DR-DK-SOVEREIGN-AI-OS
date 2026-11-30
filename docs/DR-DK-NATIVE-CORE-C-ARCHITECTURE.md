@@ -95,11 +95,13 @@ Before any release candidate:
 ## 9. Current verification status
 
 - Architecture and safety requirements: documented in this proposal.
-- Native C source/library: **NOT BUILT**.
-- Compiler/build test: **NOT TESTED**.
-- Unit/fuzz/sanitizer tests: **NOT TESTED**.
+- Native C source/library: **IMPLEMENTED** at `core/native/c/` (C11 ABI v1; bounded UTF-8 input validation; no dynamic allocation).
+- Python Brain integration: **IMPLEMENTED** through optional `ctypes` loading; Python safety fallback remains available.
+- Local compiler/CMake build and C unit tests: **PASS** in the development validation run.
+- AddressSanitizer/UndefinedBehaviorSanitizer C test run: **PASS** in the development validation run.
+- Python integration tests with the compiled C library: **PASS** (11 tests total across the Brain and native-core suites).
 - Android NDK build and device test: **NOT TESTED**.
 - Ollama installation/model availability: **NOT TESTED**.
 - Runtime integration and benchmark: **NOT TESTED**.
 
-This PR records the architecture decision only. It does not claim that a working native Brain runtime exists.
+The C validation module is implemented and wired into the local Python Brain adapter when a compatible shared library is built and configured. This is a real native input-validation component, not a C-based language model or inference engine. The model runtime remains Ollama.

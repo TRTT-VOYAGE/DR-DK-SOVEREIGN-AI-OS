@@ -190,3 +190,38 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** Pending feature-branch read-back and PR metadata checks.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Status:** Documentation change prepared for owner review; native implementation remains a separate future task.
+
+## 2026-11-30 — C native runtime implementation
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** BUILD — implement C in the actual DR-DK Brain repository, not documentation alone.
+- **Brain repository identified:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS. The similarly named TRTT-VOYAGE-AI repository is a family game project, not the Brain runtime.
+- **Decision:** Add a real C11 native library under core/native/c and connect the Python Brain adapter through an optional versioned ctypes ABI. Keep Ollama as the model runtime; C performs bounded UTF-8 input validation, not model inference. Preserve the Python fallback if the shared library is absent.
+- **Branch:** feature/drdk-c-runtime-20261130
+- **Files added:** core/native/c/drdk_native_core.h; core/native/c/drdk_native_core.c; core/native/c/test_drdk_native_core.c; core/native/c/CMakeLists.txt; native_core.py; tests/test_native_core.py.
+- **Files updated:** main.py (health endpoint reports C/fallback backend); diamond_brain.py (validates through C when configured); tests/test_diamond_brain.py (NUL-boundary regression test); .github/workflows/local-brain-ci.yml (strict C build, sanitizer test and Python tests); README.md; core/README.md; docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md; docs/DR-DK-MASTER-OPERATING-PROMPT.md; Diamond King/trttmagic.html; this append-only memory log.
+- **Local verification:** GCC strict-warning shared-library build PASS; CMake build PASS; CTest 1/1 PASS; ASan/UBSan C test PASS; Python compile PASS; Brain/native unit tests 11/11 PASS with compiled C library configured.
+- **Runtime boundary:** The native module is optional and loads only from an explicit DRDK_C_CORE_LIBRARY path or the repository's local CMake build directory. Python fallback remains available. No Ollama inference was run.
+- **Not tested:** GitHub Actions run (pending PR); Android NDK build/device test; Windows/macOS builds; mobile process isolation; model inference; performance benchmark.
+- **Third-party boundary:** No changes to the Ollama fork, upstream Ollama, or other external repositories.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** C runtime source and Python integration implemented on a feature branch; PR and remote read-back verification pending.
+
+## 2026-11-30 — C native CI test-fixture correction
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/33
+- **Observed CI result:** The C build, C sanitizer test, Python compilation, and JSX validation passed. The Python unit-test job and the central router workflow failed because the new NUL-boundary regression test contained a double-escaped literal, so it did not send an actual NUL character to the adapter.
+- **Correction:** Updated tests/test_diamond_brain.py to use a real Python NUL escape in the test string. The production validator was not the cause of the failure.
+- **Next verification:** Wait for the new pull-request workflow runs and inspect their job results before reporting CI PASS.
+- **Status:** Test fixture corrected on the feature branch; CI rerun pending.
+
+## 2026-11-30 — C native core CI verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/33
+- **Initial run:** The first PR-triggered test attempt failed because the new NUL-boundary test fixture was double-escaped. The C build and sanitizer test themselves passed. The fixture was corrected in a follow-up commit; the production validator was not changed for this issue.
+- **Successful rerun — Local Brain Starter CI:** run #22, run ID 46327707706. C shared-library build PASS; C tests with AddressSanitizer/UndefinedBehaviorSanitizer PASS; Python compilation PASS; Python unit tests with C native core enabled PASS; JSX syntax PASS.
+- **Successful rerun — DR-DK Sovereign Command Router:** run #25, run ID 46327707693. Router and adapter unit tests PASS.
+- **PR state:** OPEN, mergeable=true, merged=false. No review submissions returned at verification time.
+- **Owner gate:** Do not merge automatically; owner review and merge remain required.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** C native implementation and PR-triggered CI verified PASS; Android/mobile and live Ollama inference remain NOT TESTED.
