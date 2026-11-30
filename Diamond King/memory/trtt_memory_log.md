@@ -393,3 +393,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **PR #37:** still OPEN and unmerged at this inspection; mergeability reported false. Do not equate this with the PR #38 merge.
 - **Decision:** retain the merged dashboard as the live-data foundation. The supplied SVG is a design reference, not yet adopted. A future visual refinement should use approved TRTT palette and API-backed statuses; no unsupported READY/protected claims.
 - **No workflow dispatch, PR #37 merge, repository bulk cleanup, GitLab, Blogger, Telegram, secret change, or production deployment performed.**
+
+## 2026-11-30 — Repository inventory start and workflow dispatch blocker
+- **Trigger:** Owner instructed Diamond King to start work after reporting difficulty locating/clicking the manual GitHub Actions inventory workflow.
+- **Decision:** Begin with read-only GitHub repository inventory; do not claim the manual Actions workflow was dispatched.
+- **Repository scope checked:** `TRTT-VOYAGE` organization via the connected GitHub repository listing. The connector returned 100 repositories at offset 0 and 0 at offset 100 in this read. This is a connector-visible listing, not proof of complete personal/organization account coverage or a per-repository audit.
+- **Workflow status:** The available GitHub connector tools expose workflow-run reads and reruns, but no workflow-dispatch action. The inventory workflow `.github/workflows/diamond-repository-inventory.yml` therefore remains NOT TESTED / NOT DISPATCHED in this session. Owner does not need to keep trying the mobile button; dispatch must be performed through a supported GitHub Actions UI or a separately authorized API path.
+- **Actions performed:** Read-only repository listing; confirmed the connected account can see the TRTT-VOYAGE organization repository set returned by the connector. No repository files, branches, settings, secrets, or production resources were changed by the inventory attempt.
+- **Changed files:** This append-only memory entry in `Diamond King/memory/trtt_memory_log.md` and the matching HTML memory note in `Diamond King/trttmagic.html` on feature branch `feature/inventory-trigger-blocker-memory-20261130`.
+- **Branch / commit / PR:** Branch `feature/inventory-trigger-blocker-memory-20261130`; commit and PR to be recorded after creation and read-back.
+- **Verification:** Repository listing call completed; full repository audit, workflow execution, artifact creation, private/out-of-scope repository coverage, and branch-protection state remain NOT VERIFIED / NOT TESTED.
