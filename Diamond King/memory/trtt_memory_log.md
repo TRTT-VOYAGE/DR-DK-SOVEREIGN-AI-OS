@@ -260,3 +260,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Not tested:** Physical Android device, production Android app integration, JNI behavior for embedded NUL/supplementary-plane strings, macOS physical Apple Silicon runner, full Brain/Ollama benchmark, power/memory profiling.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Status:** Test harness and CI automation implemented on feature branch; PR and remote test evidence pending.
+
+
+### CI correction — Android SDK setup package list
+
+- **First run:** GitHub Actions run `46329675133` failed before Gradle/emulator execution. `android-actions/setup-android@v3` attempted to install the obsolete SDK package `tools` and sdkmanager returned `Failed to find package 'tools'`.
+- **Correction:** Limit setup-android package installation to `platform-tools`; Gradle/AGP installs the pinned platform and NDK required by the harness. Update Java setup action to v5.
+- **macOS job:** The first workflow run reported the macOS job as cancelled, with no job steps/logs returned. It has not produced a build or benchmark result.
+- **Next:** Re-run the workflow after the setup correction; no Android/macOS test PASS is claimed until new run evidence exists.
