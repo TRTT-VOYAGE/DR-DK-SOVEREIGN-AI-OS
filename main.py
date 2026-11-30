@@ -4,6 +4,7 @@ from __future__ import annotations
 import json, os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from native_core import native_core_status
 from urllib.error import URLError
 
 ROOT = Path(__file__).resolve().parent
@@ -25,7 +26,7 @@ class DRDKHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
     def do_GET(self):
         if self.path == "/api/health":
-            self.send_json(200, {"system":"DR-DK SOVEREIGN AI OS","gateway":"online","model":MODEL,"ollama_url":OLLAMA_URL})
+            self.send_json(200, {"system":"DR-DK SOVEREIGN AI OS","gateway":"online","model":MODEL,"ollama_url":OLLAMA_URL,"native_core":native_core_status()})
             return
         if self.path == "/":
             self.path = "/index.html"
