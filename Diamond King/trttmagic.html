@@ -125,7 +125,168 @@
     <p><a href="../.github/TRTT-SOVEREIGN-CORE.md">Read the repository core policy</a></p>
   </section>
   <footer>Designed with ♥ by TRTT Voyage · ONE TEAM. ONE VISION. ONE JOURNEY.</footer>
+
+  <section class="panel" id="diamond-live-command-center" style="border-color:#D6A542;box-shadow:0 0 28px #D6A54222">
+    <div class="eyebrow">👑💎 DIAMOND VERSION · LIVE GITHUB TELEMETRY</div>
+    <h2 style="font-size:1.45rem;color:#FFD700">TRTT MAGIC COMMAND CENTER — DIAMOND VERSION</h2>
+    <svg viewBox="0 0 920 190" role="img" aria-labelledby="dk-svg-title dk-svg-desc" style="display:block;width:100%;height:auto;max-height:210px">
+      <title id="dk-svg-title">Diamond King live command center</title>
+      <desc id="dk-svg-desc">An animated diamond and live status display connected to public GitHub repository, pull request and workflow data.</desc>
+      <defs><linearGradient id="dk-diamond-gradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#67E8F9"/><stop offset="1" stop-color="#D6A542"/></linearGradient></defs>
+      <rect x="2" y="2" width="916" height="186" rx="18" fill="#11152D" stroke="#B77991" stroke-width="2"/>
+      <circle cx="92" cy="92" r="57" fill="none" stroke="#B77991" stroke-width="1.5" stroke-dasharray="5 8" class="dk-orbit"/>
+      <circle cx="92" cy="92" r="43" fill="#E98BAF" fill-opacity=".08" stroke="#D6A542" stroke-opacity=".7"/>
+      <path d="M92 37 L132 77 L92 147 L52 77 Z" fill="url(#dk-diamond-gradient)" stroke="#FFFFFF" stroke-width="2"/>
+      <path d="M52 77 L132 77 M72 57 L92 147 L112 57 M72 57 L112 57" fill="none" stroke="#11152D" stroke-width="2" opacity=".8"/>
+      <text x="170" y="54" fill="#E98BAF" font-size="17" font-weight="700" letter-spacing="3">DR-DK SOVEREIGN AI OS</text>
+      <text x="170" y="91" fill="#FFD700" font-size="27" font-weight="800">👑💎 DIAMOND KING</text>
+      <text x="170" y="121" fill="#FFFFFF" font-size="17">TRTT VOYAGE · RISE FROM ASHES</text>
+      <text x="170" y="151" fill="#67E8F9" font-size="14">LIVE GITHUB STATUS · OWNER MERGE REQUIRED</text>
+      <text id="dk-svg-live" x="875" y="166" fill="#FFD700" font-size="12" text-anchor="end">CONNECTING TO GITHUB…</text>
+    </svg>
+    <div class="grid" style="margin-top:14px">
+      <div class="tile"><div class="key">Open pull requests</div><div class="value" id="dk-open-prs">Loading…</div></div>
+      <div class="tile"><div class="key">Latest commit</div><div class="value" id="dk-latest-commit">Loading…</div></div>
+      <div class="tile"><div class="key">Inventory trigger</div><div class="value" id="dk-inventory-run">Not run yet</div></div>
+      <div class="tile"><div class="key">Last live refresh</div><div class="value" id="dk-last-refresh">Waiting…</div></div>
+    </div>
+    <p style="margin-top:14px"><strong>👑💎 TRIGGER 1 — FULL REPOSITORY INVENTORY</strong></p>
+    <p>Owner account pagination · public/private visibility (as token permits) · forks and parent repositories · default branches · archived state · updated timestamps. This is metadata inventory, not a code, licence or security audit.</p>
+    <div class="grid">
+      <div class="tile"><strong><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/workflows/diamond-repository-inventory.yml">👑💎 OPEN GITHUB TRIGGER</a></strong><p class="key">Available after owner merges this PR</p></div>
+      <div class="tile"><strong><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/38">REVIEW PR #38</a></strong><p class="key">Owner reviews and merges</p></div>
+    </div>
+    <p style="margin-top:12px"><button type="button" id="dk-refresh-live" style="background:#D6A542;color:#11152D;border:0;border-radius:9px;padding:10px 16px;font-weight:800;cursor:pointer">↻ REFRESH LIVE STATUS</button></p>
+    <p class="key">Live public GitHub API data · If rate-limited or unavailable, the panel reports NOT VERIFIED rather than inventing a status.</p>
+  </section>
+
 </main>
+
+<script>
+(function(){
+  const owner="TRTT-VOYAGE", repo="DR-DK-SOVEREIGN-AI-OS";
+  const base="https://api.github.com/repos/"+owner+"/"+repo;
+  const $=id=>document.getElementById(id);
+  const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};
+  async function get(url){const r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub API "+r.status);return r.json()}
+  async function refresh(){
+    set("dk-svg-live","SYNCING…");
+    const jobs=await Promise.allSettled([
+      get(base+"/pulls?state=open&per_page=100"),
+      get(base+"/commits?per_page=1"),
+      get(base+"/actions/workflows/diamond-repository-inventory.yml/runs?per_page=1")
+    ]);
+    if(jobs[0].status==="fulfilled")set("dk-open-prs",String(jobs[0].value.length));else set("dk-open-prs","NOT VERIFIED");
+    if(jobs[1].status==="fulfilled")set("dk-latest-commit",jobs[1].value[0]?.sha?.slice(0,10)||"No commit");else set("dk-latest-commit","NOT VERIFIED");
+    if(jobs[2].status==="fulfilled"){
+      const run=jobs[2].value.workflow_runs?.[0];
+      set("dk-inventory-run",run?(run.status==="completed"?(run.conclusion||"completed").toUpperCase():run.status.toUpperCase()):"NOT RUN YET");
+    }else set("dk-inventory-run","NOT VERIFIED");
+    const ok=jobs.every(x=>x.status==="fulfilled");
+    const stamp=new Date().toLocaleString();
+    set("dk-last-refresh",stamp);
+    set("dk-svg-live",ok?"GITHUB LINK ACTIVE":"PARTIAL / NOT VERIFIED");
+  }
+  const button=$("dk-refresh-live");
+  if(button)button.addEventListener("click",refresh);
+  refresh();
+})();
+</script>
+
+
+<section id="inventory-trigger-blocker-20261130" aria-label="Repository inventory start and workflow dispatch blocker">
+  <h2>2026-11-30 — Repository inventory start and workflow dispatch blocker</h2>
+  <p><strong>Trigger:</strong> Owner asked Diamond King to begin work after being unable to locate or activate the manual inventory workflow.</p>
+  <ul>
+    <li><strong>Decision:</strong> Begin with a read-only GitHub repository inventory; do not claim the Actions workflow was dispatched.</li>
+    <li><strong>Scope:</strong> Connected GitHub listing returned 100 TRTT-VOYAGE repositories at offset 0 and 0 at offset 100. This is not proof of complete account coverage or a per-repository audit.</li>
+    <li><strong>Workflow:</strong> The connected GitHub tools expose workflow-run reads/reruns but no workflow-dispatch action. Inventory workflow remains NOT TESTED / NOT DISPATCHED.</li>
+    <li><strong>Changed files:</strong> Append-only notes in the memory log and this HTML file on <code>feature/inventory-trigger-blocker-memory-20261130</code>.</li>
+    <li><strong>Verification:</strong> Listing completed; workflow execution, artifact creation, full repository coverage and branch protection remain NOT VERIFIED / NOT TESTED.</li>
+  </ul>
+</section>
+
+
+<section id="github-repository-map-foundation-20261130" aria-label="GitHub organization and repository map foundation">
+  <h2>2026-11-30 — GitHub organization and repository map foundation</h2>
+  <ul>
+    <li><strong>Trigger:</strong> Owner instructed Diamond King to organize GitHub repositories.</li>
+    <li><strong>Verified PRs:</strong> PR #39 and PR #40 are CLOSED and MERGED; PR #37 remains OPEN/unmerged (mergeability false); CV PR #15 remains OPEN/unmerged (mergeability true).</li>
+    <li><strong>Inventory:</strong> Connected listing returned 100 repositories; prior registry search snapshot says 192. Counts and scope are not reconciled; full account coverage is not claimed.</li>
+    <li><strong>Findings:</strong> Missing repository-map link target; legacy links need reconciliation; Blogger backup repo is a README-only placeholder; family project README contains personal details requiring owner privacy review; fork/upstream metadata remains to be verified.</li>
+    <li><strong>Changed files:</strong> Created <code>docs/REPOSITORY-MAP.md</code> and appended this record to the memory log and HTML on <code>feature/github-repository-map-foundation-20261130</code>.</li>
+    <li><strong>Verification:</strong> Map created; read-back and PR verification pending. No destructive changes, visibility changes, deployment, secrets, workflow dispatch, publishing, Telegram or GitLab actions performed.</li>
+  </ul>
+</section>
+
+
+<section id="github-repository-map-pr-verification-20261130" aria-label="Repository map PR verification addendum">
+  <h2>Verification addendum — 2026-11-30</h2>
+  <ul>
+    <li><strong>Repository map:</strong> <code>docs/REPOSITORY-MAP.md</code> read back; expected title and classifications present.</li>
+    <li><strong>Memory:</strong> Both the memory log and HTML page read back with the new organization entry.</li>
+    <li><strong>PR:</strong> <a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/41">PR #41</a> created from <code>feature/github-repository-map-foundation-20261130</code> to <code>main</code>; 3 files, 109 additions, 0 deletions. Latest fetch OPEN, unmerged, mergeable=true; no reviews/threads or PR-triggered runs returned. Branch protection NOT VERIFIED.</li>
+    <li><strong>Status:</strong> Documentation and memory read-back PASS. Full inventory reconciliation, per-repository audit, CI requirements, branch protection and cleanup remain NOT TESTED / NOT VERIFIED. Owner review/merge required.</li>
+  </ul>
+</section>
+
+
+<section class="panel" id="trtt-sovereign-trigger-console" aria-label="TRTT Sovereign Trigger Console">
+  <div class="eyebrow">👑💎 ONE TASK · ONE TRIGGER · TRTT-VOYAGE ONLY</div>
+  <h2>TRTT SOVEREIGN TRIGGER CONSOLE</h2>
+  <p>Choose one task from GitHub Actions. The run creates a visible queue record in this repository and reads PR evidence when requested.</p>
+  <div class="grid">
+    <div class="tile">
+      <div class="key">Manual trigger</div>
+      <div class="value"><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/workflows/trtt-sovereign-trigger.yml">OPEN TRIGGER PANEL ↗</a></div>
+    </div>
+    <div class="tile">
+      <div class="key">Authenticated live status</div>
+      <div class="value"><a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/workflows/trtt-sovereign-trigger.yml">VIEW LIVE RUN HISTORY ↗</a></div>
+    </div>
+    <div class="tile">
+      <div class="key">Latest trigger status</div>
+      <div class="value">Read from the authenticated GitHub Actions run page</div>
+    </div>
+    <div class="tile">
+      <div class="key">Last trigger time</div>
+      <div class="value">Displayed in the GitHub Actions run list</div>
+    </div>
+  </div>
+  <p class="status">This repository is private. Use the authenticated Actions page for live status and run history; the dashboard does not request private API data or expose credentials.</p>
+  <p><strong>Commands:</strong> FIRST_PARTY_REPOSITORY_AUDIT · BUILD_ONE_TRTT_TASK · VERIFY_PR · MERGE_RETRY · STATUS_REFRESH · MEMORY_UPDATE</p>
+  <p><strong>#Automated_GitOps_&_AI-Driven_Workflow</strong><br><strong>#Headless_AI-Powered_Content_Pipeline</strong></p>
+  <p class="status">Boundary: TRTT-VOYAGE-owned repositories only. The workflow queues work; it does not automatically wake ChatGPT or merge a PR. Agent Bridge: NOT VERIFIED.</p>
+  <p><a href="../docs/TRTT-OWNER-ONLY-TRIGGER-OPERATING-MODE.md">Read the trigger rules and retry guidance</a></p>
+</section>
+
+
+
+<section class="panel" id="owner-only-trigger-console-memory-20261130" aria-label="Owner-only trigger console memory">
+  <h2>Append-only operating decision — 30 November 2026</h2>
+  <ul>
+    <li><strong>Scope:</strong> TRTT-VOYAGE-owned repositories only. No work on repositories owned by other people or organizations; upstream sources remain untouched.</li>
+    <li><strong>Execution:</strong> One trigger = one task. GitHub Actions creates a visible queue issue and reads PR evidence; it does not wake ChatGPT.</li>
+    <li><strong>Agent Bridge:</strong> NOT VERIFIED until a separate authorized bridge is configured and tested.</li>
+    <li><strong>Private status:</strong> This repository is private; live workflow runs are viewed through the authenticated GitHub Actions page, not an unauthenticated browser API call.</li>
+    <li><strong>Merge:</strong> Diamond King may merge when necessary only after reviewing the exact diff, fresh head SHA, mergeability, reviews, required checks and GitHub protections.</li>
+    <li><strong>Retry:</strong> If checks are pending, wait 5 minutes and trigger again; if a protection/review/permission rule blocks the merge, waiting alone will not resolve it.</li>
+    <li><strong>PR #41:</strong> CLOSED / MERGED. Merge commit <code>6ca8ead5b9efabe85563fca586d902773989cf4e</code>.</li>
+  </ul>
+</section>
+
+
+<section class="panel" id="pr42-merge-verification-20261130" aria-label="PR 42 merge verification">
+  <h2>PR #42 — Trigger console merge verification</h2>
+  <ul>
+    <li><strong>Status:</strong> CLOSED / MERGED</li>
+    <li><strong>Merge commit:</strong> <code>6c855c828bf64f1fae211233da5638795e2bde99</code></li>
+    <li><strong>CI:</strong> Local Brain Starter CI run #42 — SUCCESS</li>
+    <li><strong>Trigger:</strong> Available in GitHub Actions; manual dispatch NOT TESTED</li>
+    <li><strong>Dashboard:</strong> Authenticated Actions link only; no unauthenticated private API request</li>
+    <li><strong>Agent Bridge:</strong> NOT VERIFIED</li>
+  </ul>
+</section>
 </body>
 </html>
 
