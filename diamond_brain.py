@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from urllib.request import Request, urlopen
 from urllib.error import URLError
+from native_core import validate_message
 
 SYSTEM_PROMPT = (
     "You are Diamond Brain, the local assistant for DR-DK SOVEREIGN AI OS. "
@@ -35,10 +36,7 @@ def _ask_with_ollama_http(message, model, ollama_url):
 
 def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434"):
     text = (message or "").strip()
-    if not text:
-        raise ValueError("Message cannot be empty")
-    if len(text) > 8000:
-        raise ValueError("Message is too long (maximum 8000 characters)")
+    validate_message(text)
     try:
         answer = _ask_with_langchain(text, model, ollama_url)
         return answer if answer is not None else _ask_with_ollama_http(text, model, ollama_url)
