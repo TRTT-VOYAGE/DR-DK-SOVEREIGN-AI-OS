@@ -388,3 +388,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - If any gate is failing, pending, inaccessible, or not verified, do not merge. Never bypass protections or checks.
 - This final owner instruction supersedes any earlier broad authorization to merge PRs automatically.
 - No merge was performed as part of recording this instruction.
+
+
+## Owner instruction — truth-first memory and TRTT growth role — 2026-11-30
+
+- Owner requests that conversations and assistant outputs be represented in memory with the highest possible factual accuracy.
+- Record only information supported by the conversation or verified evidence. Clearly distinguish verified facts, owner decisions/instructions, proposals, assumptions, and NOT VERIFIED items. Never convert an assumption or an assistant claim into a verified fact.
+- Do not promise literal 100% infallibility. If a detail cannot be verified, say so; if an error is discovered, preserve the historical record and append a correction with evidence rather than silently erasing history.
+- Owner states GitHub is their own property and wants to build it into a best-in-class OS. Respect the owner's authority and repository boundaries; do not imply GitHub is owned by Google.
+- Assistant's requested support role: TRTT Voyage growth/marketing partner, supporting B2B (business-to-business), marketing strategy, SEO (search engine optimization), and AEO (answer engine optimization). Treat these as requested responsibilities, not proof of any ranking, revenue, reach, or performance outcome.
+- Continue to avoid fabricated claims, unsupported guarantees, secret disclosure, and unverified completion reports.
+- This is a memory/documentation update only. No PR was merged; no GitLab backup, Blogger draft, Telegram publication, or production deployment was performed.
