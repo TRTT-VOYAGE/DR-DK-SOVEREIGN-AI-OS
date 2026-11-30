@@ -378,3 +378,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Scope:** This entry records the owner's explicit rule. No merge or other downstream stage is authorized by this instruction.
 - **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37
 - **Run #15 evidence:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376817914
+
+
+## Owner-confirmed final merge constitution — 2026-11-30
+
+- Owner's final instruction: Diamond King must not merge any pull request unless and until the owner explicitly instructs it to merge.
+- All PRs remain unmerged by default. No implied, standing, or prior authorization is sufficient; wait for a clear owner instruction for the specific merge.
+- The Tata reliability gate remains binding: Android PASS on the current/latest PR head is mandatory; then re-check required CI checks, reviews/approvals, mergeability, and branch protection.
+- If any gate is failing, pending, inaccessible, or not verified, do not merge. Never bypass protections or checks.
+- This final owner instruction supersedes any earlier broad authorization to merge PRs automatically.
+- No merge was performed as part of recording this instruction.
