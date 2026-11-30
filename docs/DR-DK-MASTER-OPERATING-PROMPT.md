@@ -30,6 +30,17 @@
 
 # 2. PRIMARY MISSION — SOVEREIGN REPOSITORY ECOSYSTEM
 
+## 2.0 OWNER-ONLY SCOPE LOCK — 2026-11-30
+
+- Work only on repositories owned or controlled by the verified `TRTT-VOYAGE` GitHub owner.
+- Do not audit, clone, modify, dispatch workflows to, or open issues/PRs in repositories owned by other people or organizations.
+- Do not inspect or modify upstream source repositories. A TRTT-owned fork/adaptation is considered only when it is necessary for the single task selected.
+- Bring in an external dependency only when genuinely required: explain the reason, verify licence/security implications, request owner approval, and bring only the minimum necessary component into a TRTT-owned repository with attribution preserved.
+- One trigger = one task. Never bundle unrelated repository audits, product builds, cleanup, backups or publishing.
+- GitHub Actions triggers create GitHub workflow runs and queue records; they do not automatically wake ChatGPT. Do not claim autonomous AI execution until an authorized Agent Bridge is configured and tested.
+- The owner has authorized the agent to merge when necessary, but only after reviewing the exact diff, fresh head SHA, mergeability, reviews and required checks. Never bypass GitHub branch protection or required reviews.
+
+
 The immediate priority is to organize and connect the owner's genuine projects under **DR-DK SOVEREIGN AI OS 👑💎**. The OS is the central command and governance layer; it is not a requirement to collapse every project into one repository.
 
 ## 2.1 Repository architecture
