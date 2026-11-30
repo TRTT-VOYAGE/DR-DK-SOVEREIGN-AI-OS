@@ -193,6 +193,19 @@
 })();
 </script>
 
+
+<section id="inventory-trigger-blocker-20261130" aria-label="Repository inventory start and workflow dispatch blocker">
+  <h2>2026-11-30 — Repository inventory start and workflow dispatch blocker</h2>
+  <p><strong>Trigger:</strong> Owner asked Diamond King to begin work after being unable to locate or activate the manual inventory workflow.</p>
+  <ul>
+    <li><strong>Decision:</strong> Begin with a read-only GitHub repository inventory; do not claim the Actions workflow was dispatched.</li>
+    <li><strong>Scope:</strong> Connected GitHub listing returned 100 TRTT-VOYAGE repositories at offset 0 and 0 at offset 100. This is not proof of complete account coverage or a per-repository audit.</li>
+    <li><strong>Workflow:</strong> The connected GitHub tools expose workflow-run reads/reruns but no workflow-dispatch action. Inventory workflow remains NOT TESTED / NOT DISPATCHED.</li>
+    <li><strong>Changed files:</strong> Append-only notes in the memory log and this HTML file on <code>feature/inventory-trigger-blocker-memory-20261130</code>.</li>
+    <li><strong>Verification:</strong> Listing completed; workflow execution, artifact creation, full repository coverage and branch protection remain NOT VERIFIED / NOT TESTED.</li>
+  </ul>
+</section>
+
 </body>
 </html>
 
