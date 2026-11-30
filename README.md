@@ -13,6 +13,9 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [Engine Integration Map](registry/engine-map.json)
 - [Repository Provenance Snapshot](registry/repository-provenance.json)
 - [Repository Discovery Registry](registry/repositories.json)
+- [Audited Repository Scope — TRTT Voyage / DR-DK](docs/AUDITED-REPOSITORY-SCOPE.md)
+- [👑💎 TRTT MAGIC COMMAND CENTER — Diamond Version](Diamond%20King/trttmagic.html)
+- [Manual Repository Inventory Trigger](.github/workflows/diamond-repository-inventory.yml)
 
 **Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
 
