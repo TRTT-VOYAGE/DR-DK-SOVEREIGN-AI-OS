@@ -345,3 +345,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **macOS log:** native core and test targets built; CTest reported `100% tests passed out of 1`. Benchmark: C via ctypes median `2,131,186.61 ops/s`; Python fallback median `4,204,672.21 ops/s`; ratio `0.507x`. This narrow UTF-8 validation benchmark shows the C/ctypes path is slower for this workload; it does not measure model inference or full Brain latency.
 - **Status boundary:** GitHub-hosted Android virtual emulator test PASS; physical Android device test remains NOT TESTED. PR #37 remains open, unmerged, and owner review/merge is required.
 - **Evidence URL:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46374256136
+
+
+### Owner instruction — append-only memory and Tata merge gate — 2026-11-30
+
+- **Owner instruction:** The owner says they are training ChatGPT rather than merely using it, and reiterates that each instruction/decision should be preserved in the project memory for future work and PR integration. Treat this as a request for append-only memory discipline; never erase or rewrite earlier history.
+- **Decision requested:** Whether PR #37 should be merged under the reliability-first “Tata, not Tesla” principle.
+- **Decision:** HOLD MERGE until the latest-head GitHub Actions run completes successfully. Run #13 previously passed both Android emulator and macOS jobs on implementation commit `b92aa4de4f220cdb45c515302e73a87999a37a1c`; that alone is not sufficient for the current PR head.
+- **Latest verification at decision time:** PR #37 head `948c1e2d0fb8a123042521b27460fe2fa243d190`; workflow run #14 `46376332120` was in progress. macOS job `141704602392` completed success; Android JNI emulator job `141704602717` was still in progress at the time of inspection.
+- **Review state:** No PR reviews and no inline review threads were returned by GitHub at inspection. Mergeability was true and PR was open/unmerged. Branch protection / required-review policy was not independently verified.
+- **Scope:** No merge performed. Wait for Android job and overall run conclusion, then re-check PR head/status/reviews/required checks before any merge decision. Owner retains merge approval.
+- **Evidence:** PR https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37 ; Run #14 https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376332120
