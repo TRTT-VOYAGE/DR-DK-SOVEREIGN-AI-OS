@@ -1,0 +1,155 @@
+name: "👑💎 TRTT Voyage — Sovereign Trigger Console"
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Choose one TRTT task"
+        required: true
+        type: choice
+        options:
+          - FIRST_PARTY_REPOSITORY_AUDIT
+          - BUILD_ONE_TRTT_TASK
+          - VERIFY_PR
+          - MERGE_RETRY
+          - STATUS_REFRESH
+          - MEMORY_UPDATE
+      task_details:
+        description: "Exact task or context (one task only)"
+        required: false
+        type: string
+      pr_number:
+        description: "PR number, required for VERIFY_PR and MERGE_RETRY"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+  checks: read
+
+concurrency:
+  group: trtt-sovereign-trigger-console
+  cancel-in-progress: false
+
+jobs:
+  queue-and-inspect:
+    name: "Validate TRTT trigger and create visible work record"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create trigger record and inspect requested PR
+        id: trigger
+        uses: actions/github-script@v7
+        env:
+          REQUESTED_COMMAND: ${{ inputs.command }}
+          TASK_DETAILS: ${{ inputs.task_details }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            if (owner.toLowerCase() !== "trtt-voyage") {
+              core.setFailed("Scope guard: only TRTT-VOYAGE-owned repositories are allowed.");
+              return;
+            }
+
+            const allowed = new Set([
+              "FIRST_PARTY_REPOSITORY_AUDIT",
+              "BUILD_ONE_TRTT_TASK",
+              "VERIFY_PR",
+              "MERGE_RETRY",
+              "STATUS_REFRESH",
+              "MEMORY_UPDATE"
+            ]);
+            const command = process.env.REQUESTED_COMMAND;
+            const details = (process.env.TASK_DETAILS || "").trim();
+            const rawPr = (process.env.PR_NUMBER || "").trim();
+
+            if (!allowed.has(command)) {
+              core.setFailed("Unsupported trigger command.");
+              return;
+            }
+            if (command === "BUILD_ONE_TRTT_TASK" && !details) {
+              core.setFailed("BUILD_ONE_TRTT_TASK requires exact task details.");
+              return;
+            }
+
+            let prEvidence = "Not requested.";
+            if (command === "VERIFY_PR" || command === "MERGE_RETRY") {
+              if (!/^\\d+$/.test(rawPr) || Number(rawPr) < 1) {
+                core.setFailed("A valid PR number is required for this command.");
+                return;
+              }
+              const pull = await github.rest.pulls.get({
+                owner, repo, pull_number: Number(rawPr)
+              });
+              const pr = pull.data;
+              const checks = await github.rest.checks.listForRef({
+                owner, repo, ref: pr.head.sha, per_page: 100
+              });
+              const reviews = await github.rest.pulls.listReviews({
+                owner, repo, pull_number: Number(rawPr), per_page: 100
+              });
+              const conclusions = checks.data.check_runs.map(run =>
+                `${run.name}: ${run.status}/${run.conclusion || "pending"}`
+              );
+              prEvidence = [
+                `PR: #${pr.number} — ${pr.title}`,
+                `State: ${pr.state}; merged: ${Boolean(pr.merged)}; mergeable: ${pr.mergeable}`,
+                `Head: ${pr.head.sha}`,
+                `Base: ${pr.base.ref}`,
+                `Reviews returned: ${reviews.data.length}`,
+                `Checks: ${conclusions.length ? conclusions.join("; ") : "No check runs returned"}`,
+                "Branch protection and required-review rules are enforced by GitHub at merge time; this workflow does not bypass them."
+              ].join("\\n");
+            }
+
+            const stamp = new Date().toISOString().slice(0, 10);
+            const title = `👑💎 TRTT Trigger — ${command} — ${stamp} — run ${context.runNumber}`;
+            const body = [
+              "# TRTT Sovereign Trigger Record",
+              "",
+              `- Command: \`${command}\``,
+              `- Scope: \`${owner}/<TRTT-owned repositories only>\``,
+              `- Trigger run: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
+              `- Requested by: ${context.actor}`,
+              `- Timestamp: ${new Date().toISOString()}`,
+              "",
+              "## Task details",
+              details || "No additional task details supplied.",
+              "",
+              "## PR evidence",
+              prEvidence,
+              "",
+              "## Execution boundary",
+              "- This workflow creates a visible queue record and reads PR metadata only.",
+              "- It does not modify another repository, create branches/commits/PRs, merge, deploy, publish, or access secrets.",
+              "- A GitHub Actions run does not automatically wake ChatGPT. Agent Bridge status remains NOT VERIFIED until a separately authorized bridge is configured and tested.",
+              "- Diamond King must inspect this record, execute one task only, and append evidence to the GitHub memory log."
+            ].join("\\n");
+
+            const issue = await github.rest.issues.create({
+              owner, repo, title, body
+            });
+            core.setOutput("issue_url", issue.data.html_url);
+            core.setOutput("issue_number", String(issue.data.number));
+            await core.summary
+              .addHeading("👑💎 TRTT Trigger Accepted")
+              .addTable([
+                [{data:"Field",header:true},{data:"Result",header:true}],
+                ["Command", command],
+                ["Scope", "TRTT-VOYAGE owner-controlled repositories only"],
+                ["Queue issue", `#${issue.data.number}`],
+                ["PR evidence", prEvidence]
+              ])
+              .addLink("Open trigger record", issue.data.html_url)
+              .write();
+
+      - name: Publish trigger output
+        run: |
+          echo "TRTT trigger workflow completed."
+          echo "The GitHub issue is the durable queue record."
+          echo "This run does not wake ChatGPT or perform an automatic merge."
