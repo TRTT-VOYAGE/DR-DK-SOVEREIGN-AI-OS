@@ -18,7 +18,7 @@ permissions:
 jobs:
   android-emulator:
     name: Android JNI instrumented emulator test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -37,6 +37,9 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          emulator-boot-timeout: 600
           script: cd core/native/android/jni-harness && gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
   macos-build-and-benchmark:
     name: macOS CMake tests and performance microbenchmark
