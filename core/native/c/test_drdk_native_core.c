@@ -1,4 +1,7 @@
 #include "drdk_native_core.h"
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <assert.h>
 #include <stddef.h>
 #include <stdint.h>
