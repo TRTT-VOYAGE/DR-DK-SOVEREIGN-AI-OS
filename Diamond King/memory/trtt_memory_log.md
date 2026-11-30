@@ -214,3 +214,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction:** Updated tests/test_diamond_brain.py to use a real Python NUL escape in the test string. The production validator was not the cause of the failure.
 - **Next verification:** Wait for the new pull-request workflow runs and inspect their job results before reporting CI PASS.
 - **Status:** Test fixture corrected on the feature branch; CI rerun pending.
+
+## 2026-11-30 — C native core CI verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/33
+- **Initial run:** The first PR-triggered test attempt failed because the new NUL-boundary test fixture was double-escaped. The C build and sanitizer test themselves passed. The fixture was corrected in a follow-up commit; the production validator was not changed for this issue.
+- **Successful rerun — Local Brain Starter CI:** run #22, run ID 46327707706. C shared-library build PASS; C tests with AddressSanitizer/UndefinedBehaviorSanitizer PASS; Python compilation PASS; Python unit tests with C native core enabled PASS; JSX syntax PASS.
+- **Successful rerun — DR-DK Sovereign Command Router:** run #25, run ID 46327707693. Router and adapter unit tests PASS.
+- **PR state:** OPEN, mergeable=true, merged=false. No review submissions returned at verification time.
+- **Owner gate:** Do not merge automatically; owner review and merge remain required.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** C native implementation and PR-triggered CI verified PASS; Android/mobile and live Ollama inference remain NOT TESTED.
