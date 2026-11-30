@@ -30,7 +30,8 @@ jobs:
         run: |
           node <<'NODE'
           const fs = require('node:fs/promises');
-          const owner = process.env.OWNER;
+          async function main() {
+  const owner = process.env.OWNER;
           const token = process.env.GH_TOKEN;
           const all = [];
           for (let page = 1; page <= 30; page++) {
@@ -95,6 +96,8 @@ jobs:
           ].join('\n');
           await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary + '\n');
           console.log(JSON.stringify({ generated_at: report.generated_at, counts }, null, 2));
+          }
+          main().catch(error => { console.error(error); process.exitCode = 1; });
           NODE
 
       - name: Upload machine-readable inventory
