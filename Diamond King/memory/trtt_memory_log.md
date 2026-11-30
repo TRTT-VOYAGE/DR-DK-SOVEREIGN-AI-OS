@@ -305,3 +305,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Next verification:** Wait for the PR workflow rerun. Android JNI remains NOT VERIFIED until the emulator boots and instrumentation tests complete. Physical Android device testing remains NOT TESTED.
 - **PR:** #35, branch `feature/drdk-android-jni-macos-benchmark-20261130`; owner review/merge still required.
 - **GitLab / Blogger / Telegram:** Not executed.
+
+
+### Android emulator disk partition correction — 2026-11-30
+
+- **Run:** PR #36 workflow run `46331299439`; macOS benchmark job PASS, Android emulator job FAIL.
+- **Root cause from emulator log:** AVD creation reached emulator launch, then QEMU reported `Not enough space to create userdata partition. Available: 7206.77 MB ... need 7372.80 MB`. The previous ADB not-found and boot-timeout messages were downstream symptoms; runner pinning alone did not resolve it.
+- **Correction on existing PR branch:** Set the android-emulator-runner `disk-size: 4G` input to bound the AVD data partition below available runner disk capacity. This is a supported action input for AVD data partition sizing.
+- **Verification:** Workflow and memory changes must be fetched back and a fresh CI run must complete before Android JNI is marked PASS. Previous Android instrumentation assertions were not reached. Physical Android device testing remains NOT TESTED.
+- **Scope:** CI workflow and append-only memory only; no production code or main-branch change.
