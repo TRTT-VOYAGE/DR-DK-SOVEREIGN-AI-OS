@@ -268,3 +268,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction:** Limit setup-android package installation to `platform-tools`; Gradle/AGP installs the pinned platform and NDK required by the harness. Update Java setup action to v5.
 - **macOS job:** The first workflow run reported the macOS job as cancelled, with no job steps/logs returned. It has not produced a build or benchmark result.
 - **Next:** Re-run the workflow after the setup correction; no Android/macOS test PASS is claimed until new run evidence exists.
+
+
+### CI correction — retired macOS 14 runner
+
+- **Runner evidence:** The first macOS job was cancelled before steps ran. Current GitHub runner-image documentation states macOS 14 GitHub Actions images were retired on 2026-11-02; this explains why the `macos-14` label is no longer usable on the current date.
+- **Correction:** Change the macOS benchmark job to the supported `macos-15` arm64 runner.
+- **Source:** GitHub `actions/runner-images` availability table and retirement notice (macOS 14 retired November 2, 2026).
+- **Verification:** macOS build/CTest and benchmark remain pending a successful rerun.
