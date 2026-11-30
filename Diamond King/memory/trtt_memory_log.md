@@ -294,3 +294,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Android NDK job:** Failed during `android-actions/setup-android@v3` for the same obsolete `tools` SDK package; the NDK install/build steps were skipped.
 - **Correction:** Apply `packages: platform-tools` to the existing platform-matrix workflow as well. The dedicated JNI workflow already uses this fix.
 - **Status:** Android NDK cross-build rerun pending; no Android NDK PASS claimed yet.
+
+
+### Android JNI emulator CI diagnosis and runner correction — 2026-11-30
+
+- **Runs checked:** Android JNI emulator runs `46329813812` and `46329887120` both completed with FAILURE. The NDK arm64-v8a cross-build, Windows CMake/CTest, Linux CMake/CTest, and macOS CMake/CTest/benchmark jobs completed successfully.
+- **Failure evidence:** Android job logs show the emulator never registered as `emulator-5554` (`adb: device 'emulator-5554' not found`) and ended with `Timeout waiting for emulator to boot`. The test APK/instrumentation assertions were therefore not reached; this is emulator provisioning/boot failure, not a demonstrated JNI test failure.
+- **Correction on existing PR branch:** Pin Android emulator job to `ubuntu-24.04` rather than the floating `ubuntu-latest` image and set explicit headless SwiftShader/no-audio/no-boot-animation options, disable animations, and retain a 600-second boot timeout.
+- **Scope:** Only the Android CI workflow changed. No production code, main branch, secrets, or deployment settings changed.
+- **Next verification:** Wait for the PR workflow rerun. Android JNI remains NOT VERIFIED until the emulator boots and instrumentation tests complete. Physical Android device testing remains NOT TESTED.
+- **PR:** #35, branch `feature/drdk-android-jni-macos-benchmark-20261130`; owner review/merge still required.
+- **GitLab / Blogger / Telegram:** Not executed.
