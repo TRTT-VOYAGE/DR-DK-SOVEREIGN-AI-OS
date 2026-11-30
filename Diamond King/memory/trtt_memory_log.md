@@ -441,3 +441,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Merge authority update:** Abu Taher authorizes Diamond King to merge when necessary after exact diff, fresh head SHA, mergeability, reviews, required checks and GitHub branch protections are verified. No bypass.
 - **Retry guidance:** If required checks are pending, wait 5 minutes and re-trigger. If GitHub blocks due to review, branch protection or permission, report the specific blocker; waiting alone will not fix it.
 - **Branch:** `feature/trtt-owner-only-trigger-console-20261130`. PR creation and all changed-file read-backs are pending. Trigger workflow execution NOT TESTED; no main-branch change, external repository write, deployment, publishing or secret access performed.
+
+
+### Private-repository status display correction and PR #42 verification — 2026-11-30
+- **Repository visibility:** GitHub metadata confirms `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is private. An unauthenticated browser request to the Actions API would not provide reliable live run data.
+- **Correction:** Removed the unauthenticated Actions API fetch from the HTML dashboard. The dashboard now links to the authenticated GitHub Actions page for actual live run status and history; no credentials or private data are exposed in HTML.
+- **PR #42:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/42 — OPEN, unmerged at this record; branch `feature/trtt-owner-only-trigger-console-20261130`; head at prior verification `d92a711754a370b4718067bc88b4cce8a44302d9`. 8 files changed.
+- **CI:** PR-associated Local Brain Starter CI run #40 (ID `46424165650`) completed SUCCESS. JSX syntax, C native tests with sanitizers, Python compile and unit tests all passed. This run does not prove the new manual trigger was dispatched.
+- **Trigger workflow:** YAML syntax parsed successfully in local validation; GitHub workflow_dispatch execution NOT TESTED because the workflow is not yet on the default branch.
+- **PR reviews:** No submitted reviews or inline review threads returned at inspection. Main branch protection is reported disabled; GitHub merge endpoint remains authoritative for any server-side requirements.
+- **Agent Bridge:** NOT VERIFIED / BLOCKED. GitHub Actions creates a queue issue but does not wake ChatGPT.
+- **No merge, default-branch write, external repository write, deployment, publishing or secret access performed in this task.**
