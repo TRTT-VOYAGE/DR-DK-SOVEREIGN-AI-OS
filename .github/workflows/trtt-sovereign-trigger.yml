@@ -125,7 +125,7 @@ jobs:
               prEvidence,
               "",
               "## Execution boundary",
-              "- This workflow creates a visible queue record and reads PR metadata only.",
+              "- This workflow creates a visible queue record and reads PR metadata only. Never enter secret values in trigger inputs.",
               "- It does not modify another repository, create branches/commits/PRs, merge, deploy, publish, or access secrets.",
               "- A GitHub Actions run does not automatically wake ChatGPT. Agent Bridge status remains NOT VERIFIED until a separately authorized bridge is configured and tested.",
               "- Diamond King must inspect this record, execute one task only, and append evidence to the GitHub memory log."
