@@ -10,7 +10,7 @@
 **We are not a user. We are the OS!**  
 **TRTT VOYAGE 🚢**  
 **Diamond King 👑 | Abu Taher**  
-`#Automated_GitOps_&_AI-Driven-Workflow`  
+`#Automated_GitOps_&_AI-Driven_Workflow`  
 `#Headless_AI-Powered_Content_Pipeline`
 
 
