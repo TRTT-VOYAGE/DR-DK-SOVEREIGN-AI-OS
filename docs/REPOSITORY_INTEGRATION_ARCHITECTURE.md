@@ -96,14 +96,14 @@ Each enrolled repository must declare:
 - A 190-result GitHub repository discovery snapshot is being added here.
 - Full OS runtime, multi-repository dispatch, automated security review, GitLab mirroring, restore drills, Blogger and Telegram integration are **NOT TESTED**.
 
-## 10. Next safe build sequence
+## 10. Next safe build sequence — TRTT-owned repositories only
 
-1. Validate registry schema and repository inventory pagination.
-2. Classify the TRTT first-party projects separately from third-party forks.
-3. Complete security review of the Newspaper Bot fork before any workflow run.
-4. Extend dry-run dispatcher with repository contracts, still no writes.
-5. Pilot read-only inspection on the OS, Command Center and Profile Hub.
-6. Enable PR-only operations one repository at a time after evidence.
+1. Keep the existing 100-row connector listing and 192-result search snapshot as dated historical evidence; do not launch another broad inventory unless a specific owner-selected task requires it.
+2. Select one TRTT-VOYAGE-owned repository for the next task and confirm its purpose before inspecting or editing it.
+3. Build or repair only that repository's requested capability on a feature branch.
+4. Verify the changed files, tests, current PR head, reviews and required checks.
+5. Merge only when the owner's standing authorization and GitHub's protections permit it.
+6. Do not audit, dispatch to, or modify any upstream repository or repository owned by another person or organization.
 
 
 ## 11. Autonomous Product Factory target
