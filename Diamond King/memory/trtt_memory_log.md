@@ -307,6 +307,108 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **GitLab / Blogger / Telegram:** Not executed.
 
 
+### Android emulator disk partition correction — 2026-11-30
+
+- **Run:** PR #36 workflow run `46331299439`; macOS benchmark job PASS, Android emulator job FAIL.
+- **Root cause from emulator log:** AVD creation reached emulator launch, then QEMU reported `Not enough space to create userdata partition. Available: 7206.77 MB ... need 7372.80 MB`. The previous ADB not-found and boot-timeout messages were downstream symptoms; runner pinning alone did not resolve it.
+- **Correction on existing PR branch:** Set the android-emulator-runner `disk-size: 4G` input to bound the AVD data partition below available runner disk capacity. This is a supported action input for AVD data partition sizing.
+- **Verification:** Workflow and memory changes must be fetched back and a fresh CI run must complete before Android JNI is marked PASS. Previous Android instrumentation assertions were not reached. Physical Android device testing remains NOT TESTED.
+- **Scope:** CI workflow and append-only memory only; no production code or main-branch change.
+
+
+### Android emulator image-size correction — 2026-11-30
+
+- **Run:** PR #37 workflow run `46369551888`; macOS CMake/CTest/benchmark PASS; Android emulator job FAIL.
+- **Failure evidence:** The log confirms `disk-size: 4G` was applied to `disk.dataPartition.size`, but QEMU still reported `Not enough space to create userdata partition. Available: 7204.71 MB ... need 7372.80 MB`. The emulator did not boot and JNI instrumentation tests were not reached.
+- **Diagnosis:** Reducing the AVD data partition alone did not remove the large base userdata-image requirement from the full `google_apis` system image.
+- **Correction on PR #37 branch:** Switch the test-only emulator target to `google_atd` (Google Android Test Device image), intended for automated testing with a leaner image; retain API 35, x86_64, and the 4G partition setting. No application runtime or JNI implementation changed.
+- **Verification:** This is a hypothesis-driven CI infrastructure correction. A fresh workflow run must prove emulator boot and instrumentation success; no Android PASS claimed yet. Physical Android device testing remains NOT TESTED.
+- **Scope:** Android CI workflow and append-only memory only. No main-branch change, production deployment, secrets, or live publishing.
+- **Sources reviewed:** ReactiveCircus android-emulator-runner action README/action inputs; Android emulator system-image target options.
+
+
+### Android emulator CPU acceleration correction — 2026-11-30
+
+- **Run:** PR #37 workflow run `46371566335`; macOS CMake/CTest/benchmark PASS; Android emulator job FAIL.
+- **Failure evidence:** The `google_atd` image and 4G userdata partition were created successfully; emulator log confirmed disk requirements were met. The action could not access `/dev/kvm`, selected `-accel off`, and the Android Emulator rejected software CPU emulation because `ANDROID_I_WANT_MY_TCG` was not set. JNI instrumentation tests were not reached.
+- **Correction on PR #37 branch:** Add a pre-launch step that applies the documented KVM udev permissions when `/dev/kvm` exists. If KVM is still unavailable, explicitly export `ANDROID_I_WANT_MY_TCG=yes` so current emulator versions permit the action's software-acceleration fallback. Retain the `google_atd` target, 4G partition, and 600-second boot timeout.
+- **Verification:** This is a CI infrastructure correction based on the exact runner log and Android emulator command-line requirements. A fresh completed CI run must verify whether KVM or TCG can boot this emulator and complete instrumentation. No Android PASS claimed. Physical Android device testing remains NOT TESTED.
+- **Scope:** Android CI workflow and append-only memory only. No Brain runtime, JNI source, main branch, secrets, or production deployment changed.
+- **Sources reviewed:** Android Emulator command-line acceleration documentation; ReactiveCircus android-emulator-runner action README and source; GitHub Actions runner log.
+
+
+### Reliability-first engineering principle and PR #37 verification — 2026-11-30
+
+- **Owner principle:** Prefer dependable, durable, maintainable, well-tested engineering over headline speed or novelty. The owner's analogy is "আমার Tesla লাগবো না, আমার Tata লাগবো! স্পিড কম হউক, কিন্তু মাল ১ নাম্বার হউক, আজীবন চলবো!" Apply this as a quality principle: reliability, safety, serviceability, compatibility, and long-term maintainability before raw performance. Do not claim speed gains without benchmark evidence.
+- **PR #37 verification evidence:** Workflow run `46374256136` (run #13) is associated with PR head `b92aa4de4f220cdb45c515302e73a87999a37a1c`. Both jobs completed with conclusion `success`: Android JNI instrumented emulator test and macOS CMake/CTest/benchmark.
+- **Android log:** `Starting 3 tests on emulator-5554 - 15`; `Finished 3 tests on emulator-5554 - 15`; Gradle reported `BUILD SUCCESSFUL in 2m 40s`.
+- **macOS log:** native core and test targets built; CTest reported `100% tests passed out of 1`. Benchmark: C via ctypes median `2,131,186.61 ops/s`; Python fallback median `4,204,672.21 ops/s`; ratio `0.507x`. This narrow UTF-8 validation benchmark shows the C/ctypes path is slower for this workload; it does not measure model inference or full Brain latency.
+- **Status boundary:** GitHub-hosted Android virtual emulator test PASS; physical Android device test remains NOT TESTED. PR #37 remains open, unmerged, and owner review/merge is required.
+- **Evidence URL:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46374256136
+
+
+### Owner instruction — append-only memory and Tata merge gate — 2026-11-30
+
+- **Owner instruction:** The owner says they are training ChatGPT rather than merely using it, and reiterates that each instruction/decision should be preserved in the project memory for future work and PR integration. Treat this as a request for append-only memory discipline; never erase or rewrite earlier history.
+- **Decision requested:** Whether PR #37 should be merged under the reliability-first “Tata, not Tesla” principle.
+- **Decision:** HOLD MERGE until the latest-head GitHub Actions run completes successfully. Run #13 previously passed both Android emulator and macOS jobs on implementation commit `b92aa4de4f220cdb45c515302e73a87999a37a1c`; that alone is not sufficient for the current PR head.
+- **Latest verification at decision time:** PR #37 head `948c1e2d0fb8a123042521b27460fe2fa243d190`; workflow run #14 `46376332120` was in progress. macOS job `141704602392` completed success; Android JNI emulator job `141704602717` was still in progress at the time of inspection.
+- **Review state:** No PR reviews and no inline review threads were returned by GitHub at inspection. Mergeability was true and PR was open/unmerged. Branch protection / required-review policy was not independently verified.
+- **Scope:** No merge performed. Wait for Android job and overall run conclusion, then re-check PR head/status/reviews/required checks before any merge decision. Owner retains merge approval.
+- **Evidence:** PR https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37 ; Run #14 https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376332120
+
+
+### Owner reiteration — training and PR #37 Tata merge decision — 2026-11-30
+
+- **Owner instruction:** The owner reiterates that ChatGPT is being trained through explicit instructions, not merely used, and that each meaningful instruction, decision, action, and verification should be preserved in the append-only project memory and carried into the relevant PR history. Preserve prior entries; do not erase history. Record operationally relevant decisions rather than secrets or unnecessary verbatim personal content.
+- **Decision:** Do NOT merge PR #37 yet under the reliability-first Tata principle. Wait for the latest-head CI run to complete, then verify all required checks, review state, and mergeability.
+- **PR state at inspection:** PR #37 is open, unmerged, and reported mergeable=true. Latest head: `4967529f9e0b53c9c3047e5172853c4e51f3d6f3`. No submitted PR reviews were returned.
+- **Latest-head CI:** Workflow run #15, ID `46376817914`, is associated with the latest head. macOS CMake/CTest/benchmark job `141706165499` completed success. Android JNI emulator job `141706165074` remains in progress at inspection; instrumentation test step is still running. Therefore latest-head verification is incomplete.
+- **Branch protection:** Direct branch-protection API read returned HTTP 403 (resource not accessible by integration). Required-review/branch-protection rules are NOT VERIFIED; do not infer that no protection exists.
+- **Scope:** No merge, deployment, GitLab backup, Blogger draft, or Telegram publication performed. Owner approval remains required for merge.
+- **Evidence:** PR https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37 ; Run #15 https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376817914
+
+
+### Owner-confirmed Tata merge rule — 2026-11-30
+
+- **Explicit owner confirmation:** “HOLD! Android PASS না হইলে Merge নাই! এইটাই Tata নিয়ম!”
+- **Binding decision rule for PR #37:** HOLD merge unless the Android JNI emulator test on the current/latest PR head completes with a verified PASS. A previous commit's Android PASS is not sufficient for a newer head. After Android PASS, re-check all current required CI checks, PR reviews/required approvals, mergeability, and branch protection where accessible before recommending or executing a merge.
+- **Engineering principle:** Reliability and durable quality over speed or novelty. Never merge on assumption, partial logs, or stale CI evidence.
+- **Current PR state at memory update:** PR #37 remains open and unmerged; head at inspection was `4b8c2d9a1e7957340444459f750e0c4b514a2fa8`. Latest observed Run #15 Android emulator job was still in progress at the prior inspection; no Android PASS claimed.
+- **Scope:** This entry records the owner's explicit rule. No merge or other downstream stage is authorized by this instruction.
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37
+- **Run #15 evidence:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376817914
+
+
+## Owner-confirmed final merge constitution — 2026-11-30
+
+- Owner's final instruction: Diamond King must not merge any pull request unless and until the owner explicitly instructs it to merge.
+- All PRs remain unmerged by default. No implied, standing, or prior authorization is sufficient; wait for a clear owner instruction for the specific merge.
+- The Tata reliability gate remains binding: Android PASS on the current/latest PR head is mandatory; then re-check required CI checks, reviews/approvals, mergeability, and branch protection.
+- If any gate is failing, pending, inaccessible, or not verified, do not merge. Never bypass protections or checks.
+- This final owner instruction supersedes any earlier broad authorization to merge PRs automatically.
+- No merge was performed as part of recording this instruction.
+
+
+## Owner instruction — truth-first memory and TRTT growth role — 2026-11-30
+
+- Owner requests that conversations and assistant outputs be represented in memory with the highest possible factual accuracy.
+- Record only information supported by the conversation or verified evidence. Clearly distinguish verified facts, owner decisions/instructions, proposals, assumptions, and NOT VERIFIED items. Never convert an assumption or an assistant claim into a verified fact.
+- Do not promise literal 100% infallibility. If a detail cannot be verified, say so; if an error is discovered, preserve the historical record and append a correction with evidence rather than silently erasing history.
+- Owner states GitHub is their own property and wants to build it into a best-in-class OS. Respect the owner's authority and repository boundaries; do not imply GitHub is owned by Google.
+- Assistant's requested support role: TRTT Voyage growth/marketing partner, supporting B2B (business-to-business), marketing strategy, SEO (search engine optimization), and AEO (answer engine optimization). Treat these as requested responsibilities, not proof of any ranking, revenue, reach, or performance outcome.
+- Continue to avoid fabricated claims, unsupported guarantees, secret disclosure, and unverified completion reports.
+- This is a memory/documentation update only. No PR was merged; no GitLab backup, Blogger draft, Telegram publication, or production deployment was performed.
+
+
+## Owner instruction — GitHub as sole application portfolio — 2026-11-30
+
+- **Trigger:** Owner clarified how to prepare the OpenAI Growth Marketing Manager, B2B SEO & AEO stretch application.
+- **Decision:** Use the owner's GitHub repository/repositories as the sole portfolio and primary evidence source in the application. Do not request or add a separate CV, LinkedIn profile, client history, or employment claims unless the owner later changes this instruction.
+- **Evidence standard:** Inspect actual accessible GitHub repositories, files, commits, pull requests, workflow runs, tests, and measurable outcomes before citing them. Link only verified repositories and artifacts. Do not claim all repositories were inspected when coverage is partial.
+- **Truth boundary:** The owner has stated that they have no prior SEO job or SEO clients. Do not invent professional employment, clients, years of experience, rankings, leads, revenue, or AEO outcomes. Present TRTT Voyage and DR-DK OS work only as the evidence supports it; distinguish founder/project-building experience from formal employment.
+- **Application status:** Stretch application intent confirmed by owner. Application has not yet been drafted or submitted in this memory update.
+- **Scope:** Documentation-only. No PR merge, GitLab backup, Blogger draft, Telegram publication, or production deployment performed.
 ### TRTT GitHub-first housekeeping decision and PR #37 current-head audit — 2026-11-30
 
 - **Owner trigger:** The owner asks whether to organize the TRTT-owned GitHub repositories first or work on PR #37, emphasizing factual accuracy and that TRTT Voyage must continue.
