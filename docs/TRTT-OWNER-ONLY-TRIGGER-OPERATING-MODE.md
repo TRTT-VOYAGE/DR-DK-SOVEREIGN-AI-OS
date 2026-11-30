@@ -29,7 +29,7 @@
 
 The workflow `.github/workflows/trtt-sovereign-trigger.yml` exposes a manual GitHub Actions trigger. It validates the selected command, checks the TRTT-VOYAGE owner boundary, reads PR metadata when requested, and creates a durable issue in the Sovereign OS repository.
 
-**Important limitation:** GitHub Actions does not automatically start a ChatGPT conversation or wake the Diamond King model. The workflow currently creates a visible queue record; it does not itself execute AI reasoning, write project code, or merge a PR. An authorized Agent Bridge is required for true button-to-agent execution. Until that bridge is configured and tested, report it as **NOT VERIFIED / BLOCKED**, never as live autonomous execution.
+**Important limitation:** GitHub Actions does not automatically start a ChatGPT conversation or wake the Diamond King model. The workflow currently creates a visible queue record; it does not itself execute AI reasoning, write project code, or merge a PR. Because the Sovereign OS repository is private, the dashboard links to the authenticated Actions page rather than attempting an unauthenticated public API request for run details. An authorized Agent Bridge is required for true button-to-agent execution. Until that bridge is configured and tested, report it as **NOT VERIFIED / BLOCKED**, never as live autonomous execution.
 
 ## Merge retry and waiting guidance
 
