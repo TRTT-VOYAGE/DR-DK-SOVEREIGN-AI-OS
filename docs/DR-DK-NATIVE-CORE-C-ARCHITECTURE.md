@@ -105,3 +105,12 @@ Before any release candidate:
 - Runtime integration and benchmark: **NOT TESTED**.
 
 The C validation module is implemented and wired into the local Python Brain adapter when a compatible shared library is built and configured. This is a real native input-validation component, not a C-based language model or inference engine. The model runtime remains Ollama.
+
+## 10. Cross-platform build status
+
+- Linux desktop CMake build and CTest: covered by the native platform CI matrix.
+- Windows desktop CMake build and CTest: covered by the native platform CI matrix.
+- Android NDK arm64-v8a cross-compilation: covered by the native platform CI matrix using NDK 27.2.12479018 and Android API 24.
+- The same portable C11 source and versioned ABI are reused; platform-specific duplicate implementations are not maintained.
+- Android JNI/application integration, APK packaging, emulator/device execution, and mobile crash isolation remain NOT TESTED until the actual Android app bridge and package are identified.
+- macOS build, 32-bit Android ABIs, and performance benchmarks remain NOT TESTED.
