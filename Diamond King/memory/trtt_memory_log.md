@@ -344,3 +344,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** `feature/trtt-github-housekeeping-audit-memory-20261130`; documentation is being added to existing open PR #38 rather than creating a duplicate PR.
 - **Verification:** New document and README link are to be fetched back from this branch before reporting PASS.
 - **No GitLab backup, Blogger draft, Telegram publication, production deployment, or repository deletion performed.
+
+
+### Audit scope documentation read-back verification — 2026-11-30
+
+- **PASS:** Fetched `docs/AUDITED-REPOSITORY-SCOPE.md` from the feature branch; owner identity, PR #37 head, fork/adaptation provenance policy, experiment status, and explicit non-production disclaimers are present.
+- **PASS:** Fetched `README.md`; the new audit-scope document link is present.
+- **PASS:** Fetched `Diamond King/memory/trtt_memory_log.md` and `Diamond King/trttmagic.html`; both contain this audit-scope record.
+- **PR #38:** OPEN, unmerged, mergeable=true at latest metadata read; branch `feature/trtt-github-housekeeping-audit-memory-20261130`; head `6da68161f78bdbea0ee54631613b1590b6537fcc`. Four files changed, documentation-only. No merge performed.
+- **PR #37:** Rechecked OPEN, unmerged, mergeable=true; current head `b7d7b9793ffe7eccc88f19257404b9c962189aff`. Actions run #21 `46387613753` completed with conclusion SUCCESS for that head. Branch protection/required-review status remains NOT VERIFIED; physical Android device testing remains NOT TESTED.
+- **Correction to prior pending note:** The audit document and README link have now been read back successfully; the earlier statement that read-back was still pending is superseded by this verified entry.
+- No PR #37 changes or merge, no repository cleanup, GitLab backup, Blogger draft, Telegram publication, or production deployment performed.
