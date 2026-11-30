@@ -367,3 +367,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch protection:** Direct branch-protection API read returned HTTP 403 (resource not accessible by integration). Required-review/branch-protection rules are NOT VERIFIED; do not infer that no protection exists.
 - **Scope:** No merge, deployment, GitLab backup, Blogger draft, or Telegram publication performed. Owner approval remains required for merge.
 - **Evidence:** PR https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37 ; Run #15 https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376817914
+
+
+### Owner-confirmed Tata merge rule — 2026-11-30
+
+- **Explicit owner confirmation:** “HOLD! Android PASS না হইলে Merge নাই! এইটাই Tata নিয়ম!”
+- **Binding decision rule for PR #37:** HOLD merge unless the Android JNI emulator test on the current/latest PR head completes with a verified PASS. A previous commit's Android PASS is not sufficient for a newer head. After Android PASS, re-check all current required CI checks, PR reviews/required approvals, mergeability, and branch protection where accessible before recommending or executing a merge.
+- **Engineering principle:** Reliability and durable quality over speed or novelty. Never merge on assumption, partial logs, or stale CI evidence.
+- **Current PR state at memory update:** PR #37 remains open and unmerged; head at inspection was `4b8c2d9a1e7957340444459f750e0c4b514a2fa8`. Latest observed Run #15 Android emulator job was still in progress at the prior inspection; no Android PASS claimed.
+- **Scope:** This entry records the owner's explicit rule. No merge or other downstream stage is authorized by this instruction.
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/37
+- **Run #15 evidence:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46376817914
