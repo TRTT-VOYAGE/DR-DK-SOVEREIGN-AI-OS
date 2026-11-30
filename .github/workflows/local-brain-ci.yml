@@ -4,6 +4,10 @@ on:
     paths:
       - "main.py"
       - "diamond_brain.py"
+      - "native_core.py"
+      - "core/native/c/**"
+      - "core/README.md"
+      - "README.md"
       - "app.jsx"
       - "index.html"
       - "tests/**"
@@ -13,6 +17,10 @@ on:
     paths:
       - "main.py"
       - "diamond_brain.py"
+      - "native_core.py"
+      - "core/native/c/**"
+      - "core/README.md"
+      - "README.md"
       - "app.jsx"
       - "index.html"
       - "tests/**"
@@ -27,9 +35,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Build C native shared library
+        run: |
+          mkdir -p /tmp/drdk-native-core
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -fPIC -shared -DDRDK_NATIVE_CORE_BUILD=1 core/native/c/drdk_native_core.c -o /tmp/drdk-native-core/libdrdk_native_core.so
+      - name: Run C native core tests with sanitizers
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer core/native/c/drdk_native_core.c core/native/c/test_drdk_native_core.c -o /tmp/drdk-native-core/test-native-core
+          ASAN_OPTIONS=detect_leaks=1 /tmp/drdk-native-core/test-native-core
       - name: Compile Python sources
-        run: python -m py_compile main.py diamond_brain.py
-      - name: Run unit tests
+        run: python -m py_compile main.py diamond_brain.py native_core.py
+      - name: Run unit tests with C native core enabled
+        env:
+          DRDK_C_CORE_LIBRARY: /tmp/drdk-native-core/libdrdk_native_core.so
         run: python -m unittest discover -s tests -v
   jsx-syntax:
     runs-on: ubuntu-latest
