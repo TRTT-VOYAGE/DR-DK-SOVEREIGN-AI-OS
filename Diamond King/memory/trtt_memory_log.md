@@ -190,3 +190,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** Pending feature-branch read-back and PR metadata checks.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Status:** Documentation change prepared for owner review; native implementation remains a separate future task.
+
+## 2026-11-30 — C native runtime implementation
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** BUILD — implement C in the actual DR-DK Brain repository, not documentation alone.
+- **Brain repository identified:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS. The similarly named TRTT-VOYAGE-AI repository is a family game project, not the Brain runtime.
+- **Decision:** Add a real C11 native library under core/native/c and connect the Python Brain adapter through an optional versioned ctypes ABI. Keep Ollama as the model runtime; C performs bounded UTF-8 input validation, not model inference. Preserve the Python fallback if the shared library is absent.
+- **Branch:** feature/drdk-c-runtime-20261130
+- **Files added:** core/native/c/drdk_native_core.h; core/native/c/drdk_native_core.c; core/native/c/test_drdk_native_core.c; core/native/c/CMakeLists.txt; native_core.py; tests/test_native_core.py.
+- **Files updated:** main.py (health endpoint reports C/fallback backend); diamond_brain.py (validates through C when configured); .github/workflows/local-brain-ci.yml (strict C build, sanitizer test and Python tests); README.md; core/README.md; docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md; docs/DR-DK-MASTER-OPERATING-PROMPT.md; Diamond King/trttmagic.html; this append-only memory log.
+- **Local verification:** GCC strict-warning shared-library build PASS; CMake build PASS; CTest 1/1 PASS; ASan/UBSan C test PASS; Python compile PASS; Brain/native unit tests 11/11 PASS with compiled C library configured.
+- **Runtime boundary:** The native module is optional and loads only from an explicit DRDK_C_CORE_LIBRARY path or the repository's local CMake build directory. Python fallback remains available. No Ollama inference was run.
+- **Not tested:** GitHub Actions run (pending PR); Android NDK build/device test; Windows/macOS builds; mobile process isolation; model inference; performance benchmark.
+- **Third-party boundary:** No changes to the Ollama fork, upstream Ollama, or other external repositories.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** C runtime source and Python integration implemented on a feature branch; PR and remote read-back verification pending.
