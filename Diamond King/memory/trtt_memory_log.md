@@ -314,3 +314,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction on existing PR branch:** Set the android-emulator-runner `disk-size: 4G` input to bound the AVD data partition below available runner disk capacity. This is a supported action input for AVD data partition sizing.
 - **Verification:** Workflow and memory changes must be fetched back and a fresh CI run must complete before Android JNI is marked PASS. Previous Android instrumentation assertions were not reached. Physical Android device testing remains NOT TESTED.
 - **Scope:** CI workflow and append-only memory only; no production code or main-branch change.
+
+
+### Android emulator image-size correction — 2026-11-30
+
+- **Run:** PR #37 workflow run `46369551888`; macOS CMake/CTest/benchmark PASS; Android emulator job FAIL.
+- **Failure evidence:** The log confirms `disk-size: 4G` was applied to `disk.dataPartition.size`, but QEMU still reported `Not enough space to create userdata partition. Available: 7204.71 MB ... need 7372.80 MB`. The emulator did not boot and JNI instrumentation tests were not reached.
+- **Diagnosis:** Reducing the AVD data partition alone did not remove the large base userdata-image requirement from the full `google_apis` system image.
+- **Correction on PR #37 branch:** Switch the test-only emulator target to `google_atd` (Google Android Test Device image), intended for automated testing with a leaner image; retain API 35, x86_64, and the 4G partition setting. No application runtime or JNI implementation changed.
+- **Verification:** This is a hypothesis-driven CI infrastructure correction. A fresh workflow run must prove emulator boot and instrumentation success; no Android PASS claimed yet. Physical Android device testing remains NOT TESTED.
+- **Scope:** Android CI workflow and append-only memory only. No main-branch change, production deployment, secrets, or live publishing.
+- **Sources reviewed:** ReactiveCircus android-emulator-runner action README/action inputs; Android emulator system-image target options.
