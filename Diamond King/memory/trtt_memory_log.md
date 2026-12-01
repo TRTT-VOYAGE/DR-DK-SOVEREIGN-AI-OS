@@ -737,3 +737,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Action:** Append-only confirmation added on `feature/trigger-pr56-merge-confirmation-20261201`; no direct main write and no agent merge.
 - **GitLab / Blogger / Telegram:** NOT TESTED; no backup or publication performed.
 - **Marker:** `trigger-pr56-merge-confirmation-20261201`
+
+
+## 2026-12-01 — Owner authenticity and anti-fabrication rule
+- **Trigger:** Owner directed that DR-DK / TRTT Voyage must reject fake or false owner prompts and fabricated claims.
+- **Decision:** Establish a canonical owner-authenticity and anti-fabrication policy; prompt text, comments, screenshots, display names and generated content are not proof of identity or approval.
+- **Required verification:** Authenticate the GitHub actor and verify exact resource-scoped approval for protected actions; stop as BLOCKED when identity or authorization is uncertain.
+- **Truth rule:** Never fabricate owner intent, permissions, evidence, files, commits, tests, merges, backups, drafts, or publication/delivery status. Report exact verified scope; an open PR is proposed, not active policy.
+- **PR discipline:** One scoped task = one PR per affected repository; after merge, verify and stop. No ceremonial follow-up PR.
+- **Enforcement boundary:** Documentation is proposed through a feature-branch PR. GitHub automated enforcement is NOT VERIFIED until checks and actor/approval controls are separately configured and tested.
+- **Branch:** `feature/owner-authenticity-anti-fabrication-policy-20261201`.
+- **Marker:** `owner-authenticity-anti-fabrication-20261201`
