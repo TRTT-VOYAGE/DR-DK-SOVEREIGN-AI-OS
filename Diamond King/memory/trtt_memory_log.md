@@ -1127,3 +1127,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** cloud.js static-preview behavior, README, manual-only workflow, append-only memory files and dashboard index.html unchanged from main were fetched from the preview branch. PASS.
 - **Deployment:** NOT TESTED; no Pages workflow_dispatch was run. The public Racing preview URL is not live yet.
 - **Owner control:** No PR merged. Owner must review/merge PRs. After PR #74 is merged, owner must explicitly run the manual workflow and select the deployment confirmation input.
+
+## 2026-12-01 — Owner merged Racing preview and readiness PRs
+
+- **Owner confirmation:** User replied Done; GitHub confirmed PR #71, #72 and #74 all closed with merged=true.
+- **PR #71:** Diamond Brain static Pages/API error handling; merge commit 6185c11f991e1709b14288352e52fa0ea818bc9c.
+- **PR #72:** Racing backend container-readiness; merge commit 62ba6f404f2003fb82f93deb74054c6fefe9c4a9.
+- **PR #74:** Owner-controlled Racing static preview workflow; merge commit 7022607058eb4e403813d7a6bc63cdae2ed85d3c.
+- **Main read-back:** PASS for .github/workflows/deploy-racing-preview.yml, products/trtt-world-racing/cloud.js, products/trtt-world-racing/README.md, app.jsx, this memory file and Diamond King/trttmagic.html.
+- **CI:** PR #74 head CI run 46689819331 completed SUCCESS. Workflow-run lookup for the three merge commit SHAs returned no runs; post-merge CI on merge commits NOT VERIFIED.
+- **Deployment:** NOT TESTED. The preview workflow is manual-only (workflow_dispatch) and requires the owner to select the explicit confirmation input. No deployment was initiated by the agent.
+- **Expected preview path after manual deployment:** https://trtt-voyage.github.io/DR-DK-SOVEREIGN-AI-OS/racing/
+- **Static preview limitations:** Local play and device-local save only. Driver login, cloud save and online leaderboard remain disabled until a separately hosted API and database are configured.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Next step:** Owner may explicitly authorize running the manual Pages preview workflow; otherwise continue development/QA without publishing.
