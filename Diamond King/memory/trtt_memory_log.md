@@ -1215,3 +1215,20 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Next phase:** Durable Task State schema + validator, only after owner review/merge of this design PR.
 - **GitLab / Blogger / Telegram:** NOT TESTED / NOT EXECUTED by scope.
 - **Status:** DESIGN BASELINE PREPARED FOR OWNER REVIEW; no merge or release.
+
+
+## 2026-12-01 — KING's Trigger Phase 1 durable task state
+
+- **Trigger:** Continue automatically after owner-verified merge of design PR #81.
+- **Design merge:** PR #81 is CLOSED/MERGED; merge commit `c32010fe05475be8f47a4eeef1640b5d2a5deaa4`.
+- **Phase:** 1 — Durable Task State contract and validator.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; branch: `feature/kings-trigger-task-state-schema-v1-20261201`.
+- **Files added:** `schemas/kings-trigger-task-state.schema.json`, `examples/kings-trigger-task-state.example.json`, `scripts/validate_kings_trigger_state.py`, `tests/test_kings_trigger_state.py`, `docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md`; README linked to the new design document.
+- **Contract:** Stable task ID, original owner brief, repository and macro/trigger IDs, lifecycle state, risk/action/approval, read/write scope, branch/head/commit/PR evidence, completed steps, next step, acceptance checks, idempotency key and timestamps.
+- **Safeguards:** First-party TRTT-VOYAGE repository scope, feature branch naming, default-deny protected actions, owner approval evidence, closed schema/no unknown fields, no secret values.
+- **Validation design:** Python standard-library validator plus unit tests; JSON Schema Draft 2020-12.
+- **Testing:** NOT TESTED in a local runner at time of branch handoff; CI evidence must be checked from GitHub after PR creation. Read-back verification is a separate required step.
+- **Runtime boundary:** This phase defines and validates task state only. It does not yet wire persistence into the trigger workflow, add the UI, implement Agent Bridge, or wake ChatGPT.
+- **No Racing work, GitLab backup, Blogger, Telegram, production deployment, merge or secret access.**
+- **Status:** Phase 1 implementation prepared on feature branch; owner PR review required after read-back and available checks.
+- **Marker:** `kings-trigger-durable-task-state-v1-20261201`
