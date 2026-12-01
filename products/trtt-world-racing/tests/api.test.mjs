@@ -22,7 +22,7 @@ async function call(handler, path, { method = "GET", token = "", body } = {}) {
 
 test("health endpoint is available without database credentials", async () => {
   const { repository } = fixture();
-  const handler = createHandler({ repository, tokenSecret: "test-secret", now: () => 1_800_000_000_000 });
+  const handler = createHandler({ repository, tokenSecret: "test-secret-for-racing-api-tests-2026", now: () => 1_800_000_000_000 });
   const response = await call(handler, "/api/health");
   assert.equal(response.status, 200);
   assert.equal((await response.json()).ok, true);
@@ -30,7 +30,7 @@ test("health endpoint is available without database credentials", async () => {
 
 test("registration, sign-in and protected account identity work", async () => {
   const { repository, users } = fixture();
-  const handler = createHandler({ repository, tokenSecret: "test-secret", now: () => 1_800_000_000_000 });
+  const handler = createHandler({ repository, tokenSecret: "test-secret-for-racing-api-tests-2026", now: () => 1_800_000_000_000 });
   const registered = await call(handler, "/api/auth/register", { method: "POST", body: { email: "DRIVER@example.com", password: "correct-horse-battery-123", displayName: "SardiniaRacer" } });
   assert.equal(registered.status, 201);
   const account = await registered.json();
@@ -46,7 +46,7 @@ test("registration, sign-in and protected account identity work", async () => {
 
 test("cloud saves require auth and accept only bounded JSON objects", async () => {
   const { repository, saves } = fixture();
-  const handler = createHandler({ repository, tokenSecret: "test-secret", now: () => 1_800_000_000_000 });
+  const handler = createHandler({ repository, tokenSecret: "test-secret-for-racing-api-tests-2026", now: () => 1_800_000_000_000 });
   const unauthorized = await call(handler, "/api/save");
   assert.equal(unauthorized.status, 401);
   const registered = await call(handler, "/api/auth/register", { method: "POST", body: { email: "save@example.com", password: "long-password-12345", displayName: "CloudDriver" } });
@@ -60,7 +60,7 @@ test("cloud saves require auth and accept only bounded JSON objects", async () =
 
 test("leaderboard rejects impossible shapes and accepts bounded player submissions", async () => {
   const { repository, scores } = fixture();
-  const handler = createHandler({ repository, tokenSecret: "test-secret", now: () => 1_800_000_000_000 });
+  const handler = createHandler({ repository, tokenSecret: "test-secret-for-racing-api-tests-2026", now: () => 1_800_000_000_000 });
   const registered = await call(handler, "/api/auth/register", { method: "POST", body: { email: "score@example.com", password: "another-long-password", displayName: "GridDriver" } });
   const { token } = await registered.json();
   const bad = await call(handler, "/api/leaderboard", { method: "POST", token, body: { score: 9_999_999, distanceM: 5000, durationMs: 20000, trackId: "sardinia", carId: "apex" } });
@@ -72,7 +72,7 @@ test("leaderboard rejects impossible shapes and accepts bounded player submissio
 
 test("registration enforces password length and does not reveal existing credentials", async () => {
   const { repository } = fixture();
-  const handler = createHandler({ repository, tokenSecret: "test-secret", now: () => 1_800_000_000_000 });
+  const handler = createHandler({ repository, tokenSecret: "test-secret-for-racing-api-tests-2026", now: () => 1_800_000_000_000 });
   const response = await call(handler, "/api/auth/register", { method: "POST", body: { email: "weak@example.com", password: "short", displayName: "WeakDriver" } });
   assert.equal(response.status, 400);
 });
