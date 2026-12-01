@@ -4,7 +4,7 @@ const MAX_BODY = 64 * 1024;
 const TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TRACKS = new Set(["sardinia", "midnight", "highland"]);
-const CARS = new Set(["apex", "vortex", "tempest"]);
+const CARS = new Set(["apex", "vortex", "solstice"]);
 
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -91,7 +91,7 @@ export function createHandler({ repository, tokenSecret = process.env.AUTH_TOKEN
     const recent = bucket.filter(time => stamp - time < 60_000);
     if (recent.length >= limit) return json({ error: "Too many requests. Try again shortly." }, 429);
     recent.push(stamp); hits.set(ip, recent);
-    if (!secret) return json({ error: "Authentication service is not configured" }, 503);
+    if (Buffer.byteLength(secret, "utf8") < 32) return json({ error: "Authentication service is not configured" }, 503);
 
     let body = {};
     if (["POST", "PUT"].includes(request.method)) {
