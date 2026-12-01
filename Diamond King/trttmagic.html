@@ -425,6 +425,7 @@
   </ul>
   <p><strong>Marker:</strong> racing-prs-71-72-74-owner-merged-20261201</p>
 </section>
+<section id="racing-pages-artifact-visibility-fix-20261201"><h2>2026-12-01 — TRTT Racing Pages artifact visibility fix</h2><ul><li>Owner authorized a feature-branch workflow fix after run <a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46692158851">46692158851</a> failed.</li><li>Job logs show Pages artifact <code>github-pages</code> successfully finalized (artifact ID <code>15512321712</code>); deploy-pages queried the artifact listing roughly 0.4 seconds later and received zero results. Upload itself succeeded.</li><li>Added a 15-second metadata visibility wait between <code>actions/upload-pages-artifact@v3</code> and <code>actions/deploy-pages@v4</code>. Manual-only trigger, explicit confirmation gate, permissions and browser-safe artifact scope remain unchanged.</li><li>Branch <code>feature/racing-pages-artifact-visibility-fix-20261201</code>; workflow commit <code>e15ed0077d286e509bff996eab9b871074fd1712</code>.</li><li>Workflow and memory changes are proposed only. Branch read-back, CI and a successful Pages deployment are pending. No deployment was run.</li><li>No main write, merge, revert, secret access, GitLab backup, Blogger publication or Telegram publication.</li></ul><p><strong>Marker:</strong> <code>racing-pages-artifact-visibility-fix-20261201</code></p></section>
 </body>
 </html>
 
