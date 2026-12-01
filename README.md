@@ -50,6 +50,12 @@ Brand: TRTT-VOYAGE
 - index.html — no-build browser entry point.
 - app.jsx — React chat interface.
 
+### GitHub Pages demo and API boundary
+
+The GitHub Pages deployment is a static browser demo. It intentionally does not call `/api/health` or `/api/chat` on `github.io`, because Pages cannot execute the Python gateway or host Ollama. The interface now reports this limitation directly instead of parsing a Pages HTML 404 document as JSON.
+
+For a separately hosted API, define `window.DRDK_API_BASE` before loading `app.jsx`, for example with a deployment-specific configuration script that sets the base URL to the HTTPS API origin. The API host must implement the `GET /api/health` and `POST /api/chat` JSON contract. Do not put credentials in this browser configuration. The UI validates the response content type and JSON shape before displaying an answer.
+
 ### Mobile / install-free boundary
 GitHub Pages can display the static interface without installing software on the phone. GitHub Pages does not execute Python or host the Llama model. Actual local inference requires Ollama, the Llama 3 model, and the Python gateway running on the same computer/device.
 
