@@ -342,6 +342,24 @@
 <section class="panel"><h2>Family Project — Cosmic Treasure Quest</h2><p>2026-12-01 · Existing PR #5 updated with Family Game Hall markup fix and approved TRTT palette alignment (latest commit 050d6d83dcf38ff77f2a1353b7f54014df75e0dd). Game mode clarified as one selected explorer (not simultaneous co-op). Gameplay/device testing remains NOT TESTED.</p><p><a href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-FAMILY-PROJECT/pull/5">Review Family Project PR #5</a></p></section>
 
 <section id="racing-merge-only-policy-review-20261201"><h2>TRTT World Racing — merge-only policy review</h2><ul><li>PR #6 merged: <code>03187d0e9e8e2fcc547ca2854200587b4cfce016</code>; PR #60 memory merged: <code>8eb274ff362b8c47670b9c2279e6069863c55400</code>.</li><li>PR #7 also merged and reverted PR #6, removing all 291 additions across six files. No comments explain why the revert was created.</li><li>Current main tree contains only <code>.github/TRTT-SOVEREIGN-CORE.md</code>; Racing SaaS MVP files are absent.</li><li>PR #5 is closed but unmerged; it is not part of the Racing MVP revert.</li><li><strong>Owner policy:</strong> future Racing changes go through feature-branch PRs; no revert PRs unless explicitly requested. Owner merges accepted PRs. Do not reverse owner merges without explicit instruction. Unrelated projects remain paused.</li><li>No source restoration, deployment, backup, Blogger draft or Telegram publication performed.</li></ul><p><strong>Marker:</strong> <code>racing-merge-only-policy-review-20261201</code></p></section>
+
+<section id="trtt-world-racing-offline-pwa-20261201">
+<h2>2026-12-01 — TRTT World Racing offline-ready PWA build</h2>
+<ul>
+<li><strong>Trigger:</strong> Owner said “Next” after merging the Racing merge-only policy memory PR. Racing project only active; unrelated projects remain paused.</li>
+<li><strong>Repository:</strong> <a href="https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING">TRTT-VOYAGE/TRTT-WORLD-RACING</a>. Inspected current main and PR history; PR #6 had been reverted by PR #7; PR #5 remains closed and unmerged. Family game paths were not changed.</li>
+<li><strong>Build:</strong> Re-proposed the browser racing MVP with canvas racing, AI traffic, tracks, cars, upgrades, local profile/progress/leaderboard, plus installable/offline-ready PWA support, same-origin service-worker caching, offline navigation fallback, manifest, icon, install prompt and online/offline indicator.</li>
+<li><strong>Branch / PR:</strong> <code>feature/racing-offline-pwa-20261201</code>; <a href="https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING/pull/8">PR #8</a>, OPEN and unmerged.</li>
+<li><strong>Commit:</strong> <code>86a0d49a4fa29fb62d456263a7a3c03873d5e9f9</code>; 11 files changed, 490 additions.</li>
+<li><strong>Read-back:</strong> Index, PWA registration, service worker and smoke tests fetched successfully from the feature branch; PR file list confirms all 11 intended files.</li>
+<li><strong>CI:</strong> GitHub Actions run <a href="https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING/actions/runs/46666923279">#5</a> completed SUCCESS; JavaScript syntax and zero-dependency smoke-test steps passed.</li>
+<li><strong>Limitations:</strong> Browser gameplay, Android device/install QA and GitHub Pages deployment NOT TESTED. This remains a browser MVP, not production multi-user SaaS; backend accounts, cloud saves, multiplayer, payments and cross-device sync are not implemented.</li>
+<li><strong>Safety:</strong> No merge, revert, main-branch write, production deployment, GitLab backup, Blogger draft or Telegram publication.</li>
+<li><strong>Owner action:</strong> Review and merge PR #8 if accepted.</li>
+</ul>
+<p><strong>Marker:</strong> <code>trtt-world-racing-offline-pwa-20261201</code></p>
+</section>
+
 </body>
 </html>
 
