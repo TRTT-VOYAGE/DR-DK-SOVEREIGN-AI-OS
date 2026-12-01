@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TRTT-20261201-KING-STATE-001",
+  "title": "KING's Trigger durable task state schema",
+  "owner_brief": "Create a versioned, resumable task-state contract and validator for the KING's Trigger System.",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "macro_stage": 1,
+  "trigger_id": 10,
+  "status": "in_progress",
+  "risk_tier": "low",
+  "requested_action": "write_scoped_files",
+  "read_scope": [
+    "docs/KINGS-TRIGGER-SYSTEM-DESIGN-V1.md",
+    "schemas/"
+  ],
+  "write_scope": [
+    "schemas/kings-trigger-task-state.schema.json",
+    "examples/kings-trigger-task-state.example.json",
+    "scripts/validate_kings_trigger_state.py",
+    "tests/test_kings_trigger_state.py"
+  ],
+  "branch": "feature/kings-trigger-task-state-schema-v1-20261201",
+  "head_sha": null,
+  "commit_urls": [],
+  "pull_request_url": null,
+  "approval_required": false,
+  "approval_status": "not_required",
+  "approval_evidence": null,
+  "completed_steps": [
+    "Reviewed merged design baseline and existing governance contracts"
+  ],
+  "next_step": "Run validator and unit tests, read back every changed file, then open an owner-review PR.",
+  "acceptance_checks": [
+    "Valid example passes validation",
+    "Missing/unknown fields are rejected",
+    "Invalid lifecycle status is rejected",
+    "Protected actions require owner approval",
+    "Feature branch and repository scope are enforced",
+    "Idempotency key is mandatory"
+  ],
+  "check_results": [
+    {
+      "name": "GitHub feature branch created",
+      "status": "passed",
+      "evidence_url": null
+    },
+    {
+      "name": "Automated tests",
+      "status": "not_tested",
+      "evidence_url": null
+    }
+  ],
+  "stop_condition": "Stop after creating the PR; do not merge, deploy, publish, or start Racing work.",
+  "idempotency_key": "kings-trigger-state-v1-20261201",
+  "created_at": "2026-12-01T10:00:00Z",
+  "updated_at": "2026-12-01T10:00:00Z",
+  "last_verified_at": null
+}
