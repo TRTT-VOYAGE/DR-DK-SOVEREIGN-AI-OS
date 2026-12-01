@@ -1215,3 +1215,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Next phase:** Durable Task State schema + validator, only after owner review/merge of this design PR.
 - **GitLab / Blogger / Telegram:** NOT TESTED / NOT EXECUTED by scope.
 - **Status:** DESIGN BASELINE PREPARED FOR OWNER REVIEW; no merge or release.
+
+
+## 2026-12-01T19:53:31.646Z — KING's Trigger PR #83 metadata workflow repair
+
+- **Trigger:** Owner instructed DIAMOND KING to fix the two failed checks on PR #83.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS; work limited to this GitHub repository.
+- **Evidence:** Core-03 failure was an exact repository identity mismatch. GitHub repository metadata resolves the old command-center alias to canonical repository `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, repository ID `1471727658`; the capability contract and registry had the stale alias. Engine Foundation failure was GitHub API HTTP 403 rate-limit exhaustion during unauthenticated public metadata probing of `TRTT-VOYAGE/react`.
+- **Decision:** Correct the command-center contract, registry and metadata workflow to the verified canonical repository identity. Keep PR-triggered local unit tests, but move external public-metadata probes to explicit manual workflow dispatch; serialize the Engine Foundation matrix to reduce rate-limit bursts. No credentials or secret values added.
+- **Branch:** `feature/kings-trigger-pr83-metadata-checks-20261201` (created from main).
+- **Files changed:** `.github/workflows/core-metadata-pilot.yml`, `.github/workflows/engine-foundation-metadata-pilot.yml`, `contracts/core/command-center.json`, `registry/repositories.json`, and this append-only memory log plus `Diamond King/trttmagic.html`.
+- **Safety:** No target repository writes, no secrets, no main-branch write, no merge, no deployment, no GitLab backup, no Blogger draft/publication, no Telegram publication, and no Racing work.
+- **Verification:** Static JSON and workflow-content checks are to be run after branch read-back; GitHub Actions CI and manual metadata dispatch remain pending until PR creation/owner review.
+- **Status:** FIX PR PREPARATION IN PROGRESS; PR #83 remains open and unmerged.
