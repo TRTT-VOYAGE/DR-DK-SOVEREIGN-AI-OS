@@ -785,3 +785,5 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Remaining validation:** Real browser gameplay and Android/mobile visual QA NOT TESTED. GitHub Pages deployment NOT TESTED. The frontend is not a production multi-user SaaS.
 - **Memory PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/60 — OPEN, unmerged; owner review required. This addendum is appended on the same feature branch.
 - **No merge / backup / publication:** No PR merged; GitLab backup, Blogger draft and Telegram publication NOT EXECUTED.
+
+- **Verification marker:** trtt-world-racing-mvp-verification-20261201
