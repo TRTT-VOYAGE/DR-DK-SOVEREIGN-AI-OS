@@ -795,3 +795,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Safety: Never merge with failing required checks or bypass branch protection; owner retains merge approval. Unrelated work must not be bundled merely to reduce PR count.
 - Current references: Blog PR #162 and OS memory PR #59 remain separate, open PRs; neither is reported merged by this addendum.
 - Verification: This entry is being added on the existing OS memory PR branch; read-back required before PASS.
+
+
+## 2026-12-01 — No-loss task continuity rule
+- Owner concern: Whether queued work will be forgotten while multiple tasks are accumulated for consolidated review/merge.
+- Commitment: Do not rely on chat context alone. Every accepted task must be recorded with a stable task ID, repository, scope, requested outcome, status, branch/PR, evidence, blockers, and next action.
+- Status vocabulary: QUEUED, IN PROGRESS, BLOCKED, READY FOR REVIEW, MERGED, CLOSED.
+- Consolidation: Add related in-scope work to the existing repository PR where safe; separate repositories require separate PRs. Do not mix unrelated scopes.
+- Truth condition: Mark durable/saved only after GitHub write and read-back verification. Open PR branch records remain pending owner merge; do not imply main-branch persistence.
+- Current limitation: A dedicated central backlog file has not yet been verified/created. Existing append-only memory records capture decisions but are not yet a complete actionable queue.
+- Next implementation task: Inspect OS repository for an existing task registry/backlog before creating or extending one; avoid duplicates.
