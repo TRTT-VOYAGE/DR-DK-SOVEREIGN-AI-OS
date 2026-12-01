@@ -28,6 +28,10 @@ OS-AI is the governed factory workspace for this build. The dedicated Racing rep
 - `tests/api.test.mjs`: dependency-free API tests.
 - `.env.example`: secret names only; never put real credentials in the repository.
 
+## Public static preview
+
+The OS-AI GitHub Pages site can host a static playable preview at `https://trtt-voyage.github.io/DR-DK-SOVEREIGN-AI-OS/racing/` after the owner merges the preview-workflow PR and manually runs **Deploy TRTT Racing Static Preview** in GitHub Actions. The workflow is manual-only; merging it does not deploy automatically. The preview includes local racing and device-local progress. Driver login, cloud save and the online leaderboard remain disabled until a separately hosted API and database are configured. No production backend or credentials are included in the Pages artifact.
+
 ## Run locally
 
 1. Use Node.js 20 or later.
