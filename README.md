@@ -31,6 +31,7 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [👑💎 TRTT Sovereign Trigger Console](.github/workflows/trtt-sovereign-trigger.yml)
 - [Owner-Only Trigger Operating Mode](docs/TRTT-OWNER-ONLY-TRIGGER-OPERATING-MODE.md)
 - [KING's Trigger System Design v1](docs/KINGS-TRIGGER-SYSTEM-DESIGN-V1.md)
+- [KING's Trigger Durable Task State v1](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)
 
 **Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
 
