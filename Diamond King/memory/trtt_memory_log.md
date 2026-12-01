@@ -986,3 +986,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 
 - **Gameplay wording clarification:** the Family Game Hall now states that the player chooses either Taifa or Tasrif as the single active explorer; it does not claim simultaneous two-player co-op. Latest hall commit: 26d794bdd635efad29ae534b8493a428e6273cdd.
+
+
+- **TRTT World Racing merge-only policy review (2026-12-01):** Owner reported PR #6 and OS-AI Memory PR #60 merged. GitHub verification confirmed PR #6 merged at `03187d0e9e8e2fcc547ca2854200587b4cfce016`; Memory PR #60 merged at `8eb274ff362b8c47670b9c2279e6069863c55400`.
+- **Revert investigation:** Racing PR #7 was also merged at `15dceb562d8289700b9525785dd6caaa490eafba`; it explicitly reverts PR #6, deleting all 291 added lines across six files. PR #7 has no comments explaining the reason. Current `main` tree contains only `.github/TRTT-SOVEREIGN-CORE.md`; Racing SaaS MVP files are absent.
+- **PR #5:** Family/Cosmic Treasure Quest PR #5 is closed but unmerged (`merged_at` null); do not conflate its closure with a merge.
+- **Process decision from owner:** For future Racing work, create feature-branch PRs for review; do not create or merge revert PRs. Owner will merge accepted PRs. Never reverse an owner merge without explicit instruction. Keep unrelated projects paused.
+- **Status:** Inspection PASS. No Racing source files restored or changed. No GitLab backup, Blogger draft, Telegram publication, or deployment performed.
