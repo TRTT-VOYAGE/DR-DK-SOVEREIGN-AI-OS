@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/kings-trigger-task.schema.json",
+  "title": "DR-DK KING's Trigger Durable Task Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "title", "owner_brief", "repository", "allowed_paths", "trigger_id", "trigger", "status", "idempotency_key", "created_at", "updated_at", "risk_tier", "required_approval", "approval_status", "completed_steps", "next_step", "acceptance_checks", "checkpoint"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "task_id": {"type": "string", "pattern": "^DRDK-[0-9]{8}-[A-Z0-9-]{3,48}$"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 160},
+    "owner_brief": {"type": "string", "minLength": 1, "maxLength": 10000},
+    "repository": {"const": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"},
+    "allowed_paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "macro_stage": {"type": ["integer", "null"], "minimum": 1, "maximum": 6},
+    "trigger_id": {"type": ["integer", "null"], "minimum": 1, "maximum": 100},
+    "trigger": {"enum": ["START", "NEXT_STEP", "VERIFY", "OWNER_REVIEW", "APPROVE_RELEASE", "CANCEL"]},
+    "status": {"enum": ["proposed", "queued", "in_progress", "checkpoint_pending", "waiting_for_owner", "blocked", "pr_open", "completed", "cancelled"]},
+    "idempotency_key": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "risk_tier": {"enum": ["low", "moderate", "high"]},
+    "required_approval": {"type": "array", "uniqueItems": true, "items": {"enum": ["merge", "delete", "force_push", "production_deploy", "live_publish", "telegram_publish", "dns_change", "security_change", "account_change"]}},
+    "approval_status": {"enum": ["not_required", "pending", "approved", "rejected"]},
+    "approval_evidence": {"type": ["string", "null"], "format": "uri"},
+    "branch": {"type": ["string", "null"], "pattern": "^feature/[A-Za-z0-9._/-]+$"},
+    "head_sha": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+    "commit_urls": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uri"}},
+    "pr_url": {"type": ["string", "null"], "format": "uri"},
+    "completed_steps": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "next_step": {"type": ["string", "null"], "maxLength": 1000},
+    "acceptance_checks": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["id", "description", "status"], "properties": {"id": {"type": "string", "minLength": 1}, "description": {"type": "string", "minLength": 1}, "status": {"enum": ["pending", "passed", "failed", "not_tested"]}, "evidence": {"type": ["string", "null"]}}}},
+    "checkpoint": {"type": "object", "additionalProperties": false, "required": ["sequence", "summary", "tests_run", "tests_not_run", "read_back_status", "recorded_at"], "properties": {"sequence": {"type": "integer", "minimum": 0}, "summary": {"type": "string", "minLength": 1, "maxLength": 3000}, "tests_run": {"type": "array", "items": {"type": "string"}}, "tests_not_run": {"type": "array", "items": {"type": "string"}}, "read_back_status": {"enum": ["not_tested", "passed", "failed", "partial"]}, "recorded_at": {"type": "string", "format": "date-time"}}}
+  },
+  "allOf": [
+    {"if": {"properties": {"risk_tier": {"const": "high"}}}, "then": {"properties": {"required_approval": {"minItems": 1}}}},
+    {"if": {"properties": {"status": {"const": "pr_open"}}}, "then": {"properties": {"branch": {"type": "string"}, "head_sha": {"type": "string"}, "pr_url": {"type": "string"}}}},
+    {"if": {"properties": {"approval_status": {"const": "approved"}}}, "then": {"properties": {"approval_evidence": {"type": "string"}}}}
+  ]
+}
