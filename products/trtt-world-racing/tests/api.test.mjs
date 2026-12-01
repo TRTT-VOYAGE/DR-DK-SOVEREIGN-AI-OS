@@ -11,7 +11,8 @@ function fixture() {
     createUser: async user => { const created = { id: "user-" + (users.length + 1), ...user }; users.push(created); return created; },
     getSave: async id => saves.get(id) || null,
     putSave: async (id, save_data) => { const value = { save_data, updated_at: "2026-12-01T00:00:00.000Z" }; saves.set(id, value); return value; },
-    healthCheck: async () => true,\n    listScores: async () => scores,
+    healthCheck: async () => true,
+    listScores: async () => scores,
     addScore: async score => { const value = { id: scores.length + 1, ...score }; scores.push(value); return value; }
   };
   return { repository, users, saves, scores };
