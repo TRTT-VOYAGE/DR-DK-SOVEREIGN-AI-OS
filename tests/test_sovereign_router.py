@@ -7,7 +7,7 @@ from unittest.mock import Mock
 from scripts.sovereign_router import RouterError, route
 
 REGISTRY = json.loads(Path("registry/repositories.json").read_text(encoding="utf-8"))
-KNOWN = "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6"
+KNOWN = "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-"
 
 
 def valid_contract(repository=KNOWN):
