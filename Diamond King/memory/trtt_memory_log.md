@@ -966,3 +966,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Review:** No PR reviews returned.
 - **Owner gate:** No merge or deployment performed. Owner review/merge remains required.
 - **Marker:** `taifa-tasrif-cosmic-treasure-quest-pr5-verification-20261201`
+
+
+## 2026-12-01 — Taifa & Tasrif Cosmic Treasure Quest
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** Owner supplied TRTT-VOYAGE-FREE-TOOLS and TRTT-VOYAGE-ASHES-FALL-KING as design references and requested a standout game for the Family Project.
+- **Family repository:** TRTT-VOYAGE/TRTT-VOYAGE-FAMILY-PROJECT (public; default branch main; write permission verified).
+- **Reference review:** FREE-TOOLS README and catalogue confirmed browser-first standalone HTML utilities; ASHES-FALL-KING README, index.html and beacon.html reviewed for zero-dependency design, cosmic orbit/constellation presentation and local idea capture. Family README, games.html and king-game.html reviewed.
+- **Existing work reused:** Found existing open PR #5, “Add Taifa & Tasrif Cosmic Treasure Quest,” on feature/cosmic-treasure-quest-20261201. Avoided creating a duplicate game or PR.
+- **Changes made on the existing feature branch:** corrected literal escaped newline text in games.html; aligned Cosmic Quest visual colors with the approved TRTT palette in cosmic-treasure-quest.html.
+- **Latest commits:** games hall d35d5b6323a6fbf71c6171350101bb591683e8c9; game palette 8c79068d8f5cb205affad83ddc6ddd2b10cd1a99.
+- **Verification:** Both changed files were read from the feature branch after writes; final read-back and syntax/browser gameplay testing pending. Existing PR #5 remains owner-review only; no merge or deployment.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** PR UPDATE IN PROGRESS; gameplay and device testing NOT TESTED.
