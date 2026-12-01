@@ -118,6 +118,7 @@ export function createHandler({ repository, tokenSecret = process.env.AUTH_TOKEN
         if (!user || !verifyPassword(password, user.password_hash)) return json({ error: "Email or password is incorrect." }, 401);
         return json({ token: makeToken(user, secret, stamp), user: { id: user.id, email: user.email, displayName: user.display_name } });
       }
+      if (route === "/api/leaderboard" && request.method === "GET") return json({ entries: await repository.listScores() || [] });
       const payload = readToken(bearer(request), secret, stamp);
       if (!payload) return json({ error: "Sign in to continue." }, 401);
       if (route === "/api/auth/me" && request.method === "GET") return json({ user: { id: payload.sub, email: payload.email, displayName: payload.name } });
@@ -131,7 +132,6 @@ export function createHandler({ repository, tokenSecret = process.env.AUTH_TOKEN
         const saved = await repository.putSave(payload.sub, body.save);
         return json({ ok: true, updatedAt: saved?.updated_at || new Date(stamp).toISOString() });
       }
-      if (route === "/api/leaderboard" && request.method === "GET") return json({ entries: await repository.listScores() || [] });
       if (route === "/api/leaderboard" && request.method === "POST") {
         const score = Number(body.score), distance = Number(body.distanceM), duration = Number(body.durationMs);
         const trackId = cleanText(body.trackId, 24), carId = cleanText(body.carId, 24);
