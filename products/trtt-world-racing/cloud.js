@@ -117,7 +117,7 @@
     const heading = $("div", { className: "global-board-heading" });
     heading.append($("h2", { id: "global-board-title" }, "Global driver grid"));
     const refresh = $("button", { className: "btn btn-ghost", type: "button" }, "REFRESH");
-    heading.append(refresh);
+    if (!STATIC_PREVIEW) heading.append(refresh);
     const note = $("p", { className: "muted" }, "Community scores are player-submitted and are not anti-cheat verified.");
     const table = $("div", { className: "global-board-table", role: "table", "aria-label": "Global racing leaderboard" });
     const message = $("p", { className: "cloud-status", role: "status", "aria-live": "polite" }, STATIC_PREVIEW ? "Online leaderboard is not connected in this static preview. Race locally and your device progress will be saved here." : "Loading global standings…");
