@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { createHandler, makePostgrestRepository } from "./api/server.mjs";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
-const port = Number(process.env.PORT || 4173);
+const port = Number(process.env.PORT || 4173);\nconst host = process.env.HOST || "0.0.0.0";
 const repository = makePostgrestRepository({
   url: process.env.DATABASE_REST_URL,
   key: process.env.DATABASE_SERVICE_ROLE_KEY
@@ -13,7 +13,7 @@ const repository = makePostgrestRepository({
 const api = createHandler({ repository, tokenSecret: process.env.AUTH_TOKEN_SECRET });
 const mime = { ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".mjs":"text/javascript; charset=utf-8", ".svg":"image/svg+xml", ".webmanifest":"application/manifest+json", ".json":"application/json; charset=utf-8" };
 
-createServer(async (req, res) => {
+const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || "/", "http://localhost:" + port);
     if (url.pathname.startsWith("/api/")) {
