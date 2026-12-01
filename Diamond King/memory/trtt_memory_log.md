@@ -1077,3 +1077,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **No side effects:** No PR merged/closed, no direct main write, no production deployment, no GitLab backup, no Blogger draft/live publish, and no Telegram send.
 - **Next:** Owner reviews/merges the corrected memory PR; then prepare separate feature-branch PRs for Diamond Brain HTML/API error handling and Racing deployable-backend verification. Owner retains all merge and production approvals.
 - **Status:** Corrected memory record prepared for PR; read-back and PR metadata verification pending.
+
+
+## 2026-12-01 — PR #70 merge verified; Diamond Brain and Racing backend follow-up PRs
+- **Trigger:** Owner sent `Done` after requesting merge of corrected memory PR #70.
+- **PR #70:** GitHub verified CLOSED and MERGED at 2026-12-01T15:52:15Z; merge commit `3ea108641665219bd81443fae89f98b6fe629a39`. Both canonical memory files were read back on main with the PR #70 reconciliation markers present.
+- **Diamond Brain fix:** Branch `feature/diamond-brain-static-api-error-handling-20261201`; PR [#71](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/71), OPEN, unmerged, mergeable=true; head `173246bb420bb098cc8049713bf058b1836bcf9d`. UI now recognizes GitHub Pages as static, avoids unsupported API calls there, gives a Bengali explanation, validates JSON content type/payload, and documents optional `window.DRDK_API_BASE`. Source read-back PASS; browser/Android runtime QA NOT TESTED. No API host configured or deployed.
+- **Racing deployable backend preparation:** Branch `feature/racing-deployable-backend-readiness-20261201`; PR [#72](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/72), OPEN, unmerged, mergeable=true; head `e58d8381e4504ef980b967d21de7bbaab4658d20`. Added Node 20 container packaging, secret-safe Docker context exclusions, container host binding, graceful shutdown, readiness check for auth secret + PostgREST DB, tests for DB readiness success/failure, and deployment documentation. Source read-back PASS; 8 API test cases are present but execution/Docker build NOT TESTED. No database, host, secrets, or production resources provisioned.
+- **CI:** GitHub PR workflow-run lookup returned no runs for either PR head. CI status NOT VERIFIED.
+- **No side effects:** No PR merged by the agent, no production deployment, DNS/account/security changes, GitLab backup, Blogger draft/live publication, Telegram send, or unrelated-project work.
+- **Next:** Owner reviews/merges PRs #71 and #72. After merge, validate the deployed static UI and backend against a real test database/host before considering promotion to the dedicated Racing repository. Owner retains all merge and production approvals.
+- **Status:** PRs created, source read-back verified, automated execution and live deployment NOT TESTED.
