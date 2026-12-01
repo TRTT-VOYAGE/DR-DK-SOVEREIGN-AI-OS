@@ -1,6 +1,6 @@
 const { useEffect, useState } = React;
 
-const API_BASE = (window.DRDK_API_BASE || "").replace(/\\/$/, "");
+const API_BASE = (window.DRDK_API_BASE || "").replace(/\/$/, "");
 const IS_GITHUB_PAGES = window.location.hostname.endsWith(".github.io");
 
 async function requestJson(path, options) {
