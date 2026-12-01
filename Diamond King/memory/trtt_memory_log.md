@@ -1199,3 +1199,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Dedicated product repository branch:** `feature/racing-pages-branch-publish-20261201`.
 - **OS-AI memory branch:** `feature/racing-branch-publish-memory-20261201`; append-only update to both canonical memory files.
 - **Status:** Implementation is in feature branches pending read-back, CI and owner PR review. A successful public deployment is NOT VERIFIED until the owner runs the workflow after merging.
+
+
+## 2026-12-01 — KING's Trigger System design baseline
+
+- **Owner direction:** Design the DR-DK SOVEREIGN AI OS KING'S Trigger System so the owner can provide one task brief and return only for meaningful checkpoints / next-step triggers, while DIAMOND KING handles scoped planning, execution, testing and PR preparation.
+- **Authority:** DIAMOND RAJA (ABU TAHER) remains the human system owner and final authority. DIAMOND KING is the AI execution agent, not the GitHub account or system owner.
+- **Scope for this task:** GitHub and `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` only. No Racing product update, GitLab backup, Blogger draft/live publish, Telegram delivery or production deployment.
+- **Inspection:** Read the existing six-trigger roadmap, 100-trigger architecture, owner-only trigger operating mode, current `trtt-sovereign-trigger.yml`, governance contracts, README and both canonical memory files on `main`.
+- **Existing capability boundary:** The current Sovereign Trigger Console validates a command and creates a GitHub issue queue record / inspects PR metadata. It does not wake ChatGPT or execute AI coding. A separately authorized and tested Agent Bridge/runtime is required for true button-to-agent execution.
+- **Design decision:** Reuse the existing six-stage and 100-trigger architecture. Add a single-task lifecycle, durable checkpoints, idempotent START / NEXT STEP / VERIFY / OWNER REVIEW / CANCEL semantics, a clear approval boundary, and a phased implementation plan. Do not create a duplicate OS or claim background execution.
+- **Feature branch:** `feature/kings-trigger-system-design-v1-20261201`.
+- **Files planned:** `docs/KINGS-TRIGGER-SYSTEM-DESIGN-V1.md`, README architecture link, and append-only updates to this memory log and `Diamond King/trttmagic.html`.
+- **Verification boundary:** Design/documentation only. No Agent Bridge, background worker, scheduler, new trigger UI or Racing update implemented. Read-back, PR and CI status must be verified before reporting PASS.
+- **Next phase:** Durable Task State schema + validator, only after owner review/merge of this design PR.
+- **GitLab / Blogger / Telegram:** NOT TESTED / NOT EXECUTED by scope.
+- **Status:** DESIGN BASELINE PREPARED FOR OWNER REVIEW; no merge or release.
