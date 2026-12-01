@@ -993,3 +993,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **PR #5:** Family/Cosmic Treasure Quest PR #5 is closed but unmerged (`merged_at` null); do not conflate its closure with a merge.
 - **Process decision from owner:** For future Racing work, create feature-branch PRs for review; do not create or merge revert PRs. Owner will merge accepted PRs. Never reverse an owner merge without explicit instruction. Keep unrelated projects paused.
 - **Status:** Inspection PASS. No Racing source files restored or changed. No GitLab backup, Blogger draft, Telegram publication, or deployment performed.
+
+## 2026-12-01 — TRTT World Racing offline-ready PWA build
+
+- **Trigger:** Owner said “Next” after merging the Racing merge-only policy memory PR; Racing project only was active. Unrelated projects remain paused.
+- **Repository:** TRTT-VOYAGE/TRTT-WORLD-RACING; current main before work: 15dceb562d8289700b9525785dd6caaa490eafba.
+- **Inspection:** Confirmed PR #6 had been merged then reverted by PR #7; main had only the sovereign core file. PR #5 remained closed and unmerged; no changes made to its Family/Cosmic Treasure Quest paths.
+- **Decision:** Re-propose the Racing browser MVP on a new feature branch, extending it with installable/offline-capable PWA support. Owner retains merge authority; no revert or merge performed by agent.
+- **Branch / PR:** feature/racing-offline-pwa-20261201; https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING/pull/8 (OPEN, unmerged).
+- **Head commit:** 86a0d49a4fa29fb62d456263a7a3c03873d5e9f9.
+- **Changed files:** 11 — racing-saas/index.html, app.js, styles.css, README.md, pwa.js, sw.js, offline.html, manifest.webmanifest, icon.svg, tests/smoke.test.js, and .github/workflows/racing-saas-ci.yml.
+- **Build:** Restored the browser racing game proposal (canvas racing, AI traffic, tracks, cars, upgrades, local profile/progress/leaderboard) and added a same-origin service-worker app-shell cache, offline navigation fallback, install prompt handling, connection status, manifest and icon.
+- **Verification:** GitHub read-back confirmed index.html, pwa.js, sw.js and smoke tests on the feature branch. PR reports 11 changed files, 490 additions, mergeable=true. GitHub Actions run #5 / 46666923279 completed SUCCESS; JavaScript syntax and smoke-test steps passed.
+- **Limitations:** Real browser gameplay, Android device/install QA, GitHub Pages deployment, backend/accounts/cloud saves, multiplayer, payments, authoritative scores and cross-device sync are NOT TESTED / NOT IMPLEMENTED.
+- **GitLab backup / Blogger draft / Telegram publication / production deployment:** NOT TESTED; not executed.
+- **Owner action:** Review and merge PR #8 if accepted.
