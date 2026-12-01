@@ -58,6 +58,14 @@ test("cloud saves require auth and accept only bounded JSON objects", async () =
   assert.deepEqual((await get.json()).save, { credits: 500, races: [] });
 });
 
+test("global leaderboard is readable without a driver session", async () => {
+  const { repository } = fixture();
+  const handler = createHandler({ repository, tokenSecret: "test-secret-for-racing-api-tests-2026", now: () => 1_800_000_000_000 });
+  const response = await call(handler, "/api/leaderboard");
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).entries, []);
+});
+
 test("leaderboard rejects impossible shapes and accepts bounded player submissions", async () => {
   const { repository, scores } = fixture();
   const handler = createHandler({ repository, tokenSecret: "test-secret-for-racing-api-tests-2026", now: () => 1_800_000_000_000 });
