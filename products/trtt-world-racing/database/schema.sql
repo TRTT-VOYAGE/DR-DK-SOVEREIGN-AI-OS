@@ -3,6 +3,12 @@
 
 create extension if not exists pgcrypto;
 
+do $ begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if;
+end $;
+
 create table if not exists public.racing_profiles (
   id uuid primary key default gen_random_uuid(),
   email text not null unique check (email = lower(email)),
@@ -40,3 +46,12 @@ alter table public.racing_scores enable row level security;
 revoke all on public.racing_profiles, public.racing_saves, public.racing_scores from anon, authenticated;
 grant select, insert, update on public.racing_profiles, public.racing_saves, public.racing_scores to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- Explicit service-role policies keep this schema usable on PostgREST installations
+-- where service_role does not have BYPASSRLS. Browser roles receive no policies.
+drop policy if exists racing_profiles_server_access on public.racing_profiles;
+create policy racing_profiles_server_access on public.racing_profiles for all to service_role using (true) with check (true);
+drop policy if exists racing_saves_server_access on public.racing_saves;
+create policy racing_saves_server_access on public.racing_saves for all to service_role using (true) with check (true);
+drop policy if exists racing_scores_server_access on public.racing_scores;
+create policy racing_scores_server_access on public.racing_scores for all to service_role using (true) with check (true);
