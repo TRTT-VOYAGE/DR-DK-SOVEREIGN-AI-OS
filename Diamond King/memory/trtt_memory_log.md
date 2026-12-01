@@ -769,3 +769,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety boundary:** No live Blogger theme upload or public publication was performed. OS-driven Blogger update remains NOT VERIFIED.
 - **Merge status:** PR #162 OPEN; do not report merged until GitHub confirms the merge commit.
 - **Marker:** shusil-support-profile-20261201
+
+
+### Reconciliation — 2026-12-01 11:50 UTC
+- Blog PR #162 was expanded to use a standalone `shusil-support.js` file; the existing legacy navigation script was restored unchanged after a syntax-compile check showed that the legacy file also fails on the unmodified main branch.
+- The new standalone support script passed V8 syntax compilation and was read back from the feature branch.
+- GitHub Actions on the blog PR failed in unrelated unchanged areas: npm install rejects the existing malformed `package.json`; Python draft-policy tests fail on route-queue readiness and frozen-vault byte parity. The PR does not modify those files.
+- PR #162 remains OPEN and unmerged; merge is blocked until repository checks are resolved or an owner-approved exception is explicitly chosen. Do not bypass failing checks.
+- No Blogger theme upload, live publication, or production deployment occurred. Live appearance remains NOT TESTED.
+- **Marker:** shusil-support-profile-validation-20261201
