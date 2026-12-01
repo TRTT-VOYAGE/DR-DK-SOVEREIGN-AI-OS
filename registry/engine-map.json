@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project_code": "DR-TRTT-OPS-001",
   "system": "DR-DK-SOVEREIGN-AI-OS",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-01",
   "policy": {
     "default_runtime_enabled": false,
     "default_enrollment_status": "not_enrolled",
@@ -65,7 +65,7 @@
     },
     {
       "id": "command-memory",
-      "repository": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
       "role": "append-only memory and command records",
       "connection_mode": "github-pr",
       "status": "metadata_only",
