@@ -1,0 +1,64 @@
+name: Deploy TRTT Racing Static Preview
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Confirm that you want to publish the static Racing preview to the OS-AI Pages site"
+        required: true
+        type: choice
+        options:
+          - "I approve the Racing preview deployment"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  deploy-racing-preview:
+    if: inputs.confirm_deploy == 'I approve the Racing preview deployment'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}racing/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout approved main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Stage OS-AI dashboard and Racing client only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/racing
+          cp index.html app.jsx _site/
+          python - <<'PY'
+          from pathlib import Path
+          page = Path("_site/index.html")
+          html = page.read_text()
+          link = """<style>.racing-launch{display:block;max-width:900px;margin:18px auto;padding:16px 20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;text-decoration:none;text-align:center;font-weight:800}.racing-launch strong{display:block;color:#E98BAF;font-size:1.05rem}.racing-launch span{display:block;color:#fff;margin-top:4px;font-size:.9rem}</style><a class="racing-launch" href="./racing/"><strong>🏁 TRTT WORLD RACING</strong><span>Open the playable game preview · Local progress · Mobile ready</span></a>"""
+          if "./racing/" not in html:
+              page.write_text(html.replace("</body>", link + "</body>"))
+          PY
+          cp products/trtt-world-racing/index.html \
+             products/trtt-world-racing/app.js \
+             products/trtt-world-racing/styles.css \
+             products/trtt-world-racing/cloud.js \
+             products/trtt-world-racing/cloud.css \
+             products/trtt-world-racing/pwa.js \
+             products/trtt-world-racing/sw.js \
+             products/trtt-world-racing/manifest.webmanifest \
+             products/trtt-world-racing/offline.html \
+             products/trtt-world-racing/icon.svg \
+             _site/racing/
+          touch _site/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy Racing preview
+        id: deployment
+        uses: actions/deploy-pages@v4

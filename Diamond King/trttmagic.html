@@ -368,6 +368,49 @@
 
 <section id="pr70-merge-diamond-brain-racing-backend-followup-20261201"><h2>2026-12-01 — PR #70 merged; Diamond Brain and Racing backend follow-up</h2><ul><li>GitHub verified PR #70 CLOSED and MERGED at 2026-12-01T15:52:15Z; merge commit <code>3ea108641665219bd81443fae89f98b6fe629a39</code>. Main-branch read-back confirms both canonical memory markers.</li><li>Diamond Brain fix PR <a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/71">#71</a> is OPEN, unmerged, mergeable=true; branch <code>feature/diamond-brain-static-api-error-handling-20261201</code>; head <code>173246bb420bb098cc8049713bf058b1836bcf9d</code>. GitHub Pages static detection, clear Bengali offline explanation, JSON content-type/payload validation and API-base documentation added. Browser/Android QA NOT TESTED; no API host deployed.</li><li>Racing backend preparation PR <a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/72">#72</a> is OPEN, unmerged, mergeable=true; branch <code>feature/racing-deployable-backend-readiness-20261201</code>; head <code>e58d8381e4504ef980b967d21de7bbaab4658d20</code>. Added Node 20 container packaging, secret-safe Docker context exclusions, container host binding, graceful shutdown, auth/database readiness endpoint, tests and deployment docs. Eight API test cases exist in source; execution and Docker build NOT TESTED. No DB/host/secrets provisioned.</li><li>GitHub workflow-run lookup returned no CI runs for PR #71 or #72 heads; CI NOT VERIFIED.</li><li>No agent merge, production deployment, DNS/account/security changes, GitLab backup, Blogger publication, Telegram send or unrelated-project work.</li><li>Next: owner reviews/merges #71 and #72; then validate static UI and backend against a real test database/host before any promotion to the dedicated Racing repository.</li></ul><p><strong>Marker:</strong> <code>pr70-merge-diamond-brain-racing-backend-followup-20261201</code></p></section>
 
+
+<section class="panel">
+  <h2>TRTT WORLD RACING · QA repair and live preview</h2>
+  <p><strong>Trigger:</strong> Owner requested a substantial Racing build with a way to inspect the game live from OS-AI.</p>
+  <ul>
+    <li>PR #71 JSX regex failure corrected on its feature branch; CI rerun pending.</li>
+    <li>PR #72 API test escaped-newline failure corrected on its feature branch; CI rerun pending.</li>
+    <li>Added an owner-triggered manual GitHub Pages workflow for a static Racing preview at /racing/.</li>
+    <li>Preview includes local gameplay and device-local save. Cloud accounts, cloud save and online leaderboard are explicitly disabled until a separately hosted API/database exists.</li>
+    <li>Workflow stages only public browser assets; backend source, tests, database schema and environment files are excluded.</li>
+    <li>Workflow is manual-only and requires explicit deployment confirmation. No deployment, merge, database provisioning or production change was performed.</li>
+  </ul>
+  <p><strong>Branch:</strong> feature/racing-live-preview-workflow-20261201</p>
+  <p><strong>Verification:</strong> Source read-back pending final pass; CI reruns and actual Pages deployment NOT TESTED.</p>
+  <p><strong>Marker:</strong> racing-live-preview-workflow-20261201</p>
+</section>
+
+<section class="panel">
+  <h2>TRTT WORLD RACING · Preview PR handoff</h2>
+  <ul>
+    <li>Preview PR #74 is open and unmerged: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/74</li>
+    <li>PR #71 and #72 source fixes are committed, but their branches are 3 commits behind main and currently diverged; mergeability and CI are not verified.</li>
+    <li>Static Pages deployment remains manual-only with an explicit confirmation input. No live deployment was run.</li>
+    <li>Preview path: /racing/ on the OS-AI Pages site after the owner merges PR #74 and runs the workflow.</li>
+    <li>Static preview supports local gameplay/device save only. Cloud login, cloud save and online leaderboard remain disabled pending API/database hosting.</li>
+    <li>Source read-back PASS; Pages workflow execution, browser/Android QA and cloud integration NOT TESTED.</li>
+  </ul>
+  <p><strong>Branch:</strong> feature/racing-live-preview-workflow-20261201</p>
+  <p><strong>Marker:</strong> racing-preview-pr-handoff-20261201</p>
+</section>
+
+<section class="panel">
+  <h2>TRTT WORLD RACING · CI rerun evidence</h2>
+  <ul>
+    <li>PR #71 CI run 46688741729: SUCCESS; PR remains open, unmerged and mergeable.</li>
+    <li>PR #72 CI run 46688743452: SUCCESS; PR remains open, unmerged and mergeable.</li>
+    <li>PR #74 CI run 46689676813: SUCCESS; PR remains open, unmerged and mergeable.</li>
+    <li>Preview source and canonical memory files read back from the feature branch. PASS.</li>
+    <li>Pages deployment NOT TESTED; no manual deployment workflow was run.</li>
+  </ul>
+  <p><strong>Owner approval:</strong> Review/merge the PRs, then explicitly run the manual Racing preview workflow.</p>
+  <p><strong>Marker:</strong> racing-ci-rerun-success-20261201</p>
+</section>
 </body>
 </html>
 
