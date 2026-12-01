@@ -30,7 +30,7 @@ OS-AI is the governed factory workspace for this build. The dedicated Racing rep
 
 ## Public static preview
 
-The OS-AI GitHub Pages site can host a static playable preview at `https://trtt-voyage.github.io/DR-DK-SOVEREIGN-AI-OS/racing/` after the owner merges the preview-workflow PR and manually runs **Deploy TRTT Racing Static Preview** in GitHub Actions. The workflow is manual-only; merging it does not deploy automatically. The preview includes local racing and device-local progress. Driver login, cloud save and the online leaderboard remain disabled until a separately hosted API and database are configured. No production backend or credentials are included in the Pages artifact.
+The OS-AI GitHub Pages site can host a static playable preview at `https://trtt-voyage.github.io/DR-DK-SOVEREIGN-AI-OS/racing/` after the owner merges the preview-workflow PR and manually runs **Deploy TRTT Racing Static Preview** in GitHub Actions. The workflow is manual-only; merging it does not deploy automatically. A later run of the separate OS-AI dashboard auto-deploy workflow may replace the Pages artifact, so rerun the Racing preview workflow after any such dashboard deployment until both deployment paths are consolidated. The preview includes local racing and device-local progress. Driver login, cloud save and the online leaderboard remain disabled until a separately hosted API and database are configured. No production backend or credentials are included in the Pages artifact.
 
 ## Run locally
 
