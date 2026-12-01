@@ -778,3 +778,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - PR #162 remains OPEN and unmerged; merge is blocked until repository checks are resolved or an owner-approved exception is explicitly chosen. Do not bypass failing checks.
 - No Blogger theme upload, live publication, or production deployment occurred. Live appearance remains NOT TESTED.
 - **Marker:** shusil-support-profile-validation-20261201
+
+
+### Final CI reconciliation — 2026-12-01
+- Latest PR validation run #46640298504 failed; repository CI run #46640298486 failed; GitHub Pages safe-build run #46640298993 failed during the existing project-test step. The deploy job was SKIPPED.
+- The observed blocker remains the unchanged malformed `package.json` (npm EJSONPARSE); Python draft-policy tests also fail on unchanged route-queue readiness and frozen-vault parity checks.
+- The new `shusil-support.js` file independently passed V8 syntax compilation. The changed Blogger theme XML and live Blogger appearance have not been independently validated in a browser.
+- PR #162 remains OPEN, unmerged, and must not be merged while required checks fail. No bypass or production publish was attempted.
+- **Marker:** shusil-support-ci-final-20261201
