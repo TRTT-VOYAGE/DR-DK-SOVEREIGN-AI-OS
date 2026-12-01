@@ -1041,3 +1041,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Result:** The append-only verification of PR #64's merge is now merged into OS-AI main.
 - **Scope:** No additional Racing feature work, deployment, GitLab backup, Blogger draft, or Telegram publication was initiated. Unrelated projects remain paused.
 - **Next:** Await a separate owner trigger for further TRTT World Racing work.
+
+
+## 2026-12-01 — TRTT World Racing OS-AI-first build workflow decision
+- **Trigger:** Owner reported “Done” for the pending memory PR, then directed that the complete TRTT World Racing SaaS should be built and verified inside DR-DK SOVEREIGN AI OS before being promoted to the dedicated Racing repository.
+- **GitHub verification:** OS-AI Memory PR #66 is CLOSED and MERGED at 2026-12-01T15:07:34Z; merge commit `71b0bfe8eb3ee935b1004a19f353c1db4534546b`; head `ea0bc8439e9063cb804181792bde18c236554bff`.
+- **Architecture inspection:** OS-AI README and product-factory / repository-integration architecture identify OS-AI as the governed product factory and control plane, while independent product repositories retain their source history and release boundaries. Racing main currently contains the browser-first PWA MVP under `racing-saas/`; its README explicitly states that cloud accounts/saves, authoritative online scores, multiplayer, payments and cross-device sync are not implemented.
+- **Owner decision:** Build the complete Racing product first in an isolated OS-AI factory workspace; run tests and security/quality checks there; only after read-back and verification, promote the cohesive product source to `TRTT-VOYAGE/TRTT-WORLD-RACING` through a feature branch PR. Do not write to main, merge, revert, deploy, publish or touch unrelated paused projects.
+- **Repository boundary:** OS-AI remains the factory/control plane; the dedicated Racing repository remains the canonical product repository after promotion. This is a staged build-and-promote workflow, not a permanent monorepo migration.
+- **Current status:** Workflow decision recorded for owner review. No Racing source code has been changed in this trigger. SaaS backend/auth/cloud-data requirements and implementation are NOT TESTED; GitLab backup, Blogger draft, Telegram publication and production deployment are NOT TESTED.
+- **Next:** Owner review/merge of this memory PR; then proceed with the OS-AI-first Racing build, preserving the unrelated-project pause and merge-only/no-revert policy.
