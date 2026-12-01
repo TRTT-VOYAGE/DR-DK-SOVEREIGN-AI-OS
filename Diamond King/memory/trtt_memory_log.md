@@ -621,3 +621,29 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Memory reconciliation:** Both append-only memory files updated on feature branch `feature/trigger-3-pr47-merge-memory-reconciliation-20261201`; read-back verification and PR review are pending.
 - **No merge, force-push, workflow bypass, production deployment, GitLab backup, Blogger draft, Telegram publication, secret access or destructive action.**
 - **Status:** PR #47 already merged by GitHub-reported state; memory correction proposed separately for owner review. Trigger stopped at PR handoff.
+
+
+## 2026-12-01 — TRIGGER 2: PR #48 merge-evidence reconciliation
+
+- **Trigger:** Owner executed TRIGGER 2 — SAVE; inspect live GitHub state, reconcile both append-only memory files, read back, run available checks and create a PR; explicit instruction: do not merge and do not run GitLab, Blogger or Telegram stages.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS (private); default branch `main`.
+- **Repository access:** GitHub repository metadata confirmed owner `TRTT-VOYAGE`, default branch `main`, and connected permissions `admin=true`, `maintain=true`, `push=true`.
+- **PR #48 live state:** GitHub API reports PR #48 CLOSED / MERGED at `2026-12-01T07:46:59Z`; URL: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/48.
+- **PR #48 refs:** Base `main` at `c027c689ffdb15f42b578321076011041661e07d`; head branch `feature/trigger-3-pr47-merge-memory-reconciliation-20261201`; head SHA `5ca666d8854211c734a94f42d4072cbd288e4d38`.
+- **Verified merge commit:** `979e10667ac07b8da62d70370c102345071debe7`. GitHub commit metadata and diff confirm it is the merge commit for PR #48.
+- **Correction:** The previous main-branch memory entries ended with PR #48 proposed / read-back pending and did not record its eventual merge. This new addendum records the verified final state; all earlier entries remain unchanged.
+- **Files updated in this trigger:** `Diamond King/memory/trtt_memory_log.md` and `Diamond King/trttmagic.html`, append-only on branch `feature/trigger-2-pr48-merge-memory-reconciliation-20261201`.
+- **Tests:** Documentation-only change. No local test runner was executed in this connector session. Available GitHub PR checks will be inspected after PR creation; do not infer test success from a missing workflow-run result.
+- **Safety:** No merge, force-push, branch-protection bypass, workflow bypass, production deployment, GitLab backup, Blogger draft, Telegram publication, secret access or destructive action.
+- **Status:** Append-only memory correction proposed for owner review. PR handoff only; owner merge required.
+- **Marker:** `trigger-2-pr48-merge-memory-reconciliation-20261201`.
+
+
+## Trigger: Owner rule — comment-to-PR governance (2026-12-01)
+- **Owner instruction:** For every comment in a verified repository owned by TRTT-VOYAGE, treat the comment as a work instruction; inspect context and permissions, preserve append-only memory, implement safe requested changes on a `feature/*` branch, and open/update a PR for owner review.
+- **Handoff rule:** Push the feature branch and provide the PR link to the owner. Never push directly to `main`, merge, bypass branch protections, or publish/deploy without the required owner approval.
+- **Scope:** Only repositories verified as owned by TRTT-VOYAGE. Do not treat forks or third-party repositories as owned. Check existing branches and open PRs first; avoid duplicate work and conflicts.
+- **Automation qualification:** This instruction records the desired operating rule; it does not itself install a GitHub comment-event listener. Automatic handling of every future comment requires a tested GitHub Actions/GitHub App event workflow with appropriate permissions, authorization, deduplication and failure reporting.
+- **Current evidence:** Authenticated GitHub profile identifies account ID `112194363`; repository `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is verified, private, default branch `main`, with push/admin permissions. Existing PR #49 is open on this repository; this policy note is appended to that existing PR branch rather than creating a duplicate PR.
+- **Status:** Policy recorded on the existing PR branch; automated comment-event execution is NOT TESTED. Owner review and merge required.
+- **Marker:** `owner-comment-to-pr-rule-20261201`.
