@@ -39,7 +39,7 @@ $("next-trigger").addEventListener("click",()=>{
   setStatus("NEXT STEP prompt created and linked to "+currentTask.task_id+".");render();
  }catch(error){setStatus(error.message);}
 });
-$("copy-brief").addEventListener("click",()=>{if(currentTask)copyText(createWorkflowDetails(currentTask),"GitHub task details copied. Open the Actions workflow and submit BUILD_ONE_TRTT_TASK.");});
+$("copy-brief").addEventListener("click",()=>{if(currentTask)copyText(createWorkflowDetails(currentTask),"GitHub queue fields copied. Open the Actions workflow, choose QUEUE_TASK and paste each field into its matching input.");});
 $("copy-next").addEventListener("click",()=>{if(nextPrompt)copyText(nextPrompt,"NEXT STEP prompt copied for the current task.");});
 $("reset").addEventListener("click",()=>{
  currentTask=null;nextPrompt="";
