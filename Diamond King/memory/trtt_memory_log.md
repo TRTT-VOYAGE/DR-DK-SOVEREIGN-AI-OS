@@ -1008,3 +1008,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Limitations:** Real browser gameplay, Android device/install QA, GitHub Pages deployment, backend/accounts/cloud saves, multiplayer, payments, authoritative scores and cross-device sync are NOT TESTED / NOT IMPLEMENTED.
 - **GitLab backup / Blogger draft / Telegram publication / production deployment:** NOT TESTED; not executed.
 - **Owner action:** Review and merge PR #8 if accepted.
+
+
+## 2026-12-01 — TRTT World Racing PR #8 and OS-AI Memory PR #62 merge verification
+- **Trigger:** Owner reported “Done” after being asked to merge Racing PWA PR #8 and OS-AI memory PR #62.
+- **GitHub verification:** TRTT-WORLD-RACING PR #8 is CLOSED and MERGED; merge commit `c5a366a44cda3c7434669cbec2201095f64fc77f`, merged at 2026-12-01T14:26:16Z. Head `86a0d49a4fa29fb62d456263a7a3c03873d5e9f9`, branch `feature/racing-offline-pwa-20261201`.
+- **Memory verification:** DR-DK-SOVEREIGN-AI-OS PR #62 is CLOSED and MERGED; merge commit `620b54671d2213debcaefccca5914677412b1334`, merged at 2026-12-01T14:26:38Z. Head `12026c3840507a91d48031baac501691c6f97c5b`, branch `feature/racing-pwa-memory-20261201`.
+- **Decision / scope:** Record the owner's merge completion only. No further Racing feature work, deployment, GitLab backup, Blogger draft, Telegram publication, or production action was initiated.
+- **Verification status:** Both PR metadata responses explicitly reported `merged=true`; merge commit SHAs recorded above. Browser gameplay/device QA and production SaaS capabilities remain NOT TESTED / NOT IMPLEMENTED as previously recorded.
+- **Memory update branch:** `feature/racing-merge-verification-memory-20261201`; append-only entry added to this log and the HTML ledger. A separate PR is required for owner review/merge.
