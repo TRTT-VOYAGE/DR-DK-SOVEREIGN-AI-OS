@@ -637,3 +637,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** No merge, force-push, branch-protection bypass, workflow bypass, production deployment, GitLab backup, Blogger draft, Telegram publication, secret access or destructive action.
 - **Status:** Append-only memory correction proposed for owner review. PR handoff only; owner merge required.
 - **Marker:** `trigger-2-pr48-merge-memory-reconciliation-20261201`.
+
+
+## Trigger: Owner rule — comment-to-PR governance (2026-12-01)
+- **Owner instruction:** For every comment in a verified repository owned by TRTT-VOYAGE, treat the comment as a work instruction; inspect context and permissions, preserve append-only memory, implement safe requested changes on a `feature/*` branch, and open/update a PR for owner review.
+- **Handoff rule:** Push the feature branch and provide the PR link to the owner. Never push directly to `main`, merge, bypass branch protections, or publish/deploy without the required owner approval.
+- **Scope:** Only repositories verified as owned by TRTT-VOYAGE. Do not treat forks or third-party repositories as owned. Check existing branches and open PRs first; avoid duplicate work and conflicts.
+- **Automation qualification:** This instruction records the desired operating rule; it does not itself install a GitHub comment-event listener. Automatic handling of every future comment requires a tested GitHub Actions/GitHub App event workflow with appropriate permissions, authorization, deduplication and failure reporting.
+- **Current evidence:** Authenticated GitHub profile identifies account ID `112194363`; repository `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is verified, private, default branch `main`, with push/admin permissions. Existing PR #49 is open on this repository; this policy note is appended to that existing PR branch rather than creating a duplicate PR.
+- **Status:** Policy recorded on the existing PR branch; automated comment-event execution is NOT TESTED. Owner review and merge required.
+- **Marker:** `owner-comment-to-pr-rule-20261201`.
