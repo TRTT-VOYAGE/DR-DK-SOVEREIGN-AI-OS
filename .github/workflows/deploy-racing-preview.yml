@@ -59,6 +59,10 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub's artifact listing API can briefly lag behind a successful upload.
+      # Wait for the finalized Pages artifact to become visible before deploying.
+      - name: Wait for Pages artifact metadata
+        run: sleep 15
       - name: Deploy Racing preview
         id: deployment
         uses: actions/deploy-pages@v4
