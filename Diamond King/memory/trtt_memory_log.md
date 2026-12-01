@@ -773,3 +773,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Testing:** Automated browser gameplay, mobile-device visual QA, CI and GitHub Pages deployment NOT TESTED. Main had no workflow files in its recursive tree. Do not claim production SaaS or deployment.
 - **GitLab backup / Blogger / Telegram:** NOT EXECUTED. No merge or production deployment performed.
 - **Marker:** trtt-world-racing-saas-mvp-20261201
+
+
+### Verification addendum — TRTT World Racing MVP / 2026-12-01
+
+- **Racing PR:** https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING/pull/6 — OPEN, unmerged; latest checked metadata reports mergeable=true.
+- **Final Racing branch head:** ac1117c743d25071c978a8b9864741d14da64f39 on feature/racing-saas-mvp-20261201.
+- **Files:** Six changed files: four product files under racing-saas/, one zero-dependency Node smoke test, and .github/workflows/racing-saas-ci.yml.
+- **CI:** GitHub Actions run #3 (46663655426) completed SUCCESS. Node syntax check and zero-dependency smoke tests both completed successfully.
+- **Read-back:** Final app.js fetched from the branch and confirmed collectible token spawn/pickup logic is present. The six-file PR list was verified.
+- **Remaining validation:** Real browser gameplay and Android/mobile visual QA NOT TESTED. GitHub Pages deployment NOT TESTED. The frontend is not a production multi-user SaaS.
+- **Memory PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/60 — OPEN, unmerged; owner review required. This addendum is appended on the same feature branch.
+- **No merge / backup / publication:** No PR merged; GitLab backup, Blogger draft and Telegram publication NOT EXECUTED.
