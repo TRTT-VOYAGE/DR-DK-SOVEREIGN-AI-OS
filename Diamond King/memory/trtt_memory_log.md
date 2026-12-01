@@ -1158,3 +1158,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** No main-branch write, merge, revert, production backend deployment, database provisioning, secret access, GitLab backup, Blogger draft/live publication, or Telegram publication.
 - **Owner control:** Owner review/merge of the fix PR is required. After merge, a separate explicit owner-authorized manual workflow run is required to deploy the static preview.
 - **Status:** FIX PR PREPARATION IN PROGRESS; CI and deployment NOT TESTED.
+
+
+### PR handoff addendum — 2026-12-01
+
+- **Fix PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/76 — OPEN, unmerged; branch `feature/racing-pages-artifact-visibility-fix-20261201`.
+- **PR head at handoff:** `88dbbc45eaf208c624a5d1b6f4ca3d28649a8648`; GitHub refreshed PR metadata as mergeable=true. The PR contains 3 files and 22 additions.
+- **Read-back:** Workflow plus both canonical memory files were fetched from the branch. Prior Racing SaaS/preview memory sections remain present; the 15-second wait and failure evidence are recorded.
+- **Checks:** No PR-triggered workflow runs or combined status checks were returned for the PR head at this check. CI PASS is NOT VERIFIED; browser/device QA and successful Pages deployment remain NOT TESTED.
+- **Owner control:** Review and merge PR #76 if satisfied. Do not run deployment automatically; after merge, the owner must separately authorize the manual preview workflow.
