@@ -6,7 +6,7 @@ function render(){
  $("task-id").textContent=currentTask?.task_id||"—";
  $("task-status").textContent=currentTask?.status||"No task";
  $("checkpoint-count").textContent=String(currentTask?.completed_steps.length||0);
- $("output").textContent=currentTask?JSON.stringify(currentTask,null,2):"No task record yet.";
+ $("output").textContent=currentTask?JSON.stringify(currentTask,null,2)+(nextPrompt?"\\n\\n--- NEXT STEP ---\\n"+nextPrompt:""):"No task record yet.";
  $("save-checkpoint").disabled=!currentTask;
  $("next-trigger").disabled=!currentTask||currentTask.completed_steps.length===0;
  $("copy-brief").disabled=!currentTask;
@@ -14,7 +14,8 @@ function render(){
 }
 function newTaskId(){
  const day=new Date().toISOString().slice(0,10).replaceAll("-","");
- const suffix=crypto.randomUUID().replaceAll("-","").slice(0,12).toUpperCase();
+ const raw=typeof crypto.randomUUID==="function"?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
+ const suffix=raw.replaceAll("-","").slice(0,12).toUpperCase();
  return "TRTT-"+day+"-KING-"+suffix;
 }
 async function copyText(value,success){
