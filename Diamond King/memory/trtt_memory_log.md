@@ -1167,3 +1167,21 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** Workflow plus both canonical memory files were fetched from the branch. Prior Racing SaaS/preview memory sections remain present; the 15-second wait and failure evidence are recorded.
 - **Checks:** No PR-triggered workflow runs or combined status checks were returned for the PR head at this check. CI PASS is NOT VERIFIED; browser/device QA and successful Pages deployment remain NOT TESTED.
 - **Owner control:** Review and merge PR #76 if satisfied. Do not run deployment automatically; after merge, the owner must separately authorize the manual preview workflow.
+
+
+## 2026-12-01 18:15:05 +01:00 — TRTT World Racing PWA and ongoing update lifecycle
+
+- **Project / scope:** DR-TRTT-OPS-001; TRTT WORLD RACING only. Unrelated projects remain paused.
+- **Owner trigger:** Owner requested that the installable PWA capability and the ability to keep updating the game be preserved as durable OS-AI memory, emphasizing that OS-AI must function as a real product-building system rather than a decorative dashboard.
+- **Verified foundation:** TRTT WORLD RACING already has an installable/offline-ready PWA foundation from Racing PR #8, merged to the dedicated product repository. OS-AI's owner-controlled static preview workflow is documented in PR #74 and its follow-up fix PR #76; deployment is manual and requires explicit owner confirmation.
+- **Decision — product lifecycle:** Treat PWA delivery and continuous versioned product updates as a first-class TRTT WORLD RACING capability managed through the OS-AI factory/control plane. Future game releases may include new cars, tracks, levels, events, UI/gameplay improvements, bug fixes, performance improvements and PWA compatibility changes.
+- **Required update lifecycle:** Inspect current source and deployment target; implement each scoped update on a feature branch; test and verify; open a PR; wait for owner merge; deploy only through an explicitly owner-authorized workflow. Never write directly to main, merge, or deploy without the required owner approval.
+- **PWA update experience to implement/maintain:** Version/build identification; service-worker cache versioning and safe activation; detection of a waiting/new worker; a clear “Update available” notice and user-controlled refresh/apply action; stale-cache recovery; offline fallback; and release notes / “What’s new”. Verify that an update does not interrupt an active race or corrupt local progress.
+- **Important accuracy boundary:** Installability and offline caching are already present in the PWA foundation. The full user-facing update manager (version notice, update button, release notes, safe migration/activation behavior) is a future implementation requirement and is NOT claimed implemented or tested by this memory-only change.
+- **Static preview limitation:** The current GitHub Pages preview supports browser-safe local gameplay and device-local progress only. Driver login, cloud save and global leaderboard require a separately hosted API and configured database; this memory entry does not activate those services.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Branch:** feature/racing-pwa-update-lifecycle-memory-20261201.
+- **Files:** Append-only update to this memory log and `Diamond King/trttmagic.html`; no earlier history removed or rewritten.
+- **GitLab / Blogger / Telegram / production deployment:** Not executed.
+- **Verification:** Feature-branch read-back and PR creation required before PASS.
+- **Status:** MEMORY CHANGE PREPARED FOR OWNER REVIEW; implementation of the update manager remains a separate future build.
