@@ -926,3 +926,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Publication boundary:** Links are proposed on the profile feature branch; they are not yet visible on the default-branch public profile until PR #16 is merged by the owner. No merge or main-branch write performed.
 - **GitLab / Blogger / Telegram:** NOT TESTED; no backup, draft or publication performed.
 - **Marker:** profile-five-links-confirmed-20261201
+
+
+## 2026-12-01 — Zero-Trust Secret Backup Guardian documentation task
+
+- **Trigger:** Owner requested the next repository task.
+- **Repository:** https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian; owner TRTT-VOYAGE (ID 112194363), public, default branch main, admin/push permission verified; no open PR existed before work.
+- **Inspection:** Repository size 2; initial README described secret scanning and encrypted multi-mirror backups as intended capabilities but provided no evidence of a runtime implementation. Latest main commit at inspection: 4b41671a05fe60796c6a26cee8cfc7a55fc93dab.
+- **Changes:** Rewrote README with explicit implementation boundaries and safe operating rules; added docs/THREAT-MODEL.md and docs/MVP-ACCEPTANCE-CRITERIA.md. Explicitly marked scanner, push gate, encryption, backup coordinator, integrity verification and restore utility as NOT IMPLEMENTED / NOT VERIFIED. No secret values or test credentials added.
+- **Branch / PR:** feature/zero-trust-backup-security-model-20261201; https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/1 (OPEN, unmerged; connector initially returned mergeable=false; investigate before merge).
+- **Head:** d3911f0f36eeca6a0c1e3d039d111c823305c8e9; 3 files changed, 196 additions, 4 deletions.
+- **Read-back:** README blob 54a73d771d262e415c26515d1e26320e57b82d08; threat model blob 8db5a4131cf3e337a7f03902867a33d0f03a4f3f; acceptance criteria blob 5a10bc50e617ec2990c6cb3c945c576c8a667621. All expected markers confirmed.
+- **Testing:** Documentation-only; automated tests NOT TESTED; no runtime behavior claimed.
+- **Profile:** Added the repository URL to TRTT-VOYAGE/abu-taher README feature branch and updated existing PR #16: https://github.com/TRTT-VOYAGE/abu-taher/pull/16. Profile head b269c5eb5328ee2344bd132debac1343da8de917; read-back confirms seven project URLs.
+- **Portfolio counter:** Task 7/50; 43 remaining at this checkpoint, subject to future live recount before final OS-AI phase.
+- **Safety:** No main-branch write, merge, secret access, GitLab backup, Blogger draft/live publication, Telegram publication, or production deployment.
+- **Marker:** zero-trust-backup-security-model-20261201
