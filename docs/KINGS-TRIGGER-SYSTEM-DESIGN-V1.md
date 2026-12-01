@@ -151,7 +151,10 @@ The system is not ready to be called operational until all applicable checks pas
 - Existing trigger workflow and architecture documents were read from `main`.
 - Existing trigger workflow is queue-and-inspect only; automatic ChatGPT wake-up is not implemented by that workflow.
 - This document is a design baseline only. No Agent Bridge, background worker, new UI, scheduler or autonomous execution has been implemented by this documentation change.
-- The next proposed build task is **Phase 1 — Durable Task State**, after owner review/merge of this design PR.
+- Phase 0 design baseline was merged in PR #81 (merge commit `c32010fe05475be8f47a4eeef1640b5d2a5deaa4`).
+- Phase 1 implementation is proposed in the follow-up PR: versioned durable task schema, example record, standard-library validator, unit tests and validation workflow.
+- Phase 1 is not considered accepted until its PR checks and file read-back are verified and the owner merges it.
+- Next phase after Phase 1 owner merge: **Phase 2 — Counting Trigger UI**.
 
 **Status vocabulary:** PASS only with read-back and evidence; otherwise NOT TESTED, NOT VERIFIED or BLOCKED.  
 **Owner action:** Review and merge this design PR if accepted. No Racing update is requested or authorized by this design task.
