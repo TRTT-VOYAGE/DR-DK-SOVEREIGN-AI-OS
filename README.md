@@ -101,3 +101,13 @@ The first governed spawned product is a local-first project starter generator. I
 - [Open Project Spawner MVP](apps/project-spawner/index.html)
 - [Project Spawner MVP specification](docs/PROJECT-SPAWNER-MVP.md)
 - [Project capability contract schema](schemas/project-capability-contract.schema.json)
+
+
+## TRTT World Racing — OS-AI product workspace
+
+The first Racing SaaS build is staged inside the OS-AI product factory before promotion to its dedicated repository. The workspace includes the browser racing game/PWA, account API, cloud-save routes, community leaderboard, PostgreSQL schema, local Node host, and automated API tests. It remains a staging workspace; the dedicated Racing repository is the canonical product source after owner-reviewed promotion.
+
+- [Open Racing workspace](products/trtt-world-racing/README.md)
+- [Racing application](products/trtt-world-racing/index.html)
+- [Database schema](products/trtt-world-racing/database/schema.sql)
+
