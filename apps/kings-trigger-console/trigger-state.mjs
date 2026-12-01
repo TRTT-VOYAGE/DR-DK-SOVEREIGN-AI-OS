@@ -55,6 +55,11 @@ export function createWorkflowDetails(record) {
     "Repository: "+record.repository, "Roadmap stage: "+record.macro_stage,
     "Trigger ID: "+record.trigger_id, "Owner brief: "+record.owner_brief,
     "Execution boundary: Inspect first; feature branch and PR only; no merge, deployment or publication.",
-    "Idempotency key: "+record.idempotency_key
+    "Idempotency key: "+record.idempotency_key,
+    "GitHub workflow command: QUEUE_TASK",
+    "Task title: "+record.title,
+    "Macro stage: "+record.macro_stage,
+    "Trigger ID: "+record.trigger_id,
+    "Task details: "+record.owner_brief
   ].join("\n");
 }

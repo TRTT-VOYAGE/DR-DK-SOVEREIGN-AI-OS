@@ -8,14 +8,46 @@ on:
         required: true
         type: choice
         options:
+          - QUEUE_TASK
+          - APPEND_CHECKPOINT
+          - VERIFY_TASK
           - FIRST_PARTY_REPOSITORY_AUDIT
           - BUILD_ONE_TRTT_TASK
           - VERIFY_PR
           - MERGE_RETRY
           - STATUS_REFRESH
           - MEMORY_UPDATE
+      task_id:
+        description: "Stable task ID for QUEUE_TASK / APPEND_CHECKPOINT / VERIFY_TASK"
+        required: false
+        type: string
+      task_title:
+        description: "Short task title for QUEUE_TASK"
+        required: false
+        type: string
+      macro_stage:
+        description: "Roadmap stage 1–6"
+        required: false
+        type: choice
+        options: ["1", "2", "3", "4", "5", "6"]
+      trigger_id:
+        description: "Trigger ID 1–100"
+        required: false
+        type: string
       task_details:
-        description: "Exact task or context (one task only)"
+        description: "Exact task brief (one task only)"
+        required: false
+        type: string
+      task_issue_number:
+        description: "Existing durable task issue number for checkpoint/verification"
+        required: false
+        type: string
+      checkpoint:
+        description: "Verified completed step (APPEND_CHECKPOINT)"
+        required: false
+        type: string
+      next_step:
+        description: "One next unfinished step (APPEND_CHECKPOINT)"
         required: false
         type: string
       pr_number:
@@ -35,121 +67,128 @@ concurrency:
 
 jobs:
   queue-and-inspect:
-    name: "Validate TRTT trigger and create visible work record"
+    name: "Validate trigger, persist task state and inspect request"
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Create trigger record and inspect requested PR
+      - name: Checkout trusted repository code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Create or resume durable task record
         id: trigger
         uses: actions/github-script@v7
         env:
           REQUESTED_COMMAND: ${{ inputs.command }}
+          TASK_ID: ${{ inputs.task_id }}
+          TASK_TITLE: ${{ inputs.task_title }}
           TASK_DETAILS: ${{ inputs.task_details }}
+          MACRO_STAGE: ${{ inputs.macro_stage }}
+          TRIGGER_ID: ${{ inputs.trigger_id }}
+          TASK_ISSUE_NUMBER: ${{ inputs.task_issue_number }}
+          CHECKPOINT: ${{ inputs.checkpoint }}
+          NEXT_STEP: ${{ inputs.next_step }}
           PR_NUMBER: ${{ inputs.pr_number }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            if (owner.toLowerCase() !== "trtt-voyage") {
-              core.setFailed("Scope guard: only TRTT-VOYAGE-owned repositories are allowed.");
+            if (owner.toLowerCase() !== "trtt-voyage" || repo !== "DR-DK-SOVEREIGN-AI-OS") {
+              core.setFailed("Scope guard: only TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS is allowed.");
               return;
             }
-
-            const allowed = new Set([
-              "FIRST_PARTY_REPOSITORY_AUDIT",
-              "BUILD_ONE_TRTT_TASK",
-              "VERIFY_PR",
-              "MERGE_RETRY",
-              "STATUS_REFRESH",
-              "MEMORY_UPDATE"
-            ]);
+            const {
+              createQueueRecord, buildQueueIssueBody, findExistingTask,
+              extractQueueRecord, buildCheckpointComment, findExistingCheckpoint
+            } = await import(`file://${process.env.GITHUB_WORKSPACE}/scripts/kings_trigger_queue.mjs`);
             const command = process.env.REQUESTED_COMMAND;
             const details = (process.env.TASK_DETAILS || "").trim();
-            const rawPr = (process.env.PR_NUMBER || "").trim();
+            const stamp = new Date().toISOString();
+            let summaryTitle = command, summaryUrl = "", summaryMessage = "";
 
-            if (!allowed.has(command)) {
-              core.setFailed("Unsupported trigger command.");
-              return;
-            }
-            if (command === "BUILD_ONE_TRTT_TASK" && !details) {
-              core.setFailed("BUILD_ONE_TRTT_TASK requires exact task details.");
-              return;
-            }
-
-            let prEvidence = "Not requested.";
-            if (command === "VERIFY_PR" || command === "MERGE_RETRY") {
-              if (!/^\d+$/.test(rawPr) || Number(rawPr) < 1) {
-                core.setFailed("A valid PR number is required for this command.");
-                return;
+            if (command === "QUEUE_TASK") {
+              const record = createQueueRecord({
+                taskId: process.env.TASK_ID, title: process.env.TASK_TITLE,
+                ownerBrief: details, macroStage: process.env.MACRO_STAGE,
+                triggerId: process.env.TRIGGER_ID
+              });
+              const allIssues = await github.paginate(github.rest.issues.listForRepo, {
+                owner, repo, state: "all", per_page: 100
+              });
+              const existing = findExistingTask(allIssues, record.idempotency_key);
+              if (existing) {
+                const prior = extractQueueRecord(existing.body);
+                if (!prior || prior.task_id !== record.task_id) {
+                  core.setFailed("Idempotency collision: an existing issue uses this key but its task record is invalid.");
+                  return;
+                }
+                summaryTitle = existing.title; summaryUrl = existing.html_url;
+                summaryMessage = "Existing task returned; no duplicate issue created.";
+              } else {
+                const issue = await github.rest.issues.create({
+                  owner, repo,
+                  title: `👑💎 TRTT TASK — ${record.task_id} — ${record.title}`,
+                  body: buildQueueIssueBody(record, `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`)
+                });
+                summaryTitle = issue.data.title; summaryUrl = issue.data.html_url;
+                summaryMessage = "New durable task issue created.";
               }
-              const pull = await github.rest.pulls.get({
-                owner, repo, pull_number: Number(rawPr)
+            } else if (command === "APPEND_CHECKPOINT") {
+              const rawNumber = (process.env.TASK_ISSUE_NUMBER || "").trim();
+              if (!/^\d+$/.test(rawNumber) || Number(rawNumber) < 1) { core.setFailed("APPEND_CHECKPOINT requires a valid task issue number."); return; }
+              const issue = (await github.rest.issues.get({owner,repo,issue_number:Number(rawNumber)})).data;
+              if (issue.pull_request) { core.setFailed("A pull request cannot be used as a task issue."); return; }
+              const record = extractQueueRecord(issue.body);
+              if (!record || record.task_id !== (process.env.TASK_ID || "").trim()) { core.setFailed("Task issue and stable task ID do not match a valid durable queue record."); return; }
+              const event = buildCheckpointComment({taskId:record.task_id,checkpoint:process.env.CHECKPOINT,nextStep:process.env.NEXT_STEP});
+              const comments = await github.paginate(github.rest.issues.listComments,{owner,repo,issue_number:Number(rawNumber),per_page:100});
+              const existing = findExistingCheckpoint(comments,event.event_id);
+              if (existing) summaryMessage = "Identical checkpoint already exists; no duplicate event appended.";
+              else {
+                await github.rest.issues.createComment({owner,repo,issue_number:Number(rawNumber),body:event.body});
+                summaryMessage = "Append-only checkpoint event recorded.";
+              }
+              summaryTitle = issue.title; summaryUrl = issue.html_url;
+            } else if (command === "VERIFY_TASK") {
+              const rawNumber = (process.env.TASK_ISSUE_NUMBER || "").trim();
+              if (!/^\d+$/.test(rawNumber) || Number(rawNumber) < 1) { core.setFailed("VERIFY_TASK requires a valid task issue number."); return; }
+              const issue = (await github.rest.issues.get({owner,repo,issue_number:Number(rawNumber)})).data;
+              if (issue.pull_request) { core.setFailed("A pull request cannot be verified as a task issue."); return; }
+              const record = extractQueueRecord(issue.body);
+              if (!record || record.task_id !== (process.env.TASK_ID || "").trim()) { core.setFailed("Task issue and stable task ID do not match a valid durable queue record."); return; }
+              const comments = await github.paginate(github.rest.issues.listComments,{owner,repo,issue_number:Number(rawNumber),per_page:100});
+              summaryTitle = issue.title; summaryUrl = issue.html_url;
+              summaryMessage = `Verified task ${record.task_id}; ${comments.length} append-only issue comment(s) found; initial state is ${record.status}.`;
+            } else {
+              let prEvidence = "Not requested.";
+              if (command === "VERIFY_PR" || command === "MERGE_RETRY") {
+                const rawPr = (process.env.PR_NUMBER || "").trim();
+                if (!/^\d+$/.test(rawPr) || Number(rawPr) < 1) { core.setFailed("A valid PR number is required for this command."); return; }
+                const pr = (await github.rest.pulls.get({owner,repo,pull_number:Number(rawPr)})).data;
+                const checks = await github.rest.checks.listForRef({owner,repo,ref:pr.head.sha,per_page:100});
+                const reviews = await github.rest.pulls.listReviews({owner,repo,pull_number:Number(rawPr),per_page:100});
+                const conclusions = checks.data.check_runs.map(run => `${run.name}: ${run.status}/${run.conclusion || "pending"}`);
+                prEvidence = [`PR: #${pr.number} — ${pr.title}`,`State: ${pr.state}; merged: ${Boolean(pr.merged)}; mergeable: ${pr.mergeable}`,`Head: ${pr.head.sha}`,`Base: ${pr.base.ref}`,`Reviews returned: ${reviews.data.length}`,`Checks: ${conclusions.length ? conclusions.join("; ") : "No check runs returned"}`,"GitHub enforces branch protection and required reviews; this workflow does not bypass them."].join("\n");
+              }
+              const allowed = new Set(["FIRST_PARTY_REPOSITORY_AUDIT","BUILD_ONE_TRTT_TASK","VERIFY_PR","MERGE_RETRY","STATUS_REFRESH","MEMORY_UPDATE"]);
+              if (!allowed.has(command)) { core.setFailed("Unsupported trigger command."); return; }
+              if (command === "BUILD_ONE_TRTT_TASK" && !details) { core.setFailed("BUILD_ONE_TRTT_TASK requires exact task details."); return; }
+              const issue = await github.rest.issues.create({
+                owner,repo,title:`👑💎 TRTT Trigger — ${command} — ${stamp.slice(0,10)} — run ${context.runNumber}`,
+                body:["# TRTT Sovereign Trigger Record","",`- Command: \`${command}\``,`- Trigger run: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,`- Requested by: ${context.actor}`,`- Timestamp: ${stamp}`,"","## Task details",details || "No additional task details supplied.","","## PR evidence",prEvidence,"","## Execution boundary","- This record is a durable queue/inspection record only; it does not wake ChatGPT or execute AI coding.","- Never enter secret values. No merge, deployment, external publishing or cross-repository writes."].join("\n")
               });
-              const pr = pull.data;
-              const checks = await github.rest.checks.listForRef({
-                owner, repo, ref: pr.head.sha, per_page: 100
-              });
-              const reviews = await github.rest.pulls.listReviews({
-                owner, repo, pull_number: Number(rawPr), per_page: 100
-              });
-              const conclusions = checks.data.check_runs.map(run =>
-                `${run.name}: ${run.status}/${run.conclusion || "pending"}`
-              );
-              prEvidence = [
-                `PR: #${pr.number} — ${pr.title}`,
-                `State: ${pr.state}; merged: ${Boolean(pr.merged)}; mergeable: ${pr.mergeable}`,
-                `Head: ${pr.head.sha}`,
-                `Base: ${pr.base.ref}`,
-                `Reviews returned: ${reviews.data.length}`,
-                `Checks: ${conclusions.length ? conclusions.join("; ") : "No check runs returned"}`,
-                "Branch protection and required-review rules are enforced by GitHub at merge time; this workflow does not bypass them."
-              ].join("\n");
+              summaryTitle = issue.data.title; summaryUrl = issue.data.html_url; summaryMessage = "Legacy trigger record created.";
             }
 
-            const stamp = new Date().toISOString().slice(0, 10);
-            const title = `👑💎 TRTT Trigger — ${command} — ${stamp} — run ${context.runNumber}`;
-            const body = [
-              "# TRTT Sovereign Trigger Record",
-              "",
-              `- Command: \`${command}\``,
-              `- Scope: \`${owner}/<TRTT-owned repositories only>\``,
-              `- Trigger run: ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`,
-              `- Requested by: ${context.actor}`,
-              `- Timestamp: ${new Date().toISOString()}`,
-              "",
-              "## Task details",
-              details || "No additional task details supplied.",
-              "",
-              "## PR evidence",
-              prEvidence,
-              "",
-              "## Execution boundary",
-              "- This workflow creates a visible queue record and reads PR metadata only. Never enter secret values in trigger inputs.",
-              "- It does not modify another repository, create branches/commits/PRs, merge, deploy, publish, or access secrets.",
-              "- A GitHub Actions run does not automatically wake ChatGPT. Agent Bridge status remains NOT VERIFIED until a separately authorized bridge is configured and tested.",
-              "- Diamond King must inspect this record, execute one task only, and append evidence to the GitHub memory log."
-            ].join("\n");
-
-            const issue = await github.rest.issues.create({
-              owner, repo, title, body
-            });
-            core.setOutput("issue_url", issue.data.html_url);
-            core.setOutput("issue_number", String(issue.data.number));
-            await core.summary
-              .addHeading("👑💎 TRTT Trigger Accepted")
-              .addTable([
-                [{data:"Field",header:true},{data:"Result",header:true}],
-                ["Command", command],
-                ["Scope", "TRTT-VOYAGE owner-controlled repositories only"],
-                ["Queue issue", `#${issue.data.number}`],
-                ["PR evidence", prEvidence]
-              ])
-              .addLink("Open trigger record", issue.data.html_url)
-              .write();
+            await core.summary.addHeading("👑💎 TRTT Trigger — " + command)
+              .addTable([[{data:"Field",header:true},{data:"Result",header:true}],["Task",summaryTitle],["Result",summaryMessage],["Scope",owner+"/"+repo]])
+              .addLink("Open durable record",summaryUrl).write();
+            core.setOutput("record_url",summaryUrl);
 
       - name: Publish trigger output
         run: |
           echo "TRTT trigger workflow completed."
-          echo "The GitHub issue is the durable queue record."
+          echo "Task state is stored in a GitHub issue; checkpoint events are append-only comments."
           echo "This run does not wake ChatGPT or perform an automatic merge."

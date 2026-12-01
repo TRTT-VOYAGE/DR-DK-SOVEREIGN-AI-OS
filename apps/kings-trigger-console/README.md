@@ -12,12 +12,12 @@ Open the index.html file in a modern browser. No build step, package installatio
 - Six-stage roadmap and 100-trigger ID fields.
 - One verified checkpoint and one next unfinished step.
 - Contextual NEXT STEP prompt tied to the task ID and latest checkpoint.
-- Copyable GitHub Actions task details and a link to the existing Sovereign Trigger workflow.
+- Copyable `QUEUE_TASK` workflow inputs (stable task ID, title, roadmap stage, trigger ID and owner brief) and a direct link to GitHub Actions.
 - Accessible status messages and responsive mobile/desktop layout.
 
 ## Deliberate Phase 2 boundary
 
-This is a local-only UI. The task draft and checkpoints exist only in the current browser tab. Refreshing or closing the tab loses them. The UI does not write GitHub Issues, update task-state files, invoke GitHub Actions, access secrets, or wake ChatGPT. The existing workflow remains the durable queue mechanism, and Phase 3 will add the idempotent queue/state integration.
+This remains a local-only UI: drafts/checkpoints in the tab are not persisted by the page. Copy the generated `QUEUE_TASK` fields into the manual GitHub Actions workflow to create a durable issue containing the Phase 1 task-state JSON. Repeating the same task ID returns the existing issue. Use `APPEND_CHECKPOINT` to append an idempotent checkpoint comment and `VERIFY_TASK` to inspect the durable record. The page never stores a GitHub token, calls the GitHub API or dispatches Actions itself.
 
 Do not describe the UI as an autonomous agent or a durable task store. A separately authorized and end-to-end tested Agent Bridge is still required for automatic AI execution.
 
@@ -32,4 +32,4 @@ Do not describe the UI as an autonomous agent or a durable task store. A separat
 7. Copy task details and NEXT STEP; verify the copied content.
 8. Clear the draft; confirm all local task data is cleared.
 9. Refresh the page; confirm the task is not presented as persisted.
-10. Confirm no request is sent to any API and no secret is requested.
+10. Confirm the page itself sends no API request and asks for no secret. Separately dispatch `QUEUE_TASK`, retry the same task ID and confirm the same issue is returned; append a checkpoint twice and confirm only one event comment exists.

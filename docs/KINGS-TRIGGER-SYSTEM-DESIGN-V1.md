@@ -157,3 +157,14 @@ The system is not ready to be called operational until all applicable checks pas
 
 **Status vocabulary:** PASS only with read-back and evidence; otherwise NOT TESTED, NOT VERIFIED or BLOCKED.  
 **Next:** Review Phase 2 UI on its feature branch, run CI and manual mobile/desktop acceptance, then open an owner-review PR.  
+
+
+## Phase 3 — GitHub Queue and Durable Task State Integration
+
+- The Sovereign Trigger workflow now has explicit `QUEUE_TASK`, `APPEND_CHECKPOINT` and `VERIFY_TASK` commands while preserving the legacy trigger and PR-inspection commands.
+- `QUEUE_TASK` validates a stable task ID and Phase 1-compatible fields, searches all repository issues for the idempotency key, and returns the existing issue instead of creating a duplicate.
+- A new queue issue stores the complete versioned JSON task-state snapshot in a bounded marker block. Checkpoint events are appended as comments with deterministic event IDs; retrying the same checkpoint does not append another event.
+- `VERIFY_TASK` checks the task ID against the issue snapshot and reports the append-only event count.
+- The Counting Console prepares copyable workflow inputs but does not store a GitHub token, call the API or dispatch Actions. The owner still submits the workflow manually.
+- This integration persists task state in GitHub Issues; it does not create an Agent Bridge, invoke ChatGPT, run background AI work or grant merge/deployment authority.
+- Phase 3 manual GitHub Actions dispatch and end-to-end UI/device acceptance must be verified separately before operational readiness is claimed.

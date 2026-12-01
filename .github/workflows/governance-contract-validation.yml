@@ -21,6 +21,10 @@ on:
       - "docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md"
       - "apps/kings-trigger-console/**"
       - "tests/test_kings_trigger_ui.mjs"
+      - "scripts/kings_trigger_queue.mjs"
+      - "tests/test_kings_trigger_queue.mjs"
+      - "docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
+      - ".github/workflows/trtt-sovereign-trigger.yml"
       - ".github/workflows/governance-contract-validation.yml"
 
 permissions:
@@ -59,3 +63,5 @@ jobs:
           node-version: "20"
       - name: Run KING trigger UI contract tests
         run: node --test tests/test_kings_trigger_ui.mjs
+      - name: Run KING trigger GitHub queue contract tests
+        run: node --test tests/test_kings_trigger_queue.mjs
