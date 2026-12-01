@@ -1232,3 +1232,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **No Racing work, GitLab backup, Blogger, Telegram, production deployment, merge or secret access.**
 - **Status:** Phase 1 implementation prepared on feature branch; owner PR review required after read-back and available checks.
 - **Marker:** `kings-trigger-durable-task-state-v1-20261201`
+
+
+## 2026-12-01 — KING's Trigger Phase 1 CI verification addendum
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/83 — OPEN, unmerged; latest head `755b573f319799f531495f17a6b8fd88cd639f39`.
+- **Initial validation run:** GitHub Actions run `46728747443` failed in the new unit-test module because the high-risk test referenced an undefined local variable. Schema validation, validator compilation and the pre-existing governance tests passed in that run.
+- **Repair:** Added the missing `errors = validate_record(record)` assignment in `tests/test_kings_trigger_state.py`; fix commit `755b573f319799f531495f17a6b8fd88cd639f39`.
+- **Rerun:** Governance Contract Validation run `46728902365` completed SUCCESS. All job steps passed: compile existing validator, validate governance schemas/examples, 19 existing governance tests, compile KING state validator, validate KING state schema/example, and run KING state tests.
+- **Other repository workflows:** Separate existing Core-03 Metadata Pilot and repository inventory workflows reported failures on the same head; they are outside the changed Phase 1 files. Do not represent the entire repository workflow matrix as green.
+- **PR metadata:** Latest check reports OPEN, unmerged, mergeable=true. Owner review/merge remains required; required-check/branch-protection policy is not independently verified.
+- **Read-back:** Changed source, test, docs, README and both canonical memory records were fetched from the feature branch.
+- **Status:** Phase 1 targeted validation PASS; broader unrelated workflow matrix not all green; no merge or deployment.
+- **Marker:** `kings-trigger-durable-task-state-ci-verification-20261201`
