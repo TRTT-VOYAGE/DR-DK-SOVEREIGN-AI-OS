@@ -9,6 +9,10 @@ on:
       - "tests/test_kings_trigger_state.py"
       - "docs/KINGS-TRIGGER-TASK-STATE-V1.md"
       - ".github/workflows/kings-trigger-state-validation.yml"
+      - "README.md"
+      - "docs/KINGS-TRIGGER-SYSTEM-DESIGN-V1.md"
+      - "Diamond King/memory/trtt_memory_log.md"
+      - "Diamond King/trttmagic.html"
 
 permissions:
   contents: read
