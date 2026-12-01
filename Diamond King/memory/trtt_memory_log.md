@@ -1141,3 +1141,20 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Static preview limitations:** Local play and device-local save only. Driver login, cloud save and online leaderboard remain disabled until a separately hosted API and database are configured.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Next step:** Owner may explicitly authorize running the manual Pages preview workflow; otherwise continue development/QA without publishing.
+
+
+## 2026-12-01 — TRTT Racing Pages artifact visibility fix
+
+- **Project:** DR-TRTT-OPS-001 / TRTT WORLD RACING only; unrelated projects remain paused.
+- **Trigger:** Owner explicitly authorized a workflow fix PR after the manual static-preview deployment failed.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Failed run:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46692158851 (workflow run 46692158851; job 142802213707).
+- **Evidence:** Job logs show `actions/upload-pages-artifact@v3` successfully finalized artifact `github-pages` (artifact ID 15512321712), then `actions/deploy-pages@v4` queried the artifact metadata roughly 0.4 seconds later and received 0 results. The deploy step then failed with “No artifacts named github-pages were found”. Upload step itself succeeded; this is consistent with a short artifact-metadata visibility delay, not a missing upload.
+- **Change:** Added a 15-second wait after successful Pages artifact upload and before `actions/deploy-pages@v4`, allowing the GitHub artifact listing API time to expose the finalized artifact. Kept manual-only `workflow_dispatch`, required explicit confirmation, Pages permissions, and the browser-safe-only artifact scope unchanged.
+- **Branch:** `feature/racing-pages-artifact-visibility-fix-20261201`.
+- **Workflow commit:** `e15ed0077d286e509bff996eab9b871074fd1712`.
+- **Memory files:** This log and `Diamond King/trttmagic.html` are updated append-only; earlier history is preserved.
+- **Validation:** Failure diagnosis is grounded in the actual job log. Workflow source update completed; branch read-back, CI execution and a successful Pages deployment are pending. No workflow rerun or deployment was initiated by the agent.
+- **Safety:** No main-branch write, merge, revert, production backend deployment, database provisioning, secret access, GitLab backup, Blogger draft/live publication, or Telegram publication.
+- **Owner control:** Owner review/merge of the fix PR is required. After merge, a separate explicit owner-authorized manual workflow run is required to deploy the static preview.
+- **Status:** FIX PR PREPARATION IN PROGRESS; CI and deployment NOT TESTED.
