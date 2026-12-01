@@ -957,3 +957,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Testing:** Source/read-back inspection only. Automated browser gameplay, Android Chrome, desktop keyboard and visual QA NOT TESTED. GitHub CI/checks not yet verified.
 - **Safety:** Existing games preserved. No secret access, merge, production deployment, GitLab backup, Blogger draft/live publication, or Telegram publication.
 - **Marker:** `taifa-tasrif-cosmic-treasure-quest-20261201`
+
+
+### Verification addendum — Cosmic Treasure Quest PR #5
+
+- **Live PR refresh:** GitHub now reports Family Project PR #5 OPEN, unmerged, and mergeable=true; head remains `a0339feab7ce1dd2d773d62e1f4b40fc29a01392`.
+- **Checks:** Combined commit statuses returned an empty list; pull-request workflow-runs query returned no runs. CI/test pass is NOT VERIFIED.
+- **Review:** No PR reviews returned.
+- **Owner gate:** No merge or deployment performed. Owner review/merge remains required.
+- **Marker:** `taifa-tasrif-cosmic-treasure-quest-pr5-verification-20261201`
