@@ -121,3 +121,10 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 ## KING's Trigger — durable task state v1
 
 - [Durable task-state contract](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)
+
+
+## KING's Trigger — Counting Console v1
+
+- [Open the mobile-first Trigger Console](apps/kings-trigger-console/index.html)
+- [Console operating notes and runtime boundary](apps/kings-trigger-console/README.md)
+- [Phase 2 implementation contract](docs/KINGS-TRIGGER-COUNTING-UI-V1.md)
