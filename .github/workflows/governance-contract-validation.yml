@@ -19,6 +19,8 @@ on:
       - "scripts/validate_kings_trigger_state.py"
       - "tests/test_kings_trigger_state.py"
       - "docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md"
+      - "apps/kings-trigger-console/**"
+      - "tests/test_kings_trigger_ui.mjs"
       - ".github/workflows/governance-contract-validation.yml"
 
 permissions:
@@ -51,3 +53,9 @@ jobs:
         run: python scripts/validate_kings_trigger_state.py
       - name: Run KING trigger state tests
         run: python -m unittest tests.test_kings_trigger_state -v
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run KING trigger UI contract tests
+        run: node --test tests/test_kings_trigger_ui.mjs
