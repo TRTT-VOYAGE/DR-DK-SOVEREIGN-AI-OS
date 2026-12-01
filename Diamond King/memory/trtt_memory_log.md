@@ -1088,3 +1088,20 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **No side effects:** No PR merged by the agent, no production deployment, DNS/account/security changes, GitLab backup, Blogger draft/live publication, Telegram send, or unrelated-project work.
 - **Next:** Owner reviews/merges PRs #71 and #72. After merge, validate the deployed static UI and backend against a real test database/host before considering promotion to the dedicated Racing repository. Owner retains all merge and production approvals.
 - **Status:** PRs created, source read-back verified, automated execution and live deployment NOT TESTED.
+
+## 2026-12-01 — TRTT World Racing QA repair and owner-controlled live preview
+
+- **Project:** DR-TRTT-OPS-001 / TRTT WORLD RACING only; unrelated projects remain paused.
+- **Trigger:** Owner requested a substantial, end-to-end Racing build and asked for a way to see the game live from the OS-AI workspace.
+- **Execution boundary:** Continued inside the OS-AI product workspace. No merge, production deployment, database provisioning, secret configuration, or promotion to the dedicated Racing repository.
+- **CI diagnosis and repair commits:**
+  - PR #71 (feature/diamond-brain-static-api-error-handling-20261201): fixed the malformed trailing-slash regex in app.jsx; repair commit 8208cec3a9f2d532b13055e338cde4f200a73352. Source read-back PASS; new CI result not yet returned.
+  - PR #72 (feature/racing-deployable-backend-readiness-20261201): replaced the literal escaped newline in products/trtt-world-racing/tests/api.test.mjs with a real line break; repair commit 820a3b3a097bd2411d87ab96db5f8067375fb71d. Source read-back PASS; new CI result not yet returned.
+- **Live preview implementation:** Created branch feature/racing-live-preview-workflow-20261201 to add an owner-triggered, manual-only GitHub Pages workflow. It stages only the OS-AI dashboard and browser-safe Racing client files at /racing/; backend source, tests, database schema and environment files are excluded from the Pages artifact. Static preview explicitly disables account/cloud/online leaderboard controls while retaining local play and device-local progress.
+- **Dashboard/Docs:** Racing launch link is injected into the Pages artifact at deployment time, not committed to the dashboard source. Racing README documents the preview URL https://trtt-voyage.github.io/DR-DK-SOVEREIGN-AI-OS/racing/ and the manual approval gate.
+- **Deployment approval:** Workflow is workflow_dispatch only and requires the explicit confirmation input. No deployment was run. Merging this PR alone does not publish the preview.
+- **Files changed on preview branch:** products/trtt-world-racing/cloud.js, products/trtt-world-racing/README.md, .github/workflows/deploy-racing-preview.yml, this memory log, and Diamond King/trttmagic.html. The dashboard index.html was restored to match main; no auto-deploy trigger was introduced.
+- **PR/commit:** Preview branch commits include 825d37d146d990953bcd56ef200ce2a688a1fc42, 2f94b8599734e619b2b799eb200ef6e2d26a564d, e87c8f296ea47b2c81b0c347c1c5993d19f9a6c8, f0a57d26c7f08cc9360716b1a9bbc1b3a0eb2f0b, and 12633dd50fc16d04cadad351bc3aea287e3d2940. PR creation and final CI verification pending.
+- **Validation:** Changed source files are being read back. GitHub Actions reruns for PR #71/#72 have not yet been returned. Workflow syntax/runtime, Pages deployment, browser/Android QA, external DB integration and production backend remain NOT TESTED.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Status:** Implementation branch in progress; owner merge and manual deployment approval remain required.
