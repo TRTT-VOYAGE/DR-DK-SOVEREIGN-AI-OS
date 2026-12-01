@@ -14,7 +14,7 @@ Provide one clear, mobile-first intake and checkpoint interface while preserving
 - Create a stable task ID and a local draft matching the Phase 1 task-state v1 contract.
 - Record a verified checkpoint and one next unfinished step.
 - Generate a NEXT STEP prompt that includes the same task ID, checkpoint and next step.
-- Copy GitHub task details for the existing BUILD_ONE_TRTT_TASK workflow.
+- Copy explicit GitHub `QUEUE_TASK` inputs for the durable task queue workflow.
 - Link directly to the existing Actions workflow.
 
 ## Deliberate limits
