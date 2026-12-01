@@ -138,3 +138,8 @@ The factory may queue many ideas, but it should release only products that pass 
 ## 12. Current state
 
 This document defines the target architecture. It does not claim that all agents, adapters, SaaS infrastructure, billing, deployment automation, Blogger integration, franchise operations or daily production capacity are already implemented. Those capabilities must be delivered and verified in staged releases.
+
+
+## First product-factory pilot — TRTT World Racing (2026-12-01)
+
+The Racing SaaS is the first isolated product workspace built under `products/trtt-world-racing/`. OS-AI is the factory/control plane; `TRTT-VOYAGE/TRTT-WORLD-RACING` remains the canonical product repository after a reviewed, cohesive promotion PR. The initial workspace adds driver account registration/sign-in, explicit cloud save backup/restore, and a community leaderboard to the existing browser/PWA racing game. The leaderboard is player-submitted and not anti-cheat verified. Real-time multiplayer and payments are deferred. Source implementation, CI and documentation do not establish production readiness: database provisioning, secrets, browser/device QA, external integration, load/security testing, privacy/legal operations and deployment remain separate gates.
