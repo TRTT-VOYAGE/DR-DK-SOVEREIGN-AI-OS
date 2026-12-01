@@ -815,3 +815,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Approval gates: No merge, production deployment, live Blogger publication, or Telegram publication without explicit owner approval; never bypass failing checks or branch protections.
 - Availability limitation: The agent does not run continuously in the background; work proceeds when the owner sends prompts and while the session/tools are available.
 - Current tracking state: This instruction is recorded on the existing OS memory PR branch; a dedicated central task backlog still requires audit/verification.
+
+
+## 2026-12-01 — DR-DK Core Kernel added to public GitHub profile
+
+- **Trigger:** Owner requested a direct public-profile link to DR-DK-CORE-KERNEL so visitors can find the project.
+- **Profile repository:** TRTT-VOYAGE/abu-taher (verified owner ID 112194363; public repository).
+- **Change:** Added a prominent DR-DK CORE KERNEL link to the top navigation in `README.md`; preserved existing profile content and links.
+- **Branch / PR:** `feature/add-core-kernel-to-profile-20261201`; https://github.com/TRTT-VOYAGE/abu-taher/pull/16 (OPEN, unmerged).
+- **Commit:** `190a82f46583f0681d1aeb98b360965f159308ab`.
+- **Read-back:** Feature-branch README fetched; target Core Kernel URL confirmed present.
+- **Merge state:** NOT MERGED. GitHub initially reported `mergeable=false`; merge readiness and required checks must be inspected before any owner merge.
+- **Core Kernel reference:** https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL; implementation PR #1 remains open and unmerged at time of this record.
+- **Safety:** No write to profile `main`; no merge, account-profile settings change, GitLab backup, Blogger publication, Telegram publication, or secret access.
+- **Status:** Profile link proposed in PR #16; public profile main remains unchanged until merge.
+- **Marker:** profile-core-kernel-link-20261201
