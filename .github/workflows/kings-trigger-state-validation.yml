@@ -1,0 +1,34 @@
+name: KING's Trigger Durable State Validation
+
+on:
+  pull_request:
+    paths:
+      - "schemas/kings-trigger-task.schema.json"
+      - "examples/kings-trigger-task.v1.json"
+      - "scripts/validate_kings_trigger_state.py"
+      - "tests/test_kings_trigger_state.py"
+      - "docs/KINGS-TRIGGER-TASK-STATE-V1.md"
+      - ".github/workflows/kings-trigger-state-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kings-trigger-state-validation
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator
+        run: python -m py_compile scripts/validate_kings_trigger_state.py
+      - name: Validate durable task record
+        run: python scripts/validate_kings_trigger_state.py
+      - name: Run unit tests
+        run: python -m unittest tests.test_kings_trigger_state -v
