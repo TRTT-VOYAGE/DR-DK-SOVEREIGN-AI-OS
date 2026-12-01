@@ -2,6 +2,7 @@
   "use strict";
   const TOKEN_KEY = "trtt-racing-session-v1";
   const SAVE_KEY = "trtt-world-racing-v1";
+  const STATIC_PREVIEW = window.location.hostname.endsWith(".github.io");
   const $ = (tag, attrs = {}, text = "") => {
     const node = document.createElement(tag);
     Object.entries(attrs).forEach(([key, value]) => key === "className" ? node.className = value : node.setAttribute(key, value));
@@ -33,6 +34,11 @@
     panel.append($("h2", { id: "cloud-title" }, "Your cloud garage."));
     const status = $("p", { className: "cloud-status", role: "status", "aria-live": "polite" }, "Sign in to sync your driver progress across devices.");
     panel.append(status);
+    if (STATIC_PREVIEW) {
+      panel.append($("p", { className: "muted cloud-privacy" }, "Static live preview: local racing and device save are available. Driver accounts, cloud sync and the global online leaderboard need a separately hosted API and database; they are not active on this preview."));
+      host.append(panel);
+      return;
+    }
     const form = $("form", { className: "cloud-form" });
     const name = $("input", { name: "displayName", maxlength: "20", autocomplete: "nickname", placeholder: "Driver callsign", "aria-label": "Driver callsign" });
     const email = $("input", { name: "email", type: "email", required: "required", maxlength: "254", autocomplete: "email", placeholder: "Email address", "aria-label": "Email address" });
@@ -114,7 +120,12 @@
     heading.append(refresh);
     const note = $("p", { className: "muted" }, "Community scores are player-submitted and are not anti-cheat verified.");
     const table = $("div", { className: "global-board-table", role: "table", "aria-label": "Global racing leaderboard" });
-    const message = $("p", { className: "cloud-status", role: "status", "aria-live": "polite" }, "Loading global standings…");
+    const message = $("p", { className: "cloud-status", role: "status", "aria-live": "polite" }, STATIC_PREVIEW ? "Online leaderboard is not connected in this static preview. Race locally and your device progress will be saved here." : "Loading global standings…");
+    if (STATIC_PREVIEW) {
+      section.append(heading, note, message);
+      host.append(section);
+      return;
+    }
     const submit = $("button", { className: "btn btn-primary", type: "button" }, "SUBMIT LATEST RACE");
     section.append(heading, note, message, table, submit);
     host.append(section);
