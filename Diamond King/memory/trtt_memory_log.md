@@ -1237,3 +1237,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction:** Updated `registry/engine-map.json` and `tests/test_sovereign_router.py` to use the verified canonical repository identity. The previous PR #84 CI failure is retained as evidence; no history was rewritten.
 - **Verification:** Changes are read-back and rerun through GitHub Actions; no PASS claim until the new CI run completes.
 - **Safety:** No merge, main write, target-repository write, secret, deployment, GitLab, Blogger, Telegram or Racing action.
+
+
+## 2026-12-01T19:55:29.719Z — PR #84 workflow repair verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/84
+- **Head:** `582bb6ce058fef83c3b78bf6abd6d30cda796aab` at verification time.
+- **CI:** PASS — Core-03 Public Metadata Pilot run `46731737587` (local unit tests passed; external metadata matrix correctly skipped on PR); Engine Foundation Metadata Pilot run `46731737486` (unit tests passed; external metadata job skipped on PR); Engine Registry Validation run `46731737347` PASS; Sovereign Command Router run `46731737301` PASS; Local Brain Starter CI run `46731737381` PASS.
+- **Important boundary:** Manual external metadata dispatch was NOT TESTED. The PR now avoids rate-limit-prone external API calls during pull-request CI; the serial manual probe remains available for a separately authorized manual run.
+- **PR state:** OPEN, unmerged, mergeable=true. PR #83 remains OPEN and unmerged pending this fix PR being reviewed/merged first.
+- **Safety:** No main write, merge, external repository write, secret, deployment, GitLab backup, Blogger, Telegram or Racing action.
