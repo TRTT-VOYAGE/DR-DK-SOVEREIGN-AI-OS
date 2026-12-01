@@ -1285,3 +1285,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** Files written to feature branch; CI and read-back pending. Manual mobile/desktop/browser acceptance NOT TESTED. No claim of operational trigger automation.
 - **Excluded:** Racing, GitLab, Blogger, Telegram, production deployment and secret access.
 - **Marker:** `kings-trigger-counting-ui-phase2-20261201`
+
+
+### Verification addendum — 2026-12-01 — PR #87 initial CI
+
+- **PR:** [#87](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/87), OPEN, mergeable=true at verification.
+- **Verified head:** `d98572e4a56b46c9d4e32954ec31e928b1ef223f`.
+- **PASS:** Governance Contract Validation run `46739263922`; all governance/task-state validation steps and the new Node 20 Counting UI contract test step completed successfully.
+- **PASS:** Sovereign Command Router run `46739263898`.
+- **PASS:** Local Brain Starter CI run `46739263931`; Python tests, C native tests and JSX syntax passed.
+- **Separate workflow anomaly:** Repository Inventory workflow run `46739129565` concluded failure on the same push event, but GitHub returned zero jobs for that run; root cause unavailable. It is not one of the three PR-associated workflow runs above. Do not claim the entire repository workflow matrix is green.
+- **NOT TESTED:** Manual mobile/desktop browser acceptance; no browser/device session was run.
+- **Boundary:** UI remains local-only; Phase 3 GitHub queue persistence and Agent Bridge remain unimplemented.
+- **Marker:** `kings-trigger-counting-ui-ci-verification-20261201`
