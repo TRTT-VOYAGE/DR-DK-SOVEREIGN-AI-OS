@@ -70,7 +70,7 @@ function makePostgrestRepository({ url, key, fetchImpl = fetch }) {
     createUser: async user => (await call("racing_profiles", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(user) }))?.[0] || null,
     getSave: async userId => (await call("racing_saves?select=save_data,updated_at&user_id=eq." + encodeURIComponent(userId) + "&limit=1"))?.[0] || null,
     putSave: async (userId, saveData) => (await call("racing_saves?on_conflict=user_id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify({ user_id: userId, save_data: saveData, updated_at: new Date().toISOString() }) }))?.[0] || null,
-    listScores: async () => await call("racing_scores?select=id,display_name,track_id,car_id,score,distance_m,duration_ms,created_at&order=score.desc,created_at.asc&limit=50"),
+    healthCheck: async () => await call("racing_profiles?select=id&limit=1"),\n    listScores: async () => await call("racing_scores?select=id,display_name,track_id,car_id,score,distance_m,duration_ms,created_at&order=score.desc,created_at.asc&limit=50"),
     addScore: async score => (await call("racing_scores", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(score) }))?.[0] || null
   };
 }
@@ -83,7 +83,7 @@ export function createHandler({ repository, tokenSecret = process.env.AUTH_TOKEN
     const url = new URL(request.url);
     const route = url.pathname.replace(/\/+$/, "") || "/";
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { allow: "GET,POST,PUT,OPTIONS" } });
-    if (route === "/api/health" && request.method === "GET") return json({ ok: true, service: "trtt-world-racing-api", version: "0.1.0" });
+    if (route === "/api/health" && request.method === "GET") {\n      try {\n        if (typeof repository.healthCheck === "function") await repository.healthCheck();\n        return json({ ok: true, service: "trtt-world-racing-api", version: "0.1.0", database: typeof repository.healthCheck === "function" ? "connected" : "adapter-not-configured" });\n      } catch {\n        return json({ ok: false, error: "Database readiness check failed." }, 503);\n      }\n    }
     if (!route.startsWith("/api/")) return json({ error: "Not found" }, 404);
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     const stamp = now();
