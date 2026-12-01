@@ -128,3 +128,9 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 - [Open the mobile-first Trigger Console](apps/kings-trigger-console/index.html)
 - [Console operating notes and runtime boundary](apps/kings-trigger-console/README.md)
 - [Phase 2 implementation contract](docs/KINGS-TRIGGER-COUNTING-UI-V1.md)
+
+
+## KING's Trigger — GitHub durable queue integration v1
+
+- [Phase 3 queue and durable task-state contract](docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md)
+- [Counting Trigger Console](apps/kings-trigger-console/index.html) — prepares manual `QUEUE_TASK` inputs; GitHub Actions creates the durable issue record.
