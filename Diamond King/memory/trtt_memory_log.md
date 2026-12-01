@@ -1118,3 +1118,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** Source read-back PASS for preview code/workflow/docs/memory. Workflow execution, Pages deployment, browser/Android QA, external DB and cloud account flows NOT TESTED.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Owner action:** Review and merge PR #74 only when satisfied; then explicitly approve and run the manual preview workflow. PR #71/#72 remain unresolved and must not be merged while diverged or failing.
+
+## 2026-12-01 — CI rerun verification after Racing work
+
+- **PR #71:** Repair commit 8208cec3a9f2d532b13055e338cde4f200a73352; GitHub Actions run 46688741729 (Local Brain Starter CI) completed SUCCESS. PR open, unmerged, mergeable=true at latest check.
+- **PR #72:** Repair commit 820a3b3a097bd2411d87ab96db5f8067375fb71d; GitHub Actions run 46688743452 (TRTT Racing OS-AI Workspace CI) completed SUCCESS. PR open, unmerged, mergeable=true at latest check.
+- **PR #74:** Preview workflow branch CI run 46689676813 (TRTT Racing OS-AI Workspace CI) completed SUCCESS. PR open, unmerged, mergeable=true at latest check.
+- **Read-back:** cloud.js static-preview behavior, README, manual-only workflow, append-only memory files and dashboard index.html unchanged from main were fetched from the preview branch. PASS.
+- **Deployment:** NOT TESTED; no Pages workflow_dispatch was run. The public Racing preview URL is not live yet.
+- **Owner control:** No PR merged. Owner must review/merge PRs. After PR #74 is merged, owner must explicitly run the manual workflow and select the deployment confirmation input.
