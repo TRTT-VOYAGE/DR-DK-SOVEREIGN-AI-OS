@@ -350,3 +350,20 @@ GitHub branch API: main protected=false, required checks disabled. Documented; s
 No merge, runtime/permission/secret/deployment/publishing changes. GitLab/Blogger/Telegram NOT TESTED.
 Marker: trigger-3-governance-core-contracts-20261201
 -->
+
+
+<section id="trigger-3-pr47-merge-state-reconciliation-20261201" aria-label="Trigger 3 PR 47 merge state reconciliation">
+  <h2>2026-12-01 — TRIGGER 3 follow-up: PR #47 merge-state reconciliation</h2>
+  <ul>
+    <li><strong>Trigger:</strong> Owner requested live PR inspection, failure diagnosis if needed, append-only memory correction, verification and PR handoff; explicit instruction: do not merge.</li>
+    <li><strong>Repository:</strong> TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS, private; default branch main.</li>
+    <li><strong>Live PR evidence:</strong> GitHub reports PR #47 CLOSED / MERGED at 2026-12-01T07:37:58Z. Head: <code>a32675212ca9da00eab3e1dfc1c027b3d065407b</code>. Merge commit SHA was not returned by the connector and is not inferred.</li>
+    <li><strong>Correction:</strong> The earlier Trigger 3 record saying PR #47 OPEN / not merged is stale. This addendum corrects it without changing previous history.</li>
+    <li><strong>Latest PR-head workflows:</strong> Governance Contract Validation, Product Factory CI, Sovereign Command Router, Local Brain Starter CI and Engine Foundation Metadata Pilot all SUCCESS. Core-03 Public Metadata Pilot run <code>46586832535</code> FAILURE.</li>
+    <li><strong>Failure diagnosis:</strong> Core-03 router/read-only-adapter unit tests passed. Public metadata GET for the private OS returned HTTP 404; the TRTT diamond-k… repo target failed response identity validation. These are unrelated to governance contracts. No workflow change or bypass was performed.</li>
+    <li><strong>Governance tests:</strong> Earlier run <code>46586629843</code> passed all 19 governance tests; latest PR-head governance run <code>46586832595</code> SUCCESS. No new local test run in this connector session.</li>
+    <li><strong>Memory files:</strong> This HTML addendum and the Markdown memory log are appended on feature branch <code>feature/trigger-3-pr47-merge-memory-reconciliation-20261201</code>; read-back and PR verification pending.</li>
+    <li><strong>Safety:</strong> No merge, force-push, bypass, deployment, GitLab backup, Blogger draft, Telegram publication, secret access or destructive action.</li>
+    <li><strong>Status:</strong> PR #47 already merged per live GitHub state; separate memory-correction PR is proposed for owner review.</li>
+  </ul>
+</section>
