@@ -915,3 +915,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Portfolio counter: task 6/50; 44 remaining at this checkpoint, subject to live recount before final OS-AI phase.
 - Safety: No main-branch write, merge, secret access, GitLab backup, Blogger draft/live publication, Telegram publication, or production deployment.
 - Marker: privacy-ownership-controls-model-20261201
+
+
+## 2026-12-01 — Five project links confirmed on public GitHub profile
+
+- **Trigger:** Owner requested five repository links and asked that they be added to the GitHub account with working destinations.
+- **Profile target:** TRTT-VOYAGE/abu-taher, README on feature branch `feature/add-core-kernel-to-profile-20261201`; profile PR #16: https://github.com/TRTT-VOYAGE/abu-taher/pull/16 (OPEN, unmerged).
+- **Five requested project URLs:** https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL ; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING- ; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-RISE-FROM-ASHES-STUDIO ; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS ; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS .
+- **Read-back:** Profile branch README fetched; all five exact href destinations are present. GitHub repository search returned a matching repository for each requested canonical full name. The profile PR also contains the Privacy Ownership Controls link as a sixth project link.
+- **Publication boundary:** Links are proposed on the profile feature branch; they are not yet visible on the default-branch public profile until PR #16 is merged by the owner. No merge or main-branch write performed.
+- **GitLab / Blogger / Telegram:** NOT TESTED; no backup, draft or publication performed.
+- **Marker:** profile-five-links-confirmed-20261201
