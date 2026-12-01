@@ -55,3 +55,20 @@ Deferred: real-time multiplayer and payments. These require separate technical, 
 ## Promotion rule
 
 Do not copy this workspace to the Racing repository until the CI suite passes, source files are read back, database/security review is complete, and owner-visible limitations are documented. Promotion must be one cohesive feature branch PR. Never merge or revert on behalf of the owner.
+
+## Container deployment
+
+A minimal Node 20 container definition is included. Build and run with a managed container host that supports environment secrets:
+
+```sh
+docker build -t trtt-world-racing .
+docker run --rm -p 4173:4173 \
+  -e DATABASE_REST_URL \
+  -e DATABASE_SERVICE_ROLE_KEY \
+  -e AUTH_TOKEN_SECRET \
+  trtt-world-racing
+```
+
+The service binds to `0.0.0.0` by default for container platforms; set `HOST=127.0.0.1` for local-only binding. `GET /api/health` is a readiness check and returns HTTP 503 when the PostgREST database cannot be reached. Configure the platform health probe to use this route. Apply `database/schema.sql` before starting the service and store secret values only in the host's secret manager.
+
+This adds a container-ready packaging path, not a live deployment. No cloud account, database, DNS, production secrets or hosting resources are provisioned by this repository change.
