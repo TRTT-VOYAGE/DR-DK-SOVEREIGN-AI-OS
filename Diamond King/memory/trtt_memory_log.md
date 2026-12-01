@@ -1228,3 +1228,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** No target repository writes, no secrets, no main-branch write, no merge, no deployment, no GitLab backup, no Blogger draft/publication, no Telegram publication, and no Racing work.
 - **Verification:** Static JSON and workflow-content checks are to be run after branch read-back; GitHub Actions CI and manual metadata dispatch remain pending until PR creation/owner review.
 - **Status:** FIX PR PREPARATION IN PROGRESS; PR #83 remains open and unmerged.
+
+
+## 2026-12-01T19:54:43.830Z — PR #84 CI regression correction
+
+- **Trigger:** CI on PR #84 exposed incomplete synchronization after correcting the canonical command-center repository identity.
+- **Observed failures:** Router tests still used the old repository alias; the Engine Map still pointed `command-memory` at that alias, so registry validation reported the engine repository as unknown after the registry row was renamed.
+- **Correction:** Updated `registry/engine-map.json` and `tests/test_sovereign_router.py` to use the verified canonical repository identity. The previous PR #84 CI failure is retained as evidence; no history was rewritten.
+- **Verification:** Changes are read-back and rerun through GitHub Actions; no PASS claim until the new CI run completes.
+- **Safety:** No merge, main write, target-repository write, secret, deployment, GitLab, Blogger, Telegram or Racing action.
