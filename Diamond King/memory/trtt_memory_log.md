@@ -805,3 +805,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Truth condition: Mark durable/saved only after GitHub write and read-back verification. Open PR branch records remain pending owner merge; do not imply main-branch persistence.
 - Current limitation: A dedicated central backlog file has not yet been verified/created. Existing append-only memory records capture decisions but are not yet a complete actionable queue.
 - Next implementation task: Inspect OS repository for an existing task registry/backlog before creating or extending one; avoid duplicates.
+
+
+## 2026-12-01 — Daily prompt accumulation and night review workflow
+- Owner instruction: The owner will send work prompts during the day; the agent should execute each prompt's scoped work independently and prepare all changes for a consolidated night review/merge session.
+- Execution: For each prompt, identify repository and scope, inspect current state, make safe changes on feature branches, test, read back, and update task evidence/status.
+- PR batching: Related work in the same repository may be accumulated in one coherent PR; separate repositories require separate PRs but can be reviewed together at night.
+- Night review signal: `NIGHT REVIEW` requests a consolidated report of all open task PRs, checks, changed files, commits, blockers, and merge readiness.
+- Approval gates: No merge, production deployment, live Blogger publication, or Telegram publication without explicit owner approval; never bypass failing checks or branch protections.
+- Availability limitation: The agent does not run continuously in the background; work proceeds when the owner sends prompts and while the session/tools are available.
+- Current tracking state: This instruction is recorded on the existing OS memory PR branch; a dedicated central task backlog still requires audit/verification.
