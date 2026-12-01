@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 import { createHandler, makePostgrestRepository } from "./api/server.mjs";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
-const port = Number(process.env.PORT || 4173);\nconst host = process.env.HOST || "0.0.0.0";
+const port = Number(process.env.PORT || 4173);
+const host = process.env.HOST || "0.0.0.0";
 const repository = makePostgrestRepository({
   url: process.env.DATABASE_REST_URL,
   key: process.env.DATABASE_SERVICE_ROLE_KEY
@@ -40,6 +41,12 @@ const server = createServer(async (req, res) => {
     res.writeHead(404, { "content-type":"text/plain; charset=utf-8" });
     res.end("Not found");
   }
-}).listen(port, process.env.HOST || "127.0.0.1", () => {
-  process.stdout.write("TRTT World Racing listening on http://127.0.0.1:" + port + "\n");
 });
+
+server.listen(port, host, () => {
+  process.stdout.write("TRTT World Racing listening on " + host + ":" + port + "\n");
+});
+
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => server.close(() => process.exit(0)));
+}
