@@ -1051,3 +1051,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repository boundary:** OS-AI remains the factory/control plane; the dedicated Racing repository remains the canonical product repository after promotion. This is a staged build-and-promote workflow, not a permanent monorepo migration.
 - **Current status:** Workflow decision recorded for owner review. No Racing source code has been changed in this trigger. SaaS backend/auth/cloud-data requirements and implementation are NOT TESTED; GitLab backup, Blogger draft, Telegram publication and production deployment are NOT TESTED.
 - **Next:** Owner review/merge of this memory PR; then proceed with the OS-AI-first Racing build, preserving the unrelated-project pause and merge-only/no-revert policy.
+
+
+## 2026-12-01 — TRTT World Racing OS-AI SaaS workspace build (Next trigger)
+- **Trigger:** Owner sent `Next` after the OS-AI-first workflow decision. Continue Racing only; all unrelated projects remain paused.
+- **Memory prerequisite:** OS-AI Memory PR #67 verified CLOSED and MERGED; merge commit `f23e7a5cf75c26897cb7d4c2e26eea6533118cdb`; head `3c4ae2cd7d4cf2a7dc10753bef4667bce0bc2b88`.
+- **Build location:** Created isolated `products/trtt-world-racing/` workspace in this OS-AI feature branch, seeded from the verified Racing main PWA/game source. Dedicated `TRTT-VOYAGE/TRTT-WORLD-RACING` remains canonical after reviewed promotion.
+- **Scope implemented in source:** Driver registration/sign-in API, scrypt password hashes, signed expiring session tokens, explicit cloud save backup/restore, public-read/player-write global community leaderboard, PostgreSQL schema, PostgREST server adapter, local Node 20 static/API server, browser account/cloud UI, race-result metadata, API tests, product docs, and scoped CI workflow. Real-time multiplayer and payments remain deferred.
+- **Security notes:** Database service-role credential and JWT signing secret are referenced by names only and remain server-side. Browser token is held in sessionStorage. Leaderboard is player-submitted, bounded and rate-limited but not anti-cheat verified. No credential values were added.
+- **Brand:** Racing CSS/track palette normalized to approved TRTT palette; external Google Fonts removed from the workspace HTML.
+- **Branch:** `feature/trtt-world-racing-osai-saas-workspace-20261201`. No direct main write, merge, revert, production deployment, Blogger publication, Telegram send, or GitLab backup.
+- **Verification boundary:** Source files created/updated and to be read back. Automated CI is configured to run Node syntax checks and API tests when PR opens. Runtime test execution, external database provisioning/integration, browser/Android QA, load/penetration/accessibility tests, deployment and production readiness remain NOT TESTED until evidenced.
+- **Next:** Finish source read-back and inspect PR/CI evidence; only after workspace validation create a cohesive promotion PR in the dedicated Racing repository. Owner performs all merges. No unrelated project work.
