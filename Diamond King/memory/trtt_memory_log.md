@@ -1247,3 +1247,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Important boundary:** Manual external metadata dispatch was NOT TESTED. The PR now avoids rate-limit-prone external API calls during pull-request CI; the serial manual probe remains available for a separately authorized manual run.
 - **PR state:** OPEN, unmerged, mergeable=true. PR #83 remains OPEN and unmerged pending this fix PR being reviewed/merged first.
 - **Safety:** No main write, merge, external repository write, secret, deployment, GitLab backup, Blogger, Telegram or Racing action.
+
+
+## 2026-12-01T20:20:00Z — PR #84 merged; KING Trigger Phase 1 reconciliation
+
+- **Owner trigger:** Owner confirmed PR #84 merge.
+- **Verified merge:** PR #84 is MERGED; merge commit `f95693938f7e45c5be9ace4d5873684bc5697534`.
+- **PR #83 reconciliation:** Original head `8019e863597978c5259eea9c424d2ac4df6a6a31` has the earlier targeted Governance Contract Validation PASS, but the Core-03 and Engine Foundation metadata failures remain attached to that commit. PR #84 fixes those workflows on main. PR #83 now reports mergeable=false after base advancement and must not be merged as-is.
+- **Action:** Re-stage the Phase 1 task-state implementation on a fresh feature branch from updated main and rerun CI. No force-push, revert or main-branch write.
+- **Scope:** Durable task-state schema, example, validator, tests, documentation and CI only. No UI, Agent Bridge, background wake-up, Racing, GitLab, Blogger, Telegram or deployment.
+- **Verification:** PR #84 merge verified. Rebased Phase 1 CI pending.
+- **Marker:** `kings-trigger-pr84-merged-phase1-reconcile-20261201`

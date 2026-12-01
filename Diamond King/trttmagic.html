@@ -847,3 +847,23 @@ Marker: trigger-3-governance-core-contracts-20261201
 </ul>
 <p><strong>Marker:</strong> <code>racing-selected-branch-pages-publish-20261201</code></p>
 </section>
+
+
+<section id="kings-trigger-durable-task-state-v1-20261201" aria-label="KING's Trigger durable task state v1">
+<h2>2026-12-01 — KING's Trigger Phase 1: Durable Task State</h2>
+<ul>
+<li>Design PR #81 verified CLOSED/MERGED; merge commit <code>c32010fe05475be8f47a4eeef1640b5d2a5deaa4</code>.</li>
+<li>Phase 1 branch: <code>feature/kings-trigger-task-state-schema-v1-20261201</code>.</li>
+<li>Added a versioned Draft 2020-12 task-state schema, example record, standard-library Python validator, unit tests and implementation notes; README linked to the document.</li>
+<li>State fields cover original owner brief, stable task ID, repo/scope, macro-stage/trigger ID, lifecycle, risk/approval, branch/head/PR evidence, completed steps, next step, acceptance checks, idempotency and timestamps.</li>
+<li>Protected actions and high-risk work require owner approval; feature-branch-only and first-party scope are enforced; unknown fields are rejected; secret values are prohibited.</li>
+<li>Runtime integration, trigger UI, Agent Bridge and automatic model wake-up are not part of this phase and remain NOT IMPLEMENTED / NOT VERIFIED.</li>
+<li>Automated tests and CI: NOT TESTED / NOT VERIFIED at handoff; read-back and PR checks must be verified before PASS.</li>
+<li>No Racing work, GitLab, Blogger, Telegram, deployment, merge or secret access.</li>
+</ul><p><strong>Marker:</strong> <code>kings-trigger-durable-task-state-v1-20261201</code></p>
+</section>
+
+<section id="kings-trigger-pr84-merged-phase1-reconcile-20261201" aria-label="KING Trigger Phase 1 reconciliation after PR 84 merge">
+<h2>2026-12-01 — PR #84 merged; KING Trigger Phase 1 reconciliation</h2>
+<ul><li><strong>Owner trigger:</strong> Owner confirmed PR #84 merge.</li><li><strong>Verified merge:</strong> PR #84 MERGED; merge commit <code>f95693938f7e45c5be9ace4d5873684bc5697534</code>.</li><li><strong>PR #83:</strong> Original head <code>8019e863597978c5259eea9c424d2ac4df6a6a31</code> retains targeted Governance Contract Validation PASS, but old metadata failures remain on that commit. After base advancement PR #83 reports <code>mergeable=false</code>; do not merge as-is.</li><li><strong>Action:</strong> Re-stage Phase 1 on a fresh feature branch from updated main and rerun CI. No force-push, revert or main write.</li><li><strong>Scope:</strong> Durable task-state schema, example, validator, tests, documentation and CI only. UI, Agent Bridge, background wake-up, Racing, GitLab, Blogger, Telegram and deployment remain out of scope.</li><li><strong>Status:</strong> PR #84 merge verified; rebased Phase 1 CI and PR pending.</li></ul>
+<p><strong>Marker:</strong> <code>kings-trigger-pr84-merged-phase1-reconcile-20261201</code></p></section>

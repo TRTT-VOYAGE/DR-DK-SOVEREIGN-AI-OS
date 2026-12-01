@@ -118,3 +118,6 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 - [Racing application](products/trtt-world-racing/index.html)
 - [Database schema](products/trtt-world-racing/database/schema.sql)
 
+## KING's Trigger — durable task state v1
+
+- [Durable task-state contract](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)
