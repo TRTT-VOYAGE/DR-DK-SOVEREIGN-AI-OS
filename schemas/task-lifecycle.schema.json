@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/task-lifecycle.schema.json",
+  "title": "DR-DK Governed Task Lifecycle Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "trigger_id", "status", "created_at", "updated_at", "repository", "task_kind", "risk_tier", "requested_action", "read_scope", "write_scope", "approval_required", "approval_status", "acceptance_criteria", "stop_condition"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "task_id": {"type": "string", "pattern": "^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$"},
+    "trigger_id": {"type": "integer", "minimum": 1, "maximum": 100},
+    "status": {"enum": ["proposed", "queued", "in_progress", "blocked", "verification_pending", "pr_open", "completed", "rejected", "cancelled"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "repository": {"type": "string", "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"},
+    "task_kind": {"type": "string", "minLength": 1, "maxLength": 80},
+    "risk_tier": {"enum": ["low", "moderate", "high"]},
+    "requested_action": {"enum": ["inspect", "dry_run", "write_scoped_files", "create_branch", "create_pull_request", "merge", "delete", "force_push", "production_deploy", "live_publish", "dns_change", "security_account_change", "account_access_change", "billing_payment", "external_distribution"]},
+    "read_scope": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "write_scope": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "branch": {"type": "string", "pattern": "^feature/[A-Za-z0-9._/-]+$"},
+    "pull_request_url": {"type": ["string", "null"], "format": "uri"},
+    "approval_required": {"type": "boolean"},
+    "approval_status": {"enum": ["not_required", "pending", "approved", "rejected", "expired", "revoked"]},
+    "approval_id": {"type": "string", "minLength": 1},
+    "acceptance_criteria": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+    "stop_condition": {"type": "string", "minLength": 1, "maxLength": 500}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"requested_action": {"enum": ["merge", "delete", "force_push", "production_deploy", "live_publish", "dns_change", "security_account_change", "account_access_change", "billing_payment", "external_distribution"]}}},
+      "then": {"properties": {"approval_required": {"const": true}, "approval_status": {"enum": ["pending", "approved", "rejected", "expired", "revoked"]}}}
+    },
+    {
+      "if": {"properties": {"risk_tier": {"const": "high"}}},
+      "then": {"properties": {"approval_required": {"const": true}}}
+    }
+  ]
+}
