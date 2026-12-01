@@ -1105,3 +1105,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Validation:** Changed source files are being read back. GitHub Actions reruns for PR #71/#72 have not yet been returned. Workflow syntax/runtime, Pages deployment, browser/Android QA, external DB integration and production backend remain NOT TESTED.
 - **GitLab / Blogger / Telegram:** Not executed.
 - **Status:** Implementation branch in progress; owner merge and manual deployment approval remain required.
+
+## 2026-12-01 — Live preview PR handoff and branch reconciliation
+
+- **Preview PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/74
+- **Branch:** feature/racing-live-preview-workflow-20261201
+- **PR head at handoff:** ffd4a6fd0468d7b094a6e4f0bfeacd48f0903942 before this append-only handoff update; PR remains open and unmerged.
+- **Scope:** 5 files; manual-only Pages workflow, dashboard artifact launch link, browser-safe Racing preview, explicit static-mode cloud limitations, README and canonical memory updates.
+- **Branch comparison:** PR #74 branch was 8 commits ahead and 0 behind main at comparison time. GitHub initially reported mergeable=false; this needs a fresh check before owner merge.
+- **PR #71/#72 reconciliation:** Both repair commits were read back successfully. Their branches are 4/10 commits ahead and 3 behind main respectively; compare status is diverged and GitHub reports mergeable=false. No merge or rebase was attempted. New workflow runs/status checks were not returned; CI remains NOT VERIFIED.
+- **Deployment:** Not run. The Pages preview requires owner merge of PR #74 followed by a manual workflow_dispatch run with the explicit confirmation input. The existing OS-AI dashboard auto-deploy workflow is separate; a later run may replace the Racing preview artifact, so README records that it may need to be rerun until deployment workflows are consolidated.
+- **Verification:** Source read-back PASS for preview code/workflow/docs/memory. Workflow execution, Pages deployment, browser/Android QA, external DB and cloud account flows NOT TESTED.
+- **GitLab / Blogger / Telegram:** Not executed.
+- **Owner action:** Review and merge PR #74 only when satisfied; then explicitly approve and run the manual preview workflow. PR #71/#72 remain unresolved and must not be merged while diverged or failing.
