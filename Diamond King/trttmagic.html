@@ -805,3 +805,20 @@ Marker: trigger-3-governance-core-contracts-20261201
 </ul>
 <p><strong>Marker:</strong> <code>racing-pwa-update-lifecycle-20261201</code></p>
 </section>
+
+
+<section id="racing-selected-branch-pages-publish-20261201" aria-label="TRTT World Racing selected-branch publishing">
+<h2>2026-12-01 — Direct selected-branch publishing for TRTT World Racing</h2>
+<ul>
+<li><strong>Owner request:</strong> Make the Racing game publishable from a selected Git branch and openable from its public GitHub Pages URL.</li>
+<li><strong>Repository facts:</strong> <code>TRTT-VOYAGE/TRTT-WORLD-RACING</code> is public; default branch is <code>main</code>; game/PWA source is in <code>racing-saas/</code>; no Pages publishing workflow existed in this repository at inspection.</li>
+<li><strong>Workflow prepared:</strong> Manual-only <code>.github/workflows/publish-racing-pages.yml</code> accepts a source branch, requires exact owner confirmation, checks out that branch, verifies app/PWA files, runs Node syntax checks and smoke tests, stages only <code>racing-saas/</code>, and deploys to GitHub Pages.</li>
+<li><strong>Expected URL:</strong> <code>https://trtt-voyage.github.io/TRTT-WORLD-RACING/</code>.</li>
+<li><strong>Critical behavior:</strong> This repository has one live Pages site. Publishing a feature branch replaces the current live game; it does not create a separate branch-specific URL. Manual-only; neither push nor merge auto-publishes.</li>
+<li><strong>PWA:</strong> Existing relative asset, manifest and service-worker paths should support the project-site URL; real browser/Android Pages QA remains required after deployment.</li>
+<li><strong>Safety:</strong> No main write, merge, deployment, secret access, backend/server publication, GitLab backup, Blogger draft or Telegram publication.</li>
+<li><strong>Branches:</strong> Product repo <code>feature/racing-pages-branch-publish-20261201</code>; OS-AI memory <code>feature/racing-branch-publish-memory-20261201</code>.</li>
+<li><strong>Status:</strong> Feature-branch changes require read-back, CI and owner PR review. Live public deployment is NOT VERIFIED until owner merges and manually runs the workflow.</li>
+</ul>
+<p><strong>Marker:</strong> <code>racing-selected-branch-pages-publish-20261201</code></p>
+</section>
