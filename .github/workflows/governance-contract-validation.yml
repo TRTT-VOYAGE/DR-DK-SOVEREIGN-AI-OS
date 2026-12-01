@@ -1,0 +1,42 @@
+name: DR-DK Governance Contract Validation
+
+on:
+  pull_request:
+    paths:
+      - "schemas/governance-policy.schema.json"
+      - "schemas/task-lifecycle.schema.json"
+      - "schemas/approval-gate.schema.json"
+      - "schemas/audit-event.schema.json"
+      - "examples/governance-policy.json"
+      - "examples/task-lifecycle.json"
+      - "examples/approval-gate.pending.json"
+      - "examples/audit-event.json"
+      - "scripts/validate_governance_contracts.py"
+      - "tests/test_governance_contracts.py"
+      - "docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md"
+      - ".github/workflows/governance-contract-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-governance-contract-validation
+  cancel-in-progress: false
+
+jobs:
+  validate-governance-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator
+        run: python -m py_compile scripts/validate_governance_contracts.py
+      - name: Validate schemas and examples
+        run: python scripts/validate_governance_contracts.py
+      - name: Run governance tests
+        run: python -m unittest tests.test_governance_contracts -v

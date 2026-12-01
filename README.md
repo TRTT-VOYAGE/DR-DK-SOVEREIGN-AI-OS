@@ -20,6 +20,7 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [Autonomous Product Factory Architecture](docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md)
 - [Six-Trigger Delivery Roadmap](docs/DR-DK-SIX-TRIGGER-ROADMAP.md)
 - [100-Trigger Architecture Blueprint](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md)
+- [Governance and Core Contracts v1](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md)
 - [Engine Connection Matrix](docs/ENGINE-CONNECTION-MATRIX.md)
 - [Engine Integration Map](registry/engine-map.json)
 - [Repository Provenance Snapshot](registry/repository-provenance.json)

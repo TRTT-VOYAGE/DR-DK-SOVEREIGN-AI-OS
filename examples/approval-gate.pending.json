@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "approval_id": "DRDK-APR-TRIGGER-003",
+  "task_id": "TRTT-20261201-TRIGGER-003",
+  "action": "live_publish",
+  "resource": "Example only; no live publication requested or authorized",
+  "status": "pending",
+  "approver_role": "owner",
+  "approver": "DIAMOND RAJA",
+  "requested_at": "2026-12-01T20:00:00Z",
+  "expires_at": "2026-12-02T20:00:00Z"
+}
