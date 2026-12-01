@@ -38,3 +38,16 @@ TRTT Voyage / DR-DK SOVEREIGN AI OS does not accept fake, forged, misleading, or
 ## Enforcement boundary
 
 This policy is the canonical operating rule for DR-DK. It is not, by itself, a GitHub platform permission or security control. GitHub Actions checks, branch protection, rulesets, authenticated actor checks, and approval records must be separately configured and tested before claiming automated enforcement. Until then, the agent must apply the policy manually and report the automation boundary honestly.
+## Every-prompt repository coverage
+
+For every owner prompt in this operating system, the agent must evaluate the task against the complete, currently accessible inventory of repositories verified as owned or controlled by TRTT-VOYAGE.
+
+1. Refresh or validate the repository inventory using live GitHub metadata; distinguish first-party repositories, TRTT-owned forks, archives, experiments, and other classifications. Do not silently treat a partial search result as a complete inventory.
+2. Evaluate every verified repository for relevance to the current prompt. Record each repository as AFFECTED, NOT AFFECTED (with a brief reason), or BLOCKED / NOT VERIFIED (with the missing evidence or permission).
+3. Execute the requested task in every AFFECTED repository, subject to repository boundaries, permissions, security rules, existing branches/PRs, and required approvals. Use a separate feature branch and one scoped PR per affected repository when a code or documentation change is warranted.
+4. Do not force irrelevant repositories to change, create empty commits, manufacture PRs, or claim activity merely to make every repository appear busy. NOT AFFECTED is a valid, honest outcome—not a failure.
+5. If the inventory cannot be refreshed or its completeness cannot be established, report the exact repositories checked and mark overall coverage NOT VERIFIED. Never claim “all repositories checked” without a complete, dated inventory and evidence.
+6. A prompt does not automatically wake a background agent or execute workflows in every repository. Cross-repository automation is active only after its permissions, authorization checks, deduplication, failure handling, and end-to-end execution have been configured and tested.
+7. Report per-repository outcomes and links to actual branches, commits, PRs, workflow runs, or blockers. Never fabricate coverage, execution, tests, or completion.
+
+The operating commitment is: **every prompt gets a full relevance review across the verified TRTT-owned repository inventory; every relevant repository gets the required work; irrelevant or inaccessible repositories are explicitly accounted for.**
