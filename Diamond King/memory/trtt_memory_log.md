@@ -1185,3 +1185,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **GitLab / Blogger / Telegram / production deployment:** Not executed.
 - **Verification:** Feature-branch read-back and PR creation required before PASS.
 - **Status:** MEMORY CHANGE PREPARED FOR OWNER REVIEW; implementation of the update manager remains a separate future build.
+
+
+## 2026-12-01 — Direct selected-branch publishing for TRTT World Racing
+
+- **Owner request:** Configure the dedicated TRTT-WORLD-RACING repository so a selected Git branch can be published and the game opened from the public GitHub Pages URL.
+- **Repository inspection:** `TRTT-VOYAGE/TRTT-WORLD-RACING` is public and its default branch is `main`. The game/PWA source lives under `racing-saas/`; there was no Pages publishing workflow in this repository at inspection time.
+- **Implementation prepared:** Add `.github/workflows/publish-racing-pages.yml`, a manual-only GitHub Actions workflow. It accepts a source branch name, requires the exact owner confirmation phrase, checks out that branch, verifies the game/PWA files, runs Node syntax checks and the existing smoke tests, stages only `racing-saas/`, then deploys the artifact to GitHub Pages.
+- **Expected public URL:** `https://trtt-voyage.github.io/TRTT-WORLD-RACING/`.
+- **Important deployment boundary:** GitHub Pages provides one live site for this repository. Publishing a selected feature branch replaces the currently live site with that branch's build; it does not create an isolated per-branch URL. The workflow is deliberately manual-only; no push or PR merge auto-publishes. Owner must choose the branch and provide the exact confirmation each time.
+- **PWA compatibility:** Existing relative manifest, app-shell and service-worker paths are intended to work under the project-site path. Real browser/Android Pages install/offline behavior still needs post-deployment QA.
+- **Safety:** No direct main write, no merge, no Pages deployment, no secret access, no backend/server publishing, no GitLab backup, Blogger draft or Telegram publication. PRs are for owner review/merge.
+- **Dedicated product repository branch:** `feature/racing-pages-branch-publish-20261201`.
+- **OS-AI memory branch:** `feature/racing-branch-publish-memory-20261201`; append-only update to both canonical memory files.
+- **Status:** Implementation is in feature branches pending read-back, CI and owner PR review. A successful public deployment is NOT VERIFIED until the owner runs the workflow after merging.
