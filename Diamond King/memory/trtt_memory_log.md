@@ -830,3 +830,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** No write to profile `main`; no merge, account-profile settings change, GitLab backup, Blogger publication, Telegram publication, or secret access.
 - **Status:** Profile link proposed in PR #16; public profile main remains unchanged until merge.
 - **Marker:** profile-core-kernel-link-20261201
+
+
+## 2026-12-01 — Learning Journey validation starter and profile navigation
+
+- **Trigger:** Owner asked the agent to work on another repository using the same approach, provide links for manual Topics entry, and ensure the project is linked from the public GitHub profile.
+- **Repository:** TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING- (verified owner ID 112194363; public; default branch main).
+- **Inspection:** README, PRODUCT-OVERVIEW.md, SAAS-ROADMAP.md, START-HERE.md and CHANGELOG.md reviewed; no open PRs were returned for the verified repository.
+- **Work:** Added PROBLEM-VALIDATION-STARTER.md with neutral discovery questions, anonymized evidence template, privacy safeguards, synthesis method and an explicit stage gate before MVP specification. Linked it from README and recorded it in CHANGELOG.md.
+- **Branch / PR:** feature/learning-journey-validation-starter-20261201; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/24 (OPEN, unmerged).
+- **Head commit:** f8a744fd695ada537361cdd1e567ba122fcd6dce; 3 files changed, 108 additions, 0 deletions.
+- **Read-back:** README guide link and validation document status statement confirmed on the feature branch.
+- **Checks:** Combined status checks and PR-triggered workflow runs returned no entries; automated tests NOT TESTED. GitHub PR metadata returned mergeable=false at creation; re-check before any merge.
+- **Profile:** Updated the existing profile feature branch feature/add-core-kernel-to-profile-20261201 so the Learning Journey link points to the exact verified canonical repository URL. Existing Core Kernel profile link remains. Included this profile update in the existing https://github.com/TRTT-VOYAGE/abu-taher/pull/16 (OPEN, unmerged), not a duplicate profile PR.
+- **Profile commit:** b3bb4779a8f8423740bc53f8d24126dea0e30364. Feature-branch README read-back confirms both target URLs. No profile main write or merge.
+- **Safety:** No live SaaS claim, no fabricated interviews or demand, no sensitive data collection, no main-branch write, merge, GitLab backup, Blogger publication, Telegram publication or secret access.
+- **Markers:** learning-journey-validation-starter-20261201; profile-learning-journey-link-20261201
