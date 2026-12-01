@@ -756,3 +756,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Automation boundary:** A chat prompt does not wake background agents or execute workflows across all repositories. Cross-repository automation remains NOT VERIFIED until configured and end-to-end tested.
 - **Current evidence:** Existing anti-fabrication PR #58 is OPEN and unmerged. This rule is proposed on its existing feature branch; it is not yet live on main.
 - **Marker:** every-prompt-repository-coverage-20261201
+
+
+## 2026-12-01 — Shusil friend/support profile request
+- **Trigger:** Owner requested adding friend Shusil's supplied Buy Me a Coffee profile to the TRTT Voyage blog and making the change demonstrable after OS workflow execution.
+- **Profile URL:** https://buymeacoffee.com/Shusil
+- **Blog repository:** TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT.
+- **Changes proposed:** Add a separate “Friend & Supporter — Shusil” link in the repository README and Blogger navigation; point the Blogger theme source at the canonical TRTT-VOYAGE repository's menu script.
+- **GitHub evidence:** PR #162, https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/162; branch feature/support-shusil-bmc-20261201; head e523107a8f8dc20126142725a04ceb62a495501b.
+- **Read-back:** README, trtt-final-menu-valid.js, and trttnews24bd_2menus_theme.xml were fetched again from the feature branch; Shusil URL and canonical script reference confirmed.
+- **Verification:** Automated checks were still running at memory-write time; JavaScript/XML syntax and live Blogger appearance NOT TESTED.
+- **Safety boundary:** No live Blogger theme upload or public publication was performed. OS-driven Blogger update remains NOT VERIFIED.
+- **Merge status:** PR #162 OPEN; do not report merged until GitHub confirms the merge commit.
+- **Marker:** shusil-support-profile-20261201
