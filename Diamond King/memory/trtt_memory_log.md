@@ -786,3 +786,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The new `shusil-support.js` file independently passed V8 syntax compilation. The changed Blogger theme XML and live Blogger appearance have not been independently validated in a browser.
 - PR #162 remains OPEN, unmerged, and must not be merged while required checks fail. No bypass or production publish was attempted.
 - **Marker:** shusil-support-ci-final-20261201
+
+
+## 2026-12-01 — Consolidated PR batching preference
+- Trigger: Owner asked to keep accumulating related work for review and merge together rather than opening a separate PR for every small item.
+- Decision: Batch related changes into one PR per repository and one coherent task scope; keep the PR open while additional in-scope work is added, then request one consolidated review when ready.
+- Cross-repository rule: GitHub requires a separate PR per repository; those PRs can be reviewed in one session but must be merged with separate repository actions.
+- Safety: Never merge with failing required checks or bypass branch protection; owner retains merge approval. Unrelated work must not be bundled merely to reduce PR count.
+- Current references: Blog PR #162 and OS memory PR #59 remain separate, open PRs; neither is reported merged by this addendum.
+- Verification: This entry is being added on the existing OS memory PR branch; read-back required before PASS.
