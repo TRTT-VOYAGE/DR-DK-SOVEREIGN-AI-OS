@@ -1143,7 +1143,7 @@
       "inventory_verified_at": "2026-11-28"
     },
     {
-      "repository": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
@@ -5340,7 +5340,7 @@
   },
   "integration_policy": {
     "control_plane": "DR-DK-SOVEREIGN-AI-OS",
-    "command_center": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+    "command_center": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
     "integration_model": "federated_repository_control",
     "repository_source_of_truth": "each repository retains its own default branch and history",
     "stages": [
