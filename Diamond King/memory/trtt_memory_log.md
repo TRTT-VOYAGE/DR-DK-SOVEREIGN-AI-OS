@@ -846,3 +846,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Profile commit:** b3bb4779a8f8423740bc53f8d24126dea0e30364. Feature-branch README read-back confirms both target URLs. No profile main write or merge.
 - **Safety:** No live SaaS claim, no fabricated interviews or demand, no sensitive data collection, no main-branch write, merge, GitLab backup, Blogger publication, Telegram publication or secret access.
 - **Markers:** learning-journey-validation-starter-20261201; profile-learning-journey-link-20261201
+
+## 2026-12-01 — Rise From Ashes Studio canonical identity correction
+
+- Trigger: Owner requested the next repository to receive the same treatment: a scoped improvement, a PR, a Topics settings link for the owner, and a public profile link.
+- Repository: TRTT-VOYAGE/TRTT-VOYAGE-RISE-FROM-ASHES-STUDIO (verified public repository; owner ID 112194363; default branch main; no open PRs returned during inspection).
+- Inspection: Reviewed README.md, index.html, and scripts/create_blogger_draft.py. Existing documentation describes a mobile-first writing studio and a Blogger DRAFT-only workflow with duplicate checks and read-back verification.
+- Finding: README identity block used an outdated GitHub account label/link and an inconsistent organization URL.
+- Change: Corrected README owner/profile identity to ABU TAHER / canonical TRTT-VOYAGE, corrected the organization URL and canonical website URL. No workflow, Blogger content, secret, or publication behavior changed.
+- Repository branch / PR: feature/canonical-trtt-identity-20261201; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-RISE-FROM-ASHES-STUDIO/pull/6 (OPEN, unmerged).
+- Commit: 507d68592d6ca0d5425acc5b54e0ab7cbc1c3c92; one file changed, 4 additions, 4 deletions.
+- Profile: Added Rise From Ashes Studio to existing profile feature branch feature/add-core-kernel-to-profile-20261201, preserving Core Kernel and Learning Journey links. Included in existing https://github.com/TRTT-VOYAGE/abu-taher/pull/16 (OPEN, unmerged); no duplicate profile PR and no main write.
+- Profile commit: 65001085ed8d71dbfb08cb6da149d987e005b222.
+- Verification: Automated tests NOT TESTED. GitHub PR metadata reported mergeable=false at creation for both PR #6 and profile PR #16; re-check checks/mergeability before owner review.
+- Safety: No Blogger draft created, no live publication, no GitLab backup, no Telegram message, no secrets accessed, no default-branch write or merge.
+- Markers: rise-from-ashes-canonical-identity-20261201; profile-rise-from-ashes-link-20261201
