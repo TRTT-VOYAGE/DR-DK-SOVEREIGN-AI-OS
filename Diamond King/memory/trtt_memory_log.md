@@ -885,3 +885,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Portfolio count: baseline 50 non-fork repositories; 4 portfolio tasks recorded as completed; 46 remaining at this checkpoint. Recount live before the final OS-AI phase. DR-DK OS-AI core engineering remains reserved for the final phase.
 - Approval: no merge, production deployment, Blogger live publication, or Telegram publication without owner approval. Topics remain a separate optional owner task and never block the next repository.
 - Marker: portfolio-next-without-topics-wait-20261201
+
+
+## 2026-12-01 — Portfolio task 5/50: Affiliate Compass
+
+- Trigger: Owner requested the next repository task.
+- Repository: TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS (public; owner ID 112194363; admin/push permission verified; default branch main; no pre-existing open PR at inspection).
+- Inspection: README.md and .github/TRTT-SOVEREIGN-CORE.md; repository tree contained only those two files. No application implementation was present in the inspected tree.
+- Change: Added docs/AFFILIATE-OPERATIONS-PLAYBOOK.md covering proposed affiliate records, link lifecycle, metric provenance, editorial disclosures, privacy/security, and review checklist. Rewrote README to clarify purpose and explicitly state that provider integrations, imports, dashboards, and live reporting are not verified/implemented by this documentation change.
+- Branch / PR: feature/affiliate-operations-playbook-20261201; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS/pull/2 (OPEN, unmerged; latest observed mergeable=true).
+- Head commit: abe6f939a71975e21d675d538d99f5a6b6d6653c; 2 files changed, 117 additions, 2 deletions.
+- Verification: Read back README.md (blob 5742092dfb7637186ec833e3175106bea1e18066) and docs/AFFILIATE-OPERATIONS-PLAYBOOK.md (blob c8d350b3fc2cd99bb483e52dc56c71c4443af614) from feature branch. Confirmed both expected content markers. Automated tests NOT TESTED (documentation-only).
+- Profile: Added canonical Affiliate Compass link to existing profile feature branch and PR #16: https://github.com/TRTT-VOYAGE/abu-taher/pull/16. Profile commit: 9e7fb952340d94541d40eaf0ff7ccb5a0d036451.
+- Portfolio counter: task 5/50; 45 remaining at this checkpoint, subject to live recount before final OS-AI phase. Manual Topics remain separate and do not block next task.
+- Safety: No main-branch write, merge, secret access, GitLab backup, Blogger draft/live publication, Telegram publication, or production deployment.
+- Marker: affiliate-compass-operations-playbook-20261201
