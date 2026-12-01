@@ -607,3 +607,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Other stages:** GitLab backup, Blogger draft and Telegram publication NOT TESTED / not part of this trigger. No merge, deployment, external publishing, secret access or destructive action.
 - **Final feature branch head before memory append:** `4a16b69ab0814d26b6f5a6dd00a01951ba6a4f99`; memory append/read-back and final PR head verification follow in this same trigger.
 - **Marker:** `trigger-3-governance-core-contracts-20261201`.
+
+
+## 2026-12-01 — TRIGGER 3 follow-up: PR #47 merge-state reconciliation
+
+- **Trigger:** Owner requested live inspection of PR #47, repair of failing checks if needed, append-only memory correction, verification and PR handoff; explicit instruction: do not merge.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS (private; default branch main).
+- **Live PR evidence:** GitHub recent-PR listing returned PR #47 as CLOSED and MERGED, merged_at 2026-12-01T07:37:58Z. PR head: a32675212ca9da00eab3e1dfc1c027b3d065407b. The connector did not return the merge commit SHA; it is intentionally not inferred.
+- **Correction:** Earlier Trigger 3 memory and PR description stated OPEN / not merged. That state became stale after the owner-side merge. This entry corrects the status without rewriting the prior append-only record.
+- **Workflow evidence on the PR head:** Governance Contract Validation run 46586832595 SUCCESS; Product Factory CI 46586832494 SUCCESS; Sovereign Command Router 46586832627 SUCCESS; Local Brain Starter CI 46586832552 SUCCESS; Engine Foundation Metadata Pilot 46586832574 SUCCESS; Core-03 Public Metadata Pilot 46586832535 FAILURE.
+- **Failure diagnosis:** Core-03 router/read-only-adapter tests passed. Two public-metadata GET jobs failed: the private Sovereign OS target returned HTTP 404; the trttvoyage-diamond-king-chatgpt-6 target failed the response-identity contract. These are unrelated to the governance contracts and are not merge-gating checks shown by the connector. No workflow was modified or bypassed in this trigger.
+- **Governance test evidence:** Earlier run 46586629843 passed the validator and all 19 governance tests; latest PR-head governance workflow run 46586832595 completed SUCCESS. No new local test execution was available in this connector session.
+- **Memory reconciliation:** Both append-only memory files updated on feature branch `feature/trigger-3-pr47-merge-memory-reconciliation-20261201`; read-back verification and PR review are pending.
+- **No merge, force-push, workflow bypass, production deployment, GitLab backup, Blogger draft, Telegram publication, secret access or destructive action.**
+- **Status:** PR #47 already merged by GitHub-reported state; memory correction proposed separately for owner review. Trigger stopped at PR handoff.
