@@ -786,3 +786,22 @@ Marker: trigger-3-governance-core-contracts-20261201
 
 
 <section id="racing-osai-saas-workspace-build-20261201"><h2>2026-12-01 — TRTT World Racing OS-AI SaaS workspace build</h2><ul><li>Owner's Next trigger continued Racing only; unrelated projects remain paused.</li><li>OS-AI Memory PR #67 verified merged: <code>f23e7a5cf75c26897cb7d4c2e26eea6533118cdb</code>.</li><li>Created isolated <code>products/trtt-world-racing/</code> workspace from the verified Racing PWA/game source. Dedicated Racing repository remains canonical after reviewed promotion.</li><li>Added driver auth API, cloud save backup/restore, public-read community leaderboard, Postgres schema, PostgREST adapter, Node 20 server, browser cloud UI, API tests, docs and CI workflow.</li><li>Real-time multiplayer and payments deferred. Leaderboard is player-submitted and not anti-cheat verified. No secret values stored.</li><li>Feature branch: <code>feature/trtt-world-racing-osai-saas-workspace-20261201</code>. No main write, merge, revert, deployment or publication.</li><li>Automated CI/runtime, external DB, browser/Android QA, load/security/accessibility testing and production release remain NOT TESTED pending evidence.</li></ul><p><strong>Marker:</strong> <code>racing-osai-saas-workspace-build-20261201</code></p></section>
+
+
+<section id="racing-pwa-update-lifecycle-20261201" aria-label="TRTT World Racing PWA and ongoing update lifecycle">
+<h2>2026-12-01 — TRTT World Racing PWA and ongoing update lifecycle</h2>
+<ul>
+<li><strong>Trigger:</strong> Owner requested durable OS-AI memory for the installable PWA capability and the ability to keep updating the game; OS-AI must be a working product factory, not a decorative dashboard.</li>
+<li><strong>Verified foundation:</strong> Installable/offline-ready PWA foundation exists from Racing PR #8, merged to the dedicated Racing product repository. OS-AI static preview workflow is owner-controlled and manual; deployment requires explicit owner confirmation.</li>
+<li><strong>Product decision:</strong> PWA delivery and continuous versioned updates are first-class TRTT WORLD RACING lifecycle capabilities managed through the OS-AI factory/control plane. Future updates may add cars, tracks, levels, events, gameplay/UI improvements, fixes, performance improvements and PWA compatibility changes.</li>
+<li><strong>Required release flow:</strong> Inspect → feature branch → implement → test/read back → PR → owner merge → separately owner-authorized deployment. No direct main write, agent merge or unapproved deployment.</li>
+<li><strong>Update experience requirements:</strong> Version/build identifier; service-worker cache versioning and safe activation; waiting-worker detection; “Update available” notice and user-controlled refresh/apply action; stale-cache recovery; offline fallback; release notes / “What’s new”; and protection against interrupting an active race or corrupting local progress.</li>
+<li><strong>Honesty boundary:</strong> PWA installability and offline caching already exist. The complete user-facing update manager, notification, update button, release notes and safe activation/migration behavior are future implementation work; this memory-only change does not claim they are implemented or tested.</li>
+<li><strong>Preview limitation:</strong> GitHub Pages preview currently supports local gameplay and device-local progress only. Driver login, cloud save and global leaderboard require a separately hosted API and configured database.</li>
+<li><strong>Repository / branch:</strong> TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS / <code>feature/racing-pwa-update-lifecycle-memory-20261201</code>.</li>
+<li><strong>Files:</strong> Append-only update to this dashboard record and <code>Diamond King/memory/trtt_memory_log.md</code>; prior history preserved.</li>
+<li><strong>Other stages:</strong> GitLab backup, Blogger draft, Telegram publication and production deployment NOT EXECUTED.</li>
+<li><strong>Status:</strong> Memory PR handoff; owner review/merge required. Update Manager implementation remains a separate future build.</li>
+</ul>
+<p><strong>Marker:</strong> <code>racing-pwa-update-lifecycle-20261201</code></p>
+</section>
