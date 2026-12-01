@@ -942,3 +942,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Portfolio counter:** Task 7/50; 43 remaining at this checkpoint, subject to future live recount before final OS-AI phase.
 - **Safety:** No main-branch write, merge, secret access, GitLab backup, Blogger draft/live publication, Telegram publication, or production deployment.
 - **Marker:** zero-trust-backup-security-model-20261201
+
+
+## 2026-12-01 — Taifa & Tasrif Cosmic Treasure Quest family game
+
+- **Trigger:** Owner supplied the TRTT Voyage Free Tools and TRTT Voyage Ashes Fall King repositories and asked for an original game in the Taifa–Tasrif Family Project, using ideas from the repositories and DR-DK OS-AI.
+- **Repositories inspected:** `TRTT-VOYAGE/TRTT-VOYAGE-FAMILY-PROJECT` (public, owner verified, default branch main, push/admin permission); `TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS` (public, owner verified); `TRTT-VOYAGE/TRTT-VOYAGE-ASHES-FALL-KING` (public, owner verified). Also inspected Family Project README, index, existing King Game and games hall; Free Tools README/index/catalogue; Ashes Fall King README/index/beacon.
+- **Design decision:** Create an original, zero-dependency, browser-native family adventure inspired by the Family Project's personal dedication and existing star/diamond collection, Free Tools' standalone browser-first approach, and Ashes Fall King's cosmic/orbit/idea-star visual direction. No code copied from the reference repositories.
+- **Game:** `cosmic-treasure-quest.html` — choose Taifa or Tasrif explorer; collect stars (+10) and diamonds (+50); avoid meteors; three lives; 60-second quest; reach 300 points; touch/drag, on-screen arrows and keyboard controls; pause/resume; best score stored locally when browser storage is available. No account, external library, API or network service.
+- **Family repository branch:** `feature/cosmic-treasure-quest-20261201`.
+- **Files changed:** `cosmic-treasure-quest.html` (new); `games.html` (new game card and four-game heading); `README.md` (game link and description); `index.html` (game-count title).
+- **Family PR:** https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-FAMILY-PROJECT/pull/5 — OPEN, unmerged; head `a0339feab7ce1dd2d773d62e1f4b40fc29a01392`; 4 files changed, 88 additions, 5 deletions. Initial connector mergeability result: false; recheck before any merge decision.
+- **Read-back:** All four changed files fetched from the feature branch; game page length 10,741 characters; README formatting and game hall link verified. No direct main write.
+- **Testing:** Source/read-back inspection only. Automated browser gameplay, Android Chrome, desktop keyboard and visual QA NOT TESTED. GitHub CI/checks not yet verified.
+- **Safety:** Existing games preserved. No secret access, merge, production deployment, GitLab backup, Blogger draft/live publication, or Telegram publication.
+- **Marker:** `taifa-tasrif-cosmic-treasure-quest-20261201`
