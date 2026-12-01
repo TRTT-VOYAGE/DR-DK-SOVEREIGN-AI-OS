@@ -386,3 +386,16 @@ Marker: trigger-3-governance-core-contracts-20261201
   </ul>
   <p><strong>Marker:</strong> <code>trigger-2-pr48-merge-memory-reconciliation-20261201</code></p>
 </section>
+
+<section id="owner-comment-to-pr-rule-20261201">
+  <h2>Owner Rule: Comment-to-PR Governance — 2026-12-01</h2>
+  <ul>
+    <li><strong>Instruction:</strong> For every comment in a verified TRTT-VOYAGE-owned repository, treat it as a work instruction; inspect context and permissions, preserve append-only memory, implement safe requested changes on a <code>feature/*</code> branch, and open or update a PR for owner review.</li>
+    <li><strong>Handoff:</strong> Push the feature branch and provide the PR link. Never push directly to <code>main</code>, merge, bypass protections, or publish/deploy without required owner approval.</li>
+    <li><strong>Scope:</strong> Only repositories verified as owned by TRTT-VOYAGE. Do not classify forks or third-party repositories as owned. Inspect open PRs and branches first; avoid duplicates and conflicts.</li>
+    <li><strong>Automation:</strong> This policy entry does not install a comment-event listener. Automatic handling requires a tested GitHub Actions/GitHub App workflow with suitable permissions, authorization, deduplication and failure reporting.</li>
+    <li><strong>Evidence:</strong> Authenticated account ID <code>112194363</code>; <code>TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS</code> verified as private, default branch <code>main</code>, with push/admin permissions. Existing PR #49 is open; this note is appended to its feature branch rather than opening a duplicate PR.</li>
+    <li><strong>Status:</strong> Policy recorded on existing PR branch; automated comment-event execution NOT TESTED. Owner review and merge required.</li>
+  </ul>
+  <p><strong>Marker:</strong> <code>owner-comment-to-pr-rule-20261201</code></p>
+</section>
