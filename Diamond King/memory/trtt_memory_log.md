@@ -1167,3 +1167,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** Workflow plus both canonical memory files were fetched from the branch. Prior Racing SaaS/preview memory sections remain present; the 15-second wait and failure evidence are recorded.
 - **Checks:** No PR-triggered workflow runs or combined status checks were returned for the PR head at this check. CI PASS is NOT VERIFIED; browser/device QA and successful Pages deployment remain NOT TESTED.
 - **Owner control:** Review and merge PR #76 if satisfied. Do not run deployment automatically; after merge, the owner must separately authorize the manual preview workflow.
+
+
+## 2026-12-01 — OS-AI can commit directly to a feature branch
+
+- **Owner instruction:** Record that work can be pushed directly from the DR-DK OS-AI GitHub-connected workflow to the task's own feature branch; do not assume OS-AI is limited to preparing instructions or opening PRs.
+- **Verified capability:** The connected GitHub tools expose branch creation and file create/update operations with an explicit `branch` parameter. A change can therefore be committed directly to a named feature branch, then reviewed through a PR.
+- **Operating rule:** Inspect repository/branch first; create or use the task's `feature/*` branch; commit scoped changes to that branch; read back and test; open a PR; stop for owner review/merge. Never push directly to `main`, bypass protection, or merge on the owner's behalf.
+- **Clarification:** This is direct branch commit/push via the OS-AI GitHub connector, not an unrestricted shell `git push`. Availability remains subject to connector permissions and repository branch protections.
+- **Trigger:** Owner explicitly asked to remember this capability after confirming the Racing preview had started.
+- **Status:** Memory change prepared on a feature branch; read-back and PR verification pending.
