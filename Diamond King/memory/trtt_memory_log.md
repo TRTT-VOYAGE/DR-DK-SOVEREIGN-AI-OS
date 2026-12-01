@@ -1215,3 +1215,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Next phase:** Durable Task State schema + validator, only after owner review/merge of this design PR.
 - **GitLab / Blogger / Telegram:** NOT TESTED / NOT EXECUTED by scope.
 - **Status:** DESIGN BASELINE PREPARED FOR OWNER REVIEW; no merge or release.
+
+
+## 2026-12-01T20:31:00+01:00 — KING's Trigger System Phase 1: Durable Task State
+
+- **Owner:** DIAMOND RAJA remains human system owner and final authority; DIAMOND KING is execution agent.
+- **Trigger:** Owner supplied PR #81 review/merge link; live GitHub check confirmed PR #81 merged.
+- **Merge evidence:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/81 — merge commit `c32010fe05475be8f47a4eeef1640b5d2a5deaa4`.
+- **Phase 1 branch:** `feature/kings-trigger-durable-state-v1-20261201`, created from main at the verified PR #81 merge commit.
+- **Implementation:** Added versioned Draft 2020-12 task schema, sample durable task record, Python standard-library validator, lifecycle transition rules, unit tests, implementation/migration documentation and PR validation workflow.
+- **Governance:** OS-AI repository scope only; safe relative paths; idempotency key; feature branch/head/PR evidence; owner approval gates; append-only checkpoint; no secret-bearing unknown fields; completed/cancelled terminal states.
+- **No runtime claims:** This is task-state contract/validation only. No Agent Bridge, background worker, scheduler, UI, Racing update, GitLab, Blogger, Telegram or production deployment.
+- **Status:** Implementation prepared on feature branch; tests and GitHub read-back must be verified before PR handoff. Owner merge remains required.
