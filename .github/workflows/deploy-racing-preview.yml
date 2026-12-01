@@ -1,0 +1,56 @@
+name: Deploy TRTT Racing Static Preview
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_deploy:
+        description: "Confirm that you want to publish the static Racing preview to the OS-AI Pages site"
+        required: true
+        type: choice
+        options:
+          - "I approve the Racing preview deployment"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  deploy-racing-preview:
+    if: inputs.confirm_deploy == 'I approve the Racing preview deployment'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}racing/
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout approved main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Stage OS-AI dashboard and Racing client only
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/racing
+          cp index.html app.jsx _site/
+          cp products/trtt-world-racing/index.html \
+             products/trtt-world-racing/app.js \
+             products/trtt-world-racing/styles.css \
+             products/trtt-world-racing/cloud.js \
+             products/trtt-world-racing/cloud.css \
+             products/trtt-world-racing/pwa.js \
+             products/trtt-world-racing/sw.js \
+             products/trtt-world-racing/manifest.webmanifest \
+             products/trtt-world-racing/offline.html \
+             products/trtt-world-racing/icon.svg \
+             _site/racing/
+          touch _site/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy Racing preview
+        id: deployment
+        uses: actions/deploy-pages@v4
