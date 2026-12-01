@@ -1258,3 +1258,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Scope:** Durable task-state schema, example, validator, tests, documentation and CI only. No UI, Agent Bridge, background wake-up, Racing, GitLab, Blogger, Telegram or deployment.
 - **Verification:** PR #84 merge verified. Rebased Phase 1 CI pending.
 - **Marker:** `kings-trigger-pr84-merged-phase1-reconcile-20261201`
+
+
+## 2026-12-01 — KING's Trigger Phase 1 owner merge verified
+
+- **Owner trigger:** Owner confirmed PR #85 merge.
+- **Verified PR:** [PR #85](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/85) MERGED at 2026-12-01T20:27:12Z.
+- **Merge commit:** `46e7bd74fd520ed26e1075d00bc81b9b30ad3ab2`.
+- **Main read-back:** Durable task-state schema, example, validator, tests, documentation, governance workflow, README and both canonical memory files were fetched from the default branch. The memory reconciliation marker is present.
+- **CI evidence:** PR head `24009602932832e2061afb21fef2d7b9d3bca5bb` had successful Governance Contract Validation run `46736675009` (including 12 task-state tests), Sovereign Command Router `46736674965`, Core-03 `46736674557`, Engine Foundation `46736675036`, and Local Brain Starter CI `46736674883`. External metadata probe jobs were intentionally skipped; manual dispatch remains NOT TESTED.
+- **Phase 1:** Durable task-state schema, sample, validator, tests and docs are merged. Runtime persistence, trigger UI, GitHub queue integration and Agent Bridge are not yet implemented.
+- **Next:** Proceed to Phase 2 trigger UI only after inspecting the existing dashboard and current design; preserve existing OS architecture. No Racing work until the trigger foundation is operationally verified and the owner separately authorizes Racing.
+- **Safety:** No GitLab backup, Blogger, Telegram, production deployment, secrets, or Racing work.
+- **Marker:** `kings-trigger-phase1-owner-merge-verified-20261201`
