@@ -861,3 +861,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Verification: Automated tests NOT TESTED. GitHub PR metadata reported mergeable=false at creation for both PR #6 and profile PR #16; re-check checks/mergeability before owner review.
 - Safety: No Blogger draft created, no live publication, no GitLab backup, no Telegram message, no secrets accessed, no default-branch write or merge.
 - Markers: rise-from-ashes-canonical-identity-20261201; profile-rise-from-ashes-link-20261201
+
+## 2026-12-01 — TRTT Voyage Free Tools portfolio catalogue
+
+- Trigger: Owner requested the next repository in the 50-repository portfolio sequence and asked that remaining repositories be tracked, with substantive DR-DK OS-AI work reserved for the end.
+- Portfolio baseline: GitHub search for `user:TRTT-VOYAGE fork:false` returned 50 repositories. Three earlier repository tasks are recorded as completed in this sequence; this repository is task 4 of 50, leaving 46 after this task. Recount before final OS-AI phase.
+- Repository: TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS (public; owner ID 112194363; default branch main; admin/push permission verified; no open PRs at inspection).
+- Inspection: Reviewed README.md, index.html, .github/TRTT-SOVEREIGN-CORE.md, and the repository tree. Confirmed 29 standalone HTML tool pages plus index.html. The README described only Smart Invoice & Quote Studio and included deployment links that were not independently verified.
+- Change: Reframed README as a 29-tool browser-based collection and added TOOLS-CATALOG.md with direct links to all 29 standalone pages. Added cautious guidance not to assume uniform privacy/security behavior or treat tools as professional advice. No application logic or deployment configuration changed.
+- Branch / PR: feature/free-tools-portfolio-catalog-20261201; https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS/pull/4 (OPEN, unmerged).
+- Latest known commit: 20f517ad9e6a3afe16c5b19fe732c96f59fcc5bd. Two files changed; documentation-only.
+- Verification: Read back README.md and TOOLS-CATALOG.md from the feature branch. Confirmed exactly 29 HTML tool links and that every standalone page in the repository tree is represented. Automated tests NOT TESTED. PR metadata returned mergeable=false at creation; re-check before review/merge.
+- Profile: Added the exact canonical repository link to the existing public profile feature branch and existing https://github.com/TRTT-VOYAGE/abu-taher/pull/16; no duplicate profile PR and no main-branch write.
+- Safety: No secrets accessed, no default-branch write, no merge, no GitLab backup, no Blogger publication, and no Telegram publication.
+- Marker: profile-free-tools-link-20261201
