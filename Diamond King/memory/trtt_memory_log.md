@@ -983,3 +983,6 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 
 - **Final palette refinement:** replaced remaining non-palette text/accent colors in Cosmic Quest with approved TRTT palette tokens. Latest game commit: 050d6d83dcf38ff77f2a1353b7f54014df75e0dd.
+
+
+- **Gameplay wording clarification:** the Family Game Hall now states that the player chooses either Taifa or Tasrif as the single active explorer; it does not claim simultaneous two-player co-op. Latest hall commit: 26d794bdd635efad29ae534b8493a428e6273cdd.
