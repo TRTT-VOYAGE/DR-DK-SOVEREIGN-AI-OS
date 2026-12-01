@@ -57,3 +57,7 @@ python -m unittest tests.test_governance_contracts -v
 ```
 
 This is a contract and validation layer only. It does not change the existing router's read-only/dry-run behavior, grant repository permissions, access secrets, or run autonomous jobs.
+
+## Repository enforcement note
+
+At the Trigger 3 audit, the GitHub branch endpoint reported `main` as `protected: false` with required status checks disabled. The feature-branch/PR rule in this contract is therefore a governed operating requirement, not a GitHub-enforced branch protection rule at this time. This trigger does not change repository settings; owner review is required for any protection-setting change.

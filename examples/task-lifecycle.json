@@ -12,7 +12,7 @@
   "read_scope": ["schemas/", "contracts/", "tests/", ".github/workflows/"],
   "write_scope": ["schemas/governance-policy.schema.json", "schemas/task-lifecycle.schema.json", "schemas/approval-gate.schema.json", "schemas/audit-event.schema.json", "scripts/validate_governance_contracts.py", "tests/test_governance_contracts.py"],
   "branch": "feature/trigger-3-governance-core-contracts-20261201",
-  "pull_request_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/0",
+  "pull_request_url": null,
   "approval_required": false,
   "approval_status": "not_required",
   "acceptance_criteria": ["Governance and core contract schemas are strict and versioned", "Unsafe actions require explicit owner approval", "Lifecycle transitions reject invalid moves", "Standard-library validation tests pass", "Files are read back and a PR remains open"],
