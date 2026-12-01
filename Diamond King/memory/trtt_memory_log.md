@@ -875,3 +875,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Profile: Added the exact canonical repository link to the existing public profile feature branch and existing https://github.com/TRTT-VOYAGE/abu-taher/pull/16; no duplicate profile PR and no main-branch write.
 - Safety: No secrets accessed, no default-branch write, no merge, no GitLab backup, no Blogger publication, and no Telegram publication.
 - Marker: profile-free-tools-link-20261201
+
+
+## 2026-12-01 — Continue portfolio work without waiting for manual Topics
+
+- Trigger: Owner clarified that adding repository Topics takes only 2–3 minutes and should not block the agent's next repository task.
+- Decision: When the owner requests the next repository, continue immediately with one repository and one scoped task. Do not wait for manual Topics updates.
+- Per-repository workflow: verify ownership, default branch, permissions, existing PRs and files; create/use a feature branch; make a scoped improvement; read back and verify; create a PR; update the existing profile PR and append-only memory evidence where appropriate.
+- Portfolio count: baseline 50 non-fork repositories; 4 portfolio tasks recorded as completed; 46 remaining at this checkpoint. Recount live before the final OS-AI phase. DR-DK OS-AI core engineering remains reserved for the final phase.
+- Approval: no merge, production deployment, Blogger live publication, or Telegram publication without owner approval. Topics remain a separate optional owner task and never block the next repository.
+- Marker: portfolio-next-without-topics-wait-20261201
