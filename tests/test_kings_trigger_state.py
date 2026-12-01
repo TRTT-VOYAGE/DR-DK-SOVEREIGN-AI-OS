@@ -48,6 +48,7 @@ class KingsTriggerStateTests(unittest.TestCase):
 
     def test_high_risk_requires_owner_approval(self):
         record = dict(self.record, risk_tier="high", approval_required=False, approval_status="not_required")
+        errors = validate_record(record)
         self.assertTrue(any("high-risk" in error for error in errors))
 
     def test_approved_state_requires_evidence(self):
