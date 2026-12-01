@@ -1051,3 +1051,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repository boundary:** OS-AI remains the factory/control plane; the dedicated Racing repository remains the canonical product repository after promotion. This is a staged build-and-promote workflow, not a permanent monorepo migration.
 - **Current status:** Workflow decision recorded for owner review. No Racing source code has been changed in this trigger. SaaS backend/auth/cloud-data requirements and implementation are NOT TESTED; GitLab backup, Blogger draft, Telegram publication and production deployment are NOT TESTED.
 - **Next:** Owner review/merge of this memory PR; then proceed with the OS-AI-first Racing build, preserving the unrelated-project pause and merge-only/no-revert policy.
+
+
+## 2026-12-01 — Racing OS-AI workspace CI and read-back verification
+- **Related build PR:** [OS-AI PR #68](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/68), title “Build TRTT World Racing SaaS foundation inside OS-AI”. At verification time it is OPEN, unmerged, mergeable=true; head `6315338d2bc8f9bbd3dac105bdefff5e1cc26430`; 23 changed files, 1,058 additions.
+- **CI:** GitHub Actions run `46679413286`, workflow “TRTT Racing OS-AI Workspace CI”, completed SUCCESS. Job “Node syntax and API tests” completed SUCCESS. JavaScript syntax check passed; API and browser/PWA/cloud integration tests: 16 passed, 0 failed.
+- **Read-back:** Product HTML, game JS, cloud JS/CSS, API server, local Node server, Postgres schema, API tests, smoke tests, README, CI workflow and both canonical memory files were fetched from the feature branch and confirmed non-empty. Approved palette values were checked in UI/game styles and found within the approved palette.
+- **Additional OS-AI workflow:** Existing “Local Brain Starter CI” also completed SUCCESS; no unrelated project source was edited.
+- **Limitations:** Automated source/API tests do not establish browser runtime, Android install, database provisioning/integration, email verification, password reset, token revocation, anti-cheat, shared rate limiting, legal/privacy operations, load/penetration/accessibility QA or production readiness. These remain NOT TESTED.
+- **Boundary:** PR #68 remains owner-review/merge only. No Racing repository promotion, deployment, merge, revert, GitLab backup, Blogger draft or Telegram send occurred.
+- **Next:** Owner reviews/merges PR #68. Continue building remaining production-grade SaaS capabilities inside OS-AI before creating the single cohesive promotion PR to `TRTT-VOYAGE/TRTT-WORLD-RACING`.
