@@ -1311,3 +1311,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Important boundary:** The static UI only prepares copyable inputs. KING manually dispatches the GitHub Actions workflow. This persists task state but does not wake ChatGPT, invoke an AI runtime, or implement Agent Bridge.
 - **Verification at implementation time:** Feature branch created from main; automated Node contract tests and CI pending; manual workflow dispatch, duplicate-queue test, checkpoint retry test, and Android/desktop UI acceptance NOT TESTED until actual workflow/device runs.
 - **Marker:** `kings-trigger-github-queue-phase3-20261201`.
+
+
+### Phase 3 CI verification addendum — 2026-12-01
+
+- PR #88 initial Governance Contract Validation run `46742588465`: Phase 1 schema/validator/tests and Phase 2 UI tests passed; the new queue suite reported 4/6 PASS and 2 assertion failures because the helpers return `null` for no match while the tests expected `undefined`.
+- Fix-forward commit `3c42f594e21a933fdf5ade51b33dc3052e1d5550` updates both negative-case expectations to `null`; no history was reverted or erased.
+- Sovereign Command Router, Engine Foundation Metadata Pilot, Core-03 Metadata Pilot and Local Brain Starter CI succeeded on the initial PR head. Governance Contract Validation failed only at the two new queue assertions.
+- Latest branch compare: 15 commits ahead of `main`, 0 behind. A new workflow run for the fixed head was not returned by the available GitHub run lookup; post-fix CI therefore remains NOT VERIFIED.
+- Manual GitHub workflow dispatch, duplicate queue retry, checkpoint retry and Android/desktop acceptance remain NOT TESTED. PR #88 remains OPEN/unmerged; owner merge is not requested until the fixed head has passing checks.
+- **Marker:** `kings-trigger-github-queue-ci-fix-20261201`.
