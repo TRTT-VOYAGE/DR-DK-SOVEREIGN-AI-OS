@@ -6,7 +6,7 @@ function render(){
  $("task-id").textContent=currentTask?.task_id||"—";
  $("task-status").textContent=currentTask?.status||"No task";
  $("checkpoint-count").textContent=String(currentTask?.completed_steps.length||0);
- $("output").textContent=currentTask?JSON.stringify(currentTask,null,2)+(nextPrompt?"\\n\\n--- NEXT STEP ---\\n"+nextPrompt:""):"No task record yet.";
+ $("output").textContent=currentTask?JSON.stringify(currentTask,null,2)+(nextPrompt?"\n\n--- NEXT STEP ---\n"+nextPrompt:""):"No task record yet.";
  $("save-checkpoint").disabled=!currentTask;
  $("next-trigger").disabled=!currentTask||currentTask.completed_steps.length===0;
  $("copy-brief").disabled=!currentTask;
@@ -35,7 +35,7 @@ $("save-checkpoint").addEventListener("click",()=>{
  }catch(error){setStatus(error.message);}
 });
 $("next-trigger").addEventListener("click",()=>{
- try{nextPrompt=createNextStepPrompt(currentTask);$("output").textContent=JSON.stringify(currentTask,null,2)+"\n\n--- NEXT STEP ---\n"+nextPrompt;
+ try{nextPrompt=createNextStepPrompt(currentTask);
   setStatus("NEXT STEP prompt created and linked to "+currentTask.task_id+".");render();
  }catch(error){setStatus(error.message);}
 });
