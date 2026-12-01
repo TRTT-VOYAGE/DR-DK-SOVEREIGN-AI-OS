@@ -4,7 +4,7 @@ import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHandler, makePostgrestRepository } from "./api/server.mjs";
 
-const root = fileURLToPath(new URL(".", import.meta.url));
+const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const port = Number(process.env.PORT || 4173);
 const repository = makePostgrestRepository({
   url: process.env.DATABASE_REST_URL,
@@ -20,7 +20,11 @@ createServer(async (req, res) => {
       const chunks = [];
       for await (const chunk of req) chunks.push(chunk);
       const body = chunks.length ? Buffer.concat(chunks) : undefined;
-      const request = new Request(url, { method: req.method, headers: req.headers, body: ["GET","HEAD"].includes(req.method) ? undefined : body });
+      const headers = new Headers();
+      for (const name of ["authorization", "content-type", "x-forwarded-for", "accept"]) {
+        if (req.headers[name]) headers.set(name, req.headers[name]);
+      }
+      const request = new Request(url, { method: req.method || "GET", headers, body: ["GET","HEAD"].includes(req.method) ? undefined : body });
       const response = await api(request);
       res.writeHead(response.status, Object.fromEntries(response.headers));
       res.end(Buffer.from(await response.arrayBuffer()));
@@ -36,6 +40,6 @@ createServer(async (req, res) => {
     res.writeHead(404, { "content-type":"text/plain; charset=utf-8" });
     res.end("Not found");
   }
-}).listen(port, "127.0.0.1", () => {
+}).listen(port, process.env.HOST || "127.0.0.1", () => {
   process.stdout.write("TRTT World Racing listening on http://127.0.0.1:" + port + "\n");
 });
