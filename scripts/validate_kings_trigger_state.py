@@ -143,9 +143,6 @@ def validate_schema_shape() -> list[str]:
         errors.append("schema must be a closed top-level object")
     if not set(schema.get("required", [])).issubset(schema.get("properties", {})):
         errors.append("schema required fields must exist in properties")
-    if not PROTECTED.issubset(set(schema.get("allOf", [{}])[0].get("then", {}).get("properties", {}).get("approval_required", {}).get("const") == True and PROTECTED or set())):
-        # The executable validator below is authoritative for this invariant.
-        pass
     return errors
 
 
