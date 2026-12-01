@@ -1298,3 +1298,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **NOT TESTED:** Manual mobile/desktop browser acceptance; no browser/device session was run.
 - **Boundary:** UI remains local-only; Phase 3 GitHub queue persistence and Agent Bridge remain unimplemented.
 - **Marker:** `kings-trigger-counting-ui-ci-verification-20261201`
+
+
+### 2026-12-01 — KING's Trigger Phase 3 GitHub Queue and Durable Task State Integration
+
+- **Owner authorization:** DIAMOND RAJA explicitly authorized Phase 3 — GitHub Queue and Durable Task State Integration.
+- **Repository / branch:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` / `feature/kings-trigger-github-queue-v1-20261201`.
+- **Inspected baseline:** Phase 1 JSON Schema/validator and Phase 2 Counting Console; existing `.github/workflows/trtt-sovereign-trigger.yml` only created generic issue records and did not connect the console task ID to durable state.
+- **Implementation:** Added Phase 3 workflow commands `QUEUE_TASK`, `APPEND_CHECKPOINT`, and `VERIFY_TASK`; added pure Node queue helpers and tests; wired the Counting Console copy output to explicit `QUEUE_TASK` fields; updated governance CI, docs and root README.
+- **Durability model:** One GitHub issue stores the complete Phase 1-compatible JSON task snapshot. `QUEUE_TASK` scans existing repository issues for the task idempotency key and returns the existing issue rather than creating a duplicate. Checkpoints are append-only issue comments with deterministic event IDs; identical retries are ignored. `VERIFY_TASK` checks issue/task identity and counts checkpoint comments.
+- **Security and authority:** Workflow is scoped to `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; only GitHub's built-in `GITHUB_TOKEN` with declared `issues: write` permission is used. No personal token or secret values are requested or stored. Feature-branch-only source changes; owner retains PR merge authority. No deployment, publishing, Racing, GitLab, Blogger or Telegram work.
+- **Important boundary:** The static UI only prepares copyable inputs. KING manually dispatches the GitHub Actions workflow. This persists task state but does not wake ChatGPT, invoke an AI runtime, or implement Agent Bridge.
+- **Verification at implementation time:** Feature branch created from main; automated Node contract tests and CI pending; manual workflow dispatch, duplicate-queue test, checkpoint retry test, and Android/desktop UI acceptance NOT TESTED until actual workflow/device runs.
+- **Marker:** `kings-trigger-github-queue-phase3-20261201`.
