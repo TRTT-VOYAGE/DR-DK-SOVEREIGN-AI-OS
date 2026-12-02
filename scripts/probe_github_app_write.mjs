@@ -3,7 +3,7 @@ const OWNER = "TRTT-VOYAGE";
 const REPO = "DR-DK-SOVEREIGN-AI-OS";
 const token = process.env.TRTT_GITHUB_APP_INSTALLATION_TOKEN;
 const runId = process.env.GITHUB_RUN_ID;
-if (!token || !/^\\d+$/.test(runId || "")) throw new Error("Missing scoped installation token or workflow run ID");
+if (!token || !/^[0-9]+$/.test(runId || "")) throw new Error("Missing scoped installation token or workflow run ID");
 if (process.env.CONFIRM_WRITE_PROBE !== "RUN_WRITE_PROBE") throw new Error("Explicit RUN_WRITE_PROBE confirmation is required");
 
 async function api(path, options = {}) {
