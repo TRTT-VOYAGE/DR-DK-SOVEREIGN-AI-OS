@@ -2374,3 +2374,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Main read-back verifies issue-comment trigger, owner gate, dispatch output gate, ingress URL fallback and issue #210 task envelope.
 - Live issue-comment workflow execution, authenticated ingress/D1 persistence, Agent Executor terminal callback and automatic ChatGPT wake-up remain NOT VERIFIED. This trigger starts deterministic bounded tasks only; it does not generate an LLM plan or wake ChatGPT.
 - No Cloudflare deployment, DNS, production mutation, GitLab, Blogger, Telegram or Racing action.
+
+
+## 2026-12-02 — KING Trigger CI failure root-cause and repair
+- Owner requested KING Trigger operational within ten minutes; owner command was posted to staging issue #210 as `/king-trigger START` (comment id 7356580657, actor TRTT-VOYAGE).
+- Governance Contract Validation run #196 (`46953603876`) exposed a JavaScript syntax error in `tests/test_kings_trigger_worker.mjs` line 54: malformed brace/semicolon nesting in the mocked D1 binding. The worker test suite stopped before owner-comment contract tests could run.
+- Repair branch `feature/kings-trigger-worker-test-syntax-fix-20261202` corrects only the test mock's object nesting. No production Worker code, Cloudflare resources, D1 data, secrets, DNS or publishing changed.
+- This CI failure is a real blocker; issue #210 remains queued and no live event/D1/Agent Executor completion is claimed. After repair, rerun governance CI and then re-evaluate issue-comment workflow execution.
