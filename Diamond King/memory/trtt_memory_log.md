@@ -2525,3 +2525,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Checks: CodeQL success; Netlify deploy-preview statuses failed; repo build, validation and regression jobs failed; backup-prep, auto-validation, safe-check and CodeQL analyses succeeded. Branch-protection endpoint returned 403 Resource not accessible by integration, so required-check rules could not be verified.
 - Merge not attempted because required checks/protection are not verified and failures remain. No direct main push. User's new priority is GitHub/SaaS workflow operation, not news writing.
 - Status: merge BLOCKED pending failing checks and branch-protection visibility; Blogger workflow not run; no Blogger draft verified.
+
+## 2026-12-02 — Owner instruction: merge PR #163
+
+- **Trigger:** Owner explicitly instructed the agent to merge the existing PR after prior requests to stop discussing and execute.
+- **Repository:** TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT
+- **Pull request:** #163 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/163
+- **Head SHA:** dfa9bb416afc0c616eee36129e56fa474b037570
+- **Action:** GitHub merge API accepted squash merge; expected head SHA supplied.
+- **Result:** MERGED = true; merge commit 7616d216a0098d6d7a7b62395f686b66c5df9ad0.
+- **Checks at execution:** 19 check runs existed; CodeQL passed, Netlify deploy preview failed, and overall mergeable_state was unstable. Branch-protection read returned 403. GitHub nevertheless accepted the explicit merge request; no protection bypass was performed by the agent.
+- **Next:** Verify PR state and merge commit on GitHub; inspect any push-triggered Blogger draft workflow run. Do not claim Blogger draft created until Post ID and DRAFT status are read back.
+- **Status:** GitHub PR merge PASS; Blogger draft NOT VERIFIED; GitLab NOT TESTED; Telegram BLOCKED.
