@@ -2250,3 +2250,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Cloudflare's current Workers authorization docs state that creating a new Worker with `wrangler deploy` requires Admin at the Workers product scope; per-Worker access cannot authorize creation of a not-yet-existing Worker. API tokens use their own selected Workers roles/scopes. Sources: https://developers.cloudflare.com/workers/authorization/workers/ and https://developers.cloudflare.com/workers/authorization/.
 - Since run #14 repeats the same denial, do not blindly retry. Next diagnostic: verify that the exact API token stored as the effective `CLOUDFLARE_API_TOKEN` (including any `cloudflare-production` Environment secret override) is the token whose Workers product-level Admin policy is active, and that policy scope covers the exact Cloudflare account. Do not share token values.
 - No code changes to deployment workflow, no Cloudflare deployment, no production DNS, GitLab, Blogger, Telegram, or Racing work performed in this checkpoint.
+
+
+## 2026-12-02 — Owner reports Cloudflare token policy updated
+- Trigger: owner replied `Done` after being directed to Cloudflare API Tokens and GitHub Actions secret settings to verify/update the effective `CLOUDFLARE_API_TOKEN` policy.
+- Record only the owner's completion report; it is not independent proof of token identity, Workers product-scope Admin permission, account scope, or the effective GitHub Environment secret.
+- No token value requested, read, logged, or changed by the agent. No Cloudflare API call or deployment run was performed by the agent.
+- Next verification: owner must manually run the GitHub Actions workflow in `mode=deploy` with confirmation `DEPLOY_KING_AGENT_EXECUTOR`; inspect the resulting run. Deployment remains NOT VERIFIED until all three Workers deploy and readiness/staging checks succeed.
