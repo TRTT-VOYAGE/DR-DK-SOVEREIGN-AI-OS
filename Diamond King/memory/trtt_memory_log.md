@@ -1961,3 +1961,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Boundaries:** No Cloudflare deployment, secret configuration, D1 production write, DNS, GitHub App permission change, GitHub write adapter, GitLab, Blogger, Telegram or Racing action. No automatic ChatGPT wake-up verified.
 - **Remaining blockers:** Private runtime Worker does not yet exist/has not been verified; callback URL and secret are not configured; no callback timeout/reconciliation worker; GitHub App currently Issues/Metadata read-only and no branch/commit/PR write adapter; no end-to-end execution.
 - **Status:** Code change and tests pending CI. Live Trigger System remains BLOCKED pending runtime implementation, scoped GitHub write adapter, secret/service configuration, owner-approved deployment and end-to-end verification.
+
+
+## 2026-12-02 — PR #163 runtime lifecycle correction merge verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/163 — GitHub confirms merged.
+- **Merge commit:** `3fb3e6e6fcc6324ff98de80affcf9ccce305403a`; PR head `5c0e6c0f7de06f07f8196c96e2f45d29e021855e`.
+- **CI:** Governance Contract Validation run `46897810723` SUCCESS; all 17 job steps completed successfully, including Agent Bridge tests, D1 event-store tests, Worker ingress tests and Worker syntax check. Local Brain Starter CI run `46897810412` SUCCESS. Sovereign Command Router run `46897810233` SUCCESS.
+- **Main read-back:** GitHub default-branch fetch confirms the Worker ingress no longer calls D1 complete after HTTP 202; it responds `execution_status: pending`, passes the attempt number to runtime, and exposes authenticated complete/fail callback handling. D1 adapter exposes exact attempt lookup and scopes completion/failure to the attempt number. Updated Worker/D1 tests and Phase 4 docs are present on main.
+- **Memory read-back before this record:** Both canonical files contained the lifecycle v2 implementation note but did not yet contain PR #163 merge/CI evidence. This append-only entry and matching HTML marker add that evidence.
+- **Runtime secret boundary:** `KING_RUNTIME_CALLBACK_SECRET` is a required runtime secret for callback use, but it has NOT been configured. No secret values were committed or handled.
+- **Remaining blockers:** No private runtime Worker or callback URL configured; no callback timeout/reconciliation worker; GitHub App still Issues/Metadata read-only and no branch/commit/PR write adapter; no Cloudflare deployment, live D1 test, callback network test or end-to-end execution. Automatic ChatGPT wake-up remains NOT VERIFIED.
+- **Other stages:** GitLab backup, Blogger, Telegram and Racing remain paused/not executed.
+- **Status:** PR #163 merge and main read-back PASS; Governance/Local Brain/Router CI PASS; live Trigger System activation BLOCKED pending separately approved infrastructure/runtime work.
