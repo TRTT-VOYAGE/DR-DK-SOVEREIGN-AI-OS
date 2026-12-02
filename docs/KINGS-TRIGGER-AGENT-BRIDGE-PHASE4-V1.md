@@ -3,7 +3,7 @@
 **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS  
 **Phase:** 4 — Agent Bridge proof  
 **Implementation scope:** authenticated HTTP event ingress, strict task/event policy validation, idempotent adapter handoff contract and automated tests  
-**Runtime status:** reference receiver only; no production endpoint, GitHub Issue adapter, durable event store or ChatGPT/model runtime is configured.
+**Code status:** authenticated receiver, allowlisted read-only GitHub REST client, GitHub Issue task-store adapter, single-host persistent file event store and composition root are implemented and covered by automated tests. The GitHub App staging workflow successfully minted a short-lived Issues-read-only installation token and completed one authenticated GET for Issue #116 in Run #8. **Runtime status:** no production HTTPS endpoint, host-managed persistent volume, or approved model/agent runtime is configured; automatic ChatGPT wake-up remains NOT VERIFIED.
 
 ## What this phase adds
 
@@ -47,17 +47,17 @@ python -m unittest tests.test_kings_trigger_state -v
 
 ## Deployment gate — NOT READY
 
-Before exposing this receiver:
-1. Deploy behind HTTPS with request-size limits and network controls.
-2. Provision a random HMAC secret through the host's secret manager; never put it in GitHub files or workflow logs.
-3. Implement and review a durable event store with atomic unique event-ID claims.
-4. Implement a GitHub task-store adapter that reads the exact issue and validates the embedded Phase 1 record.
-5. Connect an approved model/agent runtime; no ChatGPT wake-up endpoint is assumed.
-6. Implement a least-privilege GitHub App/token adapter scoped to this repository and feature-branch operations.
-7. Add bounded timeouts, retry policy, rate-limit handling, audit events, health checks and operational monitoring.
-8. Run an end-to-end staging test from a real queue event through a test runtime to a verified feature-branch PR. Keep merge and production release owner-controlled.
+The following code-level components are implemented and tested: HMAC-authenticated HTTP ingress, strict event validation, allowlisted GitHub Issue retrieval, task-policy validation, append-only single-host event journal with atomic locking, and a composition root that requires all adapters to be injected. The staging GitHub App authentication has also been proven by the successful Run #8.
 
-**Exit status:** Phase 4 proof code is staged for review. Production bridge, automatic ChatGPT wake-up, durable replay protection across restarts, live GitHub execution and end-to-end PR creation remain NOT VERIFIED.
+Before a real bridge can be operated:
+1. Select and provision an approved HTTPS host with request-size limits, network controls and a persistent single-host volume (or replace the file journal with a transactional shared database before using multiple hosts).
+2. Provision a random bridge HMAC secret through that host's secret manager; never put it in GitHub files, workflow inputs or logs.
+3. Provision a narrowly scoped GitHub App installation credential for the bridge host. The current Actions probe token is short-lived and scoped Issues: read only; it cannot perform branch writes or create PRs.
+4. Implement or approve the actual agent runtime adapter. No ChatGPT wake-up API or runtime endpoint is currently configured, and the staging probe does not invoke a model.
+5. Add bounded timeouts, retry policy, rate-limit handling, audit events, health checks and operational monitoring at the host/runtime boundary.
+6. Run an end-to-end staging test from a real queued task event through the host, task validation, runtime, feature-branch changes, tests, read-back and PR creation. Keep merge and production release owner-controlled.
+
+**Exit status:** code-level staging components and GitHub App read-only authentication are PASS. Production HTTPS hosting, production secrets, persistent host storage, live bridge-to-runtime handoff, GitHub write adapter, end-to-end PR creation and automatic ChatGPT wake-up remain NOT VERIFIED.
 
 
 ## CI evidence — 2026-12-02
@@ -111,7 +111,7 @@ The successful CI validates the reference receiver and tests only. It does not p
 - Host code must inject: (1) a bridge HMAC secret of at least 32 characters, (2) a persistent journal file path, (3) a GitHub client exposing only the allowlisted issue lookup operation, and (4) an approved runtime adapter.
 - The module refuses to start when any dependency is missing. It does not read secrets from files, environment variables, or GitHub Actions and does not create credentials.
 - Integration test exercises a signed HTTP event through task lookup, policy validation, durable claim, mock runtime handoff, completion, and duplicate delivery suppression. The test uses a temporary filesystem journal and mocked GitHub/runtime adapters.
-- This is a staging composition proof only. No live GitHub API adapter, secret manager, production persistent volume, model runtime or public HTTPS endpoint is configured. A real runtime must independently enforce scoped feature-branch operations and owner approval gates.
+- This is a code-level staging composition proof only. The read-only GitHub REST adapter and authenticated Actions probe are implemented; Run #8 proves one real read-only GET. No production secret manager, persistent host volume, model runtime or public HTTPS endpoint is configured. A real runtime must independently enforce scoped feature-branch operations and owner approval gates.
 
 
 ## Read-only GitHub REST task adapter — staging integration
@@ -122,7 +122,7 @@ The successful CI validates the reference receiver and tests only. It does not p
 - `createGitHubBackedAgentBridgeServer` composes this REST client with the existing Issue task-store, durable event journal and injected runtime.
 - Tests use a mocked fetch transport. They verify the exact URL, GET-only behavior, token header, repository boundary, invalid token/issue rejection and API 404/403 handling.
 
-**Not live-verified:** no actual GitHub App, installation token, live API call, host secret manager, persistent production volume, HTTPS ingress or agent runtime has been configured. The adapter is ready for controlled staging configuration, not public deployment.
+**Live verification boundary:** GitHub App installation-token minting and one authenticated Issues-read-only API GET were proven by staging workflow Run #8. This does not verify a deployed bridge host, production secret manager, persistent production volume, HTTPS ingress, GitHub write permissions or an agent runtime. The adapter remains a controlled staging component, not a public deployment.
 
 
 ## Authenticated staging read probe
@@ -140,7 +140,7 @@ node scripts/probe_github_staging.mjs
 
 The probe performs exactly one GET against the allowlisted Issue endpoint. It never writes to GitHub, prints the token, accepts a repository/URL override, or invokes the model runtime. Its PASS output proves only that the supplied token can read the specified open Issue. Keep the token in the staging host's secret manager; do not add it to GitHub files, workflow logs, screenshots or chat.
 
-Automated tests use a mocked transport. **No live token, real authenticated API call, staging host, HTTPS ingress or runtime handoff is configured or tested by this PR.** A real staging PASS requires the owner/operator to configure the two variables in an approved staging environment and run the command there.
+Automated tests use a mocked transport. Separately, GitHub Actions Run #8 successfully minted a real short-lived GitHub App installation token and performed one authenticated GET for Issue #116. That proof is limited to read-only GitHub access: no bridge host, HTTPS ingress or runtime handoff was exercised.
 
 
 ### Run the staging probe through GitHub Actions
@@ -148,3 +148,13 @@ Automated tests use a mocked transport. **No live token, real authenticated API 
 The manual-only workflow `.github/workflows/kings-trigger-staging-read-probe.yml` runs the same probe on GitHub-hosted Ubuntu with Node.js 20. The owner must add the GitHub App PEM private-key contents as the repository Actions secret `TRTT_GITHUB_APP_PRIVATE_KEY`; never paste the key into chat, an issue, a workflow input or a repository file. The App Client ID is a non-secret identifier configured in the workflow. The pinned `actions/create-github-app-token` v3.4.0 action mints a short-lived installation token scoped to only `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` with **Issues: read-only** permission, then automatically revokes it when the job completes. No manually generated `TRTT_GITHUB_APP_INSTALLATION_TOKEN` secret or Installation ID input is needed for this workflow. The GitHub App must remain installed on this one repository with Issues read-only access.
 
 After the private-key secret is configured, open Actions → **KING Trigger — Authenticated Staging Read Probe** → Run workflow, and enter the existing open durable task Issue number (for the initial probe, `116`). The workflow performs exactly one GET and has no GitHub write permissions. The private key is never printed or stored in the repository, and the short-lived token is passed only to the probe step. If the private-key secret is absent, the workflow fails before making an API call. The workflow is manual-only; it does not run on push, pull request or merge. A successful run proves one real authenticated read-only API call for that Issue, not that the Agent Bridge model runtime or automatic ChatGPT wake-up is operational.
+
+
+## Authenticated staging read probe — Run #8 PASS (2026-12-02)
+
+- Workflow: [KING Trigger — Authenticated Staging Read Probe, Run #8](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46877435745).
+- Job: `authenticated-read-probe` completed with conclusion `success`; all ten job steps succeeded.
+- The workflow validated that `TRTT_GITHUB_APP_PRIVATE_KEY` was configured, minted a short-lived GitHub App installation token scoped to this repository and Issues: read, and completed the read-only GET probe for Issue #116.
+- This confirms PEM import, token minting and authenticated read access. It does **not** prove issue write access, GitHub branch/PR write access, a deployed Agent Bridge, a production persistent volume, a model runtime, or automatic ChatGPT wake-up.
+- Issue #116's earlier BLOCKED wording about secret setup and dispatch is now stale relative to Run #8; the live bridge/runtime gate remains open and must not be reported as operational.
+- No secret values were received, printed, committed or logged. No GitLab backup, Blogger, Telegram, production deployment or Racing work was performed.
