@@ -1780,3 +1780,20 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Issue #116 was read back after update: remains OPEN; its body now correctly requires only the repository Actions secret `TRTT_GITHUB_APP_PRIVATE_KEY` containing the PEM private-key contents.
 - No GitHub Actions secret can be configured through the available GitHub connector. No PEM/token value was received or stored. Workflow dispatch and live authenticated Issue #116 GET remain NOT TESTED.
 - Next and only owner action: add `TRTT_GITHUB_APP_PRIVATE_KEY` under repository Settings → Secrets and variables → Actions. Then the manual workflow can mint a scoped one-hour token, run exactly one read-only GET, and revoke the token. Agent Bridge runtime and automatic ChatGPT wake-up remain NOT VERIFIED.
+
+
+## 2026-12-02 — Authenticated staging probe failure: Invalid keyData
+
+- **Trigger:** Owner supplied GitHub Actions run output for `KING Trigger — Authenticated Staging Read Probe`, run #6.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Observed result:** Job `authenticated-read-probe` FAILED during `actions/create-github-app-token` before the read-only Issue GET step.
+- **Exact error:** `DOMException [DataError]: Invalid keyData`; cause: `Failed to read private key`.
+- **Diagnosis:** The workflow reached the token action with a non-empty secret, but the supplied value could not be imported as a valid GitHub App private key. This points to an invalid/wrong key value or malformed PEM formatting/newlines; the log alone cannot distinguish the cause. It is not evidence of an installation permission failure.
+- **Node warning:** Node.js 20 deprecation warning for checkout/setup-node is non-fatal and separate from the key-import failure.
+- **Security:** No private key, token, or secret value was received, exposed, or stored. Never request the key in chat or issue comments.
+- **Next owner action:** In GitHub App settings for `TRTT-KING-STAGING-BRIDGE`, generate/download a fresh private key if needed; replace repository Actions secret `TRTT_GITHUB_APP_PRIVATE_KEY` with the complete PEM private-key file contents (not Client ID, App ID, installation ID, public key, or a filename). Preserve the PEM BEGIN/END lines and line breaks. Then rerun the manual workflow for Issue #116. Do not share the secret value.
+- **Workflow/Issue GET:** NOT TESTED; token creation failed before the GET.
+- **Agent Bridge runtime / automatic ChatGPT wake-up:** NOT VERIFIED.
+- **GitLab / Blogger / Telegram / Racing:** Not executed; paused by scope.
+- **Branch / PR:** feature/kings-trigger-invalid-app-key-memory-20261202; PR pending creation and verification.
+- **Status:** BLOCKED pending owner correction of the repository secret and a successful rerun.
