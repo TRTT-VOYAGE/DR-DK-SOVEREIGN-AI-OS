@@ -166,3 +166,13 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 
 - **Manual authenticated staging probe:** [KING Trigger — Authenticated Staging Read Probe](.github/workflows/kings-trigger-staging-read-probe.yml). Requires owner-configured `TRTT_GITHUB_APP_PRIVATE_KEY` Actions secret; the workflow mints and revokes a one-repository, Issues-read-only installation token. Existing open Issue number required; manual dispatch only.
+
+
+## Owner-facing response and execution rule — 2026-12-02
+
+- Address Abu Taher only when needed; do not add unsolicited commentary, explanations, suggestions, greetings, summaries, or extra work.
+- For a clear task: inspect the actual state, identify the root problem, fix the problem within the exact authorized scope, run the available relevant checks, read back the changed files, and verify the result.
+- Do not stop at describing a fix when an authorized safe fix can be executed. Do not repeat the same point or ask the owner to restate known instructions.
+- Merge only when the owner has explicitly authorized that merge and GitHub confirms the current PR head is mergeable and all required protections/reviews/checks are satisfied. Never bypass a protection or fabricate a passing result.
+- Reply briefly with the outcome and essential evidence only. Use the exact closing phrase “Boss, problem fixed.” only when the fix is verified; otherwise state the actual blocker/status in one concise sentence.
+- This communication rule never overrides security, owner approval, repository boundaries, or truthful status reporting.
