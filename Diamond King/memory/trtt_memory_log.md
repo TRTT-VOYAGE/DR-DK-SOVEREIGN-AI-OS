@@ -2016,3 +2016,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Required runtime secret names only:** `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY`, `KING_RUNTIME_CALLBACK_SECRET`. Never request or log secret values.
 - **Not tested:** Live App write, Cloudflare Worker/service deployment, secret binding, live D1, callback network path, runtime execution, end-to-end task-to-PR, ChatGPT wake-up.
 - **Status:** GitHub PR #165/#166 merge and memory read-back PASS; production Trigger System activation BLOCKED pending App admin update and authorized Cloudflare deployment path.
+
+
+## 2026-12-02T14:19:37.459Z — Owner reports GitHub App permission update complete; verification pending
+
+- **Trigger:** Owner replied “done” after being asked to update the `TRTT-KING-STAGING-BRIDGE` GitHub App permissions and reauthorize the selected installation.
+- **Owner-reported action:** Permission update/re-authorization reported complete; exact settings are not independently visible in this connector session.
+- **Expected least-privilege scope to verify:** Contents read/write; Pull requests read/write; Issues read-only; Metadata read-only; installation limited to `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Verification attempt:** GitHub connector installation listing exposed only the ChatGPT Codex connector installation (ID `177313558`), not the target staging App. A repository-list request for target installation ID `188165628` returned HTTP 403 `Resource not accessible by integration`. No permission settings or installation repository selection could be read back.
+- **Security:** No private key, token, or secret requested, viewed, stored, or logged.
+- **Status:** Owner action reported DONE; GitHub App permission state NOT VERIFIED. Do not mint or use a write token until the actual App permission settings and selected repository are verified through an authorized read path. Next safe step: owner supplies a screenshot showing the saved App permission levels and installation repository selection (no secrets), or an authorized App-settings read capability is provided.
+- **Runtime status unchanged:** No private runtime Worker, Cloudflare deployment, runtime secret, service binding, live D1 operation, end-to-end task execution, or automatic ChatGPT wake-up verified. No GitLab, Blogger, Telegram, or Racing work performed.
