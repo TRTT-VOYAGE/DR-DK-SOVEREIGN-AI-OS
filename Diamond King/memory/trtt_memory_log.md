@@ -1512,3 +1512,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Deployment constraints: persistent filesystem volume, single host/writer; no ephemeral/serverless or multi-host deployment. A transactional shared DB adapter is needed for horizontal scale.
 - Tests use temporary local files; production volume, bridge deployment, live GitHub API credentials and model runtime remain NOT VERIFIED.
 - Branch: feature/kings-trigger-durable-event-store-v1-20261202; no merge/deployment by agent.
+
+
+### Durable event store CI verification — 2026-12-02
+- Initial Governance run 46826987876 failed: lock-owner FileHandle handling incorrectly called .then() on a resolved FileHandle; 4 tests failed for that defect. Fixed forward in commit f25d2c6489f8512d8793be6be308f93d2de641f2; no revert.
+- Final Governance Contract Validation run 46827094812: SUCCESS; Agent Bridge contract suite passed.
+- Local Brain Starter CI run 46827094820: SUCCESS.
+- Sovereign Command Router run 46827094811: SUCCESS.
+- Repository Inventory workflow run 46827086312: FAILURE; unrelated to the event-store contract suite and not investigated.
+- Durable store tests use temporary local filesystem paths; no production volume or hosted bridge configured.
+- CI tested code commit f25d2c6489f8512d8793be6be308f93d2de641f2. Later memory/doc-only commits record this evidence.
