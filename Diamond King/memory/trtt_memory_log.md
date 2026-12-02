@@ -2275,3 +2275,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Scope: record the report only. Do not infer that any Worker was deployed, that write/create permission was tested, or that the live Agent Bridge is operational.
 - Actions: append-only memory checkpoint and HTML marker on a feature branch; no code/config changes, no Cloudflare API call or deployment by the assistant.
 - Verification: GitHub file read-back pending; Cloudflare deployment remains NOT VERIFIED.
+
+
+## 2026-12-02 — Owner approved Cloudflare Worker deployment
+- Trigger: owner explicitly replied `Approved Deploy` after being shown the KING Trigger Cloudflare deployment workflow and advised to select `mode=deploy`.
+- Approval scope: owner authorizes the deployment stage for the three KING Trigger Cloudflare Workers through the repository's guarded GitHub Actions workflow.
+- Execution status: NOT STARTED by the assistant. The GitHub connector in this session does not expose workflow-dispatch capability; the owner must manually run the workflow in GitHub Actions.
+- Safety: do not claim deployment success until the Actions run completes and the three Worker health/readiness checks plus a staging event are verified. No secret values recorded.
