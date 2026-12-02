@@ -1201,3 +1201,8 @@ Owner supplied Cloudflare token policy screenshot for TRTT-KING-WORKER-DEPLOY. V
 <!-- kings-trigger-cloudflare-workers-routes-only-20261202
 Updated token policy screenshot shows Workers Routes Read/Edit only, scoped to the expected account. Workers Routes is not Workers product Admin. Official docs: new Worker creation requires product-level Workers Admin; Editor only deploys/updates existing Workers. Legacy Workers Scripts Edit maps to Editor. Current screenshot does not show product-level Admin. Do not retry until corrected on the exact GitHub Environment token. No secret accessed or Cloudflare deployment performed.
 -->
+
+
+<!-- kings-trigger-cloudflare-api-token-permission-label-correction-20261202
+Workers Admin is not a literal API token permission-group search label in the owner's UI. Current Cloudflare API token docs identify Account-level Workers Scripts Write; official Edit Cloudflare Workers template includes this Account permission. This is distinct from Zone-level Workers Routes Edit. Owner should search Workers Scripts and select Account-level Write scoped to target account, or use the official template. No secrets accessed, no deployment performed.
+-->
