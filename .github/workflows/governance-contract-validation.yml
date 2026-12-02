@@ -1,11 +1,18 @@
 name: DR-DK Governance Contract Validation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - "feature/**"
     paths:
       - "agent-bridge/**"
+      - "tests/test_kings_trigger_worker.mjs"
+      - "tests/test_kings_trigger_private_runtime.mjs"
+      - "tests/test_kings_trigger_agent_executor.mjs"
+      - "wrangler.ingress.toml"
+      - "wrangler.private-runtime.toml"
+      - "wrangler.agent-executor.toml"
       - "scripts/probe_github_staging.mjs"
       - ".github/workflows/kings-trigger-staging-read-probe.yml"
       - "tests/test_kings_trigger_agent_bridge.mjs"
