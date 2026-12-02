@@ -39,6 +39,7 @@ function harness({claimResult="claimed", durableTask=task, runtimeStatus=202}={}
   const calls={github:0, claim:0, complete:[], fail:[], runtime:0, runtimeBody:null};
   const eventStore={
     async claim(){calls.claim++;return claimResult;},
+    async getAttempt(_id,attemptNumber){return {task_id:event.task_id,attempt_number:attemptNumber,status:"claimed"};},
     async getActiveAttempt(){return {task_id:event.task_id,attempt_number:1,status:"claimed"};},
     async complete(_id,details){calls.complete.push(details);return "completed";},
     async fail(_id,reason,attemptNumber){calls.fail.push({reason,attemptNumber});return "failed";}
@@ -124,7 +125,7 @@ test("runtime handoff failure records a failed attempt",async()=>{
   const response=await handler(request(),env);
   assert.equal(response.status,502);
   assert.deepEqual(calls.fail,[{reason:"runtime_handoff_failed",attemptNumber:1}]);
-  assert.equal(calls.complete,0);
+  assert.equal(calls.complete.length,0);
 });
 
 test("rejects oversized payloads before parsing",async()=>{
@@ -165,7 +166,7 @@ test("authenticated runtime completion callback closes only the active attempt",
 test("runtime callback rejects an invalid secret",async()=>{
   const {handler,env,calls}=harness();
   const req=new Request(`https://worker.test/v1/runtime/events/${event.event_id}/complete`,{
-    method:"POST",headers:{"content-type":"application/json","authorization":"Bearer ${"b".repeat(64)}"},
+    method:"POST",headers:{"content-type":"application/json",`authorization`: `Bearer ${"b".repeat(64)}`},
     body:JSON.stringify({task_id:event.task_id,attempt_number:1,result_status:"finished"})
   });
   const response=await handler(req,env);
@@ -189,4 +190,16 @@ test("authenticated runtime failure callback records failure",async()=>{
   }),env);
   assert.equal(response.status,200);
   assert.deepEqual(calls.fail,[{reason:"runtime_execution_failed",attemptNumber:1}]);
+});
+
+test("duplicate runtime completion callback is idempotently acknowledged",async()=>{
+  const {handler,env}=harness();
+  const eventStore={
+    async getAttempt(){return {task_id:event.task_id,attempt_number:1,status:"completed"};},
+    async getActiveAttempt(){throw new Error("completed callback must not need active attempt");}
+  };
+  const duplicateHandler=createWorkerHandler({eventStoreFactory:()=>eventStore});
+  const response=await duplicateHandler(callbackRequest(),env);
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).status,"duplicate_ignored");
 });
