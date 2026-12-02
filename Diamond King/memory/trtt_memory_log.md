@@ -1735,3 +1735,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Main read-back confirms both canonical memory files have blob SHAs identical to the PR #129 head branch: log `1dedb29d56309320ae371fdd2a9228c296557e50`; HTML `7436bc0efd5435cdbe2e6f102e7336fc707ce696`. Proposed content is present on main.
 - Formal merged metadata remains NOT VERIFIED because the connector response omits merged/merged_at. Content integration is PASS.
 - Installation token creation, Actions secret configuration, and live read-only probe for Issue #116 remain NOT TESTED. No secret values received or stored; no workflow dispatch performed.
+
+
+## 2026-12-02 — PR #130 owner Done / main read-back
+- Owner replied `Done` after PR #130 was opened. GitHub reports PR #130 CLOSED at 2026-12-02T09:31:36Z.
+- Main read-back confirms both canonical memory files have blob SHAs identical to the PR #130 head branch: log `7c990d4bbe679c6a1bf5a8bda2d8264eb5e9d7bc`; HTML `ea2cea458fb4b559b32e1c837ffd365c601624d2`. Proposed content is present on main.
+- Formal merged metadata remains NOT VERIFIED because the connector response omits merged/merged_at. Content integration is PASS.
+- Installation token creation, Actions secret configuration, and live read-only probe for Issue #116 remain NOT TESTED. No secret values received or stored; no workflow dispatch performed.
