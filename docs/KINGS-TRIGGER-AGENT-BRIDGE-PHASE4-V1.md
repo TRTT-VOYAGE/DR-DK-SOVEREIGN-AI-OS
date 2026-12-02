@@ -432,3 +432,14 @@ The manual staging workflow was executed successfully and independently inspecte
 - Main-branch read-back PASS for Agent Executor Worker, private runtime, GitHub App adapter, queue helper, queue/executor tests, trigger workflow, deployment workflow, all six Wrangler final/bootstrap configs, task schema, Phase 4 docs, append-only memory and TRTT MAGIC HTML.
 - Cloudflare deployment and live health checks were not executed. The deployment workflow is available for an owner-triggered run; it expects the Cloudflare API token/account ID and GitHub App private-key repository secrets. No DNS, Blogger, GitLab, Telegram or Racing action was performed.
 - Runtime limitation remains: deterministic execution of explicit bounded plans only; no ChatGPT wake-up or model-based plan generation.
+
+
+## Phase 4 Increment — Trigger Console to Cloudflare Ingress Dispatch (2026-12-02)
+
+- `QUEUE_TASK` now captures the durable task Issue number and stable task ID as workflow outputs.
+- The trigger workflow mints a short-lived GitHub App installation token scoped to this one repository with Issues:read, then calls the Cloudflare ingress `POST /v1/events` endpoint.
+- Added `scripts/dispatch_kings_trigger_event.mjs`: validates a HTTPS `.workers.dev` origin, stable task identity and issue number; sends the exact allowlisted event envelope; accepts only a confirmed 202 accepted or 200 duplicate response.
+- Event ID is deterministic per task (`kings-<task_id>`) to prevent duplicate workflow reruns from re-executing the same task.
+- Required repository variable: `KING_TRIGGER_INGRESS_URL`, set to the deployed ingress Worker HTTPS origin (not a secret). Required existing secret: `TRTT_GITHUB_APP_PRIVATE_KEY`.
+- The ingress authenticates the short-lived App token by reading the exact durable task Issue before it can claim a D1 event and hand off to private runtime → Agent Executor.
+- This completes the code path from GitHub QUEUE_TASK workflow to Cloudflare ingress. Live delivery remains NOT VERIFIED until Workers are deployed and `KING_TRIGGER_INGRESS_URL` is configured.
