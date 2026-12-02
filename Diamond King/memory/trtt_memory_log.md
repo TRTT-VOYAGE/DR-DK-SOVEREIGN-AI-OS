@@ -2500,3 +2500,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Truth boundary:** Do not claim that every future chat can be automatically written or merged. Each chat requires available context, GitHub connector access, permissions, and passing repository protections. If any are unavailable, state the precise blocker before claiming completion.
 - **Scope:** No unrelated repository work, secret storage, destructive changes, deployment, Blogger publishing, or Telegram publishing is authorized by this instruction.
 - **Verification:** This entry is being appended on a feature branch; record actual read-back, checks, PR and merge outcome after execution.
+
+
+## 2026-12-02 — Current chat reconciliation and merge-status clarification
+
+- **Trigger:** Owner requested that the chat instructions be merged into the DR-DK OS and challenged the previous failure to execute rather than explain.
+- **Verified existing instruction merges:** PR #217 merged at `6ebafce1afd4ec87b19c2c726f072c775dfe07cc`; PR #219 merged at `f4bd183b410b61239e18cadd08d930995d9073b6`. PR #219 contains the every-chat memory-before-reply workflow; PR #217 contains the concise inspect-fix-verify response rule.
+- **Decision:** Do not create duplicate policy text or falsely claim that a conversation is merged as a chat transcript. Durable operating rules and decisions are recorded in the canonical repository memory; the chat itself remains in ChatGPT history.
+- **Current request outcome:** Existing concise-response and every-chat memory rules already exist on `main`. This entry records the owner’s latest instruction and the verified merge evidence.
+- **Scope:** No unrelated repository changes, secrets, deployment, GitLab backup, Blogger publishing, or Telegram publication.
+- **Verification:** New memory entry is being added on a task-specific feature branch; final read-back, PR checks and merge status to be recorded after execution.
