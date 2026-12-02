@@ -2348,3 +2348,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - PR #207 is the active feature-branch change set; its head advances with each append-only memory commit. Earlier SHAs in this log are historical snapshots, not the current head.
 - Final PR metadata must be used for the current head/state. PR remains an owner-review item; no merge performed.
 - CI remains NOT TESTED because the connected GitHub Actions lookup returned no workflow run for the checked commit.
+
+## 2026-12-02 — KING Trigger owner-comment START implementation
+- Owner requested KING Trigger operational within ten minutes; scoped implementation adds a direct GitHub issue-comment start path for an existing durable task issue.
+- Exact command `/king-trigger START` is accepted only from GitHub actor `TRTT-VOYAGE`, only on a non-PR issue containing a valid queued task record, and only when its requested action has the required scope/plan.
+- Added pure validation helper and contract tests; workflow mints the same repository-scoped read token and dispatches the durable event to the configured Cloudflare ingress. Existing manual workflow_dispatch path remains.
+- Workflow skips issue_comment events that are not the exact owner command. Idempotency remains enforced by the existing event ID and durable task issue.
+- This starts only the deterministic Agent Executor task. It does not generate an LLM plan or wake ChatGPT. Live end-to-end execution remains NOT VERIFIED until Actions run and Cloudflare response evidence exist.
+- Branch: `feature/kings-trigger-issue-comment-start-20261202`; PR and CI evidence pending. No Cloudflare deployment, D1 mutation, DNS, GitLab, Blogger, Telegram or Racing action.
