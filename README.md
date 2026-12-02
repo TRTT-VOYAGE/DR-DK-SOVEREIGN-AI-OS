@@ -147,3 +147,9 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 - [Append-only file-backed event store](agent-bridge/file-event-store.mjs) — persistent-volume, single-host adapter for event claim/completion/failure and restart-safe duplicate suppression.
 - [Phase 4 Agent Bridge proof and operating limits](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
+
+
+## KING's Trigger — Agent Bridge composition
+
+- [Configured server composition root](agent-bridge/create-server.mjs) wires the allowlisted GitHub Issue task store and persistent file event store into the authenticated HTTP receiver. GitHub transport, secret and runtime are injected by the host.
+- [Phase 4 Agent Bridge proof and deployment gates](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)

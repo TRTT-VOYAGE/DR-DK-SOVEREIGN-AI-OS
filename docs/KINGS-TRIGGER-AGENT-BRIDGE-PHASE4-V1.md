@@ -103,3 +103,12 @@ The successful CI validates the reference receiver and tests only. It does not p
 - [Sovereign Command Router 46827094811](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46827094811): **SUCCESS**.
 - Initial run 46826987876 failed due to a FileHandle promise-handling defect; fixed forward in commit `f25d2c6489f8512d8793be6be308f93d2de641f2`. No revert was made.
 - The separate repository inventory workflow failed; it is not part of this event-store test suite.
+
+
+## Agent Bridge composition root — staging integration
+
+- `agent-bridge/create-server.mjs` composes the existing authenticated HTTP receiver with the allowlisted GitHub Issue task-store adapter and append-only file event store.
+- Host code must inject: (1) a bridge HMAC secret of at least 32 characters, (2) a persistent journal file path, (3) a GitHub client exposing only the allowlisted issue lookup operation, and (4) an approved runtime adapter.
+- The module refuses to start when any dependency is missing. It does not read secrets from files, environment variables, or GitHub Actions and does not create credentials.
+- Integration test exercises a signed HTTP event through task lookup, policy validation, durable claim, mock runtime handoff, completion, and duplicate delivery suppression. The test uses a temporary filesystem journal and mocked GitHub/runtime adapters.
+- This is a staging composition proof only. No live GitHub API adapter, secret manager, production persistent volume, model runtime or public HTTPS endpoint is configured. A real runtime must independently enforce scoped feature-branch operations and owner approval gates.

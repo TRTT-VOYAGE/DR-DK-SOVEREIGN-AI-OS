@@ -191,3 +191,64 @@ test("file event store validates IDs and refuses invalid state transitions", asy
     await assert.rejects(store.fail("evt-not-claimed-001"),/must be claimed/);
   });
 });
+
+import {createConfiguredAgentBridgeServer} from "../agent-bridge/create-server.mjs";
+
+test("composition root wires GitHub task lookup and persistent event journal into HTTP bridge", async () => {
+  const directory=await mkdtemp(joinPath(tmpdir(),"trtt-bridge-composition-"));
+  const journalPath=joinPath(directory,"events.jsonl");
+  const fixtureRecord=createQueueRecord({
+    taskId:"TRTT-20261202-COMPOSE",
+    title:"Composition integration fixture",
+    ownerBrief:"Verify composed GitHub task store and durable event store",
+    macroStage:4,
+    triggerId:4
+  },{now:new Date("2026-12-02T00:00:00.000Z")});
+  const issue={
+    number:456,
+    state:"open",
+    html_url:"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/issues/456",
+    body:buildQueueIssueBody(fixtureRecord,"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/2")
+  };
+  const composedEvent={...event,event_id:"evt-compose-20261202-001",task_id:fixtureRecord.task_id,issue_number:456};
+  const calls=[];
+  const server=createConfiguredAgentBridgeServer({
+    secret,
+    journalPath,
+    github:{async getIssue(input){calls.push(input);return issue;}},
+    runtime:{async execute(input){calls.push(["runtime",input.task.task_id]);return {handoff:"test-runtime-accepted"};}},
+    clock:()=>now
+  });
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  try {
+    const raw=JSON.stringify(composedEvent), timestamp=String(Math.floor(now/1000));
+    const send=()=>fetch(`http://127.0.0.1:${server.address().port}/v1/events`,{
+      method:"POST",
+      headers:{"content-type":"application/json","x-trtt-timestamp":timestamp,"x-trtt-signature":signPayload(secret,timestamp,raw)},
+      body:raw
+    });
+    const first=await send(), firstBody=await first.json();
+    assert.equal(first.status,202);
+    assert.equal(firstBody.status,"accepted");
+    assert.equal(firstBody.runtime_result.handoff,"test-runtime-accepted");
+    const second=await send(), secondBody=await second.json();
+    assert.equal(second.status,200);
+    assert.equal(secondBody.status,"duplicate_ignored");
+    assert.deepEqual(calls[0],{owner:"TRTT-VOYAGE",repo:"DR-DK-SOVEREIGN-AI-OS",issueNumber:456});
+    assert.deepEqual(calls[1],["runtime",fixtureRecord.task_id]);
+    const journal=(await readText(journalPath,"utf8")).trim().split("\n").map(JSON.parse);
+    assert.deepEqual(journal.map(item=>item.status),["claimed","completed"]);
+    assert.equal(journal[0].event_id,composedEvent.event_id);
+  } finally {
+    await new Promise(resolve=>server.close(resolve));
+    await removePath(directory,{recursive:true,force:true});
+  }
+});
+
+test("composition root refuses missing secret, journal, GitHub client or runtime", () => {
+  const valid={secret,journalPath:"/tmp/trtt-test-events.jsonl",github:{async getIssue(){}},runtime:{async execute(){}}};
+  assert.throws(()=>createConfiguredAgentBridgeServer({...valid,secret:"short"}),/bridge secret/);
+  assert.throws(()=>createConfiguredAgentBridgeServer({...valid,journalPath:""}),/journal path/);
+  assert.throws(()=>createConfiguredAgentBridgeServer({...valid,github:null}),/GitHub client/);
+  assert.throws(()=>createConfiguredAgentBridgeServer({...valid,runtime:null}),/runtime adapter/);
+});
