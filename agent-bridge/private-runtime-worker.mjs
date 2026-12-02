@@ -62,10 +62,15 @@ async function execute(request,env) {
   if(!env.KING_AGENT_EXECUTOR||typeof env.KING_AGENT_EXECUTOR.fetch!=="function") {
     return response(503,{error:"agent executor service binding is not configured"});
   }
+  const executorSecret=env.KING_AGENT_EXECUTOR_INGRESS_SECRET;
+  if(typeof executorSecret!=="string"||! /^[a-fA-F0-9]{64,}$/.test(executorSecret)) {
+    return response(503,{error:"agent executor authentication is not configured"});
+  }
   let executorResponse;
   try {
     executorResponse=await env.KING_AGENT_EXECUTOR.fetch(new Request("https://king-agent-executor.internal/v1/execute",{
-      method:"POST",headers:{"content-type":"application/json","cache-control":"no-store"},
+      method:"POST",headers:{"content-type":"application/json","cache-control":"no-store",
+        "authorization":"Bearer "+executorSecret},
       body:JSON.stringify(payload)
     }));
   } catch { return response(502,{error:"agent executor handoff failed"}); }
@@ -112,7 +117,8 @@ export function createPrivateRuntimeHandler() {
     if(request.method==="GET"&&url.pathname==="/healthz") {
       const executorConfigured=Boolean(env.KING_AGENT_EXECUTOR&&typeof env.KING_AGENT_EXECUTOR.fetch==="function");
       const ready=Boolean(env.KING_INGRESS&&typeof env.KING_INGRESS.fetch==="function"&&
-        env.KING_RUNTIME_INGRESS_SECRET&&env.KING_RUNTIME_CALLBACK_SECRET&&executorConfigured);
+        env.KING_RUNTIME_INGRESS_SECRET&&env.KING_RUNTIME_CALLBACK_SECRET&&
+        env.KING_AGENT_EXECUTOR_INGRESS_SECRET&&executorConfigured);
       return response(200,{status:"alive",readiness:ready?"ready":"not_ready",executor_configured:executorConfigured});
     }
     if(request.method==="POST"&&url.pathname==="/v1/execute") return execute(request,env);
