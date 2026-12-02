@@ -2454,3 +2454,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Blogger:** No workflow dispatched and no Blogger draft created. Required GitHub merge gate remains in force. No live publish or Telegram action.
 - **GitLab:** NOT TESTED; no backup performed.
 - **Memory:** This entry and a matching dashboard audit note are appended on the existing memory feature branch/PR #217. Read-back required before PASS.
+
+
+## 2026-12-02 — TRTT Voyage Blogger draft workflow success
+
+- **Trigger:** Owner instructed: run the existing TRTT News Blogger draft workflow after PR #164 merge.
+- **News PR:** TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT PR #164 is CLOSED and MERGED; merge commit `f29ab393a053f3e1a110c3178fdb9bfc733d79fd`.
+- **Workflow:** `TRTT HTML to Blogger Draft (never publish)`; GitHub Actions run `46977824650`; job `create-trtt-blogger-draft` ID `143810204848`; completed SUCCESS.
+- **Source article:** `blog/drafts/2026-12-02-trtt-future-os-ai-vision.html`.
+- **Blogger result:** Script reported `PASS: Blogger DRAFT verified`; Blogger Post ID `7141630115917621165`. The workflow script created or found the exact matching draft, fetched it back, and verified Post ID, DRAFT status, title, content and labels. Do not claim live publication.
+- **Safety:** Workflow log explicitly reports `publish=NO` and `telegram=NO`. No live publish and no Telegram send.
+- **Other checks:** Pages build, article-validation-tests, and trtt-news-draft workflows on the merge commit reported FAILURE; these do not change the successful Blogger draft job result. CI repair was not performed.
+- **GitLab:** NOT TESTED; no backup performed.
+- **Memory:** This result and a matching dashboard record are appended on the existing DR-DK memory feature branch. Read-back required before PASS.
