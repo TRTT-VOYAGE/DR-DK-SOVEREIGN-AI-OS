@@ -2510,3 +2510,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 ## 2026-12-02 — Trigger 11 location received
 - User supplied `serdania,ltaly`; normalized spelling to `Sardinia, Italy` for Trigger 11 LOCATION INTAKE. Proceeding with Trigger 12 local discovery and source verification. Public article language remains English. Location spelling normalized only; exact town not supplied.
+
+
+## 2026-12-02 — Two-trigger GitHub-to-Blogger SaaS news commitment
+- Owner instruction: within the next two operational triggers, turn verified TRTT GitHub work and SaaS project evidence into an English news article with an original project-aligned image, commit article/assets from GitHub on a feature branch, and create a Blogger DRAFT only after the GitHub workflow and required approvals are verified.
+- Trigger A: inspect source repositories, commits, PRs, project status, and evidence; select a factual story.
+- Trigger B: prepare article and visual, commit to feature branch, test/read back, open PR; create Blogger draft only if authorized workflow/API access is available and safeguards pass. Never live-publish or send Telegram without explicit approval.
+- No completion claimed by recording this instruction. Status: NOT TESTED.
