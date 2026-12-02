@@ -2267,3 +2267,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Correction to prior diagnosis: this token summary does include Workers Admin; it is not accurate to say the token lacks Workers Admin. However, the Workers Admin permission appears scoped to `All accounts`, which is broader than necessary. The exact-account policy section shows Workers Scripts Edit, but the screenshot does not prove that the Workers Admin permission is restricted to the target account.
 - Recommendation: before saving/rolling or using this token, narrow Workers Admin to the single target account `2e0c252f210e181106cf7c791b347fa4` if Cloudflare's UI permits. Keep only the minimum permissions required for the deployment workflow. Do not roll the existing token until a replacement token is safely created, stored as the GitHub Environment secret, and verified; never expose token values.
 - The screenshot is a user-provided UI summary, not an independent Cloudflare API verification. No token value was accessed, no Cloudflare change/deployment was performed, and deployment remains NOT VERIFIED.
+
+
+## 2026-12-02 — Updated Cloudflare token summary: exact-account Workers Admin now visible
+- Reviewed the owner's latest full Token Summary for `TRTT-KING-WORKER-DEPLOY`.
+- Correction to the previous checkpoint: `Workers: Admin` is now explicitly listed under `Entire Engrtaher2017@gmail.com's Account account`, so the latest summary shows account-scoped Workers Admin as well as a duplicate `Workers: Admin` permission under `All accounts`.
+- The token remains substantially over-privileged: the exact-account policy contains many unrelated account permissions, and the All accounts policy repeats a very large set of account permissions. The least-privilege recommendation is to remove the All accounts policy entirely and retain only the minimum deployment permissions scoped to the one target account.
+- For this workflow, account-scoped Workers Admin is the relevant create/deploy permission. D1 Edit is not needed merely to deploy a Worker with an existing D1 binding; direct D1 management would be a separate task.
+- This is still owner-provided UI evidence only. It does not prove that the token was saved, is the token value currently stored in the GitHub `cloudflare-production` Environment, or that the Cloudflare deployment endpoint will authorize a create/deploy request.
+- Do not retry deployment with this broadly scoped token. First narrow the policy, safely store the replacement token in the GitHub Environment secret, then run a controlled deployment attempt. Never expose token values.
+- No Cloudflare settings, secrets, Workers, D1 data, DNS, or production resources were changed by the agent. Deployment remains NOT VERIFIED.
