@@ -166,7 +166,7 @@ test("authenticated runtime completion callback closes only the active attempt",
 test("runtime callback rejects an invalid secret",async()=>{
   const {handler,env,calls}=harness();
   const req=new Request(`https://worker.test/v1/runtime/events/${event.event_id}/complete`,{
-    method:"POST",headers:{"content-type":"application/json",`authorization`: `Bearer ${"b".repeat(64)}`},
+    method:"POST",headers:{"content-type":"application/json","authorization":`Bearer ${"b".repeat(64)}`},
     body:JSON.stringify({task_id:event.task_id,attempt_number:1,result_status:"finished"})
   });
   const response=await handler(req,env);
