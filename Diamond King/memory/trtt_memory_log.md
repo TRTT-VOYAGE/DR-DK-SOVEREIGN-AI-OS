@@ -2225,3 +2225,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - D1 binding clarification: Cloudflare docs state that deploying a Worker with a D1 binding requires Editor access to the Worker; separate D1 permissions are not required merely to deploy the binding. D1 permissions are needed for direct database management/query operations, not this deployment binding upload.
 - Sources: Cloudflare Workers Roles and permissions (updated 2026-11-28), https://developers.cloudflare.com/workers/authorization/ and https://developers.cloudflare.com/workers/authorization/workers/ .
 - No token value was requested, viewed, or stored. Account scope and current token role remain NOT VERIFIED until owner checks the Cloudflare token policy.
+
+
+## 2026-12-02T17:35:00+01:00 — Owner reports Cloudflare Workers product-level Admin granted
+- **Trigger:** Owner reported that the Cloudflare API token now has Workers product-level Admin permission after the initial Worker bootstrap failed with Cloudflare API access denied.
+- **Evidence status:** Owner-reported only; token policy, account scope, and effective permission have not been independently inspected. No token value requested, viewed, or stored.
+- **Next step:** Re-run the already approved GitHub Actions workflow `deploy-kings-trigger-cloudflare.yml` using confirmation `DEPLOY_KING_AGENT_EXECUTOR`; then inspect the run, all three Worker deployments, readiness, D1 binding, Service Bindings, and a staging task execution before declaring deployment PASS.
+- **Deployment status:** NOT VERIFIED until a new workflow run succeeds. Previous attempt failed during first Worker bootstrap; no successful deployment is established.
+- **Security:** After the three Workers are created and verified, reduce the API token from Workers product Admin to Workers product Editor for routine updates, provided no further Worker creation is required.
+- **Scope:** No DNS, GitLab, Blogger, Telegram, Racing, or unrelated project work performed.
