@@ -122,7 +122,7 @@ test("readScopedFile requires exact read scope and decodes UTF-8 content", async
     }),{status:201,headers:{"content-type":"application/json"}});
     return new Response(JSON.stringify({type:"file",encoding:"base64",content:btoa("hello"),sha:"a".repeat(40)}),{status:200,headers:{"content-type":"application/json"}});
   };
-  const client=createGitHubAppWriteClient({appId:"6021380",installationId:"188165628",privateKey:PRIVATE_KEY,fetchImpl,clock:()=>Date.parse("2026-12-02T00:00:00Z")});
+  const client=createGitHubAppWriteClient({appId:"6021380",installationId:"188165628",privateKey:pem,fetchImpl,clock:()=>Date.parse("2026-12-02T00:00:00Z")});
   const result=await client.readScopedFile({path:"README.md",readScope:["README.md"],ref:"main"});
   assert.equal(result.content,"hello");
   assert.equal(result.sha,"a".repeat(40));
