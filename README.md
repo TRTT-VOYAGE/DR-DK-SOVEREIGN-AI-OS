@@ -162,3 +162,6 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 - [Read-only staging probe](scripts/probe_github_staging.mjs) verifies one open durable task Issue using a runtime-injected, read-only GitHub App installation token. It is not run in CI and never writes to GitHub.
 - [Staging probe setup and security boundary](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md#authenticated-staging-read-probe).
+
+
+- **Manual authenticated staging probe:** [KING Trigger — Authenticated Staging Read Probe](.github/workflows/kings-trigger-staging-read-probe.yml). Requires owner-configured `TRTT_GITHUB_APP_INSTALLATION_TOKEN` Actions secret and an existing open Issue number; read-only, manual dispatch only.
