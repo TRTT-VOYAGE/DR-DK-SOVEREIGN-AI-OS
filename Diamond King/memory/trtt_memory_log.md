@@ -2027,3 +2027,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Security:** No private key, token, or secret requested, viewed, stored, or logged.
 - **Status:** Owner action reported DONE; GitHub App permission state NOT VERIFIED. Do not mint or use a write token until the actual App permission settings and selected repository are verified through an authorized read path. Next safe step: owner supplies a screenshot showing the saved App permission levels and installation repository selection (no secrets), or an authorized App-settings read capability is provided.
 - **Runtime status unchanged:** No private runtime Worker, Cloudflare deployment, runtime secret, service binding, live D1 operation, end-to-end task execution, or automatic ChatGPT wake-up verified. No GitLab, Blogger, Telegram, or Racing work performed.
+
+
+## 2026-12-02T15:24:00+01:00 — Owner clarifies staging App repository access was intentionally granted
+
+- **Trigger:** Owner clarified: “Installation — repository দিছি, যাতে তোমার সুবিদা হয়” (the repository was granted in the App installation to make the agent's work easier).
+- **Decision:** Acknowledge the owner's intended repository access; do not imply that access was withheld. The earlier HTTP 403 came from the available GitHub connector's inability to inspect the separate staging App installation, and is not evidence that the owner failed to grant repository access.
+- **Verification boundary:** The target installation's selected-repository list and effective App permissions remain NOT VERIFIED through this connector. Do not attempt live write operations until an authorized read/probe confirms the installation scope and permission grant.
+- **Security:** No private key, token, or secret requested or handled.
+- **Runtime status:** Cloudflare Worker deployment, runtime secrets/service binding, live D1 operation, end-to-end execution and automatic ChatGPT wake-up remain NOT VERIFIED/BLOCKED. No GitLab, Blogger, Telegram or Racing work performed.
