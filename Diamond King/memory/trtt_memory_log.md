@@ -1683,3 +1683,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Current GitHub connector cannot inspect Actions secret metadata or dispatch a workflow; no secret values requested, exposed or stored. No write operation was performed on Issue #116.
 - No production runtime, deployment, automatic ChatGPT wake-up, Racing, GitLab, Blogger or Telegram work performed; unrelated projects remain paused.
 - Verification branch: `feature/kings-trigger-pr122-merge-memory-20261202`; owner review required.
+
+
+## 2026-12-02 — TRTT-KING-STAGING-BRIDGE installation ID received
+- Owner supplied installed-app URL `https://github.com/settings/installations/188165628`; recorded Installation ID `188165628` for GitHub App `TRTT-KING-STAGING-BRIDGE` (App ID `6021380`).
+- Installation ID is non-secret. No Private Key or installation token was requested, received, exposed, or stored.
+- Private-key download was previously acknowledged by the owner but the downloaded file itself was not inspected; treat local storage as owner-reported, not independently verified.
+- Next staging step: owner must securely mint a short-lived installation access token locally and add it as repository Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN`; never paste the key or token into chat. Then manually dispatch the read-only staging probe for Issue #116.
+- Connected GitHub tools cannot create the installation token, configure Actions secrets, or dispatch the workflow. Live authenticated probe remains NOT TESTED; no production runtime or automatic ChatGPT wake-up verified.
+- No GitLab, Blogger, Telegram, Racing, or unrelated project work performed; project scope remains limited to the Trigger System.
