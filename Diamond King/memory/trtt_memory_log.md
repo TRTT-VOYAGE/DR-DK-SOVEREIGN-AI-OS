@@ -1883,3 +1883,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** Main confirms Worker entrypoint, Worker tests, Wrangler template, workflow wiring, docs and both canonical memory updates. Worker source SHA `2eaefc2db38dff0c05b3621ed8c30f3199594ba1`; test SHA `83355f158557a950ad7f24919ba9da616b2c59d0`.
 - **Boundary:** Merge is code-only. No Cloudflare deployment, live D1 binding, private runtime service, secret, DNS or production data configured. GitHub write adapter and automatic ChatGPT wake-up remain NOT VERIFIED.
 - **Next gate:** Owner must obtain the non-secret Cloudflare D1 database ID and configure the Worker D1 binding plus an approved private runtime service; deployment remains separately gated.
+
+
+## 2026-12-02 — Trigger System final readiness checkpoint; GitHub-first correction
+
+- **Trigger:** Owner instructed DIAMOND KING to finish the current Trigger System work and explicitly rejected use of TinyFish for this task.
+- **Decision:** Continue GitHub-first. Do not request Cloudflare browser sign-in or use TinyFish. Treat GitHub repository state and owner-supplied D1 Console query outputs as the available evidence.
+- **Main read-back:** `wrangler.example.toml` still deliberately contains `REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID` and `REPLACE_WITH_APPROVED_PRIVATE_RUNTIME_WORKER`; it is a template and is not deploy-ready. `agent-bridge/worker.mjs` requires both `TRTT_KING_DB` and `KING_RUNTIME` bindings.
+- **Verified code boundary:** PR #158 is merged; Worker ingress tests and syntax check passed in Governance Contract Validation run `46890904416`. These are mocked contract tests, not a live Cloudflare integration or production deployment.
+- **Remaining blockers:** The non-secret D1 Database ID is not present in the GitHub repository or the dashboard URL text. No approved/deployed private runtime Worker or service name is verified. No GitHub write adapter, production execution runner, or mechanism for automatically waking ChatGPT is verified.
+- **Safety decision:** Do not guess the Database ID/service name; do not deploy, configure secrets, alter DNS, or write production D1 data. Do not claim the Trigger System is fully operational.
+- **Branch:** `feature/kings-trigger-final-readiness-checkpoint-20261202`; based on `main`.
+- **Files changed:** this append-only memory log and `Diamond King/trttmagic.html` marker only.
+- **GitLab / Blogger / Telegram / Racing:** Not executed; outside current scope and remain paused.
+- **Status:** Code foundation merged; live runtime activation BLOCKED pending verified non-secret D1 Database ID and approved private runtime implementation/configuration.
