@@ -1,0 +1,70 @@
+# KING's Trigger — Phase 4 Agent Bridge Proof v1
+
+**Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS  
+**Phase:** 4 — Agent Bridge proof  
+**Implementation scope:** authenticated HTTP event ingress, strict task/event policy validation, idempotent adapter handoff contract and automated tests  
+**Runtime status:** reference receiver only; no production endpoint, GitHub Issue adapter, durable event store or ChatGPT/model runtime is configured.
+
+## What this phase adds
+
+- `agent-bridge/protocol.mjs`: fixed repository allowlist, strict event envelope, HMAC-SHA256 request authentication, five-minute timestamp window, constant-time signature comparison, path-scope checks and protected-action rejection.
+- `agent-bridge/server.mjs`: Node HTTP receiver at `POST /v1/events`; body limit 64 KiB; adapter injection for durable task lookup, durable idempotency and approved model/runtime execution.
+- `tests/test_kings_trigger_agent_bridge.mjs`: signature, replay-window, tampering, cross-repository, protected-action, unsafe-scope, approval-gate, idempotency and unauthenticated-request tests.
+
+## Event protocol
+
+Headers:
+- `X-TRTT-Timestamp`: Unix seconds.
+- `X-TRTT-Signature`: `sha256=<hex>`, HMAC-SHA256 over `<timestamp>.<exact raw request body>`.
+
+JSON body (only these keys are accepted):
+- `event_type`: `kings.trigger.task.requested`
+- `event_id`: stable unique delivery ID.
+- `task_id`: stable Phase 1 task ID.
+- `repository`: exactly `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- `issue_number`: durable queue issue number.
+- `action`: `START`, `CONTINUE` or `VERIFY`.
+
+## Security and governance
+
+- Secret material is injected at runtime; no secret values are committed. The secret must be at least 32 characters.
+- Requests outside the five-minute timestamp window, invalid signatures, malformed envelopes and unexpected fields fail closed.
+- The task loader must verify issue number, task ID and repository against the durable GitHub issue. The bridge independently checks repository, lifecycle status, action allowlist, risk/approval state, path scope and `feature/*` branch policy.
+- Phase 4 excludes merge, delete, force-push, production deployment, live publication, DNS, security/account, billing and external distribution actions.
+- `eventStore.claim/complete/fail` must be backed by durable storage in production. The in-memory implementation in tests is test-only and does not provide restart-safe deduplication.
+- The runtime adapter must use narrowly scoped credentials, create/use only the task's `feature/*` branch, verify head SHA before writes, run tests, read back changes and create a PR. It must never merge.
+- The HTTP receiver does not itself implement a GitHub API client or invoke ChatGPT. Those are injected adapters and are currently NOT CONFIGURED.
+
+## Run tests locally
+
+```sh
+node --test tests/test_kings_trigger_agent_bridge.mjs
+node --test tests/test_kings_trigger_queue.mjs
+node --test tests/test_kings_trigger_ui.mjs
+python scripts/validate_kings_trigger_state.py
+python -m unittest tests.test_kings_trigger_state -v
+```
+
+## Deployment gate — NOT READY
+
+Before exposing this receiver:
+1. Deploy behind HTTPS with request-size limits and network controls.
+2. Provision a random HMAC secret through the host's secret manager; never put it in GitHub files or workflow logs.
+3. Implement and review a durable event store with atomic unique event-ID claims.
+4. Implement a GitHub task-store adapter that reads the exact issue and validates the embedded Phase 1 record.
+5. Connect an approved model/agent runtime; no ChatGPT wake-up endpoint is assumed.
+6. Implement a least-privilege GitHub App/token adapter scoped to this repository and feature-branch operations.
+7. Add bounded timeouts, retry policy, rate-limit handling, audit events, health checks and operational monitoring.
+8. Run an end-to-end staging test from a real queue event through a test runtime to a verified feature-branch PR. Keep merge and production release owner-controlled.
+
+**Exit status:** Phase 4 proof code is staged for review. Production bridge, automatic ChatGPT wake-up, durable replay protection across restarts, live GitHub execution and end-to-end PR creation remain NOT VERIFIED.
+
+
+## CI evidence — 2026-12-02
+
+- Governance Contract Validation run [46825950211](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825950211): **SUCCESS**; Agent Bridge contract test step passed.
+- Sovereign Command Router run [46825950182](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825950182): **SUCCESS**.
+- Local Brain Starter CI run [46825950060](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825950060): **SUCCESS**.
+- Unrelated repository inventory run [46825946865](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825946865): **FAILURE**; not investigated as part of the Agent Bridge scope.
+
+The successful CI validates the reference receiver and tests only. It does not prove a deployed bridge, durable production event storage, live GitHub adapters, model runtime or automatic ChatGPT wake-up.
