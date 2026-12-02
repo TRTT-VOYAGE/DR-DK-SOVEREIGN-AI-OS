@@ -1854,3 +1854,9 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Secrets:** no HMAC key, GitHub token, private key, OAuth credential or secret value stored in D1.
 - **Execution status:** SQL prepared and documented in Phase 4; NOT EXECUTED against D1 by agent. Cloudflare account/API is not connected here. Owner must apply and verify table list and foreign_key_check.
 - **Boundary:** D1 schema is not yet a production adapter or replacement for GitHub Issue task state. Worker-compatible D1 adapter, migration tests and runtime remain NOT VERIFIED.
+
+
+## 2026-12-02 — D1 schema compatibility correction
+
+- Updated the proposed SQL to omit `PRAGMA foreign_keys = ON`; Cloudflare D1 enforces foreign keys by default and does not allow toggling that setting within a query/transaction.
+- SQL remains NOT EXECUTED against the owner-reported database; local SQLite syntax validation is separate from D1 deployment/read-back.
