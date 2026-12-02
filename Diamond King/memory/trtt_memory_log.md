@@ -2209,3 +2209,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No production DNS changes, merge, deletion, Blogger, Telegram, GitLab backup, or Racing work performed.
 - Next owner step: open Actions workflow "KING Trigger — Deploy Cloudflare Runtime Stack", run manually with exact confirmation `DEPLOY_KING_AGENT_EXECUTOR`, then verify three Worker deployments and run a staging task end-to-end.
 - Status: GitHub implementation PASS; CI PASS; Cloudflare deployment BLOCKED pending owner-triggered workflow and verified live checks.
+
+
+## 2026-12-02 — Owner approval for Cloudflare deployment
+
+- Owner response: "Apporoved" to the immediately preceding request to run the Cloudflare deployment workflow for the KING Trigger runtime stack.
+- Deployment target: three Workers (Agent Executor, Private Runtime, ingress) via `.github/workflows/deploy-kings-trigger-cloudflare.yml`.
+- Workflow confirmation input: `DEPLOY_KING_AGENT_EXECUTOR`; protected GitHub Environment: `cloudflare-production`.
+- Workflow secrets expected: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TRTT_GITHUB_APP_PRIVATE_KEY`. Secret presence is not exposed by available connector and remains NOT VERIFIED.
+- Execution status: BLOCKED — available GitHub connector exposes no workflow-dispatch action; no Cloudflare connector/CLI session is available. Approval is recorded but no workflow was triggered and no deployment is claimed.
+- Next action: owner triggers the workflow in GitHub Actions; then verify all three deployment steps, readiness and an owner-approved staging event.
