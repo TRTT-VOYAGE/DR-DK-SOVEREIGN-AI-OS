@@ -2298,3 +2298,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No DNS change, Blogger edit/publication, GitLab backup, Telegram publication, or Racing work was performed. Unrelated projects remain paused.
 - Branch: `feature/kings-owner-reports-cloudflare-preflight-all-success-20261202`; PR #201 remains the memory/approval checkpoint and is not reported as merged.
 - Status: Cloudflare deployment workflow PASS; live readiness and staging event NOT VERIFIED; end-to-end autonomous ChatGPT wake-up NOT IMPLEMENTED/NOT VERIFIED.
+
+
+## 2026-12-02 — Owner supplied ingress health response
+- Trigger: owner opened the deployed public ingress health endpoint and supplied JSON `{"status":"alive","readiness":"not_checked"}`.
+- Evidence: public ingress `/healthz` returned `status=alive`; this confirms the ingress Worker responds to an HTTP health request.
+- Readiness: `not_checked` is the explicit endpoint response. It does not verify D1 connectivity, private runtime readiness, executor readiness, GitHub App operation, authenticated event persistence, or end-to-end execution.
+- No staging event was submitted and no D1 production data was written by this checkpoint.
+- Next: verify private runtime and executor readiness through their configured private Service Bindings / safe diagnostic workflow, then run one controlled staging event with a known test task and verify its terminal D1 state. Do not expose secrets or create an unrestricted public health route for private Workers.
+- Cloudflare deployment run #18 remains PASS; ingress liveness PASS; full readiness and end-to-end staging remain NOT VERIFIED.
