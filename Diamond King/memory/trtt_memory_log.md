@@ -2420,3 +2420,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Blogger:** HTML draft source only; Blogger workflow not run. No live post created or published.
 - **Telegram:** Not executed.
 - **Verification:** NOT TESTED until writes are read back and PR metadata is confirmed.
+
+
+## 2026-12-02 — Repository handoff correction
+
+- **Correction:** PR #163 in the news repository was already merged before the future OS-AI article files were committed. Its merged commit contains the earlier 100 SaaS article only; the future OS-AI article is isolated on a new feature branch.
+- **News repository:** TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT
+- **Article branch:** feature/trtt-future-os-ai-vision-blogger-draft-20261202
+- **Article files:** `blog/drafts/2026-12-02-trtt-future-os-ai-vision.html`, `blog/assets/trtt-future-os-ai-workflow.svg`, and `blog/drafts/2026-12-02-trtt-future-os-ai-vision-seo.md`.
+- **Article PR:** Pending creation and verification.
+- **Verification:** All three files have been read back from the new branch; the HTML has one H1, one labels directive, TRTT marker, embedded SVG reference and 50 portfolio repository links. Blogger workflow and actual draft creation remain NOT TESTED.
