@@ -1,0 +1,41 @@
+name: KING Trigger — Authenticated Staging Read Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Existing open durable task Issue number in this repository"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kings-trigger-staging-read-probe
+  cancel-in-progress: false
+
+jobs:
+  authenticated-read-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate staging credentials are configured
+        env:
+          INSTALLATION_TOKEN: ${{ secrets.TRTT_GITHUB_APP_INSTALLATION_TOKEN }}
+        run: |
+          if [ -z "$INSTALLATION_TOKEN" ]; then
+            echo "::error::Repository secret TRTT_GITHUB_APP_INSTALLATION_TOKEN is not configured."
+            exit 1
+          fi
+      - name: Run read-only GitHub Issue probe
+        env:
+          TRTT_GITHUB_APP_INSTALLATION_TOKEN: ${{ secrets.TRTT_GITHUB_APP_INSTALLATION_TOKEN }}
+          TRTT_GITHUB_STAGING_ISSUE_NUMBER: ${{ inputs.issue_number }}
+        run: node scripts/probe_github_staging.mjs
