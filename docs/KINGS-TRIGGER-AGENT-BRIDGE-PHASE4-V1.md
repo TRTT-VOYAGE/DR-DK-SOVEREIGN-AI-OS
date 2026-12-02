@@ -123,3 +123,21 @@ The successful CI validates the reference receiver and tests only. It does not p
 - Tests use a mocked fetch transport. They verify the exact URL, GET-only behavior, token header, repository boundary, invalid token/issue rejection and API 404/403 handling.
 
 **Not live-verified:** no actual GitHub App, installation token, live API call, host secret manager, persistent production volume, HTTPS ingress or agent runtime has been configured. The adapter is ready for controlled staging configuration, not public deployment.
+
+
+## Authenticated staging read probe
+
+`scripts/probe_github_staging.mjs` provides an explicit, read-only smoke probe for a separately configured staging host or trusted local staging shell. It requires two runtime environment variables:
+
+- `TRTT_GITHUB_APP_INSTALLATION_TOKEN`: short-lived GitHub App installation token with **Issues: read-only** access to this repository.
+- `TRTT_GITHUB_STAGING_ISSUE_NUMBER`: an existing open durable task Issue number in this repository.
+
+Run with Node.js 20:
+
+```sh
+node scripts/probe_github_staging.mjs
+```
+
+The probe performs exactly one GET against the allowlisted Issue endpoint. It never writes to GitHub, prints the token, accepts a repository/URL override, or invokes the model runtime. Its PASS output proves only that the supplied token can read the specified open Issue. Keep the token in the staging host's secret manager; do not add it to GitHub files, workflow logs, screenshots or chat.
+
+Automated tests use a mocked transport. **No live token, real authenticated API call, staging host, HTTPS ingress or runtime handoff is configured or tested by this PR.** A real staging PASS requires the owner/operator to configure the two variables in an approved staging environment and run the command there.
