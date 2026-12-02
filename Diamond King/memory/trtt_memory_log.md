@@ -1700,3 +1700,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The connected GitHub fetch-issue response did not expose `merged` or `merged_at`; therefore PR merge metadata is NOT VERIFIED, although both memory updates are present on main.
 - Installation token creation, Actions secret configuration, and live read-only probe for Issue #116 remain NOT TESTED. No private key/token was received or stored. GitHub connector cannot dispatch workflows or configure Actions secrets.
 - No production runtime, automatic ChatGPT wake-up, Racing, GitLab, Blogger, Telegram, or unrelated project work performed.
+
+
+## 2026-12-02 — PR #125 owner Done / closure check
+- Owner replied `#pr 125 done`. GitHub issue/PR endpoint reports PR #125 CLOSED at 2026-12-02T09:12:54Z.
+- The available connector response does not expose `merged` or `merged_at`; merge status is NOT VERIFIED. Current main-branch read-back does not contain the PR #125 verification entry, so its proposed memory changes are not confirmed present on main.
+- No merge, branch mutation, deployment, secret operation, or staging workflow dispatch was performed. Installation token setup and Issue #116 live read-only probe remain NOT TESTED.
+- Next: verify PR #125 merge metadata and main read-back through GitHub UI/API evidence before treating its memory update as merged; continue only with the Trigger System scope.
