@@ -2257,3 +2257,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Record only the owner's completion report; it is not independent proof of token identity, Workers product-scope Admin permission, account scope, or the effective GitHub Environment secret.
 - No token value requested, read, logged, or changed by the agent. No Cloudflare API call or deployment run was performed by the agent.
 - Next verification: owner must manually run the GitHub Actions workflow in `mode=deploy` with confirmation `DEPLOY_KING_AGENT_EXECUTOR`; inspect the resulting run. Deployment remains NOT VERIFIED until all three Workers deploy and readiness/staging checks succeed.
+
+
+## 2026-12-02 — Cloudflare deployment run #15 failed at deployment creation
+- Owner supplied the tail of GitHub Actions run #15 for `KING Trigger — Deploy Cloudflare Runtime Stack`.
+- Wrangler 4.86.0 failed at `POST /accounts/{account}/workers/scripts/trtt-king-agent-executor/deployments` with `No access to the specified resource`.
+- This is a later API stage than earlier failures at `/workers/scripts/{script}`. It indicates the request reached the Worker deployments endpoint; it does not prove a successful Worker deployment or traffic activation. The script/version may have been uploaded before deployment creation was denied; this must be verified from earlier workflow steps or Cloudflare dashboard.
+- Current workflow bootstraps the executor first, then private runtime, then ingress; the later secret-install and final-deploy steps are skipped when the bootstrap step fails. Owner supplied only the tail, so exact step completion and whether a script/version now exists are NOT VERIFIED.
+- Official Cloudflare Create Worker Deployment API lists accepted permissions including Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, and Individual Workers Editor. Source: https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/deployments/methods/create/.
+- No confirmed workflow code defect from this error alone. Recheck the effective API token policy against this endpoint and exact account/Worker scope; inspect full run step summaries and Cloudflare Worker/version/deployment inventory before another retry. Do not blindly retry.
+- No token value accessed; no Cloudflare API call or deployment performed by the agent.
