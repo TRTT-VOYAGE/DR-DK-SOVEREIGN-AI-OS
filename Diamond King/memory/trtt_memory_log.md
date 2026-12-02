@@ -2381,3 +2381,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Governance Contract Validation run #196 (`46953603876`) exposed a JavaScript syntax error in `tests/test_kings_trigger_worker.mjs` line 54: malformed brace/semicolon nesting in the mocked D1 binding. The worker test suite stopped before owner-comment contract tests could run.
 - Repair branch `feature/kings-trigger-worker-test-syntax-fix-20261202` corrects only the test mock's object nesting. No production Worker code, Cloudflare resources, D1 data, secrets, DNS or publishing changed.
 - This CI failure is a real blocker; issue #210 remains queued and no live event/D1/Agent Executor completion is claimed. After repair, rerun governance CI and then re-evaluate issue-comment workflow execution.
+
+
+## 2026-12-02 — KING Trigger live attempt and test repair checkpoint
+- Owner command /king-trigger START posted to staging issue #210 by verified GitHub actor TRTT-VOYAGE; comment ID 7356580657. Issue comments read-back confirms exact command and owner actor.
+- Issue #210 task remains queued; no matching issue_comment workflow run was returned for the relevant main/merge commit queries. Therefore no claim of task execution, D1 persistence, README inspection or terminal callback.
+- PR #212 merged test-only repair commit 1d500b2a44cdd364724612d783717b8911e3e8e7. Fixed malformed D1 mock syntax at tests/test_kings_trigger_worker.mjs:54, root cause of Governance run #196 failure (46953603876). A local Node syntax check of the corrected D1 mock snippet passed.
+- Governance CI after PR #212 merge remains NOT VERIFIED; Actions run lookup returned no runs for merge commit. The previous failure run #196 is still historical failing evidence; no claim it is resolved until the complete Governance workflow succeeds.
+- Main workflow source read-back confirms issue_comment trigger, exact owner actor/body gate, task validation and dispatch output condition. PR #208 and #209 are merged.
+- Live Cloudflare ingress/D1 event, Agent Executor task and authenticated terminal callback remain NOT VERIFIED. Deterministic executor only; no LLM plan generation or automatic ChatGPT wake-up.
+- No Cloudflare deployment, DNS, production mutation, GitLab, Blogger, Telegram or Racing action.
