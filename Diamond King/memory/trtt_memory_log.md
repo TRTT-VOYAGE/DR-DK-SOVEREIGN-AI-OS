@@ -2320,3 +2320,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Attempted public `/readyz` verification through the available web and container network paths; both were inaccessible from this environment. Live readiness therefore remains NOT VERIFIED; no inference of endpoint failure.
 - Current deployment stack remains deployed from prior Run #18, but the newer readiness diagnostics are not proven deployed. No Cloudflare deployment action/connector is available in this session. No D1 mutation, DNS change, GitLab, Blogger, Telegram or Racing work.
 - Agent Executor remains deterministic and requires a bounded `execution_plan_json`; it does not generate plans with an LLM or wake ChatGPT. Automatic ChatGPT wake-up remains NOT VERIFIED.
+
+
+## 2026-12-02 — KING Trigger main-branch CI activation
+- Owner's continuation trigger: continue scoped KING Trigger work without unnecessary approval interruptions.
+- Audit found governance validation workflow push trigger covered only `feature/**`; successful merges to `main` therefore did not automatically run this governance suite. Pull-request path filters and manual workflow_dispatch remain in place.
+- Prepared PR to add `main` to the push branch filter while retaining `feature/**`, so merged KING Trigger changes receive a post-merge governance run. This does not deploy Cloudflare Workers or change runtime/DNS/secrets.
+- Branch: `feature/kings-trigger-main-push-ci-20261202`. Validation evidence and PR URL will be appended after GitHub read-back.
+- Live Cloudflare /readyz, D1 event persistence, authenticated staging execution and automatic ChatGPT wake-up remain NOT VERIFIED. No GitLab, Blogger, Telegram or Racing work.
