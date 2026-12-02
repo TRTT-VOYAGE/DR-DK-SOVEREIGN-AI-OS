@@ -2363,3 +2363,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Added a safe fallback to the already verified deployed ingress origin `https://trtt-king-trigger-bridge.engrtaher2017.workers.dev` while preserving an explicitly configured repository variable override.
 - No secrets or credentials are embedded. This only selects the known HTTPS ingress origin; authentication still uses a short-lived GitHub App installation token.
 - Branch: `feature/kings-trigger-ingress-url-fallback-20261202`; PR/read-back pending. No Cloudflare deployment, D1 mutation, DNS or downstream publishing.
+
+
+## 2026-12-02 — KING Trigger owner-comment start merged and live smoke queued
+- PR #208 merged: `cb21db4493d73cf698bc2c4ccc7428ff43de8a4b`. Added exact owner-only `/king-trigger START` issue-comment entry point, task/scope validation, existing short-lived GitHub App token mint and Cloudflare ingress dispatch. Nonmatching issue comments are skipped; PR comments are excluded.
+- PR #209 merged: `1666c6e64b567042e9f7f341f1492731c7f6d2a9`. Dispatcher now uses repository variable `KING_TRIGGER_INGRESS_URL` when configured, with fallback to the verified ingress origin `https://trtt-king-trigger-bridge.engrtaher2017.workers.dev`.
+- Local Node contract tests for the owner-comment validator: 7 passed, 0 failed; local syntax check passed. Feature branch read-back passed before merge.
+- Governance Contract Validation run evidence was not returned for these merge commits; CI remains NOT TESTED. A separate unrelated inventory workflow failed on the PR #209 merge commit; not evidence of this change's tests.
+- Created bounded read-only staging smoke issue #210: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/issues/210. Task `TRTT-20261202-KING-SMOKE01`, action `inspect`, read scope `README.md` only. Issue is queued; no execution has started yet.
+- Main read-back verifies issue-comment trigger, owner gate, dispatch output gate, ingress URL fallback and issue #210 task envelope.
+- Live issue-comment workflow execution, authenticated ingress/D1 persistence, Agent Executor terminal callback and automatic ChatGPT wake-up remain NOT VERIFIED. This trigger starts deterministic bounded tasks only; it does not generate an LLM plan or wake ChatGPT.
+- No Cloudflare deployment, DNS, production mutation, GitLab, Blogger, Telegram or Racing action.
