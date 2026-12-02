@@ -169,3 +169,30 @@ Google's Blogger documentation describes custom-domain publishing as pointing th
 A possible free-tier backend candidate for evaluation is a separate Cloudflare Worker endpoint with D1 storage, using its own `workers.dev` hostname initially so the Blogger DNS remains untouched. Current official limits show Workers Free includes 100,000 requests/day and 10 ms CPU per invocation; D1 Free includes 5 million rows read/day, 100,000 rows written/day and 5 GB total storage. These are usage limits, not a guarantee of suitability; D1 requests can fail after daily limits are exceeded ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/), [D1 free-limit enforcement](https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/)).
 
 This is only an architecture candidate, not an approved or configured service. The current Node.js bridge needs a Worker-compatible ingress and D1-backed event/task persistence adapter, plus an approved runtime handoff and scoped GitHub write integration. No Cloudflare account/zone access, Worker, D1 database, DNS change, secret, deployment or runtime has been verified. Do not proceed to deployment without owner approval and access confirmation.
+
+
+## Cloudflare D1 event-store adapter v1 — implementation checkpoint (2026-12-02)
+
+This increment adds `agent-bridge/d1-event-store.mjs`, a Cloudflare D1 binding adapter implementing the existing `claim(eventId, context)`, `complete(eventId, details)`, and `fail(eventId, reason)` contract.
+
+### Behavior and data mapping
+
+- Uses the documented six-table schema from PR #144. The D1 database must have that schema applied before this adapter can run.
+- Before claiming an event, the bridge now loads the allowlisted GitHub Issue task record. The D1 adapter upserts the validated task snapshot into `tasks`, inserts the immutable inbound event into `events`, then conditionally inserts an `execution_attempts` row in one D1 `batch()`.
+- D1 batch sequencing provides the atomic claim boundary: one concurrent delivery can create a `claimed` attempt; later deliveries see `in_progress` or `completed`; a failed event can be explicitly retried with the next attempt number.
+- Event ID reuse with a different task/event payload fails closed. Task ID reuse with a different idempotency key fails closed.
+- Completion/failure updates only the current claimed `execution_attempts` row. The `events` table remains append-only under its six-table schema triggers.
+- The task snapshot stores the allowlisted repository, issue number, task fields, JSON collections and full validated record JSON. No tokens, HMAC secrets or credential values are accepted as adapter configuration or persisted.
+- The adapter requires a Cloudflare D1 binding exposing `prepare()` and `batch()`; it does not provision a database or apply migrations.
+
+### Bridge ordering change
+
+The HTTP receiver now fetches the durable GitHub task before calling `eventStore.claim(eventId, {event, task})`. This is required because the D1 schema has an FK from `events.task_id` to `tasks.task_id`. Duplicate deliveries therefore perform one additional read-only GitHub Issue lookup before D1 idempotency suppression. The GitHub adapter remains Issues-read-only.
+
+### Verification boundary
+
+- New mocked D1 contract tests cover initial claim, duplicate/concurrent delivery, completed-event suppression, retry after failure, event-payload collision, invalid task rejection and missing binding rejection.
+- Governance CI runs both the existing Agent Bridge tests and the new D1 adapter tests.
+- These tests use a D1-compatible mock; they do not execute SQL against the owner's live Cloudflare D1 database. Live Cloudflare binding integration remains **NOT TESTED**.
+- This module is a storage adapter only. The existing HTTP ingress uses Node.js `node:http`; it is not a Cloudflare Worker `fetch(request, env)` handler. A Worker-native ingress/composition adapter, deployed Worker, secret binding, live D1 binding test, approved agent runtime and end-to-end handoff remain **NOT VERIFIED**.
+- Do not switch production traffic or populate production task data until the Worker-native adapter and live staging integration are separately implemented, reviewed and tested. No Cloudflare resource, DNS, secret, Worker deployment or production data was changed in this increment.
