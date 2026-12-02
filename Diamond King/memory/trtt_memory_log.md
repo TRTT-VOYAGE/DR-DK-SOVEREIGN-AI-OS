@@ -2448,3 +2448,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **SEO decisions:** did not alter 89-character title or suggested permalink; no verified evidence/approval to replace title. Did not add internal links because the proposed target URL was not confirmed as the correct live canonical URL. SEO handoff file unchanged; Blogger permalink/search description remain editor-side owner checks.
 - **Read-back validation:** one H1, ten H2, four FAQ H3; TRTT marker 787950 retained; all URLs HTTPS; CI links and roadmap mismatch text present; no heading hierarchy regression. Article branch read-back PASS.
 - **Scope:** no new article, duplicate PR, second PR, merge, Blogger action, Telegram action, GitLab backup or deployment.
+
+
+## 2026-12-02T20:31:43.434Z — TRTT News workflow extended: Triggers 11–15
+- Owner requested five additional triggers so the location-based Blogger workflow can run with only a location as the user's input.
+- Added trigger definitions: 11 Location Intake (normalize city/region/country); 12 Local Discovery (identify relevant, timely local story candidates); 13 Source & Fact Check (verify against authoritative/local sources, dates and claims); 14 Local SEO & Article (English location-led article, title, permalink suggestion, search description, labels and relevant internal links); 15 Blogger Draft & QA (image/alt text, HTML validation, duplicate check, Blogger DRAFT handoff).
+- Target UX: one location input only; workflow performs the remaining research and drafting without repeated preference questions. If location is ambiguous, ask one concise clarification. Do not invent local events, statistics, quotes, business details or sources; distinguish current news from evergreen travel/local guides.
+- Safety and publishing boundary: create Blogger DRAFT only; no live publish or Telegram without explicit owner approval. Do not imply an automatic Blogger write unless the required GitHub workflow/credentials and run are verified.
+- This is a workflow specification update only. No article files, publishing PR #163, Blogger post, or deployment changed in this step.
