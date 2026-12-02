@@ -1164,3 +1164,10 @@ Latest owner-provided Wrangler 4.86.0 log passed account-ID validation but Cloud
 Most likely blocker: API token lacks account-scoped Workers Scripts:Edit or is scoped to a different Cloudflare account. Verify token account scope and Workers Scripts:Edit; D1:Edit is also needed for ingress D1 binding deployment.
 Token value not requested or stored. First bootstrap failed; later workers/secrets were not deployed. Deployment FAIL / no successful Worker deployment verified.
 -->
+
+
+<!-- kings-cloudflare-workers-create-permission-correction-20261202
+Official Cloudflare docs confirm new Worker creation via wrangler deploy requires Workers product-level Admin; Workers Editor / legacy Workers Scripts Edit can deploy existing Workers but cannot create new ones. Scope the account-owned API token to the one Cloudflare account and Workers product only. After all three Workers are created, downgrade to Workers Editor for routine updates. D1 binding deployment itself does not require separate D1 permission; direct D1 operations do.
+Source: https://developers.cloudflare.com/workers/authorization/ and https://developers.cloudflare.com/workers/authorization/workers/
+No token value read or stored.
+-->
