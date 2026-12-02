@@ -141,3 +141,10 @@ node scripts/probe_github_staging.mjs
 The probe performs exactly one GET against the allowlisted Issue endpoint. It never writes to GitHub, prints the token, accepts a repository/URL override, or invokes the model runtime. Its PASS output proves only that the supplied token can read the specified open Issue. Keep the token in the staging host's secret manager; do not add it to GitHub files, workflow logs, screenshots or chat.
 
 Automated tests use a mocked transport. **No live token, real authenticated API call, staging host, HTTPS ingress or runtime handoff is configured or tested by this PR.** A real staging PASS requires the owner/operator to configure the two variables in an approved staging environment and run the command there.
+
+
+### Run the staging probe through GitHub Actions
+
+The manual-only workflow `.github/workflows/kings-trigger-staging-read-probe.yml` runs the same probe on GitHub-hosted Ubuntu with Node.js 20. Before dispatch, an owner must add a short-lived GitHub App installation token as the repository Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN`. Grant that installation only **Issues: read-only** access to `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS**` (repository contents permission is not required by the API probe). Then open Actions → **KING Trigger — Authenticated Staging Read Probe** → Run workflow, and enter an existing open durable task Issue number. The workflow performs a single GET and has no GitHub write permissions.
+
+The secret is never printed or stored in the repository. Do not paste it into chat or workflow inputs. If the secret is absent, the workflow fails before making an API call. The workflow is manual-only; it does not run on push, pull request or merge. A successful run is evidence of a real authenticated read-only API call for that Issue, not evidence that the Agent Bridge model runtime or automatic ChatGPT wake-up is operational.
