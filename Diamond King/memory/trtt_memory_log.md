@@ -1625,3 +1625,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Main read-back verified PR #113 append-only memory entry, staging workflow `.github/workflows/kings-trigger-staging-read-probe.yml`, and Phase 4 staging instructions.
 - Live staging API remains NOT TESTED. Owner must configure repository Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and manually dispatch the read-only workflow with an existing open task Issue number. The current connected GitHub tool surface does not provide Actions workflow dispatch or secret metadata inspection.
 - No token was requested, exposed, or stored. Production endpoint, model runtime, automatic ChatGPT wake-up and deployment remain NOT VERIFIED. Racing, GitLab, Blogger and Telegram remain paused.
+
+
+## 2026-12-02 — PR #115 merge verification and staging probe target
+- PR #115 merged at 2026-12-02T07:25:10Z; merge commit `7449b92e90cf79cd23e64ab9f6b48648c8c50ecb`.
+- Main read-back previously verified PR #114 merge record, staging workflow and instructions.
+- Created open non-secret staging probe target Issue #116: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/issues/116. It authorizes no writes and contains no credentials.
+- Live authenticated API probe remains NOT TESTED. Owner must configure a short-lived GitHub App installation token as Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN` with Issues: read-only access, then manually dispatch workflow `KING Trigger — Authenticated Staging Read Probe` using issue number `116`.
+- Current GitHub connector does not expose workflow dispatch or repository secret metadata inspection. No token requested, exposed or stored. Runtime/HTTPS ingress/automatic ChatGPT wake-up/production deployment remain NOT VERIFIED. Racing, GitLab, Blogger and Telegram remain paused.
