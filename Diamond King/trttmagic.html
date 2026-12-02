@@ -1250,3 +1250,8 @@ PR #207 branch head advances as append-only audit entries are committed; prior S
 <!-- kings-trigger-owner-comment-start-20261202
 KING Trigger owner-comment start path: exact /king-trigger START on a valid queued task issue, only from TRTT-VOYAGE, non-PR issue. Validates scope/plan, then dispatches existing durable event via configured Cloudflare ingress. Nonmatching comments are skipped. Contract tests added. This is deterministic execution only; no LLM plan generation or ChatGPT wake-up. Live E2E NOT VERIFIED pending actual Actions and ingress evidence.
 -->
+
+
+<!-- kings-trigger-ingress-url-fallback-20261202
+Trigger dispatcher uses the configured KING_TRIGGER_INGRESS_URL repository variable when set, otherwise falls back to the already verified deployed workers.dev ingress origin. No credentials in URL; GitHub App short-lived token remains required. No Cloudflare resource or DNS mutation.
+-->
