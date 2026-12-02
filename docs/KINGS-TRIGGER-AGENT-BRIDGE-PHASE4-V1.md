@@ -95,3 +95,11 @@ The successful CI validates the reference receiver and tests only. It does not p
 - Failed events may be explicitly retried; attempt numbers increase. Completed events remain terminal.
 - **Deployment boundary:** this adapter requires a durable persistent filesystem volume and a single-host/single-writer deployment. It is not suitable for ephemeral serverless filesystems, multiple hosts with non-shared locks, or horizontal replicas. For those environments use a transactional shared database adapter with unique event-ID constraints.
 - This PR adds the adapter and tests but does not configure or deploy a production volume, event store, bridge endpoint or model runtime. End-to-end automatic ChatGPT wake-up remains NOT VERIFIED.
+
+
+## CI evidence — Durable Event Store v1
+- [Governance Contract Validation 46827094812](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46827094812): **SUCCESS**; Agent Bridge event-store tests passed.
+- [Local Brain Starter CI 46827094820](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46827094820): **SUCCESS**.
+- [Sovereign Command Router 46827094811](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46827094811): **SUCCESS**.
+- Initial run 46826987876 failed due to a FileHandle promise-handling defect; fixed forward in commit `f25d2c6489f8512d8793be6be308f93d2de641f2`. No revert was made.
+- The separate repository inventory workflow failed; it is not part of this event-store test suite.
