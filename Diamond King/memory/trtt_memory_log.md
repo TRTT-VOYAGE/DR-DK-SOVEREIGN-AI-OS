@@ -2298,3 +2298,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Memory branch:** `feature/kings-cloudflare-token-summary-scope-review-20261202`; append-only memory and HTML update; read-back required.
 - **GitLab / Blogger / Telegram / Racing:** Not executed; remain paused.
 - **Status:** Exact-account Workers Admin visible in owner-provided UI = PASS; effective secret identity and live deployment = NOT VERIFIED.
+
+
+## 2026-12-02 — Cloudflare token narrowed summary review
+
+- **Trigger:** Owner supplied a revised Token Summary for `TRTT-KING-WORKER-DEPLOY`.
+- **UI evidence:** Under the exact account policy `Entire Engrtaher2017@gmail.com's Account account`, summary lists `Workers: Admin`, `Workers: Edit`, `Workers: Metadata Read`, and `Workers: Content Read`. The `All zones across all accounts` policy is read-only. D1 is Read only; Workers Scripts Edit is no longer listed. Exact-account Workers Admin remains visible and is the key permission for creating the new Workers.
+- **Least-privilege review:** The summary is narrower than the prior broad token but still contains unrelated Edit permissions, including Workers Agents Configuration, Workers Builds Configuration, Workers Observability, Workers KV Storage, Basin Catalog, Basin Pipelines and Browser Run. Recommend removing unrelated Edit permissions unless independently needed. Token has no expiration and allows all IP addresses; assess expiry/IP restrictions where operationally practical.
+- **Verification boundary:** Owner-provided UI summary only. It does not prove token was saved/created, is active, or is the effective `cloudflare-production` GitHub Environment secret `CLOUDFLARE_API_TOKEN`. No token value received or stored. No Cloudflare API call or deployment performed by the agent. Prior deployment failures remain unresolved pending effective-secret confirmation and a successful owner-triggered workflow.
+- **Branch:** `feature/kings-cloudflare-token-summary-scope-review-20261202`; append-only memory and HTML update; read-back required.
+- **GitLab / Blogger / Telegram / Racing:** Not executed; remain paused.
+- **Status:** Exact-account Workers Admin visible = PASS; effective secret identity and live deployment = NOT VERIFIED.
