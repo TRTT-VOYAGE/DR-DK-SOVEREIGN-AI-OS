@@ -1602,3 +1602,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Workflow requires owner-configured repository Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and an existing open task Issue number; it runs the existing Node 20 probe, has `contents: read` only, and performs no GitHub writes.
 - No token value was accessed, stored or logged. Secret presence and live GitHub App API call remain NOT TESTED. Owner must configure a short-lived installation token with Issues: read-only permission and manually dispatch the workflow.
 - Model runtime, HTTPS Agent Bridge ingress, automatic ChatGPT wake-up and production deployment remain NOT CONFIGURED / NOT VERIFIED. No Racing, GitLab, Blogger or Telegram work.
+
+
+## 2026-12-02 — PR #112 staging workflow bundle merge verification
+- PR #112 merged at 2026-12-02T07:14:39Z; merge commit `19c870368d614fc7d43057453a0d7442076d8296`.
+- Main read-back verified manual staging workflow, Phase 4 documentation, README and both canonical memory files from the bundled change.
+- Governance Contract Validation run `46830982781` SUCCESS; Local Brain Starter CI run `46830982836` SUCCESS.
+- Live staging API remains NOT TESTED: owner must configure Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and manually dispatch the read-only workflow with an existing open Issue number.
+- No production endpoint, model runtime, automatic ChatGPT wake-up or deployment verified. Racing, GitLab, Blogger and Telegram remain paused.
