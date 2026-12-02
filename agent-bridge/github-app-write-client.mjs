@@ -175,6 +175,18 @@ export function createGitHubAppWriteClient({
   }
 
   return Object.freeze({
+    async readScopedFile({path,readScope,ref = "main"}) {
+      if (ref !== "main" && !featureBranch(ref)) throw new Error("reads are restricted to main or a safe feature/* branch");
+      safePath(path,readScope);
+      const result = await api("/repos/" + OWNER + "/" + REPO + "/contents/" +
+        path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(ref), {method:"GET"});
+      if (!result || result.type !== "file" || typeof result.content !== "string" ||
+          result.encoding !== "base64") throw new Error("GitHub path is not a readable file");
+      const binary = atob(result.content.replace(/\\s/g,""));
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      return {path,sha:result.sha,size:bytes.length,content:new TextDecoder("utf-8",{fatal:true}).decode(bytes)};
+    },
+
     async createFeatureBranch({branch, base = "main"}) {
       if (!featureBranch(branch)) throw new Error("new branch must use a safe feature/* name");
       if (base !== "main") throw new Error("feature branches must be created from main");
