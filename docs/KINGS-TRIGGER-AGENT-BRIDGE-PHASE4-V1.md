@@ -413,3 +413,13 @@ The manual staging workflow was executed successfully and independently inspecte
 - Required GitHub Actions secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `TRTT_GITHUB_APP_PRIVATE_KEY`. The workflow never prints secret values.
 - The deployment workflow creates shared 256-bit hex secrets and installs matching copies on the relevant Workers: runtime ingress auth, runtime callback auth and executor ingress auth.
 - Automated tests cover task policy, auth, inspect, dry-run, branch creation, scoped writes, PR creation and fail-closed paths. Live Cloudflare deployment, App secret injection, Service Binding, D1 connection and end-to-end execution remain NOT VERIFIED until the manual deployment workflow succeeds.
+
+
+## Trigger Console — durable execution-plan inputs
+
+- `QUEUE_TASK` now accepts optional `requested_action`, `read_scope_json`, `write_scope_json`, `branch` and `execution_plan_json` inputs.
+- `scripts/kings_trigger_queue.mjs` validates and persists only the bounded actions supported by the Agent Executor. Existing queue calls remain backward-compatible and default to `inspect`.
+- A write task stores its explicit plan in the durable GitHub Issue JSON snapshot, so the existing Issue task-store can pass it to the private runtime. Plans are limited to 8 files, 16 KiB per file, 48 KiB total, and exact `write_scope` matches.
+- This is plan execution, not plan generation. The owner or a separately approved planner must supply the JSON plan; no LLM runtime is configured.
+- Queue and executor contract tests pass in Governance Contract Validation run [46920597501](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46920597501).
+- Live Cloudflare deployment and real end-to-end event delivery remain NOT VERIFIED.
