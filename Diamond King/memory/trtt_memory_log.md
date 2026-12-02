@@ -1860,3 +1860,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 - Updated the proposed SQL to omit `PRAGMA foreign_keys = ON`; Cloudflare D1 enforces foreign keys by default and does not allow toggling that setting within a query/transaction.
 - SQL remains NOT EXECUTED against the owner-reported database; local SQLite syntax validation is separate from D1 deployment/read-back.
+
+
+## 2026-12-02 — D1 schema owner-console verification PASS
+
+- **Trigger:** Owner supplied Cloudflare D1 Console read-back for database `trtt-king-db`.
+- **Verified application tables:** `tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log` — 6/6 present.
+- **Verified performance indexes:** `idx_tasks_status_updated`, `idx_events_task_received`, `idx_attempts_task_started`, `idx_checkpoints_task_created`, `idx_approvals_task_status`, `idx_audit_resource_created` — 6/6 present.
+- **Verified append-only triggers:** `events_no_update`, `events_no_delete`, `checkpoints_no_update`, `checkpoints_no_delete`, `audit_log_no_update`, `audit_log_no_delete` — 6/6 present.
+- **System objects:** SQLite autoindexes, `sqlite_sequence`, and Cloudflare `_cf_KV` also appeared; these are not additional application tables.
+- **Foreign-key check:** Owner reports `PRAGMA foreign_key_check;` successfully executed and returned no violation rows — PASS for current database contents.
+- **Overall:** D1 schema object creation and read-back PASS based on owner-provided console output. No live Cloudflare API access was used by the agent.
+- **Boundary:** This verifies schema presence and current FK integrity only; no Worker/D1 adapter, migration test suite against Cloudflare, production bridge runtime, task execution, GitHub write adapter, or automatic ChatGPT wake-up is verified. Append-only triggers reject ordinary SQL UPDATE/DELETE on the three history tables; they are not tamper-proof against an administrator changing schema or dropping triggers.
+- **Safety:** No secrets stored or requested. No D1 production data populated. GitLab, Blogger, Telegram, production deployment and Racing remain out of scope.
