@@ -135,3 +135,9 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 - [Phase 3 queue and durable task-state contract](docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md)
 - [Counting Trigger Console](apps/kings-trigger-console/index.html) — prepares manual `QUEUE_TASK` inputs; GitHub Actions creates the durable issue record.
+
+
+## KING's Trigger — Phase 4 GitHub task-store adapter
+
+- [GitHub Issue-backed task-store adapter](agent-bridge/github-issue-task-store.mjs) — reads the exact durable queue issue from the allowlisted repository and binds it to the event's task ID.
+- [Phase 4 Agent Bridge proof and integration contract](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)

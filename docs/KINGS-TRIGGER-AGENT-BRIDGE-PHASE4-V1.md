@@ -68,3 +68,19 @@ Before exposing this receiver:
 - Unrelated repository inventory run [46825946865](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825946865): **FAILURE**; not investigated as part of the Agent Bridge scope.
 
 The successful CI validates the reference receiver and tests only. It does not prove a deployed bridge, durable production event storage, live GitHub adapters, model runtime or automatic ChatGPT wake-up.
+
+
+## Phase 4 integration increment — GitHub Issue task-store adapter
+
+- `agent-bridge/github-issue-task-store.mjs` implements an injected GitHub client adapter. It hard-codes the allowed owner/repository from the protocol contract and never accepts arbitrary repository names or URLs from an event.
+- It fetches only the requested issue number and rejects pull requests, closed issues, mismatched issue numbers, unexpected canonical URLs, missing/malformed task markers, unsupported schema versions, repository mismatches and task-ID mismatches.
+- The adapter returns the validated durable task record with the verified issue number and canonical issue URL. The existing bridge policy validator then checks lifecycle status, allowed action, risk/approval evidence, path scopes and feature branch policy.
+- Tests use a mocked GitHub client; they do not call the live GitHub API or prove production credentials/permissions.
+- The runtime wiring remains injected. A production GitHub client, durable event store, model runtime and deployed HTTPS endpoint remain NOT CONFIGURED.
+
+
+### CI evidence — GitHub Issue task-store adapter
+- [Governance Contract Validation 46826553287](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553287): **SUCCESS**; Agent Bridge task-store adapter tests passed.
+- [Sovereign Command Router 46826553289](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553289): **SUCCESS**.
+- [Local Brain Starter CI 46826553276](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553276): **SUCCESS**.
+- Tests use a mocked GitHub client; live API credentials, durable event storage and runtime are not verified.

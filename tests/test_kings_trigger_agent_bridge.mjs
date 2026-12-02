@@ -88,3 +88,46 @@ test("rejects invalid authentication before loading a task", async () => {
     assert.equal(loaded,false);
   } finally { await new Promise(resolve=>server.close(resolve)); }
 });
+
+import {createGitHubIssueTaskStore} from "../agent-bridge/github-issue-task-store.mjs";
+import {createQueueRecord, buildQueueIssueBody} from "../scripts/kings_trigger_queue.mjs";
+
+const queueRecord = createQueueRecord({
+  taskId:"TRTT-20261202-ADAPTER",
+  title:"Adapter fixture",
+  ownerBrief:"Verify GitHub Issue-backed task lookup",
+  macroStage:4,
+  triggerId:4
+},{now:new Date("2026-12-02T00:00:00.000Z")});
+const issueFixture = {
+  number:321,
+  state:"open",
+  html_url:"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/issues/321",
+  title:"KING Trigger queue task",
+  body:buildQueueIssueBody(queueRecord,"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/1")
+};
+
+test("GitHub issue task store loads and binds durable task to exact issue and task ID", async () => {
+  const calls=[];
+  const store=createGitHubIssueTaskStore({github:{async getIssue(input){calls.push(input);return issueFixture;}}});
+  const result=await store.getTask({repository:event.repository,issueNumber:321,taskId:queueRecord.task_id});
+  assert.equal(result.task_id,queueRecord.task_id);
+  assert.equal(result.issue_number,321);
+  assert.deepEqual(calls,[{owner:"TRTT-VOYAGE",repo:"DR-DK-SOVEREIGN-AI-OS",issueNumber:321}]);
+  assert.deepEqual(validateQueuedTask(result,{...event,task_id:queueRecord.task_id,issue_number:321}),[]);
+});
+
+test("GitHub issue task store rejects PRs, closed issues and mismatched issue numbers", async () => {
+  const makeStore=issue=>createGitHubIssueTaskStore({github:{async getIssue(){return issue;}}});
+  await assert.rejects(makeStore({...issueFixture,pull_request:{url:"https://api.github.com/pulls/321"}}).getTask({repository:event.repository,issueNumber:321,taskId:queueRecord.task_id}),/pull requests/);
+  await assert.rejects(makeStore({...issueFixture,state:"closed"}).getTask({repository:event.repository,issueNumber:321,taskId:queueRecord.task_id}),/not open/);
+  await assert.rejects(makeStore({...issueFixture,number:322}).getTask({repository:event.repository,issueNumber:321,taskId:queueRecord.task_id}),/number does not match/);
+});
+
+test("GitHub issue task store rejects wrong repository, task ID and malformed durable records", async () => {
+  const store=createGitHubIssueTaskStore({github:{async getIssue(){return issueFixture;}}});
+  await assert.rejects(store.getTask({repository:"OTHER/repo",issueNumber:321,taskId:queueRecord.task_id}),/allowlist/);
+  await assert.rejects(store.getTask({repository:event.repository,issueNumber:321,taskId:"TRTT-20261202-WRONG"}),/task ID does not match/);
+  const malformed=createGitHubIssueTaskStore({github:{async getIssue(){return {...issueFixture,body:"no task marker"};}}});
+  await assert.rejects(malformed.getTask({repository:event.repository,issueNumber:321,taskId:queueRecord.task_id}),/marker block/);
+});
