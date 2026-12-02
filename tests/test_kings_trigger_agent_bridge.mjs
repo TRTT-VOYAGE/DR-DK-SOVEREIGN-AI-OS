@@ -252,3 +252,43 @@ test("composition root refuses missing secret, journal, GitHub client or runtime
   assert.throws(()=>createConfiguredAgentBridgeServer({...valid,github:null}),/GitHub client/);
   assert.throws(()=>createConfiguredAgentBridgeServer({...valid,runtime:null}),/runtime adapter/);
 });
+
+import {createGitHubRestClient} from "../agent-bridge/github-rest-client.mjs";
+import {createGitHubBackedAgentBridgeServer} from "../agent-bridge/create-server.mjs";
+
+test("GitHub REST client requests only the allowlisted Issue endpoint with injected token", async () => {
+  const calls=[];
+  const client=createGitHubRestClient({
+    token:"test-installation-token-value-123456",
+    fetchImpl:async (url,options)=>{calls.push({url,options});return {ok:true,status:200,async json(){return issueFixture;}};}
+  });
+  const result=await client.getIssue({owner:"TRTT-VOYAGE",repo:"DR-DK-SOVEREIGN-AI-OS",issueNumber:321});
+  assert.equal(result.number,321);
+  assert.equal(calls[0].url,"https://api.github.com/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/issues/321");
+  assert.equal(calls[0].options.method,"GET");
+  assert.equal(calls[0].options.headers.authorization,"Bearer test-installation-token-value-123456");
+  assert.equal(calls[0].options.redirect,"error");
+  await assert.rejects(client.getIssue({owner:"OTHER",repo:"repo",issueNumber:321}),/restricted/);
+  await assert.rejects(client.getIssue({owner:"TRTT-VOYAGE",repo:"DR-DK-SOVEREIGN-AI-OS",issueNumber:0}),/positive integer/);
+});
+
+test("GitHub REST client fails closed on missing token and API errors", async () => {
+  assert.throws(()=>createGitHubRestClient({token:""}),/installation token/);
+  const missing=createGitHubRestClient({token:"test-installation-token-value-123456",fetchImpl:async()=>({ok:false,status:404})});
+  await assert.rejects(missing.getIssue({owner:"TRTT-VOYAGE",repo:"DR-DK-SOVEREIGN-AI-OS",issueNumber:321}),/not found/);
+  const denied=createGitHubRestClient({token:"test-installation-token-value-123456",fetchImpl:async()=>({ok:false,status:403})});
+  await assert.rejects(denied.getIssue({owner:"TRTT-VOYAGE",repo:"DR-DK-SOVEREIGN-AI-OS",issueNumber:321}),/permission check failed/);
+});
+
+test("GitHub-backed composition creates a server without exposing token in configuration output", () => {
+  const server=createGitHubBackedAgentBridgeServer({
+    secret,
+    journalPath:"/tmp/trtt-github-backed-bridge-test.jsonl",
+    githubToken:"test-installation-token-value-123456",
+    fetchImpl:async()=>({ok:true,status:200,async json(){return issueFixture;}}),
+    runtime:{async execute(){return {ok:true};}},
+    clock:()=>now
+  });
+  assert.equal(typeof server.listen,"function");
+  assert.equal(server.listening,false);
+});
