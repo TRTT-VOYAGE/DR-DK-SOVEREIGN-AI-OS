@@ -2234,3 +2234,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Owner previously reported granting Workers product-level Admin, but run #11 still failed. Effective token policy and effective secret source remain NOT VERIFIED; do not assume the reported change reached the exact token used by the `cloudflare-production` GitHub Environment.
 - Next diagnostic should safely verify the effective token identity/account and effective permission policy before another deploy attempt (for example a non-mutating Wrangler identity/authorization preflight); do not print or expose token values. Also compare repository and `cloudflare-production` environment secret names, since environment-scoped values are used by this job.
 - No code change or deployment retry was made in this checkpoint. No production DNS, GitLab, Blogger, Telegram, or Racing work performed.
+
+
+## 2026-12-02 — Read-only Cloudflare permission preflight added
+- Added a default preflight mode to the Cloudflare deployment workflow. It performs only GET requests to Cloudflare token verification and the configured account's Workers Scripts list endpoint; it never prints or persists the API token.
+- Workflow mode=preflight (default) stops after read-only checks and does not create, update, or deploy Workers. mode=deploy runs the same preflight first, then continues with the existing deployment steps.
+- Read-only checks prove token active status and target-account Workers Scripts read access only. They cannot prove Workers product Admin/create permission; the workflow explicitly reports create permission NOT VERIFIED.
+- No Cloudflare API request, secret access, or deployment was performed by the agent. Source change awaits PR CI and owner-run preflight.
