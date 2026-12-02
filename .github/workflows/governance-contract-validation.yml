@@ -10,6 +10,7 @@ on:
       - ".github/workflows/kings-trigger-staging-read-probe.yml"
       - "tests/test_kings_trigger_agent_bridge.mjs"
       - "tests/test_kings_trigger_d1_event_store.mjs"
+      - "tests/test_kings_trigger_worker.mjs"
       - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
       - ".github/workflows/governance-contract-validation.yml"
   pull_request:
@@ -86,5 +87,9 @@ jobs:
         run: node --test tests/test_kings_trigger_agent_bridge.mjs
       - name: Run KING Trigger D1 event-store contract tests
         run: node --test tests/test_kings_trigger_d1_event_store.mjs
+      - name: Run KING Trigger Cloudflare Worker ingress contract tests
+        run: node --test tests/test_kings_trigger_worker.mjs
+      - name: Syntax-check Worker ingress
+        run: node --check agent-bridge/worker.mjs
       - name: Syntax-check staging probe
         run: node --check scripts/probe_github_staging.mjs

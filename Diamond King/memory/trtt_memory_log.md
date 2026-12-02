@@ -1861,3 +1861,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **PR:** `https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/157`, open and mergeable at last read-back; no merge performed. PR #144 contains the schema documentation prerequisite and remains a separate open PR.
 - **Read-back:** Final code/docs/workflow/test files and both canonical memory files must be read back from this branch before reporting PASS.
 - **Boundary:** Adapter tests are mocked; no live Cloudflare D1 SQL, Worker-native ingress, Worker deployment, secret binding, live runtime handoff, GitHub write adapter or automatic ChatGPT wake-up verified. Existing ingress remains Node.js `node:http`. No D1 production rows, secrets, DNS, Worker resources, production deployment, GitLab, Blogger, Telegram or Racing changes.
+
+
+## 2026-12-02 — Cloudflare Worker-native ingress and D1 composition v1
+
+- **Trigger:** Owner approved proceeding with the next Trigger System implementation while away for lunch.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; branch `feature/kings-trigger-worker-ingress-d1-v1-20261202`; base main `6688e14019ea2ce47df5677536c89f5f8c616b20`.
+- **Current-state correction:** GitHub read-back reports PR #157 is MERGED with merge commit `6688e14019ea2ce47df5677536c89f5f8c616b20`; earlier docs/memory saying it was open are stale. PR #144 remains open and currently reports mergeable=false; it was not merged.
+- **Implementation:** Added Worker-native `agent-bridge/worker.mjs`; D1 binding `TRTT_KING_DB`; existing GitHub Issue task store and D1 event store; private service-binding runtime handoff via `KING_RUNTIME`. The Worker accepts only a strict allowlisted JSON event, uses a short-lived one-repository Issues-read-only GitHub App installation token as bearer authentication, fetches the durable Issue, validates task policy, suppresses duplicate events, and requires HTTP 202 from the private runtime service.
+- **Security:** Token is never logged, returned or persisted. Worker performs no GitHub writes. No secret values added. `wrangler.example.toml` contains only placeholders for D1 database ID and approved runtime service; it is a template, not deploy-ready.
+- **Tests:** Added mocked Worker contract tests for liveness, authentication, missing runtime fail-closed behavior, valid handoff, duplicate suppression, policy rejection, runtime failure and body-size limit. CI test/syntax wiring updated.
+- **Verification boundary:** Tests are mock-based; no live Cloudflare D1 binding, real token, deployed Worker, private service binding, downstream runtime, GitHub write adapter, end-to-end PR execution or automatic ChatGPT wake-up is verified. No Cloudflare resource, secret, D1 data, DNS, deployment, GitLab, Blogger, Telegram or Racing work performed.
+- **Next gate:** Run CI, read back every changed file, open one feature-branch PR. Deployment and production secret configuration remain outside this approval and require a separately verified environment.

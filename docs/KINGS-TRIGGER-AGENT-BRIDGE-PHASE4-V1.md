@@ -209,3 +209,32 @@ The HTTP receiver now fetches the durable GitHub task before calling `eventStore
 - Separate repository inventory run [46889288036](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889288036) failed outside this adapter's changed-file/test scope; it is not claimed green.
 
 CI uses mocked D1 bindings. It does not prove a live Cloudflare D1 binding, Worker ingress/deployment or production runtime.
+
+
+## Cloudflare Worker-native ingress and D1 composition v1 — implementation checkpoint (2026-12-02)
+
+This increment adds `agent-bridge/worker.mjs`, a native Cloudflare module Worker entrypoint. It is separate from the existing Node.js `node:http` staging receiver; it does not replace or deploy that receiver.
+
+### Request and authentication contract
+
+- `GET /healthz` returns a liveness-only response with `readiness: not_checked`; it does not claim that D1 or the runtime is healthy.
+- `POST /v1/events` accepts only JSON up to 64 KiB and the existing strict event envelope for the single repository `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- The caller supplies a short-lived GitHub App installation token in the standard `Authorization: Bearer` header. The token must be scoped to this one repository with Issues: read. The Worker validates it by fetching the exact allowlisted durable task Issue; it never stores, logs or returns the token.
+- This Worker ingress uses GitHub installation-token authentication rather than the Node receiver's HMAC header. Do not mix the two request-signing formats.
+- The task Issue remains the authoritative source for task policy. Existing `validateQueuedTask` rejects protected actions, invalid scopes, unsafe branches and missing approval evidence.
+
+### D1 and private runtime composition
+
+- D1 is injected as `env.TRTT_KING_DB`; the Worker composes the existing GitHub Issue task-store and `createD1EventStore` adapters.
+- Runtime handoff uses only the private Cloudflare Service Binding `env.KING_RUNTIME`, posting the validated `{event, task}` envelope to `/v1/execute`. The runtime service must durably accept the work and return HTTP 202. No public runtime URL or direct model API is embedded.
+- Duplicate/completed events are suppressed; in-progress events return 409; policy failures are recorded as failed attempts; failed runtime handoffs are marked failed so an explicit retry can be considered.
+- The Worker itself has no GitHub write adapter and cannot merge, deploy, publish or wake ChatGPT. The downstream runtime must independently enforce scoped feature-branch operations and owner approval.
+
+### Configuration template and verification
+
+- `wrangler.example.toml` documents the D1 binding and private runtime service binding. Its database ID and runtime service name are deliberate placeholders; it is not deploy-ready.
+- `tests/test_kings_trigger_worker.mjs` covers liveness semantics, bearer authentication, missing runtime fail-closed behavior, valid handoff, duplicate suppression, policy rejection, runtime failure and payload size.
+- Governance Contract Validation runs the Worker tests and syntax check. These tests use injected mocks; they do not prove a live Cloudflare D1 binding, live GitHub token, deployed Worker, configured service binding or production runtime.
+- The prior PR #157 status note saying “open” is superseded: GitHub now reports PR #157 merged, merge commit `6688e14019ea2ce47df5677536c89f5f8c616b20`. Its D1 adapter is present on main.
+- PR #144 remains open and GitHub currently reports `mergeable=false`; the owner-reported D1 schema itself is already applied and verified in the Cloudflare console. This Worker PR does not merge or rewrite PR #144.
+- No Cloudflare resource, secret, D1 production row, DNS, Worker deployment, GitLab, Blogger, Telegram or Racing change was made. Live D1 integration, service binding, runtime execution and automatic ChatGPT wake-up remain NOT VERIFIED.
