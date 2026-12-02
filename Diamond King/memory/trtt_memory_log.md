@@ -1764,3 +1764,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated the manual-only workflow to mint a short-lived installation token at run time using the pinned official `actions/create-github-app-token` v3.4.0 action (commit `f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`). The token is limited to repository `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` and Issues: read; the action revokes it at job completion.
 - Updated README and Phase 4 staging instructions. No token/private-key value was received, stored or exposed. The required owner-only setup is one repository Actions secret named `TRTT_GITHUB_APP_PRIVATE_KEY`, containing the PEM private-key contents. The Client ID is a non-secret identifier in the workflow.
 - No workflow dispatch or live authenticated API call performed. Issue #116 remains open; staging probe is NOT TESTED until the owner configures the private-key secret and the manual workflow runs successfully. Agent Bridge runtime and automatic ChatGPT wake-up remain NOT VERIFIED.
+
+
+## 2026-12-02 — PR #134 merged; staging Issue #116 updated
+- PR #134 `Auto-mint scoped GitHub App token for staging read probe` merged successfully with merge commit `a1e2be49d8eca23eaa80c6d9fdbde7ce4bbf9931`. GitHub API read-back confirms `merged=true`, merged at 2026-12-02T09:38:53Z.
+- All four reported PR checks passed: python-tests, validate-governance-contracts, jsx-syntax, and check. Main read-back SHA equality verified for the workflow, Phase 4 documentation, README and both canonical memory files.
+- Updated Issue #116 with the new one-time owner setup: create repository Actions secret `TRTT_GITHUB_APP_PRIVATE_KEY` containing the PEM private-key contents. The workflow now mints a short-lived token scoped to this repository and Issues: read, then revokes it at job completion.
+- Issue #116 remains OPEN and BLOCKED pending owner secret configuration and manual workflow dispatch. No private key/token value received, no secret configured, no workflow dispatched, and no live authenticated GET performed.
+- Agent Bridge runtime and automatic ChatGPT wake-up remain NOT VERIFIED. No GitLab backup, Blogger draft, Telegram publication or Racing work performed.
