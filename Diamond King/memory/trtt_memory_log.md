@@ -2048,3 +2048,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Next step:** Independently retrieve the latest run/job details and verify the actual granted App permissions before any write-capability probe.
 - **Secrets:** No key/token/secret value received, displayed, or stored.
 - **Other stages:** GitLab, Blogger, Telegram and Racing remain paused; no deployment or production change.
+
+
+## 2026-12-02 — Scoped GitHub App write-capability probe prepared
+
+- **Trigger:** Owner asked DIAMOND KING to proceed independently with the next safe staging step.
+- **Previous checkpoint:** PR #170 merged; canonical memory log and TRTT MAGIC HTML marker read back from main.
+- **Decision:** Add a manual, explicitly confirmed GitHub Actions staging probe requesting only Contents: write, Pull requests: write, Issues: read, and Metadata (implicit) for the single allowlisted repository.
+- **Implementation:** `scripts/probe_github_app_write.mjs` and `.github/workflows/kings-trigger-app-write-probe.yml`.
+- **Probe behavior:** Requires exact `RUN_WRITE_PROBE` confirmation; mints a short-lived installation token scoped to `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; creates one `feature/*` branch from `main`; writes one non-secret audit file under `.kings-trigger-probes/`; opens one PR to `main`.
+- **Safety:** No main-branch write, merge, delete, deployment, DNS, secret modification, Blogger, Telegram, GitLab, or Racing work. Probe artifact is retained; no cleanup/deletion without owner approval.
+- **Current status:** Code prepared on feature branch; workflow has not been dispatched. Actual App permission acceptance and live write capability are NOT VERIFIED until a successful workflow run is observed.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/kings-trigger-app-write-probe-v1-20261202
+- **Next:** Run code validation, read back all changed files, create a review PR; do not merge automatically.
