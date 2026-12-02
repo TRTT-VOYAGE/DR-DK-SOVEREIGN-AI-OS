@@ -1191,3 +1191,8 @@ Run #14: Wrangler 4.86.0 denied first bootstrap create of trtt-king-agent-execut
 <!-- kings-trigger-cloudflare-auth-path-audit-20261202
 Read main deployment workflow and all three bootstrap Wrangler configs. Credential normalization, GITHUB_ENV handoff, account-ID validation, and step ordering appear structurally correct; no confirmed token-passing code defect. The preflight proves token active + account Workers Scripts read access only, not create. Official Cloudflare docs require Workers product-scope Admin for creating a new Worker. Repeated create denial leaves effective token policy/scope or account authorization as leading unresolved cause, not independently verified. No code change, secret read, Cloudflare mutation or deployment.
 -->
+
+
+<!-- kings-cloudflare-token-summary-scope-review-20261202
+Owner-provided token summary shows Workers: Admin, Workers: Edit, Content Read under "All accounts"; Workers Scripts: Edit/Read under the exact account policy "Entire Engrtaher2017@gmail.com's Account account"; Workers Routes Edit/Read; D1 Edit. Correct prior diagnosis: Workers Admin is present, but shown at broad All accounts scope. Recommend narrowing Admin to target account 2e0c252f210e181106cf7c791b347fa4 before use. Do not roll old token until replacement is safely stored and verified. Screenshot is not independent API verification; no Cloudflare mutation/deploy performed.
+-->
