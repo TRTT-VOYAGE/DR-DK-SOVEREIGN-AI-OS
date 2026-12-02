@@ -158,3 +158,14 @@ After the private-key secret is configured, open Actions → **KING Trigger — 
 - This confirms PEM import, token minting and authenticated read access. It does **not** prove issue write access, GitHub branch/PR write access, a deployed Agent Bridge, a production persistent volume, a model runtime, or automatic ChatGPT wake-up.
 - Issue #116's earlier BLOCKED wording about secret setup and dispatch is now stale relative to Run #8; the live bridge/runtime gate remains open and must not be reported as operational.
 - No secret values were received, printed, committed or logged. No GitLab backup, Blogger, Telegram, production deployment or Racing work was performed.
+
+
+## Hosting boundary — TRTT Voyage is Blogger-hosted (2026-12-02)
+
+The owner confirmed that `www.trttvoyage.com` is hosted on Blogger. Treat Blogger as the public website/content and presentation layer only; do not treat the custom domain or Blogger blog as a general-purpose Node.js server, HTTP Agent Bridge host, persistent database, or background runtime. Do not change Blogger theme, posts, publishing state, or DNS as part of this Trigger System work.
+
+Google's Blogger documentation describes custom-domain publishing as pointing the domain to Blogger via DNS/CNAME and configuring the blog's publishing settings; it does not provision a user-managed application server ([custom domain setup](https://support.google.com/blogger/answer/1233387?hl=en), [Blogger publishing settings](https://support.google.com/blogger/answer/9691230?hl=en)).
+
+A possible free-tier backend candidate for evaluation is a separate Cloudflare Worker endpoint with D1 storage, using its own `workers.dev` hostname initially so the Blogger DNS remains untouched. Current official limits show Workers Free includes 100,000 requests/day and 10 ms CPU per invocation; D1 Free includes 5 million rows read/day, 100,000 rows written/day and 5 GB total storage. These are usage limits, not a guarantee of suitability; D1 requests can fail after daily limits are exceeded ([Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/), [D1 free-limit enforcement](https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/)).
+
+This is only an architecture candidate, not an approved or configured service. The current Node.js bridge needs a Worker-compatible ingress and D1-backed event/task persistence adapter, plus an approved runtime handoff and scoped GitHub write integration. No Cloudflare account/zone access, Worker, D1 database, DNS change, secret, deployment or runtime has been verified. Do not proceed to deployment without owner approval and access confirmation.
