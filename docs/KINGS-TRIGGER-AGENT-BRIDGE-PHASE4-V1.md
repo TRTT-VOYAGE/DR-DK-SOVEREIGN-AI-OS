@@ -238,3 +238,12 @@ This increment adds `agent-bridge/worker.mjs`, a native Cloudflare module Worker
 - The prior PR #157 status note saying “open” is superseded: GitHub now reports PR #157 merged, merge commit `6688e14019ea2ce47df5677536c89f5f8c616b20`. Its D1 adapter is present on main.
 - PR #144 remains open and GitHub currently reports `mergeable=false`; the owner-reported D1 schema itself is already applied and verified in the Cloudflare console. This Worker PR does not merge or rewrite PR #144.
 - No Cloudflare resource, secret, D1 production row, DNS, Worker deployment, GitLab, Blogger, Telegram or Racing change was made. Live D1 integration, service binding, runtime execution and automatic ChatGPT wake-up remain NOT VERIFIED.
+
+
+### Merge verification — Worker-native ingress v1 (2026-12-02)
+
+- PR #158 merged successfully at 2026-12-02T13:23:57Z; merge commit `1e1ac72f35c85748af156a14fa01ea43a448f65a`.
+- Main-branch read-back verified `agent-bridge/worker.mjs`, `tests/test_kings_trigger_worker.mjs`, the Wrangler template, Governance workflow wiring, Phase 4 documentation and both canonical memory files.
+- Governance Contract Validation run `46890904416` SUCCESS; Worker contract tests reported 8 passed / 0 failed and Worker syntax check passed.
+- Local Brain Starter CI run `46890904413` SUCCESS; Sovereign Command Router run `46890905207` SUCCESS. Separate repository inventory run `46890841020` FAILED outside this change scope and is not claimed green.
+- This is a code merge only. No Cloudflare Worker deployment, D1 binding, runtime service binding, secret, DNS or production data was configured. Automatic ChatGPT wake-up remains NOT VERIFIED.

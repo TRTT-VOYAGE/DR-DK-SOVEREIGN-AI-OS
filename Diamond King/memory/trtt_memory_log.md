@@ -1873,3 +1873,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Tests:** Added mocked Worker contract tests for liveness, authentication, missing runtime fail-closed behavior, valid handoff, duplicate suppression, policy rejection, runtime failure and body-size limit. CI test/syntax wiring updated.
 - **Verification boundary:** Tests are mock-based; no live Cloudflare D1 binding, real token, deployed Worker, private service binding, downstream runtime, GitHub write adapter, end-to-end PR execution or automatic ChatGPT wake-up is verified. No Cloudflare resource, secret, D1 data, DNS, deployment, GitLab, Blogger, Telegram or Racing work performed.
 - **Next gate:** Run CI, read back every changed file, open one feature-branch PR. Deployment and production secret configuration remain outside this approval and require a separately verified environment.
+
+
+## 2026-12-02 — PR #158 merge and main read-back verification
+
+- **PR:** [#158](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/158) merged successfully at `2026-12-02T13:23:57Z`.
+- **Merge commit:** `1e1ac72f35c85748af156a14fa01ea43a448f65a`.
+- **CI:** Governance Contract Validation run `46890904416` SUCCESS; Worker ingress contract tests 8 passed / 0 failed; `node --check agent-bridge/worker.mjs` passed. Local Brain Starter run `46890904413` SUCCESS; Sovereign Command Router run `46890905207` SUCCESS. Separate repository inventory run `46890841020` FAILED outside this task scope.
+- **Read-back:** Main confirms Worker entrypoint, Worker tests, Wrangler template, workflow wiring, docs and both canonical memory updates. Worker source SHA `2eaefc2db38dff0c05b3621ed8c30f3199594ba1`; test SHA `83355f158557a950ad7f24919ba9da616b2c59d0`.
+- **Boundary:** Merge is code-only. No Cloudflare deployment, live D1 binding, private runtime service, secret, DNS or production data configured. GitHub write adapter and automatic ChatGPT wake-up remain NOT VERIFIED.
+- **Next gate:** Owner must obtain the non-secret Cloudflare D1 database ID and configure the Worker D1 binding plus an approved private runtime service; deployment remains separately gated.
