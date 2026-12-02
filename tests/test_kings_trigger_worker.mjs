@@ -52,8 +52,9 @@ function harness({claimResult="claimed", durableTask=task, runtimeStatus=202}={}
   });
   const env={
     TRTT_KING_DB:{prepare(){},batch(){}},
-    KING_RUNTIME:{async fetch(req){calls.runtime++;calls.runtimeBody=await req.json();return new Response(null,{status:runtimeStatus});}},
-    KING_RUNTIME_CALLBACK_SECRET:"a".repeat(64)
+    KING_RUNTIME:{async fetch(req){calls.runtime++;calls.runtimeBody=await req.json();calls.runtimeAuthorization=req.headers.get("authorization");return new Response(null,{status:runtimeStatus});}},
+    KING_RUNTIME_CALLBACK_SECRET:"a".repeat(64),
+    KING_RUNTIME_INGRESS_SECRET:"c".repeat(64)
   };
   return {handler,env,calls};
 }
@@ -101,6 +102,7 @@ test("valid event is authenticated through GitHub Issue lookup and handed to pri
   assert.equal(calls.complete.length,0);
   assert.equal(calls.fail.length,0);
   assert.deepEqual(calls.runtimeBody,{event,task,attempt:{attempt_number:1}});
+  assert.equal(calls.runtimeAuthorization,"Bearer "+"c".repeat(64));
 });
 
 test("completed duplicate event is suppressed before runtime handoff",async()=>{

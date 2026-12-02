@@ -388,3 +388,16 @@ The manual staging workflow was executed successfully and independently inspecte
 - No DNS/Blogger changes, GitLab backup, Blogger draft, Telegram publication or TRTT-WORLD-RACING work is included.
 
 **Current status:** GitHub App scoped write capability **PASS**; end-to-end Trigger System **NOT VERIFIED / BLOCKED** on private runtime and Cloudflare activation.
+
+
+## Private Runtime Worker integration increment — 2026-12-02
+
+- Added `agent-bridge/private-runtime-worker.mjs` as a private service-binding runtime adapter.
+- Ingress-to-runtime handoff now requires a shared 64+ hex `KING_RUNTIME_INGRESS_SECRET`; ingress sends it only in the private Service Binding request.
+- Runtime validates the event envelope, task policy, repository allowlist and attempt identity before forwarding to `KING_AGENT_EXECUTOR`.
+- Runtime reports a terminal result to ingress using the existing authenticated `KING_RUNTIME_CALLBACK_SECRET` callback. For async executor acceptance (202), the executor must call the runtime's authenticated `/v1/executor/events/{event_id}/complete|fail` callback using `KING_AGENT_EXECUTOR_CALLBACK_SECRET`.
+- Runtime health reports liveness/configuration only and never exposes secret values.
+- Added private runtime Wrangler template and contract tests; governance CI runs both ingress and private runtime tests.
+- `KING_AGENT_EXECUTOR` is deliberately not configured yet. The runtime fails closed with 503 until an actual approved agent-executor Worker/service is built and bound. This adapter does not wake ChatGPT or provide a model by itself.
+- Required Cloudflare secrets: `KING_RUNTIME_INGRESS_SECRET` on ingress and runtime; `KING_RUNTIME_CALLBACK_SECRET` on ingress and runtime; `KING_AGENT_EXECUTOR_CALLBACK_SECRET` on runtime and the future executor. Use distinct random values, 64+ hex characters; never commit or send them in chat.
+- Deployment, live Service Binding, executor availability, D1 integration and end-to-end execution remain NOT VERIFIED. No production deployment was performed.

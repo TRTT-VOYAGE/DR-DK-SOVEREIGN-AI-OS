@@ -160,6 +160,10 @@ export function createWorkerHandler({
     if (!env.KING_RUNTIME || typeof env.KING_RUNTIME.fetch !== "function") {
       return jsonResponse(503, {error:"private runtime service binding is not configured"});
     }
+    if (typeof env.KING_RUNTIME_INGRESS_SECRET !== "string" ||
+        !/^[a-fA-F0-9]{64,}$/.test(env.KING_RUNTIME_INGRESS_SECRET)) {
+      return jsonResponse(503, {error:"private runtime ingress authentication is not configured"});
+    }
 
     let github, taskStore, eventStore, task;
     try {
@@ -205,7 +209,8 @@ export function createWorkerHandler({
         "https://king-runtime.internal/v1/execute",
         {
           method:"POST",
-          headers:{"content-type":"application/json", "cache-control":"no-store"},
+          headers:{"content-type":"application/json", "cache-control":"no-store",
+            "authorization":"Bearer " + env.KING_RUNTIME_INGRESS_SECRET},
           body:JSON.stringify({event, task, attempt:{attempt_number:attempt.attempt_number}})
         }
       ));
