@@ -1181,3 +1181,8 @@ Run #11 (GitHub Actions run ID 46928339064) again failed at first bootstrap depl
 <!-- kings-trigger-cloudflare-permission-preflight-20261202
 Workflow adds mode=preflight (default) and mode=deploy. Read-only preflight checks token active status and GET access to Workers Scripts in the configured account; it does not deploy or mutate Workers. Workers product Admin/create permission remains NOT VERIFIED because read-only API calls cannot prove create authority. No token values accessed; no Cloudflare API request/deployment performed by the agent.
 -->
+
+
+<!-- kings-trigger-owner-reports-cloudflare-preflight-success-20261202
+Owner reports Cloudflare preflight SUCCESS. Run logs were not independently inspected in this checkpoint. Preflight proves only token active + target-account Workers Scripts read access; create permission remains unproven and no Worker is deployed by preflight. Next: owner-run mode=deploy with DEPLOY_KING_AGENT_EXECUTOR, then verify workflow, health/readiness and staging event. No downstream stages or Racing work performed.
+-->
