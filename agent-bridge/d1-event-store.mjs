@@ -187,30 +187,53 @@ export function createD1EventStore({db, clock = () => new Date().toISOString()})
       throw new Error("D1 did not create an execution attempt; inspect event and task records");
     },
 
+    async getAttempt(eventId, attemptNumber) {
+      if (typeof eventId !== "string" || !EVENT_ID.test(eventId)) throw new Error("invalid event ID");
+      if (!Number.isSafeInteger(attemptNumber) || attemptNumber < 1) throw new Error("invalid attempt number");
+      return first(db, `
+        SELECT task_id, attempt_number, status
+        FROM execution_attempts
+        WHERE event_id=? AND attempt_number=?
+        LIMIT 1
+      `, [eventId, attemptNumber]);
+    },
+
+    async getActiveAttempt(eventId) {
+      if (typeof eventId !== "string" || !EVENT_ID.test(eventId)) throw new Error("invalid event ID");
+      return first(db, `
+        SELECT task_id, attempt_number, status
+        FROM execution_attempts
+        WHERE event_id=? AND status='claimed'
+        ORDER BY attempt_number DESC LIMIT 1
+      `, [eventId]);
+    },
+
     async complete(eventId, details = {}) {
       if (typeof eventId !== "string" || !EVENT_ID.test(eventId)) throw new Error("invalid event ID");
+      if (typeof details.task_id !== "string" || !Number.isSafeInteger(details.attempt_number) || details.attempt_number < 1) {
+        throw new Error("task ID and attempt number are required to complete an execution");
+      }
       const result = await statement(db, `
         UPDATE execution_attempts
         SET status='completed', finished_at=?, output_summary=?
-        WHERE event_id=? AND status='claimed'
-          AND attempt_number=(SELECT MAX(attempt_number) FROM execution_attempts WHERE event_id=?)
+        WHERE event_id=? AND task_id=? AND attempt_number=? AND status='claimed'
         RETURNING attempt_id
-      `, [clock(), safeSummary(details,"completed"), eventId, eventId]).all();
-      if (!rowsOf(result).length) throw new Error("event must have an active claimed attempt before completion");
+      `, [clock(), safeSummary(details,"completed"), eventId, details.task_id, details.attempt_number]).all();
+      if (!rowsOf(result).length) throw new Error("the specified execution attempt is not active");
       return "completed";
     },
 
-    async fail(eventId, reason = "execution_failed") {
+    async fail(eventId, reason = "execution_failed", attemptNumber) {
       if (typeof eventId !== "string" || !EVENT_ID.test(eventId)) throw new Error("invalid event ID");
+      if (!Number.isSafeInteger(attemptNumber) || attemptNumber < 1) throw new Error("attempt number is required to fail an execution");
       const safeReason = String(reason).replace(/[^A-Za-z0-9_.:-]/g,"_").slice(0,160) || "execution_failed";
       const result = await statement(db, `
         UPDATE execution_attempts
         SET status='failed', finished_at=?, error_code=?, output_summary=?
-        WHERE event_id=? AND status='claimed'
-          AND attempt_number=(SELECT MAX(attempt_number) FROM execution_attempts WHERE event_id=?)
+        WHERE event_id=? AND attempt_number=? AND status='claimed'
         RETURNING attempt_id
-      `, [clock(), safeReason, safeReason, eventId, eventId]).all();
-      if (!rowsOf(result).length) throw new Error("event must have an active claimed attempt before failure");
+      `, [clock(), safeReason, safeReason, eventId, attemptNumber]).all();
+      if (!rowsOf(result).length) throw new Error("the specified execution attempt is not active");
       return "failed";
     }
   };

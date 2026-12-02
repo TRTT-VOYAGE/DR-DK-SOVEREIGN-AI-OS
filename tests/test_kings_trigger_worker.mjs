@@ -36,11 +36,13 @@ function request(body=event, options={}) {
 }
 
 function harness({claimResult="claimed", durableTask=task, runtimeStatus=202}={}) {
-  const calls={github:0, claim:0, complete:0, fail:[], runtime:0, runtimeBody:null};
+  const calls={github:0, claim:0, complete:[], fail:[], runtime:0, runtimeBody:null};
   const eventStore={
     async claim(){calls.claim++;return claimResult;},
-    async complete(){calls.complete++;return "completed";},
-    async fail(_id,reason){calls.fail.push(reason);return "failed";}
+    async getAttempt(_id,attemptNumber){return {task_id:event.task_id,attempt_number:attemptNumber,status:"claimed"};},
+    async getActiveAttempt(){return {task_id:event.task_id,attempt_number:1,status:"claimed"};},
+    async complete(_id,details){calls.complete.push(details);return "completed";},
+    async fail(_id,reason,attemptNumber){calls.fail.push({reason,attemptNumber});return "failed";}
   };
   const handler=createWorkerHandler({
     githubFactory:({token})=>{assert.match(token,/^ghs_/);calls.github++;return {getIssue:async()=>({number:event.issue_number})};},
@@ -50,7 +52,8 @@ function harness({claimResult="claimed", durableTask=task, runtimeStatus=202}={}
   });
   const env={
     TRTT_KING_DB:{prepare(){},batch(){}},
-    KING_RUNTIME:{async fetch(req){calls.runtime++;calls.runtimeBody=await req.json();return new Response(null,{status:runtimeStatus});}}
+    KING_RUNTIME:{async fetch(req){calls.runtime++;calls.runtimeBody=await req.json();return new Response(null,{status:runtimeStatus});}},
+    KING_RUNTIME_CALLBACK_SECRET:"a".repeat(64)
   };
   return {handler,env,calls};
 }
@@ -88,14 +91,16 @@ test("valid event is authenticated through GitHub Issue lookup and handed to pri
     status:"accepted",
     event_id:event.event_id,
     task_id:event.task_id,
+    execution_status:"pending",
+    attempt_number:1,
     runtime_status:202
   });
   assert.equal(calls.github,1);
   assert.equal(calls.claim,1);
   assert.equal(calls.runtime,1);
-  assert.equal(calls.complete,1);
+  assert.equal(calls.complete.length,0);
   assert.equal(calls.fail.length,0);
-  assert.deepEqual(calls.runtimeBody,{event,task});
+  assert.deepEqual(calls.runtimeBody,{event,task,attempt:{attempt_number:1}});
 });
 
 test("completed duplicate event is suppressed before runtime handoff",async()=>{
@@ -104,14 +109,14 @@ test("completed duplicate event is suppressed before runtime handoff",async()=>{
   assert.equal(response.status,200);
   assert.equal((await response.json()).status,"duplicate_ignored");
   assert.equal(calls.runtime,0);
-  assert.equal(calls.complete,0);
+  assert.equal(calls.complete.length,0);
 });
 
 test("policy-rejected task is recorded as failed and never reaches runtime",async()=>{
   const {handler,env,calls}=harness({durableTask:{...task,requested_action:"merge"}});
   const response=await handler(request(),env);
   assert.equal(response.status,403);
-  assert.deepEqual(calls.fail,["task_policy_rejected"]);
+  assert.deepEqual(calls.fail,[{reason:"task_policy_rejected",attemptNumber:1}]);
   assert.equal(calls.runtime,0);
 });
 
@@ -119,8 +124,8 @@ test("runtime handoff failure records a failed attempt",async()=>{
   const {handler,env,calls}=harness({runtimeStatus:503});
   const response=await handler(request(),env);
   assert.equal(response.status,502);
-  assert.deepEqual(calls.fail,["runtime_handoff_failed"]);
-  assert.equal(calls.complete,0);
+  assert.deepEqual(calls.fail,[{reason:"runtime_handoff_failed",attemptNumber:1}]);
+  assert.equal(calls.complete.length,0);
 });
 
 test("rejects oversized payloads before parsing",async()=>{
@@ -136,4 +141,65 @@ test("rejects oversized payloads before parsing",async()=>{
   const response=await handler(large,env);
   assert.equal(response.status,413);
   assert.equal(calls.github,0);
+});
+
+const callbackRequest=(outcome="complete",body={task_id:event.task_id,attempt_number:1,result_status:"finished"})=>new Request(
+  `https://worker.test/v1/runtime/events/${event.event_id}/${outcome}`,
+  {method:"POST",headers:{
+    "content-type":"application/json",
+    "authorization":`Bearer ${"a".repeat(64)}`
+  },body:JSON.stringify(body)}
+);
+
+test("authenticated runtime completion callback closes only the active attempt",async()=>{
+  const {handler,env,calls}=harness();
+  const response=await handler(callbackRequest(),env);
+  assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),{
+    status:"completed",event_id:event.event_id,attempt_number:1
+  });
+  assert.deepEqual(calls.complete,[{
+    task_id:event.task_id,attempt_number:1,result_status:"finished"
+  }]);
+});
+
+test("runtime callback rejects an invalid secret",async()=>{
+  const {handler,env,calls}=harness();
+  const req=new Request(`https://worker.test/v1/runtime/events/${event.event_id}/complete`,{
+    method:"POST",headers:{"content-type":"application/json","authorization":`Bearer ${"b".repeat(64)}`},
+    body:JSON.stringify({task_id:event.task_id,attempt_number:1,result_status:"finished"})
+  });
+  const response=await handler(req,env);
+  assert.equal(response.status,401);
+  assert.equal(calls.complete.length,0);
+});
+
+test("runtime callback rejects a stale attempt number",async()=>{
+  const {handler,env,calls}=harness();
+  const response=await handler(callbackRequest("complete",{
+    task_id:event.task_id,attempt_number:2,result_status:"finished"
+  }),env);
+  assert.equal(response.status,409);
+  assert.equal(calls.complete.length,0);
+});
+
+test("authenticated runtime failure callback records failure",async()=>{
+  const {handler,env,calls}=harness();
+  const response=await handler(callbackRequest("fail",{
+    task_id:event.task_id,attempt_number:1,error_code:"runtime_execution_failed"
+  }),env);
+  assert.equal(response.status,200);
+  assert.deepEqual(calls.fail,[{reason:"runtime_execution_failed",attemptNumber:1}]);
+});
+
+test("duplicate runtime completion callback is idempotently acknowledged",async()=>{
+  const {handler,env}=harness();
+  const eventStore={
+    async getAttempt(){return {task_id:event.task_id,attempt_number:1,status:"completed"};},
+    async getActiveAttempt(){throw new Error("completed callback must not need active attempt");}
+  };
+  const duplicateHandler=createWorkerHandler({eventStoreFactory:()=>eventStore});
+  const response=await duplicateHandler(callbackRequest(),env);
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).status,"duplicate_ignored");
 });

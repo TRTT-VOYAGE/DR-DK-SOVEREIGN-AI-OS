@@ -1944,3 +1944,20 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Actions not performed:** No Cloudflare deployment, secret configuration, DNS change, production D1 data write, GitLab backup, Blogger, Telegram, Racing, or paused-project work.
 - **Next step:** Fix the 202-accepted versus execution-completed lifecycle semantics and add durable runtime completion/failure callbacks before any deployment or end-to-end activation.
 - **Status:** PR #159–#161 merge verification PASS; D1 template ID read-back PASS; PR #161 CI NOT VERIFIED; live Trigger System activation BLOCKED.
+
+
+## 2026-12-02 — Runtime accepted/pending lifecycle correction v2
+
+- **Trigger:** Owner instructed DIAMOND KING to do the current Trigger System work together after the status audit.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; feature branch: `feature/kings-trigger-runtime-ack-lifecycle-v2-20261202`; base: `main`.
+- **PR #162 verification:** GitHub now reports PR #162 merged, merge commit `67cf59d9f84b658892a97843f2f181e0e87d5f4c`. This is a new read-back result; earlier open/mergeability snapshot was stale.
+- **Finding addressed:** The Worker previously marked an event completed immediately after private runtime HTTP 202. HTTP 202 only means accepted, not executed.
+- **Code change:** Worker ingress now leaves the D1 attempt `claimed` after HTTP 202 and responds `execution_status: pending`. It passes the exact attempt number to the private runtime.
+- **Terminal callback contract:** Added authenticated `POST /v1/runtime/events/{event_id}/complete` and `/fail` callbacks. The callback requires `KING_RUNTIME_CALLBACK_SECRET` (64+ hexadecimal characters, configured only in the secret managers of the ingress and private runtime Workers), checks task and attempt identity, and records the terminal result only for the exact active attempt. Repeated same-outcome callbacks are acknowledged idempotently; stale attempts are rejected.
+- **D1 adapter:** Added exact attempt lookup; completion/failure SQL is scoped to event ID, task ID (for completion), attempt number and `claimed` state. Retry attempt 2 cannot be closed by a late callback for attempt 1.
+- **Tests:** Updated Worker mocked contract tests for pending 202, completion/failure callbacks, invalid secret, stale attempt, duplicate callback and handoff failure. Updated D1 mock contract tests for exact-attempt lookup and retry isolation.
+- **Documentation:** Added callback payloads, secret requirements, deployment boundary and missing callback-timeout/reconciliation limitation to Phase 4 docs.
+- **Memory:** This append-only entry and matching HTML marker are part of the feature branch; read-back and PR/CI evidence must be verified before merge.
+- **Boundaries:** No Cloudflare deployment, secret configuration, D1 production write, DNS, GitHub App permission change, GitHub write adapter, GitLab, Blogger, Telegram or Racing action. No automatic ChatGPT wake-up verified.
+- **Remaining blockers:** Private runtime Worker does not yet exist/has not been verified; callback URL and secret are not configured; no callback timeout/reconciliation worker; GitHub App currently Issues/Metadata read-only and no branch/commit/PR write adapter; no end-to-end execution.
+- **Status:** Code change and tests pending CI. Live Trigger System remains BLOCKED pending runtime implementation, scoped GitHub write adapter, secret/service configuration, owner-approved deployment and end-to-end verification.
