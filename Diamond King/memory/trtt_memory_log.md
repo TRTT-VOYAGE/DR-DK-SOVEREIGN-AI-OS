@@ -2267,3 +2267,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Correction to prior diagnosis: this token summary does include Workers Admin; it is not accurate to say the token lacks Workers Admin. However, the Workers Admin permission appears scoped to `All accounts`, which is broader than necessary. The exact-account policy section shows Workers Scripts Edit, but the screenshot does not prove that the Workers Admin permission is restricted to the target account.
 - Recommendation: before saving/rolling or using this token, narrow Workers Admin to the single target account `2e0c252f210e181106cf7c791b347fa4` if Cloudflare's UI permits. Keep only the minimum permissions required for the deployment workflow. Do not roll the existing token until a replacement token is safely created, stored as the GitHub Environment secret, and verified; never expose token values.
 - The screenshot is a user-provided UI summary, not an independent Cloudflare API verification. No token value was accessed, no Cloudflare change/deployment was performed, and deployment remains NOT VERIFIED.
+
+
+## 2026-12-02 — Owner reports Cloudflare preflight all-success
+- Trigger: owner message `All sucesses` after being directed to run the KING Trigger Cloudflare workflow in `preflight` mode.
+- Evidence classification: owner-reported success only; the actual Actions run URL, run ID, and step output were not supplied in this message and were not independently fetched.
+- Scope: record the report only. Do not infer that any Worker was deployed, that write/create permission was tested, or that the live Agent Bridge is operational.
+- Actions: append-only memory checkpoint and HTML marker on a feature branch; no code/config changes, no Cloudflare API call or deployment by the assistant.
+- Verification: GitHub file read-back pending; Cloudflare deployment remains NOT VERIFIED.
