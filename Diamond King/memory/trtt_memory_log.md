@@ -1834,3 +1834,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Changes:** Append this boundary and candidate assessment to Phase 4 documentation and both canonical memory files on this feature branch; no secrets or DNS changes.
 - **Status:** Blogger hosting boundary PASS; backend provider/account BLOCKED pending owner confirmation; production Agent Bridge and automatic ChatGPT wake-up NOT VERIFIED.
 - **Out of scope:** GitLab, Blogger publishing/drafts, Telegram, production deployment and Racing remain paused/not executed.
+
+
+## 2026-12-02 — D1 tasks table verified
+
+- **Trigger:** Owner supplied Cloudflare D1 Console query result for `SELECT name, type FROM sqlite_master WHERE type = 'table' AND name = 'tasks';`.
+- **Observed evidence:** Result returned exactly `tasks | table`.
+- **Status:** Initial `tasks` application table creation PASS and read-back PASS. Remaining five application tables, indexes and append-only triggers are NOT INSTALLED / NOT VERIFIED.
+- **Next step:** Provide the `events` table statement separately; continue one table at a time and verify each through `sqlite_master`.
+- **Security / boundaries:** No secrets requested or stored; no agent-side D1 write, Worker deployment, DNS change or production runtime action.
