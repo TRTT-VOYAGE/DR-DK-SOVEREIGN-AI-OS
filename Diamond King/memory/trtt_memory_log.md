@@ -1772,3 +1772,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated Issue #116 with the new one-time owner setup: create repository Actions secret `TRTT_GITHUB_APP_PRIVATE_KEY` containing the PEM private-key contents. The workflow now mints a short-lived token scoped to this repository and Issues: read, then revokes it at job completion.
 - Issue #116 remains OPEN and BLOCKED pending owner secret configuration and manual workflow dispatch. No private key/token value received, no secret configured, no workflow dispatched, and no live authenticated GET performed.
 - Agent Bridge runtime and automatic ChatGPT wake-up remain NOT VERIFIED. No GitLab backup, Blogger draft, Telegram publication or Racing work performed.
+
+
+## 2026-12-02 — PR #135 merged; owner setup checkpoint
+- PR #135 `Record PR 134 merge and Issue 116 staging setup` merged successfully at 2026-12-02T09:39:52Z. Merge commit: `331c00d03799fc7dc9d79001f13493707ae34b1f`; GitHub API read-back confirms `merged=true`.
+- PR #135 check run `check` completed SUCCESS. Main read-back confirms the appended memory records and the updated staging workflow are present.
+- Issue #116 was read back after update: remains OPEN; its body now correctly requires only the repository Actions secret `TRTT_GITHUB_APP_PRIVATE_KEY` containing the PEM private-key contents.
+- No GitHub Actions secret can be configured through the available GitHub connector. No PEM/token value was received or stored. Workflow dispatch and live authenticated Issue #116 GET remain NOT TESTED.
+- Next and only owner action: add `TRTT_GITHUB_APP_PRIVATE_KEY` under repository Settings → Secrets and variables → Actions. Then the manual workflow can mint a scoped one-hour token, run exactly one read-only GET, and revoke the token. Agent Bridge runtime and automatic ChatGPT wake-up remain NOT VERIFIED.
