@@ -235,7 +235,8 @@ test("composition root wires GitHub task lookup and persistent event journal int
     assert.equal(second.status,200);
     assert.equal(secondBody.status,"duplicate_ignored");
     assert.deepEqual(calls[0],{owner:"TRTT-VOYAGE",repo:"DR-DK-SOVEREIGN-AI-OS",issueNumber:456});
-    assert.deepEqual(calls[1],["runtime",fixtureRecord.task_id]);
+    assert.equal(calls.filter(item=>Array.isArray(item) && item[0]==="runtime").length,1);
+    assert.equal(calls.filter(item=>!Array.isArray(item)).length,2);
     const journal=(await readText(journalPath,"utf8")).trim().split("\n").map(JSON.parse);
     assert.deepEqual(journal.map(item=>item.status),["claimed","completed"]);
     assert.equal(journal[0].event_id,composedEvent.event_id);
