@@ -156,3 +156,9 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 
 - Read-only GitHub REST task Issue adapter: [agent-bridge/github-rest-client.mjs](agent-bridge/github-rest-client.mjs). It uses an injected short-lived installation token and is restricted to the canonical OS repository. No token is stored in source.
+
+
+## KING's Trigger — authenticated staging GitHub probe
+
+- [Read-only staging probe](scripts/probe_github_staging.mjs) verifies one open durable task Issue using a runtime-injected, read-only GitHub App installation token. It is not run in CI and never writes to GitHub.
+- [Staging probe setup and security boundary](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md#authenticated-staging-read-probe).

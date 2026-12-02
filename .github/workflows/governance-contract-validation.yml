@@ -6,6 +6,7 @@ on:
       - "feature/**"
     paths:
       - "agent-bridge/**"
+      - "scripts/probe_github_staging.mjs"
       - "tests/test_kings_trigger_agent_bridge.mjs"
       - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
       - ".github/workflows/governance-contract-validation.yml"
@@ -33,6 +34,7 @@ on:
       - "tests/test_kings_trigger_queue.mjs"
       - "docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
       - "agent-bridge/**"
+      - "scripts/probe_github_staging.mjs"
       - "tests/test_kings_trigger_agent_bridge.mjs"
       - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
       - ".github/workflows/trtt-sovereign-trigger.yml"
@@ -79,3 +81,5 @@ jobs:
 
       - name: Run KING Trigger Agent Bridge contract tests
         run: node --test tests/test_kings_trigger_agent_bridge.mjs
+      - name: Syntax-check staging probe
+        run: node --check scripts/probe_github_staging.mjs
