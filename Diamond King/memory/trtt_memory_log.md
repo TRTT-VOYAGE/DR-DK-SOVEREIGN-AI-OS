@@ -1908,3 +1908,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** Configuration write succeeded; final branch read-back and PR CI status pending.
 - **Boundary:** No Cloudflare login/browser session, deployment, secret configuration, DNS modification, or production D1 data write performed. No runtime service name or deployed runtime is yet verified.
 - **Status:** D1 identifier resolved from owner-supplied URL; live Trigger System activation remains BLOCKED pending approved private runtime implementation/configuration and separately authorized deployment.
+
+
+## 2026-12-02 — D1 identifier configuration read-back complete
+
+- **Branch:** `feature/kings-trigger-final-readiness-checkpoint-20261202`; PR #160.
+- **Read-back:** `wrangler.example.toml` contains the owner-supplied D1 identifier `f6757ff6-f0cc-4868-9eaf-d34462c7f957` for binding `TRTT_KING_DB`; `Diamond King/memory/trtt_memory_log.md` contains the D1 URL decision; `Diamond King/trttmagic.html` contains the matching memory marker.
+- **Remaining placeholder:** `KING_RUNTIME` still references `REPLACE_WITH_APPROVED_PRIVATE_RUNTIME_WORKER`; no deployed private runtime service has been verified.
+- **CI:** PR workflow runs for the latest branch head have not yet been returned/verified.
+- **Status:** D1 config and append-only memory read-back PASS; PR #160 remains open for review; live deployment and end-to-end execution NOT TESTED.
