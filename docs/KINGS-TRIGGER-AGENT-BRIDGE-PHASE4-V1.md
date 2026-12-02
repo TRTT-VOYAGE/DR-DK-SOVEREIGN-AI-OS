@@ -112,3 +112,14 @@ The successful CI validates the reference receiver and tests only. It does not p
 - The module refuses to start when any dependency is missing. It does not read secrets from files, environment variables, or GitHub Actions and does not create credentials.
 - Integration test exercises a signed HTTP event through task lookup, policy validation, durable claim, mock runtime handoff, completion, and duplicate delivery suppression. The test uses a temporary filesystem journal and mocked GitHub/runtime adapters.
 - This is a staging composition proof only. No live GitHub API adapter, secret manager, production persistent volume, model runtime or public HTTPS endpoint is configured. A real runtime must independently enforce scoped feature-branch operations and owner approval gates.
+
+
+## Read-only GitHub REST task adapter — staging integration
+
+- `agent-bridge/github-rest-client.mjs` implements only `GET /repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/issues/{issue_number}`.
+- It rejects any owner/repository outside the fixed allowlist, validates the positive issue number, disables redirects, sends the GitHub JSON/API-version headers and obtains a short-lived GitHub App installation token by dependency injection.
+- It exposes no write operations and never logs or persists the token. Use the minimum GitHub App permission needed to read repository Issues; do not use a personal access token with broad scopes.
+- `createGitHubBackedAgentBridgeServer` composes this REST client with the existing Issue task-store, durable event journal and injected runtime.
+- Tests use a mocked fetch transport. They verify the exact URL, GET-only behavior, token header, repository boundary, invalid token/issue rejection and API 404/403 handling.
+
+**Not live-verified:** no actual GitHub App, installation token, live API call, host secret manager, persistent production volume, HTTPS ingress or agent runtime has been configured. The adapter is ready for controlled staging configuration, not public deployment.

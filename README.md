@@ -153,3 +153,6 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 - [Configured server composition root](agent-bridge/create-server.mjs) wires the allowlisted GitHub Issue task store and persistent file event store into the authenticated HTTP receiver. GitHub transport, secret and runtime are injected by the host.
 - [Phase 4 Agent Bridge proof and deployment gates](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
+
+
+- Read-only GitHub REST task Issue adapter: [agent-bridge/github-rest-client.mjs](agent-bridge/github-rest-client.mjs). It uses an injected short-lived installation token and is restricted to the canonical OS repository. No token is stored in source.
