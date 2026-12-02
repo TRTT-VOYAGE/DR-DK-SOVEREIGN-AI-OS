@@ -1,6 +1,8 @@
 name: "👑💎 TRTT Voyage — Sovereign Trigger Console"
 
 on:
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       command:
@@ -88,6 +90,7 @@ concurrency:
 
 jobs:
   queue-and-inspect:
+    if: github.event_name != 'issue_comment' || (github.actor == 'TRTT-VOYAGE' && github.event.comment.body == '/king-trigger START' && !github.event.issue.pull_request)
     name: "Validate trigger, persist task state and inspect request"
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -101,7 +104,7 @@ jobs:
         id: trigger
         uses: actions/github-script@v7
         env:
-          REQUESTED_COMMAND: ${{ inputs.command }}
+          REQUESTED_COMMAND: ${{ github.event_name == 'issue_comment' && 'ISSUE_COMMENT_START' || inputs.command }}
           TASK_ID: ${{ inputs.task_id }}
           TASK_TITLE: ${{ inputs.task_title }}
           TASK_DETAILS: ${{ inputs.task_details }}
@@ -134,7 +137,16 @@ jobs:
             const stamp = new Date().toISOString();
             let summaryTitle = command, summaryUrl = "", summaryMessage = "", durableIssueNumber = "";
 
-            if (command === "QUEUE_TASK") {
+            if (command === "ISSUE_COMMENT_START") {
+              const { validateIssueCommentStart } = await import(`file://${process.env.GITHUB_WORKSPACE}/scripts/kings_trigger_comment.mjs`);
+              const start = validateIssueCommentStart({eventName:context.eventName,actor:context.actor,commentBody:context.payload.comment?.body,issue:context.payload.issue},{extractQueueRecord});
+              if (!start.ok) { core.setFailed(start.error); return; }
+              summaryTitle = start.record.title;
+              summaryUrl = context.payload.issue.html_url;
+              durableIssueNumber = String(start.issueNumber);
+              process.env.TASK_ID = start.record.task_id;
+              summaryMessage = "Owner-authenticated issue comment accepted; dispatching the existing durable task to the Cloudflare Agent Bridge.";
+            } else if (command === "QUEUE_TASK") {
               const parseJsonInput = (name, fallback) => {
                 const raw = (process.env[name] || "").trim();
                 if (!raw) return fallback;
@@ -223,11 +235,12 @@ jobs:
               .addTable([[{data:"Field",header:true},{data:"Result",header:true}],["Task",summaryTitle],["Result",summaryMessage],["Scope",owner+"/"+repo]])
               .addLink("Open durable record",summaryUrl).write();
             core.setOutput("record_url",summaryUrl);
+            core.setOutput("should_dispatch", command === "QUEUE_TASK" || command === "ISSUE_COMMENT_START" ? "true" : "false");
             core.setOutput("task_issue_number",durableIssueNumber);
             core.setOutput("task_id",process.env.TASK_ID || "");
 
       - name: Mint repository-scoped GitHub App task-read token
-        if: inputs.command == 'QUEUE_TASK'
+        if: steps.trigger.outputs.should_dispatch == 'true'
         id: agent-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
@@ -250,4 +263,4 @@ jobs:
         run: |
           echo "TRTT trigger workflow completed."
           echo "Task state is stored in a GitHub issue; checkpoint events are append-only comments."
-          echo "This run does not wake ChatGPT or perform an automatic merge."
+          echo "This run dispatches only a bounded deterministic task; it does not wake ChatGPT or generate an LLM plan."
