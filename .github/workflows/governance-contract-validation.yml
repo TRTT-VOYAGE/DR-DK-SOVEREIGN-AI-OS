@@ -24,6 +24,9 @@ on:
       - "scripts/kings_trigger_queue.mjs"
       - "tests/test_kings_trigger_queue.mjs"
       - "docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
+      - "agent-bridge/**"
+      - "tests/test_kings_trigger_agent_bridge.mjs"
+      - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
       - ".github/workflows/trtt-sovereign-trigger.yml"
       - ".github/workflows/governance-contract-validation.yml"
 
@@ -65,3 +68,6 @@ jobs:
         run: node --test tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
         run: node --test tests/test_kings_trigger_queue.mjs
+
+      - name: Run KING Trigger Agent Bridge contract tests
+        run: node --test tests/test_kings_trigger_agent_bridge.mjs
