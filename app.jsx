@@ -28,7 +28,13 @@ function App() {
   useEffect(() => {
     if (IS_GITHUB_PAGES) return;
     requestJson("/api/health")
-      .then(data => setStatus("Local gateway online · " + (data.model || "ready")))
+      .then(data => {
+        if (data.readiness === "ready") {
+          setStatus("AI ready · " + (data.model || "configured model"));
+        } else {
+          setStatus("Gateway online · AI not ready · " + (data.ollama?.status || "readiness unknown"));
+        }
+      })
       .catch(error => setStatus("Gateway unavailable · " + error.message));
   }, []);
 
