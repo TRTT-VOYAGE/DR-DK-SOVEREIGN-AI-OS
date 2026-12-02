@@ -1834,3 +1834,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Changes:** Append this boundary and candidate assessment to Phase 4 documentation and both canonical memory files on this feature branch; no secrets or DNS changes.
 - **Status:** Blogger hosting boundary PASS; backend provider/account BLOCKED pending owner confirmation; production Agent Bridge and automatic ChatGPT wake-up NOT VERIFIED.
 - **Out of scope:** GitLab, Blogger publishing/drafts, Telegram, production deployment and Racing remain paused/not executed.
+
+
+## 2026-12-02 — Owner D1 Console schema execution checkpoint
+
+- **Trigger:** Owner supplied Cloudflare D1 Console output for database `trtt-king-db` after attempting the initial six-table schema.
+- **Observed evidence:** `PRAGMA foreign_key_check;` executed successfully; `sqlite_master` query returned only Cloudflare internal `_cf_KV` as a table; the pasted schema submission returned **“No SQL statements detected.”**
+- **Assessment:** The six application tables, indexes and append-only triggers are NOT INSTALLED / NOT VERIFIED. Do not claim schema deployment PASS. Database itself is reachable; no evidence of data loss or corruption.
+- **Guidance:** Cloudflare D1 official Debug D1 documentation defines “No SQL statements detected” as input containing no SQL statements. Re-submit valid SQL statements, preferably in small independently verifiable batches; then query `sqlite_master` and run `PRAGMA foreign_key_check;` again.
+- **Security:** No secrets requested, exposed, or stored. No D1 API, Worker, DNS, production runtime or database write was executed by the agent.
+- **Next step:** Give owner one small SQL statement to run in the Console, verify the resulting table, then continue with the remaining schema in safe batches.
+- **Status:** D1 reachability PASS; schema installation FAIL (no SQL detected); foreign-key check PASS on the current empty application schema; production D1 adapter/runtime NOT VERIFIED.
