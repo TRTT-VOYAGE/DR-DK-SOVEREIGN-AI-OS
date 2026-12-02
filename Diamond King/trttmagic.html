@@ -1186,3 +1186,8 @@ Workflow adds mode=preflight (default) and mode=deploy. Read-only preflight chec
 <!-- kings-trigger-cloudflare-run14-create-denied-20261202
 Run #14: Wrangler 4.86.0 denied first bootstrap create of trtt-king-agent-executor with No access to the specified resource. Later Worker deployments, inter-worker secret installation and final deploy did not run. Preflight success proves token active + Workers Scripts list/read only, not create. Cloudflare docs require Workers product-scope Admin for creating a new Worker. Recheck exact effective CLOUDFLARE_API_TOKEN including cloudflare-production Environment override, token policy and account scope. Do not expose token. No deployment verified; no downstream stages.
 -->
+
+
+<!-- kings-trigger-cloudflare-auth-path-audit-20261202
+Read main deployment workflow and all three bootstrap Wrangler configs. Credential normalization, GITHUB_ENV handoff, account-ID validation, and step ordering appear structurally correct; no confirmed token-passing code defect. The preflight proves token active + account Workers Scripts read access only, not create. Official Cloudflare docs require Workers product-scope Admin for creating a new Worker. Repeated create denial leaves effective token policy/scope or account authorization as leading unresolved cause, not independently verified. No code change, secret read, Cloudflare mutation or deployment.
+-->
