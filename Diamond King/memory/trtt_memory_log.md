@@ -2225,3 +2225,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - D1 binding clarification: Cloudflare docs state that deploying a Worker with a D1 binding requires Editor access to the Worker; separate D1 permissions are not required merely to deploy the binding. D1 permissions are needed for direct database management/query operations, not this deployment binding upload.
 - Sources: Cloudflare Workers Roles and permissions (updated 2026-11-28), https://developers.cloudflare.com/workers/authorization/ and https://developers.cloudflare.com/workers/authorization/workers/ .
 - No token value was requested, viewed, or stored. Account scope and current token role remain NOT VERIFIED until owner checks the Cloudflare token policy.
+
+
+## 2026-12-02 — Cloudflare deployment retry still access denied
+- **Trigger:** Owner supplied a second deployment log after reporting Workers product-level Admin permission granted.
+- **Run:** GitHub Actions workflow “KING Trigger — Deploy Cloudflare Runtime Stack” run #9; Wrangler 4.86.0; request to `/accounts/<account>/workers/scripts/trtt-king-agent-executor` returned `No access to the specified resource`.
+- **Result:** First Worker bootstrap failed again; no successful Worker deployment is established and later deploy/secret steps did not run.
+- **Diagnosis:** Effective token authorization remains NOT VERIFIED. Check that the exact token stored as repository/environment secret `CLOUDFLARE_API_TOKEN` is the token whose policy was edited; policy must be Workers product-level Admin (not Developer Platform generic Admin, not per-Worker Admin for a Worker that does not yet exist), scoped to the exact Cloudflare account ID used by the workflow. Check token status/expiry and any environment-level secret shadowing repository secret. Cloudflare docs distinguish product-level Admin (create/delete) from Editor (update existing only).
+- **Security:** Do not paste token values into chat or logs. If a replacement token is created, update the GitHub secret securely and revoke the obsolete token only after confirming the replacement is stored.
+- **Next step:** Verify token policy and account resource scope in Cloudflare dashboard before another workflow retry. No code change is justified by this authorization error alone.
+- **Sources:** https://developers.cloudflare.com/workers/authorization/ ; https://developers.cloudflare.com/workers/authorization/workers/ ; https://developers.cloudflare.com/fundamentals/api/troubleshooting/ .
+- **No other scope:** No D1 data change, DNS, GitLab, Blogger, Telegram, Racing or unrelated project work.
