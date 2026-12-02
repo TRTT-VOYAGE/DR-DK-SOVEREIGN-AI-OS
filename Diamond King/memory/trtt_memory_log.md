@@ -2356,3 +2356,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Workflow skips issue_comment events that are not the exact owner command. Idempotency remains enforced by the existing event ID and durable task issue.
 - This starts only the deterministic Agent Executor task. It does not generate an LLM plan or wake ChatGPT. Live end-to-end execution remains NOT VERIFIED until Actions run and Cloudflare response evidence exist.
 - Branch: `feature/kings-trigger-issue-comment-start-20261202`; PR and CI evidence pending. No Cloudflare deployment, D1 mutation, DNS, GitLab, Blogger, Telegram or Racing action.
+
+
+## 2026-12-02 — KING Trigger ingress URL fallback
+- After merging owner-comment START workflow, audited dispatch inputs and found the dispatcher depended solely on repository variable `KING_TRIGGER_INGRESS_URL`; its presence could not be inspected with the current connector.
+- Added a safe fallback to the already verified deployed ingress origin `https://trtt-king-trigger-bridge.engrtaher2017.workers.dev` while preserving an explicitly configured repository variable override.
+- No secrets or credentials are embedded. This only selects the known HTTPS ingress origin; authentication still uses a short-lived GitHub App installation token.
+- Branch: `feature/kings-trigger-ingress-url-fallback-20261202`; PR/read-back pending. No Cloudflare deployment, D1 mutation, DNS or downstream publishing.
