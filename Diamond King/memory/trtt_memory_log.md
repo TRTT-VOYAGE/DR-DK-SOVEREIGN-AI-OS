@@ -2481,3 +2481,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch / PR:** feature/drdk-memory-future-os-ai-article-20261202, PR #217.
 - **Verification:** Pending write, read-back, current check/protection review and merge result.
 - **GitLab / Blogger / Telegram:** Not executed.
+
+
+## 2026-12-02 — Chat response and memory operating rule
+
+- **Trigger:** Owner instructed that the assistant must not speak unnecessary English, must address the owner as Sir when appropriate, and must keep replies concise in informal Bangladesh Bangla.
+- **Decision:** For each TRTT project trigger/conversation requiring project memory, append an evidence-based entry to both canonical memory files: this log and `Diamond King/trttmagic.html`. Never overwrite earlier entries or store secrets.
+- **Execution workflow:** Inspect the correct repository and current state; make changes only on a task-specific `feature/*` branch; read back both files; run relevant checks; create a PR; merge only when the owner has explicitly authorized that merge and all required checks/reviews and repository protections permit it.
+- **Truth boundary:** A chat memory update does not guarantee that GitHub can be changed on every future conversation. If GitHub access, permission, required checks, or merge capability is unavailable, report the exact blocker; never claim an update or merge without read-back evidence.
+- **Scope:** This is a persistent operating preference and workflow rule. It does not authorize unrelated repository changes, destructive actions, production deployment, or external publishing.
+- **Verification:** This entry is being proposed through a feature branch and PR; final GitHub read-back and merge status must be recorded after execution.
