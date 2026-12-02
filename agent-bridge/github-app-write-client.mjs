@@ -19,14 +19,46 @@ function base64Url(bytes) {
   return base64(bytes).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
+function derLength(length) {
+  if (length < 128) return Uint8Array.of(length);
+  const bytes = [];
+  let value = length;
+  while (value > 0) { bytes.unshift(value & 255); value >>>= 8; }
+  return Uint8Array.of(0x80 | bytes.length, ...bytes);
+}
+
+function der(tag, value) {
+  const length = derLength(value.length);
+  const result = new Uint8Array(1 + length.length + value.length);
+  result[0] = tag;
+  result.set(length, 1);
+  result.set(value, 1 + length.length);
+  return result;
+}
+
+function concatBytes(...arrays) {
+  const result = new Uint8Array(arrays.reduce((sum, item) => sum + item.length, 0));
+  let offset = 0;
+  for (const item of arrays) { result.set(item, offset); offset += item.length; }
+  return result;
+}
+
+function pkcs1ToPkcs8(pkcs1) {
+  const version = Uint8Array.of(0x02,0x01,0x00);
+  const rsaAlgorithm = Uint8Array.of(
+    0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00
+  );
+  return der(0x30, concatBytes(version,rsaAlgorithm,der(0x04,pkcs1)));
+}
+
 function pemBytes(pem) {
-  if (typeof pem !== "string" || !pem.includes("BEGIN PRIVATE KEY")) {
-    throw new Error("GitHub App PKCS#8 private key is not configured");
-  }
-  const body = pem.replace(/-----BEGIN PRIVATE KEY-----/g, "")
-    .replace(/-----END PRIVATE KEY-----/g, "").replace(/\s/g, "");
-  const binary = atob(body);
-  return Uint8Array.from(binary, char => char.charCodeAt(0));
+  if (typeof pem !== "string") throw new Error("GitHub App private key is not configured");
+  const pkcs8 = pem.match(/-----BEGIN PRIVATE KEY-----([\s\S]*?)-----END PRIVATE KEY-----/);
+  const pkcs1 = pem.match(/-----BEGIN RSA PRIVATE KEY-----([\s\S]*?)-----END RSA PRIVATE KEY-----/);
+  if (!pkcs8 && !pkcs1) throw new Error("GitHub App private key must be PKCS#8 or RSA PKCS#1 PEM");
+  const binary = atob((pkcs8 ? pkcs8[1] : pkcs1[1]).replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+  return pkcs8 ? bytes : pkcs1ToPkcs8(bytes);
 }
 
 async function appJwt({appId, privateKey, now = Date.now()}) {
