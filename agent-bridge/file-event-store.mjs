@@ -52,10 +52,9 @@ export function createFileEventStore({filePath, lockTimeoutMs = 1500, retryDelay
       try {
         await mkdir(lockPath);
         locked = true;
-        await (await open(resolve(lockPath, "owner.json"), "wx")).then(async handle => {
-          try { await handle.writeFile(JSON.stringify({pid:process.pid, acquired_at:clock()})); await handle.sync(); }
-          finally { await handle.close(); }
-        });
+        const ownerHandle = await open(resolve(lockPath, "owner.json"), "wx");
+        try { await ownerHandle.writeFile(JSON.stringify({pid:process.pid, acquired_at:clock()})); await ownerHandle.sync(); }
+        finally { await ownerHandle.close(); }
       } catch (error) {
         if (locked) throw error;
         if (error.code !== "EEXIST") throw error;
