@@ -1,6 +1,7 @@
 import {createAgentBridgeServer} from "./server.mjs";
 import {createGitHubIssueTaskStore} from "./github-issue-task-store.mjs";
 import {createFileEventStore} from "./file-event-store.mjs";
+import {createGitHubRestClient} from "./github-rest-client.mjs";
 
 /**
  * Composition root for a single-host staging deployment.
@@ -16,4 +17,14 @@ export function createConfiguredAgentBridgeServer({secret, journalPath, github, 
   const taskStore = createGitHubIssueTaskStore({github});
   const eventStore = createFileEventStore({filePath:journalPath});
   return createAgentBridgeServer({secret, taskStore, eventStore, runtime, ...(clock ? {clock} : {})});
+}
+
+
+/**
+ * Convenience composition using the built-in read-only GitHub REST adapter.
+ * The caller supplies a short-lived GitHub App installation token at runtime.
+ */
+export function createGitHubBackedAgentBridgeServer({secret, journalPath, githubToken, fetchImpl, runtime, clock}) {
+  const github = createGitHubRestClient({token:githubToken, ...(fetchImpl ? {fetchImpl} : {})});
+  return createConfiguredAgentBridgeServer({secret, journalPath, github, runtime, ...(clock ? {clock} : {})});
 }
