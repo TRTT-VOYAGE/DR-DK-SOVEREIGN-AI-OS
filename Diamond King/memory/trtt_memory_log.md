@@ -1897,3 +1897,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Files changed:** this append-only memory log and `Diamond King/trttmagic.html` marker only.
 - **GitLab / Blogger / Telegram / Racing:** Not executed; outside current scope and remain paused.
 - **Status:** Code foundation merged; live runtime activation BLOCKED pending verified non-secret D1 Database ID and approved private runtime implementation/configuration.
+
+
+## 2026-12-02 — Owner supplied Cloudflare D1 dashboard identifier
+
+- **Trigger:** Owner supplied the Cloudflare D1 metrics URL ending in database identifier `f6757ff6-f0cc-4868-9eaf-d34462c7f957`.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; existing checkpoint PR #160 branch `feature/kings-trigger-final-readiness-checkpoint-20261202`.
+- **Decision:** Treat the UUID embedded in the owner-provided dashboard URL as the non-secret D1 database identifier for `trtt-king-db`; do not ask the owner to repeat it.
+- **Change:** Updated `wrangler.example.toml` `TRTT_KING_DB` binding to use database ID `f6757ff6-f0cc-4868-9eaf-d34462c7f957`; retained the approved private runtime service placeholder. File remains a deployment template and is not production-ready.
+- **Verification:** Configuration write succeeded; final branch read-back and PR CI status pending.
+- **Boundary:** No Cloudflare login/browser session, deployment, secret configuration, DNS modification, or production D1 data write performed. No runtime service name or deployed runtime is yet verified.
+- **Status:** D1 identifier resolved from owner-supplied URL; live Trigger System activation remains BLOCKED pending approved private runtime implementation/configuration and separately authorized deployment.
