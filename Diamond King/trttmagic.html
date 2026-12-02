@@ -160,6 +160,26 @@
     <p class="key">Live public GitHub API data · If rate-limited or unavailable, the panel reports NOT VERIFIED rather than inventing a status.</p>
   </section>
 
+
+  <section class="panel" aria-labelledby="future-os-ai-article">
+    <h2 id="future-os-ai-article">2026-12-02 · Future OS-AI article preparation</h2>
+    <p><strong>Trigger:</strong> Prepare a Blogger-ready article explaining the DR-DK Sovereign AI OS-AI vision, Diamond King ChatGPT6, GitHub governance and Blogger's publishing role.</p>
+    <p><strong>Editorial boundaries:</strong> First-party non-fork TRTT repository links only; distinguish verified implementation from future capability; retain human approval for sensitive actions; no claim that 100 SaaS products or fully autonomous end-to-end execution are complete.</p>
+    <p><strong>Execution:</strong> Article and image work is being prepared in the TRTT Voyage news repository on a feature branch. Blogger workflow, live publication, GitLab backup and Telegram delivery are not part of this step.</p>
+    <p><strong>Status:</strong> NOT VERIFIED — awaiting file read-back and PR verification.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="future-os-ai-handoff-correction">
+    <h2 id="future-os-ai-handoff-correction">2026-12-02 · Future OS-AI article handoff correction</h2>
+    <p>PR #163 was already merged before the new future OS-AI article was committed; its merged change contains the earlier 100 SaaS article only. The separate future OS-AI article is isolated on <code>feature/trtt-future-os-ai-vision-blogger-draft-20261202</code> in the TRTT Voyage news repository. Its Blogger workflow and draft creation remain NOT TESTED.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="future-os-ai-pr-164">
+    <h2 id="future-os-ai-pr-164">2026-12-02 · Future OS-AI Blogger article PR</h2>
+    <p><strong>PR:</strong> <a href="https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT/pull/164">TRTT Voyage news PR #164</a> is open for owner review.</p>
+    <p><strong>Files:</strong> future OS-AI HTML article, original workflow SVG and Blogger SEO handoff. Read-back confirmed one H1, one label directive, TRTT marker and 50 first-party repository links.</p>
+    <p><strong>Blogger:</strong> NOT TESTED — no Blogger draft has been created or read back. No live publication, GitLab backup or Telegram delivery.</p>
+  </section>
 </main>
 
 <script>
@@ -1273,3 +1293,18 @@ Owner comment /king-trigger START posted to issue #210 as TRTT-VOYAGE, comment i
 
 <!-- owner-removes-ai-partner-role-20261202
 Owner decision: AI removed from partner role because repeated scope/instruction failures, unrelated task substitution, unsolicited news/editorial output, misunderstanding of corrections, and repeated owner re-explanation damaged trust and confidence. Partnership implies shared authority; AI has no ownership or equal decision-making authority. Abu Taher / DIAMOND RAJA is sole owner and decision-maker. AI is an execution worker only: follow exact scope, no unsolicited content, no invented progress, verify and report evidence, then stop. Branch: feature/owner-removes-ai-partner-role-20261202. -->
+
+
+<!-- kings-trigger-pr164-premerge-check-20261202
+News PR #164 remains OPEN/unmerged and mergeable=true; 3 files, 4 commits, no reviews/threads. PR workflow runs 46976640280, 46976640234, 46976640225 FAILED. npm test fails because existing package.json on both main and PR branch is invalid JSON (missing comma/duplicate test key). Python suite ran 115 tests and failed 6 unrelated pre-existing affiliate catalog, draft queue/content and vault assertions. Base-main runs 46976434074, 46976436437 and 46970258973 also FAILED; CI blockers predate PR #164. Netlify preview statuses FAILURE. Do not call PR 100% OK or recommend merge until owner-authorized baseline CI repair and checks rerun green. No Blogger draft workflow, live publish, GitLab backup or Telegram action. PR #217 memory update is on feature branch; owner merge required.
+-->
+
+
+<!-- kings-trigger-blogger-draft-run-success-20261202
+News PR #164 merged as f29ab393a053f3e1a110c3178fdb9bfc733d79fd. TRTT HTML to Blogger Draft workflow run 46977824650 SUCCESS; job create-trtt-blogger-draft 143810204848 SUCCESS. Source blog/drafts/2026-12-02-trtt-future-os-ai-vision.html. Log: PASS: Blogger DRAFT verified; post_id=7141630115917621165. Script read-back verifies post ID, DRAFT status, title, content and labels. publish=NO; telegram=NO. GitLab backup NOT TESTED. Other Pages/article-validation/news-draft checks failed; CI repair not performed.
+-->
+
+
+<!-- owner-concise-execution-rule-20261202
+Owner instruction: no unsolicited extra talk or unrelated work. For clear tasks inspect actual state, identify root cause, fix within exact scope, run relevant checks, read back and verify. Do not merely describe an authorized safe fix or ask for already-known information. Merge only with explicit owner authorization and after current-head mergeability, required checks/reviews and branch protections are satisfied; never bypass safeguards or fabricate success. Respond with outcome and essential evidence only. Use “Boss, problem fixed.” only after verified completion; otherwise state the actual blocker/status concisely. Security, approval, repository boundaries and truthfulness remain controlling.
+-->

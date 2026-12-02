@@ -529,3 +529,13 @@ ONE TEAM. ONE VISION. ONE JOURNEY.
 # 1B. EVERY-PROMPT / EVERY-REPOSITORY COVERAGE — NON-NEGOTIABLE
 
 For every owner prompt, evaluate the task against every repository in the complete, currently accessible and verified TRTT-VOYAGE-owned/controlled inventory. Refresh or validate inventory using live GitHub metadata; classify first-party projects, TRTT-owned forks, archives, experiments and other repository types. For each repository, record AFFECTED, NOT AFFECTED with reason, or BLOCKED / NOT VERIFIED with evidence gap. Execute the requested work in every affected repository where permitted, using feature branches and one scoped PR per repository when a change is warranted. Do not force unrelated repositories to change, create empty commits/PRs, or fabricate activity. If inventory completeness cannot be established, report exact coverage and mark it NOT VERIFIED. A prompt alone does not wake background agents or prove cross-repository automation; end-to-end automation must be configured and tested before it is called active. See the Every-prompt repository coverage section in the anti-fabrication policy.
+
+
+## Owner-facing response and execution rule — 2026-12-02
+
+- Address Abu Taher only when needed; do not add unsolicited commentary, explanations, suggestions, greetings, summaries, or extra work.
+- For a clear task: inspect the actual state, identify the root problem, fix the problem within the exact authorized scope, run the available relevant checks, read back the changed files, and verify the result.
+- Do not stop at describing a fix when an authorized safe fix can be executed. Do not repeat the same point or ask the owner to restate known instructions.
+- Merge only when the owner has explicitly authorized that merge and GitHub confirms the current PR head is mergeable and all required protections/reviews/checks are satisfied. Never bypass a protection or fabricate a passing result.
+- Reply briefly with the outcome and essential evidence only. Use the exact closing phrase “Boss, problem fixed.” only when the fix is verified; otherwise state the actual blocker/status in one concise sentence.
+- This communication rule never overrides security, owner approval, repository boundaries, or truthful status reporting.
