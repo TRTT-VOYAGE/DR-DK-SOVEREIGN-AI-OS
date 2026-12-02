@@ -4,9 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: "Type DEPLOY_KING_AGENT_EXECUTOR to deploy all three Workers"
+        description: "Type DEPLOY_KING_AGENT_EXECUTOR to authorize the selected operation"
         required: true
         type: string
+      mode:
+        description: "Run read-only preflight, or deploy after preflight"
+        required: true
+        type: choice
+        options:
+          - preflight
+          - deploy
+        default: preflight
 
 permissions:
   contents: read
@@ -31,14 +39,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Validate deployment credentials are configured
-        env:
-          APP_PRIVATE_KEY: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
+      - name: Validate Cloudflare credentials are configured
         run: |
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::CLOUDFLARE_API_TOKEN is missing"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::CLOUDFLARE_ACCOUNT_ID is missing"; exit 1; }
-          test -n "$APP_PRIVATE_KEY" || { echo "::error::TRTT_GITHUB_APP_PRIVATE_KEY is missing"; exit 1; }
       - name: Normalize Cloudflare credential whitespace safely
         shell: bash
         run: |
@@ -54,7 +59,27 @@ jobs:
             printf 'CLOUDFLARE_API_TOKEN=%s\n' "$cloudflare_token"
             printf 'CLOUDFLARE_ACCOUNT_ID=%s\n' "$cloudflare_account"
           } >> "$GITHUB_ENV"
+      - name: Run non-mutating Cloudflare token and account preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          verify_json="$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify)"
+          printf '%s' "$verify_json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.success!==true||j.result?.status!=="active")process.exit(1);});'
+          echo "Cloudflare token status: active"
+          scripts_json="$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts?per_page=1")"
+          printf '%s' "$scripts_json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(j.success!==true||!Array.isArray(j.result))process.exit(1);});'
+          echo "Target-account Workers Scripts API read access: PASS"
+          echo "Workers product Admin/create permission: NOT VERIFIED by this read-only check."
+          echo "No Worker was created, changed, or deployed."
+      - name: Validate GitHub App key for deployment
+        if: ${{ inputs.mode == 'deploy' }}
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$APP_PRIVATE_KEY" || { echo "::error::TRTT_GITHUB_APP_PRIVATE_KEY is missing"; exit 1; }
       - name: Generate one-time inter-Worker credentials
+        if: ${{ inputs.mode == 'deploy' }}
         id: runtime-secrets
         shell: bash
         run: |
@@ -71,12 +96,14 @@ jobs:
             echo "executor_ingress=$executor_ingress"
           } >> "$GITHUB_OUTPUT"
       - name: Bootstrap all Worker scripts before binding references
+        if: ${{ inputs.mode == 'deploy' }}
         run: |
           set -euo pipefail
           npx --yes wrangler@4 deploy --config wrangler.agent-executor.bootstrap.toml
           npx --yes wrangler@4 deploy --config wrangler.private-runtime.bootstrap.toml
           npx --yes wrangler@4 deploy --config wrangler.ingress.bootstrap.toml
       - name: Install private App and inter-Worker secrets
+        if: ${{ inputs.mode == 'deploy' }}
         env:
           APP_PRIVATE_KEY: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
           RUNTIME_INGRESS: ${{ steps.runtime-secrets.outputs.runtime_ingress }}
@@ -92,12 +119,14 @@ jobs:
           printf '%s' "$RUNTIME_INGRESS" | npx --yes wrangler@4 secret put KING_RUNTIME_INGRESS_SECRET --config wrangler.ingress.bootstrap.toml
           printf '%s' "$RUNTIME_CALLBACK" | npx --yes wrangler@4 secret put KING_RUNTIME_CALLBACK_SECRET --config wrangler.ingress.bootstrap.toml
       - name: Deploy final Workers with Service Bindings
+        if: ${{ inputs.mode == 'deploy' }}
         run: |
           set -euo pipefail
           npx --yes wrangler@4 deploy --config wrangler.agent-executor.toml
           npx --yes wrangler@4 deploy --config wrangler.private-runtime.toml
           npx --yes wrangler@4 deploy --config wrangler.ingress.toml
       - name: Report deployment completion without exposing secret values
+        if: ${{ inputs.mode == 'deploy' }}
         run: |
           echo "Cloudflare deployment commands completed for all three Workers."
           echo "Verify ingress health, private runtime readiness and an owner-approved staging event."
