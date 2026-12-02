@@ -2125,3 +2125,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** GitHub source/template read-back PASS; Cloudflare deployment NOT TESTED; live Worker NOT VERIFIED; production activation BLOCKED.
 - **Next step:** Use an authorized Cloudflare dashboard/CLI/deployment connector to configure the approved runtime service and secrets, deploy to a dedicated `workers.dev` hostname, then verify health, D1 access and authenticated end-to-end callbacks. Keep Blogger DNS unchanged.
 - **GitLab / Blogger / Telegram / TRTT-WORLD-RACING:** Not executed; remain paused.
+
+
+## 2026-12-02 — Cloudflare GitHub secret setup check
+- Trigger: Owner asked to check after being given the known Cloudflare Account ID.
+- Findings: Account ID is already recorded in the existing Wrangler template. GitHub PR #178 remains an onboarding checkpoint; GitHub connector cannot read repository Actions secrets (secrets API is unsupported), so presence/value of `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` cannot be independently verified here.
+- Safety: Never retrieve or expose secret values. Owner should confirm only whether both secret names appear in repository Actions secrets.
+- Deployment remains NOT VERIFIED; no Cloudflare deployment or secret mutation performed.
