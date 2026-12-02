@@ -1797,3 +1797,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **GitLab / Blogger / Telegram / Racing:** Not executed; paused by scope.
 - **Branch / PR:** feature/kings-trigger-invalid-app-key-memory-20261202; PR pending creation and verification.
 - **Status:** BLOCKED pending owner correction of the repository secret and a successful rerun.
+
+
+## 2026-12-02 — Authenticated staging probe Run #7 Attempt 4 failure
+
+- **Trigger:** Owner supplied the latest GitHub Actions Run #7 log after replacing the GitHub App private-key Actions secret and requested verification.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Workflow run:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46857475958
+- **Verified run metadata:** Run #7, attempt 4, completed with conclusion FAILURE at 2026-12-02T11:24:23Z.
+- **Failure:** `actions/create-github-app-token` failed while importing the private key with `Invalid keyData`, `ERR_OSSL_ASN1_WRONG_TAG`, and ASN.1 `wrong tag`. Token creation failed before the read-only Issue GET step; authenticated API access is therefore NOT TESTED.
+- **Assessment:** The supplied log indicates the secret value is still not being parsed as the expected private-key format. The exact cause (wrong file/key, malformed PEM, altered line breaks/encoding, or unsupported key encoding) cannot be determined from the log alone. This is not evidence of an installation permission failure. The Node.js deprecation warning is separate.
+- **Security:** No private key, token, or secret value was received, displayed, or stored. Do not request the key in chat or screenshots.
+- **Next action:** Stop rerunning until the owner locally verifies the downloaded GitHub App PEM file itself and replaces the repository Actions secret with its exact unmodified contents. If the file is confirmed to be the original PEM and failure persists, inspect the pinned action's accepted key encoding and consider a safe diagnostic that validates PEM structure without printing secret material.
+- **Agent Bridge runtime / automatic ChatGPT wake-up:** NOT VERIFIED.
+- **GitLab backup / Blogger draft / Telegram publication / Racing:** NOT EXECUTED; remain paused.
+- **Status:** FAIL — authenticated staging token creation; live read probe NOT TESTED.
