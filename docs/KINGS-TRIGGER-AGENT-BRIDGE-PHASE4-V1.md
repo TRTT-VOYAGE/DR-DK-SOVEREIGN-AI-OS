@@ -339,3 +339,11 @@ The previous GitHub App installation was verified as Issues/Metadata read-only. 
 - Sovereign Command Router run [46899245916](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46899245916): **SUCCESS**.
 - Main read-back verified the adapter, tests, workflow, docs and memory markers.
 - CI uses mocked GitHub responses. No live App write token, real App-based GitHub write, Cloudflare deployment, private runtime, live D1 test or end-to-end execution is verified.
+
+
+### Merge read-back — PR #166 (2026-12-02)
+
+- PR #166 merged as `086941653effb3409fc69cb6c7518a0a1d43585f`.
+- Main read-back confirms the PR #165 merge/CI record is present in the canonical memory log, HTML marker and this Phase 4 document.
+- The scoped GitHub App write adapter is present on main, but no live installation token with write permissions or App-based write was tested.
+- Cloudflare private runtime deployment and secret configuration remain blocked by the absence of an authorized Cloudflare management/deployment connector or session in this environment.
