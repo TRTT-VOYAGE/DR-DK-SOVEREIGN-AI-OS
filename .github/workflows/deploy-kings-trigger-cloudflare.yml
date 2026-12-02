@@ -19,7 +19,7 @@ jobs:
   deploy:
     if: ${{ inputs.confirm == 'DEPLOY_KING_AGENT_EXECUTOR' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     environment: cloudflare-production
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -55,42 +55,34 @@ jobs:
             echo "runtime_callback=$runtime_callback"
             echo "executor_ingress=$executor_ingress"
           } >> "$GITHUB_OUTPUT"
-      - name: Deploy private Agent Executor and configure its secrets
+      - name: Bootstrap all Worker scripts before binding references
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 deploy --config wrangler.agent-executor.bootstrap.toml
+          npx --yes wrangler@4 deploy --config wrangler.private-runtime.bootstrap.toml
+          npx --yes wrangler@4 deploy --config wrangler.ingress.bootstrap.toml
+      - name: Install private App and inter-Worker secrets
         env:
           APP_PRIVATE_KEY: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
-          EXECUTOR_INGRESS: ${{ steps.runtime-secrets.outputs.executor_ingress }}
-        run: |
-          set -euo pipefail
-          npx --yes wrangler@4 deploy --config wrangler.agent-executor.toml
-          printf '%s' "$APP_PRIVATE_KEY" | npx --yes wrangler@4 secret put GITHUB_APP_PRIVATE_KEY --config wrangler.agent-executor.toml
-          printf '%s' "$EXECUTOR_INGRESS" | npx --yes wrangler@4 secret put KING_AGENT_EXECUTOR_INGRESS_SECRET --config wrangler.agent-executor.toml
-          npx --yes wrangler@4 deploy --config wrangler.agent-executor.toml
-      - name: Deploy private Runtime and configure Service Bindings
-        env:
           RUNTIME_INGRESS: ${{ steps.runtime-secrets.outputs.runtime_ingress }}
           RUNTIME_CALLBACK: ${{ steps.runtime-secrets.outputs.runtime_callback }}
           EXECUTOR_INGRESS: ${{ steps.runtime-secrets.outputs.executor_ingress }}
         run: |
           set -euo pipefail
-          npx --yes wrangler@4 deploy --config wrangler.private-runtime.toml
-          printf '%s' "$RUNTIME_INGRESS" | npx --yes wrangler@4 secret put KING_RUNTIME_INGRESS_SECRET --config wrangler.private-runtime.toml
-          printf '%s' "$RUNTIME_CALLBACK" | npx --yes wrangler@4 secret put KING_RUNTIME_CALLBACK_SECRET --config wrangler.private-runtime.toml
-          printf '%s' "$EXECUTOR_INGRESS" | npx --yes wrangler@4 secret put KING_AGENT_EXECUTOR_INGRESS_SECRET --config wrangler.private-runtime.toml
-          npx --yes wrangler@4 deploy --config wrangler.private-runtime.toml
-      - name: Deploy ingress and configure D1/runtime authentication
-        env:
-          RUNTIME_INGRESS: ${{ steps.runtime-secrets.outputs.runtime_ingress }}
-          RUNTIME_CALLBACK: ${{ steps.runtime-secrets.outputs.runtime_callback }}
+          printf '%s' "$APP_PRIVATE_KEY" | npx --yes wrangler@4 secret put GITHUB_APP_PRIVATE_KEY --config wrangler.agent-executor.bootstrap.toml
+          printf '%s' "$EXECUTOR_INGRESS" | npx --yes wrangler@4 secret put KING_AGENT_EXECUTOR_INGRESS_SECRET --config wrangler.agent-executor.bootstrap.toml
+          printf '%s' "$EXECUTOR_INGRESS" | npx --yes wrangler@4 secret put KING_AGENT_EXECUTOR_INGRESS_SECRET --config wrangler.private-runtime.bootstrap.toml
+          printf '%s' "$RUNTIME_INGRESS" | npx --yes wrangler@4 secret put KING_RUNTIME_INGRESS_SECRET --config wrangler.private-runtime.bootstrap.toml
+          printf '%s' "$RUNTIME_CALLBACK" | npx --yes wrangler@4 secret put KING_RUNTIME_CALLBACK_SECRET --config wrangler.private-runtime.bootstrap.toml
+          printf '%s' "$RUNTIME_INGRESS" | npx --yes wrangler@4 secret put KING_RUNTIME_INGRESS_SECRET --config wrangler.ingress.bootstrap.toml
+          printf '%s' "$RUNTIME_CALLBACK" | npx --yes wrangler@4 secret put KING_RUNTIME_CALLBACK_SECRET --config wrangler.ingress.bootstrap.toml
+      - name: Deploy final Workers with Service Bindings
         run: |
           set -euo pipefail
-          npx --yes wrangler@4 deploy --config wrangler.ingress.toml
-          printf '%s' "$RUNTIME_INGRESS" | npx --yes wrangler@4 secret put KING_RUNTIME_INGRESS_SECRET --config wrangler.ingress.toml
-          printf '%s' "$RUNTIME_CALLBACK" | npx --yes wrangler@4 secret put KING_RUNTIME_CALLBACK_SECRET --config wrangler.ingress.toml
+          npx --yes wrangler@4 deploy --config wrangler.agent-executor.toml
+          npx --yes wrangler@4 deploy --config wrangler.private-runtime.toml
           npx --yes wrangler@4 deploy --config wrangler.ingress.toml
       - name: Report deployment completion without exposing secret values
         run: |
-          echo "Cloudflare deployment commands completed for:"
-          echo "- trtt-king-agent-executor (private Service Binding only)"
-          echo "- trtt-king-private-runtime (private Service Binding only)"
-          echo "- trtt-king-trigger-bridge (workers.dev ingress with D1 binding)"
-          echo "Verify health and run an owner-approved staging event before production use."
+          echo "Cloudflare deployment commands completed for all three Workers."
+          echo "Verify ingress health, private runtime readiness and an owner-approved staging event."
