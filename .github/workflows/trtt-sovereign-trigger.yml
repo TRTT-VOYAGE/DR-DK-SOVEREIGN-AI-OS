@@ -132,7 +132,7 @@ jobs:
             const command = process.env.REQUESTED_COMMAND;
             const details = (process.env.TASK_DETAILS || "").trim();
             const stamp = new Date().toISOString();
-            let summaryTitle = command, summaryUrl = "", summaryMessage = "";
+            let summaryTitle = command, summaryUrl = "", summaryMessage = "", durableIssueNumber = "";
 
             if (command === "QUEUE_TASK") {
               const parseJsonInput = (name, fallback) => {
@@ -161,7 +161,7 @@ jobs:
                   core.setFailed("Idempotency collision: an existing issue uses this key but its task record is invalid.");
                   return;
                 }
-                summaryTitle = existing.title; summaryUrl = existing.html_url;
+                summaryTitle = existing.title; summaryUrl = existing.html_url; durableIssueNumber = String(existing.number);
                 summaryMessage = "Existing task returned; no duplicate issue created.";
               } else {
                 const issue = await github.rest.issues.create({
@@ -169,7 +169,7 @@ jobs:
                   title: `👑💎 TRTT TASK — ${record.task_id} — ${record.title}`,
                   body: buildQueueIssueBody(record, `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`)
                 });
-                summaryTitle = issue.data.title; summaryUrl = issue.data.html_url;
+                summaryTitle = issue.data.title; summaryUrl = issue.data.html_url; durableIssueNumber = String(issue.data.number);
                 summaryMessage = "New durable task issue created.";
               }
             } else if (command === "APPEND_CHECKPOINT") {
@@ -223,6 +223,28 @@ jobs:
               .addTable([[{data:"Field",header:true},{data:"Result",header:true}],["Task",summaryTitle],["Result",summaryMessage],["Scope",owner+"/"+repo]])
               .addLink("Open durable record",summaryUrl).write();
             core.setOutput("record_url",summaryUrl);
+            core.setOutput("task_issue_number",durableIssueNumber);
+            core.setOutput("task_id",process.env.TASK_ID || "");
+
+      - name: Mint repository-scoped GitHub App task-read token
+        if: inputs.command == 'QUEUE_TASK'
+        id: agent-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liB0GEnOOAcCEqmr
+          private-key: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
+          owner: TRTT-VOYAGE
+          repositories: DR-DK-SOVEREIGN-AI-OS
+          permission-issues: read
+
+      - name: Dispatch durable task to Cloudflare Agent Bridge
+        if: inputs.command == 'QUEUE_TASK'
+        env:
+          KING_TRIGGER_INGRESS_URL: ${{ vars.KING_TRIGGER_INGRESS_URL }}
+          TRTT_GITHUB_APP_INSTALLATION_TOKEN: ${{ steps.agent-token.outputs.token }}
+          TASK_ID: ${{ steps.trigger.outputs.task_id }}
+          TASK_ISSUE_NUMBER: ${{ steps.trigger.outputs.task_issue_number }}
+        run: node scripts/dispatch_kings_trigger_event.mjs
 
       - name: Publish trigger output
         run: |
