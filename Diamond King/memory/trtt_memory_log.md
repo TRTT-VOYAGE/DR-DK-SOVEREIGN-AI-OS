@@ -1841,3 +1841,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Status:** First of six planned performance indexes confirmed present.
 - **Next:** Create and verify `idx_events_task_received`, then the remaining four planned indexes; subsequently create/verify six append-only triggers and run final schema inventory plus foreign-key check.
 - **Evidence boundary:** Owner-provided D1 Console output; no direct Cloudflare API access. No secrets or infrastructure changes.
+
+
+## D1 performance index verification — idx_checkpoints_task_created — 2026-12-02
+- **Owner-provided Console evidence:** Query returned `idx_checkpoints_task_created | index`; reported response time 831 ms and query time 0.24 ms.
+- **Status:** Fourth of six planned performance indexes confirmed present. Timing values are recorded as displayed by the owner; they are not independently benchmarked.
+- **Next:** Create and verify `idx_approvals_task_status` and `idx_audit_resource_created`; subsequently create/verify six append-only triggers and run final schema inventory plus foreign-key check.
+- **Evidence boundary:** Owner-provided D1 Console output; no direct Cloudflare API access. No secrets or infrastructure changes.
