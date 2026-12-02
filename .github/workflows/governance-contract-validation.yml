@@ -7,6 +7,7 @@ on:
     paths:
       - "agent-bridge/**"
       - "scripts/probe_github_staging.mjs"
+      - ".github/workflows/kings-trigger-staging-read-probe.yml"
       - "tests/test_kings_trigger_agent_bridge.mjs"
       - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
       - ".github/workflows/governance-contract-validation.yml"

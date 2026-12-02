@@ -1594,3 +1594,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The probe performs one authenticated read-only GET for an open Issue in `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; runtime inputs are `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and `TRTT_GITHUB_STAGING_ISSUE_NUMBER`.
 - CI uses mocked transport only. Live GitHub App installation token, real authenticated API call, staging host, HTTPS ingress and runtime handoff remain NOT TESTED / NOT CONFIGURED.
 - No production deployment, merge by agent, Racing, GitLab, Blogger or Telegram work performed.
+
+
+## 2026-12-02 — PR #111 merge verification and staging workflow bundle
+- PR #111 merged at 2026-12-02T07:12:37Z; merge commit `780d02b521eb8eadb856ded15641ac1361ea954a`.
+- Bundled follow-up implementation on `feature/kings-trigger-staging-workflow-bundle-20261202`: manual-only GitHub Actions workflow `.github/workflows/kings-trigger-staging-read-probe.yml`, docs/README links, governance workflow path trigger and append-only memory evidence.
+- Workflow requires owner-configured repository Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and an existing open task Issue number; it runs the existing Node 20 probe, has `contents: read` only, and performs no GitHub writes.
+- No token value was accessed, stored or logged. Secret presence and live GitHub App API call remain NOT TESTED. Owner must configure a short-lived installation token with Issues: read-only permission and manually dispatch the workflow.
+- Model runtime, HTTPS Agent Bridge ingress, automatic ChatGPT wake-up and production deployment remain NOT CONFIGURED / NOT VERIFIED. No Racing, GitLab, Blogger or Telegram work.
