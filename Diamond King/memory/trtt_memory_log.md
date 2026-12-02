@@ -1577,3 +1577,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Current GitHub REST Issue adapter remains read-only, scoped to TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS, and uses runtime-injected credentials. Live GitHub App/token/API request remains NOT TESTED.
 - Production HTTPS host, persistent production event store, model runtime and automatic ChatGPT wake-up remain NOT CONFIGURED / NOT VERIFIED.
 - No deployment, merge by agent, Racing, GitLab, Blogger or Telegram work performed.
+
+
+## 2026-12-02 — Authenticated staging probe implementation
+- PR work: add `scripts/probe_github_staging.mjs`, an explicit one-request read-only smoke probe for the allowlisted canonical repository Issue endpoint.
+- Requires runtime-only `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and `TRTT_GITHUB_STAGING_ISSUE_NUMBER`; never logs or persists token, no write API, no repository/URL override, no model runtime invocation.
+- Added mocked tests for successful read-only evidence, missing credentials, invalid issue number and closed issue; governance CI syntax-checks the script and runs bridge contract tests.
+- Documented owner-operated staging procedure and secret-handling boundary.
+- Automated tests are mocked. Live GitHub App/token, real API request, staging host, HTTPS ingress and runtime handoff remain NOT TESTED / NOT CONFIGURED.
+- Branch: `feature/kings-trigger-authenticated-staging-probe-v1-20261202`. No production deployment, Racing, GitLab, Blogger or Telegram work.
