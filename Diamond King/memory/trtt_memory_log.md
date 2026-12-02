@@ -2272,3 +2272,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 2026-12-02 — Run #15 failure log re-confirmed
 - Owner re-shared the same Run #15 Wrangler 4.86.0 failure at `/workers/scripts/trtt-king-agent-executor/deployments` (`No access to the specified resource`). This is duplicate evidence of the already-recorded deployment-endpoint denial; no new step log, run ID, or proof of script/version/deployment state was supplied.
 - Status remains FAIL for the attempted deployment; exact bootstrap sub-step completion and Cloudflare resource state remain NOT VERIFIED. No further deploy retry initiated.
+
+
+2026-12-02 — Run #15 full bootstrap-step evidence supplied
+- Owner supplied the complete relevant sequence for the failed deployment job.
+- Read-only Cloudflare token verification passed: token status active; target-account Workers Scripts list/read API access PASS. The workflow explicitly states this does not verify Workers product Admin/create permission.
+- GitHub App private-key non-empty check passed. The workflow generated and masked three inter-Worker secrets successfully.
+- The first Wrangler bootstrap command then failed after 11 seconds at `POST /accounts/{account}/workers/scripts/trtt-king-agent-executor/deployments` with `No access to the specified resource`.
+- Because the bootstrap step uses `set -euo pipefail` and sequential Wrangler deploy commands, failure of the first command prevents the private-runtime and ingress bootstrap commands in that step from running; subsequent secret-install and final-deploy steps were skipped. This is supported by the zero-second skipped steps in the supplied job log.
+- This confirms token is active and has list/read access, but does not have effective authorization for this deployment request. Cloudflare's endpoint docs list Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, or Individual Workers Editor as accepted permission types; Workers role docs say creating a new Worker requires product-level Admin, while deploying an existing Worker requires Editor at Worker or product scope. Effective token policy and target scope remain NOT VERIFIED because secret values/policies are not accessible to the agent.
+- The log does not establish whether the executor script/version was persisted before deployment creation failed; inspect Cloudflare Workers inventory and the script's versions/deployments read-only before any retry.
+- No code change, secret access, Cloudflare API call, or deployment was performed by the agent. Do not retry blindly.
