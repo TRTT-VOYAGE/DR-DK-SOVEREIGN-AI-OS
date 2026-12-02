@@ -1823,3 +1823,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Actual verification boundary:** Run #8 proves GitHub App Issues: read token minting and one authenticated GET only. Production HTTPS host, host-managed HMAC secret, persistent host storage, scoped GitHub write adapter, approved model/agent runtime, end-to-end PR execution and automatic ChatGPT wake-up remain NOT VERIFIED.
 - **Memory follow-up branch:** `feature/kings-trigger-pr139-merge-readback-memory-20261202`; this entry records PR #139 merge and read-back. No secrets added. GitLab, Blogger, Telegram and Racing remain paused/out of scope.
 - **Status:** PR #139 PASS; main read-back PASS; production Agent Bridge runtime BLOCKED pending approved host/runtime target.
+
+
+## 2026-12-02 — Owner confirmed TRTT Voyage is Blogger-hosted
+
+- **Trigger:** Owner answered that `www.trttvoyage.com` is Blogger-hosted.
+- **Decision:** Keep Blogger as public website/content/presentation layer. Do not use Blogger as Node.js Agent Bridge host, database or background runtime. Do not change Blogger theme, posts, publishing state or DNS.
+- **External evidence checked:** Google Blogger custom-domain and publishing-setting documentation confirms custom-domain mapping to Blogger; Cloudflare official docs show a possible separate Workers Free + D1 backend candidate (Workers: 100,000 requests/day, 10 ms CPU/invocation; D1: 5 million rows read/day, 100,000 rows written/day, 5 GB total storage), subject to free-tier caps and query failures when exceeded.
+- **Architecture candidate only:** Evaluate a separate Cloudflare Worker endpoint on its own `workers.dev` hostname with D1 storage, leaving `www.trttvoyage.com` DNS unchanged. Current Node.js bridge requires Worker-compatible ingress, D1 persistence adapter, approved runtime handoff and scoped GitHub write integration. Cloudflare account access and suitability are NOT VERIFIED.
+- **Changes:** Append this boundary and candidate assessment to Phase 4 documentation and both canonical memory files on this feature branch; no secrets or DNS changes.
+- **Status:** Blogger hosting boundary PASS; backend provider/account BLOCKED pending owner confirmation; production Agent Bridge and automatic ChatGPT wake-up NOT VERIFIED.
+- **Out of scope:** GitLab, Blogger publishing/drafts, Telegram, production deployment and Racing remain paused/not executed.
