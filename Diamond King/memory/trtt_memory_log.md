@@ -2506,3 +2506,7 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Owner approved Trigger 11 (LOCATION INTAKE) and reiterated that the 15-trigger workflow must be runnable end-to-end, not merely documented. Desired user input is one location; workflow should proceed through local discovery, source/fact verification, English editorial writing, original TRTT/GitHub-work-aligned visual, SEO, QA and Blogger draft handoff.
 - Owner stated 'সব মার্জ করবা' as merge approval. Scope is not a blanket authorization to merge unrelated repositories/PRs: merge only the explicitly scoped workflow PRs after inspecting current state, checks and branch protections; never bypass required reviews or failing checks. No merge performed in this trigger.
 - Trigger 11 cannot execute location research until the owner supplies the location. No Blogger dispatch, live publication, Telegram delivery or external action performed.
+
+
+## 2026-12-02 — Trigger 11 location received
+- User supplied `serdania,ltaly`; normalized spelling to `Sardinia, Italy` for Trigger 11 LOCATION INTAKE. Proceeding with Trigger 12 local discovery and source verification. Public article language remains English. Location spelling normalized only; exact town not supplied.
