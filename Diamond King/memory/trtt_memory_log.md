@@ -1844,3 +1844,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Naming:** `trtt-king-memory` suggested as a clearer database name only; not created.
 - **Safety:** No credentials requested/stored; no Worker, D1, DNS, secret, deployment or Blogger changes.
 - **Next gate:** Owner confirms authorization to create a D1 database in the intended Cloudflare account; then run via authenticated Wrangler and verify the returned database identity. Do not claim creation until read-back.
+
+
+## 2026-12-02 — Owner reports D1 database trtt-king-db created; initial schema prepared
+
+- **Trigger:** Owner reports D1 database `trtt-king-db` creation DONE; dashboard showed 12.29 kB storage and 0 tables.
+- **Decision:** Prepare a six-table initial schema aligned to current Agent Bridge/task-state contracts: tasks, events, execution_attempts, checkpoints, owner_approvals, audit_log.
+- **Schema properties:** unique task idempotency key; event_id primary key; FK relationships; JSON validation; task/action/status/risk constraints; useful indexes; append-only update/delete guards on events, checkpoints and audit_log.
+- **Secrets:** no HMAC key, GitHub token, private key, OAuth credential or secret value stored in D1.
+- **Execution status:** SQL prepared and documented in Phase 4; NOT EXECUTED against D1 by agent. Cloudflare account/API is not connected here. Owner must apply and verify table list and foreign_key_check.
+- **Boundary:** D1 schema is not yet a production adapter or replacement for GitHub Issue task state. Worker-compatible D1 adapter, migration tests and runtime remain NOT VERIFIED.
