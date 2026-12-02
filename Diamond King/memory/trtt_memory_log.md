@@ -2518,3 +2518,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Decision:** Keep communication respectful, concise and purposeful; record relevant facts/decisions only. Do not reproduce self-insulting or threatening phrasing as an operating rule.
 - **Scope:** This records the instruction only; no messages were sent to Ashes King and no other repository or project was changed.
 - **Verification:** Appended to the existing current-chat feature branch; read-back and PR status to be checked before merge.
+
+
+## 2026-12-02 — DR-DK OS-AI run-readiness repair
+
+- **Trigger:** Owner instructed the agent to make DR-DK OS-AI fully runnable and noted that additional fork repositories exist.
+- **Repository inspected:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS; repository ID 1475803227; default branch main; inspected main head b6b9ca942f8d761c7f727c8f7e5c4caab1243ce7.
+- **Verified readiness boundaries:** GitHub Pages is static and cannot host Python/Ollama inference. The local Brain requires a running Ollama service and the configured model. The Trigger Console prepares manual GitHub workflow inputs; automatic ChatGPT wake-up is NOT VERIFIED. Cloudflare deployment and live end-to-end task execution are NOT VERIFIED in this run. The repository registry is a dated 2026-11-30 snapshot of 192 search results (172 fork-only results); this is not a completed source, licence, security or integration audit of every fork. Current open-PR search returned 31 entries; no PRs were mass-closed or merged.
+- **Root issue fixed on this branch:** GET /api/health previously reported gateway liveness as if the AI model were ready, without checking Ollama or model availability.
+- **Changes:** main.py now probes Ollama /api/tags with a bounded timeout and reports readiness only when the configured model is installed; app.jsx displays gateway liveness separately from AI readiness; tests/test_main_health.py adds readiness tests; README documents the behavior and deployment boundary.
+- **Branch:** feature/local-brain-readiness-health-20261202. Changed files: main.py, app.jsx, tests/test_main_health.py, README.md, and this append-only memory plus TRTT MAGIC dashboard.
+- **Verification:** Code and documentation changes were written and read back from the feature branch. Local Brain Starter CI is expected to run on the pull request; its result is not yet available. No local Ollama inference, GitHub Pages deployment, Cloudflare deployment, production runtime, cross-repository fork enrollment, GitLab backup, Blogger draft/live publish or Telegram delivery was performed.
+- **Decision:** Keep every fork independent; require current owner/provenance/default-branch/CI/licence/security review and an explicit allowlist before any fork is connected or written. Do not claim 100% operational readiness until the relevant runtime, integration, security and end-to-end checks pass.
+- **Merge/deployment:** No merge, production deployment, secret change, destructive action or downstream publication authorized or performed.
