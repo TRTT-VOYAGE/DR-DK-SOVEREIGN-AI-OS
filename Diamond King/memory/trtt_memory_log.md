@@ -2084,3 +2084,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Main read-back:** The corrected numeric run ID guard `/^[0-9]+$/` is present in `scripts/probe_github_app_write.mjs`; this record, HTML marker, and Phase 4 documentation were fetched from main and verified.
 - **Boundary:** These CI runs did not dispatch the manual App write-probe workflow. Live GitHub App Contents/Pull Requests write capability remains NOT VERIFIED. No runtime deployment, secrets, Cloudflare configuration, GitLab, Blogger, Telegram or Racing work was performed.
 - **Next blocker:** The available GitHub connector exposes read operations and repository/PR writes but no workflow-dispatch action; the manual write-probe dispatch cannot be initiated through the current authorized connector.
+
+
+## 2026-12-02 — Scoped GitHub App write-probe verified
+
+- **Trigger:** Owner reported SUCCESS after running the KING staging App write-probe workflow.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Workflow run:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46909405884 — job `scoped-write-probe` (ID `143560413865`) completed SUCCESS; all listed steps succeeded, including key validation, one-repository Contents/Pull Requests token minting, and bounded branch/content/PR write probe.
+- **Probe PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/174 — OPEN, unmerged, mergeable at verification; base `main`; head `feature/kings-trigger-app-write-probe-46909405884`; head SHA `033deda75b3fef0d5f40d33b6bb371ffc27cae6c`.
+- **Verified capability:** The installed GitHub App successfully minted a scoped one-repository token and created a `feature/*` branch, wrote one non-secret audit artifact, and opened PR #174. This verifies Contents write and Pull Requests write for the selected repository at probe time.
+- **Boundaries:** No main-branch write, merge, deletion, deployment, DNS change, Cloudflare runtime/D1 integration, private runtime execution, or automatic ChatGPT wake-up was performed or verified. The audit artifact is intentionally retained; do not delete without owner approval.
+- **Next:** Review PR #174 and keep it open as the write-probe evidence unless the owner explicitly directs otherwise. Cloudflare runtime activation remains a separate blocked stage.
+- **GitLab / Blogger / Telegram / Racing:** NOT TESTED; remain paused.
+- **Status:** GitHub App scoped write capability PASS; end-to-end Trigger System NOT VERIFIED / BLOCKED on runtime infrastructure.
