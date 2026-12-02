@@ -67,7 +67,7 @@ test("writes only exact allowlisted paths on feature branches",async()=>{
   });
   const put=calls.at(-1);
   assert.equal(put.options.method,"PUT");
-  assert.equal(JSON.parse(put.options.body).content,btoa("hello 🌍"));
+  assert.equal(JSON.parse(put.options.body).content,Buffer.from("hello 🌍","utf8").toString("base64"));
   const count=calls.length;
   await assert.rejects(client.writeScopedFile({
     branch:"feature/test",path:"README.md",content:"x",message:"outside scope",
