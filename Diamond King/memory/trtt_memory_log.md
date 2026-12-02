@@ -2277,3 +2277,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Official Cloudflare docs state that creating a new Worker requires product-level Workers `Admin`; Editor is sufficient only for deploying/updating an existing Worker. Legacy `Workers Scripts Edit` maps to Workers product `Editor`, not Admin. Sources: https://developers.cloudflare.com/workers/authorization/workers/ and https://developers.cloudflare.com/workers/authorization/.
 - Current screenshot does not show product-level Workers Admin. Deployment remains blocked; no retry advised until the correct product-level role is selected on the exact API token used by GitHub Environment `cloudflare-production`.
 - No secret values accessed, no Cloudflare API call/deployment, no code change.
+
+
+## 2026-12-02 — Correct Cloudflare API token permission label
+- Owner's token UI search for `Workers Admin` returned no matching permission groups; earlier instruction to find that literal label in API token permission groups did not match the UI.
+- Current Cloudflare API token template documentation identifies the account-level permission group as `Workers Scripts Write`; the official `Edit Cloudflare Workers` template includes it at Account scope. This is distinct from Zone-level `Workers Routes Write/Edit`.
+- Direct the owner to search `Workers Scripts`, choose the Account-level `Workers Scripts` permission with Write access, and scope it to the target account. Alternative: use the official Edit Cloudflare Workers template, noting it grants additional Workers permissions.
+- Official references: https://developers.cloudflare.com/fundamentals/api/reference/template/ ; https://developers.cloudflare.com/fundamentals/api/reference/permissions/ ; https://developers.cloudflare.com/workers/authorization/workers/.
+- No secret values accessed, no Cloudflare API call/deployment, no code changes. Deployment remains unverified until a controlled deployment succeeds.
