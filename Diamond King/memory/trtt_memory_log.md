@@ -2216,3 +2216,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Next owner action: verify the API token is scoped to the Cloudflare account whose Account ID is configured, and includes Account-level Workers Scripts:Edit permission. For the later ingress D1 binding step, also grant D1:Edit on that same account. Then rerun the owner-approved deployment workflow. Do not paste token values into chat.
 - Deployment status: FAIL for this attempt; no Worker deployment is confirmed successful.
 - No production DNS changes, GitLab backup, Blogger draft/live publish, Telegram publish, or Racing work performed.
+
+
+## 2026-12-02 — Cloudflare permission diagnosis corrected from official documentation
+- Follow-up: checked current Cloudflare Workers authorization documentation after the owner-provided access-denied response.
+- Important correction: the three target Worker scripts do not yet exist. Cloudflare requires product-level Workers Admin to create a new Worker via `wrangler deploy`; Workers Editor / legacy Workers Scripts Edit only deploys or updates existing Workers and cannot create new Worker resources. Therefore, the earlier suggestion that Workers Scripts Edit alone was sufficient for the first bootstrap deploy was incomplete.
+- Least-scope setup: use an account-owned API token scoped only to the intended Cloudflare account and the Workers product, with Admin role for the initial creation of these three Workers. Once all Workers exist and deployment is verified, reduce the token to Workers product Editor if future workflow only updates existing Workers. Avoid Developer Platform-wide Admin.
+- D1 binding clarification: Cloudflare docs state that deploying a Worker with a D1 binding requires Editor access to the Worker; separate D1 permissions are not required merely to deploy the binding. D1 permissions are needed for direct database management/query operations, not this deployment binding upload.
+- Sources: Cloudflare Workers Roles and permissions (updated 2026-11-28), https://developers.cloudflare.com/workers/authorization/ and https://developers.cloudflare.com/workers/authorization/workers/ .
+- No token value was requested, viewed, or stored. Account scope and current token role remain NOT VERIFIED until owner checks the Cloudflare token policy.
