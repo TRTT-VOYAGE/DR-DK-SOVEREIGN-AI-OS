@@ -1191,3 +1191,8 @@ Run #14: Wrangler 4.86.0 denied first bootstrap create of trtt-king-agent-execut
 <!-- kings-trigger-owner-confirms-cloudflare-token-policy-20261202
 Owner replied Done after checking Cloudflare API Token and GitHub Actions secret settings. This is owner-reported completion only; effective token identity/policy/scope and Environment-secret precedence remain NOT independently verified. No secret accessed; no Cloudflare API call/deployment performed. Next: owner manually runs mode=deploy and agent inspects run evidence.
 -->
+
+
+<!-- kings-trigger-cloudflare-run15-deployment-denied-20261202
+Run #15 failed with Wrangler 4.86.0 at POST /workers/scripts/trtt-king-agent-executor/deployments: No access to the specified resource. This is later than earlier script endpoint denials and may mean script/version upload occurred, but that is NOT VERIFIED from supplied log tail. Subsequent secret installation and final deployment may be skipped. Cloudflare Create Worker Deployment docs list accepted permissions: Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, Individual Workers Editor. Inspect full job steps and Cloudflare script/version/deployment inventory before retry. No secret accessed or Cloudflare action by agent.
+-->
