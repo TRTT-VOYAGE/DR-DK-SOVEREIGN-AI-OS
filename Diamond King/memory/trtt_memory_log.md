@@ -2259,3 +2259,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Rechecked current official Cloudflare documentation: creating a not-yet-existing Worker with Wrangler requires Admin at the Workers product scope; Editor / legacy Workers Scripts Edit is insufficient for creation. API tokens have their own permission policies and must be scoped to the target account. Sources: https://developers.cloudflare.com/workers/authorization/workers/ and https://developers.cloudflare.com/workers/authorization/.
 - Conclusion: no confirmed code defect in the credential handoff was found. The read-only preflight is intentionally incapable of proving create permission. Given repeated `No access to the specified resource` at the create endpoint, effective token policy/scope or account authorization remains the leading unresolved cause, but cannot be independently confirmed because secret values and Cloudflare account state are not accessible to the agent.
 - No workflow code changed, no token value accessed, no Cloudflare deployment or mutation performed. Do not retry deploy until effective token policy and scope are independently verified or a controlled owner-approved create probe is designed.
+
+
+## 2026-12-02 — Cloudflare token policy screenshot audit
+- Owner supplied the Cloudflare API token policy view for token name `TRTT-KING-WORKER-DEPLOY`.
+- Visible account scope matches the known Cloudflare Account ID `2e0c252f210e181106cf7c791b347fa4`.
+- The displayed permission groups include Cloud Connector, Workers Routes and numerous zone-level products, but no visible account-level Workers product permission (Workers Admin / Workers Scripts write) in the supplied view.
+- This is consistent with repeated Wrangler denial at the first Worker deployment endpoint. Workers Routes permission is not equivalent to Workers script deployment permission.
+- Assessment: account scope PASS based on screenshot; effective Workers product-level Admin permission NOT VERIFIED and apparently absent from the visible policy. Do not retry deployment until the token policy includes the required account-level Workers Admin permission (or documented equivalent sufficient for creating the Worker) and the exact token is the one used by the GitHub cloudflare-production environment.
+- No token secret value requested or accessed. No Cloudflare API call, deployment, code change, or production mutation performed.
