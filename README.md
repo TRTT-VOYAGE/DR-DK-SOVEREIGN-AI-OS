@@ -141,3 +141,9 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 - [GitHub Issue-backed task-store adapter](agent-bridge/github-issue-task-store.mjs) — reads the exact durable queue issue from the allowlisted repository and binds it to the event's task ID.
 - [Phase 4 Agent Bridge proof and integration contract](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
+
+
+## KING's Trigger — durable event store v1
+
+- [Append-only file-backed event store](agent-bridge/file-event-store.mjs) — persistent-volume, single-host adapter for event claim/completion/failure and restart-safe duplicate suppression.
+- [Phase 4 Agent Bridge proof and operating limits](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)

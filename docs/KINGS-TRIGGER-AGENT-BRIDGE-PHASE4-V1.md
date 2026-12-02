@@ -84,3 +84,22 @@ The successful CI validates the reference receiver and tests only. It does not p
 - [Sovereign Command Router 46826553289](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553289): **SUCCESS**.
 - [Local Brain Starter CI 46826553276](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553276): **SUCCESS**.
 - Tests use a mocked GitHub client; live API credentials, durable event storage and runtime are not verified.
+
+
+## Durable event-store adapter v1
+
+- `agent-bridge/file-event-store.mjs` provides `claim`, `complete` and `fail` using an append-only JSON Lines journal.
+- Every state transition is appended and fsynced before the operation returns. The journal stores event IDs, state, attempt number, timestamp and bounded failure reason/result details; it must not contain secrets.
+- An atomic lock directory serializes writers across processes on one host. It does not automatically steal stale locks: after a crash, an operator must inspect the lock owner and host/process state before removing the lock. This is intentionally fail-closed.
+- Re-instantiating the adapter against the same journal preserves duplicate/completed state across process restarts. A previously claimed event returns `in_progress`; it is not automatically re-executed, avoiding duplicate side effects.
+- Failed events may be explicitly retried; attempt numbers increase. Completed events remain terminal.
+- **Deployment boundary:** this adapter requires a durable persistent filesystem volume and a single-host/single-writer deployment. It is not suitable for ephemeral serverless filesystems, multiple hosts with non-shared locks, or horizontal replicas. For those environments use a transactional shared database adapter with unique event-ID constraints.
+- This PR adds the adapter and tests but does not configure or deploy a production volume, event store, bridge endpoint or model runtime. End-to-end automatic ChatGPT wake-up remains NOT VERIFIED.
+
+
+## CI evidence — Durable Event Store v1
+- [Governance Contract Validation 46827094812](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46827094812): **SUCCESS**; Agent Bridge event-store tests passed.
+- [Local Brain Starter CI 46827094820](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46827094820): **SUCCESS**.
+- [Sovereign Command Router 46827094811](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46827094811): **SUCCESS**.
+- Initial run 46826987876 failed due to a FileHandle promise-handling defect; fixed forward in commit `f25d2c6489f8512d8793be6be308f93d2de641f2`. No revert was made.
+- The separate repository inventory workflow failed; it is not part of this event-store test suite.

@@ -131,3 +131,63 @@ test("GitHub issue task store rejects wrong repository, task ID and malformed du
   const malformed=createGitHubIssueTaskStore({github:{async getIssue(){return {...issueFixture,body:"no task marker"};}}});
   await assert.rejects(malformed.getTask({repository:event.repository,issueNumber:321,taskId:queueRecord.task_id}),/marker block/);
 });
+
+import {mkdtemp, mkdir as makeDirectory, readFile as readText, rm as removePath} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join as joinPath} from "node:path";
+import {createFileEventStore} from "../agent-bridge/file-event-store.mjs";
+
+async function withTempStore(run) {
+  const directory=await mkdtemp(joinPath(tmpdir(),"trtt-event-store-"));
+  try { await run(joinPath(directory,"events.jsonl")); }
+  finally { await removePath(directory,{recursive:true,force:true}); }
+}
+
+test("file event store persists claim and completion across adapter instances", async () => {
+  await withTempStore(async filePath => {
+    const first=createFileEventStore({filePath});
+    assert.equal(await first.claim("evt-persist-0001"),"claimed");
+    const restarted=createFileEventStore({filePath});
+    assert.equal(await restarted.claim("evt-persist-0001"),"in_progress");
+    await restarted.complete("evt-persist-0001",{result_status:"accepted"});
+    const afterRestart=createFileEventStore({filePath});
+    assert.equal(await afterRestart.claim("evt-persist-0001"),"completed");
+    const lines=(await readText(filePath,"utf8")).trim().split("\n").map(JSON.parse);
+    assert.deepEqual(lines.map(item=>item.status),["claimed","completed"]);
+  });
+});
+
+test("file event store suppresses concurrent duplicate claims and supports explicit retry after failure", async () => {
+  await withTempStore(async filePath => {
+    const store=createFileEventStore({filePath});
+    const results=await Promise.all(Array.from({length:8},()=>store.claim("evt-concurrent-0001")));
+    assert.equal(results.filter(value=>value==="claimed").length,1);
+    assert.equal(results.filter(value=>value==="in_progress").length,7);
+    await store.fail("evt-concurrent-0001","temporary adapter failure");
+    assert.equal(await store.claim("evt-concurrent-0001"),"claimed");
+    await store.complete("evt-concurrent-0001");
+    assert.equal(await store.claim("evt-concurrent-0001"),"completed");
+    const lines=(await readText(filePath,"utf8")).trim().split("\n").map(JSON.parse);
+    assert.deepEqual(lines.map(item=>[item.status,item.attempt]),[["claimed",1],["failed",1],["claimed",2],["completed",2]]);
+  });
+});
+
+test("file event store fails closed on an existing lock and corrupted journal", async () => {
+  await withTempStore(async filePath => {
+    const store=createFileEventStore({filePath,lockTimeoutMs:30,retryDelayMs:5});
+    await makeDirectory(filePath+".lock");
+    assert.equal(await store.claim("evt-lock-test-001"),"busy");
+    await removePath(filePath+".lock",{recursive:true,force:true});
+    await (await import("node:fs/promises")).writeFile(filePath,"{not-json}\n","utf8");
+    await assert.rejects(store.claim("evt-corrupt-001"),/invalid JSON/);
+  });
+});
+
+test("file event store validates IDs and refuses invalid state transitions", async () => {
+  await withTempStore(async filePath => {
+    const store=createFileEventStore({filePath});
+    await assert.rejects(store.claim("bad"),/invalid event ID/);
+    await assert.rejects(store.complete("evt-not-claimed-001"),/must be claimed/);
+    await assert.rejects(store.fail("evt-not-claimed-001"),/must be claimed/);
+  });
+});
