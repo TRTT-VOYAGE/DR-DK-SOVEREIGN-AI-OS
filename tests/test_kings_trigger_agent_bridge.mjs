@@ -292,3 +292,23 @@ test("GitHub-backed composition creates a server without exposing token in confi
   assert.equal(typeof server.listen,"function");
   assert.equal(server.listening,false);
 });
+
+import {runGitHubStagingProbe} from "../scripts/probe_github_staging.mjs";
+
+test("staging probe performs a read-only authenticated Issue check and returns safe evidence", async () => {
+  const calls=[];
+  const result=await runGitHubStagingProbe({
+    env:{TRTT_GITHUB_APP_INSTALLATION_TOKEN:"test-installation-token-value-123456",TRTT_GITHUB_STAGING_ISSUE_NUMBER:"321"},
+    fetchImpl:async(url,options)=>{calls.push({url,options});return {ok:true,status:200,async json(){return issueFixture;}};}
+  });
+  assert.deepEqual(result,{status:"PASS",repository:"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",issue_number:321,issue_state:"open",authenticated_read:true,write_operations:0});
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].options.method,"GET");
+  assert.ok(!JSON.stringify(result).includes("test-installation-token"));
+});
+
+test("staging probe rejects missing credentials, invalid issue numbers and unexpected targets", async () => {
+  await assert.rejects(runGitHubStagingProbe({env:{TRTT_GITHUB_STAGING_ISSUE_NUMBER:"321"}}),/INSTALLATION_TOKEN/);
+  await assert.rejects(runGitHubStagingProbe({env:{TRTT_GITHUB_APP_INSTALLATION_TOKEN:"test-installation-token-value-123456",TRTT_GITHUB_STAGING_ISSUE_NUMBER:"../1"}}),/positive integer/);
+  await assert.rejects(runGitHubStagingProbe({env:{TRTT_GITHUB_APP_INSTALLATION_TOKEN:"test-installation-token-value-123456",TRTT_GITHUB_STAGING_ISSUE_NUMBER:"321"},fetchImpl:async()=>({ok:true,status:200,async json(){return {...issueFixture,state:"closed"};}})}),/expected open Issue/);
+});
