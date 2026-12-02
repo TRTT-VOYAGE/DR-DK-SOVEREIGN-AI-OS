@@ -2267,3 +2267,20 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Correction to prior diagnosis: this token summary does include Workers Admin; it is not accurate to say the token lacks Workers Admin. However, the Workers Admin permission appears scoped to `All accounts`, which is broader than necessary. The exact-account policy section shows Workers Scripts Edit, but the screenshot does not prove that the Workers Admin permission is restricted to the target account.
 - Recommendation: before saving/rolling or using this token, narrow Workers Admin to the single target account `2e0c252f210e181106cf7c791b347fa4` if Cloudflare's UI permits. Keep only the minimum permissions required for the deployment workflow. Do not roll the existing token until a replacement token is safely created, stored as the GitHub Environment secret, and verified; never expose token values.
 - The screenshot is a user-provided UI summary, not an independent Cloudflare API verification. No token value was accessed, no Cloudflare change/deployment was performed, and deployment remains NOT VERIFIED.
+
+
+## 2026-12-02 — Owner approved readiness diagnostic implementation
+- Owner approved creation and PR of a safe `GET /readyz` diagnostic; approval explicitly excludes production deployment.
+- Scope: ingress checks six required D1 application tables using a read-only sqlite_master query; ingress calls private runtime `/healthz` via Service Binding; private runtime calls executor `/healthz` via Service Binding; response exposes only sanitized component readiness states.
+- Security: no public endpoint is added to private Workers; no secrets or internal binding names are returned; no writes/task dispatch occur in readiness probes.
+- Files planned: ingress Worker, private runtime Worker, their contract tests, Phase 4 documentation, this memory log and dashboard HTML.
+- Branch: `feature/kings-trigger-readyz-diagnostics-20261202`; target PR base `main`. No Cloudflare deployment, production configuration change, D1 mutation, GitLab, Blogger, Telegram or Racing action authorized/performed.
+- Validation plan: governance CI Worker tests and syntax checks; read back all changed files and PR metadata. Runtime live health and staging event remain NOT TESTED until a separately approved deployment and staging check.
+
+
+## 2026-12-02 — Readiness diagnostic PR validation checkpoint
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/202
+- Feature branch: `feature/kings-trigger-readyz-diagnostics-20261202`; head commit before this checkpoint `642b671981475e092bb083699c65a639210e1d1c`.
+- Read-back confirmed ingress Worker, private runtime Worker, both contract test files, Phase 4 documentation, memory log, and dashboard HTML contain the intended readiness diagnostic changes.
+- GitHub Actions run lookup for the PR head and feature branch returned zero workflow runs; commit check-runs returned zero. Therefore automated CI execution is NOT TESTED (not reported as pass or fail). PR remains open/unmerged; no merge or Cloudflare deployment performed.
+- Owner approval covers implementation and PR only. Production deployment requires separate explicit approval.

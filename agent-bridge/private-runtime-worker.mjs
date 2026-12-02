@@ -115,10 +115,28 @@ export function createPrivateRuntimeHandler() {
   return async function handle(request,env={}) {
     const url=new URL(request.url);
     if(request.method==="GET"&&url.pathname==="/healthz") {
-      const executorConfigured=Boolean(env.KING_AGENT_EXECUTOR&&typeof env.KING_AGENT_EXECUTOR.fetch==="function");
-      const ready=Boolean(env.KING_INGRESS&&typeof env.KING_INGRESS.fetch==="function"&&
-        env.KING_RUNTIME_INGRESS_SECRET&&env.KING_RUNTIME_CALLBACK_SECRET&&
-        env.KING_AGENT_EXECUTOR_INGRESS_SECRET&&executorConfigured);
+      let executorConfigured=false;
+      try {
+        if(env.KING_AGENT_EXECUTOR&&typeof env.KING_AGENT_EXECUTOR.fetch==="function") {
+          const executorResponse=await env.KING_AGENT_EXECUTOR.fetch(new Request(
+            "https://king-agent-executor.internal/healthz",
+            {method:"GET",headers:{"cache-control":"no-store"}}
+          ));
+          let executorHealth=null;
+          if(executorResponse?.ok) {
+            try { executorHealth=await executorResponse.json(); } catch {}
+          }
+          executorConfigured=executorHealth?.status==="alive"&&executorHealth?.readiness==="configured";
+        }
+      } catch {
+        executorConfigured=false;
+      }
+      const ingressConfigured=Boolean(env.KING_INGRESS&&typeof env.KING_INGRESS.fetch==="function");
+      const secretsConfigured=
+        typeof env.KING_RUNTIME_INGRESS_SECRET==="string"&&/^[a-fA-F0-9]{64,}$/.test(env.KING_RUNTIME_INGRESS_SECRET)&&
+        typeof env.KING_RUNTIME_CALLBACK_SECRET==="string"&&/^[a-fA-F0-9]{64,}$/.test(env.KING_RUNTIME_CALLBACK_SECRET)&&
+        typeof env.KING_AGENT_EXECUTOR_INGRESS_SECRET==="string"&&/^[a-fA-F0-9]{64,}$/.test(env.KING_AGENT_EXECUTOR_INGRESS_SECRET);
+      const ready=ingressConfigured&&secretsConfigured&&executorConfigured;
       return response(200,{status:"alive",readiness:ready?"ready":"not_ready",executor_configured:executorConfigured});
     }
     if(request.method==="POST"&&url.pathname==="/v1/execute") return execute(request,env);

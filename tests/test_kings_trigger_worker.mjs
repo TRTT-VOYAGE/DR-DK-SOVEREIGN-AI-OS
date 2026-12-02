@@ -35,8 +35,8 @@ function request(body=event, options={}) {
   });
 }
 
-function harness({claimResult="claimed", durableTask=task, runtimeStatus=202, runtimeBody=null}={}) {
-  const calls={github:0, claim:0, complete:[], fail:[], runtime:0, runtimeBody:null};
+function harness({claimResult="claimed", durableTask=task, runtimeStatus=202, runtimeBody=null, runtimeHealth={status:"alive",readiness:"ready",executor_configured:true}, d1Tables=["tasks","events","execution_attempts","checkpoints","owner_approvals","audit_log"]}={}) {
+  const calls={github:0, claim:0, complete:[], fail:[], runtime:0, runtimeBody:null, readinessRuntime:0};
   const eventStore={
     async claim(){calls.claim++;return claimResult;},
     async getAttempt(_id,attemptNumber){return {task_id:event.task_id,attempt_number:attemptNumber,status:"claimed"};},
@@ -51,8 +51,8 @@ function harness({claimResult="claimed", durableTask=task, runtimeStatus=202, ru
     clock:()=>new Date("2026-12-02T12:00:00.000Z").toISOString()
   });
   const env={
-    TRTT_KING_DB:{prepare(){},batch(){}},
-    KING_RUNTIME:{async fetch(req){calls.runtime++;calls.runtimeBody=await req.json();calls.runtimeAuthorization=req.headers.get("authorization");return new Response(runtimeBody?JSON.stringify(runtimeBody):null,{status:runtimeStatus,headers:runtimeBody?{"content-type":"application/json"}:{}});}},
+    TRTT_KING_DB:{prepare(sql){return {bind(...names){return {async all(){return {results:d1Tables.filter(name=>names.includes(name)).map(name=>({name}))};}}};},batch(){}},
+    KING_RUNTIME:{async fetch(req){if(new URL(req.url).pathname==="/healthz"){calls.readinessRuntime++;return new Response(JSON.stringify(runtimeHealth),{status:200,headers:{"content-type":"application/json"}});}calls.runtime++;calls.runtimeBody=await req.json();calls.runtimeAuthorization=req.headers.get("authorization");return new Response(runtimeBody?JSON.stringify(runtimeBody):null,{status:runtimeStatus,headers:runtimeBody?{"content-type":"application/json"}:{}});}},
     KING_RUNTIME_CALLBACK_SECRET:"a".repeat(64),
     KING_RUNTIME_INGRESS_SECRET:"c".repeat(64)
   };
@@ -64,6 +64,45 @@ test("health endpoint reports liveness without claiming readiness", async()=>{
   const response=await handler(new Request("https://worker.test/healthz"));
   assert.equal(response.status,200);
   assert.deepEqual(await response.json(),{status:"alive",readiness:"not_checked"});
+});
+
+
+test("readiness endpoint confirms all required D1 tables and private service health",async()=>{
+  const {handler,env,calls}=harness();
+  const response=await handler(new Request("https://worker.test/readyz"),env);
+  assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),{
+    status:"alive",readiness:"ready",
+    components:{d1:"ready",private_runtime:"ready",agent_executor:"configured"}
+  });
+  assert.equal(calls.readinessRuntime,1);
+  assert.equal(calls.github,0);
+  assert.equal(calls.claim,0);
+});
+
+test("readiness endpoint fails closed when required D1 tables are missing",async()=>{
+  const {handler,env}=harness({d1Tables:["tasks","events"]});
+  const response=await handler(new Request("https://worker.test/readyz"),env);
+  assert.equal(response.status,503);
+  assert.equal((await response.json()).components.d1,"not_ready");
+});
+
+test("readiness endpoint fails closed when private runtime or executor is not ready",async()=>{
+  const {handler,env}=harness({runtimeHealth:{status:"alive",readiness:"not_ready",executor_configured:false}});
+  const response=await handler(new Request("https://worker.test/readyz"),env);
+  assert.equal(response.status,503);
+  assert.deepEqual((await response.json()).components,{
+    d1:"ready",private_runtime:"not_ready",agent_executor:"not_ready"
+  });
+});
+
+test("readiness response does not expose credentials or internal error details",async()=>{
+  const {handler,env}=harness({runtimeHealth:{status:"alive",readiness:"not_ready",executor_configured:false}});
+  const response=await handler(new Request("https://worker.test/readyz"),env);
+  const body=await response.text();
+  assert.equal(body.includes("KING_RUNTIME"),false);
+  assert.equal(body.includes("authorization"),false);
+  assert.equal(body.includes("secret"),false);
 });
 
 test("rejects missing bearer authentication before GitHub or D1 access",async()=>{
