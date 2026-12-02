@@ -2268,3 +2268,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - This is consistent with repeated Wrangler denial at the first Worker deployment endpoint. Workers Routes permission is not equivalent to Workers script deployment permission.
 - Assessment: account scope PASS based on screenshot; effective Workers product-level Admin permission NOT VERIFIED and apparently absent from the visible policy. Do not retry deployment until the token policy includes the required account-level Workers Admin permission (or documented equivalent sufficient for creating the Worker) and the exact token is the one used by the GitHub cloudflare-production environment.
 - No token secret value requested or accessed. No Cloudflare API call, deployment, code change, or production mutation performed.
+
+
+## 2026-12-02 — Cloudflare Workers permission follow-up screenshot
+- Owner supplied an updated token policy view showing a Workers section with only `Workers Routes` Read/Edit visible.
+- Account scope remains the expected account ID `2e0c252f210e181106cf7c791b347fa4`.
+- Workers Routes is zone-level route/domain configuration permission and is not the Workers product role required to create a Worker script.
+- Official Cloudflare docs state that creating a new Worker requires product-level Workers `Admin`; Editor is sufficient only for deploying/updating an existing Worker. Legacy `Workers Scripts Edit` maps to Workers product `Editor`, not Admin. Sources: https://developers.cloudflare.com/workers/authorization/workers/ and https://developers.cloudflare.com/workers/authorization/.
+- Current screenshot does not show product-level Workers Admin. Deployment remains blocked; no retry advised until the correct product-level role is selected on the exact API token used by GitHub Environment `cloudflare-production`.
+- No secret values accessed, no Cloudflare API call/deployment, no code change.
