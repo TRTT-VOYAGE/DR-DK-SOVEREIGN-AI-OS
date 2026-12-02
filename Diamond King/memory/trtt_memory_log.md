@@ -2491,3 +2491,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Truth boundary:** A chat memory update does not guarantee that GitHub can be changed on every future conversation. If GitHub access, permission, required checks, or merge capability is unavailable, report the exact blocker; never claim an update or merge without read-back evidence.
 - **Scope:** This is a persistent operating preference and workflow rule. It does not authorize unrelated repository changes, destructive actions, production deployment, or external publishing.
 - **Verification:** This entry is being proposed through a feature branch and PR; final GitHub read-back and merge status must be recorded after execution.
+
+
+## 2026-12-02 — Every-chat memory-before-reply instruction
+
+- **Trigger:** Owner reiterated that every chat must begin by consulting the established rules and memory before replying, then recording the current chat's relevant decisions/instructions in both canonical GitHub memory files and merging the change.
+- **Required sequence:** Before each reply when context and GitHub access permit: review the applicable saved/project rules and prior memory; identify the current chat's durable decisions; append (never overwrite) an evidence-based entry to `Diamond King/memory/trtt_memory_log.md` and update `Diamond King/trttmagic.html`; read both back; run available checks; create a task-specific feature branch and PR; merge only after the owner has explicitly authorized merge and GitHub protections/checks allow it.
+- **Truth boundary:** Do not claim that every future chat can be automatically written or merged. Each chat requires available context, GitHub connector access, permissions, and passing repository protections. If any are unavailable, state the precise blocker before claiming completion.
+- **Scope:** No unrelated repository work, secret storage, destructive changes, deployment, Blogger publishing, or Telegram publishing is authorized by this instruction.
+- **Verification:** This entry is being appended on a feature branch; record actual read-back, checks, PR and merge outcome after execution.
