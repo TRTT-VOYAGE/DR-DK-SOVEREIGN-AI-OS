@@ -1196,3 +1196,8 @@ Read main deployment workflow and all three bootstrap Wrangler configs. Credenti
 <!-- kings-trigger-cloudflare-token-policy-screenshot-audit-20261202
 Owner supplied Cloudflare token policy screenshot for TRTT-KING-WORKER-DEPLOY. Visible account scope matches 2e0c252f210e181106cf7c791b347fa4 (PASS). Displayed groups include Workers Routes but no visible account-level Workers product Admin / Workers Scripts write permission. Workers Routes is not equivalent to Workers script deployment permission. Effective create/deploy authorization remains NOT VERIFIED; do not retry deployment until account-level Workers Admin (or documented equivalent) is present on the exact token used by GitHub cloudflare-production environment. No secret value accessed; no API call/deployment/code change.
 -->
+
+
+<!-- kings-trigger-cloudflare-workers-routes-only-20261202
+Updated token policy screenshot shows Workers Routes Read/Edit only, scoped to the expected account. Workers Routes is not Workers product Admin. Official docs: new Worker creation requires product-level Workers Admin; Editor only deploys/updates existing Workers. Legacy Workers Scripts Edit maps to Editor. Current screenshot does not show product-level Admin. Do not retry until corrected on the exact GitHub Environment token. No secret accessed or Cloudflare deployment performed.
+-->
