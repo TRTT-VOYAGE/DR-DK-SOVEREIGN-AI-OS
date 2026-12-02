@@ -2132,3 +2132,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Findings: Account ID is already recorded in the existing Wrangler template. GitHub PR #178 remains an onboarding checkpoint; GitHub connector cannot read repository Actions secrets (secrets API is unsupported), so presence/value of `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` cannot be independently verified here.
 - Safety: Never retrieve or expose secret values. Owner should confirm only whether both secret names appear in repository Actions secrets.
 - Deployment remains NOT VERIFIED; no Cloudflare deployment or secret mutation performed.
+
+
+## 2026-12-02 — Owner reports Cloudflare repository secrets configured
+- Trigger: Owner reports `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets are done.
+- Status: Owner-reported only; current GitHub connector cannot inspect Actions secret metadata or values, so independently NOT VERIFIED. Secret values were not requested or accessed.
+- Existing deployment configuration check: D1 ID is present in `wrangler.example.toml`; `KING_RUNTIME` service still points to `REPLACE_WITH_APPROVED_PRIVATE_RUNTIME_WORKER`.
+- Decision: Do not run deployment against a placeholder service binding. Next required engineering step is establish/build the approved private runtime Worker/service contract, then add a safe manual deployment workflow and verify health/D1/runtime callbacks. No deployment performed.
+- PR #179 memory checkpoint was merged; this record is append-only.
