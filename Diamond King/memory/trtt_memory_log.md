@@ -2036,3 +2036,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification boundary:** The target installation's selected-repository list and effective App permissions remain NOT VERIFIED through this connector. Do not attempt live write operations until an authorized read/probe confirms the installation scope and permission grant.
 - **Security:** No private key, token, or secret requested or handled.
 - **Runtime status:** Cloudflare Worker deployment, runtime secrets/service binding, live D1 operation, end-to-end execution and automatic ChatGPT wake-up remain NOT VERIFIED/BLOCKED. No GitLab, Blogger, Telegram or Racing work performed.
+
+
+## 2026-12-02 — Owner reports authenticated staging probe success
+
+- **Trigger:** Owner reported “Successes” after manually running the KING Trigger authenticated staging read-probe workflow with Issue #116.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Workflow:** .github/workflows/kings-trigger-staging-read-probe.yml
+- **Reported outcome:** SUCCESS (owner-reported; run ID and job-step output not yet independently retrieved in this turn).
+- **Evidence boundary:** If confirmed by the workflow run, this establishes the configured GitHub App private key could mint a short-lived installation token with Issues: read for the selected repository and read Issue #116. It does not establish Contents/Pull requests write, live runtime execution, Cloudflare deployment, or automatic ChatGPT wake-up.
+- **Next step:** Independently retrieve the latest run/job details and verify the actual granted App permissions before any write-capability probe.
+- **Secrets:** No key/token/secret value received, displayed, or stored.
+- **Other stages:** GitLab, Blogger, Telegram and Racing remain paused; no deployment or production change.
