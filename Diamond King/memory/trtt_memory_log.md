@@ -2132,3 +2132,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Findings: Account ID is already recorded in the existing Wrangler template. GitHub PR #178 remains an onboarding checkpoint; GitHub connector cannot read repository Actions secrets (secrets API is unsupported), so presence/value of `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` cannot be independently verified here.
 - Safety: Never retrieve or expose secret values. Owner should confirm only whether both secret names appear in repository Actions secrets.
 - Deployment remains NOT VERIFIED; no Cloudflare deployment or secret mutation performed.
+
+
+## 2026-12-02 — Private Runtime Worker integration build
+
+- Trigger: Owner requested Private Runtime Worker creation and integration.
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- Branch: feature/kings-private-runtime-worker-integration-v1-20261202.
+- Changes: Added private runtime service-binding adapter, strict payload/task-policy validation, shared-secret ingress authentication, authenticated terminal callbacks, async executor callback contract, Wrangler runtime template, tests, ingress auth header, governance CI and documentation.
+- Safety: No secret values stored. No Cloudflare deployment, DNS change, live secret configuration, D1 mutation or production action performed.
+- Remaining blocker: The actual agent executor service is not implemented or bound. Runtime returns 503 until `KING_AGENT_EXECUTOR` exists; this code does not wake ChatGPT.
+- Verification: Contract tests added; CI and main read-back pending PR.
