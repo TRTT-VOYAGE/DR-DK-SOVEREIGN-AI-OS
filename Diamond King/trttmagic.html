@@ -1201,3 +1201,8 @@ Owner-provided token summary shows Workers: Admin, Workers: Edit, Content Read u
 <!-- kings-cloudflare-token-account-admin-correction-20261202
 Latest owner-provided Token Summary now explicitly shows Workers: Admin under the exact account policy "Entire Engrtaher2017@gmail.com's Account account", and also duplicates Workers: Admin under "All accounts". Prior checkpoint corrected. Token remains massively over-privileged; remove All accounts policy and retain only minimum permissions scoped to target account. Existing D1 binding does not require D1 Edit for Worker deployment. Screenshot does not prove saved token, GitHub Environment secret identity, or effective deployment authorization. No Cloudflare mutation/deploy; status NOT VERIFIED.
 -->
+
+
+<!-- kings-cloudflare-token-readonly-audit-20261202
+Latest owner-provided Token Summary now shows read-only permissions in both exact-account and All accounts policies: Workers Metadata Read, Workers Content Read, Workers Scripts Read; no Workers Admin, Workers Edit, or Workers Scripts Edit. This token cannot deploy/create the required Worker. Still broadly read-only scoped; narrow further. User UI evidence only; GitHub Environment secret identity not proven. No Cloudflare change/deploy; status NOT VERIFIED.
+-->
