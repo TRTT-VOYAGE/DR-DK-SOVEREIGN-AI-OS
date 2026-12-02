@@ -180,7 +180,7 @@ The owner supplied `wrangler d1 create my-db-name` as the proposed D1 provisioni
 
 The owner reports that D1 database `trtt-king-db` was created successfully; dashboard showed storage 12.29 kB and Number of Tables 0. This is owner-reported and not independently read through Cloudflare API. The following initial schema is proposed for the existing GitHub Agent Bridge task/event model. It has **not** been executed against D1; table creation and SQL validation remain NOT TESTED until owner applies it and reads back the table list.
 
-Design: six tables — `tasks` (canonical task snapshot and unique task idempotency key), `events` (immutable inbound event records, event_id primary key), `execution_attempts` (retry/claim lifecycle), `checkpoints` (append-only verification evidence), `owner_approvals` (separate approval state/evidence), and `audit_log` (append-only audit trail). JSON arrays/objects mirror the existing task-state schema. Events, checkpoints and audit_log have update/delete rejection triggers. Foreign keys and indexes are included.
+Design: six tables — `tasks` (canonical task snapshot and unique task idempotency key), `events` (immutable inbound event records, event_id primary key), `execution_attempts` (retry/claim lifecycle), `checkpoints` (append-only verification evidence), `owner_approvals` (separate approval state/evidence), and `audit_log` (append-only audit trail). JSON arrays/objects mirror the existing task-state schema. Events, checkpoints and audit_log have update/delete rejection triggers. Foreign keys and indexes are included. Cloudflare D1 enforces foreign keys by default; the SQL intentionally does not try to toggle `PRAGMA foreign_keys` inside a D1 query.
 
 Security boundary: do not store HMAC secrets, GitHub tokens, private keys, OAuth credentials or any secret values in D1. Keep secrets in the runtime's secret manager. The database is not a substitute for the existing GitHub issue task source of truth until a D1 adapter is implemented, tested and approved.
 
@@ -190,8 +190,6 @@ Security boundary: do not store HMAC secrets, GitHub tokens, private keys, OAuth
 -- TRTT KING Trigger — initial Cloudflare D1 schema
 -- Apply once to database: trtt-king-db
 -- No credentials, API tokens, HMAC keys or private keys belong in this database.
-
-PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS tasks (
   task_id TEXT PRIMARY KEY,
