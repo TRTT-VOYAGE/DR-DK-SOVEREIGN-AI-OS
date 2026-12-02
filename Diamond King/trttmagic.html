@@ -1196,3 +1196,8 @@ Read main deployment workflow and all three bootstrap Wrangler configs. Credenti
 <!-- kings-cloudflare-token-summary-scope-review-20261202
 Owner-provided token summary shows Workers: Admin, Workers: Edit, Content Read under "All accounts"; Workers Scripts: Edit/Read under the exact account policy "Entire Engrtaher2017@gmail.com's Account account"; Workers Routes Edit/Read; D1 Edit. Correct prior diagnosis: Workers Admin is present, but shown at broad All accounts scope. Recommend narrowing Admin to target account 2e0c252f210e181106cf7c791b347fa4 before use. Do not roll old token until replacement is safely stored and verified. Screenshot is not independent API verification; no Cloudflare mutation/deploy performed.
 -->
+
+
+<!-- kings-cloudflare-token-account-admin-correction-20261202
+Latest owner-provided Token Summary now explicitly shows Workers: Admin under the exact account policy "Entire Engrtaher2017@gmail.com's Account account", and also duplicates Workers: Admin under "All accounts". Prior checkpoint corrected. Token remains massively over-privileged; remove All accounts policy and retain only minimum permissions scoped to target account. Existing D1 binding does not require D1 Edit for Worker deployment. Screenshot does not prove saved token, GitHub Environment secret identity, or effective deployment authorization. No Cloudflare mutation/deploy; status NOT VERIFIED.
+-->
