@@ -2277,3 +2277,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - This is still owner-provided UI evidence only. It does not prove that the token was saved, is the token value currently stored in the GitHub `cloudflare-production` Environment, or that the Cloudflare deployment endpoint will authorize a create/deploy request.
 - Do not retry deployment with this broadly scoped token. First narrow the policy, safely store the replacement token in the GitHub Environment secret, then run a controlled deployment attempt. Never expose token values.
 - No Cloudflare settings, secrets, Workers, D1 data, DNS, or production resources were changed by the agent. Deployment remains NOT VERIFIED.
+
+
+## 2026-12-02 — Owner supplied revised Cloudflare token summary: deployment permissions removed
+- Reviewed the latest owner-provided Token Summary for `TRTT-KING-WORKER-DEPLOY`.
+- Both the exact-account policy and the `All accounts` policy now show read-only permissions. The summary includes `Workers: Metadata Read`, `Workers: Content Read`, and `Workers Scripts: Read`, but no `Workers: Admin`, `Workers: Edit`, or `Workers Scripts: Edit`.
+- Conclusion: this token is not authorized for the current Cloudflare Worker create/deploy workflow; do not retry deployment with it.
+- Security note: the token still has broad read-only permissions across the exact account, all accounts, and all zones. Least privilege should reduce scope to the target account and only required read permissions where possible.
+- For the current workflow, a new Worker create/deploy operation requires an appropriately scoped Workers write/admin permission. D1 Edit is not required merely to deploy an existing D1 binding.
+- This remains user-provided UI evidence only; it does not prove which token is stored in the GitHub Environment. No token values accessed, no Cloudflare settings changed, and no deployment attempted. Cloudflare deployment remains NOT VERIFIED.
