@@ -1255,3 +1255,8 @@ KING Trigger owner-comment start path: exact /king-trigger START on a valid queu
 <!-- kings-trigger-ingress-url-fallback-20261202
 Trigger dispatcher uses the configured KING_TRIGGER_INGRESS_URL repository variable when set, otherwise falls back to the already verified deployed workers.dev ingress origin. No credentials in URL; GitHub App short-lived token remains required. No Cloudflare resource or DNS mutation.
 -->
+
+
+<!-- kings-trigger-owner-comment-start-merged-20261202
+PR #208 merged cb21db4493d73cf698bc2c4ccc7428ff43de8a4b: exact owner-only /king-trigger START issue-comment entrypoint with scope validation and Cloudflare ingress dispatch. PR #209 merged 1666c6e64b567042e9f7f341f1492731c7f6d2a9: verified ingress origin fallback. Local validator tests 7/7 PASS; Governance CI NOT TESTED. Smoke issue #210 (TRTT-20261202-KING-SMOKE01) queued for read-only README.md inspect. Live event/D1/terminal callback NOT VERIFIED. No LLM plan generation or ChatGPT wake-up.
+-->
