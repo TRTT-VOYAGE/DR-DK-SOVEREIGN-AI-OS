@@ -58,7 +58,7 @@ export function validateQueuedTask(task, event) {
   if (task.approval_required === true && (task.approval_status !== "approved" || typeof task.approval_evidence !== "string" || !task.approval_evidence.startsWith("https://"))) errors.push("required owner approval evidence is missing");
   if (task.approval_required === false && task.approval_status !== "not_required") errors.push("unexpected approval status without an approval gate");
   if (!safeScope(task.read_scope) || !safeScope(task.write_scope)) errors.push("task path scope is invalid");
-  if (["write_scoped_files", "create_branch", "create_pull_request"].includes(task.requested_action) && task.write_scope.length === 0) errors.push("write actions require a non-empty write_scope");
+  if (["write_scoped_files", "create_branch", "create_pull_request"].includes(task.requested_action) && (!Array.isArray(task.write_scope) || task.write_scope.length === 0)) errors.push("write actions require a non-empty write_scope");
   if (task.branch && (!/^feature\/[A-Za-z0-9._/-]+$/.test(task.branch) || task.branch.split("/").some(part => !part || part === "." || part === ".."))) errors.push("task branch must use a safe feature/* path");
   if (event.action === "VERIFY" && !["inspect", "dry_run"].includes(task.requested_action)) errors.push("VERIFY events may only run inspect or dry_run tasks");
   if (Number.isSafeInteger(task.issue_number) && task.issue_number !== event.issue_number) errors.push("issue number does not match durable task record");
