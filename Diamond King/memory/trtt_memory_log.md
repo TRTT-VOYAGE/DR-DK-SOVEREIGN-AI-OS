@@ -2225,3 +2225,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - D1 binding clarification: Cloudflare docs state that deploying a Worker with a D1 binding requires Editor access to the Worker; separate D1 permissions are not required merely to deploy the binding. D1 permissions are needed for direct database management/query operations, not this deployment binding upload.
 - Sources: Cloudflare Workers Roles and permissions (updated 2026-11-28), https://developers.cloudflare.com/workers/authorization/ and https://developers.cloudflare.com/workers/authorization/workers/ .
 - No token value was requested, viewed, or stored. Account scope and current token role remain NOT VERIFIED until owner checks the Cloudflare token policy.
+
+
+## 2026-12-02 — Owner confirms Cloudflare token configuration checks
+- **Trigger:** Owner replied `CONFIRMED` after being asked to verify the exact GitHub Actions token, Workers product-level Admin scope, matching Cloudflare account scope, token active status, and possible `cloudflare-production` environment secret override.
+- **Evidence status:** Owner-confirmed only. The secret value and effective Cloudflare authorization are not visible to the GitHub connector and were not requested. This confirmation does not itself prove the API token is accepted by Cloudflare.
+- **Next step:** Run the already-approved `deploy-kings-trigger-cloudflare.yml` workflow once more with `DEPLOY_KING_AGENT_EXECUTOR`; inspect the new run output. If access denied persists, create a fresh account-scoped token with Workers product Admin, securely replace the exact GitHub secret (including environment-level override if present), and retry only after confirming the secret update.
+- **Deployment:** NOT VERIFIED; latest owner-provided run #9 failed at first Worker bootstrap.
+- **Security:** Never paste token values into chat. After all three Workers are created and verified, downgrade to Workers product Editor for routine updates.
+- **No unrelated scope:** No DNS, GitLab, Blogger, Telegram, Racing, or unrelated project work.
