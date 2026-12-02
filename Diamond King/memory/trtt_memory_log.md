@@ -1834,3 +1834,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Changes:** Append this boundary and candidate assessment to Phase 4 documentation and both canonical memory files on this feature branch; no secrets or DNS changes.
 - **Status:** Blogger hosting boundary PASS; backend provider/account BLOCKED pending owner confirmation; production Agent Bridge and automatic ChatGPT wake-up NOT VERIFIED.
 - **Out of scope:** GitLab, Blogger publishing/drafts, Telegram, production deployment and Racing remain paused/not executed.
+
+
+## D1 performance index verification — idx_tasks_status_updated — 2026-12-02
+- **Owner-provided Console evidence:** Query against `sqlite_master` returned `idx_tasks_status_updated | index`.
+- **Status:** First of six planned performance indexes confirmed present.
+- **Next:** Create and verify `idx_events_task_received`, then the remaining four planned indexes; subsequently create/verify six append-only triggers and run final schema inventory plus foreign-key check.
+- **Evidence boundary:** Owner-provided D1 Console output; no direct Cloudflare API access. No secrets or infrastructure changes.
