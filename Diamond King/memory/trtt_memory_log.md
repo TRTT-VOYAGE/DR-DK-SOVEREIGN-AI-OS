@@ -2286,3 +2286,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Security note: the token still has broad read-only permissions across the exact account, all accounts, and all zones. Least privilege should reduce scope to the target account and only required read permissions where possible.
 - For the current workflow, a new Worker create/deploy operation requires an appropriately scoped Workers write/admin permission. D1 Edit is not required merely to deploy an existing D1 binding.
 - This remains user-provided UI evidence only; it does not prove which token is stored in the GitHub Environment. No token values accessed, no Cloudflare settings changed, and no deployment attempted. Cloudflare deployment remains NOT VERIFIED.
+
+
+## 2026-12-02 — Cloudflare token summary: account-scoped Workers Admin visible
+
+- **Trigger:** Owner supplied latest Token Summary for `TRTT-KING-WORKER-DEPLOY`.
+- **UI evidence:** Under the exact account policy `Entire Engrtaher2017@gmail.com's Account account`, summary lists `Workers: Admin`, `Workers: Edit`, `Workers Scripts: Edit` and Read. This is the first supplied summary in this sequence showing Workers Admin at the exact account scope; it is no longer read-only.
+- **Scope/security finding:** The same token has a very broad set of unrelated Edit/Admin permissions across Workers, D1, Realtime, Registrar, Access, DNS, Account Settings and many other services. All zones across all accounts is read-only in the supplied summary. Token is over-privileged; reduce to least privilege and avoid broad unrelated permissions. Workers Admin is sufficient evidence of the required permission being visible in the exact account policy, not proof the token was saved, active, or installed as the effective GitHub Environment secret.
+- **Deployment:** Do not claim deployed. No Cloudflare API call or deployment was performed by the agent. Prior create/deploy failures remain unresolved until the same saved token is confirmed in the `cloudflare-production` Environment secret `CLOUDFLARE_API_TOKEN` and a user-triggered workflow succeeds.
+- **Secrets:** No token value requested, received, stored or logged.
+- **Memory branch:** `feature/kings-cloudflare-token-summary-scope-review-20261202`; append-only memory and HTML update; read-back required.
+- **GitLab / Blogger / Telegram / Racing:** Not executed; remain paused.
+- **Status:** Exact-account Workers Admin visible in owner-provided UI = PASS; effective secret identity and live deployment = NOT VERIFIED.
