@@ -35,7 +35,7 @@ function request(body=event, options={}) {
   });
 }
 
-function harness({claimResult="claimed", durableTask=task, runtimeStatus=202}={}) {
+function harness({claimResult="claimed", durableTask=task, runtimeStatus=202, runtimeBody=null}={}) {
   const calls={github:0, claim:0, complete:[], fail:[], runtime:0, runtimeBody:null};
   const eventStore={
     async claim(){calls.claim++;return claimResult;},
@@ -52,7 +52,7 @@ function harness({claimResult="claimed", durableTask=task, runtimeStatus=202}={}
   });
   const env={
     TRTT_KING_DB:{prepare(){},batch(){}},
-    KING_RUNTIME:{async fetch(req){calls.runtime++;calls.runtimeBody=await req.json();calls.runtimeAuthorization=req.headers.get("authorization");return new Response(null,{status:runtimeStatus});}},
+    KING_RUNTIME:{async fetch(req){calls.runtime++;calls.runtimeBody=await req.json();calls.runtimeAuthorization=req.headers.get("authorization");return new Response(runtimeBody?JSON.stringify(runtimeBody):null,{status:runtimeStatus,headers:runtimeBody?{"content-type":"application/json"}:{}});}},
     KING_RUNTIME_CALLBACK_SECRET:"a".repeat(64),
     KING_RUNTIME_INGRESS_SECRET:"c".repeat(64)
   };
@@ -204,4 +204,17 @@ test("duplicate runtime completion callback is idempotently acknowledged",async(
   const response=await duplicateHandler(callbackRequest(),env);
   assert.equal(response.status,200);
   assert.equal((await response.json()).status,"duplicate_ignored");
+});
+
+test("returns terminal completion only after private runtime callback has completed",async()=>{
+  const {handler,env}=harness({runtimeBody:{status:"accepted",execution_status:"completed"}});
+  const response=await handler(request(),env);
+  assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),{status:"completed",execution_status:"completed",event_id:event.event_id,task_id:event.task_id,attempt_number:1});
+});
+test("surfaces terminal executor failure to the queue workflow",async()=>{
+  const {handler,env}=harness({runtimeBody:{status:"accepted",execution_status:"failed"}});
+  const response=await handler(request(),env);
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).status,"failed");
 });
