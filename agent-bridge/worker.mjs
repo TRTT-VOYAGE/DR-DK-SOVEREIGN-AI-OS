@@ -115,10 +115,18 @@ export function createWorkerHandler({
       try { eventStore = eventStoreFactory({db:env.TRTT_KING_DB, clock}); }
       catch { return jsonResponse(503, {error:"D1 event store initialization failed"}); }
       try {
+        const attempt = await eventStore.getAttempt(eventId, body.attempt_number);
+        if (!attempt) return jsonResponse(404, {error:"execution attempt not found"});
+        if (attempt.task_id !== body.task_id) return jsonResponse(403, {error:"callback task does not match the event"});
+        if (attempt.status === "completed" && outcome === "complete") {
+          return jsonResponse(200, {status:"duplicate_ignored", event_id:eventId, attempt_number:body.attempt_number});
+        }
+        if (attempt.status === "failed" && outcome === "fail") {
+          return jsonResponse(200, {status:"duplicate_ignored", event_id:eventId, attempt_number:body.attempt_number});
+        }
+        if (attempt.status !== "claimed") return jsonResponse(409, {error:"callback attempt is no longer active"});
         const active = await eventStore.getActiveAttempt(eventId);
-        if (!active) return jsonResponse(409, {error:"no active execution attempt for callback"});
-        if (active.task_id !== body.task_id) return jsonResponse(403, {error:"callback task does not match the event"});
-        if (active.attempt_number !== body.attempt_number) return jsonResponse(409, {error:"callback attempt is stale"});
+        if (!active || active.attempt_number !== body.attempt_number) return jsonResponse(409, {error:"callback attempt is stale"});
         if (outcome === "complete") {
           await eventStore.complete(eventId, {
             task_id:body.task_id,
