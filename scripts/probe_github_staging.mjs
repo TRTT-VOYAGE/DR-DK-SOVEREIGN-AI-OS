@@ -2,7 +2,7 @@ import {pathToFileURL} from "node:url";
 import {createGitHubRestClient} from "../agent-bridge/github-rest-client.mjs";
 
 export async function runGitHubStagingProbe({env=process.env, fetchImpl=globalThis.fetch}={}) {
-  const token=env.TRtt_GITHUB_APP_INSTALLATION_TOKEN || env.TRTT_GITHUB_APP_INSTALLATION_TOKEN;
+  const token=env.TRTT_GITHUB_APP_INSTALLATION_TOKEN;
   const rawIssue=env.TRTT_GITHUB_STAGING_ISSUE_NUMBER;
   if (!token || typeof token!=="string") throw new Error("TRTT_GITHUB_APP_INSTALLATION_TOKEN is required at runtime");
   if (!/^\d+$/.test(String(rawIssue||""))) throw new Error("TRTT_GITHUB_STAGING_ISSUE_NUMBER must be a positive integer");
