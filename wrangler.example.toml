@@ -1,0 +1,16 @@
+# TEMPLATE ONLY — do not deploy until the placeholders and service contract are reviewed.
+# Keep this Worker on its own workers.dev hostname; do not change Blogger DNS.
+name = "trtt-king-trigger-bridge"
+main = "agent-bridge/worker.mjs"
+compatibility_date = "2026-12-02"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[d1_databases]]
+binding = "TRTT_KING_DB"
+database_name = "trtt-king-db"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+
+[[services]]
+binding = "KING_RUNTIME"
+service = "REPLACE_WITH_APPROVED_PRIVATE_RUNTIME_WORKER"
