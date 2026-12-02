@@ -359,3 +359,11 @@ The workflow has not been dispatched. A successful read-only probe does not esta
 ## PR #171 review finding and follow-up correction — 2026-12-02
 
 PR #171 is already merged. Post-merge review found that the run ID guard in `scripts/probe_github_app_write.mjs` used a literal backslash-d regex (`/^\\\\d+$/`) and therefore rejected normal numeric GitHub Actions run IDs. The follow-up correction uses `/^[0-9]+$/`. PR #171's associated CI workflows passed, but the manually dispatched write-probe workflow was not run; live App write capability remains NOT VERIFIED.
+
+
+### Merge read-back — PR #172 (2026-12-02)
+
+- PR #172 merged as `962a51714618eef8c7a9d4be427d44f70488d033`.
+- Governance Contract Validation `46907412628`, Sovereign Command Router `46907412659`, Core-03 Public Metadata Pilot `46907412829`, and Engine Foundation Metadata Pilot `46907412827` completed SUCCESS.
+- Main read-back confirms the run ID guard uses `/^[0-9]+$/`.
+- The manual App write-probe workflow was not dispatched; live App write capability remains NOT VERIFIED. Current GitHub connector has no workflow-dispatch action.
