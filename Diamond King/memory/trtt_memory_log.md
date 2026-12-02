@@ -2225,3 +2225,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - D1 binding clarification: Cloudflare docs state that deploying a Worker with a D1 binding requires Editor access to the Worker; separate D1 permissions are not required merely to deploy the binding. D1 permissions are needed for direct database management/query operations, not this deployment binding upload.
 - Sources: Cloudflare Workers Roles and permissions (updated 2026-11-28), https://developers.cloudflare.com/workers/authorization/ and https://developers.cloudflare.com/workers/authorization/workers/ .
 - No token value was requested, viewed, or stored. Account scope and current token role remain NOT VERIFIED until owner checks the Cloudflare token policy.
+
+
+## 2026-12-02 — KING Trigger Cloudflare deployment run #11 failed
+- Owner supplied GitHub Actions run #11 log; independently located run ID 46928339064, workflow run URL https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46928339064, head commit a1f737828090e04e2f4b987e7d4b8ff6fe511bf2.
+- Wrangler 4.86.0 reached Cloudflare API and failed on the first bootstrap deployment of `trtt-king-agent-executor`: `No access to the specified resource` for `/accounts/<account>/workers/scripts/trtt-king-agent-executor`.
+- Account ID format validation passed and Wrangler displayed the expected GitHub App ID/installation ID bindings. This does not prove Cloudflare token identity or authorization. No Worker deployment succeeded; secret installation and remaining Worker deployments were skipped.
+- Owner previously reported granting Workers product-level Admin, but run #11 still failed. Effective token policy and effective secret source remain NOT VERIFIED; do not assume the reported change reached the exact token used by the `cloudflare-production` GitHub Environment.
+- Next diagnostic should safely verify the effective token identity/account and effective permission policy before another deploy attempt (for example a non-mutating Wrangler identity/authorization preflight); do not print or expose token values. Also compare repository and `cloudflare-production` environment secret names, since environment-scoped values are used by this job.
+- No code change or deployment retry was made in this checkpoint. No production DNS, GitLab, Blogger, Telegram, or Racing work performed.
