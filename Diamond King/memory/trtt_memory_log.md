@@ -1567,3 +1567,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The adapter is read-only and restricted to TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS Issues. It accepts a runtime-injected GitHub App installation token; no token stored or logged.
 - Mocked transport tests only. Live GitHub App installation/token, real API call, host secret manager, persistent production volume, HTTPS ingress and model runtime remain NOT TESTED / NOT CONFIGURED.
 - No production deployment, merge by agent, Racing, GitLab, Blogger or Telegram work performed.
+
+
+## 2026-12-02 — PR #108 merge verification
+- PR #108 freshly checked and confirmed MERGED at 2026-12-02T07:06:21Z.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/108
+- Merge commit: e394c5d3d30553b5daacb694f715f5e9b9e4fcc4.
+- PR #108 appended the PR #107 merge verification record to both canonical memory files; its base was PR #107 merge commit 3e87ea374217fab8dc9507660f62c76502beeeae.
+- Current GitHub REST Issue adapter remains read-only, scoped to TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS, and uses runtime-injected credentials. Live GitHub App/token/API request remains NOT TESTED.
+- Production HTTPS host, persistent production event store, model runtime and automatic ChatGPT wake-up remain NOT CONFIGURED / NOT VERIFIED.
+- No deployment, merge by agent, Racing, GitLab, Blogger or Telegram work performed.
