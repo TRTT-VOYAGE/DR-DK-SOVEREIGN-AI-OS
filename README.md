@@ -29,6 +29,7 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [👑💎 TRTT MAGIC COMMAND CENTER — Diamond Version](Diamond%20King/trttmagic.html)
 - [Manual Repository Inventory Trigger](.github/workflows/diamond-repository-inventory.yml)
 - [👑💎 TRTT Sovereign Trigger Console](.github/workflows/trtt-sovereign-trigger.yml)
+- [Owner-Directed Worker Execution Rules](docs/OWNER-DIRECTED-WORKER-EXECUTION-RULES.md)
 - [Owner-Only Trigger Operating Mode](docs/TRTT-OWNER-ONLY-TRIGGER-OPERATING-MODE.md)
 - [KING's Trigger System Design v1](docs/KINGS-TRIGGER-SYSTEM-DESIGN-V1.md)
 - [KING's Trigger Agent Bridge — Phase 4 Proof v1](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
