@@ -1657,3 +1657,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Staging target Issue #116 remains OPEN. Live authenticated staging probe remains NOT TESTED pending owner-configured read-only GitHub App Actions secret and manual workflow dispatch. No secret value requested or stored.
 - No production runtime, deployment, automatic ChatGPT wake-up, Racing, GitLab, Blogger or Telegram work performed; unrelated projects remain paused.
 - Verification branch: `feature/kings-trigger-pr119-merge-memory-20261202`; owner review required.
+
+
+## 2026-12-02 — PR #120 merge verification
+- PR #120 merged at 2026-12-02T07:35:57Z; merge commit `01c11f1c3aa4e845c1c56a1652e0a362fb1df83f`.
+- Main read-back confirmed PR #119 merge record and HTML marker `kings-trigger-pr119-merge-verified-20261202`.
+- Staging target Issue #116 remains OPEN. Live authenticated staging probe remains NOT TESTED pending owner-configured read-only GitHub App Actions secret and manual workflow dispatch. No secret value requested or stored.
+- No production runtime, deployment, automatic ChatGPT wake-up, Racing, GitLab, Blogger or Telegram work performed; unrelated projects remain paused.
+- Verification branch: `feature/kings-trigger-pr120-merge-memory-20261202`; owner review required.
