@@ -423,3 +423,16 @@ The manual staging workflow was executed successfully and independently inspecte
 - This is plan execution, not plan generation. The owner or a separately approved planner must supply the JSON plan; no LLM runtime is configured.
 - Queue and executor contract tests pass in Governance Contract Validation run [46920597501](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46920597501).
 - Live Cloudflare deployment and real end-to-end event delivery remain NOT VERIFIED.
+
+
+## Phase 4 Increment — Bounded Agent Executor Worker (2026-12-02)
+
+- Added `agent-bridge/agent-executor-worker.mjs`, a private Cloudflare module Worker.
+- Accepts only the existing event/task/attempt envelope and a constant-time compared 64+ hex inter-Worker bearer secret.
+- Supports bounded deterministic actions: inspect exact read scope, dry-run an explicit plan, create a feature branch, create a PR, or write up to eight exact-scope files (16 KiB each, 48 KiB total) and open a PR.
+- Requires a repository-scoped GitHub App installation token minted from App ID, installation ID and private key held only as Worker secrets. It never merges, deletes, force-pushes, deploys or publishes.
+- Durable queue records now carry optional `branch` and `execution_plan` fields; `QUEUE_TASK` exposes requested action, read/write scopes and a bounded JSON execution plan.
+- Added three final Wrangler configurations and three bootstrap configurations. Service topology: ingress → private runtime → private Agent Executor; D1 remains bound only to ingress.
+- Added `.github/workflows/deploy-kings-trigger-cloudflare.yml`. It requires an explicit `DEPLOY_KING_AGENT_EXECUTOR` workflow_dispatch input and the protected `cloudflare-production` environment, checks required secret names, creates fresh inter-Worker credentials and deploys the three Workers.
+- Required GitHub Actions secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TRTT_GITHUB_APP_PRIVATE_KEY`. No secret values are committed or printed.
+- This is a deterministic plan executor, not a model runtime; it does not wake ChatGPT or generate plans. Cloudflare deployment, service binding readiness, live D1 execution and end-to-end staging remain NOT VERIFIED until the owner-triggered deployment workflow and health checks succeed.
