@@ -77,18 +77,24 @@ class FakeD1 {
     if (sql.includes("SELECT event_id, task_id, event_type, action, payload_json FROM events")) {
       const row=this.events.get(p[0]); return row?[row]:[];
     }
+    if (sql.includes("SELECT task_id, attempt_number, status") && sql.includes("FROM execution_attempts")) {
+      const latest=(this.attempts.get(p[0])||[]).at(-1);
+      return latest?.status==="claimed"?[{task_id:latest.task_id,attempt_number:latest.attempt_number,status:latest.status}]:[];
+    }
     if (sql.includes("SELECT status, attempt_number FROM execution_attempts")) {
       const latest=(this.attempts.get(p[0])||[]).at(-1); return latest?[latest]:[];
     }
     if (sql.includes("UPDATE execution_attempts") && sql.includes("status='completed'")) {
-      const [finishedAt,summary,eventId]=p; const list=this.attempts.get(eventId)||[]; const latest=list.at(-1);
-      if (!latest || latest.status!=="claimed") return [];
-      Object.assign(latest,{status:"completed",finished_at:finishedAt,output_summary:summary}); return [{attempt_id:latest.attempt_id}];
+      const [finishedAt,summary,eventId,taskId,attemptNumber]=p; const list=this.attempts.get(eventId)||[];
+      const target=list.find(item=>item.attempt_number===attemptNumber);
+      if (!target || target.task_id!==taskId || target.status!=="claimed") return [];
+      Object.assign(target,{status:"completed",finished_at:finishedAt,output_summary:summary}); return [{attempt_id:target.attempt_id}];
     }
     if (sql.includes("UPDATE execution_attempts") && sql.includes("status='failed'")) {
-      const [finishedAt,errorCode,summary,eventId]=p; const list=this.attempts.get(eventId)||[]; const latest=list.at(-1);
-      if (!latest || latest.status!=="claimed") return [];
-      Object.assign(latest,{status:"failed",finished_at:finishedAt,error_code:errorCode,output_summary:summary}); return [{attempt_id:latest.attempt_id}];
+      const [finishedAt,errorCode,summary,eventId,attemptNumber]=p; const list=this.attempts.get(eventId)||[];
+      const target=list.find(item=>item.attempt_number===attemptNumber);
+      if (!target || target.status!=="claimed") return [];
+      Object.assign(target,{status:"failed",finished_at:finishedAt,error_code:errorCode,output_summary:summary}); return [{attempt_id:target.attempt_id}];
     }
     throw new Error("FakeD1 received an unexpected SQL statement");
   }
@@ -104,7 +110,8 @@ test("D1 event store atomically claims, completes and suppresses duplicate deliv
   assert.equal(await store.claim(event.event_id,{event,task:record}),"claimed");
   assert.equal(db.events.size,1);
   assert.equal(db.attempts.get(event.event_id).length,1);
-  await store.complete(event.event_id,{task_id:event.task_id,result_status:"submitted_to_runtime"});
+  const attempt=await store.getActiveAttempt(event.event_id);
+  await store.complete(event.event_id,{task_id:event.task_id,attempt_number:attempt.attempt_number,result_status:"finished"});
   assert.equal(await store.claim(event.event_id,{event,task:record}),"completed");
   assert.equal(db.attempts.get(event.event_id).length,1);
 });
@@ -120,11 +127,11 @@ test("D1 event store returns in_progress for a concurrent or previously claimed 
 test("D1 event store retries only after failure and increments attempt number", async () => {
   const db=new FakeD1(), store=makeStore(db);
   assert.equal(await store.claim(event.event_id,{event,task:record}),"claimed");
-  await store.fail(event.event_id,"temporary adapter failure");
+  await store.fail(event.event_id,"temporary adapter failure",1);
   assert.equal(await store.claim(event.event_id,{event,task:record}),"claimed");
   assert.deepEqual(db.attempts.get(event.event_id).map(item=>[item.status,item.attempt_number]),[["failed",1],["claimed",2]]);
-  await store.complete(event.event_id);
-  await assert.rejects(store.fail(event.event_id,"no active attempt"),/active claimed attempt/);
+  await store.complete(event.event_id,{task_id:event.task_id,attempt_number:2});
+  await assert.rejects(store.fail(event.event_id,"no active attempt",2),/specified execution attempt is not active/);
 });
 
 test("D1 event store rejects event ID reuse with a different payload", async () => {
@@ -144,4 +151,20 @@ test("D1 event store validates the task and event before writing", async () => {
 
 test("D1 event store requires a Cloudflare D1 batch binding", () => {
   assert.throws(()=>createD1EventStore({db:{prepare(){}}}),/prepare\(\) and batch\(\)/);
+});
+
+test("D1 terminal transitions are bound to the exact attempt and cannot close a retry",async()=>{
+  const db=new FakeD1(),store=makeStore(db);
+  assert.equal(await store.claim(event.event_id,{event,task:record}),"claimed");
+  await store.fail(event.event_id,"first attempt failed",1);
+  assert.equal(await store.claim(event.event_id,{event,task:record}),"claimed");
+  await assert.rejects(store.complete(event.event_id,{
+    task_id:event.task_id,attempt_number:1,result_status:"late_callback"
+  }),/specified execution attempt is not active/);
+  const active=await store.getActiveAttempt(event.event_id);
+  assert.deepEqual(active,{task_id:event.task_id,attempt_number:2,status:"claimed"});
+  await store.complete(event.event_id,{
+    task_id:event.task_id,attempt_number:2,result_status:"second_attempt_finished"
+  });
+  assert.equal(db.attempts.get(event.event_id)[1].status,"completed");
 });
