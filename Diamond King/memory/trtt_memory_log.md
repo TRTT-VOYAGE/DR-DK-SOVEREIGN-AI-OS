@@ -2500,3 +2500,9 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Blogger workflow safeguards previously inspected: DRAFT-only, duplicate title scan, refuses conflicting or already-live duplicate, reads back post ID/title/content/labels/status. Actual Blogger API run and Post ID remain NOT VERIFIED. No Blogger dispatch or publication performed.
 - PR review list currently has no submitted reviews. PR metadata search did not expose current mergeability/head SHA; current PR state/mergeability therefore NOT VERIFIED. The PR is not merged in the evidence available. Do not merge or publish without owner approval.
 - No GitLab backup, Telegram send, deployment or other repo changes. Handoff delivered to owner for review.
+
+
+## 2026-12-02 — TRTT NEWS Trigger 11 approved
+- Owner approved Trigger 11 (LOCATION INTAKE) and reiterated that the 15-trigger workflow must be runnable end-to-end, not merely documented. Desired user input is one location; workflow should proceed through local discovery, source/fact verification, English editorial writing, original TRTT/GitHub-work-aligned visual, SEO, QA and Blogger draft handoff.
+- Owner stated 'সব মার্জ করবা' as merge approval. Scope is not a blanket authorization to merge unrelated repositories/PRs: merge only the explicitly scoped workflow PRs after inspecting current state, checks and branch protections; never bypass required reviews or failing checks. No merge performed in this trigger.
+- Trigger 11 cannot execute location research until the owner supplies the location. No Blogger dispatch, live publication, Telegram delivery or external action performed.
