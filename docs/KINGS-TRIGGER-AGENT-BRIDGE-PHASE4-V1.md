@@ -312,3 +312,16 @@ BEFORE DELETE ON audit_log BEGIN SELECT RAISE(ABORT, 'audit_log is append-only')
 5. Do not populate production task data until the Worker/D1 adapter and migration tests are ready.
 
 **Status:** database creation — PASS (owner-reported); schema design — prepared; schema execution/read-back — NOT TESTED; production Agent Bridge runtime — NOT VERIFIED.
+
+
+## D1 schema execution and owner-console verification — PASS (2026-12-02)
+
+The owner applied the documented SQL to Cloudflare D1 database `trtt-king-db` and supplied console read-back. The inventory query returned all six application tables (`tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log`), all six planned performance indexes, and all six append-only triggers:
+
+- `events_no_update`, `events_no_delete`
+- `checkpoints_no_update`, `checkpoints_no_delete`
+- `audit_log_no_update`, `audit_log_no_delete`
+
+The output also included expected SQLite/Cloudflare system objects: constraint autoindexes, `sqlite_sequence`, and `_cf_KV`. The owner reports `PRAGMA foreign_key_check;` executed successfully with no violation rows. Therefore D1 schema object creation and current foreign-key integrity are **PASS based on owner-provided Cloudflare Console output**; the agent has not accessed the Cloudflare API directly.
+
+This verification does not establish a Worker/D1 adapter, migrations tested against Cloudflare, production HTTPS hosting, production secrets, a live Agent Bridge runtime, task execution, GitHub write access, or automatic ChatGPT wake-up. The append-only triggers block ordinary SQL UPDATE/DELETE operations on the three history tables, but are not tamper-proof against a database administrator altering the schema or dropping triggers. Do not populate production task data until the D1 adapter and migration/integration tests are ready.
