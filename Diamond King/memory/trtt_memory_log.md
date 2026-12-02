@@ -2184,3 +2184,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Cloudflare secret presence: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID remain NOT VERIFIED via the available GitHub connector. TRTT_GITHUB_APP_PRIVATE_KEY was proven usable by the earlier successful scoped GitHub App write probe.
 - Limitation: deterministic bounded plan executor only; no ChatGPT wake-up, LLM plan generation, or autonomous background reasoning.
 - No production DNS, GitLab backup, Blogger draft/live publish, Telegram publish, or Racing work performed.
+
+
+## 2026-12-02 — Queue-to-Cloudflare ingress dispatch integration
+- Trigger: Complete the missing invocation path from GitHub QUEUE_TASK to the Cloudflare Agent Bridge.
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- Feature branch: feature/kings-trigger-queue-cloudflare-dispatch-v1-20261202.
+- Changes: stable task issue outputs; one-repository Issues:read GitHub App token; authenticated POST /v1/events dispatcher; deterministic event ID per task; contract tests; governance CI.
+- Required non-secret repository variable: KING_TRIGGER_INGRESS_URL (the deployed ingress Worker's HTTPS workers.dev origin).
+- Required secret already used by the staging probe: TRTT_GITHUB_APP_PRIVATE_KEY; no value read or logged.
+- Live Cloudflare delivery: NOT VERIFIED until owner deploys Workers and configures the ingress URL variable.
+- No DNS, GitLab, Blogger, Telegram or Racing work performed.

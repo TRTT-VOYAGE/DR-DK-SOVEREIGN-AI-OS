@@ -217,6 +217,22 @@ export function createWorkerHandler({
       if (!runtimeResponse || runtimeResponse.status !== 202) {
         throw new Error("private runtime did not return 202 Accepted");
       }
+      let runtimeResult = null;
+      try { runtimeResult = await runtimeResponse.json(); } catch {}
+      if (runtimeResult?.execution_status === "completed") {
+        return jsonResponse(200, {
+          status:"completed", execution_status:"completed",
+          event_id:event.event_id, task_id:event.task_id,
+          attempt_number:attempt.attempt_number
+        });
+      }
+      if (runtimeResult?.execution_status === "failed") {
+        return jsonResponse(200, {
+          status:"failed", execution_status:"failed",
+          event_id:event.event_id, task_id:event.task_id,
+          attempt_number:attempt.attempt_number, error_code:"execution_failed"
+        });
+      }
       return jsonResponse(202, {
         status:"accepted",
         execution_status:"pending",

@@ -15,6 +15,8 @@ on:
       - "tests/test_kings_trigger_private_runtime.mjs"
       - "agent-bridge/agent-executor-worker.mjs"
       - "tests/test_kings_trigger_agent_executor.mjs"
+      - "scripts/dispatch_kings_trigger_event.mjs"
+      - "tests/test_kings_trigger_event_dispatch.mjs"
       - "wrangler.agent-executor.toml"
       - "wrangler.private-runtime.toml"
       - "wrangler.ingress.toml"
@@ -42,6 +44,8 @@ on:
       - "apps/kings-trigger-console/**"
       - "tests/test_kings_trigger_ui.mjs"
       - "scripts/kings_trigger_queue.mjs"
+      - "scripts/dispatch_kings_trigger_event.mjs"
+      - "tests/test_kings_trigger_event_dispatch.mjs"
       - "tests/test_kings_trigger_queue.mjs"
       - "docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
       - "agent-bridge/**"
@@ -101,6 +105,8 @@ jobs:
         run: node --test tests/test_kings_trigger_private_runtime.mjs
       - name: Run KING Trigger Agent Executor contract tests
         run: node --test tests/test_kings_trigger_agent_executor.mjs
+      - name: Run KING Trigger Cloudflare event-dispatch contract tests
+        run: node --test tests/test_kings_trigger_event_dispatch.mjs
       - name: Run KING Trigger scoped GitHub write-client contract tests
         run: node --test tests/test_kings_trigger_github_write_client.mjs
       - name: Syntax-check Worker ingress
@@ -109,6 +115,8 @@ jobs:
         run: node --check agent-bridge/private-runtime-worker.mjs
       - name: Syntax-check Agent Executor Worker
         run: node --check agent-bridge/agent-executor-worker.mjs
+      - name: Syntax-check Cloudflare event dispatcher
+        run: node --check scripts/dispatch_kings_trigger_event.mjs
       - name: Syntax-check scoped GitHub write adapter
         run: node --check agent-bridge/github-app-write-client.mjs
       - name: Syntax-check staging probe
