@@ -51,7 +51,7 @@ function harness({claimResult="claimed", durableTask=task, runtimeStatus=202, ru
     clock:()=>new Date("2026-12-02T12:00:00.000Z").toISOString()
   });
   const env={
-    TRTT_KING_DB:{prepare(sql){return {bind(...names){return {async all(){return {results:d1Tables.filter(name=>names.includes(name)).map(name=>({name}))};}}};},batch(){}},
+    TRTT_KING_DB:{prepare(sql){return {bind(...names){return {async all(){return {results:d1Tables.filter(name=>names.includes(name)).map(name=>({name}))};}};}};},batch(){}},
     KING_RUNTIME:{async fetch(req){if(new URL(req.url).pathname==="/healthz"){calls.readinessRuntime++;return new Response(JSON.stringify(runtimeHealth),{status:200,headers:{"content-type":"application/json"}});}calls.runtime++;calls.runtimeBody=await req.json();calls.runtimeAuthorization=req.headers.get("authorization");return new Response(runtimeBody?JSON.stringify(runtimeBody):null,{status:runtimeStatus,headers:runtimeBody?{"content-type":"application/json"}:{}});}},
     KING_RUNTIME_CALLBACK_SECRET:"a".repeat(64),
     KING_RUNTIME_INGRESS_SECRET:"c".repeat(64)
