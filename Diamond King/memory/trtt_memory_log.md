@@ -2206,3 +2206,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Expected outcome: copy/paste line breaks are removed; malformed/incorrect account ID shape fails early with a safe diagnostic. Cloudflare authorization and deploy still require a fresh workflow run; not yet tested.
 - Deployment status: FAIL for run 46924669204; fix implementation pending PR review/merge and rerun. No Worker deployment succeeded in that run.
 - No DNS, GitLab, Blogger, Telegram or Racing work performed.
+
+
+## 2026-12-02 — Cloudflare Worker deployment authorization failure
+- Trigger: Owner supplied the latest KING Agent Executor Cloudflare deployment log after correcting the account-ID format validation.
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- Latest evidence: Wrangler 4.86.0 began deploying `trtt-king-agent-executor`, displayed only the configured GITHUB_APP_ID and GITHUB_APP_INSTALLATION_ID environment bindings, then Cloudflare API returned `No access to the specified resource` for the account-scoped Workers Scripts API endpoint. Deployment workflow stopped at the first bootstrap Worker; subsequent Worker deployments and secret installation did not run.
+- Diagnosis: account-ID shape validation has passed. Most likely remaining blocker is Cloudflare API token authorization/scope for the account and Workers Scripts resource, or a token/account mismatch. Exact token permissions and account association remain NOT VERIFIED; no secret value was requested or recorded.
+- Next owner action: verify the API token is scoped to the Cloudflare account whose Account ID is configured, and includes Account-level Workers Scripts:Edit permission. For the later ingress D1 binding step, also grant D1:Edit on that same account. Then rerun the owner-approved deployment workflow. Do not paste token values into chat.
+- Deployment status: FAIL for this attempt; no Worker deployment is confirmed successful.
+- No production DNS changes, GitLab backup, Blogger draft/live publish, Telegram publish, or Racing work performed.
