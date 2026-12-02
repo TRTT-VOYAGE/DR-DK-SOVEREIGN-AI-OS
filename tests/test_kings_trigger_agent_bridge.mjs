@@ -35,6 +35,16 @@ test("rejects protected actions, unsafe paths and non-feature branches", () => {
   assert.ok(validateQueuedTask({...task,branch:"main"},event).length);
 });
 
+test("rejects unsafe feature branch segments and empty write scopes", () => {
+  assert.ok(validateQueuedTask({...task,branch:"feature/../main"},event).length);
+  assert.ok(validateQueuedTask({...task,write_scope:[]},event).length);
+});
+
+test("VERIFY events cannot execute write actions and approval status must be consistent", () => {
+  assert.ok(validateQueuedTask(task,{...event,action:"VERIFY"}).length);
+  assert.ok(validateQueuedTask({...task,approval_status:"approved"},event).length);
+});
+
 test("requires explicit approval evidence for gated tasks", () => {
   assert.ok(validateQueuedTask({...task,risk_tier:"high",approval_required:true,approval_status:"pending"},event).length);
 });
