@@ -276,3 +276,13 @@ The Worker ingress lifecycle has been corrected so that HTTP 202 from the privat
 ### Verification expectations
 
 Governance Contract Validation must pass the Worker contract tests, D1 event-store tests and Worker syntax check. The tests cover 202-pending semantics, authenticated completion/failure callbacks, invalid callback secrets, stale attempt rejection, duplicate callback acknowledgement, exact-attempt D1 updates and retry isolation.
+
+
+### CI and merge evidence — runtime lifecycle correction v2 (2026-12-02)
+
+- PR #163 merged as commit `3fb3e6e6fcc6324ff98de80affcf9ccce305403a`.
+- Governance Contract Validation run [46897810723](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46897810723): **SUCCESS**; all 17 steps passed, including Agent Bridge, D1 event-store and Worker ingress contract tests plus Worker syntax check.
+- Local Brain Starter CI run [46897810412](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46897810412): **SUCCESS**.
+- Sovereign Command Router run [46897810233](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46897810233): **SUCCESS**.
+- Main read-back confirms the HTTP 202 pending lifecycle, authenticated terminal callbacks, exact-attempt D1 transitions and updated tests/docs.
+- These are mocked contract tests and code read-back only. No Cloudflare deployment, callback secret, private runtime, live D1/callback test, GitHub write adapter or end-to-end execution is verified.
