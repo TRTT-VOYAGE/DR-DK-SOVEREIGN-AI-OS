@@ -2293,3 +2293,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Pull-request workflow lookup for head `d524bf37fc434521a560edec27e6f840ada7fcc1` returned zero runs; CI remains NOT TESTED. A review comment was submitted after merge; it was not an approval.
 - No Cloudflare deployment or live `/readyz` response was performed/verified. No end-to-end staging task execution or automatic ChatGPT wake-up verified.
 - Deployment remains pending: current GitHub connector exposes no workflow-dispatch action or Cloudflare deploy action. No DNS, D1 mutation, GitLab, Blogger, Telegram or Racing actions.
+
+
+## 2026-12-02 — KING Trigger CI dispatch/path coverage repair
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/204
+- Added `workflow_dispatch` to the governance validation workflow and explicit pull-request path filters for ingress, private-runtime and executor tests plus Wrangler Worker configs.
+- Root cause found during review: the governance workflow's pull-request path filter did not explicitly list the Worker test/config paths; this repair adds them. Existing `agent-bridge/**` already covers Worker source files.
+- GitHub Actions run lookup for the repair branch returned zero runs for push and pull_request events; CI remains NOT TESTED. The current connector has no workflow-dispatch action.
+- PR #204 contains only workflow trigger/path coverage plus append-only memory records. No Cloudflare deployment, DNS, D1 mutation, GitLab, Blogger, Telegram or Racing action.
