@@ -1094,3 +1094,5 @@ Marker: trigger-3-governance-core-contracts-20261201
 
 
 <section data-memory-marker="kings-trigger-d1-initial-schema-20261202"><h3>2026-12-02 — D1 trtt-king-db owner-reported creation; schema prepared</h3><p>Owner reports D1 <code>trtt-king-db</code> created; dashboard showed 12.29 kB and 0 tables. Prepared six-table initial schema: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, <code>owner_approvals</code>, <code>audit_log</code>. Includes task idempotency, event IDs, FK constraints, JSON checks, indexes and append-only guards. SQL documented in Phase 4 but NOT EXECUTED by agent; table read-back NOT TESTED. No secrets belong in D1. Production D1 adapter/runtime NOT VERIFIED.</p></section>
+
+<section data-memory-marker="kings-trigger-d1-fk-enforcement-note-20261202"><h3>2026-12-02 — D1 schema compatibility note</h3><p>Schema SQL updated to omit <code>PRAGMA foreign_keys = ON</code>: Cloudflare D1 enforces foreign keys by default and does not allow changing that setting within a query/transaction. The six-table SQL remains NOT EXECUTED against the owner's D1 database.</p></section>
