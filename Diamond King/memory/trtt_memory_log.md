@@ -2097,3 +2097,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Next:** Review PR #174 and keep it open as the write-probe evidence unless the owner explicitly directs otherwise. Cloudflare runtime activation remains a separate blocked stage.
 - **GitLab / Blogger / Telegram / Racing:** NOT TESTED; remain paused.
 - **Status:** GitHub App scoped write capability PASS; end-to-end Trigger System NOT VERIFIED / BLOCKED on runtime infrastructure.
+
+
+## 2026-12-02 — PR #175 merge and write-probe documentation read-back
+
+- **Trigger:** Continue KING Trigger System after the owner reported the scoped GitHub App write-probe succeeded.
+- **PR #175:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/175 — GitHub confirms merged; merge commit `dd8075e0d1165558aae96a7e28a37ef476d6ddbd`.
+- **PR #174:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/174 — remains OPEN and unmerged at this checkpoint; contains the non-secret staging audit artifact.
+- **Workflow:** Run [46909405884](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46909405884), job `scoped-write-probe` ID `143560413865`, completed SUCCESS with all listed steps successful.
+- **Verified:** The GitHub App installation successfully minted the one-repository token and performed a real feature-branch create, Contents write, and Pull Request create. This establishes scoped GitHub App Contents/Pull Requests write capability at probe time.
+- **Main read-back:** PR #175 merged. Canonical memory and dashboard updates are now on main; this follow-up records the merge and updates Phase 4 deployment status.
+- **Remaining blocker:** No Cloudflare management/deployment connector or authenticated session is available here. The private runtime service `KING_RUNTIME` is still an unresolved placeholder; callback secret, runtime service, Worker deployment, live D1 binding and end-to-end execution are NOT VERIFIED. No automatic ChatGPT wake-up capability is available/proven.
+- **Safety:** No main-branch write by the probe, no merge of PR #174, no deployment, DNS change, deletion, secret handling, GitLab, Blogger, Telegram or Racing action.
+- **Status:** GitHub scoped write capability PASS; Trigger System end-to-end NOT VERIFIED / BLOCKED on runtime infrastructure.

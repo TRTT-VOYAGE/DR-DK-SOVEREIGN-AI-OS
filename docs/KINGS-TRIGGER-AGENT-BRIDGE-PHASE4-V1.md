@@ -367,3 +367,24 @@ PR #171 is already merged. Post-merge review found that the run ID guard in `scr
 - Governance Contract Validation `46907412628`, Sovereign Command Router `46907412659`, Core-03 Public Metadata Pilot `46907412829`, and Engine Foundation Metadata Pilot `46907412827` completed SUCCESS.
 - Main read-back confirms the run ID guard uses `/^[0-9]+$/`.
 - The manual App write-probe workflow was not dispatched; live App write capability remains NOT VERIFIED. Current GitHub connector has no workflow-dispatch action.
+
+
+## Live scoped GitHub App write-probe — verified (2026-12-02)
+
+The manual staging workflow was executed successfully and independently inspected:
+
+- Workflow run [46909405884](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46909405884), job `scoped-write-probe` (ID `143560413865`): **SUCCESS**; all listed steps completed successfully.
+- The workflow validated the configured App private key, minted a short-lived installation token scoped to this single repository with Contents and Pull Requests write, created feature branch `feature/kings-trigger-app-write-probe-46909405884` from `main`, wrote one non-secret audit file, and opened [PR #174](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/174).
+- PR #174 is intentionally retained OPEN and unmerged as the audit artifact. No main-branch write or merge occurred.
+- This is a real staging proof of the selected GitHub App's scoped Contents/Pull Requests write capability. It does not prove that the private runtime is deployed or can execute a task.
+- PR #175 recorded the evidence in the canonical memory log and TRTT MAGIC dashboard; it merged as `dd8075e0d1165558aae96a7e28a37ef476d6ddbd`.
+
+### Remaining activation gate
+
+- `wrangler.example.toml` still has the placeholder service name `REPLACE_WITH_APPROVED_PRIVATE_RUNTIME_WORKER` for `KING_RUNTIME`.
+- No Cloudflare management/deployment connector or authenticated session is available in this environment. No Worker deployment, Service Binding, `KING_RUNTIME_CALLBACK_SECRET`, GitHub App runtime secrets, or live D1 binding has been configured or verified.
+- The private runtime executor and durable terminal callback/reconciliation behavior must be deployed and tested before real task events are accepted.
+- Automatic ChatGPT wake-up is not an available/proven capability; a separately approved execution runtime is required.
+- No DNS/Blogger changes, GitLab backup, Blogger draft, Telegram publication or TRTT-WORLD-RACING work is included.
+
+**Current status:** GitHub App scoped write capability **PASS**; end-to-end Trigger System **NOT VERIFIED / BLOCKED** on private runtime and Cloudflare activation.
