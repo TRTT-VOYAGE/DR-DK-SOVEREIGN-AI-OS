@@ -2125,3 +2125,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** GitHub source/template read-back PASS; Cloudflare deployment NOT TESTED; live Worker NOT VERIFIED; production activation BLOCKED.
 - **Next step:** Use an authorized Cloudflare dashboard/CLI/deployment connector to configure the approved runtime service and secrets, deploy to a dedicated `workers.dev` hostname, then verify health, D1 access and authenticated end-to-end callbacks. Keep Blogger DNS unchanged.
 - **GitLab / Blogger / Telegram / TRTT-WORLD-RACING:** Not executed; remain paused.
+
+
+## 2026-12-02 — Cloudflare deployment access onboarding
+- Trigger: Owner reports Cloudflare API Token created and stored securely; asks for next step.
+- Decision: Never request token value in chat. Next onboarding step is obtain Account ID from Cloudflare dashboard and store both values as GitHub Actions repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- Current status: Token creation owner-reported; secret storage and deployment remain NOT VERIFIED. No Cloudflare deployment performed.
+- Safety: Restrict token to the relevant account and minimum required permissions; do not expose token in screenshots, commits, logs, or chat.
