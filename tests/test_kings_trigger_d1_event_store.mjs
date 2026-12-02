@@ -77,6 +77,10 @@ class FakeD1 {
     if (sql.includes("SELECT event_id, task_id, event_type, action, payload_json FROM events")) {
       const row=this.events.get(p[0]); return row?[row]:[];
     }
+    if (sql.includes("WHERE event_id=? AND attempt_number=?") && sql.includes("SELECT task_id, attempt_number, status")) {
+      const target=(this.attempts.get(p[0])||[]).find(item=>item.attempt_number===p[1]);
+      return target?[{task_id:target.task_id,attempt_number:target.attempt_number,status:target.status}]:[];
+    }
     if (sql.includes("SELECT task_id, attempt_number, status") && sql.includes("FROM execution_attempts")) {
       const latest=(this.attempts.get(p[0])||[]).at(-1);
       return latest?.status==="claimed"?[{task_id:latest.task_id,attempt_number:latest.attempt_number,status:latest.status}]:[];
@@ -167,4 +171,14 @@ test("D1 terminal transitions are bound to the exact attempt and cannot close a 
     task_id:event.task_id,attempt_number:2,result_status:"second_attempt_finished"
   });
   assert.equal(db.attempts.get(event.event_id)[1].status,"completed");
+});
+
+test("D1 event store reads terminal attempt state for callback deduplication",async()=>{
+  const db=new FakeD1(),store=makeStore(db);
+  assert.equal(await store.claim(event.event_id,{event,task:record}),"claimed");
+  await store.complete(event.event_id,{task_id:event.task_id,attempt_number:1,result_status:"finished"});
+  assert.deepEqual(await store.getAttempt(event.event_id,1),{
+    task_id:event.task_id,attempt_number:1,status:"completed"
+  });
+  assert.equal(await store.getAttempt(event.event_id,2),null);
 });
