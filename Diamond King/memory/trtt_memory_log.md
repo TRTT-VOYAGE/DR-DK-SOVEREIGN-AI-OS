@@ -1641,3 +1641,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Staging target Issue #116 remains OPEN. Its body still says awaiting owner-configured `TRTT_GITHUB_APP_INSTALLATION_TOKEN` Actions secret and manual workflow dispatch using issue 116.
 - Live staging API probe remains NOT TESTED: available GitHub connector cannot enumerate this workflow's dispatch runs or inspect repository secret metadata; workflow-runs endpoint for this workflow was not accessible through the connector. No secret value requested or stored. No runtime/deployment or automatic ChatGPT wake-up verified.
 - Racing, GitLab, Blogger and Telegram remain paused.
+
+
+## 2026-12-02 — PR #118 merge verification
+- PR #118 merged at 2026-12-02T07:32:33Z; merge commit `689dce454552676582acf781a60e6f8f2d74db98`.
+- PR #118 records PR #117 merge verification; main read-back confirmed PR #117 memory log entry and HTML marker `kings-trigger-pr117-merge-verified-20261202`.
+- Staging target Issue #116 remains OPEN. Live authenticated staging probe remains NOT TESTED pending owner-configured read-only GitHub App Actions secret and manual workflow dispatch. No secret value requested or stored.
+- No production runtime, deployment, automatic ChatGPT wake-up, Racing, GitLab, Blogger or Telegram work performed; unrelated projects remain paused.
+- Verification branch: `feature/kings-trigger-pr118-merge-memory-20261202`; owner review required.
