@@ -1989,3 +1989,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Access blockers:** Existing App was last verified Issues/Metadata read-only. No connector capability to edit GitHub App administrative permissions; no Cloudflare deployment/secret connector or authenticated session available. No TinyFish/browser automation used.
 - **Not done:** No live write token minted; no live App-based write test; no Cloudflare runtime Worker, secret, service binding or deployment; no end-to-end task execution or automatic ChatGPT wake-up.
 - **Status:** Adapter implementation and mocked tests pending CI. Production activation remains BLOCKED until owner updates/re-authorizes App permissions and an authorized Cloudflare deployment path is available.
+
+
+## 2026-12-02 — PR #165 scoped GitHub App write adapter merge verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/165 — merged.
+- **Merge commit:** `511dc0d17f707184b8a1438028db6d52d703ce3d`; PR head `b6b86373296859af58063f39a2698c94fb2700e2`.
+- **CI:** Governance Contract Validation run `46899245780` SUCCESS; scoped GitHub write-client contract tests and adapter syntax check passed. Local Brain Starter CI run `46899245794` SUCCESS. Sovereign Command Router run `46899245916` SUCCESS.
+- **Main read-back:** `agent-bridge/github-app-write-client.mjs`, six adapter tests, Governance workflow, Phase 4 docs, this append-only memory record and HTML marker are present on main.
+- **Implemented:** One-repository installation-token request; explicit Contents write / Pull requests write / Issues read / Metadata read checks; PKCS#8 and RSA PKCS#1 PEM parsing; feature/* branch creation from main; exact write_scope path updates; deny .github, Wrangler, secrets, environment and credential/token paths; PR creation to main only. Adapter has no merge/delete/force-push/deploy/publish methods.
+- **Not verified:** No live GitHub App installation token with write permissions; no real App-based branch/file/PR write; no GitHub App settings update or installation reauthorization.
+- **Cloudflare blocker:** No Cloudflare management/deployment connector or authenticated session available in this environment. No private runtime Worker, D1 binding/service binding deployment, callback secret, GitHub App runtime secrets or production configuration changed.
+- **Remaining:** App permission update and reauthorization; private executor/model runtime; callback timeout/reconciliation; Cloudflare deployment and live D1/callback tests; end-to-end execution. Automatic ChatGPT wake-up remains NOT VERIFIED.
+- **Status:** PR #165 merge, CI and main read-back PASS. Scoped GitHub App write adapter code PASS. Actual GitHub App write capability, private runtime and live Trigger System remain BLOCKED/NOT VERIFIED.
