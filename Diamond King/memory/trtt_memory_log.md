@@ -1834,3 +1834,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Changes:** Append this boundary and candidate assessment to Phase 4 documentation and both canonical memory files on this feature branch; no secrets or DNS changes.
 - **Status:** Blogger hosting boundary PASS; backend provider/account BLOCKED pending owner confirmation; production Agent Bridge and automatic ChatGPT wake-up NOT VERIFIED.
 - **Out of scope:** GitLab, Blogger publishing/drafts, Telegram, production deployment and Racing remain paused/not executed.
+
+
+## D1 audit_log table verification — 2026-12-02T13:48+01:00
+- **Owner-provided evidence:** Cloudflare D1 Console query returned `audit_log | table`.
+- **Verified application tables:** All six initial application tables are now confirmed by owner-provided query output: `tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, and `audit_log`.
+- **Next step:** Verify all expected indexes and append-only triggers, then run foreign-key and schema inventory checks.
+- **Boundary:** Table existence is verified from owner-provided query output only; column definitions, indexes, triggers, and constraints still require verification. No secrets stored. No direct Cloudflare API access, Worker deployment, D1 adapter, production runtime, DNS, GitLab, Blogger, Telegram, or Racing work performed.
