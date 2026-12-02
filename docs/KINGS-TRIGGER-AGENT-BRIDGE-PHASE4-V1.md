@@ -347,3 +347,10 @@ The previous GitHub App installation was verified as Issues/Metadata read-only. 
 - Main read-back confirms the PR #165 merge/CI record is present in the canonical memory log, HTML marker and this Phase 4 document.
 - The scoped GitHub App write adapter is present on main, but no live installation token with write permissions or App-based write was tested.
 - Cloudflare private runtime deployment and secret configuration remain blocked by the absence of an authorized Cloudflare management/deployment connector or session in this environment.
+
+
+## Scoped GitHub App write-capability probe — prepared 2026-12-02
+
+The manual workflow `.github/workflows/kings-trigger-app-write-probe.yml` requests a one-repository installation token with Contents: write, Pull requests: write and Issues: read. It requires the exact dispatch confirmation `RUN_WRITE_PROBE`. The script creates a feature branch from main, writes one non-secret audit artifact under `.kings-trigger-probes/`, and opens a PR to main. It never writes to main or merges.
+
+The workflow has not been dispatched. A successful read-only probe does not establish write permissions. Actual write capability remains NOT VERIFIED until the workflow run succeeds. If token creation fails due to insufficient App permissions, update the App permissions and reauthorize the installation through GitHub settings; do not paste private keys or tokens into chat. The staging probe artifact is retained for audit and must not be deleted without owner approval.
