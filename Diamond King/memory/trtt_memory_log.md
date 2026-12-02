@@ -1501,3 +1501,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Tests use a mocked GitHub client. No live GitHub API integration, production credentials, durable event-store or model runtime was tested.
 - Separate repository inventory workflow run 46826534568: FAILURE; outside this adapter scope and not investigated.
 - Code tested at head 1b196986b2c8d896231b4e97e8f84b178d650932; subsequent commit only records this CI evidence.
+
+
+## 2026-12-02 — PR #103 merge verification and Phase 4 Durable Event Store v1
+- Owner said "Done"; PR #103 freshly checked and confirmed merged at 2026-12-02T06:42:23Z.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/103
+- Merge commit: d8d6307745e726ac2414d8d858449f46a1a9ad9e.
+- Main read-back confirmed the GitHub Issue task-store adapter, mock tests and append-only memory evidence are present.
+- Next Phase 4 increment: implement append-only JSONL file event store with fsync, atomic directory lock, claim/complete/fail transitions, duplicate suppression across adapter restarts, explicit failed-event retry and fail-closed handling of stale locks/corrupt journals.
+- Deployment constraints: persistent filesystem volume, single host/writer; no ephemeral/serverless or multi-host deployment. A transactional shared DB adapter is needed for horizontal scale.
+- Tests use temporary local files; production volume, bridge deployment, live GitHub API credentials and model runtime remain NOT VERIFIED.
+- Branch: feature/kings-trigger-durable-event-store-v1-20261202; no merge/deployment by agent.
