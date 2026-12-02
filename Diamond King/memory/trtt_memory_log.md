@@ -2073,3 +2073,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **CI evidence for PR #171 head:** Governance Contract Validation, Local Brain Starter, Sovereign Command Router and Engine Foundation Metadata Pilot runs all completed SUCCESS (workflow run list for head `e79f8fc9f53fe43bd15cfb17a2c14d89b2ef7371`). These runs did not dispatch the manual write-probe workflow.
 - **Live write capability:** NOT VERIFIED; workflow dispatch has not been observed.
 - **Follow-up:** Feature branch `feature/kings-trigger-pr171-runid-validation-fix-20261202`; fix PR to follow after read-back. No secrets, deployment, merge, deletion, GitLab, Blogger, Telegram or Racing action.
+
+
+## 2026-12-02T16:05:00+01:00 — PR #172 merge read-back
+
+- **Trigger:** Continue KING Trigger work after owner said “next”.
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/172
+- **Result:** GitHub reports PR #172 merged; merge commit `962a51714618eef8c7a9d4be427d44f70488d033`.
+- **CI:** Governance Contract Validation run `46907412628`, Sovereign Command Router `46907412659`, Core-03 Public Metadata Pilot `46907412829`, and Engine Foundation Metadata Pilot `46907412827` all completed SUCCESS.
+- **Main read-back:** The corrected numeric run ID guard `/^[0-9]+$/` is present in `scripts/probe_github_app_write.mjs`; this record, HTML marker, and Phase 4 documentation were fetched from main and verified.
+- **Boundary:** These CI runs did not dispatch the manual App write-probe workflow. Live GitHub App Contents/Pull Requests write capability remains NOT VERIFIED. No runtime deployment, secrets, Cloudflare configuration, GitLab, Blogger, Telegram or Racing work was performed.
+- **Next blocker:** The available GitHub connector exposes read operations and repository/PR writes but no workflow-dispatch action; the manual write-probe dispatch cannot be initiated through the current authorized connector.
