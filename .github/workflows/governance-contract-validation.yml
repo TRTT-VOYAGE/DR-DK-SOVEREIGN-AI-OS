@@ -38,6 +38,7 @@ on:
       - "agent-bridge/**"
       - "scripts/probe_github_staging.mjs"
       - "tests/test_kings_trigger_agent_bridge.mjs"
+      - "tests/test_kings_trigger_d1_event_store.mjs"
       - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
       - ".github/workflows/trtt-sovereign-trigger.yml"
       - ".github/workflows/governance-contract-validation.yml"
