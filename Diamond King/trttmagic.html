@@ -1206,3 +1206,13 @@ Owner reports all preflight checks succeeded after the assistant linked the GitH
 <!-- kings-owner-approved-cloudflare-worker-deploy-20261202
 Owner explicitly approved the KING Trigger Cloudflare Worker deployment stage. Approval is not deployment execution. Assistant cannot dispatch the GitHub Actions workflow from this session; owner must manually run mode=deploy. Verify completed workflow, Worker readiness and staging event before claiming PASS. No secret values recorded.
 -->
+
+
+<!-- kings-cloudflare-deployment-run18-success-20261202
+GitHub Actions run 46945151831 (run #18) completed SUCCESS. Wrangler logs show final deployments:
+- trtt-king-agent-executor version de370d73-c322-40dc-a531-f002f7e45fde
+- trtt-king-private-runtime version b27998cf-4515-480b-82b7-73d24a075bd6
+- trtt-king-trigger-bridge version fc67e35b-ca5a-4934-9ee9-01df4d128f2f
+Final bindings: private runtime -> ingress + executor; ingress -> D1 trtt-king-db + private runtime. All secret-put operations succeeded; no secret values recorded. Public ingress hostname: https://trtt-king-trigger-bridge.engrtaher2017.workers.dev.
+Deployment commands PASS. Live private runtime/executor readiness, authenticated D1 event persistence and end-to-end staging event remain NOT VERIFIED. This deterministic executor is not a ChatGPT/LLM wake-up runtime. No DNS, Blogger, GitLab, Telegram or Racing work.
+-->
