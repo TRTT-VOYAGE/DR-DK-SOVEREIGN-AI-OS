@@ -443,3 +443,8 @@ The manual staging workflow was executed successfully and independently inspecte
 - Required repository variable: `KING_TRIGGER_INGRESS_URL`, set to the deployed ingress Worker HTTPS origin (not a secret). Required existing secret: `TRTT_GITHUB_APP_PRIVATE_KEY`.
 - The ingress authenticates the short-lived App token by reading the exact durable task Issue before it can claim a D1 event and hand off to private runtime → Agent Executor.
 - This completes the code path from GitHub QUEUE_TASK workflow to Cloudflare ingress. Live delivery remains NOT VERIFIED until Workers are deployed and `KING_TRIGGER_INGRESS_URL` is configured.
+
+
+## Readiness diagnostics — /readyz
+
+The public ingress exposes `GET /readyz` as a read-only readiness diagnostic. It checks that the configured D1 database contains the six required application tables (`tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log`) and calls the private runtime health endpoint through the existing Service Binding. The private runtime in turn probes the agent executor through its private Service Binding. The response exposes only component states; it never returns credentials, secret values, raw exceptions, or internal binding names. HTTP 200 means these configuration/connectivity checks passed; HTTP 503 means at least one component is not ready. This is a read-only check: it does not create a task, mutate D1, or prove that a GitHub event can complete end-to-end. A controlled staging event remains a separate verification step.
