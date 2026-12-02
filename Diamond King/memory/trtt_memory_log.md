@@ -1834,3 +1834,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Changes:** Append this boundary and candidate assessment to Phase 4 documentation and both canonical memory files on this feature branch; no secrets or DNS changes.
 - **Status:** Blogger hosting boundary PASS; backend provider/account BLOCKED pending owner confirmation; production Agent Bridge and automatic ChatGPT wake-up NOT VERIFIED.
 - **Out of scope:** GitLab, Blogger publishing/drafts, Telegram, production deployment and Racing remain paused/not executed.
+
+
+## D1 schema inventory read-back — 2026-12-02
+- **Owner-provided Console output:** All six application tables exist: `tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log`.
+- **Observed indexes:** Only SQLite-generated `sqlite_autoindex_*` entries were listed; none of the six planned named performance indexes appeared in the supplied output.
+- **Observed triggers:** No triggers appeared in the supplied output.
+- **System tables:** `_cf_KV` and `sqlite_sequence` were also listed; these are not application tables.
+- **Next action:** Create the six planned named indexes and six append-only triggers, then re-run schema inventory and `PRAGMA foreign_key_check;`.
+- **Evidence boundary:** Based on owner-provided query output; no direct Cloudflare access. No secrets or infrastructure changes.
