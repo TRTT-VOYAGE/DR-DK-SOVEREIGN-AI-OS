@@ -18,3 +18,5 @@ test("rejects writes outside durable write_scope",async()=>{const f=fixture(),ta
 test("requires explicit plan for write action",async()=>{const f=fixture(),task=makeTask({requested_action:"write_scoped_files",write_scope:["docs/PLAN.md"]}),r=await f.handler(request(payload(task)),f.env);assert.equal(r.status,422);});
 test("fails closed without App private key",async()=>{const f=fixture();delete f.env.GITHUB_APP_PRIVATE_KEY;const r=await f.handler(request(),f.env);assert.equal(r.status,503);});
 test("rejects unexpected envelope keys",async()=>{const f=fixture(),r=await f.handler(request({...payload(),token:"reject"}),f.env);assert.equal(r.status,422);});
+
+test("rejects inspect with empty read_scope instead of reporting a false success",async()=>{const f=fixture(),task=makeTask({requested_action:"inspect",read_scope:[]}),r=await f.handler(request(payload(task)),f.env);assert.equal(r.status,422);assert.equal(f.calls.reads.length,0);});
