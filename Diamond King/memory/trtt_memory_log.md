@@ -1544,3 +1544,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - CI evidence in PR #105: Governance Contract Validation run 46827498267 PASS (Agent Bridge test step PASS); Auto-Pilot run 46827525483 PASS. Separate repository inventory workflow run 46827496149 FAILURE, outside scope and not investigated.
 - No live GitHub API adapter, secret manager, production persistent volume, public HTTPS endpoint or ChatGPT/model runtime configured. Automatic wake-up and real autonomous execution remain NOT VERIFIED.
 - Next work remains gated: owner must merge this memory-verification PR before a new implementation increment. No deployment, Racing, GitLab, Blogger or Telegram work performed.
+
+
+## 2026-12-02 — PR #106 merge verification and read-only GitHub REST adapter
+- PR #106 freshly checked and confirmed MERGED at 2026-12-02T06:50:56Z.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/106
+- Merge commit: c9b0fe32e16f9891673bf3253a46d02906cc258e.
+- Main read-back verified PR #105 merge-memory entry in both canonical memory files.
+- Next bounded increment adds a read-only GitHub REST Issue client restricted to TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS; short-lived GitHub App installation token is injected at runtime, never stored/logged. It provides only GET Issue retrieval; no writes.
+- Tests mock fetch and verify exact endpoint, allowlist, GET-only request, token header, missing token, invalid issue and 403/404 failures.
+- Added createGitHubBackedAgentBridgeServer composition helper.
+- Branch: feature/kings-trigger-live-github-read-adapter-v1-20261202; live GitHub App/token and real API request are NOT TESTED. No production deployment, external publishing or model runtime configured.
