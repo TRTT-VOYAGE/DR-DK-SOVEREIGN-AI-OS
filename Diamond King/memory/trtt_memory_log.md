@@ -1974,3 +1974,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Remaining blockers:** No private runtime Worker or callback URL configured; no callback timeout/reconciliation worker; GitHub App still Issues/Metadata read-only and no branch/commit/PR write adapter; no Cloudflare deployment, live D1 test, callback network test or end-to-end execution. Automatic ChatGPT wake-up remains NOT VERIFIED.
 - **Other stages:** GitLab backup, Blogger, Telegram and Racing remain paused/not executed.
 - **Status:** PR #163 merge and main read-back PASS; Governance/Local Brain/Router CI PASS; live Trigger System activation BLOCKED pending separately approved infrastructure/runtime work.
+
+
+## 2026-12-02 — Scoped GitHub App write adapter v1
+
+- **Trigger:** Owner approved proceeding with the GitHub write-permission and private-runtime phase together.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; branch: `feature/kings-trigger-scoped-github-write-adapter-v1-20261202`; base: `main`.
+- **Implementation:** Added `agent-bridge/github-app-write-client.mjs` to mint short-lived installation tokens restricted to `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, requiring Contents: write, Pull requests: write, Issues: read, Metadata: read. Added feature-branch creation from main, exact write_scope file updates and PR creation to main.
+- **Security:** Token response must confirm exact repository and all permission levels; otherwise fail closed. No merge/delete/force-push/deploy/publish methods. Writes reject paths outside exact task scope and deny `.github/`, Wrangler config, environment/secrets and credential/token paths. Supports PKCS#8 and GitHub RSA PKCS#1 PEM; private key is runtime-only.
+- **Tests:** Added `tests/test_kings_trigger_github_write_client.mjs` for one-repo scope, permissions, both PEM formats, feature branch, exact write scope, protected path, PR creation and missing-permission rejection. Governance workflow runs tests and syntax check.
+- **Docs:** Added Phase 4 write permission contract, secret names and activation boundaries.
+- **Required App permissions:** Contents write, Pull requests write, Issues read, Metadata read; selected repository remains only `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Runtime secret names only:** `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY`. No secret values stored or requested in chat.
+- **Access blockers:** Existing App was last verified Issues/Metadata read-only. No connector capability to edit GitHub App administrative permissions; no Cloudflare deployment/secret connector or authenticated session available. No TinyFish/browser automation used.
+- **Not done:** No live write token minted; no live App-based write test; no Cloudflare runtime Worker, secret, service binding or deployment; no end-to-end task execution or automatic ChatGPT wake-up.
+- **Status:** Adapter implementation and mocked tests pending CI. Production activation remains BLOCKED until owner updates/re-authorizes App permissions and an authorized Cloudflare deployment path is available.
