@@ -123,6 +123,7 @@ test("D1 event store retries only after failure and increments attempt number", 
   await store.fail(event.event_id,"temporary adapter failure");
   assert.equal(await store.claim(event.event_id,{event,task:record}),"claimed");
   assert.deepEqual(db.attempts.get(event.event_id).map(item=>[item.status,item.attempt_number]),[["failed",1],["claimed",2]]);
+  await store.complete(event.event_id);
   await assert.rejects(store.fail(event.event_id,"no active attempt"),/active claimed attempt/);
 });
 
