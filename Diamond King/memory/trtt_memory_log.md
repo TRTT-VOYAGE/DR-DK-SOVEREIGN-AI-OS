@@ -2456,3 +2456,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Target UX: one location input only; workflow performs the remaining research and drafting without repeated preference questions. If location is ambiguous, ask one concise clarification. Do not invent local events, statistics, quotes, business details or sources; distinguish current news from evergreen travel/local guides.
 - Safety and publishing boundary: create Blogger DRAFT only; no live publish or Telegram without explicit owner approval. Do not imply an automatic Blogger write unless the required GitHub workflow/credentials and run are verified.
 - This is a workflow specification update only. No article files, publishing PR #163, Blogger post, or deployment changed in this step.
+
+
+## 2026-12-02T20:33:15.450Z — TRTT Location News workflow: visual and English-language rules
+- Owner clarified: generated article images must be original and visually grounded in the actual GitHub work, TRTT Voyage and DR-DK Sovereign AI OS; avoid generic stock-like imagery and never depict unverified implementation as complete.
+- All news/editorial content and SEO fields must be in English.
+- User input remains location-only; total workflow is exactly 15 triggers. Do not expand to 420 triggers.
+- Preserve source/fact verification and Blogger DRAFT-only boundary; no live publishing without explicit approval.
+- Specification/memory update only; no article, publishing PR, Blogger post, or deployment changed.
