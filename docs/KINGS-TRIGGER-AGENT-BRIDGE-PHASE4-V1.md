@@ -77,3 +77,10 @@ The successful CI validates the reference receiver and tests only. It does not p
 - The adapter returns the validated durable task record with the verified issue number and canonical issue URL. The existing bridge policy validator then checks lifecycle status, allowed action, risk/approval evidence, path scopes and feature branch policy.
 - Tests use a mocked GitHub client; they do not call the live GitHub API or prove production credentials/permissions.
 - The runtime wiring remains injected. A production GitHub client, durable event store, model runtime and deployed HTTPS endpoint remain NOT CONFIGURED.
+
+
+### CI evidence — GitHub Issue task-store adapter
+- [Governance Contract Validation 46826553287](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553287): **SUCCESS**; Agent Bridge task-store adapter tests passed.
+- [Sovereign Command Router 46826553289](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553289): **SUCCESS**.
+- [Local Brain Starter CI 46826553276](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46826553276): **SUCCESS**.
+- Tests use a mocked GitHub client; live API credentials, durable event storage and runtime are not verified.
