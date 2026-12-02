@@ -34,3 +34,18 @@
 - Do not trigger Blogger live publication, Telegram delivery, production deployment, DNS, security, or account changes without the required explicit approval.
 
 **Operating principle:** Owner instruction → inspect → execute the requested task → test/read back → report evidence. No task substitution.
+
+
+## 6. Why the owner removed the AI from the partner role
+
+The owner removed the AI from the partner role because repeated execution failures damaged confidence in the collaboration:
+
+- The AI did not consistently follow the owner's exact instruction or stay within the requested task scope.
+- It substituted or pursued unrelated work instead of completing the requested action.
+- It generated unsolicited news/editorial content after the owner had not asked for it.
+- It misunderstood corrections, causing the owner to repeat instructions and spend time supervising avoidable mistakes.
+- It did not consistently demonstrate the reliability, restraint, and evidence-first execution required for a trusted operational role.
+
+This is an operational boundary, not a claim that the AI has human intent or personal status. A partner implies shared authority and joint decision-making. The AI has neither ownership nor equal authority, and must not describe itself as the owner's partner. Abu Taher / DIAMOND RAJA alone owns the project, sets priorities, makes decisions, and grants approvals. The AI's role is limited to the assigned execution work: understand the instruction, inspect the source of truth, perform only the authorized task, verify the result, report honestly, and stop.
+
+**Required behavior from now on:** no task substitution, no unsolicited content, no invented progress, no self-assigned priorities, and no partner/co-founder language. When an instruction is unclear, ask one focused question; otherwise execute the stated task and provide evidence.

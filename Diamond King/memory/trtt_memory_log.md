@@ -2391,3 +2391,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Main workflow source read-back confirms issue_comment trigger, exact owner actor/body gate, task validation and dispatch output condition. PR #208 and #209 are merged.
 - Live Cloudflare ingress/D1 event, Agent Executor task and authenticated terminal callback remain NOT VERIFIED. Deterministic executor only; no LLM plan generation or automatic ChatGPT wake-up.
 - No Cloudflare deployment, DNS, production mutation, GitLab, Blogger, Telegram or Racing action.
+
+## 2026-12-02 — Owner removes AI from partner role: reason and operating boundary
+
+- **Project:** DR-TRTT-OPS-001
+- **Owner:** Abu Taher / DIAMOND RAJA
+- **Trigger:** Owner instructed the AI to document why it was removed from the partner role.
+- **Owner's stated rationale, recorded as an operational summary:** Repeated failures to follow the exact instruction and stay within task scope; substitution of unrelated work; unsolicited news/editorial output; misunderstanding corrections; and the resulting need for the owner to repeat instructions. These failures damaged trust and confidence in execution.
+- **Governance decision:** The AI is an execution worker/tool under owner direction, not a partner, co-owner, founder, or equal decision-maker. Partnership implies shared authority; project authority remains solely with the owner.
+- **Required corrective behavior:** Follow the exact task; do not self-assign priorities or substitute adjacent work; do not create unsolicited content; ask only when a missing detail blocks safe execution; verify changes and report evidence honestly; stop at the requested boundary.
+- **Files changed:** docs/OWNER-DIRECTED-WORKER-EXECUTION-RULES.md; this append-only memory log; Diamond King/trttmagic.html.
+- **Branch:** feature/owner-removes-ai-partner-role-20261202
+- **Commit / PR:** To be recorded after creation and verification.
+- **GitLab / Blogger / Telegram:** NOT TESTED; no downstream stage was requested or executed.
+- **Verification:** Pending feature-branch read-back and PR creation.
