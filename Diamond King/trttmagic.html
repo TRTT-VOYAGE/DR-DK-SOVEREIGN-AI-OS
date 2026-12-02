@@ -1157,3 +1157,10 @@ No deployment, DNS change, or secret write was performed.
 
 
 <!-- kings-trigger-cloudflare-token-normalization-20261202: Run 46924669204 failed at first Wrangler bootstrap with invalid authorization header; masked API token contained whitespace/newline formatting. Feature branch normalizes token/account ID whitespace in-memory, masks normalized token, and validates 32-hex account ID. Fix not yet deployed/tested. -->
+
+
+<!-- kings-trigger-cloudflare-access-denied-20261202
+Latest owner-provided Wrangler 4.86.0 log passed account-ID validation but Cloudflare Workers Scripts API returned No access to the specified resource while bootstrapping trtt-king-agent-executor.
+Most likely blocker: API token lacks account-scoped Workers Scripts:Edit or is scoped to a different Cloudflare account. Verify token account scope and Workers Scripts:Edit; D1:Edit is also needed for ingress D1 binding deployment.
+Token value not requested or stored. First bootstrap failed; later workers/secrets were not deployed. Deployment FAIL / no successful Worker deployment verified.
+-->
