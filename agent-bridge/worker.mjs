@@ -4,6 +4,10 @@ import {createGitHubIssueTaskStore} from "./github-issue-task-store.mjs";
 import {createGitHubRestClient} from "./github-rest-client.mjs";
 
 const MAX_BODY_BYTES = 64 * 1024;
+const MAX_CALLBACK_BODY_BYTES = 16 * 1024;
+const EVENT_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/;
+const TASK_ID = /^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$/;
+const SAFE_SUMMARY = /^[A-Za-z0-9_.:-]{1,160}$/;
 
 function jsonResponse(status, payload) {
   return new Response(JSON.stringify(payload), {
@@ -22,14 +26,43 @@ function bearerToken(request) {
   return match ? match[1] : null;
 }
 
+function callbackToken(request) {
+  const value = request.headers.get("authorization") || "";
+  const match = value.match(/^Bearer ([a-fA-F0-9]{64,})$/);
+  return match ? match[1].toLowerCase() : null;
+}
+
+function constantTimeEqual(left, right) {
+  if (typeof left !== "string" || typeof right !== "string" || left.length !== right.length) return false;
+  let mismatch = 0;
+  for (let index = 0; index < left.length; index++) mismatch |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  return mismatch === 0;
+}
+
+async function readJson(request, maxBytes) {
+  if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
+    return {error:jsonResponse(415, {error:"application/json is required"})};
+  }
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > maxBytes) return {error:jsonResponse(413, {error:"request body too large"})};
+  try {
+    const bytes = await request.arrayBuffer();
+    if (bytes.byteLength > maxBytes) return {error:jsonResponse(413, {error:"request body too large"})};
+    const raw = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
+    try { return {value:JSON.parse(raw)}; }
+    catch { return {error:jsonResponse(400, {error:"invalid JSON"})}; }
+  } catch {
+    return {error:jsonResponse(400, {error:"request body is not valid UTF-8"})};
+  }
+}
+
 /**
  * Cloudflare Worker-native ingress.
  *
- * The caller presents a short-lived GitHub App installation token scoped to
- * Issues: read on the single allowlisted repository. The token is validated
- * by the GitHub Issue lookup and is never persisted or returned. This Worker
- * uses a private Cloudflare Service Binding for runtime handoff; it has no
- * public runtime URL and performs no GitHub writes itself.
+ * Ingress authenticates the short-lived, repo-scoped GitHub App token by
+ * reading the durable task Issue. The private runtime receives an attempt
+ * number and must report its terminal result to the authenticated callback.
+ * HTTP 202 from the runtime means accepted only; it never completes an attempt.
  */
 export function createWorkerHandler({
   githubFactory = ({token}) => createGitHubRestClient({token}),
@@ -42,29 +75,73 @@ export function createWorkerHandler({
     if (request.method === "GET" && url.pathname === "/healthz") {
       return jsonResponse(200, {status:"alive", readiness:"not_checked"});
     }
+
+    const callbackMatch = url.pathname.match(/^\/v1\/runtime\/events\/([A-Za-z0-9._:-]{8,128})\/(complete|fail)$/);
+    if (request.method === "POST" && callbackMatch) {
+      const [, eventId, outcome] = callbackMatch;
+      if (!EVENT_ID.test(eventId)) return jsonResponse(400, {error:"invalid event ID"});
+      const configuredSecret = env.KING_RUNTIME_CALLBACK_SECRET;
+      const suppliedSecret = callbackToken(request);
+      if (typeof configuredSecret !== "string" || !/^[a-fA-F0-9]{64,}$/.test(configuredSecret)) {
+        return jsonResponse(503, {error:"runtime callback authentication is not configured"});
+      }
+      if (!suppliedSecret || !constantTimeEqual(suppliedSecret, configuredSecret.toLowerCase())) {
+        return jsonResponse(401, {error:"runtime callback authentication failed"});
+      }
+      if (!env.TRTT_KING_DB || typeof env.TRTT_KING_DB.prepare !== "function" ||
+          typeof env.TRTT_KING_DB.batch !== "function") {
+        return jsonResponse(503, {error:"D1 binding is not configured"});
+      }
+      const parsed = await readJson(request, MAX_CALLBACK_BODY_BYTES);
+      if (parsed.error) return parsed.error;
+      const body = parsed.value;
+      const expectedKeys = outcome === "complete"
+        ? ["task_id", "attempt_number", "result_status"]
+        : ["task_id", "attempt_number", "error_code"];
+      if (!body || typeof body !== "object" || Array.isArray(body) ||
+          Object.keys(body).some(key => !expectedKeys.includes(key)) ||
+          expectedKeys.some(key => !Object.hasOwn(body, key))) {
+        return jsonResponse(422, {error:"callback payload fields are invalid"});
+      }
+      if (typeof body.task_id !== "string" || !TASK_ID.test(body.task_id) ||
+          !Number.isSafeInteger(body.attempt_number) || body.attempt_number < 1) {
+        return jsonResponse(422, {error:"callback task or attempt identity is invalid"});
+      }
+      const summary = outcome === "complete" ? body.result_status : body.error_code;
+      if (typeof summary !== "string" || !SAFE_SUMMARY.test(summary)) {
+        return jsonResponse(422, {error:"callback result code is invalid"});
+      }
+      let eventStore;
+      try { eventStore = eventStoreFactory({db:env.TRTT_KING_DB, clock}); }
+      catch { return jsonResponse(503, {error:"D1 event store initialization failed"}); }
+      try {
+        const active = await eventStore.getActiveAttempt(eventId);
+        if (!active) return jsonResponse(409, {error:"no active execution attempt for callback"});
+        if (active.task_id !== body.task_id) return jsonResponse(403, {error:"callback task does not match the event"});
+        if (active.attempt_number !== body.attempt_number) return jsonResponse(409, {error:"callback attempt is stale"});
+        if (outcome === "complete") {
+          await eventStore.complete(eventId, {
+            task_id:body.task_id,
+            attempt_number:body.attempt_number,
+            result_status:body.result_status
+          });
+          return jsonResponse(200, {status:"completed", event_id:eventId, attempt_number:body.attempt_number});
+        }
+        await eventStore.fail(eventId, body.error_code, body.attempt_number);
+        return jsonResponse(200, {status:"failed", event_id:eventId, attempt_number:body.attempt_number});
+      } catch {
+        return jsonResponse(409, {error:"execution attempt could not transition; inspect durable attempt state"});
+      }
+    }
+
     if (request.method !== "POST" || url.pathname !== "/v1/events") {
       return jsonResponse(404, {error:"not found"});
     }
-    if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) {
-      return jsonResponse(415, {error:"application/json is required"});
-    }
     const token = bearerToken(request);
     if (!token || token.length < 20) return jsonResponse(401, {error:"GitHub App installation bearer token required"});
-
-    const declaredLength = Number(request.headers.get("content-length") || 0);
-    if (declaredLength > MAX_BODY_BYTES) return jsonResponse(413, {error:"request body too large"});
-    let rawBody;
-    try {
-      const bytes = await request.arrayBuffer();
-      if (bytes.byteLength > MAX_BODY_BYTES) return jsonResponse(413, {error:"request body too large"});
-      rawBody = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
-    } catch {
-      return jsonResponse(400, {error:"request body is not valid UTF-8"});
-    }
-
-    let event;
-    try { event = JSON.parse(rawBody); }
-    catch { return jsonResponse(400, {error:"invalid JSON"}); }
+    const parsed = await readJson(request, MAX_BODY_BYTES);
+    if (parsed.error) return parsed.error;
+    const event = parsed.value;
     const eventErrors = validateEvent(event);
     if (eventErrors.length) return jsonResponse(422, {error:"invalid event", details:eventErrors});
 
@@ -102,9 +179,16 @@ export function createWorkerHandler({
       return jsonResponse(409, {error:"event is already being processed", event_id:event.event_id});
     }
 
+    let attempt;
+    try { attempt = await eventStore.getActiveAttempt(event.event_id); }
+    catch { return jsonResponse(503, {error:"D1 execution attempt lookup failed"}); }
+    if (!attempt || attempt.task_id !== event.task_id || !Number.isSafeInteger(attempt.attempt_number)) {
+      return jsonResponse(409, {error:"claimed execution attempt could not be verified"});
+    }
+
     const taskErrors = validateQueuedTask(task, event);
     if (taskErrors.length) {
-      try { await eventStore.fail(event.event_id, "task_policy_rejected"); } catch {}
+      try { await eventStore.fail(event.event_id, "task_policy_rejected", attempt.attempt_number); } catch {}
       return jsonResponse(403, {error:"task rejected by policy", details:taskErrors});
     }
 
@@ -114,24 +198,22 @@ export function createWorkerHandler({
         {
           method:"POST",
           headers:{"content-type":"application/json", "cache-control":"no-store"},
-          body:JSON.stringify({event, task})
+          body:JSON.stringify({event, task, attempt:{attempt_number:attempt.attempt_number}})
         }
       ));
       if (!runtimeResponse || runtimeResponse.status !== 202) {
         throw new Error("private runtime did not return 202 Accepted");
       }
-      await eventStore.complete(event.event_id, {
-        task_id:event.task_id,
-        result_status:"accepted_by_private_runtime"
-      });
       return jsonResponse(202, {
         status:"accepted",
+        execution_status:"pending",
         event_id:event.event_id,
         task_id:event.task_id,
+        attempt_number:attempt.attempt_number,
         runtime_status:202
       });
     } catch {
-      try { await eventStore.fail(event.event_id, "runtime_handoff_failed"); } catch {}
+      try { await eventStore.fail(event.event_id, "runtime_handoff_failed", attempt.attempt_number); } catch {}
       return jsonResponse(502, {error:"private runtime handoff failed; inspect D1 attempt state"});
     }
   };
