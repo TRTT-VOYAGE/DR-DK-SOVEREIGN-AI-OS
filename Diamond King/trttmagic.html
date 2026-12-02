@@ -973,3 +973,8 @@ Marker: trigger-3-governance-core-contracts-20261201
 <p>Next Phase 4 increment: append-only JSONL event journal, fsync, atomic lock, claim/complete/fail transitions, restart-safe duplicate suppression, explicit failed retry and fail-closed stale-lock/corruption behavior.</p>
 <p>Deployment requires a persistent filesystem volume and single host/writer. No production volume, live API credentials, deployed bridge or model runtime configured. Branch: <code>feature/kings-trigger-durable-event-store-v1-20261202</code>.</p>
 </section>
+
+<section data-memory-marker="kings-trigger-durable-event-store-ci-verified-20261202">
+<h3>Durable event store CI verification — 2026-12-02</h3>
+<ul><li>Initial run <code>46826987876</code> failed because lock metadata wrote via incorrect FileHandle promise handling; fixed forward in <code>f25d2c6489f8512d8793be6be308f93d2de641f2</code>.</li><li>Governance Contract Validation <code>46827094812</code>: SUCCESS; Agent Bridge suite passed.</li><li>Local Brain Starter CI <code>46827094820</code>: SUCCESS.</li><li>Sovereign Command Router <code>46827094811</code>: SUCCESS.</li><li>Repository Inventory <code>46827086312</code>: FAILURE; unrelated and not investigated.</li><li>Temporary local filesystem tests only; production persistent volume and bridge remain unconfigured.</li></ul>
+</section>
