@@ -9,10 +9,14 @@ const REQUIRED_PERMISSIONS = Object.freeze({
   metadata:"read"
 });
 
-function base64Url(bytes) {
+function base64(bytes) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+  return btoa(binary);
+}
+
+function base64Url(bytes) {
+  return base64(bytes).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
 function pemBytes(pem) {
@@ -160,11 +164,9 @@ export function createGitHubAppWriteClient({
         .catch(error => error.statusCode === 404 ? null : Promise.reject(error));
       const body = {
         message:message.trim(),
-        content:base64Url(new TextEncoder().encode(content)).replace(/-/g,"+").replace(/_/g,"/"),
+        content:base64(new TextEncoder().encode(content)),
         branch
       };
-      // GitHub Contents API expects standard Base64, including padding.
-      body.content = btoa(unescape(encodeURIComponent(content)));
       if (existing && typeof existing.sha === "string") body.sha = existing.sha;
       return api("/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/"), {
         method:"PUT",
