@@ -1848,3 +1848,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Status:** Fourth of six planned performance indexes confirmed present. Timing values are recorded as displayed by the owner; they are not independently benchmarked.
 - **Next:** Create and verify `idx_approvals_task_status` and `idx_audit_resource_created`; subsequently create/verify six append-only triggers and run final schema inventory plus foreign-key check.
 - **Evidence boundary:** Owner-provided D1 Console output; no direct Cloudflare API access. No secrets or infrastructure changes.
+
+
+## 2026-12-02 — Cloudflare D1 event-store adapter v1 PR #157
+
+- **Trigger:** Owner said “next” after D1 schema verification; proceed with the next scoped Trigger System implementation step.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; feature branch `feature/kings-trigger-d1-event-store-v1-20261202`, created from main commit `3a0c2f92dae77dbe0bad1ecce398e81b7e7a9838`.
+- **Implementation:** Added `agent-bridge/d1-event-store.mjs` using Cloudflare D1 `prepare()` and `batch()`; task snapshot upsert, immutable event insert, conditional attempt claim, duplicate/in-progress/completed handling, explicit retry after failure, event-payload collision rejection, and completion/failure transitions.
+- **Bridge change:** Task Issue lookup now occurs before event claim and passes `{event, task}` to the store, satisfying the D1 FK from events to tasks. Duplicate deliveries perform an additional read-only GitHub Issue lookup before D1 idempotency suppression.
+- **Tests:** Added `tests/test_kings_trigger_d1_event_store.mjs` with mocked D1 contract coverage; existing Agent Bridge tests remain. Local SQLite SQL-shape test exercised task upsert, event insert, attempt claim, retry and completion — PASS; this is not a Cloudflare D1 integration test.
+- **CI:** Governance Contract Validation PR run `46889298135` SUCCESS; push run `46889290986` SUCCESS. Local Brain Starter CI PR run `46889298090` SUCCESS; Sovereign Command Router PR run `46889298303` SUCCESS; Auto-Pilot push run `46889290992` SUCCESS. Initial D1 retry assertion failure in run `46889169331` was corrected forward; latest PR/push checks pass. Separate repository inventory run `46889288036` FAILED and is outside this change scope.
+- **PR:** `https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/157`, open and mergeable at last read-back; no merge performed. PR #144 contains the schema documentation prerequisite and remains a separate open PR.
+- **Read-back:** Final code/docs/workflow/test files and both canonical memory files must be read back from this branch before reporting PASS.
+- **Boundary:** Adapter tests are mocked; no live Cloudflare D1 SQL, Worker-native ingress, Worker deployment, secret binding, live runtime handoff, GitHub write adapter or automatic ChatGPT wake-up verified. Existing ingress remains Node.js `node:http`. No D1 production rows, secrets, DNS, Worker resources, production deployment, GitLab, Blogger, Telegram or Racing changes.
