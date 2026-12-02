@@ -2002,3 +2002,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Cloudflare blocker:** No Cloudflare management/deployment connector or authenticated session available in this environment. No private runtime Worker, D1 binding/service binding deployment, callback secret, GitHub App runtime secrets or production configuration changed.
 - **Remaining:** App permission update and reauthorization; private executor/model runtime; callback timeout/reconciliation; Cloudflare deployment and live D1/callback tests; end-to-end execution. Automatic ChatGPT wake-up remains NOT VERIFIED.
 - **Status:** PR #165 merge, CI and main read-back PASS. Scoped GitHub App write adapter code PASS. Actual GitHub App write capability, private runtime and live Trigger System remain BLOCKED/NOT VERIFIED.
+
+
+## 2026-12-02 — PR #166 memory/documentation merge read-back
+
+- **Trigger:** Owner approved the next Trigger System phase with instruction to complete all accessible work together.
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/166 — merged.
+- **Merge commit:** `086941653effb3409fc69cb6c7518a0a1d43585f`; base before merge `511dc0d17f707184b8a1438028db6d52d703ce3d`.
+- **Read-back:** Main confirms the PR #165 merge/CI evidence in this memory log, HTML marker and Phase 4 documentation. Main confirms the scoped GitHub App adapter and tests. The Wrangler template still contains the approved D1 ID and the private runtime service placeholder.
+- **Current state:** GitHub code work for the scoped write adapter is merged and CI passed. The adapter is not yet wired to an executor and no live App write token was minted.
+- **External blockers:** GitHub App administrative permission update and installation reauthorization cannot be executed through available GitHub connector capabilities. No Cloudflare deployment/secret-management connector or authenticated session is available; no Cloudflare changes made.
+- **Required App permissions:** Contents write, Pull requests write, Issues read, Metadata read; keep installation selected only for `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Required runtime secret names only:** `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID`, `GITHUB_APP_PRIVATE_KEY`, `KING_RUNTIME_CALLBACK_SECRET`. Never request or log secret values.
+- **Not tested:** Live App write, Cloudflare Worker/service deployment, secret binding, live D1, callback network path, runtime execution, end-to-end task-to-PR, ChatGPT wake-up.
+- **Status:** GitHub PR #165/#166 merge and memory read-back PASS; production Trigger System activation BLOCKED pending App admin update and authorized Cloudflare deployment path.
