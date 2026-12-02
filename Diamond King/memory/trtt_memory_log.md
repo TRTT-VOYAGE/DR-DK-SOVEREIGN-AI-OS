@@ -2241,3 +2241,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Workflow mode=preflight (default) stops after read-only checks and does not create, update, or deploy Workers. mode=deploy runs the same preflight first, then continues with the existing deployment steps.
 - Read-only checks prove token active status and target-account Workers Scripts read access only. They cannot prove Workers product Admin/create permission; the workflow explicitly reports create permission NOT VERIFIED.
 - No Cloudflare API request, secret access, or deployment was performed by the agent. Source change awaits PR CI and owner-run preflight.
+
+
+## 2026-12-02 — Cloudflare deployment run #14 denied Worker creation
+- Owner supplied GitHub Actions run #14 output. Wrangler 4.86.0 failed at the first bootstrap deployment for `trtt-king-agent-executor` with Cloudflare API error `No access to the specified resource`.
+- The deployment workflow stopped before the remaining Worker deployments, inter-worker secret installation, and final deployment. No Worker deployment is verified.
+- Owner previously reported preflight SUCCESS. That read-only preflight confirms token active status and Workers Scripts list/read access only; it does not prove create permission.
+- Cloudflare's current Workers authorization docs state that creating a new Worker with `wrangler deploy` requires Admin at the Workers product scope; per-Worker access cannot authorize creation of a not-yet-existing Worker. API tokens use their own selected Workers roles/scopes. Sources: https://developers.cloudflare.com/workers/authorization/workers/ and https://developers.cloudflare.com/workers/authorization/.
+- Since run #14 repeats the same denial, do not blindly retry. Next diagnostic: verify that the exact API token stored as the effective `CLOUDFLARE_API_TOKEN` (including any `cloudflare-production` Environment secret override) is the token whose Workers product-level Admin policy is active, and that policy scope covers the exact Cloudflare account. Do not share token values.
+- No code changes to deployment workflow, no Cloudflare deployment, no production DNS, GitLab, Blogger, Telegram, or Racing work performed in this checkpoint.
