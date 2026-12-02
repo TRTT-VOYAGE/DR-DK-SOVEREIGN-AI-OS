@@ -20,9 +20,10 @@ function respond(response, status, payload) {
 }
 
 /**
- * Adapters are deliberately injected. Production adapters must load the durable
- * GitHub Issue, persist event claims across restarts, and call an approved agent
- * runtime with narrowly scoped credentials. No adapter or secret is bundled.
+ * Adapters are deliberately injected. The task is loaded before the event
+ * claim so database-backed stores can atomically persist the task snapshot
+ * required by the D1 event/task foreign key. Duplicate deliveries still do
+ * only a read-only task lookup before the durable idempotency check.
  */
 export function createAgentBridgeServer({secret, taskStore, eventStore, runtime, clock = () => Date.now()}) {
   if (!taskStore || typeof taskStore.getTask !== "function") throw new Error("taskStore.getTask adapter is required");
@@ -50,14 +51,20 @@ export function createAgentBridgeServer({secret, taskStore, eventStore, runtime,
     const eventErrors = validateEvent(event);
     if (eventErrors.length) return respond(response, 422, {error:"invalid event", details:eventErrors});
 
+    let task;
+    try {
+      task = await taskStore.getTask({repository:event.repository, issueNumber:event.issue_number, taskId:event.task_id});
+    } catch {
+      return respond(response, 502, {error:"durable task lookup failed"});
+    }
+
     let claim;
-    try { claim = await eventStore.claim(event.event_id); }
+    try { claim = await eventStore.claim(event.event_id, {event, task}); }
     catch { return respond(response, 503, {error:"event store unavailable"}); }
     if (claim === "duplicate" || claim === "completed") return respond(response, 200, {status:"duplicate_ignored", event_id:event.event_id});
     if (claim !== "claimed") return respond(response, 409, {error:"event is already being processed", event_id:event.event_id});
 
     try {
-      const task = await taskStore.getTask({repository:event.repository, issueNumber:event.issue_number, taskId:event.task_id});
       const taskErrors = validateQueuedTask(task, event);
       if (taskErrors.length) {
         await eventStore.fail(event.event_id, "task_policy_rejected");
