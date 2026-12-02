@@ -196,3 +196,16 @@ The HTTP receiver now fetches the durable GitHub task before calling `eventStore
 - These tests use a D1-compatible mock; they do not execute SQL against the owner's live Cloudflare D1 database. Live Cloudflare binding integration remains **NOT TESTED**.
 - This module is a storage adapter only. The existing HTTP ingress uses Node.js `node:http`; it is not a Cloudflare Worker `fetch(request, env)` handler. A Worker-native ingress/composition adapter, deployed Worker, secret binding, live D1 binding test, approved agent runtime and end-to-end handoff remain **NOT VERIFIED**.
 - Do not switch production traffic or populate production task data until the Worker-native adapter and live staging integration are separately implemented, reviewed and tested. No Cloudflare resource, DNS, secret, Worker deployment or production data was changed in this increment.
+
+
+### CI evidence — D1 event-store adapter v1 (2026-12-02)
+
+- Governance Contract Validation PR run [46889298135](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889298135): **SUCCESS**; existing Agent Bridge tests and new D1 event-store tests passed.
+- Governance Contract Validation push run [46889290986](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889290986): **SUCCESS**.
+- Local Brain Starter CI PR run [46889298090](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889298090): **SUCCESS**.
+- Sovereign Command Router PR run [46889298303](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889298303): **SUCCESS**.
+- Auto-Pilot push run [46889290992](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889290992): **SUCCESS**.
+- Initial D1 retry test run [46889169331](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889169331) failed on a test assertion expecting failure while the second attempt was still claimed. The test was corrected forward to complete the second attempt before asserting that another failure transition is rejected; latest PR and push Governance runs pass.
+- Separate repository inventory run [46889288036](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46889288036) failed outside this adapter's changed-file/test scope; it is not claimed green.
+
+CI uses mocked D1 bindings. It does not prove a live Cloudflare D1 binding, Worker ingress/deployment or production runtime.
