@@ -1,4 +1,4 @@
-# Private Service-Binding-only runtime adapter. Template: review before deployment.
+# Private Service-Binding-only runtime Worker.
 name = "trtt-king-private-runtime"
 main = "agent-bridge/private-runtime-worker.mjs"
 compatibility_date = "2026-12-02"
@@ -9,6 +9,6 @@ workers_dev = false
 binding = "KING_INGRESS"
 service = "trtt-king-trigger-bridge"
 
-# KING_AGENT_EXECUTOR is intentionally not bound yet.
-# Add its Service Binding only after a real approved executor Worker exists.
-# The runtime fails closed with 503 while the executor binding is absent.
+[[services]]
+binding = "KING_AGENT_EXECUTOR"
+service = "trtt-king-agent-executor"
