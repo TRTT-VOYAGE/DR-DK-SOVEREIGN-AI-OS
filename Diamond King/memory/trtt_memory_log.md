@@ -2343,3 +2343,8 @@ This file is an append-only operational record. Add new entries at the end; neve
 - PR #207 remains OPEN, unmerged, and GitHub reports mergeable true.
 - Latest pull_request workflow lookup for final memory commit returned zero runs; CI remains NOT TESTED.
 - No deployment or external side effects.
+
+## 2026-12-02 — KING Trigger PR #207 append-only head note
+- PR #207 is the active feature-branch change set; its head advances with each append-only memory commit. Earlier SHAs in this log are historical snapshots, not the current head.
+- Final PR metadata must be used for the current head/state. PR remains an owner-review item; no merge performed.
+- CI remains NOT TESTED because the connected GitHub Actions lookup returned no workflow run for the checked commit.
