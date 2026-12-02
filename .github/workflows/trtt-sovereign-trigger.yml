@@ -38,6 +38,27 @@ on:
         description: "Exact task brief (one task only)"
         required: false
         type: string
+      requested_action:
+        description: "Bounded Agent Executor action for a new task"
+        required: false
+        type: choice
+        options: [inspect, dry_run, write_scoped_files, create_branch, create_pull_request]
+      read_scope_json:
+        description: "Optional JSON array of repository paths allowed for reading"
+        required: false
+        type: string
+      write_scope_json:
+        description: "Optional JSON array of repository paths allowed for writing"
+        required: false
+        type: string
+      branch:
+        description: "Optional feature/* branch name"
+        required: false
+        type: string
+      execution_plan_json:
+        description: "Optional bounded JSON execution plan (required for dry_run/write/create PR)"
+        required: false
+        type: string
       task_issue_number:
         description: "Existing durable task issue number for checkpoint/verification"
         required: false
@@ -84,6 +105,11 @@ jobs:
           TASK_ID: ${{ inputs.task_id }}
           TASK_TITLE: ${{ inputs.task_title }}
           TASK_DETAILS: ${{ inputs.task_details }}
+          REQUESTED_ACTION: ${{ inputs.requested_action }}
+          READ_SCOPE_JSON: ${{ inputs.read_scope_json }}
+          WRITE_SCOPE_JSON: ${{ inputs.write_scope_json }}
+          TASK_BRANCH: ${{ inputs.branch }}
+          EXECUTION_PLAN_JSON: ${{ inputs.execution_plan_json }}
           MACRO_STAGE: ${{ inputs.macro_stage }}
           TRIGGER_ID: ${{ inputs.trigger_id }}
           TASK_ISSUE_NUMBER: ${{ inputs.task_issue_number }}
@@ -109,10 +135,21 @@ jobs:
             let summaryTitle = command, summaryUrl = "", summaryMessage = "";
 
             if (command === "QUEUE_TASK") {
+              const parseJsonInput = (name, fallback) => {
+                const raw = (process.env[name] || "").trim();
+                if (!raw) return fallback;
+                try { return JSON.parse(raw); }
+                catch { core.setFailed(name + " must contain valid JSON."); throw new Error("Invalid " + name); }
+              };
               const record = createQueueRecord({
                 taskId: process.env.TASK_ID, title: process.env.TASK_TITLE,
                 ownerBrief: details, macroStage: process.env.MACRO_STAGE,
-                triggerId: process.env.TRIGGER_ID
+                triggerId: process.env.TRIGGER_ID,
+                requestedAction: process.env.REQUESTED_ACTION || "inspect",
+                readScope: parseJsonInput("READ_SCOPE_JSON", []),
+                writeScope: parseJsonInput("WRITE_SCOPE_JSON", []),
+                branch: process.env.TASK_BRANCH || undefined,
+                executionPlan: parseJsonInput("EXECUTION_PLAN_JSON", undefined)
               });
               const allIssues = await github.paginate(github.rest.issues.listForRepo, {
                 owner, repo, state: "all", per_page: 100
