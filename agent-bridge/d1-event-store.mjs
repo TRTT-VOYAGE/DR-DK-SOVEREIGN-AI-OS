@@ -147,7 +147,9 @@ export function createD1EventStore({db, clock = () => new Date().toISOString()})
       const event = context.event;
       const task = context.task;
       if (!event || event.event_id !== eventId || event.event_type !== EVENT_TYPE) throw new Error("matching validated event context is required");
-      if (!task || task.task_id !== event.task_id) throw new Error("matching durable task context is required");
+      if (event.repository !== REPOSITORY || !Number.isSafeInteger(event.issue_number) || event.issue_number < 1 ||
+          !["START","CONTINUE","VERIFY"].includes(event.action)) throw new Error("event target or action is outside the D1 adapter allowlist");
+      if (!task || task.task_id !== event.task_id || task.issue_number !== event.issue_number) throw new Error("matching durable task context is required");
       const values = taskValues(task);
       const payload = json(event,"event payload");
       const receivedAt = clock();
