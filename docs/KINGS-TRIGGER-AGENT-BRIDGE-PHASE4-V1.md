@@ -247,3 +247,32 @@ This increment adds `agent-bridge/worker.mjs`, a native Cloudflare module Worker
 - Governance Contract Validation run `46890904416` SUCCESS; Worker contract tests reported 8 passed / 0 failed and Worker syntax check passed.
 - Local Brain Starter CI run `46890904413` SUCCESS; Sovereign Command Router run `46890905207` SUCCESS. Separate repository inventory run `46890841020` FAILED outside this change scope and is not claimed green.
 - This is a code merge only. No Cloudflare Worker deployment, D1 binding, runtime service binding, secret, DNS or production data was configured. Automatic ChatGPT wake-up remains NOT VERIFIED.
+
+
+## Runtime acceptance versus execution completion — lifecycle correction v2 (2026-12-02)
+
+The Worker ingress lifecycle has been corrected so that HTTP 202 from the private runtime means **accepted/pending**, not completed.
+
+### Updated handoff contract
+
+- Before handoff, the Worker reads the exact active D1 execution attempt and passes `attempt_number` with `{event, task, attempt}` to the private runtime.
+- A runtime HTTP 202 response leaves the D1 attempt in `claimed` state and returns `execution_status: pending`. The ingress does not call `complete()` on acceptance.
+- After actual execution, the runtime must POST a terminal callback to the Worker:
+  - `POST /v1/runtime/events/{event_id}/complete` with JSON `{ "task_id": "...", "attempt_number": 1, "result_status": "finished" }`
+  - `POST /v1/runtime/events/{event_id}/fail` with JSON `{ "task_id": "...", "attempt_number": 1, "error_code": "runtime_execution_failed" }`
+- Both callbacks require `Authorization: Bearer <64-or-more-hex-character-secret>`. Configure the same randomly generated secret as `KING_RUNTIME_CALLBACK_SECRET` on the ingress Worker and private runtime Worker using each Worker's secret manager. Never commit or paste the value into chat, issues, logs or source files.
+- Callback handling checks event ID, task ID, exact attempt number and current attempt state. A callback for an older retry cannot close a newer attempt. Repeated callback for the same already-terminal outcome is acknowledged as `duplicate_ignored`; conflicting terminal outcomes are rejected.
+- D1 terminal updates are scoped to the exact event, task and attempt number. Failed attempts can be retried as a new numbered attempt; stale callbacks cannot complete/fail the newer attempt.
+- If the runtime accepts a task but never sends a terminal callback, the attempt remains `claimed`; automatic lease expiry/recovery is not implemented in this increment. Add a separately reviewed timeout/reconciliation worker before production use.
+
+### Security and operational boundaries
+
+- Callback authentication uses a high-entropy secret of at least 64 hexadecimal characters and constant-time comparison. The callback endpoint is not a public unauthenticated control surface.
+- The private runtime must keep the callback secret only in its secret manager and must send callbacks only after it has a durable execution result.
+- The current `wrangler.example.toml` is still a template. It does not configure the callback secret, runtime service, deployment, or public endpoint.
+- Tests use mocked D1 and service bindings. No live Cloudflare D1 operation, deployed Worker, secret configuration, private runtime, or callback over a real network has been tested.
+- This change does not add GitHub write permissions or a GitHub branch/commit/PR adapter. It does not wake ChatGPT automatically.
+
+### Verification expectations
+
+Governance Contract Validation must pass the Worker contract tests, D1 event-store tests and Worker syntax check. The tests cover 202-pending semantics, authenticated completion/failure callbacks, invalid callback secrets, stale attempt rejection, duplicate callback acknowledgement, exact-attempt D1 updates and retry isolation.
