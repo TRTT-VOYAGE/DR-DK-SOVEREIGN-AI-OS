@@ -164,4 +164,4 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 - [Staging probe setup and security boundary](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md#authenticated-staging-read-probe).
 
 
-- **Manual authenticated staging probe:** [KING Trigger — Authenticated Staging Read Probe](.github/workflows/kings-trigger-staging-read-probe.yml). Requires owner-configured `TRTT_GITHUB_APP_INSTALLATION_TOKEN` Actions secret and an existing open Issue number; read-only, manual dispatch only.
+- **Manual authenticated staging probe:** [KING Trigger — Authenticated Staging Read Probe](.github/workflows/kings-trigger-staging-read-probe.yml). Requires owner-configured `TRTT_GITHUB_APP_PRIVATE_KEY` Actions secret; the workflow mints and revokes a one-repository, Issues-read-only installation token. Existing open Issue number required; manual dispatch only.

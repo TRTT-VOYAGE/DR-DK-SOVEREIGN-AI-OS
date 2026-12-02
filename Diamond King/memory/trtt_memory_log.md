@@ -1756,3 +1756,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Main read-back confirms both canonical memory files have blob SHAs identical to the PR #132 head branch: log `1f962c43bb1f2336f0c7f0801b530e6001d76162`; HTML `ef04ac57b8b7f207c328a4297e3ec41f20d73e5e`. Proposed content is present on main.
 - Formal merged metadata remains NOT VERIFIED because the connector response omits merged/merged_at. Content integration is PASS.
 - Installation token creation, Actions secret configuration, and live read-only probe for Issue #116 remain NOT TESTED. No secret values received or stored; no workflow dispatch performed.
+
+
+## 2026-12-02 — Owner authorizes agent merge; staging token workflow improvement
+- Owner explicitly instructed DIAMOND KING to merge PRs for this Trigger System work. PR #133 was merged successfully after checking the PR was open, non-draft, mergeable, and had a clean merge state. Merge commit: `4129a004217b77a52abbbdbd6db97b96b63f6c1b`; GitHub read-back confirms `merged=true` and main contains the memory update.
+- Inspected Issue #116, the existing manual staging workflow, probe script and Phase 4 documentation. The old workflow required the owner to create a short-lived installation token manually.
+- Updated the manual-only workflow to mint a short-lived installation token at run time using the pinned official `actions/create-github-app-token` v3.4.0 action (commit `f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`). The token is limited to repository `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` and Issues: read; the action revokes it at job completion.
+- Updated README and Phase 4 staging instructions. No token/private-key value was received, stored or exposed. The required owner-only setup is one repository Actions secret named `TRTT_GITHUB_APP_PRIVATE_KEY`, containing the PEM private-key contents. The Client ID is a non-secret identifier in the workflow.
+- No workflow dispatch or live authenticated API call performed. Issue #116 remains open; staging probe is NOT TESTED until the owner configures the private-key secret and the manual workflow runs successfully. Agent Bridge runtime and automatic ChatGPT wake-up remain NOT VERIFIED.
