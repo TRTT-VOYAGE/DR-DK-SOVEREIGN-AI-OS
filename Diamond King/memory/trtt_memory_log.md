@@ -1834,3 +1834,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Changes:** Append this boundary and candidate assessment to Phase 4 documentation and both canonical memory files on this feature branch; no secrets or DNS changes.
 - **Status:** Blogger hosting boundary PASS; backend provider/account BLOCKED pending owner confirmation; production Agent Bridge and automatic ChatGPT wake-up NOT VERIFIED.
 - **Out of scope:** GitLab, Blogger publishing/drafts, Telegram, production deployment and Racing remain paused/not executed.
+
+
+## D1 Console incremental schema verification — 2026-12-02T13:48:00+01:00
+- **Owner-provided evidence:** Cloudflare D1 Console query confirmed `tasks | table`; a subsequent query confirmed `events | table`.
+- **Verified status:** `tasks` and `events` are present in `trtt-king-db` according to owner-provided query output. The remaining four application tables are not yet verified.
+- **Next step:** Create `execution_attempts` with a single SQL statement, then verify its presence before proceeding to `checkpoints`, `owner_approvals`, and `audit_log`.
+- **Boundary:** `PRAGMA foreign_key_check` was reported as successfully executed earlier; it does not prove that the six-table schema exists. No secrets stored. No Worker deployment, D1 adapter, production runtime, DNS change, GitLab, Blogger, Telegram, or Racing work performed.
