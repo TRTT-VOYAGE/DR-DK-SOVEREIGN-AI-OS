@@ -401,3 +401,15 @@ The manual staging workflow was executed successfully and independently inspecte
 - `KING_AGENT_EXECUTOR` is deliberately not configured yet. The runtime fails closed with 503 until an actual approved agent-executor Worker/service is built and bound. This adapter does not wake ChatGPT or provide a model by itself.
 - Required Cloudflare secrets: `KING_RUNTIME_INGRESS_SECRET` on ingress and runtime; `KING_RUNTIME_CALLBACK_SECRET` on ingress and runtime; `KING_AGENT_EXECUTOR_CALLBACK_SECRET` on runtime and the future executor. Use distinct random values, 64+ hex characters; never commit or send them in chat.
 - Deployment, live Service Binding, executor availability, D1 integration and end-to-end execution remain NOT VERIFIED. No production deployment was performed.
+
+
+## Agent Executor Worker v1 — 2026-12-02
+
+- Added `agent-bridge/agent-executor-worker.mjs`, a deterministic, bounded GitHub task executor behind a private Cloudflare Service Binding.
+- It validates the event, durable task policy and attempt envelope; authenticates the private runtime using `KING_AGENT_EXECUTOR_INGRESS_SECRET`; and uses the one-repository GitHub App installation to inspect exact read-scope files, create `feature/*` branches, write exact `write_scope` files, and open PRs.
+- Write operations require a bounded `execution_plan` embedded in the durable task record: at most 8 files, 16 KiB per file, 48 KiB total, exact write-scope matches, and a PR title/body. No merge, delete, force-push, deploy, publish, DNS or account operations exist in the executor.
+- This is a deterministic executor, not an LLM/ChatGPT runtime. ChatGPT wake-up, autonomous code generation, task-plan generation and long-running background reasoning are not implemented. Large plans exceeding the bounded issue-record payload must be handled through a future artifact/D1 plan store.
+- Cloudflare deployment configs are added for the executor, private runtime and ingress Workers. A manual GitHub Actions deployment workflow configures ephemeral shared secrets and deploys in dependency order. It requires the owner to run it with exact confirmation `DEPLOY_KING_AGENT_EXECUTOR`; the assistant did not deploy production.
+- Required GitHub Actions secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `TRTT_GITHUB_APP_PRIVATE_KEY`. The workflow never prints secret values.
+- The deployment workflow creates shared 256-bit hex secrets and installs matching copies on the relevant Workers: runtime ingress auth, runtime callback auth and executor ingress auth.
+- Automated tests cover task policy, auth, inspect, dry-run, branch creation, scoped writes, PR creation and fail-closed paths. Live Cloudflare deployment, App secret injection, Service Binding, D1 connection and end-to-end execution remain NOT VERIFIED until the manual deployment workflow succeeds.
