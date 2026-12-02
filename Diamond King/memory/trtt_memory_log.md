@@ -2267,3 +2267,8 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Official Cloudflare Create Worker Deployment API lists accepted permissions including Workers Scripts Write, Workers Admin, Workers Editor, Individual Workers Admin, and Individual Workers Editor. Source: https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/deployments/methods/create/.
 - No confirmed workflow code defect from this error alone. Recheck the effective API token policy against this endpoint and exact account/Worker scope; inspect full run step summaries and Cloudflare Worker/version/deployment inventory before another retry. Do not blindly retry.
 - No token value accessed; no Cloudflare API call or deployment performed by the agent.
+
+
+2026-12-02 — Run #15 failure log re-confirmed
+- Owner re-shared the same Run #15 Wrangler 4.86.0 failure at `/workers/scripts/trtt-king-agent-executor/deployments` (`No access to the specified resource`). This is duplicate evidence of the already-recorded deployment-endpoint denial; no new step log, run ID, or proof of script/version/deployment state was supplied.
+- Status remains FAIL for the attempted deployment; exact bootstrap sub-step completion and Cloudflare resource state remain NOT VERIFIED. No further deploy retry initiated.
