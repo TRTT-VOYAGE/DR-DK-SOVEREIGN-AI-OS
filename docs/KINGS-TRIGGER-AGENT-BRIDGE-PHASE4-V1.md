@@ -354,3 +354,8 @@ The previous GitHub App installation was verified as Issues/Metadata read-only. 
 The manual workflow `.github/workflows/kings-trigger-app-write-probe.yml` requests a one-repository installation token with Contents: write, Pull requests: write and Issues: read. It requires the exact dispatch confirmation `RUN_WRITE_PROBE`. The script creates a feature branch from main, writes one non-secret audit artifact under `.kings-trigger-probes/`, and opens a PR to main. It never writes to main or merges.
 
 The workflow has not been dispatched. A successful read-only probe does not establish write permissions. Actual write capability remains NOT VERIFIED until the workflow run succeeds. If token creation fails due to insufficient App permissions, update the App permissions and reauthorize the installation through GitHub settings; do not paste private keys or tokens into chat. The staging probe artifact is retained for audit and must not be deleted without owner approval.
+
+
+## PR #171 review finding and follow-up correction — 2026-12-02
+
+PR #171 is already merged. Post-merge review found that the run ID guard in `scripts/probe_github_app_write.mjs` used a literal backslash-d regex (`/^\\\\d+$/`) and therefore rejected normal numeric GitHub Actions run IDs. The follow-up correction uses `/^[0-9]+$/`. PR #171's associated CI workflows passed, but the manually dispatched write-probe workflow was not run; live App write capability remains NOT VERIFIED.

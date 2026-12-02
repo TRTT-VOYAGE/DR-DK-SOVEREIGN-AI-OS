@@ -2062,3 +2062,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
 - **Branch:** feature/kings-trigger-app-write-probe-v1-20261202
 - **Next:** Run code validation, read back all changed files, create a review PR; do not merge automatically.
+
+
+## 2026-12-02T15:52:00+01:00 — PR #171 review: correct workflow run ID validation
+
+- **Trigger:** Owner requested review of PR #171 after merge.
+- **Review result:** PR #171 is already merged as `f2742333cd7417956d565d8847f99f42aa67d45a`; therefore a pre-merge review was no longer possible.
+- **Finding:** `scripts/probe_github_app_write.mjs` used the regular expression `/^\\\\d+$/` (literal backslash-d pattern) rather than a decimal-digit pattern. Real GitHub Actions run IDs would fail validation, preventing the write probe from reaching its GitHub API calls.
+- **Fix:** Replace the check with `/^[0-9]+$/`, preserving fail-closed behavior for missing or malformed run IDs.
+- **CI evidence for PR #171 head:** Governance Contract Validation, Local Brain Starter, Sovereign Command Router and Engine Foundation Metadata Pilot runs all completed SUCCESS (workflow run list for head `e79f8fc9f53fe43bd15cfb17a2c14d89b2ef7371`). These runs did not dispatch the manual write-probe workflow.
+- **Live write capability:** NOT VERIFIED; workflow dispatch has not been observed.
+- **Follow-up:** Feature branch `feature/kings-trigger-pr171-runid-validation-fix-20261202`; fix PR to follow after read-back. No secrets, deployment, merge, deletion, GitLab, Blogger, Telegram or Racing action.
