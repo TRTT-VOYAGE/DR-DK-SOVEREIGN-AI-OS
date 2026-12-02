@@ -110,8 +110,10 @@ export function createPrivateRuntimeHandler() {
   return async function handle(request,env={}) {
     const url=new URL(request.url);
     if(request.method==="GET"&&url.pathname==="/healthz") {
-      const ready=Boolean(env.KING_INGRESS&&env.KING_RUNTIME_INGRESS_SECRET&&env.KING_RUNTIME_CALLBACK_SECRET);
-      return response(200,{status:"alive",readiness:ready?"configured":"not_configured",executor_configured:Boolean(env.KING_AGENT_EXECUTOR)});
+      const executorConfigured=Boolean(env.KING_AGENT_EXECUTOR&&typeof env.KING_AGENT_EXECUTOR.fetch==="function");
+      const ready=Boolean(env.KING_INGRESS&&typeof env.KING_INGRESS.fetch==="function"&&
+        env.KING_RUNTIME_INGRESS_SECRET&&env.KING_RUNTIME_CALLBACK_SECRET&&executorConfigured);
+      return response(200,{status:"alive",readiness:ready?"ready":"not_ready",executor_configured:executorConfigured});
     }
     if(request.method==="POST"&&url.pathname==="/v1/execute") return execute(request,env);
     const match=url.pathname.match(/^\/v1\/executor\/events\/([A-Za-z0-9._:-]{8,128})\/(complete|fail)$/);
