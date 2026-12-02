@@ -76,6 +76,53 @@ export function createWorkerHandler({
       return jsonResponse(200, {status:"alive", readiness:"not_checked"});
     }
 
+    if (request.method === "GET" && url.pathname === "/readyz") {
+      let d1Ready = false;
+      const requiredTables = ["tasks", "events", "execution_attempts", "checkpoints", "owner_approvals", "audit_log"];
+      try {
+        if (env.TRTT_KING_DB && typeof env.TRTT_KING_DB.prepare === "function") {
+          const result = await env.TRTT_KING_DB.prepare(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN (?, ?, ?, ?, ?, ?)"
+          ).bind(...requiredTables).all();
+          const found = new Set((result?.results || []).map(row => row.name));
+          d1Ready = requiredTables.every(name => found.has(name));
+        }
+      } catch {
+        d1Ready = false;
+      }
+
+      let runtimeReady = false;
+      let executorReady = false;
+      try {
+        if (env.KING_RUNTIME && typeof env.KING_RUNTIME.fetch === "function") {
+          const runtimeResponse = await env.KING_RUNTIME.fetch(new Request(
+            "https://king-runtime.internal/healthz",
+            {method:"GET", headers:{"cache-control":"no-store"}}
+          ));
+          let runtimeHealth = null;
+          if (runtimeResponse?.ok) {
+            try { runtimeHealth = await runtimeResponse.json(); } catch {}
+          }
+          runtimeReady = runtimeHealth?.status === "alive" && runtimeHealth?.readiness === "ready";
+          executorReady = runtimeReady && runtimeHealth?.executor_configured === true;
+        }
+      } catch {
+        runtimeReady = false;
+        executorReady = false;
+      }
+
+      const ready = d1Ready && runtimeReady && executorReady;
+      return jsonResponse(ready ? 200 : 503, {
+        status:"alive",
+        readiness:ready ? "ready" : "not_ready",
+        components:{
+          d1:d1Ready ? "ready" : "not_ready",
+          private_runtime:runtimeReady ? "ready" : "not_ready",
+          agent_executor:executorReady ? "configured" : "not_ready"
+        }
+      });
+    }
+
     const callbackMatch = url.pathname.match(/^\/v1\/runtime\/events\/([A-Za-z0-9._:-]{8,128})\/(complete|fail)$/);
     if (request.method === "POST" && callbackMatch) {
       const [, eventId, outcome] = callbackMatch;
