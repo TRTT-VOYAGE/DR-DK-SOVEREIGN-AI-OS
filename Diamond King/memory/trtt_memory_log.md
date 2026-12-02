@@ -1482,3 +1482,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Production endpoint, durable event store, GitHub task/execution adapters, model runtime, automatic ChatGPT wake-up and end-to-end trigger-to-PR remain NOT VERIFIED.
 - No merge performed by agent; no deployment, secret values, Racing, GitLab, Blogger or Telegram actions.
 - Append-only verification branch: feature/kings-trigger-phase4-pr101-merge-memory-20261202
+
+
+## 2026-12-02 — PR #102 merge verification and Phase 4 GitHub Task Store Adapter
+- Owner replied "Done"; PR #102 was freshly checked and confirmed merged at 2026-12-02T06:39:06Z.
+- PR #102: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/102
+- Merge commit: 36617ba6ffee53c77ee8ccac1f227168bd03a4ea.
+- Main contains the append-only PR #101 merge verification in both canonical memory files.
+- Next bounded Phase 4 increment: implement an allowlisted GitHub Issue-backed task-store adapter. It rejects PR records, closed issues, issue-number/URL mismatch, malformed task-state blocks, schema/repository/task-ID mismatch. It uses an injected GitHub client; no token or secret is stored.
+- Added mock-based tests and docs. Live GitHub API adapter, production credentials, durable event store, runtime and end-to-end wake-up remain NOT VERIFIED.
+- Branch: feature/kings-trigger-github-task-store-adapter-v1-20261202. One PR will be created for owner review; no merge or deployment by agent.
