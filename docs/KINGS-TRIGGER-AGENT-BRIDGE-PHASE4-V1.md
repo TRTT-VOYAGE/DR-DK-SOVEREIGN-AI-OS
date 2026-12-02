@@ -286,3 +286,46 @@ Governance Contract Validation must pass the Worker contract tests, D1 event-sto
 - Sovereign Command Router run [46897810233](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46897810233): **SUCCESS**.
 - Main read-back confirms the HTTP 202 pending lifecycle, authenticated terminal callbacks, exact-attempt D1 transitions and updated tests/docs.
 - These are mocked contract tests and code read-back only. No Cloudflare deployment, callback secret, private runtime, live D1/callback test, GitHub write adapter or end-to-end execution is verified.
+
+
+## Scoped GitHub App write adapter v1 — implementation checkpoint (2026-12-02)
+
+This increment adds `agent-bridge/github-app-write-client.mjs`, a Cloudflare-compatible GitHub App write adapter. It is intentionally not wired into the Worker ingress or deployed runtime until the GitHub App permission change and private runtime are independently verified.
+
+### Permission contract
+
+The adapter requests a short-lived installation token restricted to the single repository `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` using `repository_names` and exactly these permissions:
+
+- `Contents: write` — create feature refs and create/update files on approved feature branches.
+- `Pull requests: write` — open review PRs targeting `main`.
+- `Issues: read` — retain read access to durable task records.
+- `Metadata: read` — GitHub installation API requirement.
+
+The token response is checked for the exact repository and every requested permission before any write call. Missing permission or repository scope fails closed. The adapter does not expose merge, delete, force-push, Actions workflow mutation, deployment, DNS, publishing or account-management methods.
+
+### Guardrails
+
+- Branch creation is restricted to `feature/*` and starts from `main`.
+- File writes require an exact path match in the task's `write_scope`; paths under `.github/`, Wrangler config, environment files, secret directories, and credential/token-named files are denied.
+- PR creation targets `main`; it does not merge.
+- GitHub App private key supports PKCS#8 and RSA PKCS#1 PEM formats and is read only from runtime configuration. No key material or installation token is stored in source, D1, task issues or logs.
+- The adapter requests one-repository installation tokens; the App installation itself must remain selected for only this repository.
+
+### Required runtime secret names (values must never be pasted into chat or committed)
+
+- `GITHUB_APP_ID`
+- `GITHUB_APP_INSTALLATION_ID`
+- `GITHUB_APP_PRIVATE_KEY`
+
+These are consumed only by the future private runtime Worker secret manager. The GitHub App must first be updated in GitHub App Settings → Permissions to grant the four permission levels above, then the existing installation must be reviewed/authorized for the selected repository. This connector cannot change GitHub App administrative settings or Cloudflare secrets on the owner's behalf.
+
+### Verification boundary
+
+- Mocked contract tests cover JWT/token request, one-repository permission scoping, PKCS#1 and PKCS#8 key parsing, feature-branch creation, exact write-scope enforcement, protected path rejection, PR creation and fail-closed missing permissions.
+- Governance CI adds the new test file and syntax-checks the adapter.
+- No live installation token with write permissions has been minted, no real GitHub write has been performed using this App, and no Cloudflare runtime secret or deployment has been configured.
+- This is a GitHub API adapter only. It does not interpret task briefs, generate code, run tests in a private runtime, or autonomously execute a task. A separate bounded executor/model runtime and timeout/reconciliation remain required.
+
+### Current activation status
+
+The previous GitHub App installation was verified as Issues/Metadata read-only. Until the owner changes the App permission settings and the installation is reauthorized, write-token minting is expected to fail closed. Cloudflare deployment remains blocked because no Cloudflare management/deployment connector or authenticated session is available in this environment; no browser automation or DNS workaround is authorized. No Blogger, GitLab, Telegram or Racing work is included.
