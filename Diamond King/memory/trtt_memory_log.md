@@ -1707,3 +1707,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The available connector response does not expose `merged` or `merged_at`; merge status is NOT VERIFIED. Current main-branch read-back does not contain the PR #125 verification entry, so its proposed memory changes are not confirmed present on main.
 - No merge, branch mutation, deployment, secret operation, or staging workflow dispatch was performed. Installation token setup and Issue #116 live read-only probe remain NOT TESTED.
 - Next: verify PR #125 merge metadata and main read-back through GitHub UI/API evidence before treating its memory update as merged; continue only with the Trigger System scope.
+
+
+## 2026-12-02 — PR #126 main-content verification
+- Owner replied `Done` after PR #126 was opened. GitHub reports PR #126 CLOSED at 2026-12-02T09:14:20Z.
+- Main read-back of both canonical memory files has the exact same blob SHAs as the PR #126 head branch: log `a26d70e5ea18edbad1c82b71da21eb94e68c1fa8`; HTML `e0cadac7165c84168d7b3fd8d2ae4e53157a5b34`. This verifies the proposed PR #126 content is present on main.
+- The connector response does not expose merged/merged_at metadata; therefore formal merge metadata remains NOT VERIFIED, while content integration is PASS.
+- Installation token creation, Actions secret configuration, and live read-only probe for Issue #116 remain NOT TESTED. No secret values received or stored; no workflow dispatch performed.
