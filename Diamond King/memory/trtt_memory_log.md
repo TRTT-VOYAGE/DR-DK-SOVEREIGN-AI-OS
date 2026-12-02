@@ -2467,3 +2467,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Other checks:** Pages build, article-validation-tests, and trtt-news-draft workflows on the merge commit reported FAILURE; these do not change the successful Blogger draft job result. CI repair was not performed.
 - **GitLab:** NOT TESTED; no backup performed.
 - **Memory:** This result and a matching dashboard record are appended on the existing DR-DK memory feature branch. Read-back required before PASS.
+
+
+## 2026-12-02 — Owner instruction: concise execution and verified problem fixing
+
+- **Owner:** Abu Taher / DIAMOND RAJA.
+- **Trigger:** Owner instructed ChatGPT-6 / DIAMOND KING to avoid extra talk, find the actual problem, fix it, verify the fix, merge only when authorized and permitted, then reply briefly with the result.
+- **Decision:** Adopt a concise owner-facing response rule: no unsolicited commentary or unrelated work; inspect first; identify root cause; fix within exact scope; run relevant checks; read back; report only verified outcome or actual blocker.
+- **Merge boundary:** Explicit owner authorization is required; current PR head, mergeability, required checks and branch protections must be verified. Never bypass protections or claim a fix/merge without evidence.
+- **Required short success wording:** “Boss, problem fixed.” only after verified completion.
+- **Files updated:** README.md; docs/DR-DK-MASTER-OPERATING-PROMPT.md; Diamond King/memory/trtt_memory_log.md; Diamond King/trttmagic.html.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Branch / PR:** feature/drdk-memory-future-os-ai-article-20261202, PR #217.
+- **Verification:** Pending write, read-back, current check/protection review and merge result.
+- **GitLab / Blogger / Telegram:** Not executed.
