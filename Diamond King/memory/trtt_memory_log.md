@@ -2195,3 +2195,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Required secret already used by the staging probe: TRTT_GITHUB_APP_PRIVATE_KEY; no value read or logged.
 - Live Cloudflare delivery: NOT VERIFIED until owner deploys Workers and configures the ingress URL variable.
 - No DNS, GitLab, Blogger, Telegram or Racing work performed.
+
+
+## 2026-12-02 — Cloudflare deployment failure diagnosis and workflow correction
+
+- Trigger: Owner reported Cloudflare deployment workflow failed.
+- Evidence: GitHub Actions run [46924669204](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46924669204), job `deploy`, step `Bootstrap all Worker scripts before binding references` failed during the first Wrangler deploy. Required-secret nonempty validation and one-time inter-Worker credential generation succeeded; later secret-install and final-deploy steps were skipped.
+- Root cause from log: Wrangler rejected the Cloudflare authorization header as an invalid header value; the masked `CLOUDFLARE_API_TOKEN` appeared with embedded line breaks/whitespace. No credential value was copied into memory.
+- Fix on feature branch `feature/kings-trigger-cloudflare-token-normalization-20261202`: normalize whitespace out of Cloudflare API token and account ID in-memory, mask the normalized token, persist normalized values only to the current GitHub Actions job environment, and validate account ID is exactly 32 hexadecimal characters before Wrangler runs. No secret values printed or stored in repository files.
+- Expected outcome: copy/paste line breaks are removed; malformed/incorrect account ID shape fails early with a safe diagnostic. Cloudflare authorization and deploy still require a fresh workflow run; not yet tested.
+- Deployment status: FAIL for run 46924669204; fix implementation pending PR review/merge and rerun. No Worker deployment succeeded in that run.
+- No DNS, GitLab, Blogger, Telegram or Racing work performed.

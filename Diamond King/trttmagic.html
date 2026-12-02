@@ -1154,3 +1154,6 @@ No deployment, DNS change, or secret write was performed.
 <!-- kings-private-runtime-worker-integration-v1-20261202: private runtime adapter and callback contract added on feature branch; executor service and live deployment remain unverified. -->
 
 <!-- kings-agent-executor-cloudflare-integration-v1-20261202: deterministic bounded executor and manual Cloudflare deployment workflow added on feature branch; live deployment not performed. -->
+
+
+<!-- kings-trigger-cloudflare-token-normalization-20261202: Run 46924669204 failed at first Wrangler bootstrap with invalid authorization header; masked API token contained whitespace/newline formatting. Feature branch normalizes token/account ID whitespace in-memory, masks normalized token, and validates 32-hex account ID. Fix not yet deployed/tested. -->

@@ -39,6 +39,21 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::CLOUDFLARE_API_TOKEN is missing"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::CLOUDFLARE_ACCOUNT_ID is missing"; exit 1; }
           test -n "$APP_PRIVATE_KEY" || { echo "::error::TRTT_GITHUB_APP_PRIVATE_KEY is missing"; exit 1; }
+      - name: Normalize Cloudflare credential whitespace safely
+        shell: bash
+        run: |
+          set -euo pipefail
+          # API tokens and account IDs contain no whitespace; remove copy/paste line breaks
+          # without printing either credential. Cloudflare account IDs are 32 hex characters.
+          cloudflare_token="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          cloudflare_account="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
+          test -n "$cloudflare_token" || { echo "::error::CLOUDFLARE_API_TOKEN is empty after whitespace normalization"; exit 1; }
+          [[ "$cloudflare_account" =~ ^[a-fA-F0-9]{32}$ ]] || { echo "::error::CLOUDFLARE_ACCOUNT_ID must be exactly 32 hexadecimal characters after whitespace normalization"; exit 1; }
+          echo "::add-mask::$cloudflare_token"
+          {
+            printf 'CLOUDFLARE_API_TOKEN=%s\n' "$cloudflare_token"
+            printf 'CLOUDFLARE_ACCOUNT_ID=%s\n' "$cloudflare_account"
+          } >> "$GITHUB_ENV"
       - name: Generate one-time inter-Worker credentials
         id: runtime-secrets
         shell: bash
