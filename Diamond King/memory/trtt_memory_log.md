@@ -2510,3 +2510,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Current request outcome:** Existing concise-response and every-chat memory rules already exist on `main`. This entry records the owner’s latest instruction and the verified merge evidence.
 - **Scope:** No unrelated repository changes, secrets, deployment, GitLab backup, Blogger publishing, or Telegram publication.
 - **Verification:** New memory entry is being added on a task-specific feature branch; final read-back, PR checks and merge status to be recorded after execution.
+
+
+## 2026-12-02 — Ashes King conversation-recording instruction
+
+- **Trigger:** Owner instructed that relevant conversations involving Ashes King should be noted and durable decisions recorded in memory, while avoiding spam or unnecessary messages.
+- **Decision:** Keep communication respectful, concise and purposeful; record relevant facts/decisions only. Do not reproduce self-insulting or threatening phrasing as an operating rule.
+- **Scope:** This records the instruction only; no messages were sent to Ashes King and no other repository or project was changed.
+- **Verification:** Appended to the existing current-chat feature branch; read-back and PR status to be checked before merge.
