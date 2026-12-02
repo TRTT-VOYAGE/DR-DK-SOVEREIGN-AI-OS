@@ -329,3 +329,13 @@ These are consumed only by the future private runtime Worker secret manager. The
 ### Current activation status
 
 The previous GitHub App installation was verified as Issues/Metadata read-only. Until the owner changes the App permission settings and the installation is reauthorized, write-token minting is expected to fail closed. Cloudflare deployment remains blocked because no Cloudflare management/deployment connector or authenticated session is available in this environment; no browser automation or DNS workaround is authorized. No Blogger, GitLab, Telegram or Racing work is included.
+
+
+### Merge and CI evidence — scoped GitHub App write adapter v1 (2026-12-02)
+
+- PR #165 merged as commit `511dc0d17f707184b8a1438028db6d52d703ce3d`.
+- Governance Contract Validation run [46899245780](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46899245780): **SUCCESS**, including the scoped GitHub write-client contract tests and syntax check.
+- Local Brain Starter CI run [46899245794](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46899245794): **SUCCESS**.
+- Sovereign Command Router run [46899245916](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46899245916): **SUCCESS**.
+- Main read-back verified the adapter, tests, workflow, docs and memory markers.
+- CI uses mocked GitHub responses. No live App write token, real App-based GitHub write, Cloudflare deployment, private runtime, live D1 test or end-to-end execution is verified.
