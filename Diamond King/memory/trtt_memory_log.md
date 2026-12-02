@@ -1692,3 +1692,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Next staging step: owner must securely mint a short-lived installation access token locally and add it as repository Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN`; never paste the key or token into chat. Then manually dispatch the read-only staging probe for Issue #116.
 - Connected GitHub tools cannot create the installation token, configure Actions secrets, or dispatch the workflow. Live authenticated probe remains NOT TESTED; no production runtime or automatic ChatGPT wake-up verified.
 - No GitLab, Blogger, Telegram, Racing, or unrelated project work performed; project scope remains limited to the Trigger System.
+
+
+## 2026-12-02 — PR #124 closure and main read-back check
+- Owner replied `Done` after PR #124 was opened. GitHub Issue/PR view reports #124 CLOSED at 2026-12-02T09:10:11Z.
+- Main-branch read-back confirms the Installation ID `188165628` entry is present in `Diamond King/memory/trtt_memory_log.md` and marker `kings-trigger-installation-id-received-20261202` is present in `Diamond King/trttmagic.html`; both main blob SHAs match the previously verified PR-branch read-back.
+- The connected GitHub fetch-issue response did not expose `merged` or `merged_at`; therefore PR merge metadata is NOT VERIFIED, although both memory updates are present on main.
+- Installation token creation, Actions secret configuration, and live read-only probe for Issue #116 remain NOT TESTED. No private key/token was received or stored. GitHub connector cannot dispatch workflows or configure Actions secrets.
+- No production runtime, automatic ChatGPT wake-up, Racing, GitLab, Blogger, Telegram, or unrelated project work performed.
