@@ -51,8 +51,8 @@ jobs:
           [[ "$cloudflare_account" =~ ^[a-fA-F0-9]{32}$ ]] || { echo "::error::CLOUDFLARE_ACCOUNT_ID must be exactly 32 hexadecimal characters after whitespace normalization"; exit 1; }
           echo "::add-mask::$cloudflare_token"
           {
-            printf 'CLOUDFLARE_API_TOKEN=%s\\n' "$cloudflare_token"
-            printf 'CLOUDFLARE_ACCOUNT_ID=%s\\n' "$cloudflare_account"
+            printf 'CLOUDFLARE_API_TOKEN=%s\n' "$cloudflare_token"
+            printf 'CLOUDFLARE_ACCOUNT_ID=%s\n' "$cloudflare_account"
           } >> "$GITHUB_ENV"
       - name: Generate one-time inter-Worker credentials
         id: runtime-secrets
