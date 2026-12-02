@@ -1555,3 +1555,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Tests mock fetch and verify exact endpoint, allowlist, GET-only request, token header, missing token, invalid issue and 403/404 failures.
 - Added createGitHubBackedAgentBridgeServer composition helper.
 - Branch: feature/kings-trigger-live-github-read-adapter-v1-20261202; live GitHub App/token and real API request are NOT TESTED. No production deployment, external publishing or model runtime configured.
+
+
+## 2026-12-02 — PR #107 merge verification
+- PR #107 freshly checked and confirmed MERGED at 2026-12-02T06:53:11Z.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/107
+- Merge commit: 3e87ea374217fab8dc9507660f62c76502beeeae.
+- Main read-back verified: agent-bridge/github-rest-client.mjs, create-server composition helper, Agent Bridge tests, Phase 4 documentation and prior adapter record.
+- CI on PR #107 head 60d362e7a3e7fbdf1f05fb0097d58e7e057511eb: Governance Contract Validation run 46828077846 PASS (Agent Bridge contract tests PASS); Sovereign Command Router run 46828077792 PASS; Local Brain Starter CI run 46828077904 PASS.
+- Auto-Pilot run 46828071199 PASS on documentation/memory update commit. Separate repository inventory workflow failed; not investigated.
+- The adapter is read-only and restricted to TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS Issues. It accepts a runtime-injected GitHub App installation token; no token stored or logged.
+- Mocked transport tests only. Live GitHub App installation/token, real API call, host secret manager, persistent production volume, HTTPS ingress and model runtime remain NOT TESTED / NOT CONFIGURED.
+- No production deployment, merge by agent, Racing, GitLab, Blogger or Telegram work performed.
