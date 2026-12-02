@@ -2320,3 +2320,31 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Attempted public `/readyz` verification through the available web and container network paths; both were inaccessible from this environment. Live readiness therefore remains NOT VERIFIED; no inference of endpoint failure.
 - Current deployment stack remains deployed from prior Run #18, but the newer readiness diagnostics are not proven deployed. No Cloudflare deployment action/connector is available in this session. No D1 mutation, DNS change, GitLab, Blogger, Telegram or Racing work.
 - Agent Executor remains deterministic and requires a bounded `execution_plan_json`; it does not generate plans with an LLM or wake ChatGPT. Automatic ChatGPT wake-up remains NOT VERIFIED.
+
+
+## 2026-12-02 — KING Trigger main-branch CI activation
+- Owner's continuation trigger: continue scoped KING Trigger work without unnecessary approval interruptions.
+- Audit found governance validation workflow push trigger covered only `feature/**`; successful merges to `main` therefore did not automatically run this governance suite. Pull-request path filters and manual workflow_dispatch remain in place.
+- Prepared PR to add `main` to the push branch filter while retaining `feature/**`, so merged KING Trigger changes receive a post-merge governance run. This does not deploy Cloudflare Workers or change runtime/DNS/secrets.
+- Branch: `feature/kings-trigger-main-push-ci-20261202`. Validation evidence and PR URL will be appended after GitHub read-back.
+- Live Cloudflare /readyz, D1 event persistence, authenticated staging execution and automatic ChatGPT wake-up remain NOT VERIFIED. No GitLab, Blogger, Telegram or Racing work.
+
+
+## 2026-12-02 — KING Trigger main-push CI PR #207 checkpoint
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/207
+- PR #207 is OPEN and unmerged; feature branch `feature/kings-trigger-main-push-ci-20261202`, head `5b5913bf1f7aad63af249896425844306fa1526a`.
+- Read-back PASS for workflow push filters (`main` and `feature/**`) and both append-only memory files.
+- GitHub Actions pull_request run lookup returned zero runs and combined commit status returned zero status entries. CI remains NOT TESTED; no claim of test success.
+- No Cloudflare deployment, DNS, D1 mutation, GitLab, Blogger, Telegram or Racing action. Live readiness, end-to-end staging and automatic ChatGPT wake-up remain NOT VERIFIED.
+
+
+## 2026-12-02 — KING Trigger PR #207 final head correction
+- Follow-up fetch of PR metadata confirms current head SHA `f48664bc30bfa9f51f3680c9451d35b2a87b1864` (the earlier checkpoint recorded the pre-final-memory-update head).
+- PR #207 remains OPEN, unmerged, and GitHub reports mergeable true.
+- Latest pull_request workflow lookup for final memory commit returned zero runs; CI remains NOT TESTED.
+- No deployment or external side effects.
+
+## 2026-12-02 — KING Trigger PR #207 append-only head note
+- PR #207 is the active feature-branch change set; its head advances with each append-only memory commit. Earlier SHAs in this log are historical snapshots, not the current head.
+- Final PR metadata must be used for the current head/state. PR remains an owner-review item; no merge performed.
+- CI remains NOT TESTED because the connected GitHub Actions lookup returned no workflow run for the checked commit.
