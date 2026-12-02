@@ -251,7 +251,7 @@ jobs:
           permission-issues: read
 
       - name: Dispatch durable task to Cloudflare Agent Bridge
-        if: inputs.command == 'QUEUE_TASK'
+        if: steps.trigger.outputs.should_dispatch == 'true'
         env:
           KING_TRIGGER_INGRESS_URL: ${{ vars.KING_TRIGGER_INGRESS_URL }}
           TRTT_GITHUB_APP_INSTALLATION_TOKEN: ${{ steps.agent-token.outputs.token }}
