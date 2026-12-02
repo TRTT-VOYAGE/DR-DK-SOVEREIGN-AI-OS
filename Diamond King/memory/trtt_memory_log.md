@@ -2517,3 +2517,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Trigger A: inspect source repositories, commits, PRs, project status, and evidence; select a factual story.
 - Trigger B: prepare article and visual, commit to feature branch, test/read back, open PR; create Blogger draft only if authorized workflow/API access is available and safeguards pass. Never live-publish or send Telegram without explicit approval.
 - No completion claimed by recording this instruction. Status: NOT TESTED.
+
+
+## 2026-12-02 — Owner instruction: stop news; focus on workflow and GitHub updates
+- Owner said no news work; requested worker mode, merge/update existing work, and indicated they may remove Diamond naming from GitHub. No deletion or rename was performed because no exact file list/explicit deletion instruction was supplied.
+- Inspected `TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT` PR #163: OPEN, head `dfa9bb416afc0c616eee36129e56fa474b037570`, mergeable=true, mergeable_state=unstable, 3 files changed, no submitted reviews.
+- Checks: CodeQL success; Netlify deploy-preview statuses failed; repo build, validation and regression jobs failed; backup-prep, auto-validation, safe-check and CodeQL analyses succeeded. Branch-protection endpoint returned 403 Resource not accessible by integration, so required-check rules could not be verified.
+- Merge not attempted because required checks/protection are not verified and failures remain. No direct main push. User's new priority is GitHub/SaaS workflow operation, not news writing.
+- Status: merge BLOCKED pending failing checks and branch-protection visibility; Blogger workflow not run; no Blogger draft verified.
