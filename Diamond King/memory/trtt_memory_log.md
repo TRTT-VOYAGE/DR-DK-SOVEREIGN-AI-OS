@@ -2241,3 +2241,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Workflow mode=preflight (default) stops after read-only checks and does not create, update, or deploy Workers. mode=deploy runs the same preflight first, then continues with the existing deployment steps.
 - Read-only checks prove token active status and target-account Workers Scripts read access only. They cannot prove Workers product Admin/create permission; the workflow explicitly reports create permission NOT VERIFIED.
 - No Cloudflare API request, secret access, or deployment was performed by the agent. Source change awaits PR CI and owner-run preflight.
+
+
+## 2026-12-02 — Owner reports Cloudflare preflight SUCCESS
+- Owner reported the Cloudflare deployment workflow preflight completed successfully. This is owner-reported evidence; the run ID/logs were not independently inspected in this checkpoint.
+- Preflight scope is limited to token active status and target-account Workers Scripts API read access. It does not prove Workers product Admin/create permission and does not deploy any Worker.
+- Next authorized operational step is owner-run workflow_dispatch with mode=deploy and confirmation `DEPLOY_KING_AGENT_EXECUTOR`; then inspect the resulting run, Worker health/readiness, and staging event before claiming deployment PASS.
+- No Cloudflare deployment, production DNS change, GitLab backup, Blogger draft/publication, Telegram send, or Racing work performed by this checkpoint.
