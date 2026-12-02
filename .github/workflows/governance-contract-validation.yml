@@ -24,7 +24,12 @@ on:
       - "agent-bridge/agent-executor-worker.mjs"
       - "tests/test_kings_trigger_agent_executor.mjs"
       - "scripts/dispatch_kings_trigger_event.mjs"
+      - "scripts/kings_trigger_comment.mjs"
+      - "tests/test_kings_trigger_comment.mjs"
+      - ".github/workflows/trtt-sovereign-trigger.yml"
       - "tests/test_kings_trigger_event_dispatch.mjs"
+      - "scripts/kings_trigger_comment.mjs"
+      - "tests/test_kings_trigger_comment.mjs"
       - "wrangler.agent-executor.toml"
       - "wrangler.private-runtime.toml"
       - "wrangler.ingress.toml"
@@ -119,6 +124,8 @@ jobs:
         run: node --test tests/test_kings_trigger_private_runtime.mjs
       - name: Run KING Trigger Agent Executor contract tests
         run: node --test tests/test_kings_trigger_agent_executor.mjs
+      - name: Run KING Trigger owner issue-comment start contract tests
+        run: node --test tests/test_kings_trigger_comment.mjs
       - name: Run KING Trigger Cloudflare event-dispatch contract tests
         run: node --test tests/test_kings_trigger_event_dispatch.mjs
       - name: Run KING Trigger scoped GitHub write-client contract tests
