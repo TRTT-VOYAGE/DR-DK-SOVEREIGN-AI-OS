@@ -1492,3 +1492,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Next bounded Phase 4 increment: implement an allowlisted GitHub Issue-backed task-store adapter. It rejects PR records, closed issues, issue-number/URL mismatch, malformed task-state blocks, schema/repository/task-ID mismatch. It uses an injected GitHub client; no token or secret is stored.
 - Added mock-based tests and docs. Live GitHub API adapter, production credentials, durable event store, runtime and end-to-end wake-up remain NOT VERIFIED.
 - Branch: feature/kings-trigger-github-task-store-adapter-v1-20261202. One PR will be created for owner review; no merge or deployment by agent.
+
+
+### GitHub Issue task-store adapter CI verification — 2026-12-02
+- Governance Contract Validation run 46826553287: SUCCESS; Agent Bridge test suite completed successfully, including GitHub Issue task-store adapter tests.
+- Sovereign Command Router run 46826553289: SUCCESS.
+- Local Brain Starter CI run 46826553276: SUCCESS.
+- Tests use a mocked GitHub client. No live GitHub API integration, production credentials, durable event-store or model runtime was tested.
+- Separate repository inventory workflow run 46826534568: FAILURE; outside this adapter scope and not investigated.
+- Code tested at head 1b196986b2c8d896231b4e97e8f84b178d650932; subsequent commit only records this CI evidence.
