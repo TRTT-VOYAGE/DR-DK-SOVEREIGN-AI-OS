@@ -58,3 +58,13 @@ Before exposing this receiver:
 8. Run an end-to-end staging test from a real queue event through a test runtime to a verified feature-branch PR. Keep merge and production release owner-controlled.
 
 **Exit status:** Phase 4 proof code is staged for review. Production bridge, automatic ChatGPT wake-up, durable replay protection across restarts, live GitHub execution and end-to-end PR creation remain NOT VERIFIED.
+
+
+## CI evidence — 2026-12-02
+
+- Governance Contract Validation run [46825950211](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825950211): **SUCCESS**; Agent Bridge contract test step passed.
+- Sovereign Command Router run [46825950182](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825950182): **SUCCESS**.
+- Local Brain Starter CI run [46825950060](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825950060): **SUCCESS**.
+- Unrelated repository inventory run [46825946865](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46825946865): **FAILURE**; not investigated as part of the Agent Bridge scope.
+
+The successful CI validates the reference receiver and tests only. It does not prove a deployed bridge, durable production event storage, live GitHub adapters, model runtime or automatic ChatGPT wake-up.
