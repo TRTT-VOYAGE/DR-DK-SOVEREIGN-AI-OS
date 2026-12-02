@@ -187,6 +187,17 @@ export function createD1EventStore({db, clock = () => new Date().toISOString()})
       throw new Error("D1 did not create an execution attempt; inspect event and task records");
     },
 
+    async getAttempt(eventId, attemptNumber) {
+      if (typeof eventId !== "string" || !EVENT_ID.test(eventId)) throw new Error("invalid event ID");
+      if (!Number.isSafeInteger(attemptNumber) || attemptNumber < 1) throw new Error("invalid attempt number");
+      return first(db, `
+        SELECT task_id, attempt_number, status
+        FROM execution_attempts
+        WHERE event_id=? AND attempt_number=?
+        LIMIT 1
+      `, [eventId, attemptNumber]);
+    },
+
     async getActiveAttempt(eventId) {
       if (typeof eventId !== "string" || !EVENT_ID.test(eventId)) throw new Error("invalid event ID");
       return first(db, `
