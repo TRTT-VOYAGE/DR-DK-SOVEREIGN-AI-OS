@@ -2441,3 +2441,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** PASS for all three files. HTML has one H1, one TRTT_LABELS directive, the TRTT marker, embedded workflow SVG and 50 first-party repository portfolio links.
 - **Blogger:** NOT TESTED — no draft has been created or read back. Owner review/merge is required before the repository workflow can run.
 - **GitLab / Telegram / live publication:** NOT TESTED; not executed.
+
+
+## 2026-12-02 — PR #164 pre-merge verification and CI blocker
+
+- **Trigger:** Owner instructed the agent to inspect the existing TRTT Voyage News Blogger article PR and confirm it is fully OK before the owner merges.
+- **News repository / PR:** TRTT-VOYAGE/TRTT-VOYAGE-NEWS-MY-FIRST-PROJECT PR #164, branch `feature/trtt-future-os-ai-vision-blogger-draft-20261202`, head `de0fa460b305d021a1ff9187bcdfda1838ae05f9`; PR remains OPEN, unmerged, and GitHub reports mergeable=true.
+- **Diff inspection:** 3 files only — Blogger HTML article, original OS-AI SVG workflow illustration, and SEO handoff Markdown. Four commits; no PR reviews or inline review threads returned. The article source was inspected; prior static read-back checks remain recorded in PR #164.
+- **CI evidence:** Pull-request workflow runs 46976640280 (GitHub Pages safe build), 46976640234 (PR Asset & Syntax Validation), and 46976640225 (TRTT Repository CI) all completed with FAILURE. The PR validation and Pages jobs stop at `npm test` because `package.json` is invalid JSON (missing comma between duplicate `test` properties; EJSONPARSE at position 242). The Python regression suite ran 115 tests and failed 6 existing policy/catalog/queue/vault assertions unrelated to the three PR files. Netlify deploy-preview statuses are FAILURE.
+- **Baseline comparison:** The same malformed `package.json` content is present on both `main` and the PR branch. The base commit's workflow runs 46976434074 and 46976436437 also failed, and the base Pages run 46970258973 failed. Therefore the observed CI blockers predate PR #164 and were not introduced by its three-file diff. This does not make the PR green.
+- **Decision:** Do NOT recommend merge while required/visible checks are failing. The PR is mergeable at metadata level, but CI is NOT PASS / not 100% OK. A separate owner-authorized CI repair is needed; do not broaden the article PR silently into unrelated repository test/catalog/vault changes.
+- **Blogger:** No workflow dispatched and no Blogger draft created. Required GitHub merge gate remains in force. No live publish or Telegram action.
+- **GitLab:** NOT TESTED; no backup performed.
+- **Memory:** This entry and a matching dashboard audit note are appended on the existing memory feature branch/PR #217. Read-back required before PASS.
