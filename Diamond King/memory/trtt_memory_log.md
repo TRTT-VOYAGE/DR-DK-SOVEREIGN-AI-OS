@@ -1618,3 +1618,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Main read-back of the manual staging workflow, docs, README and both canonical memory files was verified after PR #112 merge.
 - Live staging API remains NOT TESTED. GitHub Actions workflow dispatch and repository secret metadata are not available through the current connected GitHub read/write surface; owner must configure `TRTT_GITHUB_APP_INSTALLATION_TOKEN` in repository Actions secrets and manually dispatch `KING Trigger — Authenticated Staging Read Probe` with an existing open Issue number.
 - No token was requested, exposed, or stored. No production endpoint, model runtime, automatic ChatGPT wake-up or deployment verified. Racing, GitLab, Blogger and Telegram remain paused.
+
+
+## 2026-12-02 — PR #114 merge verification
+- PR #114 merged at 2026-12-02T07:23:55Z; merge commit `8b26ac830c56a957883b4dead37c3183e47efc1b`.
+- Main read-back verified PR #113 append-only memory entry, staging workflow `.github/workflows/kings-trigger-staging-read-probe.yml`, and Phase 4 staging instructions.
+- Live staging API remains NOT TESTED. Owner must configure repository Actions secret `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and manually dispatch the read-only workflow with an existing open task Issue number. The current connected GitHub tool surface does not provide Actions workflow dispatch or secret metadata inspection.
+- No token was requested, exposed, or stored. Production endpoint, model runtime, automatic ChatGPT wake-up and deployment remain NOT VERIFIED. Racing, GitLab, Blogger and Telegram remain paused.
