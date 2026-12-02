@@ -1810,3 +1810,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** `feature/kings-trigger-run8-bridge-readiness-20261202`; PR creation and CI status pending at this record's creation.
 - **Other stages:** GitLab, Blogger, Telegram and TRTT World Racing not executed; remain paused/out of scope.
 - **Status:** staging read probe PASS; production Agent Bridge runtime BLOCKED pending host/runtime provisioning and owner-approved integration target.
+
+
+## 2026-12-02 — PR #139 merged; Run #8 evidence and Issue #116 read-back
+
+- **Trigger:** Completion record for the owner-authorized next step following staging Run #8.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **PR:** [#139 — Record Run #8 staging proof and Agent Bridge runtime gates](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/139) merged at `2026-12-02T12:09:46Z`; merge commit `26592670017ae90cb8ce5356d45a60519cbfab13`. GitHub read-back confirms `state=closed`, `merged=true`.
+- **CI:** Governance Contract Validation run [46878242519](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46878242519) SUCCESS; PR check run [46878204468](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46878204468) SUCCESS. Agent Bridge contract tests and staging probe syntax check passed.
+- **Changed files in PR #139:** `docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md`, `Diamond King/memory/trtt_memory_log.md`, `Diamond King/trttmagic.html`. Main read-back verified Run #8 evidence in all three files.
+- **Issue #116:** updated and read back at `2026-12-02T12:10:16Z`; now records authenticated staging probe PASS and production Agent Bridge runtime BLOCKED / NOT VERIFIED.
+- **Actual verification boundary:** Run #8 proves GitHub App Issues: read token minting and one authenticated GET only. Production HTTPS host, host-managed HMAC secret, persistent host storage, scoped GitHub write adapter, approved model/agent runtime, end-to-end PR execution and automatic ChatGPT wake-up remain NOT VERIFIED.
+- **Memory follow-up branch:** `feature/kings-trigger-pr139-merge-readback-memory-20261202`; this entry records PR #139 merge and read-back. No secrets added. GitLab, Blogger, Telegram and Racing remain paused/out of scope.
+- **Status:** PR #139 PASS; main read-back PASS; production Agent Bridge runtime BLOCKED pending approved host/runtime target.
