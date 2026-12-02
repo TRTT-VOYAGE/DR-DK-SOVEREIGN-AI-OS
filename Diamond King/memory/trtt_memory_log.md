@@ -1586,3 +1586,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Documented owner-operated staging procedure and secret-handling boundary.
 - Automated tests are mocked. Live GitHub App/token, real API request, staging host, HTTPS ingress and runtime handoff remain NOT TESTED / NOT CONFIGURED.
 - Branch: `feature/kings-trigger-authenticated-staging-probe-v1-20261202`. No production deployment, Racing, GitLab, Blogger or Telegram work.
+
+
+## 2026-12-02 — PR #110 merge verification
+- PR #110 merged at 2026-12-02T07:11:31Z; merge commit `93debaceb8eaace9a352f751a05681c6c1cdb008`.
+- Main read-back verified `scripts/probe_github_staging.mjs` and the Phase 4 staging probe documentation are present.
+- The probe performs one authenticated read-only GET for an open Issue in `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; runtime inputs are `TRTT_GITHUB_APP_INSTALLATION_TOKEN` and `TRTT_GITHUB_STAGING_ISSUE_NUMBER`.
+- CI uses mocked transport only. Live GitHub App installation token, real authenticated API call, staging host, HTTPS ingress and runtime handoff remain NOT TESTED / NOT CONFIGURED.
+- No production deployment, merge by agent, Racing, GitLab, Blogger or Telegram work performed.
