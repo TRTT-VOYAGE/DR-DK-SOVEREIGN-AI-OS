@@ -1,0 +1,55 @@
+name: KING Trigger — Scoped GitHub App Write Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type RUN_WRITE_PROBE to create one feature branch, one audit file, and one PR"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kings-trigger-app-write-probe
+  cancel-in-progress: false
+
+jobs:
+  scoped-write-probe:
+    if: ${{ inputs.confirm == 'RUN_WRITE_PROBE' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate GitHub App private key is configured
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APP_PRIVATE_KEY" ]; then
+            echo "::error::Repository secret TRTT_GITHUB_APP_PRIVATE_KEY is not configured."
+            exit 1
+          fi
+      - name: Mint one-repository Contents and Pull Requests write token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liB0GEnOOAcCEqmr
+          private-key: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
+          owner: TRTT-VOYAGE
+          repositories: DR-DK-SOVEREIGN-AI-OS
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: read
+      - name: Execute bounded branch, contents, and PR write probe
+        env:
+          TRTT_GITHUB_APP_INSTALLATION_TOKEN: ${{ steps.app-token.outputs.token }}
+          CONFIRM_WRITE_PROBE: ${{ inputs.confirm }}
+        run: node scripts/probe_github_app_write.mjs
