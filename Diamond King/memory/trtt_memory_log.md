@@ -1917,3 +1917,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Remaining placeholder:** `KING_RUNTIME` still references `REPLACE_WITH_APPROVED_PRIVATE_RUNTIME_WORKER`; no deployed private runtime service has been verified.
 - **CI:** PR workflow runs for the latest branch head have not yet been returned/verified.
 - **Status:** D1 config and append-only memory read-back PASS; PR #160 remains open for review; live deployment and end-to-end execution NOT TESTED.
+
+
+## 2026-12-02 — PR #160 merged; D1 configuration on main verified
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/160 — merged successfully.
+- **Squash merge commit:** `1c69b0283b309d41cf14e9330910a8edd23e5d4d`.
+- **Main read-back:** `wrangler.example.toml` contains owner-supplied D1 database identifier `f6757ff6-f0cc-4868-9eaf-d34462c7f957` for `TRTT_KING_DB`; canonical memory log and HTML marker contain the D1 decision.
+- **Remaining blocker:** `KING_RUNTIME` still uses `REPLACE_WITH_APPROVED_PRIVATE_RUNTIME_WORKER`; no deployed or approved private runtime is verified.
+- **CI evidence:** No PR workflow runs or commit statuses were returned for PR #160 head; GitHub reported mergeable=true and accepted the merge. Do not describe this as a passing CI run.
+- **Boundary:** No Cloudflare deployment, secret, DNS, production D1 data, GitLab, Blogger, Telegram or Racing change performed. Live end-to-end Trigger System execution remains NOT TESTED.
+- **Status:** PR #160 merge and main read-back PASS; production activation BLOCKED pending private runtime implementation/configuration and separate deployment authorization.
