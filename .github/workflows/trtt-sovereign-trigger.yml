@@ -253,7 +253,7 @@ jobs:
       - name: Dispatch durable task to Cloudflare Agent Bridge
         if: steps.trigger.outputs.should_dispatch == 'true'
         env:
-          KING_TRIGGER_INGRESS_URL: ${{ vars.KING_TRIGGER_INGRESS_URL }}
+          KING_TRIGGER_INGRESS_URL: ${{ vars.KING_TRIGGER_INGRESS_URL || 'https://trtt-king-trigger-bridge.engrtaher2017.workers.dev' }}
           TRTT_GITHUB_APP_INSTALLATION_TOKEN: ${{ steps.agent-token.outputs.token }}
           TASK_ID: ${{ steps.trigger.outputs.task_id }}
           TASK_ISSUE_NUMBER: ${{ steps.trigger.outputs.task_issue_number }}
