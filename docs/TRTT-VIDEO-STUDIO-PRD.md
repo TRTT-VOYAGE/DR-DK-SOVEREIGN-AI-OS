@@ -168,3 +168,8 @@ Do not claim product-market fit or profitability from sign-ups, stars, page view
 ## Prototype increment — overlay motion and transition controls
 
 The current browser prototype includes independently timed Video B picture-in-picture overlays with position, size and opacity controls plus linear start/end transform keyframes. Video A clips include fade-in/fade-out controls and basic visual presets. These capabilities are local WebM prototype functionality only; they do not satisfy the full multi-track, frame-accurate editing requirements above. Real-browser QA and device/codec validation remain outstanding.
+
+
+## Prototype increment — multi-keyframe overlay motion
+
+Video B overlays now expose an editable list of motion keyframes. Each keyframe controls normalized timeline progress, X/Y position, width and opacity; the local WebM renderer linearly interpolates between adjacent keyframes. Project JSON version 3 persists these keyframes while continuing to accept version 1 and 2 projects. Bezier curves, easing presets, frame-accurate playback, and real-browser visual QA remain outside the verified scope.
