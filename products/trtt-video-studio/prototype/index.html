@@ -416,13 +416,24 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
  $('exportMp4').addEventListener('click',()=>exportRecording('mp4'));
  $('cancelMp4').addEventListener('click',()=>{if(mp4ExportController){mp4ExportController.abort();setStatus('Cancelling MP4 export…')}});
 
+ const MAX_LOCAL_MEDIA_FILE_BYTES=1024*1024*1024,MAX_LOCAL_MEDIA_ASSETS=500;
+ function validateLocalMediaFile(file){
+   if(!file||typeof file.name!=='string'||!file.name.trim()||!Number.isSafeInteger(file.size)||file.size<=0)return {ok:false,reason:'File metadata is invalid or empty.'};
+   if(file.size>MAX_LOCAL_MEDIA_FILE_BYTES)return {ok:false,reason:'File exceeds the 1 GiB local import limit.'};
+   const kind=typeof file.type==='string'?(file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':file.type.startsWith('image/')?'image':''):'';
+   if(!kind)return {ok:false,reason:'Only browser-recognized video, audio and image MIME types are accepted.'};
+   return {ok:true,kind};
+ }
  $('mediaFiles').addEventListener('change',event=>{
-   for(const file of Array.from(event.target.files||[])){
-     const kind=file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':file.type.startsWith('image/')?'image':'';
-     if(!kind)continue;
-     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,file,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of [...state.clips]){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{assetId:asset.id}}});}for(const clip of [...state.audioClips]){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{assetId:asset.id}}});}
+   const files=Array.from(event.target.files||[]);let imported=0,rejected=0;
+   for(const file of files){
+     if(state.assets.length>=MAX_LOCAL_MEDIA_ASSETS){rejected++;continue}
+     const validation=validateLocalMediaFile(file);
+     if(!validation.ok){rejected++;continue}
+     const kind=validation.kind;
+     const asset={id:newTimelineId('asset'),name:file.name,kind,size:file.size,file,url:URL.createObjectURL(file)};state.assets.push(asset);imported++;for(const clip of [...state.clips]){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{assetId:asset.id}}});}for(const clip of [...state.audioClips]){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{assetId:asset.id}}});}
    }
-   renderAssets();setStatus('Media imported locally. No upload occurred.');event.target.value='';
+   renderAssets();setStatus('Imported '+imported+' local media file(s); rejected '+rejected+'. No upload occurred.');event.target.value='';
  });
  $('playSequence').addEventListener('click',playSequence);
  $('pausePreview').addEventListener('click',()=>{if(video)video.pause();state.playing=false;state.sequence=false;$('playState').textContent='Paused'});
