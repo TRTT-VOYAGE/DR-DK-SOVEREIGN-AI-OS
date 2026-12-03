@@ -12,3 +12,12 @@
 <li>Temporary pinned CDN import only; production dependency bundling and MPL-2.0/H.264 licensing review required. No cloud worker, paid service, secret, upload endpoint, deployment or merge.</li>
 </ul>
 </section>
+
+<section id="trtt-video-studio-mp4-engine-test-repair-2026-12-03">
+<h2>👑💎 2026-12-03 — MP4 engine test assertion repair</h2>
+<ul>
+<li>First Product Factory run <code>47111578523</code> found two incorrect new test expectations: old 120-second value versus the deliberate 30-second memory cap, and a regex mismatch against the actual harness copy.</li>
+<li>Four frame-schedule tests passed; the existing 27 prototype assertions passed in that run. Two test expectations corrected; no MP4 engine runtime code changed.</li>
+<li>Corrected-head CI must be checked before reporting PASS. Actual browser/media QA remains NOT TESTED.</li>
+</ul>
+</section>
