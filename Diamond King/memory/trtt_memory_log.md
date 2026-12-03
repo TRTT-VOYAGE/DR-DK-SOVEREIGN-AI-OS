@@ -3694,3 +3694,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The Product Factory job tested PR merge candidate 82e5cda279c64e95fd1e18983f71d945acb20ecc, which contains branch head 104505ea12b623bcb79d200e9d976066c6378105.
 - These are automated source/CI checks only. Real-browser interaction, real-media render, actual WebM download/playback, mobile/device compatibility, audio synchronization and Bangla font visual QA remain NOT TESTED.
 - PR #253 remains OPEN, unmerged and mergeable. Owner will perform final verification and merge later; no merge or deployment performed.
+
+
+## 2026-12-03 — Latest branch-head verification after easing docs
+
+- Latest branch head at this verification: cba363e580c6fed1151f60365de5947d6e1773d5.
+- Product Factory CI run 47102645491: SUCCESS on this exact branch head. Video Studio Node suite: 21/21 PASS, 0 FAIL; inline prototype JavaScript syntax parsing passed; both easing tests passed. Full Python suite: 103 tests, OK, 1 skipped. Governance schema/example validation passed.
+- Local Brain Starter CI run 47102645493: SUCCESS. Clickable 100-Trigger Control Panel run 47102645392: SUCCESS. Auto-Pilot run 47102638569: SUCCESS.
+- Separate push-triggered execution-worker run 47102635929: FAILURE with zero jobs returned by the Jobs API; root cause NOT VERIFIED. This is not the Product Factory PR test workflow and must not be conflated with its successful result.
+- PR #253 live metadata: OPEN, merged=false, mergeable=true; branch feature/trtt-video-studio-foundation-20261203. Owner retains merge authority; no merge performed.
+- Automated CI does not replace real-browser interaction, real-media export, WebM download/playback, mobile/device compatibility, audio synchronization or Bangla font visual QA; all remain NOT TESTED.
