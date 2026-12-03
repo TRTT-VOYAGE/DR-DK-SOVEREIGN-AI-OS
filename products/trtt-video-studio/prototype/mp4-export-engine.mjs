@@ -174,16 +174,18 @@ export async function renderCanvasToMp4({
   }
 
   const output = new Output({ format: new Mp4OutputFormat(), target: new BufferTarget() });
-  const videoSource = new CanvasSource(canvas, {
-    codec: 'avc', quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.videoBitrate })
-  });
-  const audioSource = new AudioBufferSource({
-    codec: 'aac', quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.audioBitrate })
-  });
-  output.addVideoTrack(videoSource, { frameRate });
-  output.addAudioTrack(audioSource);
+  let videoSource;
+  let audioSource;
   let finalized = false;
   try {
+    videoSource = new CanvasSource(canvas, {
+      codec: 'avc', quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.videoBitrate })
+    });
+    audioSource = new AudioBufferSource({
+      codec: 'aac', quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.audioBitrate })
+    });
+    output.addVideoTrack(videoSource, { frameRate });
+    output.addAudioTrack(audioSource);
     await output.start();
     for (const frame of schedule) {
       if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
@@ -210,12 +212,12 @@ export async function renderCanvasToMp4({
     }
     return new Blob([bytes], { type: 'video/mp4' });
   } catch (error) {
-    if (!finalized) {
+    if (!finalized && typeof output.cancel === 'function') {
       try { await output.cancel(); } catch { /* preserve original failure */ }
     }
     throw error;
   } finally {
-    try { videoSource.close(); } catch { /* already closed */ }
-    try { audioSource.close(); } catch { /* already closed */ }
+    try { videoSource?.close(); } catch { /* already closed or not constructed */ }
+    try { audioSource?.close(); } catch { /* already closed or not constructed */ }
   }
 }
