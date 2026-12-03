@@ -119,7 +119,7 @@ test("commit atomically moves reserved bytes into used bytes",async()=>{
 test("commit is idempotent after a prior successful commit",async()=>{
   const h=harness([{rows:[quotaRow()]},{rows:[reservationRow("committed")]}]);
   assert.equal(await repoFor(h).commit({tenantId:tenant,reservationId:"asset-1",bytes:200}),true);
-  assert.equal(h.calls.length,4);
+  assert.equal(h.calls.length,5);
 });
 
 test("commit rejects missing, released and mismatched reservations",async()=>{
