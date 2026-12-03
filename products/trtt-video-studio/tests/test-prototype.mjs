@@ -368,5 +368,5 @@ test('T12 AI creation workflow exposes a local plan preview and explicit reviewe
   assert.match(html, /createCreationPlan\(/);
   assert.match(html, /type:'caption\.add'/);
   assert.match(html, /state\.cues\.length\+pendingCreationPlan\.scenes\.length>5000/);
-  assert.match(html, /No AI API connected/);
+  assert.match(html, /no AI API connected/i);
 });
