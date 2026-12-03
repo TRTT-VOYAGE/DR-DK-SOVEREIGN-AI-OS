@@ -145,7 +145,7 @@ export function createPostgresRenderJobQueue({
   }
 
   const now = () => new Date(clock()).toISOString();
-  const id = value => requiredString(value, "Job id", POSTGRES_RENDER_JOB_LIMITS.id);
+  const id = value => { const result = requiredString(value, "Job id", POSTGRES_RENDER_JOB_LIMITS.id); if (!IDENTIFIER.test(result)) throw new TypeError("Job id is invalid."); return result; };
   const worker = value => requiredString(value, "Worker id", POSTGRES_RENDER_JOB_LIMITS.workerId);
 
   async function get(jobId) {
@@ -192,7 +192,7 @@ export function createPostgresRenderJobQueue({
 
   async function enqueue(input) {
     const jobId = id(input?.id);
-    const projectId = requiredString(input?.projectId, "Project id", POSTGRES_RENDER_JOB_LIMITS.projectId);
+    const projectId = requiredString(input?.projectId, "Project id", POSTGRES_RENDER_JOB_LIMITS.projectId);\n    if (!IDENTIFIER.test(projectId)) throw new TypeError("Project id is invalid.");
     const idempotencyKey = requiredString(input?.idempotencyKey, "Idempotency key", POSTGRES_RENDER_JOB_LIMITS.idempotencyKey);
     const payload = boundedPayload(input?.payload);
     const stamp = now();
