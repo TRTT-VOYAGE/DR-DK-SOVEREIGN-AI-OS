@@ -11,7 +11,7 @@ test('MP4 engine pins a reviewed Mediabunny version and bounded prototype profil
   assert.equal(DEFAULT_MP4_CONFIG.width, 1280);
   assert.equal(DEFAULT_MP4_CONFIG.height, 720);
   assert.equal(DEFAULT_MP4_CONFIG.frameRate, 30);
-  assert.equal(DEFAULT_MP4_CONFIG.maxDurationSeconds, 120);
+  assert.equal(DEFAULT_MP4_CONFIG.maxDurationSeconds, 30);
 });
 
 test('frame schedule uses deterministic integer frame indexes and timestamps', () => {
