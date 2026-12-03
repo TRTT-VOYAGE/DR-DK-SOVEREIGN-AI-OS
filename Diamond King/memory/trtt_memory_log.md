@@ -3657,3 +3657,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Focused source checks: 7/7 PASS (keyframe helpers, editable keyframe UI, largest-gap insertion, renderer interpolation, project v3 migration support, 100-keyframe import bound, and regression-test presence).
 - Product Factory CI run `47100927893` was observed IN_PROGRESS at this snapshot; final conclusion not yet verified. Trigger-panel validation run `47100927635` had its routing job SUCCESS; do not treat this as Video Studio test evidence.
 - Real-browser interaction, real-media render, downloadable WebM verification, mobile/device compatibility and Bangla font visual QA remain NOT TESTED.
+
+
+## 2026-12-03 — Video Studio multi-keyframe CI result and correction
+
+- Product Factory CI run `47100927893` initially failed: 16/19 tests passed, 3 assertions were stale after project format advanced from v2 to v3 and the overlay renderer switched to the multi-keyframe interpolation helper. No product runtime defect was established by those three failures.
+- Updated the old assertions to expect project v3 with v1/v2 migration, the shared interpolation helper, and legacy endpoint fallback fields.
+- Corrected code/test head: `9ec1755f6c4c4f54ae1a72f57b6104c21b903bd7`.
+- Product Factory CI run `47101042649`: SUCCESS; Video Studio Node suite **19/19 PASS, 0 FAIL**.
+- Local Brain Starter CI run `47101042035`: SUCCESS (jsx-syntax and python-tests jobs).
+- Clickable 100-Trigger Control Panel run `47101041588`: SUCCESS (trigger validation job).
+- Separate push-triggered execution-worker run `47101029456`: FAILURE; no job details were returned and root cause remains NOT VERIFIED. This is separate from the successful PR workflows above.
+- CI evidence applies to code/test head `9ec1755...`. Later memory/dashboard/PR metadata commits do not change the Video Studio code or test source; do not imply those later documentation-only commits were separately tested.
+- Browser manual QA, real media WebM export, synchronization, mobile/device compatibility and Bangla font visual QA remain NOT TESTED.
+- PR #253 remains OPEN and unmerged. No merge or deployment performed.
