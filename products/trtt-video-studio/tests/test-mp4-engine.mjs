@@ -154,7 +154,7 @@ async function withMp4TestGlobals(run) {
   }
 }
 
-function createMockMp4Library({failAudioSource=false}={}) {
+function createMockMp4Library({failAudioSource=false,mimeType='video/mp4; codecs="avc1.42001f, mp4a.40.2"'}={}) {
   class BufferTarget { constructor(){this.buffer=null;} }
   class Mp4OutputFormat {}
   class Quality { constructor(options){this.options=options;} }
@@ -174,6 +174,7 @@ function createMockMp4Library({failAudioSource=false}={}) {
     addAudioTrack(){}
     async start(){}
     async finalize(){this.target.buffer=Uint8Array.from([0,0,0,24,102,116,121,112,105,115,111,109,0,0,0,0,105,115,111,109,0,0,0,0]).buffer;}
+    async getMimeType(){return mimeType;}
     async cancel(){this.cancelled=true;}
   }
   return {Output,Mp4OutputFormat,BufferTarget,CanvasSource,AudioBufferSource,Quality};
@@ -193,6 +194,16 @@ test('MP4 engine produces a validated Blob through the injected muxer contract',
     assert.equal(library.CanvasSource.last.frames.length,30);
     assert.equal(library.CanvasSource.last.closed,true);
     assert.equal(library.AudioBufferSource.last.closed,true);
+  });
+});
+
+test('MP4 engine rejects a finalized file whose declared tracks are not H.264 plus AAC', async () => {
+  await withMp4TestGlobals(async TestCanvas=>{
+    const library=createMockMp4Library({mimeType:'video/mp4; codecs="avc1.42001f"'});
+    await assert.rejects(renderCanvasToMp4({
+      canvas:new TestCanvas(),durationSeconds:1,audioBuffer:audio(1),library,
+      drawFrame:async()=>{}
+    }),/missing the expected H.264 video and AAC audio track declarations/i);
   });
 });
 
