@@ -4,6 +4,7 @@
  * command validation, bounded undo/redo history, and stable clip identity.
  */
 export const TIMELINE_STATE_VERSION = '1.0.0';
+export const TIMELINE_LIMITS = Object.freeze({ videoClips: 500, audioClips: 500, captions: 5000, captionTextCharacters: 10000 });
 
 const clone = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 const finite = (value, label, min = 0) => {
@@ -35,6 +36,9 @@ export function createTimelineDocument(value = {}) {
 export function validateTimelineDocument(document) {
   if (!document || typeof document !== 'object' || document.version !== 1) throw new TypeError('A version 1 timeline document is required.');
   for (const key of ['clips', 'audioClips', 'cues']) if (!Array.isArray(document[key])) throw new TypeError('Timeline ' + key + ' must be an array.');
+  if (document.clips.length > TIMELINE_LIMITS.videoClips) throw new RangeError('Timeline exceeds the video clip limit.');
+  if (document.audioClips.length > TIMELINE_LIMITS.audioClips) throw new RangeError('Timeline exceeds the audio clip limit.');
+  if (document.cues.length > TIMELINE_LIMITS.captions) throw new RangeError('Timeline exceeds the caption limit.');
   const ids = new Set();
   const register = (item, label) => {
     const id = requiredId(item?.id, label);
@@ -58,7 +62,11 @@ export function validateTimelineDocument(document) {
     const gain = Number(clip.gain ?? 1);
     if (!Number.isFinite(gain) || gain < 0 || gain > 2) throw new RangeError('Audio gain must be between 0 and 2.');
   });
-  document.cues.forEach((cue, index) => register(cue, 'Caption ' + (index + 1)));
+  document.cues.forEach((cue, index) => {
+    register(cue, 'Caption ' + (index + 1));
+    if (typeof cue.text !== 'string') throw new TypeError('Caption ' + (index + 1) + ' text must be a string.');
+    if (cue.text.length > TIMELINE_LIMITS.captionTextCharacters) throw new RangeError('Caption ' + (index + 1) + ' exceeds the text length limit.');
+  });
   return document;
 }
 
