@@ -3,9 +3,10 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 1,
+  "implemented_trigger_count": 2,
   "active_trigger_ids": [
-    1
+    1,
+    2
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -31,11 +32,15 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Ingress Health Probe",
-      "status": "planned",
-      "execution_mode": "not_implemented",
-      "owner_approval_required": true,
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Probe Worker-native /healthz liveness without external network access",
+        "Probe /readyz with healthy in-memory D1 and private-runtime bindings",
+        "Verify degraded D1 and private-runtime states fail closed with HTTP 503",
+        "Emit a non-secret receipt that explicitly records deployment_probe_performed=false",
+        "Run Trigger 002 contract tests in GitHub Actions; production deployment health remains a separate unverified operational check"
       ]
     },
     {

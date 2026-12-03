@@ -12,9 +12,9 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 ## Current registry
 Machine-readable source: `config/dk-100-trigger-registry.json`.
 - Registered: **100**
-- Implemented: **1**
-- Active: **001 only**
-- Planned and fail-closed: **002–100**
+- Implemented: **2** (DK-001 and DK-002)
+- Active: **001–002**
+- Planned and fail-closed: **003–100**
 
 Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
 

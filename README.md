@@ -125,10 +125,6 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 - [Racing application](products/trtt-world-racing/index.html)
 - [Database schema](products/trtt-world-racing/database/schema.sql)
 
-## DR-DK OS — Three Core Capability Pillars
-
-- [Memory OS, Write Power and Command Dashboard architecture and acceptance contract](docs/DR-DK-CORE-CAPABILITY-PILLARS.md)
-
 ## KING's Trigger — durable task state v1
 
 - [Durable task-state contract](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)
@@ -194,3 +190,7 @@ Open **Actions** → **DR-DK — Clickable 100-Trigger Control Panel** → **Run
 All 100 selector values match the Owner's canonical trigger list. Each has a task name, operation description, input/output contract, least-privilege permission and test contract. The current release is a read-only contract router: successful status is `ROUTED_NOT_EXECUTED`, not completion of the underlying task. It does not wake ChatGPT or perform domain work, repository writes, merges, deployments or publishing. See [the full control-panel guide](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md).
 
 - [KING's Trigger Durable Task State v1](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)
+
+## DR-DK OS — Three Core Capability Pillars
+
+- [Memory OS, Write Power and Command Dashboard architecture and acceptance contract](docs/DR-DK-CORE-CAPABILITY-PILLARS.md)

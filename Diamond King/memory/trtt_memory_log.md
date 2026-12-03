@@ -3271,12 +3271,37 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Both canonical memory files are appended in this feature branch. No direct main write, production deployment, secret exposure, cross-repository mutation or external fork modification.
 - Next phases: verify fork parent/source for all entries; scan manifests/dependencies; security and license review; select capabilities; propose per-repository adapters and PRs.
 
+ 
+## 2026-12-03 — DK-100 Trigger 002 ingress health probe
 
-## 2026-12-03 — Owner-approved DR-DK core capability pillars
+- Canonical registry confirmed Trigger 001 implemented; Trigger 002 was the lowest-numbered planned trigger: ingress-health-probe.
+- Implemented Trigger 002 as deterministic CI-only health contract probe reusing existing Worker-native /healthz and /readyz handlers; no duplicate endpoint implementation.
+- Added a runner that checks liveness and readiness with in-memory D1/runtime bindings, fails closed when required D1 tables or private runtime readiness are missing, and writes a non-secret receipt.
+- Receipt explicitly sets deployment_probe_performed=false. No Cloudflare production endpoint, production secret, D1 production data or deployed service was contacted.
+- Added tests for healthy readiness, incomplete D1 schema, unready private runtime and truthful credential-free receipt. Updated trigger registry and workflow dispatch so Trigger 002 can run independently; other planned triggers remain fail-closed.
+- Feature branch: feature/dk-trigger-002-ingress-health-probe-20261203. Both canonical memory files appended on this branch. Awaiting GitHub Actions CI and PR review.
 
-- Owner approved three cross-cutting OS priorities: (1) Memory OS — durable, append-only, retrievable and resumable context; (2) Write Power — authorized scoped repository writes, tests, read-back and PRs; (3) Command Dashboard — one evidence-backed view of task/trigger activity, checks, PRs, approvals and blockers.
-- Added the architecture and acceptance contract at docs/DR-DK-CORE-CAPABILITY-PILLARS.md and linked it from README and DK-100 execution plan.
-- Mapped the pillars to existing DK-100 trigger IDs without creating duplicate IDs or activating planned triggers: Memory 32–40/83–90; Write 46–48/55–60; Dashboard 11–20/98.
-- Existing Trigger Console is still a local-only draft UI; existing control panel is documented as a read-only router. These are not yet a unified operational dashboard or universal write executor.
-- PR #236 (DK-002) remains open and unmerged at this checkpoint; main registry still reports only DK-001 implemented. No trigger count increase, merge, production deployment, secret access or direct main write occurred.
-- This branch records architecture and acceptance criteria only; implementation of each pillar requires its own bounded trigger, tests and evidence.
+
+## 2026-12-03 — DK-002 CI test refinement
+
+- First GitHub Actions run 47060956840 exposed one over-broad receipt test: it rejected the descriptive word "secrets" in a limitation statement, not an actual credential value.
+- Refined the limitation wording to state that production bindings/D1 are not inspected; no credentials were present in the receipt. Re-run required before Trigger 002 can count as verified.
+
+
+## 2026-12-03 — DK-100 Trigger 002 CI verification
+
+- Corrected the initial over-broad receipt-text assertion; the second run completed successfully.
+- GitHub Actions run 47061061380: SUCCESS. Trigger 002 contract suite, deterministic ingress health probe, existing Agent Bridge/Worker/Runtime/Executor contract suites, durable task-state validation and unit tests all passed.
+- Trigger 002 receipt artifact: dk-trigger-002-ingress-health-5 (artifact ID 15697710542, 627 bytes). Trigger 001 receipt artifact: dk-trigger-001-receipt-5 (artifact ID 15697730274).
+- The probe is CI-local with in-memory bindings; deployment_probe_performed=false. No production endpoint or secrets were contacted.
+- PR #236 remains OPEN and unmerged. Branch registry records two implemented triggers; canonical main remains at one implemented trigger until owner merges PR #236. No main write or production deployment.
+
+
+## 2026-12-03 — PR #237 conflict reconciliation and live-state correction
+
+- Reconciled the capability-pillars proposal against current `main` after PR #236 merged as `1f4cedc4078c42779a565eb6fe3064e9609b980f`.
+- Corrected current-state documentation: DK-001 and DK-002 are implemented on main; DK-003–DK-100 remain planned and fail-closed. Historical entries above are retained as append-only snapshots, not rewritten.
+- Preserved the approved Memory OS, Write Power and Command Dashboard architecture proposal and linked it from README and the DK-100 execution plan.
+- Added a registry consistency regression test for the two implemented triggers and 98 planned triggers.
+- Conflict-resolved merge commit will retain the original PR head and current main as its two parents. No main write, force-push, deployment, secret access or external repository mutation.
+- PR #237 remains subject to GitHub Actions checks and owner review; no merge is claimed.

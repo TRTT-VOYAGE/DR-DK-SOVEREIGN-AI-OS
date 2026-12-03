@@ -600,20 +600,12 @@
 <!-- drdk-repository-network-20261203 -->
 <section id="drdk-repository-network-2026-12-03"><h2>2026-12-03 — DK-100+ Sovereign Repository Network</h2><ul><li>Live GitHub search returned 238 TRTT-VOYAGE repository entries; fork:false search returned 50. Remaining 188 await per-repository fork metadata verification and are not assumed to be confirmed forks.</li><li>First bounded feature: paginated inventory collector, owner/fork classification tests, architecture documentation and inventory artifact workflow.</li><li>Private-repository coverage depends on the configured token's read access; repository-scoped GITHUB_TOKEN may not see other private repositories.</li><li>License compatibility, security posture, dependencies and capability compatibility remain NOT ASSESSED until dedicated scans complete. Forks stay read-only.</li><li>Branch: feature/repository-network-inventory-20261203. No main write, deployment, secret exposure or external fork modification.</li></ul></section>
 
+<!-- dk-trigger-002-ingress-health-20261203 -->
+<section id="dk-trigger-002-ingress-health-2026-12-03"><h2>2026-12-03 — DK-100 Trigger 002: Ingress Health Probe</h2><ul><li>Trigger 002 was the lowest-numbered planned registry item after Trigger 001.</li><li>Added deterministic CI probe for existing Worker-native /healthz and /readyz handlers using in-memory bindings.</li><li>Added fail-closed tests for incomplete D1 schema and unready private runtime; receipt is non-secret.</li><li>Receipt explicitly says deployment_probe_performed=false; no live Cloudflare endpoint or production secret was accessed.</li><li>Branch: feature/dk-trigger-002-ingress-health-probe-20261203. Registry, workflow, tests and append-only memory await CI/PR verification.</li></ul></section>
 
-<!-- core-capability-pillars-20261203 -->
-<section id="drdk-core-capability-pillars-2026-12-03">
-  <h2>2026-12-03 — Owner-approved DR-DK core capability pillars</h2>
-  <ul>
-    <li><strong>Memory OS:</strong> durable, append-only, retrievable and resumable project/task context with provenance, idempotency, validation and recovery.</li>
-    <li><strong>Write Power:</strong> authorized, allowlisted repository writes on feature branches with tests, read-back, evidence and owner-reviewed PRs; protected actions remain gated.</li>
-    <li><strong>Command Dashboard:</strong> one mobile-first, evidence-backed view of trigger counts, task states, branches, commits, checks, PRs, approvals, blockers and runtime freshness.</li>
-    <li>Architecture and acceptance contract: <code>docs/DR-DK-CORE-CAPABILITY-PILLARS.md</code>. README and DK-100 execution plan link to it.</li>
-    <li>DK-100 mapping only; no new trigger IDs or activation: Memory 32–40/83–90; Write 46–48/55–60; Dashboard 11–20/98.</li>
-    <li>Existing Trigger Console remains local-only and current control panel read-only; unified dashboard, universal write executor and production readiness are NOT VERIFIED.</li>
-    <li>PR #236 remains open/unmerged at this checkpoint; main still records DK-001 only. No count increase, direct main write, merge, deployment or secret access.</li>
-  </ul>
-</section>
+<section id="dk-trigger-002-ci-refinement-2026-12-03"><h2>2026-12-03 — Trigger 002 CI test refinement</h2><ul><li>First run 47060956840 found an over-broad test matching the plain word "secrets" in explanatory limitation text, not an actual credential.</li><li>Adjusted receipt limitation wording. Re-run required; no verified trigger count increase until checks pass.</li></ul></section>
+
+<section id="dk-trigger-002-ci-pass-2026-12-03"><h2>2026-12-03 — Trigger 002 CI verification</h2><ul><li>GitHub Actions run 47061061380 completed SUCCESS; Trigger 002 contract tests and deterministic ingress probe passed alongside existing Agent Bridge/Worker/Runtime/Executor and task-state tests.</li><li>Trigger 002 receipt artifact ID 15697710542 (627 bytes); Trigger 001 receipt artifact ID 15697730274.</li><li>Probe is CI-local with in-memory bindings; deployment_probe_performed=false. No production endpoint or credentials were accessed.</li><li>PR #236 remains open and unmerged. Main registry remains at one implemented trigger until owner merge; branch registry contains two.</li></ul></section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>
@@ -1684,6 +1676,17 @@ Owner rule: Instructions and rules supplied once are standing rules and must be 
     <li>Do not claim all historical ChatGPT conversations were imported unless every source was enumerated and verified.</li>
     <li>No force-push, branch-protection bypass, secrets, production deployment, DNS/security change, Blogger publication, Telegram publication, or GitLab backup.</li>
     <li>Record is pending branch read-back, PR creation, checks and merge verification.</li>
+  </ul>
+</section>
+
+<section id="pr237-conflict-reconciliation-2026-12-03">
+  <h2>2026-12-03 — PR #237 conflict reconciliation and live-state correction</h2>
+  <ul>
+    <li>PR #236 merged as <code>1f4cedc4078c42779a565eb6fe3064e9609b980f</code>; DK-001 and DK-002 are implemented on main.</li>
+    <li>DK-003–DK-100 remain planned and fail-closed. Historical memory entries remain intact as append-only snapshots.</li>
+    <li>Reconciled the Memory OS, Write Power and Command Dashboard proposal with current main and retained its acceptance contract.</li>
+    <li>Added a registry consistency regression test for two implemented and 98 planned triggers.</li>
+    <li>PR #237 remains open pending checks and owner review; no merge, deployment, secret access or direct main write.</li>
   </ul>
 </section>
 </body>

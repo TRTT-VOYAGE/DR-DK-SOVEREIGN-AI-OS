@@ -104,7 +104,7 @@ These mappings are architectural groupings only. They do not activate or mark an
 
 ## Current verified boundary (2026-12-03)
 
-- DK-001 is the only trigger recorded as implemented on main at the time this document was authored.
-- PR #236 proposes DK-002 CI-local ingress health contract testing; it is open and unmerged. Its runner uses in-memory bindings and explicitly does not probe a deployed Cloudflare endpoint.
+- Main records DK-001 and DK-002 as implemented (2 of 100). PR #236 merged as `1f4cedc4078c42779a565eb6fe3064e9609b980f`.
+- DK-002 is a CI-local ingress health contract probe using in-memory bindings; it explicitly does not probe a deployed Cloudflare endpoint.
 - The existing Trigger Console is a local draft UI; its README states that drafts are not persisted by the page and it does not call GitHub or dispatch Actions itself.
 - Therefore, Memory OS, Write Power and the unified Command Dashboard are approved architecture priorities, not yet complete end-to-end capabilities.
