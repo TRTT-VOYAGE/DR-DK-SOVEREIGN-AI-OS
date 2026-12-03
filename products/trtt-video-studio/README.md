@@ -461,3 +461,12 @@ The Node HTTP API now exposes optional media routes under a tenant-owned project
 The API validates tenant and project ownership before dispatch, applies the existing role matrix at the transport boundary, accepts only the expected JSON fields, and returns sanitized errors. The media service repeats authorization and storage-key validation at its own boundary. Direct-to-provider media bytes are not proxied through the Node API; only short-lived signed URLs are returned.
 
 **Integration boundary:** media routes are disabled unless a complete media-ingest service is injected at server construction. The new HTTP tests use a fake service and prove route dispatch, role checks and response contracts only. They do not prove a real identity provider, storage provider, browser multipart transfer, PostgreSQL migration, quota ledger, malware scan or production deployment.
+
+
+### Transactional tenant media quota ledger
+
+Migration 005 adds a tenant quota balance and idempotent per-upload reservation ledger. The PostgreSQL adapter serializes all tenant balance mutations by locking the tenant quota row before locking a reservation row. It supports reserve, commit, rollback/release and release of committed bytes after media deletion. Reservation identifiers are immutable and cannot be reused after release. Database constraints prevent negative balances and prevent used plus reserved bytes from exceeding the configured limit.
+
+Quota rows are intentionally not auto-created with an assumed free allowance. A trusted operator must provision a tenant limit before media ingestion can reserve bytes. The media-ingest service releases committed bytes only after provider object deletion; the lifecycle reconciler retries pending deletes and quota release.
+
+**Evidence boundary:** tests use a scripted fake PostgreSQL pool and verify SQL parameterization, lock ordering, idempotency and rollback behavior. The migration and concurrent quota contention have not been tested against a live PostgreSQL server. No quota limits are provisioned in production, and no billing entitlement is connected to quota configuration.
