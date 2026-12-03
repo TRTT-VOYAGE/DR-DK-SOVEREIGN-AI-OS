@@ -61,8 +61,8 @@ The current proof of concept includes a client-side WebM export adapter to valid
 - Apply each clip's source in/out range and composite validated subtitle cues on the sequence timeline.
 - Use the browser MediaRecorder API and a supported WebM codec; the export runs in real time.
 - Keep source media in browser object URLs. No upload or server-side render job is created.
-- Video B clips are laid sequentially from timeline zero and composited as a picture-in-picture overlay while Video A plays. The browser Audio Track schedules imported audio buffers at user-defined timeline offsets, source trims and gain, and mixes them with Video A source audio into the MediaRecorder stream.
-- Output remains WebM, rendered in real time. Video B audio is muted; advanced keyframes, track-level automation, effects/transitions, MP4 encoding, deterministic frame-accurate rendering and background rendering are outside this prototype.
+- Video B clips use independent timeline starts and source trims, and are composited as picture-in-picture overlays while Video A plays. Each overlay supports an editable sequence of normalized motion keyframes (timeline progress, X/Y position, width and opacity); adjacent keyframes are linearly interpolated during rendering. Legacy start/end transform fields remain the fallback for older project files. The browser Audio Track schedules imported audio buffers at user-defined timeline offsets, source trims and gain, and mixes them with Video A source audio into the MediaRecorder stream.
+- Output remains WebM, rendered in real time. Video B audio is muted; keyframe curve editing, track-level automation, effects/transitions, MP4 encoding, deterministic frame-accurate rendering and background rendering are outside this prototype.
 - Browser codec support and Bangla font shaping vary by device and must be manually tested against a media fixture matrix.
 
 This is a local validation adapter, not the production render architecture. Production exports remain assigned to isolated FFmpeg workers behind the render scheduler described above. The browser renderer must not be used as evidence that cloud rendering, MP4 output or production export reliability is complete.
@@ -159,3 +159,8 @@ This architecture is a proposal. It does not mean PostgreSQL, Supabase, S3, Redi
 The local proof of concept now models each Video B clip with an independent timeline start, source trim, normalized X/Y position, width and opacity. Start/end transform values are interpolated over the overlay's trimmed duration to provide basic motion keyframes. Overlay timing is validated against the Video A sequence duration. Video B source audio remains muted.
 
 Video A clips support fade-in and fade-out opacity ramps and four visual presets (none, monochrome, warm, cool) during local canvas rendering. These are prototype-level effects, not a production non-linear transition graph. No cross-dissolve, keyframe curve editor, arbitrary effect stack, GPU acceleration or deterministic frame-accurate render is claimed. Browser codec and real-time capture limitations remain.
+
+
+## 2026-12-03 — Multi-keyframe overlay motion increment
+
+The browser prototype now exposes a keyframe editor for each Video B overlay. A clip can hold multiple normalized keyframes; each keyframe stores progress (0–100%), X/Y position, width and opacity. The renderer interpolates between neighboring keyframes. Project JSON advances to version 3 and stores up to 100 keyframes per clip on load; versions 1 and 2 remain accepted, and legacy start/end transform values remain the fallback when no keyframe array exists. This remains linear interpolation with no bezier/curve editor, easing controls, frame-accurate timeline, or manual browser QA claim.
