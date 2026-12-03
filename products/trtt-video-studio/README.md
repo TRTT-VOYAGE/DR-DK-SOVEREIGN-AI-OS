@@ -44,3 +44,66 @@ Source modules and regression tests now cover timeline planning, source trim val
 ### Non-zero media presentation timestamps
 
 The local video decoder now treats `computeDuration()` as the track end timestamp and subtracts the first presentation timestamp to obtain the playable timeline duration. Timeline source times are rebased onto the absolute presentation timestamps requested from Mediabunny. The audio decoder receives the video track's presentation origin and rebases decoded audio chunks to the same zero point, while preserving any audio-track offset relative to the video. Regression tests cover non-zero video origins and audio rebasing. These are source-level tests; real-file timestamp behavior remains NOT TESTED until verified with browser-decoded media.
+
+
+## DR-DK 20-Trigger Product Build Program (2026-12-03)
+
+**Program:** TRTT Video Studio — BORN FOR BENGALI. BUILT FOR THE WORLD.  
+**Target architecture:** a complete, secure, production-grade multi-tenant SaaS.  
+**Code-size note:** 400,000 lines is an aspirational scale marker only, not an acceptance criterion. No filler, generated padding, duplicate modules or line-count gaming. Each increment must justify its complexity with working product behavior, tests, security controls and operational evidence.
+
+### Trigger registry
+
+| ID | Trigger | Deliverable | Completion gate |
+|---|---|---|---|
+| T01 | Architecture & repository map | System boundaries, dependency map, ADRs, ownership and build/test contracts | Reproducible architecture checks; no duplicate foundations |
+| T02 | Design system & responsive shell | Tokens, components, navigation, accessible responsive app shell | Visual regression and accessibility checks |
+| T03 | Professional editor workspace | Editor layout, media bin, preview, inspector and keyboard model | Interaction tests across phone/tablet/desktop breakpoints |
+| T04 | Timeline engine | Multi-track model, clip operations, trims, offsets, undo/redo | Deterministic timeline and property-based tests |
+| T05 | Media ingest & decode | Validated local/cloud ingest adapters, metadata and decoder lifecycle | Real-file decode matrix and resource cleanup |
+| T06 | MP4 render engine | Deterministic H.264/AAC render pipeline, cancellation, progress and inspection | Playable MP4 fixtures plus real-media browser QA |
+| T07 | Audio studio | Waveforms, multitrack mixing, gain, fades, sync and voice tracks | Measured sync, clipping and device playback tests |
+| T08 | Effects & transitions | Non-destructive effect graph, transitions and compositing | Render parity and performance tests |
+| T09 | Motion & keyframes | Transform/keyframe curves, easing, reusable animation presets | Deterministic interpolation and editor/render parity |
+| T10 | Bengali caption intelligence | Bengali shaping-safe captions, SRT/VTT, timing and typography | Human-reviewed Bengali corpus and cross-platform font QA |
+| T11 | Bengali voice studio | TTS provider abstraction, voice controls and alignment | Consent, quality, latency, cost and privacy validation |
+| T12 | AI creation workflows | Script-to-scenes, assistive edits and prompt-driven tools | Guardrails, provenance, reproducibility and user approval |
+| T13 | Templates & creator assets | Template catalog, licensing metadata and reusable assets | Rights metadata and rendering compatibility |
+| T14 | Identity & authentication | Sign-up, login, sessions, recovery and account lifecycle | Security tests and abuse/rate-limit checks |
+| T15 | Database & project persistence | Tenant-scoped projects, versions, autosave and recovery | Migration, isolation and restore tests |
+| T16 | Cloud storage & render jobs | Private media storage, queues, workers, retries and resumability | Load, failure-recovery and retention tests |
+| T17 | Plans & billing | Entitlements, subscriptions, invoices and webhook reconciliation | Sandbox lifecycle and billing-integrity tests |
+| T18 | Security & tenancy | Authorization, encryption, audit events, quotas and privacy controls | Threat-model review and tenant-isolation tests |
+| T19 | Observability & reliability | Logs, metrics, traces, alerts, backups and incident runbooks | SLO dashboards, backup restore and fault drills |
+| T20 | Production launch gate | Deployment automation, staged rollout, support and release evidence | Owner-approved release checklist; no automatic production deploy |
+
+### Trigger execution contract
+
+1. A trigger is an explicit, versioned work package—not a claim that an automated GitHub comment listener or 20 live buttons already exist.
+2. Before implementation: inspect current branch state, classify scope, identify dependencies and write acceptance criteria.
+3. Implement only on the authorized feature branch; never write directly to `main`.
+4. Each trigger must include implementation, automated tests, security/privacy review where relevant, documentation and evidence.
+5. A trigger cannot be marked PASS when required tests or real-device checks are unrun. Use PASS / FAIL / NOT TESTED / TODO / BLOCKED.
+6. Trigger dependencies are sequential where required; independent work may be parallelized only when it does not create conflicting edits.
+7. No automatic PR merge, production deployment, paid provider activation, secret provisioning, external media upload or destructive action. These require explicit owner approval.
+8. Keep the existing Draft PR in Draft until the owner reviews it. The program does not authorize merging.
+9. Do not modify paused non-Video-Studio projects or unrelated OS/GitOps workflows.
+10. Every trigger closes with a report of changed files, commit, test evidence, known limitations and next dependency.
+
+### Initial execution: T01 — Architecture & repository map
+
+**Status: IN PROGRESS — NOT PASS.**
+
+Existing foundation identified:
+- Browser editor and local media pipeline under `products/trtt-video-studio/prototype/`.
+- Focused regression tests under `products/trtt-video-studio/tests/`.
+- Current MP4 pipeline includes timeline planning, video/audio decode adapters, composition, muxing and bounded ISO-BMFF inspection.
+- Existing evidence boundary: source-level tests do not establish real browser export, playable real-media output, measured A/V sync or mobile compatibility.
+
+T01 acceptance work:
+- Map the current app, media, timeline, render, caption, test and documentation modules.
+- Record implemented / partial / missing / unverified capability states.
+- Define stable module boundaries and dependency direction before adding new frameworks or services.
+- Establish a trigger-to-test evidence matrix and prevent overlapping implementations.
+
+**Current product baseline:** PR #253 remains the owner-review Draft. Latest recorded branch head before this program entry: `21a9732ca3be77f79caf975f402368df982fff36`. The current-head Product Factory CI and real browser/device MP4 QA are NOT VERIFIED. This entry does not change those statuses.
