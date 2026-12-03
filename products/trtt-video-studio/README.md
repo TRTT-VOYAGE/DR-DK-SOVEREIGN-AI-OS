@@ -258,3 +258,16 @@ The new DOM-independent `ai-creation-workflow.mjs` module validates brief length
 **Important honesty boundary:** this is a deterministic offline template planner and workflow scaffold, not generative AI. It does not understand arbitrary creative intent, generate scripts from facts, inspect media, create images/video, synthesize voice, or guarantee that suggested captions fit the actual footage. Every suggestion requires human review. A future model/provider adapter, consent and data-retention policy, cost controls, prompt-injection defenses, structured output validation and provider-specific evaluation are NOT IMPLEMENTED.
 
 **T12 status: IN PROGRESS — NOT PASS.** Unit and integration tests plus Product Factory CI are the next evidence gate; model-backed generation and end-to-end creator QA remain TODO.
+
+
+## T13 — Templates & creator assets: rights-aware catalog foundation (2026-12-03)
+
+Added `prototype/creator-template-catalog.mjs`, a versioned catalog with three original scene-structure blueprints: Bengali vertical cooking, Bengali vertical travel, and mixed-language landscape product story. The catalog defines aspect ratio, duration, ordered non-overlapping scene timing, role and caption prompts. It contains no stock imagery, music, fonts, footage, external URLs or embedded media bytes.
+
+Every template carries explicit provenance and rights-review metadata. Built-in templates remain `review-required`; instantiation for publication is deliberately blocked until rights status is explicitly approved. Creator asset records require source, creator/rights holder and license identifier; publication is denied unless status is approved. The catalog supports deterministic filtering and validation. Instantiated scenes remain review-required and contain no media asset references.
+
+Regression tests cover catalog uniqueness, metadata, aspect/language filtering, invalid ratios, overlapping scenes, embedded media rejection, publication blocking and asset-rights decisions.
+
+**Product boundary:** this is a reusable catalog/domain foundation, not a finished template marketplace or asset delivery service. No template preview renderer, asset upload/storage, thumbnail pipeline, search index, licensing contract, commercial redistribution grant, marketplace checkout, creator payouts or real-user catalog UI is implemented. No third-party assets are bundled. Owner/legal review is required before approving commercial publication terms.
+
+**T13 status: IN PROGRESS — NOT PASS.** Source and test files are committed to the active feature branch; CI and runtime integration must be verified before any PASS claim.
