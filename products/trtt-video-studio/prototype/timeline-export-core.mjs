@@ -316,6 +316,47 @@ export function mixTimelineAudio({ plan, decodedAudio, audioContext, outputChann
   return { audioBuffer: output, peakBeforeLimiter, limiterGain, segmentsMixed };
 }
 
+/** Parse strict HH:MM:SS[.,mmm] caption timestamps into safe integer milliseconds. */
+export function parseCaptionTimestamp(value) {
+  const match = /^(\\d{2,}):([0-5]\\d):([0-5]\\d)(?:[.,](\\d{1,3}))?$/.exec(String(value ?? '').trim());
+  if (!match) return null;
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  const seconds = Number(match[3]);
+  const milliseconds = Number((match[4] ?? '').padEnd(3, '0') || 0);
+  const total = ((hours * 60 + minutes) * 60 + seconds) * 1000 + milliseconds;
+  return Number.isSafeInteger(total) ? total : null;
+}
+
+export function formatSrtTimestamp(value) {
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new RangeError('SRT timestamps must be non-negative safe integer milliseconds.');
+  }
+  const hours = Math.floor(value / 3_600_000);
+  const minutes = Math.floor(value % 3_600_000 / 60_000);
+  const seconds = Math.floor(value % 60_000 / 1_000);
+  const milliseconds = value % 1_000;
+  return [hours, minutes, seconds].map(part => String(part).padStart(2, '0')).join(':') +
+    ',' + String(milliseconds).padStart(3, '0');
+}
+
+export function serializeSrt(cues) {
+  if (!Array.isArray(cues) || cues.length === 0) {
+    throw new TypeError('At least one caption cue is required for SRT export.');
+  }
+  const lines = [];
+  cues.forEach((cue, index) => {
+    const start = parseCaptionTimestamp(cue?.start);
+    const end = parseCaptionTimestamp(cue?.end);
+    const text = typeof cue?.text === 'string' ? cue.text.trim().replace(/\\r\\n?/g, '\\n') : '';
+    if (start === null || end === null || end <= start || !text) {
+      throw new RangeError('Caption ' + (index + 1) + ' has invalid timing or empty text.');
+    }
+    lines.push(String(index + 1), formatSrtTimestamp(start) + ' --> ' + formatSrtTimestamp(end), text, '');
+  });
+  return '\\uFEFF' + lines.join('\\r\\n');
+}
+
 /** Unicode-aware caption wrapping; never splits a Bengali grapheme cluster. */
 function fallbackGraphemeSegments(value) {
   const clusters = [];
@@ -325,7 +366,7 @@ function fallbackGraphemeSegments(value) {
   for (const unit of Array.from(value)) {
     const codePoint = unit.codePointAt(0);
     const isMark = /\p{M}/u.test(unit);
-    const isJoiner = codePoint === 0x200D;
+    const isJoiner = codePoint === 0x200D || codePoint === 0x200C;
     const isBengaliViramaFollower = previousCodePoint === 0x09CD;
     if (!current) current = unit;
     else if (isMark || isJoiner || joinNext || isBengaliViramaFollower) current += unit;
