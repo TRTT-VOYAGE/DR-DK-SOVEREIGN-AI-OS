@@ -52,7 +52,7 @@ test('list operation returns only rows supplied by tenant-filtered query', async
   const fake = fakePool({ resultFor: async sql => sql.startsWith('SELECT tenant_id') ? { rows: [row(), row({ id: 'project-2' })] } : { rows: [] } });
   const projects = await createPostgresProjectService({ pool: fake.pool }).listForTenant({ tenantId: 'tenant-a' });
   assert.deepEqual(projects.map(project => project.id), ['project-1', 'project-2']);
-  assert.match(fake.calls[2].sql, /WHERE tenant_id = \\$1 ORDER BY/);
+  assert.ok(fake.calls[2].sql.includes('WHERE tenant_id = $1 ORDER BY'));
 });
 
 test('create uses parameterized values and normalizes the database record', async () => {
@@ -61,7 +61,7 @@ test('create uses parameterized values and normalizes the database record', asyn
     tenantId: 'tenant-a', projectId: 'project-1', name: 'বাংলা Studio', document: { clips: [] }
   });
   assert.equal(project.name, 'বাংলা Studio');
-  assert.match(fake.calls[2].sql, /VALUES \\(\\$1, \\$2, \\$3, \\$4::jsonb\\)/);
+  assert.ok(fake.calls[2].sql.includes('VALUES ($1, $2, $3, $4::jsonb)'));
   assert.deepEqual(fake.calls[2].values, ['tenant-a', 'project-1', 'বাংলা Studio', '{"clips":[]}']);
 });
 
@@ -79,7 +79,7 @@ test('updates require expected revision and use tenant plus revision compare-and
   await assert.rejects(service.updateForTenant({ tenantId: 'tenant-a', projectId: 'project-1', patch: { name: 'Updated' } }), /expectedRevision/i);
   const updated = await service.updateForTenant({ tenantId: 'tenant-a', projectId: 'project-1', patch: { name: 'Updated', expectedRevision: 1 } });
   assert.equal(updated.revision, 2);
-  assert.match(fake.calls[2].sql, /WHERE tenant_id = \\$1 AND id = \\$2 AND revision = \\$3 RETURNING/);
+  assert.ok(fake.calls[2].sql.includes('WHERE tenant_id = $1 AND id = $2 AND revision = $3 RETURNING'));
   assert.deepEqual(fake.calls[2].values, ['tenant-a', 'project-1', 1, 'Updated']);
 });
 
@@ -88,7 +88,7 @@ test('stale revision conflicts and delete remains tenant-scoped', async () => {
   const service = createPostgresProjectService({ pool: fake.pool });
   await assert.rejects(service.updateForTenant({ tenantId: 'tenant-a', projectId: 'project-1', patch: { name: 'X', expectedRevision: 4 } }), error => error.name === 'ProjectConflictError');
   assert.equal(await service.deleteForTenant({ tenantId: 'tenant-a', projectId: 'project-1' }), true);
-  assert.match(fake.calls.at(-2).sql, /DELETE FROM video_studio_projects WHERE tenant_id = \\$1 AND id = \\$2 RETURNING id/);
+  assert.ok(fake.calls.at(-2).sql.includes('DELETE FROM video_studio_projects WHERE tenant_id = $1 AND id = $2 RETURNING id'));
 });
 
 test('transaction rolls back on query errors and always releases the client', async () => {
