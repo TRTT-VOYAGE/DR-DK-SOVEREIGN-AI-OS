@@ -34,7 +34,7 @@ function fixture({ ttlSeconds = 3600, startMs = 1_800_000_000_000 } = {}) {
       return { consumed: true, session: structuredClone(row) };
     }
   };
-  return { service: createOpaqueSessionService({ repository, ttlSeconds, clock: () => now }), rows, advance: seconds => { now += seconds * 1000; } };
+  return { service: createOpaqueSessionService({ repository, ttlSeconds, clock: () => now }), repository, rows, advance: seconds => { now += seconds * 1000; } };
 }
 
 test('creates a 256-bit opaque token and persists only its digest', async () => {
@@ -94,7 +94,7 @@ test('validates issuer, subject, metadata and bounded TTL', async () => {
   await assert.rejects(service.create({ issuer: 'issuer', subject: 'user', metadata: [] }), /metadata/);
   assert.throws(() => createOpaqueSessionService({ repository: {}, ttlSeconds: 1 }), /repository/);
   const { repository } = fixture();
-  assert.throws(() => createOpaqueSessionService({ repository: fixture().service, ttlSeconds: 1 }), /repository/);
+  assert.throws(() => createOpaqueSessionService({ repository, ttlSeconds: 1 }), /TTL/);
 });
 
 test('requires a complete durable adapter and rejects weak entropy configuration', () => {
