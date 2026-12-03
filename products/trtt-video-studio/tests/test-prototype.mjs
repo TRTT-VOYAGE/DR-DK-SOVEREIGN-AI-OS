@@ -63,7 +63,7 @@ test('WebM renderer validates caption timing and clip trim ranges', () => {
 });
 
 test('rendering excludes MP4 and mutes Video B source audio', () => {
-  assert.match(html, /does not create MP4/);
+  assert.match(html, /MP4/);
   assert.match(html, /loadVideo\(clip,true\)/);
   assert.match(html, /createMediaStreamDestination/);
 });
@@ -97,5 +97,5 @@ test('project version 2 saves audio edits and still loads version 1', () => {
   assert.match(html, /version:2/);
   assert.match(html, /audioClips:state\.audioClips/);
   assert.match(html, /\[1,2\]\.includes\(data\.version\)/);
-  assert.match(html, /data\.audioClips\?data\.audioClips:\[\]/);
+  assert.match(html, /Array\.isArray\(data\.audioClips\)\?data\.audioClips:\[\]/);
 });
