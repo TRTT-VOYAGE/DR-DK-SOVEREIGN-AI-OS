@@ -63,6 +63,35 @@ export function validateTimelineDocument(document) {
       throw new RangeError('Video clip contains an unsupported legacy effect.');
     }
     if (clip.track !== 'A' && clip.track !== 'B') throw new RangeError('Video clip track must be A or B.');
+    if (clip.keyframes != null) {
+      if (clip.track !== 'B') throw new RangeError('Motion keyframes are only supported on Video B overlays.');
+      if (!Array.isArray(clip.keyframes) || clip.keyframes.length < 2 || clip.keyframes.length > 100) {
+        throw new RangeError('Overlay keyframes must contain between 2 and 100 entries.');
+      }
+      let previousAt = -1;
+      for (let frameIndex = 0; frameIndex < clip.keyframes.length; frameIndex += 1) {
+        const frame = clip.keyframes[frameIndex];
+        if (!frame || typeof frame !== 'object') throw new TypeError('Overlay keyframe entries must be objects.');
+        const at = Number(frame.at);
+        const x = Number(frame.x ?? 72);
+        const y = Number(frame.y ?? 8);
+        const width = Number(frame.width ?? 24);
+        const opacity = Number(frame.opacity ?? 1);
+        if (!Number.isFinite(at) || at < 0 || at > 1 || at <= previousAt) {
+          throw new RangeError('Overlay keyframe positions must be finite, ordered and unique within [0, 1].');
+        }
+        if (!Number.isFinite(x) || x < 0 || x > 100 ||
+            !Number.isFinite(y) || y < 0 || y > 100 ||
+            !Number.isFinite(width) || width < 5 || width > 100 ||
+            !Number.isFinite(opacity) || opacity < 0 || opacity > 1) {
+          throw new RangeError('Overlay keyframe transforms are outside supported bounds.');
+        }
+        if (frame.easing != null && !['linear', 'ease-in', 'ease-out', 'ease-in-out'].includes(frame.easing)) {
+          throw new RangeError('Overlay keyframe easing is unsupported.');
+        }
+        previousAt = at;
+      }
+    }
     const sourceIn = finite(clip.inPoint ?? 0, 'Video clip source in');
     if (clip.outPoint != null && finite(clip.outPoint, 'Video clip source out') <= sourceIn) throw new RangeError('Video clip source out must be after source in.');
     finite(clip.timelineStart ?? 0, 'Video clip timeline start');
