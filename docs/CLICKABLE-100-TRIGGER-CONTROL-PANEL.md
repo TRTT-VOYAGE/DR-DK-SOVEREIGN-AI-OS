@@ -1,0 +1,21 @@
+# 👑💎 DR-DK Clickable 100-Trigger Control Panel
+
+## Run a trigger
+1. Open the repository Actions tab.
+2. Select DR-DK — Clickable 100-Trigger Control Panel.
+3. Click Run workflow.
+4. Choose the exact owner-defined ID, e.g. DK-TRIGGER-001-MASTER-WAKE.
+5. Select I_CONFIRM_READ_ONLY_ROUTING.
+6. Click Run workflow and inspect the Summary and JSON receipt.
+
+## Canonical trigger contracts
+All 100 option values exactly match the owner's DK-TRIGGER-001 through DK-TRIGGER-100 names. Every entry defines its task name, operation, input fields, output fields, permission, test contract and execution mode. A parity test ensures the workflow selector and catalogue remain identical.
+
+## Current implementation boundary
+This release is a read-only contract router. A successful run returns ROUTED_NOT_EXECUTED, not PASS for the underlying business task. It validates the selected ID, records requester, UTC timestamp, repository, run ID and evidence, and publishes a receipt. It does not yet execute the domain operation for all 100 triggers, wake a ChatGPT conversation, mutate repositories, dispatch cross-repository work, merge, deploy, publish or access secrets.
+
+The initial capability is intentionally safe: contents:read, manual dispatch only, no push-triggered recursion, a bounded job timeout and per-trigger concurrency grouping. Destructive changes, deployment and merge remain outside this workflow and require separate implementation, tests and explicit owner approval.
+
+## Local validation
+    python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
+    python scripts/dk_trigger_catalog.py --list

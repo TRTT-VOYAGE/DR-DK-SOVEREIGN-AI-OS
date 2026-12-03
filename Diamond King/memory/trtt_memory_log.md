@@ -2598,3 +2598,23 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** All 8 changed files fetched from the feature branch; compare against main reports ahead_by=8, behind_by=0, exactly 8 changed files.
 - **Not tested:** Real-browser gameplay, physical Android/device QA, and production Pages deployment.
 - **Safety:** No direct main write, merge, production deployment, or Pages publish performed. One repository code fix only; no unrelated product changes.
+
+
+## DR-DK-100-TRIGGER-CONTROL-PANEL-20261203 — 2026-12-03
+
+- Request: build a clickable GitHub Actions control panel with 100 individually selectable triggers.
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS. Branch: feature/clickable-100-trigger-control-panel-20261203.
+- Initial implementation added the workflow, trigger catalogue, tests, guide, README instructions and append-only memory records.
+- The initial catalogue mapping was later found not to match the Owner's canonical trigger names. A correction was made on the same PR branch; the corrected selector and catalogue use the exact DK-TRIGGER-001 through DK-TRIGGER-100 names supplied by the Owner.
+- The corrected contracts define task name, operation, input/output fields, contents:read permission, test contract and read-only-contract execution mode.
+- Result is ROUTED_NOT_EXECUTED. This release does not execute domain tasks, wake ChatGPT, mutate other repositories, merge, deploy or publish.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/228 (single open PR; not merged at this record).
+
+
+## DR-DK-100-TRIGGER-CATALOG-CORRECTION-20261203 — 2026-12-03
+
+- Correction: initial PR #228 mapping did not match the Owner's canonical 100 trigger names.
+- Same PR #228 branch corrected to exact owner IDs DK-TRIGGER-001-MASTER-WAKE through DK-TRIGGER-100-ROADMAP-OPTIMIZER.
+- Every trigger contract now defines task name, operation description, input fields, output fields, contents:read permission, test contract and read-only-contract execution mode.
+- Receipt status ROUTED_NOT_EXECUTED is routing evidence only, not task completion. No cross-repository writes, merge, deployment, publishing or ChatGPT wake-up is implemented.
+- Single PR retained: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/228.
