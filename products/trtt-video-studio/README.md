@@ -350,3 +350,24 @@ Implemented in this increment:
 **Production SaaS readiness remains NOT READY.** The current product still lacks a verified production authentication/session service, transactional multi-tenant database and RLS enforcement, durable cloud object storage, distributed render workers/queue, provider-backed billing and webhook deployment, production telemetry exporters/alerts, tested backups and restore, operational runbooks, supply-chain/licensing sign-off, real MP4 browser/device acceptance and a production deployment pipeline. No provider, infrastructure, secret, paid service or external media upload was enabled.
 
 **T19 status: IN PROGRESS — NOT PASS.** These are testable foundations only. Do not mark the product production-ready from local unit tests or a documentation checklist.
+
+
+## SaaS HTTP API foundation (2026-12-03)
+
+Added \`prototype/http-api-server.mjs\` as a Node.js HTTP transport boundary for a future hosted Video Studio service, with \`tests/test-http-api-server.mjs\` covering the public contract.
+
+Implemented in this increment:
+- Bearer-token-only transport contract; the injected authentication adapter must cryptographically verify tokens and return a verified identity. This module does not issue tokens or implement an identity provider.
+- Tenant membership resolution through the existing fail-closed authorization policy.
+- Tenant-scoped project collection and item routes for list, create, read, revision-aware update and delete.
+- Explicit role authorization for every project operation; project service adapters must enforce tenant predicates transactionally in persistent storage.
+- JSON content-type enforcement, bounded request bodies, identifier validation, exact-origin CORS allowlists, request correlation IDs and security response headers.
+- Liveness/readiness endpoints and sanitized structured request logs; internal exception details and credentials are not returned to clients.
+
+**Evidence boundary:** the server is an injectable Node.js transport foundation. No production identity provider, token/session lifecycle, persistent multi-tenant database, database row-level security, durable object store, render worker, payment provider, telemetry exporter, domain, TLS termination, secrets or production deployment is connected. The test project repository is an in-memory fixture only. Do not treat this module as a deployed or production-ready SaaS.
+
+**Verification:** automated test file added; execution and Product Factory CI for this increment remain NOT VERIFIED until the new pull request workflow completes. Browser/mobile MP4 export, cloud rendering, data durability, tenant isolation under database concurrency, backups/restore, billing and operational readiness remain NOT TESTED.
+
+## Scale target clarification
+
+The Owner's current long-term scale target is **500,000 lines of valid, purposeful code**. This is not a quality gate and must never be reached through padding, duplicated modules, generated filler or unnecessary complexity. Count only tracked, non-blank source lines in an explicitly defined source-code scope; report the counting method and repository commit. Product acceptance depends on working capabilities, tests, security, performance and operational evidence—not line count.
