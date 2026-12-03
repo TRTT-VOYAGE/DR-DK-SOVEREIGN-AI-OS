@@ -177,6 +177,7 @@ test('MP4 export button routes the live editor state through the deterministic M
   assert.ok(html.includes('new AbortController()'));
   assert.ok(html.includes('signal:controller.signal'));
   assert.ok(html.includes('controller.abort()'));
+  assert.ok(html.includes("window.location.protocol==='file:'"));
 });
 
 test('MP4 export never falls back to MediaRecorder or WebM', () => {
