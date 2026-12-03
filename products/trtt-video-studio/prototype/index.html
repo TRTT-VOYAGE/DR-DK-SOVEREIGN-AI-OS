@@ -263,6 +263,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
        preparedAudio.push({clip,buffer,duration:end-clip.inPoint,end});
      }
      const totalVideoDuration=preparedVideoA.reduce((sum,item)=>sum+item.duration,0);
+     for(const item of loadedOverlays){if(!Number.isFinite(item.timelineStart)||item.timelineStart<0||item.timelineStart+item.duration>totalVideoDuration+.05)throw new Error('Video B overlay "'+item.clip.name+'" must fit within the Video A sequence. Adjust its timeline start or trim.');}
      for(const item of preparedAudio){if(item.clip.timelineStart+item.duration>totalVideoDuration+.05)throw new Error('Audio clip "'+item.clip.name+'" extends beyond the Video A sequence. Shorten it or add video duration.');}
      const stream=new MediaStream([...canvasStream.getVideoTracks(),...audioDestination.stream.getAudioTracks()]);
      recorder=new MediaRecorder(stream,{mimeType});
@@ -278,7 +279,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
        let activeOverlay=-1,overlayMedia=null;
        const syncOverlay=async(globalMs)=>{
          const target=loadedOverlays.findIndex(item=>globalMs>=item.timelineStart*1000&&globalMs<(item.timelineStart+item.duration)*1000);
-         if(target===activeOverlay)return overlayMedia;
+         if(target===activeOverlay)return target>=0?loadedOverlays[target]:null;
          if(overlayMedia){overlayMedia.pause();overlayMedia=null}
          activeOverlay=target;
          if(target>=0){const item=loadedOverlays[target];overlayMedia=item.media;overlayMedia.currentTime=item.start+(globalMs-item.timelineStart*1000)/1000;if(overlayMedia.readyState<2)await waitForMedia(overlayMedia,'seeked');await overlayMedia.play()}
