@@ -11,7 +11,7 @@
 main{width:min(900px,calc(100% - 24px));margin:20px auto}
 section{background:var(--panel);border:1px solid #B7799166;border-radius:16px;padding:16px;margin-bottom:14px}
 h1{color:var(--pink);margin:0}h2{font-size:1rem;color:var(--gold)}
-button{border:1px solid var(--gold);background:#292c4b;color:white;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}
+button{border:1px solid var(--gold);background:#292c4b;color:white;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}button.cancel{border-color:#E98BAF;color:#E98BAF}
 button:disabled{opacity:.5;cursor:not-allowed}.status{color:var(--cyan);min-height:1.5em}
 canvas,video{display:block;width:100%;max-width:640px;aspect-ratio:16/9;background:#080b19;border-radius:10px;margin:12px auto}
 .muted{color:var(--muted);font-size:.9rem}.notice{border-left:3px solid var(--gold);padding:10px;background:#ffffff08}
@@ -27,7 +27,7 @@ canvas,video{display:block;width:100%;max-width:640px;aspect-ratio:16/9;backgrou
 <section>
 <h2>1. Deterministic canvas frame source</h2>
 <canvas id="source" width="1280" height="720"></canvas>
-<button id="run" type="button">Generate test MP4</button>
+<button id="run" type="button">Generate test MP4</button> <button id="cancel" class="cancel" type="button" disabled>Cancel export</button>
 <p id="status" class="status" role="status" aria-live="polite">Ready. Export is not yet tested on this browser.</p>
 <p id="details" class="muted"></p>
 </section>
@@ -42,7 +42,7 @@ canvas,video{display:block;width:100%;max-width:640px;aspect-ratio:16/9;backgrou
 import { renderCanvasToMp4 } from './mp4-export-engine.mjs';
 const $=id=>document.getElementById(id);
 const canvas=$('source'),ctx=canvas.getContext('2d');
-let resultUrl=null;
+let resultUrl=null,activeController=null;
 function drawFrame(timestamp){
   const progress=timestamp/3;
   ctx.fillStyle='#11152D';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -64,13 +64,13 @@ function makeAudioBuffer(){
   return offline.startRendering();
 }
 $('run').addEventListener('click',async()=>{
-  const button=$('run');button.disabled=true;$('status').textContent='Checking exact H.264/AAC encoder support…';$('details').textContent='';
+  const button=$('run');button.disabled=true;$('cancel').disabled=false;activeController=new AbortController();$('status').textContent='Checking exact H.264/AAC encoder support…';$('details').textContent='';
   try{
     await document.fonts.ready;
     const audioBuffer=await makeAudioBuffer();
     const blob=await renderCanvasToMp4({
       canvas,durationSeconds:3,audioBuffer,frameRate:30,
-      drawFrame,onProgress:({completed,total})=>{$('status').textContent='Encoding frame '+completed+' / '+total+'…'}
+      drawFrame,signal:activeController.signal,onProgress:({completed,total})=>{$('status').textContent='Encoding frame '+completed+' / '+total+'…'}
     });
     if(!blob.size)throw new Error('The engine returned an empty MP4 Blob.');
     if(resultUrl)URL.revokeObjectURL(resultUrl);
@@ -82,8 +82,9 @@ $('run').addEventListener('click',async()=>{
     $('details').textContent='MIME: '+blob.type+' · Size: '+blob.size+' bytes · Header: '+signature+' · Expected tracks: H.264 video + AAC audio · Duration: 3 seconds';
     $('status').textContent='MP4 generated and basic container signature checked. Playback/audio still require manual verification.';
   }catch(error){$('status').textContent='MP4 test blocked/failed: '+error.message}
-  finally{button.disabled=false}
+  finally{button.disabled=false;$('cancel').disabled=true;activeController=null}
 });
+$('cancel').addEventListener('click',()=>{if(activeController){activeController.abort();$('status').textContent='Cancellation requested…'}});
 window.addEventListener('beforeunload',()=>{if(resultUrl)URL.revokeObjectURL(resultUrl)});
 drawFrame(0);
 </script>
