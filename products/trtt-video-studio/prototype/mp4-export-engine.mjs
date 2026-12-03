@@ -17,7 +17,7 @@ export const DEFAULT_MP4_CONFIG = Object.freeze({
   frameRate: 30,
   videoBitrate: 5_000_000,
   audioBitrate: 192_000,
-  maxDurationSeconds: 120
+  maxDurationSeconds: 30
 });
 
 export function buildFrameSchedule(durationSeconds, frameRate = DEFAULT_MP4_CONFIG.frameRate) {
