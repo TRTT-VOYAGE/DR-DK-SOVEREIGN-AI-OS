@@ -3446,3 +3446,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction:** Earlier main-memory entries saying PR #245 was OPEN/unmerged and main was 6/100 are historical pre-merge snapshots. They remain unchanged for audit history and are superseded by this appended correction.
 - **Verification boundary:** DK-007 deterministic CI evidence remains as recorded in the PR. No production ingress, Cloudflare D1, runtime, executor, GitHub App, LLM or production deployment is claimed.
 - **Next milestone:** DK-008 — Callback Integrity Audit. Start only from the verified main state and preserve the feature-branch + PR + owner-review workflow.
+
+
+## 2026-12-03 — DK-008 Callback Integrity Audit started
+
+- **PR #249:** VERIFIED MERGED at 2026-12-03T10:01:39Z; merge commit `be041e31cc8dace9fd55a7b7835b25343b3c4bee`.
+- **Main read-back:** registry remains 7/100; active IDs 001–007. PR #249 memory correction and dashboard mirror are present on main.
+- **DK-008 scope:** audit the ingress terminal callback and private-runtime executor callback for authentication, event/task/attempt identity, stale-attempt rejection, duplicate/conflicting terminal outcomes, strict payload validation and fail-closed behavior.
+- **Feature branch:** `feature/dk-008-callback-integrity-audit-20261203`; dedicated isolated contract tests and CI workflow gate are being added. Trigger 008 remains planned until CI passes and the PR is reviewed/merged.
+- **Production boundary:** no deployed Worker, production D1, live secrets, public callback endpoint, executor, GitHub App operation or production service was contacted.
