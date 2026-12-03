@@ -61,8 +61,8 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  <div class="track"><h3>VIDEO TRACK B <span class="pill">picture-in-picture overlay · sequential lane</span></h3><div id="videoBTrack"></div><p class="muted">Video B overlays have independent timeline starts, size, position, opacity and animated start/end keyframes. Video A supports per-clip fade transitions and visual effect presets.</p></div>
  <div class="track"><h3>AUDIO TRACK <span class="pill">mixed with Video A source audio</span></h3><div id="audioTrack"></div></div>
  <div class="track"><h3>CAPTION TRACK <span class="pill">time-aligned text</span></h3><div id="captionTrack"></div></div>
- <div class="row"><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
- <p class="muted">WebM rendering runs locally in real time. Video B is composited as picture-in-picture; Video A source audio and imported Audio Track clips are mixed in-browser. Browser MediaRecorder/codec support is required. MP4 is not created.</p>
+ <div class="row"><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportMp4">Render &amp; export MP4</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+ <p class="muted">Rendering runs locally in real time. WebM is broadly supported where MediaRecorder provides a WebM codec. MP4 is offered only when this browser explicitly supports an MP4 MediaRecorder codec; unsupported browsers receive a clear block, never a renamed WebM file. Video B is composited as picture-in-picture and audio is mixed in-browser.</p>
 </section>
 </main>
 <script>
@@ -258,17 +258,17 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(48,y-total/2,width-96,total);
    ctx.fillStyle='#FFFFFF';lines.forEach((value,index)=>ctx.fillText(value,width/2,y-total/2+pad+lineHeight*(index+.5),width-128));
  }
- async function exportWebm(){
+ async function exportRecording(format){
    const clips=state.clips.filter(clip=>clip.track==='A');
    const overlays=state.clips.filter(clip=>clip.track==='B');
    if(!clips.length){setStatus('Add at least one clip to Video Track A before rendering.');return}
    if(typeof MediaRecorder==='undefined'||!HTMLCanvasElement.prototype.captureStream){setStatus('This browser does not support local WebM rendering.');return}
    if(typeof AudioContext==='undefined'&&!window.webkitAudioContext){setStatus('Web Audio is unavailable; audio mixing cannot run in this browser.');return}
-   const mimeType=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
-   if(!mimeType){setStatus('No supported WebM recording codec was found in this browser.');return}
+   const candidates=format==='mp4'?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.42E01E','video/mp4']:['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];\n   const mimeType=candidates.find(type=>MediaRecorder.isTypeSupported(type));
+   if(!mimeType){setStatus(format==='mp4'?'MP4 export is unavailable: this browser does not expose a supported MP4 recording codec. No file was created.':'No supported WebM recording codec was found in this browser.');return}
    const parsedCues=[];
    for(let i=0;i<state.cues.length;i++){const cue=state.cues[i],start=timeToMs(cue.start),end=timeToMs(cue.end);if(start===null||end===null||end<=start||!cue.text.trim()){setStatus('Caption '+(i+1)+': fix start/end times and text before rendering.');return}parsedCues.push({start,end,text:cue.text.trim()})}
-   const button=$('exportWebm');button.disabled=true;
+   const button=$(format==='mp4'?'exportMp4':'exportWebm');button.disabled=true;
    const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;
    const ctx=canvas.getContext('2d');if(!ctx){button.disabled=false;setStatus('Canvas rendering is unavailable.');return}
    const canvasStream=canvas.captureStream(30),chunks=[];let recorder=null,audioContext=null,audioDestination=null,elapsedMs=0;
@@ -343,12 +343,12 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      }
      recorder.stop();await stopped;
      const blob=new Blob(chunks,{type:mimeType});if(!blob.size)throw new Error('The browser produced an empty recording.');
-     const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='trtt-video-studio-mixed-render.webm';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
-     setStatus('WebM render complete ('+(blob.size/1048576).toFixed(1)+' MB). Video B overlay and mixed audio included where supplied.');
+     const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=format==='mp4'?'trtt-video-studio-mixed-render.mp4':'trtt-video-studio-mixed-render.webm';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+     setStatus(format.toUpperCase()+' render complete ('+(blob.size/1048576).toFixed(1)+' MB, '+mimeType+'). Video B overlay and mixed audio included where supplied.');
    }catch(error){if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch{}}setStatus('Render stopped: '+error.message)}
    finally{for(const item of loadedOverlays){item.media.pause();item.media.removeAttribute('src');item.media.load()}for(const item of preparedVideoA){item.media.pause();item.media.removeAttribute('src');item.media.load()}canvasStream.getTracks().forEach(track=>track.stop());if(audioDestination)audioDestination.stream.getTracks().forEach(track=>track.stop());if(audioContext)await audioContext.close();button.disabled=false}
  }
- $('exportWebm').addEventListener('click',exportWebm);
+ $('exportWebm').addEventListener('click',()=>exportRecording('webm'));\n $('exportMp4').addEventListener('click',()=>exportRecording('mp4'));
 
  $('mediaFiles').addEventListener('change',event=>{
    for(const file of Array.from(event.target.files||[])){
