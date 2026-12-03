@@ -20,7 +20,7 @@ _KEYWORDS = {
     "region", "use-policy", "allow", "deny", "require-approval",
     "check", "on-fail", "true", "false",
 }
-_IDENTIFIER = re.compile(r"[a-z][a-z0-9_-]*\\Z")
+_IDENTIFIER = re.compile(r"[a-z][a-z0-9_-]*\Z")
 
 
 @dataclass(frozen=True)
