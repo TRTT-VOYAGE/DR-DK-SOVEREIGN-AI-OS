@@ -40,7 +40,19 @@ export async function resolveVerifiedTenantPrincipal({ verifiedIdentity, tenantI
   if (!verifiedIdentity || verifiedIdentity.verified !== true) {
     throw deny('A verified identity from the configured authentication adapter is required.', 'UNAUTHENTICATED');
   }
-  const issuer = verifiedIdentity.issuer;\n  if (typeof issuer !== 'string' || issuer.length > 512) throw deny('Verified identity issuer is invalid.', 'INVALID_IDENTITY_ISSUER');\n  let issuerUrl;\n  try { issuerUrl = new URL(issuer); } catch { throw deny('Verified identity issuer must be an HTTPS URL.', 'INVALID_IDENTITY_ISSUER'); }\n  if (issuerUrl.protocol !== 'https:' || issuerUrl.username || issuerUrl.password) throw deny('Verified identity issuer must be an HTTPS URL.', 'INVALID_IDENTITY_ISSUER');
+  const issuer = verifiedIdentity.issuer;
+  if (typeof issuer !== 'string' || issuer.length > 512) {
+    throw deny('Verified identity issuer is invalid.', 'INVALID_IDENTITY_ISSUER');
+  }
+  let issuerUrl;
+  try {
+    issuerUrl = new URL(issuer);
+  } catch {
+    throw deny('Verified identity issuer must be an HTTPS URL.', 'INVALID_IDENTITY_ISSUER');
+  }
+  if (issuerUrl.protocol !== 'https:' || issuerUrl.username || issuerUrl.password) {
+    throw deny('Verified identity issuer must be an HTTPS URL.', 'INVALID_IDENTITY_ISSUER');
+  }
   const subject = requiredId(verifiedIdentity.subject, 'Identity subject');
   const tenant = requiredId(tenantId, 'Tenant id');
   if (!membershipRepository || typeof membershipRepository.getMembership !== 'function') {
