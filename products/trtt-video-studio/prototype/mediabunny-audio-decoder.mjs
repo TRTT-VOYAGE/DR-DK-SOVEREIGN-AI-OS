@@ -124,7 +124,12 @@ export async function decodeLocalAssetAudio({
         throw new Error('Mediabunny returned an invalid decoded audio chunk.');
       }
       decodedInputBytes += buffer.length * buffer.numberOfChannels * Float32Array.BYTES_PER_ELEMENT;
-      if (decodedInputBytes > maxDecodedBytes) throw new RangeError('Decoded audio chunks exceed the configured memory budget.');
+      // The offline destination buffer and decoded source chunks coexist until
+      // rendering completes, so budget their combined peak rather than each
+      // allocation independently.
+      if (!Number.isSafeInteger(decodedInputBytes) || decodedInputBytes + decodedBytes > maxDecodedBytes) {
+        throw new RangeError('Combined decoded audio buffers exceed the configured memory budget.');
+      }
       const destinationTime = Math.max(0, timestamp - mediaStart);
       const sourceOffset = Math.max(0, decodeStart - timestamp);
       const availableDuration = Math.min(buffer.duration - sourceOffset, timelineDuration - destinationTime);
