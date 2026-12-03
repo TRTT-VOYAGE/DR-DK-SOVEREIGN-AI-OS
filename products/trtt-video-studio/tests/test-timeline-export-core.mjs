@@ -63,8 +63,8 @@ test('plan rejects missing source assets, empty Video A and invalid frame rates'
 test('plan rejects timeline and frame-count limits before rendering', () => {
   assert.throws(() => buildTimelineExportPlan({ videoClips: baseVideo, assetDurations: durations, maxDurationSeconds: 3 }), /export limit/i);
   assert.throws(() => buildTimelineExportPlan({
-    videoClips: [{ assetId: 'a', inPoint: 0, outPoint: 4 }],
-    assetDurations: durations, frameRate: 60, maxDurationSeconds: 4000
+    videoClips: [{ assetId: 'long', inPoint: 0, outPoint: 2000 }],
+    assetDurations: { long: 2000 }, frameRate: 60, maxDurationSeconds: 4000
   }), /frame count/i);
 });
 
