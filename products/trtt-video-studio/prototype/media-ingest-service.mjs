@@ -166,7 +166,6 @@ function uploadSnapshot(row) {
     projectId: row.projectId,
     subject: row.subject,
     objectKey: row.objectKey,
-    providerUploadId: row.providerUploadId,
     fileName: row.fileName,
     contentType: row.contentType,
     expectedBytes: row.expectedBytes,
@@ -274,13 +273,14 @@ export function createMediaIngestService({
     if (row.status !== "initiated" || Date.parse(row.expiresAt) <= clock()) {
       throw new MediaIngestError("Upload is not active.", "UPLOAD_NOT_ACTIVE");
     }
-    if (!Array.isArray(partNumbers) || partNumbers.length < 1 || partNumbers.length > row.expectedParts) {
+    if (!Array.isArray(partNumbers) || partNumbers.length < 1 || partNumbers.length > MEDIA_INGEST_LIMITS.maxParts) {
       throw new TypeError("A bounded list of part numbers is required.");
     }
     const unique = new Set();
     for (const number of partNumbers) {
-      if (!Number.isSafeInteger(number) || number < 1 || number > row.expectedParts || unique.has(number)) {
-        throw new TypeError("Part numbers must be unique and within the expected range.");
+      if (unique.has(number)) throw new TypeError("Part numbers must be unique.");
+      if (!Number.isSafeInteger(number) || number < 1 || number > row.expectedParts) {
+        throw new TypeError("Part numbers must be within the expected range.");
       }
       unique.add(number);
     }
@@ -339,8 +339,8 @@ export function createMediaIngestService({
         size: row.expectedBytes, checksum: row.checksum, status: "active",
         createdAt: now(), deletedAt: null
       };
-      await repository.finalizeUpload({ tenantId: current.tenantId, uploadId: id, asset });
       await quota.commit({ tenantId: current.tenantId, reservationId: id, bytes: row.expectedBytes });
+      await repository.finalizeUpload({ tenantId: current.tenantId, uploadId: id, asset });
       return assetSnapshot(asset);
     } catch (error) {
       if (completed) {
