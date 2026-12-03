@@ -61,6 +61,11 @@ export function validateTimelineDocument(document) {
     if (clip.outPoint != null && finite(clip.outPoint, 'Audio source out') <= sourceIn) throw new RangeError('Audio source out must be after source in.');
     const gain = Number(clip.gain ?? 1);
     if (!Number.isFinite(gain) || gain < 0 || gain > 2) throw new RangeError('Audio gain must be between 0 and 2.');
+    const fadeIn = finite(clip.fadeIn ?? 0, 'Audio fade-in');
+    const fadeOut = finite(clip.fadeOut ?? 0, 'Audio fade-out');
+    if (clip.outPoint != null && fadeIn + fadeOut > Number(clip.outPoint) - sourceIn + 1e-9) {
+      throw new RangeError('Audio fades cannot overlap beyond the trimmed clip duration.');
+    }
   });
   document.cues.forEach((cue, index) => {
     register(cue, 'Caption ' + (index + 1));
