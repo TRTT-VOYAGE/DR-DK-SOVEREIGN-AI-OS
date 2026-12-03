@@ -123,6 +123,7 @@ export async function exportEditorTimelineToMp4({
       const decoded = await decodeLocalAssetAudio({
         file: requireLocalFile(asset),
         mediaDurationSeconds: videoDecoder?.duration,
+        mediaStartTimestamp: videoDecoder?.firstTimestamp ?? 0,
         audioContext,
         library,
         signal,
