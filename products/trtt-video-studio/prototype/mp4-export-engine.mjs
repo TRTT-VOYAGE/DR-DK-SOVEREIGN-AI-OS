@@ -104,10 +104,10 @@ export async function seekVideoToTime(video, seconds, { signal, timeoutMs = 10_0
   if (video.readyState < 1) {
     await waitForMediaEvent(video, 'loadedmetadata', { signal, timeoutMs });
   }
-  if (!Number.isFinite(video.duration) || seconds > video.duration) {
+  if (!Number.isFinite(video.duration) || seconds >= video.duration) {
     throw new RangeError('Requested source timestamp is outside the video duration.');
   }
-  if (Math.abs(video.currentTime - seconds) > 0.0005) {
+  if (Math.abs(video.currentTime - seconds) > 0.000001) {
     const seeked = waitForMediaEvent(video, 'seeked', { signal, timeoutMs });
     video.currentTime = seconds;
     await seeked;
