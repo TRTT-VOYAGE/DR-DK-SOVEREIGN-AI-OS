@@ -26,13 +26,15 @@ jobs:
       - name: Collect paginated owner repository metadata
         env:
           GH_TOKEN: ${{ github.token }}
+          AUDIT_TOKEN: ${{ secrets.TRTT_REPOSITORY_AUDIT_TOKEN }}
           OWNER: TRTT-VOYAGE
         run: |
           node <<'NODE'
           const fs = require('node:fs/promises');
           async function main() {
   const owner = process.env.OWNER;
-          const token = process.env.GH_TOKEN;
+          const token = process.env.AUDIT_TOKEN || process.env.GH_TOKEN;
+  const accessMode = process.env.AUDIT_TOKEN ? 'owner-audit-secret' : 'repository-scoped-GITHUB_TOKEN';
           const all = [];
           for (let page = 1; page <= 30; page++) {
             const url = `https://api.github.com/users/${owner}/repos?type=owner&sort=updated&per_page=100&page=${page}`;
@@ -75,7 +77,9 @@ jobs:
             generated_at: new Date().toISOString(),
             owner,
             source: 'GitHub REST API: users/{owner}/repos with pagination',
-            scope: 'Repositories visible to this workflow token; this does not prove complete private-repository coverage.',
+            scope: 'Repositories visible to the selected token only; fork=false is a metadata candidate, not proof of first-party authorship.',
+            access_mode: accessMode,
+            coverage_status: process.env.AUDIT_TOKEN ? 'TOKEN_SCOPE_REQUIRES_OWNER_REVIEW' : 'PARTIAL_REPOSITORY_TOKEN_ONLY',
             counts,
             repositories
           };
@@ -89,8 +93,10 @@ jobs:
             `- Public: ${counts.public} · Private visible to token: ${counts.private}`,
             `- Forks: ${counts.forks} · Non-forks (authorship still unverified): ${counts.non_forks}`,
             `- Archived: ${counts.archived}`,
+            `- Access mode: ${accessMode}`,
+            `- Coverage status: ${report.coverage_status}`,
             '',
-            '> **Coverage boundary:** GitHub Actions GITHUB_TOKEN is scoped to this repository. Private repositories outside that token scope may be omitted. This metadata inventory is not a source-code, licence, security, originality, or quality audit.',
+            ' > **Coverage boundary:** Set the repository Actions secret `TRTT_REPOSITORY_AUDIT_TOKEN` to a read-only token that can list every intended TRTT repository. Without it, this run uses the repository-scoped GITHUB_TOKEN and is partial. Even with it, confirm token coverage before calling the inventory complete. Fork metadata is not proof of first-party authorship. This is not a source-code, licence, security, originality, or quality audit.',
             '',
             'The full machine-readable inventory is attached as the workflow artifact.'
           ].join('\n');
