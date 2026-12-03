@@ -69,7 +69,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
 </main>
 <script type="module">
 import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mjs';
-import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes, interpolateOverlayTransform } from './timeline-export-core.mjs';
+import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes, interpolateOverlayTransform, parseCaptionTimestamp, serializeSrt } from './timeline-export-core.mjs';
 (() => {
  const $ = id => document.getElementById(id);
  const state = {assets:[],clips:[],audioClips:[],cues:[],activeClip:0,selectedClip:null,objectUrl:null,playing:false,sequence:false};
@@ -81,13 +81,7 @@ import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes,
  function dispatchTimelineCommand(command){const snapshot=applyTimelineCommand(timelineHistory,command);syncTimeline(snapshot);renderTimeline();return snapshot;}
  function undoTimeline(){const snapshot=timelineHistory.undo();if(snapshot){syncTimeline(snapshot);renderTimeline();setStatus('Timeline edit undone.');}}
  function redoTimeline(){const snapshot=timelineHistory.redo();if(snapshot){syncTimeline(snapshot);renderTimeline();setStatus('Timeline edit restored.');}}
- const timeToMs = value => {
-   const parts=String(value).trim().replace(',', '.').split(':');
-   if(parts.length!==3||parts.some(p=>!/^\d+(\.\d+)?$/.test(p)))return null;
-   const [h,m,s]=parts.map(Number);if(m>=60||s>=60||h<0||m<0||s<0)return null;
-   return Math.round((h*3600+m*60+s)*1000);
- };
- const msToSrt=ms=>{const n=Math.max(0,Math.round(ms)),h=Math.floor(n/3600000),m=Math.floor(n%3600000/60000),s=Math.floor(n%60000/1000),z=n%1000;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(z).padStart(3,'0')};
+ const timeToMs=parseCaptionTimestamp;
  const seconds=value=>{const n=Number(value);return Number.isFinite(n)&&n>=0?n:0};
  const safeName=name=>String(name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function overlayKeyframes(clip){return normalizeOverlayKeyframes(clip)}
@@ -442,10 +436,13 @@ import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes,
  $('addCaption').addEventListener('click',()=>dispatchTimelineCommand({type:'caption.add',payload:{cue:{id:newTimelineId('caption'),start:'00:00:00.000',end:'00:00:02.000',text:''}}}));
  $('clearTimeline').addEventListener('click',()=>{dispatchTimelineCommand({type:'timeline.clear'});state.selectedClip=null;renderTimeline();setStatus('Timeline cleared.')});
  $('exportSrt').addEventListener('click',()=>{
-   if(!state.cues.length){setStatus('Add at least one caption first.');return}
-   const lines=[];
-   for(let i=0;i<state.cues.length;i++){const c=state.cues[i],start=timeToMs(c.start),end=timeToMs(c.end);if(start===null||end===null||end<=start||!c.text.trim()){setStatus('Caption '+(i+1)+': check times and enter text.');return}lines.push(String(i+1),msToSrt(start)+' --> '+msToSrt(end),c.text.trim(),'')}
-   const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-subtitles.srt';a.click();URL.revokeObjectURL(url);setStatus('SRT exported.');
+   try{
+     const content=serializeSrt(state.cues);
+     const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');
+     anchor.href=url;anchor.download='trtt-video-studio-subtitles.srt';anchor.click();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);
+     setStatus('SRT exported.');
+   }catch(error){setStatus('SRT export blocked: '+error.message)}
  });
  $('saveProject').addEventListener('click',()=>{
    const project={format:'trtt-video-studio-project',version:3,language:$('language').value,font:$('font').value,clips:state.clips.map(({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,effects,fadeIn,fadeOut,keyframes})=>({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,effects:Array.isArray(effects)?effects:undefined,fadeIn,fadeOut,keyframes:Array.isArray(keyframes)?keyframes:undefined})),audioClips:state.audioClips.map(({id,assetId,name,timelineStart,inPoint,outPoint,gain,fadeIn,fadeOut})=>({id,assetId,name,timelineStart,inPoint,outPoint,gain,fadeIn:fadeIn??0,fadeOut:fadeOut??0})),captions:state.cues};
