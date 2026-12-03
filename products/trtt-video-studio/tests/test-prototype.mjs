@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const html = await readFile(new URL('../prototype/index.html', import.meta.url), 'utf8');
+const timelineCore = await readFile(new URL('../prototype/timeline-export-core.mjs', import.meta.url), 'utf8');
 
 test('prototype imports local video assets without uploading them', () => {
   assert.match(html, /accept="video\/\*,audio\/\*,image\/\*"/);
@@ -120,7 +121,7 @@ test('prototype module script parses without syntax errors', () => {
   const match = html.match(/<script(?: type="module")?>([\s\S]*?)<\/script>/);
   assert.ok(match, 'prototype script element exists');
   assert.match(match[0], /timeline-state\.mjs/);
-  const source = match[1].replace(/^\s*import \{[^}]+\} from ['"][^'"]+['"];\s*/, '');
+  const source = match[1].replace(/^\s*import \{[^}]+\} from ['"][^'"]+['"];\s*/gm, '');
   assert.doesNotThrow(() => new Function(source));
 });
 
@@ -146,10 +147,14 @@ test('Video A exposes ordered non-destructive effect stacks in preview and proje
   assert.match(html, /normalizeVideoEffects\(\['none','mono','warm','cool','vivid','soft'\]/);
 });
 
-test('Video A supports fade transitions and selectable visual effect presets', () => {
-  for (const fragment of ['Fade in (sec)', 'Fade out (sec)', "grayscale(1)", "sepia(.35)", "hue-rotate(12deg)"]) {
-    assert.ok(html.includes(fragment), 'missing fade/effect behavior: '+fragment);
+test('Video A uses shared visual effect filters and keeps per-clip fades editable', () => {
+  for (const fragment of ['Fade in (sec)', 'Fade out (sec)']) {
+    assert.ok(html.includes(fragment), 'missing fade behavior: '+fragment);
   }
+  for (const fragment of ["grayscale(1)", "sepia(.35)", "hue-rotate(12deg)", "saturate(1.35)", "contrast(.92)"]) {
+    assert.ok(timelineCore.includes(fragment), 'missing shared effect filter: '+fragment);
+  }
+  assert.match(html, /getVideoEffectFilter\(clip\?\.effects\?\?clip\?\.effect\)/);
   assert.match(html, /fadeIn/);
   assert.match(html, /fadeOut/);
   assert.match(html, /type:'clip\.update',payload:\{id:clip\.id,patch:\{\[key\]:nextValue\}\}/);
@@ -176,15 +181,16 @@ test('project version 3 persists bounded overlay keyframes and remains backward 
 });
 
 test('legacy Video B start/end transforms remain the fallback when no keyframes exist', () => {
-  assert.match(html, /const fallback=\[/);
-  assert.match(html, /x:clip\.endX\?\?clip\.x\?\?72/);
-  assert.match(html, /opacity:clip\.endOpacity\?\?clip\.opacity\?\?1/);
+  assert.match(timelineCore, /clip\.endX \?\? clip\.x \?\? 72/);
+  assert.match(timelineCore, /clip\.endOpacity \?\? clip\.opacity \?\? 1/);
+  assert.match(html, /normalizeOverlayKeyframes/);
 });
 
-test('Video B keyframe segments expose four easing modes and apply easing before interpolation', () => {
-  for (const fragment of ["'linear','ease-in','ease-out','ease-in-out'", 'Segment easing', "a.easing==='ease-in'", "a.easing==='ease-out'", "a.easing==='ease-in-out'", "Math.pow(-2*raw+2,2)/2"]) {
-    assert.ok(html.includes(fragment), 'missing easing behavior: '+fragment);
+test('Video B keyframe editor exposes four easing modes backed by shared deterministic interpolation', () => {
+  for (const fragment of ["'linear','ease-in','ease-out','ease-in-out'", "previous.easing === 'ease-in'", "previous.easing === 'ease-out'", "previous.easing === 'ease-in-out'", "Math.pow(-2 * raw + 2, 2) / 2"]) {
+    assert.ok(timelineCore.includes(fragment), 'missing shared easing behavior: '+fragment);
   }
+  assert.match(html, /Segment easing/);
   assert.match(html, /Keyframe '\+\(index\+1\)\+' segment easing/);
 });
 
@@ -302,7 +308,7 @@ test('T03 clip inspector edits the selected clip and exposes track-specific cont
   assert.match(html, /id="clipInspector"/);
   assert.match(html, /state\.selectedClip/);
   assert.match(html, /function renderClipInspector\(\)/);
-  assert.match(html, /Visual effect/);
+  assert.match(html, /Non-destructive effect stack/);
   assert.match(html, /renderOverlayKeyframes\(clip,keyframes\)/);
   assert.match(html, /selectClip\.addEventListener\('click'/);
 });
