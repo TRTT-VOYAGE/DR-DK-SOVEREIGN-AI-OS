@@ -96,7 +96,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  function renderTimeline(){
    $('videoTrack').replaceChildren();$('videoBTrack').replaceChildren();
    for(const trackName of ['A','B']){
-     const container=trackName==='A'?$ ('videoTrack'):$('videoBTrack');
+     const container=trackName==='A'?$('videoTrack'):$('videoBTrack');
      const trackClips=state.clips.filter(clip=>clip.track===trackName);
      if(!trackClips.length)container.textContent='Add video clips from the media bin above.';
      trackClips.forEach((clip,trackIndex)=>{
@@ -253,6 +253,8 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
        if(clip.inPoint>=buffer.duration||end<=clip.inPoint)throw new Error('Invalid source trim for audio "'+clip.name+'".');
        preparedAudio.push({clip,buffer,duration:end-clip.inPoint,end});
      }
+     const totalVideoDuration=preparedVideoA.reduce((sum,item)=>sum+item.duration,0);
+     for(const item of preparedAudio){if(item.clip.timelineStart+item.duration>totalVideoDuration+.05)throw new Error('Audio clip "'+item.clip.name+'" extends beyond the Video A sequence. Shorten it or add video duration.');}
      const stream=new MediaStream([...canvasStream.getVideoTracks(),...audioDestination.stream.getAudioTracks()]);
      recorder=new MediaRecorder(stream,{mimeType});
      recorder.addEventListener('dataavailable',event=>{if(event.data&&event.data.size)chunks.push(event.data)});
@@ -264,7 +266,6 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      for(let index=0;index<clips.length;index++){
        const clip=clips[index],loaded=preparedVideoA[index],media=loaded.media,start=loaded.start,end=loaded.end;
        const sourceNode=audioContext.createMediaElementSource(media),sourceGain=audioContext.createGain();sourceGain.gain.value=1;sourceNode.connect(sourceGain);sourceGain.connect(audioDestination);
-       media.currentTime=start;if(media.readyState<2)await waitForMedia(media,'seeked');
        let activeOverlay=-1,overlayMedia=null;
        const syncOverlay=async(globalMs)=>{
          const target=loadedOverlays.findIndex(item=>globalMs>=item.timelineStart*1000&&globalMs<(item.timelineStart+item.duration)*1000);
@@ -298,7 +299,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    for(const file of Array.from(event.target.files||[])){
      const kind=file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':file.type.startsWith('image/')?'image':'';
      if(!kind)continue;
-     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,file,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of state.clips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}
+     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,file,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of state.clips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}for(const clip of state.audioClips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}
    }
    renderAssets();setStatus('Media imported locally. No upload occurred.');event.target.value='';
  });
