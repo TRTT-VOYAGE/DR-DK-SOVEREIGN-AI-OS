@@ -12,9 +12,9 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 ## Current registry
 Machine-readable source: `config/dk-100-trigger-registry.json`.
 - Registered: **100**
-- Implemented: **4** (DK-001 through DK-004)
-- Active: **001–004**
-- Planned and fail-closed: **005–100**
+- Implemented: **3** (DK-001, DK-002 and DK-003)
+- Active: **001–003**
+- Planned and fail-closed: **004–100**
 
 Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
 
@@ -29,11 +29,11 @@ A trigger remains planned until its code, security boundary, tests and operation
 ## DK-003 — D1 Readiness Probe
 A dedicated deterministic probe queries only SQLite schema metadata through a D1-compatible binding and verifies the six canonical DR-DK tables. Missing bindings, malformed results, query errors or missing tables fail closed. The receipt contains table names only and explicitly records `production_d1_contacted: false`. GitHub Actions runs the healthy/degraded contract tests and uploads a receipt. This is not a live Cloudflare D1 check.
 
-## DK-004 — Private Runtime Health Probe
-A deterministic in-process contract probe exercises the private runtime /healthz handler using isolated fake service bindings. It verifies healthy readiness and fail-closed readiness when ingress binding or callback secret is missing, or when the Agent Executor is unavailable or throws. It preserves the distinction between liveness (alive) and readiness (ready / not_ready). The receipt records production_runtime_contacted=false. This does not contact a deployed Cloudflare Worker or prove production availability.
+## DK-004 — Private Runtime Health Probe (in progress)
+A deterministic in-process contract probe exercises the private runtime /healthz handler using isolated fake service bindings. It verifies healthy readiness and fail-closed readiness when ingress binding or callback secret is missing, or when the Agent Executor is unavailable or throws. It preserves the distinction between liveness (alive) and readiness (ready / not_ready). The receipt records production_runtime_contacted=false. CI syntax/test repair and verification are pending; DK-004 remains planned until all acceptance evidence passes. This does not contact a deployed Cloudflare Worker or prove production availability.
 
 ## Next critical milestone
-Implement DK-005 — Agent Executor Health Probe, then DK-006 — End-to-End Readiness Gate. Production probes and deployments remain separate, explicitly authorized operations.
+Complete DK-004 verification, then implement DK-005 — Agent Executor Health Probe and DK-006 — End-to-End Readiness Gate.
 
 ## Deployment boundary
 This change does not deploy Cloudflare Workers, alter D1, access production secrets or write to another repository. Production deployment is a separate operation.

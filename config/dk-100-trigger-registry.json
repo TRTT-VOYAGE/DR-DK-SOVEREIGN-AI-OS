@@ -3,12 +3,11 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 4,
+  "implemented_trigger_count": 3,
   "active_trigger_ids": [
     1,
     2,
-    3,
-    4
+    3
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -69,7 +68,7 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Private Runtime Health Probe",
-      "status": "implemented",
+      "status": "planned",
       "execution_mode": "deterministic_ci",
       "owner_approval_required": false,
       "acceptance": [
