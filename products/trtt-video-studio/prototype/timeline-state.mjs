@@ -48,6 +48,20 @@ export function validateTimelineDocument(document) {
   document.clips.forEach((clip, index) => {
     register(clip, 'Video clip ' + (index + 1));
     if (typeof clip.assetId !== 'string' || !clip.assetId) throw new TypeError('Video clip ' + (index + 1) + ' requires an asset id.');
+    if (clip.effects != null) {
+      if (!Array.isArray(clip.effects)) throw new TypeError('Video clip effects must be an array.');
+      if (clip.effects.length > 8) throw new RangeError('A video clip may contain at most 8 effects.');
+      const allowedEffects = new Set(['mono', 'warm', 'cool', 'vivid', 'soft']);
+      const seenEffects = new Set();
+      for (const effect of clip.effects) {
+        if (!allowedEffects.has(effect)) throw new RangeError('Video clip contains an unsupported effect.');
+        if (seenEffects.has(effect)) throw new RangeError('Video clip effects cannot contain duplicates.');
+        seenEffects.add(effect);
+      }
+    }
+    if (clip.effect != null && !['none', 'mono', 'warm', 'cool', 'vivid', 'soft'].includes(clip.effect)) {
+      throw new RangeError('Video clip contains an unsupported legacy effect.');
+    }
     if (clip.track !== 'A' && clip.track !== 'B') throw new RangeError('Video clip track must be A or B.');
     const sourceIn = finite(clip.inPoint ?? 0, 'Video clip source in');
     if (clip.outPoint != null && finite(clip.outPoint, 'Video clip source out') <= sourceIn) throw new RangeError('Video clip source out must be after source in.');
