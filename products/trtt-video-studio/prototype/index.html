@@ -113,7 +113,10 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      row.append(remove);container.append(row);
    });
    const add=document.createElement('button');add.textContent='+ Add keyframe';add.addEventListener('click',()=>{
-     const at=frames.length?Math.min(.95,Math.max(.05,frames[frames.length-1].at+.2)):.5,transform=overlayTransformAt({...clip,keyframes:frames},at);
+     let at=.5,largestGap=0;
+     for(let i=1;i<frames.length;i++){const gap=frames[i].at-frames[i-1].at;if(gap>largestGap){largestGap=gap;at=(frames[i].at+frames[i-1].at)/2;}}
+     if(largestGap<.02){setStatus('Keyframes are already densely spaced; move or remove one before adding another.');return;}
+     const transform=overlayTransformAt({...clip,keyframes:frames},at);
      frames.push({at,...transform});clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container);
    });container.append(add);
  }
