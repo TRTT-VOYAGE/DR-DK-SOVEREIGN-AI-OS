@@ -92,6 +92,7 @@ export async function decodeLocalAssetAudio({
       ? mediaDurationSeconds : audioEnd;
     if (!Number.isFinite(timelineDuration) || timelineDuration <= 0) throw new Error('Media duration metadata is invalid.');
     const mediaEnd = Math.min(timelineDuration, audioEnd);
+    if (mediaEnd <= firstTimestamp) throw new Error('The primary audio track has no samples inside the media timeline.');
     const frameCount = Math.max(1, Math.ceil(timelineDuration * audioContext.sampleRate));
     const decodedBytes = frameCount * outputChannels * Float32Array.BYTES_PER_ELEMENT;
     if (!Number.isSafeInteger(frameCount) || decodedBytes > maxDecodedBytes) {
