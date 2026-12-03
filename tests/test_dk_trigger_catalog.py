@@ -16,7 +16,8 @@ class TriggerCatalogTests(unittest.TestCase):
             with self.subTest(trigger=key):
                 self.assertEqual(key, trigger_id(spec["trigger_number"]))
                 self.assertEqual(spec["task_name"], key.split("-", 3)[-1])
-                self.assertTrue(spec["input"]); self.assertTrue(spec["output"])
+                self.assertTrue(spec["input"])
+                self.assertTrue(spec["output"])
                 self.assertEqual(spec["permission"], "contents:read")
                 self.assertTrue(spec["test"])
                 self.assertEqual(spec["execution_mode"], "read-only-contract")
@@ -24,7 +25,7 @@ class TriggerCatalogTests(unittest.TestCase):
     def test_workflow_exposes_exact_canonical_trigger_ids(self):
         workflow = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "dk-100-trigger-control-panel.yml"
         content = workflow.read_text(encoding="utf-8")
-        options = re.findall(r"^\\s+- (DK-TRIGGER-\\d{3}-[A-Z0-9-]+)$", content, re.MULTILINE)
+        options = re.findall(r"^\s+- (DK-TRIGGER-\d{3}-[A-Z0-9-]+)$", content, re.MULTILINE)
         self.assertEqual(options, list(TASKS))
 
     def test_all_100_routes_generate_auditable_not_executed_receipts(self):
@@ -45,7 +46,8 @@ class TriggerCatalogTests(unittest.TestCase):
             ("DK-TRIGGER-001-MASTER-WAKE", "owner/repo", "owner", ""),
         ]:
             with self.subTest(args=args):
-                with self.assertRaises(ValueError): build_receipt(*args)
+                with self.assertRaises(ValueError):
+                    build_receipt(*args)
 
 if __name__ == "__main__":
     unittest.main()
