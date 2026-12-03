@@ -3671,3 +3671,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - CI evidence applies to code/test head `9ec1755...`. Later memory/dashboard/PR metadata commits do not change the Video Studio code or test source; do not imply those later documentation-only commits were separately tested.
 - Browser manual QA, real media WebM export, synchronization, mobile/device compatibility and Bangla font visual QA remain NOT TESTED.
 - PR #253 remains OPEN and unmerged. No merge or deployment performed.
+
+
+## 2026-12-03 — TRTT Video Studio keyframe easing increment
+
+- Continued the active Video Studio SaaS project on existing feature branch feature/trtt-video-studio-foundation-20261203 and PR #253; no new repository or product pivot.
+- Added per-keyframe segment easing choices: linear, ease-in, ease-out and ease-in-out. Easing controls the interpolation from the selected keyframe toward the next keyframe; new keyframes default to linear.
+- Project JSON v3 keyframe loading now preserves recognized easing values and normalizes missing/unknown values to linear. Existing v1/v2 compatibility remains unchanged.
+- Added regression tests for easing UI, interpolation functions, recognized easing values and import fallback.
+- Code commit: 4eb3263278ab4415ec116d52742231e2cb4abd29; test commit: 597187c2bc61cbe57ceefaefe92884110a1f38b5.
+- Documentation updates are being added to README, PRD, architecture, this append-only memory and TRTT MAGIC dashboard. Workflow evidence for this increment is pending; no PASS claim until a run is retrieved.
+- Real-browser interaction, motion visual quality, actual WebM download/playback, mobile/device compatibility, audio synchronization and Bangla font visual QA remain NOT TESTED.
+- PR #253 remains owner-review-only. No merge, main write, production deployment, paid provider provisioning or cloud media upload.
