@@ -202,6 +202,8 @@ export function createVideoStudioApiServer({
     if (typeof origin === 'string' && origins.has(origin)) {
       cors['access-control-allow-origin'] = origin;
       cors.vary = 'Origin';
+      res.setHeader('access-control-allow-origin', origin);
+      res.setHeader('vary', 'Origin');
     }
     if (req.method === 'OPTIONS') {
       if (typeof origin !== 'string' || !origins.has(origin)) return json(res, 403, { error: { code: 'ORIGIN_FORBIDDEN', message: 'Origin is not allowed.' }, requestId: rid });
