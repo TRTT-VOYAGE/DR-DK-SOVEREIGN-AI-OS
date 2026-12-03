@@ -44,7 +44,7 @@ class FakeOfflineAudioContext {
 
 const file = { size: 128, slice() { return this; } };
 
-function createLibrary({ audioTrack = true, chunks = [{ timestamp: 0.5, buffer: new FakeAudioBuffer(1, 4, 4) }] } = {}) {
+function createLibrary({ audioTrack = true, firstTimestamp = 0.5, duration = 1.5, chunks = [{ timestamp: 0.5, buffer: new FakeAudioBuffer(1, 4, 4) }] } = {}) {
   const state = { disposed: false, inputOptions: null, requestedRange: null };
   class BlobSource { constructor(value) { this.file = value; } }
   class Input {
@@ -53,8 +53,8 @@ function createLibrary({ audioTrack = true, chunks = [{ timestamp: 0.5, buffer: 
     async getPrimaryAudioTrack() {
       if (!audioTrack) return null;
       return {
-        async computeDuration() { return 1.5; },
-        async getFirstTimestamp() { return 0.5; },
+        async computeDuration() { return duration; },
+        async getFirstTimestamp() { return firstTimestamp; },
         async getCodecParameterString() { return 'mp4a.40.2'; }
       };
     }
@@ -133,6 +133,40 @@ test('video audio is rebased to the video first presentation timestamp', async (
     assert.equal(result.audioBuffer.length, 4);
     assert.deepEqual(state.requestedRange, [0.5, 1.5]);
     assert.deepEqual(FakeOfflineAudioContext.instances[0].sources[0].startArgs, [0, 0, 1]);
+  });
+});
+
+test('video audio beginning after the video origin preserves its initial silence', async () => {
+  await withOfflineContext(async () => {
+    const { api, state } = createLibrary({
+      firstTimestamp: 0.75,
+      duration: 1.5,
+      chunks: [{ timestamp: 0.75, buffer: new FakeAudioBuffer(1, 2, 4) }]
+    });
+    const result = await decodeLocalAssetAudio({
+      file, mediaDurationSeconds: 1, mediaStartTimestamp: 0.5,
+      audioContext: new FakeAudioContext(4), library: api
+    });
+    assert.equal(result.audioBuffer.length, 4);
+    assert.deepEqual(state.requestedRange, [0.75, 1.5]);
+    assert.deepEqual(FakeOfflineAudioContext.instances[0].sources[0].startArgs, [0.25, 0, 0.5]);
+  });
+});
+
+test('video audio beginning before the video origin is trimmed to the video timeline', async () => {
+  await withOfflineContext(async () => {
+    const { api, state } = createLibrary({
+      firstTimestamp: 0.25,
+      duration: 1.5,
+      chunks: [{ timestamp: 0.25, buffer: new FakeAudioBuffer(1, 4, 4) }]
+    });
+    const result = await decodeLocalAssetAudio({
+      file, mediaDurationSeconds: 1, mediaStartTimestamp: 0.5,
+      audioContext: new FakeAudioContext(4), library: api
+    });
+    assert.equal(result.audioBuffer.length, 4);
+    assert.deepEqual(state.requestedRange, [0.5, 1.5]);
+    assert.deepEqual(FakeOfflineAudioContext.instances[0].sources[0].startArgs, [0, 0.25, 0.75]);
   });
 });
 
