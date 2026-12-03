@@ -153,3 +153,8 @@ The browser editor now routes clip creation, removal, reorder, source trim edits
 **T04 evidence boundary:** a focused Node test suite was added for state validation, cross-lane ID uniqueness, clip/audio/caption commands, trim/offset/gain updates, reorder, atomic failure, undo/redo, bounded history, replacement and snapshot isolation. These tests have not yet been executed in this environment, and browser interaction, real media-boundary validation, responsive/touch QA, and property-based/fuzz testing remain NOT TESTED. The timeline export planner remains a separate rendering projection; integration of the full edit model with real-media duration metadata and a complete multi-track overlap graph is still TODO.
 
 **Status: IN PROGRESS — NOT PASS.** This increment establishes the first transactional edit-state foundation; it does not complete the entire professional timeline, cloud persistence, collaboration, or production SaaS architecture.
+
+
+### Owner target clarification — production-grade SaaS by T19
+
+The acceptance target is **a complete production-grade SaaS by the end of T19**, not merely a local editor prototype. T14–T18 build the identity, tenant-scoped persistence, private storage/render-job infrastructure, billing, and security/tenancy foundations. **T19 (Observability & Reliability) is the integrated SaaS readiness gate**: structured logs, metrics, traces, actionable alerts, SLO/error-budget definitions, operational dashboards, backup/restore evidence, recovery and fault drills, capacity/performance evidence, and incident runbooks must work with the real application. T20 remains the final owner-approved production launch/release gate; it must not be used to defer missing core SaaS capabilities from T19.
