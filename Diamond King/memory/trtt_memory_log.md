@@ -3726,3 +3726,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Product Factory PR test run for this exact head: NOT FOUND in the returned PR workflow runs; combined commit status returned no statuses. Product Factory CI for this increment is therefore NOT VERIFIED. Push execution-worker run 47103740576: FAILURE; its cause is NOT VERIFIED and it is separate from product tests.
 - Browser MP4 codec availability, actual MP4 generation/playback, H.264/AAC compatibility, mobile behavior and real-media QA remain NOT TESTED.
 - PR #253 remains OPEN and unmerged. No merge or deployment; owner retains approval.
+
+
+## 2026-12-03 — Video Studio MP4 handler syntax regression repair
+
+- Latest PR Product Factory CI run 47103856247 failed only in Video Studio subtest 13: inline JavaScript syntax parsing; the other 22 Video Studio subtests passed (22 PASS, 1 FAIL). The full Python suite passed 103 tests with 1 skipped, governance schema validation passed, and Issue Radar tests passed 5/5.
+- Root cause confirmed from workflow logs and branch read-back: a literal backslash-n sequence had been inserted between the WebM and MP4 click-handler registrations, producing JavaScript SyntaxError "Invalid or unexpected token". This was a source syntax defect, not an MP4 codec/runtime result.
+- Fixed the handler separator to a real newline, aligned the prototype header and README wording with the constrained native MP4 capability gate, and updated the regression assertion to state that universal MP4 export is not provided.
+- Changed files: products/trtt-video-studio/prototype/index.html; products/trtt-video-studio/tests/test-prototype.mjs; products/trtt-video-studio/README.md.
+- Fix commits: 3e5ce9a8898171bf254d0fd788b192eded639cb7; fc180f4862fab59b76d3d892ec3d55f7a2b46dda; b26845a4e724e630c2ec93f994c70ae59f01ca46.
+- Post-fix Product Factory CI, final branch-head read-back and real-browser/real-media export QA are pending. Do not mark the fix PASS until a fresh CI run confirms it.
+- PR #253 remains OPEN and unmerged. No deployment, paid provider, external encoder or secret provisioning performed; owner retains merge authority.
