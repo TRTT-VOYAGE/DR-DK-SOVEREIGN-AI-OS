@@ -187,3 +187,41 @@ This is a constrained browser-native capability, not a universal MP4 encoder. Br
 - Fix commits: 3e5ce9a8898171bf254d0fd788b192eded639cb7; fc180f4862fab59b76d3d892ec3d55f7a2b46dda; b26845a4e724e630c2ec93f994c70ae59f01ca46.
 - Post-fix Product Factory CI, final branch-head read-back and real-browser/real-media export QA are pending. Do not mark the fix PASS until a fresh CI run confirms it.
 - PR #253 remains OPEN and unmerged. No deployment, paid provider, external encoder or secret provisioning performed; owner retains merge authority.
+
+
+## 2026-12-03 — MP4 export architecture decision record (investigation stage)
+
+**Decision status: preferred browser-side candidate selected for a controlled engineering spike; not implemented or validated yet.**
+
+### Why the current path is insufficient
+The existing prototype sends both WebM and its constrained MP4 option through one real-time `MediaRecorder` canvas/audio stream. `MediaRecorder.isTypeSupported()` is only a capability declaration; it does not prove that a complete export is valid, playable, correctly synchronized, or compatible with target phones. The current MP4 path remains experimental and its actual output is **NOT TESTED**.
+
+### Candidate browser pipeline
+- Use **Mediabunny** as the MP4 container/muxing and media-source layer, subject to dependency, license, bundle-size and browser validation.
+- Feed the composed editor canvas to a `CanvasSource` configured for AVC/H.264, with explicit frame timestamps and durations. Do not rely on a live `captureStream()` recording clock for the MP4 path.
+- Build one timeline-aligned mixed audio buffer from source-video audio and external audio clips using an offline audio mix. Feed that buffer to an `AudioBufferSource` configured for AAC.
+- Create an `Output` using `Mp4OutputFormat`; finalize it before exposing a download. Verify actual output bytes and MIME/container metadata rather than trusting the filename.
+- Run a preflight using WebCodecs/Mediabunny encoder capability checks for the exact dimensions, frame rate, AVC profile and AAC configuration. If either required encoder is unavailable, fail closed with a clear message; do not silently substitute WebM or a different audio codec.
+
+### Required fallback
+WebCodecs is not a universal browser baseline, and AAC encoding availability has known platform gaps. A production-ready path therefore needs an isolated, resource-limited FFmpeg render worker behind a job API for unsupported devices and longer/heavier projects. That worker is an architectural target only: no worker, cloud account, paid service, upload endpoint, secret or deployment is provisioned.
+
+### Frame/audio correctness requirements
+- Establish an integer frame timebase and explicit frame count from the project duration.
+- Render frame N at timestamp N / FPS; await source seek/decode readiness before adding the frame. Never let a throttled animation loop define export timestamps.
+- Build audio on the same project time origin, preserve source trims and timeline offsets, mix gain deterministically, and pad/trim to the declared export duration.
+- Close every VideoFrame/AudioData and release temporary media resources on success, cancellation and error.
+- Report progress, cancellation and encoder errors. Bound memory; prefer streaming/file-backed output over holding large exports entirely in RAM where supported.
+
+### Acceptance gates before calling MP4 implemented
+1. Unit tests for frame timestamps, clip boundaries, audio offsets/trims/gain, duration reconciliation and cancellation.
+2. Browser capability tests for AVC and AAC using the exact requested configurations.
+3. Export real video and audio fixtures; inspect MP4 container, track codecs, dimensions, frame rate, duration and audio sample rate/channels with an independent media probe.
+4. Open and play the produced file in browser and representative Android/iOS players; verify audible audio and A/V sync at beginning, middle and end.
+5. Test Bengali text with conjuncts, kar/phalā, reph, ya-phala, punctuation and line wrapping in both preview and exported frames.
+6. Record device/browser/version, codec configurations, file hashes, probe output and observed defects. Until then, real-media and real-device QA stays **NOT TESTED**.
+
+### Evidence basis and constraints
+Mediabunny's current documentation demonstrates MP4 output using `Mp4OutputFormat`, `CanvasSource`, and `AudioBufferSource`, and exposes encoder capability checks. MDN documents that WebCodecs encodes chunks but does not mux them into MP4, and that codec support varies by browser/device; AAC encoding has notable compatibility gaps. This supports a candidate architecture, not proof of working TRTT export. Review H.264 licensing implications and Mediabunny's MPL-2.0 obligations before shipping.
+
+**Current decision:** implement this as a separate MP4 engine adapter and test harness; keep the existing WebM renderer intact. Do not merge the two paths into one opaque recorder function.
