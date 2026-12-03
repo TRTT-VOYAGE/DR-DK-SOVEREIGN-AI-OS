@@ -102,7 +102,7 @@ import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes,
      fields.forEach(([label,key,min,max,step])=>{
        const wrap=document.createElement('div'),caption=document.createElement('label'),input=document.createElement('input');
        caption.textContent=label;input.type='number';input.min=String(min);input.max=String(max);input.step=String(step);input.value=key==='at'?Math.round(frame.at*100):frame[key];input.setAttribute('aria-label','Keyframe '+(index+1)+' '+label);
-       input.addEventListener('change',()=>{const value=Math.max(min,Math.min(max,Number(input.value)||0));const next=frames.map(item=>({...item}));if(key==='at')next[index].at=value/100;else next[index][key]=value;next.sort((a,b)=>a.at-b.at);dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}});});
+       input.addEventListener('change',()=>{const value=Math.max(min,Math.min(max,Number(input.value)||0));const next=frames.map(item=>({...item}));if(key==='at'){const at=value/100;if(next.some((item,frameIndex)=>frameIndex!==index&&Math.abs(item.at-at)<1e-9)){input.value=String(Math.round(frame.at*100));setStatus('Each keyframe needs a unique position.');return}next[index].at=at}else next[index][key]=value;next.sort((a,b)=>a.at-b.at);dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}});});
        wrap.append(caption,input);row.append(wrap);
      });
      const easingWrap=document.createElement('div'),easingLabel=document.createElement('label'),easing=document.createElement('select');easingLabel.textContent='Segment easing';easing.setAttribute('aria-label','Keyframe '+(index+1)+' segment easing');[['linear','Linear'],['ease-in','Ease in'],['ease-out','Ease out'],['ease-in-out','Ease in-out']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;easing.append(option)});easing.value=frame.easing||'linear';easing.addEventListener('change',()=>{const next=frames.map(item=>({...item}));next[index].easing=easing.value;dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}})});easingWrap.append(easingLabel,easing);row.append(easingWrap);
@@ -110,7 +110,8 @@ import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes,
      remove.addEventListener('click',()=>{const next=frames.filter((_,frameIndex)=>frameIndex!==index);dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}})});
      row.append(remove);container.append(row);
    });
-   const add=document.createElement('button');add.textContent='+ Add keyframe';add.addEventListener('click',()=>{
+   const add=document.createElement('button');add.textContent='+ Add keyframe';add.disabled=frames.length>=100;add.addEventListener('click',()=>{
+     if(frames.length>=100){setStatus('An overlay supports at most 100 keyframes.');return}
      let at=.5,largestGap=0;
      for(let i=1;i<frames.length;i++){const gap=frames[i].at-frames[i-1].at;if(gap>largestGap){largestGap=gap;at=(frames[i].at+frames[i-1].at)/2;}}
      if(largestGap<.02){setStatus('Keyframes are already densely spaced; move or remove one before adding another.');return;}
