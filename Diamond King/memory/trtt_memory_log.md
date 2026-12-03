@@ -3614,3 +3614,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Root cause was a stale source assertion expecting the former `drawImage(overlay,...)` call after the renderer had been refactored to draw `item.media` from the active overlay clip object.
 - Updated the regression assertion to verify the current transformed overlay draw path and independent timeline timing. This is a test expectation correction, not a claim that browser rendering was validated.
 - Rerun CI is pending; do not mark the increment PASS until the new run is read back.
+
+
+## 2026-12-03 — Video Studio overlay motion stage CI verified
+
+- Code/test head `8226cb9a9e05f67c8dd7b88a6dae50ab44e547c2` — Product Factory CI run `47099359944`: **SUCCESS**.
+- TRTT Video Studio prototype tests: **16/16 PASS, 0 FAIL**. The first run's stale overlay draw assertion was corrected; the rerun validates the active overlay object's draw path, independent timing/keyframes, fade controls and visual presets.
+- Local Brain Starter CI run `47099359895`: **SUCCESS**. Clickable 100-Trigger Control Panel workflow `47099359965`: **SUCCESS**.
+- The 16 tests include inline JavaScript syntax parsing; they are source-level assertions, not a real browser rendering/media fixture test.
+- Browser manual QA, keyframe visual quality, actual WebM download/playback, codec/device compatibility, audio synchronization, mobile behavior and Bangla font rendering remain **NOT TESTED**.
+- Memory/dashboard-only follow-up commits are later than the tested code/test head; CI evidence above is tied specifically to `8226cb9a9e05f67c8dd7b88a6dae50ab44e547c2`.
+- PR #253 remains OPEN and unmerged; owner review required. No main write, repository promotion, vendor provisioning, paid service or deployment.
