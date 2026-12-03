@@ -142,6 +142,8 @@ export const TEMPLATE_CATALOG = Object.freeze(builtIns.map(item =>
 ));
 
 export function listTemplates({ aspectRatio, language, includeBlocked = false } = {}) {
+  if (aspectRatio != null && !RATIOS.has(aspectRatio)) throw new RangeError('Unsupported template aspect ratio filter.');
+  if (language != null && !LANGUAGES.has(language)) throw new RangeError('Unsupported template language filter.');
   return TEMPLATE_CATALOG.filter(template =>
     (!aspectRatio || template.aspectRatio === aspectRatio) &&
     (!language || template.language === language || template.language === 'mixed') &&
