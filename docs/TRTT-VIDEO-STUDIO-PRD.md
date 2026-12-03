@@ -178,3 +178,12 @@ Video B overlays now expose an editable list of motion keyframes. Each keyframe 
 ## Prototype increment — overlay keyframe easing
 
 Video B motion keyframes now expose a per-keyframe segment easing selector: linear, ease-in, ease-out and ease-in-out. The selected easing shapes interpolation from that keyframe to the next. New keyframes default to linear. Project JSON v3 persists the easing field within the existing keyframe records; older v1/v2 projects and v3 keyframes without a recognized easing value fall back to linear. This remains a browser-local prototype capability and is not evidence of frame-accurate timeline playback or manual browser QA.
+
+
+## 2026-12-03 — MP4 export acceptance boundary
+
+- The local prototype exposes MP4 export only when the browser confirms a supported video/mp4 MediaRecorder MIME type.
+- Unsupported browsers must receive a clear blocked status and must not download WebM data with an MP4 extension.
+- This browser-native path is an incremental compatibility gate, not the universal MP4 requirement for the product.
+- MVP acceptance still requires actual MP4 files validated for container/codec, audio, playback, duration, sync and representative mobile/browser compatibility. This acceptance remains **NOT MET / NOT TESTED** until real media QA is recorded.
+- Cross-browser production MP4 export remains assigned to a validated WebCodecs + MP4 muxer or isolated FFmpeg worker.
