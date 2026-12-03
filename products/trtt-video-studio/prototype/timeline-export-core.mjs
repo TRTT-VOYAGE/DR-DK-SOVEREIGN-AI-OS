@@ -318,7 +318,7 @@ export function mixTimelineAudio({ plan, decodedAudio, audioContext, outputChann
 
 /** Parse strict HH:MM:SS[.,mmm] caption timestamps into safe integer milliseconds. */
 export function parseCaptionTimestamp(value) {
-  const match = /^(\\d{2,}):([0-5]\\d):([0-5]\\d)(?:[.,](\\d{1,3}))?$/.exec(String(value ?? '').trim());
+  const match = /^(\d{2,}):([0-5]\d):([0-5]\d)(?:[.,](\d{1,3}))?$/.exec(String(value ?? '').trim());
   if (!match) return null;
   const hours = Number(match[1]);
   const minutes = Number(match[2]);
@@ -348,13 +348,13 @@ export function serializeSrt(cues) {
   cues.forEach((cue, index) => {
     const start = parseCaptionTimestamp(cue?.start);
     const end = parseCaptionTimestamp(cue?.end);
-    const text = typeof cue?.text === 'string' ? cue.text.trim().replace(/\\r\\n?/g, '\\n') : '';
+    const text = typeof cue?.text === 'string' ? cue.text.trim().replace(/\r\n?/g, '\n') : '';
     if (start === null || end === null || end <= start || !text) {
       throw new RangeError('Caption ' + (index + 1) + ' has invalid timing or empty text.');
     }
     lines.push(String(index + 1), formatSrtTimestamp(start) + ' --> ' + formatSrtTimestamp(end), text, '');
   });
-  return '\\uFEFF' + lines.join('\\r\\n');
+  return '\uFEFF' + lines.join('\r\n');
 }
 
 /** Unicode-aware caption wrapping; never splits a Bengali grapheme cluster. */
