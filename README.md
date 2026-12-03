@@ -125,6 +125,10 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 - [Racing application](products/trtt-world-racing/index.html)
 - [Database schema](products/trtt-world-racing/database/schema.sql)
 
+## DR-DK OS — Three Core Capability Pillars
+
+- [Memory OS, Write Power and Command Dashboard architecture and acceptance contract](docs/DR-DK-CORE-CAPABILITY-PILLARS.md)
+
 ## KING's Trigger — durable task state v1
 
 - [Durable task-state contract](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)

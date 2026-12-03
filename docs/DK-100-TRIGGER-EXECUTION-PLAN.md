@@ -31,3 +31,8 @@ Implement DK-002 through DK-006 as live readiness probes against deployed ingres
 
 ## Deployment boundary
 This change does not deploy Cloudflare Workers, alter D1, access production secrets or write to another repository. Production deployment is a separate operation.
+
+
+## Owner-approved cross-cutting core capabilities
+
+The owner approved three architecture pillars that span the DK-100 programme: **Memory OS** (durable, append-only, resumable memory); **Write Power** (scoped, tested feature-branch writes and PRs); and **Command Dashboard** (one evidence-backed view of triggers, tasks, checks, PRs and approvals). These are not new trigger IDs and do not activate planned registry entries. See [the capability contract](DR-DK-CORE-CAPABILITY-PILLARS.md) for requirements, existing building blocks, acceptance evidence and delivery sequence.

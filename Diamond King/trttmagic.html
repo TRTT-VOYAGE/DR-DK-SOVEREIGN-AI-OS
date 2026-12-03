@@ -599,6 +599,21 @@
 
 <!-- drdk-repository-network-20261203 -->
 <section id="drdk-repository-network-2026-12-03"><h2>2026-12-03 — DK-100+ Sovereign Repository Network</h2><ul><li>Live GitHub search returned 238 TRTT-VOYAGE repository entries; fork:false search returned 50. Remaining 188 await per-repository fork metadata verification and are not assumed to be confirmed forks.</li><li>First bounded feature: paginated inventory collector, owner/fork classification tests, architecture documentation and inventory artifact workflow.</li><li>Private-repository coverage depends on the configured token's read access; repository-scoped GITHUB_TOKEN may not see other private repositories.</li><li>License compatibility, security posture, dependencies and capability compatibility remain NOT ASSESSED until dedicated scans complete. Forks stay read-only.</li><li>Branch: feature/repository-network-inventory-20261203. No main write, deployment, secret exposure or external fork modification.</li></ul></section>
+
+
+<!-- core-capability-pillars-20261203 -->
+<section id="drdk-core-capability-pillars-2026-12-03">
+  <h2>2026-12-03 — Owner-approved DR-DK core capability pillars</h2>
+  <ul>
+    <li><strong>Memory OS:</strong> durable, append-only, retrievable and resumable project/task context with provenance, idempotency, validation and recovery.</li>
+    <li><strong>Write Power:</strong> authorized, allowlisted repository writes on feature branches with tests, read-back, evidence and owner-reviewed PRs; protected actions remain gated.</li>
+    <li><strong>Command Dashboard:</strong> one mobile-first, evidence-backed view of trigger counts, task states, branches, commits, checks, PRs, approvals, blockers and runtime freshness.</li>
+    <li>Architecture and acceptance contract: <code>docs/DR-DK-CORE-CAPABILITY-PILLARS.md</code>. README and DK-100 execution plan link to it.</li>
+    <li>DK-100 mapping only; no new trigger IDs or activation: Memory 32–40/83–90; Write 46–48/55–60; Dashboard 11–20/98.</li>
+    <li>Existing Trigger Console remains local-only and current control panel read-only; unified dashboard, universal write executor and production readiness are NOT VERIFIED.</li>
+    <li>PR #236 remains open/unmerged at this checkpoint; main still records DK-001 only. No count increase, direct main write, merge, deployment or secret access.</li>
+  </ul>
+</section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

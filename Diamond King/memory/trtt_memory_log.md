@@ -3270,3 +3270,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Security posture, dependency inventory, license compatibility and capability compatibility are explicitly NOT ASSESSED until dedicated scans/reviews run. Missing license metadata is not permission to copy. Forks remain read-only.
 - Both canonical memory files are appended in this feature branch. No direct main write, production deployment, secret exposure, cross-repository mutation or external fork modification.
 - Next phases: verify fork parent/source for all entries; scan manifests/dependencies; security and license review; select capabilities; propose per-repository adapters and PRs.
+
+
+## 2026-12-03 — Owner-approved DR-DK core capability pillars
+
+- Owner approved three cross-cutting OS priorities: (1) Memory OS — durable, append-only, retrievable and resumable context; (2) Write Power — authorized scoped repository writes, tests, read-back and PRs; (3) Command Dashboard — one evidence-backed view of task/trigger activity, checks, PRs, approvals and blockers.
+- Added the architecture and acceptance contract at docs/DR-DK-CORE-CAPABILITY-PILLARS.md and linked it from README and DK-100 execution plan.
+- Mapped the pillars to existing DK-100 trigger IDs without creating duplicate IDs or activating planned triggers: Memory 32–40/83–90; Write 46–48/55–60; Dashboard 11–20/98.
+- Existing Trigger Console is still a local-only draft UI; existing control panel is documented as a read-only router. These are not yet a unified operational dashboard or universal write executor.
+- PR #236 (DK-002) remains open and unmerged at this checkpoint; main registry still reports only DK-001 implemented. No trigger count increase, merge, production deployment, secret access or direct main write occurred.
+- This branch records architecture and acceptance criteria only; implementation of each pillar requires its own bounded trigger, tests and evidence.
