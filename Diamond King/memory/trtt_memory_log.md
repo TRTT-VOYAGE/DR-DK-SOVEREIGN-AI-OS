@@ -3606,3 +3606,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Manual browser interaction, visual keyframe quality, real media fixtures, transitions/effects output, audible export, sync, mobile/device compatibility and Bangla font visual QA remain **NOT TESTED**.
 - Rendering remains browser-local, real-time WebM; no MP4, deterministic frame-accurate rendering, cross-dissolve, arbitrary effect graph, AI generation/transcription, cloud rendering, accounts, billing or production deployment is implemented.
 - PR #253 remains OPEN/DRAFT/unmerged; owner review required.
+
+
+## 2026-12-03 — Video Studio CI assertion correction
+
+- Product Factory CI run `47099167908` on head `ab46b349aac50cfe56a8e9836730d9fac80f1dec` failed only at Video Studio test 9; the other 15/16 Video Studio tests passed, and the Python suite plus Issue Radar tests passed.
+- Root cause was a stale source assertion expecting the former `drawImage(overlay,...)` call after the renderer had been refactored to draw `item.media` from the active overlay clip object.
+- Updated the regression assertion to verify the current transformed overlay draw path and independent timeline timing. This is a test expectation correction, not a claim that browser rendering was validated.
+- Rerun CI is pending; do not mark the increment PASS until the new run is read back.
