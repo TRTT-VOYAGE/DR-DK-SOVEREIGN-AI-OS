@@ -340,3 +340,20 @@ test('local media ingest validates MIME, empty files, file size and asset count 
   assert.match(html, /URL\.createObjectURL\(file\)/);
   assert.match(html, /if\(state\.assets\.length>=MAX_LOCAL_MEDIA_ASSETS\)/);
 });
+
+
+test('T11 Bengali Voice Studio records locally with explicit permission and adds audio to the timeline', () => {
+  assert.match(html, /id="voiceStudioHeading"/);
+  assert.match(html, /id="recordVoice"/);
+  assert.match(html, /id="stopVoice"/);
+  assert.match(html, /id="cancelVoice"/);
+  assert.match(html, /navigator\.mediaDevices\?\.getUserMedia/);
+  assert.match(html, /echoCancellation:true,noiseSuppression:true,autoGainControl:true/);
+  assert.match(html, /voiceRecorder\.start\(1000\)/);
+  assert.match(html, /120\*1024\*1024/);
+  assert.match(html, /10\*60\*1000/);
+  assert.match(html, /URL\.createObjectURL\(blob\)/);
+  assert.match(html, /addAudioClip\(asset\.id\)/);
+  assert.match(html, /getTracks\(\)\)track\.stop\(\)/);
+  assert.match(html, /Nothing was uploaded/);
+});
