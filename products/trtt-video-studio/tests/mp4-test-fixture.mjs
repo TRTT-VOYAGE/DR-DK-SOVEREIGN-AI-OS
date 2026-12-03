@@ -19,7 +19,8 @@ function concat(...parts) {
   return output;
 }
 
-function box(type, payload) {
+function box(type, ...payloads) {
+  const payload = concat(...payloads);
   return concat(u32(payload.length + 8), ascii(type), payload);
 }
 
