@@ -262,6 +262,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    const button=$('exportMp4'),cancelButton=$('cancelMp4');
    if(!state.clips.some(clip=>clip.track==='A')){setStatus('Add at least one clip to Video Track A before rendering MP4.');return}
    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(window.location.protocol==='file:'){setStatus('Open Video Studio through HTTPS or a local HTTP server to load the MP4 modules. No media was uploaded.');return}
    if(!AudioContextClass){setStatus('Web Audio is unavailable; MP4 audio decoding cannot run in this browser.');return}
    button.disabled=true;cancelButton.disabled=false;
    const controller=new AbortController();mp4ExportController=controller;
