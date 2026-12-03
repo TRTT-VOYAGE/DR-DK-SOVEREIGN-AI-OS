@@ -61,7 +61,8 @@ The current proof of concept includes a client-side WebM export adapter to valid
 - Apply each clip's source in/out range and composite validated subtitle cues on the sequence timeline.
 - Use the browser MediaRecorder API and a supported WebM codec; the export runs in real time.
 - Keep source media in browser object URLs. No upload or server-side render job is created.
-- Output is silent. Video B compositing, audio mixing, MP4 encoding, effects/transitions, deterministic frame-accurate rendering and background rendering are outside this prototype.
+- Video B clips are laid sequentially from timeline zero and composited as a picture-in-picture overlay while Video A plays. The browser Audio Track schedules imported audio buffers at user-defined timeline offsets, source trims and gain, and mixes them with Video A source audio into the MediaRecorder stream.
+- Output remains WebM, rendered in real time. Video B audio is muted; advanced keyframes, track-level automation, effects/transitions, MP4 encoding, deterministic frame-accurate rendering and background rendering are outside this prototype.
 - Browser codec support and Bangla font shaping vary by device and must be manually tested against a media fixture matrix.
 
 This is a local validation adapter, not the production render architecture. Production exports remain assigned to isolated FFmpeg workers behind the render scheduler described above. The browser renderer must not be used as evidence that cloud rendering, MP4 output or production export reliability is complete.
