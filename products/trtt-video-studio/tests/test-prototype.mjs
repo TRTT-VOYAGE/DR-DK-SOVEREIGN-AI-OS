@@ -161,6 +161,12 @@ test('Video B editor preview uses the canonical shared keyframe normalization an
   }
 });
 
+test('motion editor prevents duplicate keyframe positions and caps curves at 100 points', () => {
+  assert.match(html, /Each keyframe needs a unique position/);
+  assert.match(html, /add\.disabled=frames\.length>=100/);
+  assert.match(html, /at most 100 keyframes/);
+});
+
 test('project version 3 persists bounded overlay keyframes and remains backward compatible', () => {
   assert.match(html, /version:3/);
   assert.match(html, /\[1,2,3\]\.includes\(data\.version\)/);
