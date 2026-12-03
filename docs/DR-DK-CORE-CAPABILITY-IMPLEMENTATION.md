@@ -32,3 +32,9 @@
 - These are cross-cutting pillars already mapped to DK-100 trigger groups in `docs/DR-DK-CORE-CAPABILITY-PILLARS.md`. No new trigger ID is created or activated here.
 - No direct main write, force push, merge, deployment, secret access or external repository mutation.
 - Owner reviews and merges the PR. Production adapters and integrations require separate scoped work and evidence.
+
+## CI evidence — 2026-12-03
+
+- Execution worker run [47076824959](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47076824959): SUCCESS; combined Node test suite 115/115 passed, 0 failed. The new core-capability tests passed 5/5.
+- Governance Contract Validation run 47076825030: SUCCESS. Auto-Pilot run 47076825093: SUCCESS.
+- Write Power verification used test fixtures only. Production memory persistence, backup/recovery, multi-repository write autonomy and durable dashboard task feed remain NOT VERIFIED / NOT CONNECTED.
