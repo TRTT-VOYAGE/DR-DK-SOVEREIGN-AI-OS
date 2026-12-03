@@ -169,7 +169,7 @@ class _Parser:
                     if not self.saw_diamond or self.phase > 1:
                         raise ValueError
                     name = self.expect(kind="identifier").value
-                    self.body({"allow": "string", "deny": "string", "require-approval": "identifier"})
+                    self.body({"allow": "string", "deny": "string", "require-approval": "boolean"})
                     self.policies.add(name)
                     self.phase = 1
                 elif token.value == "gate":
