@@ -1,0 +1,60 @@
+name: DR-DK Product Factory CI
+
+on:
+  pull_request:
+    paths:
+      - "scripts/product_factory.py"
+      - "tests/test_product_factory.py"
+      - "tests/test_issue_radar.mjs"
+      - "products/trtt-issue-radar/**"
+      - "products/trtt-video-studio/**"
+      - "products/trtt-video-studio/tests/test-prototype.mjs"
+      - "schemas/product-brief.schema.json"
+      - "examples/product-brief.static-web.json"
+      - "docs/PRODUCT-FACTORY-PIPELINE-V1.md"
+      - ".github/workflows/product-factory-ci.yml"
+      - "schemas/governance-policy.schema.json"
+      - "schemas/task-lifecycle.schema.json"
+      - "schemas/approval-gate.schema.json"
+      - "schemas/audit-event.schema.json"
+      - "examples/governance-policy.json"
+      - "examples/task-lifecycle.json"
+      - "examples/approval-gate.pending.json"
+      - "examples/audit-event.json"
+      - "scripts/validate_governance_contracts.py"
+      - "tests/test_governance_contracts.py"
+      - "docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-product-factory-ci
+  cancel-in-progress: false
+
+jobs:
+  product-factory-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Compile factory
+        run: python -m py_compile scripts/product_factory.py
+      - name: Validate governance schemas and examples
+        run: python scripts/validate_governance_contracts.py
+      - name: Run full test suite
+        run: python -m unittest discover -s tests -v
+      - name: Test TRTT Issue Radar MVP
+        run: node --test tests/test_issue_radar.mjs
+      # Includes the local editor assertions, deterministic MP4 engine tests and browser test-bench contract.
+      - name: Test TRTT Video Studio local prototype
+        run: node --test products/trtt-video-studio/tests/*.mjs
+      - name: Validate example plan
+        run: python scripts/product_factory.py plan --brief examples/product-brief.static-web.json

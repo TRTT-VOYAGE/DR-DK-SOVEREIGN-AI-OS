@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/project-capability-contract.schema.json",
+  "title": "DR-DK Project Capability Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "project_name",
+    "system",
+    "project_code",
+    "product_type",
+    "audience",
+    "data_boundary",
+    "risk_tier",
+    "version",
+    "enrollment_status",
+    "runtime_enabled",
+    "allowed_operations",
+    "denied_operations",
+    "approval_gates",
+    "required_evidence",
+    "owner_approval_required_for",
+    "created_date"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^DRDK-[A-Z0-9_]+$"
+    },
+    "project_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 70
+    },
+    "system": {
+      "const": "DR-DK-SOVEREIGN-AI-OS"
+    },
+    "project_code": {
+      "const": "DR-TRTT-OPS-001"
+    },
+    "product_type": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "data_boundary": {
+      "enum": [
+        "local",
+        "public",
+        "personal",
+        "sensitive"
+      ]
+    },
+    "risk_tier": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "enrollment_status": {
+      "const": "proposal_not_enrolled"
+    },
+    "runtime_enabled": {
+      "const": false
+    },
+    "allowed_operations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "inspect",
+          "dry_run"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "denied_operations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "approval_gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "owner_approval_required_for": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

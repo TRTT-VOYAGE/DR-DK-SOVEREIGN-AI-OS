@@ -1,0 +1,52 @@
+name: KING Trigger — Authenticated Staging Read Probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Existing open durable task Issue number in this repository"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kings-trigger-staging-read-probe
+  cancel-in-progress: false
+
+jobs:
+  authenticated-read-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate GitHub App private key is configured
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APP_PRIVATE_KEY" ]; then
+            echo "::error::Repository secret TRTT_GITHUB_APP_PRIVATE_KEY is not configured."
+            exit 1
+          fi
+      - name: Create short-lived Issues read-only installation token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: Iv23liB0GEnOOAcCEqmr
+          private-key: ${{ secrets.TRTT_GITHUB_APP_PRIVATE_KEY }}
+          owner: TRTT-VOYAGE
+          repositories: DR-DK-SOVEREIGN-AI-OS
+          permission-issues: read
+      - name: Run read-only GitHub Issue probe
+        env:
+          TRTT_GITHUB_APP_INSTALLATION_TOKEN: ${{ steps.app-token.outputs.token }}
+          TRTT_GITHUB_STAGING_ISSUE_NUMBER: ${{ inputs.issue_number }}
+        run: node scripts/probe_github_staging.mjs

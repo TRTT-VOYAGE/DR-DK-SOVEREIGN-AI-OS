@@ -1,0 +1,9 @@
+name: DR-DK Auto-Pilot ✈️
+on: [push]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diamond King Check
+        run: echo "DR-DK Auto-Pilot is Watching! 👑"

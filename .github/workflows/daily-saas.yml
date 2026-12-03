@@ -1,0 +1,75 @@
+name: Daily SaaS Factory Work Queue
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: daily-saas-work-queue
+  cancel-in-progress: false
+
+jobs:
+  create-daily-work-item:
+    name: Create or reuse today's SaaS build issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open one daily SaaS task issue
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const now = new Date();
+            const date = now.toISOString().slice(0, 10);
+            const title = "Daily SaaS Factory — " + date;
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            const duplicate = existing.data.find(item =>
+              !item.pull_request && item.title === title
+            );
+            if (duplicate) {
+              core.notice("Daily task already exists: #" + duplicate.number);
+              return;
+            }
+            const body = [
+              "## Daily SaaS build task — " + date,
+              "",
+              "This issue is a scheduled work-queue trigger, not proof that a product has been built.",
+              "",
+              "### Required execution",
+              "1. Inspect the roadmap, previous build log, repositories, and open PRs.",
+              "2. Select one distinct problem and define a small MVP.",
+              "3. Build on a feature/* branch; do not push to main.",
+              "4. Run and record available tests.",
+              "5. Update the roadmap and append the build log.",
+              "6. Read back changed files and open a PR for owner review.",
+              "",
+              "### Safety",
+              "- Free tools and free service tiers only.",
+              "- Never expose or log secret values.",
+              "- Do not deploy, publish, or merge without the required owner approval.",
+              "- If no authorized build runner is available, report BLOCKED; do not claim a build.",
+              "",
+              "### Evidence to add",
+              "- Product / problem / target user",
+              "- Repository / branch / commit",
+              "- Changed files",
+              "- Tests and results",
+              "- PR URL",
+              "- Limitations and verification status"
+            ].join("\n");
+            const created = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body
+            });
+            core.notice("Created daily SaaS task issue #" + created.data.number);

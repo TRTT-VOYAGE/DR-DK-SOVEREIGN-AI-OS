@@ -1,0 +1,58 @@
+name: DR-DK Core-03 Public Metadata Pilot
+
+on:
+  push:
+    branches:
+      - feature/drdk-core-metadata-pilot-20261128
+    paths:
+      - "scripts/**"
+      - "contracts/core/**"
+      - "registry/repositories.json"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "contracts/core/**"
+      - "registry/repositories.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-core-03-metadata-pilot
+  cancel-in-progress: false
+
+jobs:
+  unit-tests:
+    name: Validate router and read-only adapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Sovereign OS
+        uses: actions/checkout@v4
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  public-metadata:
+    if: github.event_name == 'workflow_dispatch'
+    name: Public metadata GET — ${{ matrix.repository }}
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+          - TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-
+          - TRTT-VOYAGE/abu-taher
+    steps:
+      - name: Checkout Sovereign OS
+        uses: actions/checkout@v4
+      - name: Inspect public repository metadata (GET only)
+        env:
+          TARGET_REPOSITORY: ${{ matrix.repository }}
+        run: |
+          python scripts/sovereign_router.py \
+            --repository "$TARGET_REPOSITORY" \
+            --task inspect

@@ -1,0 +1,14 @@
+# Private Service-Binding-only runtime Worker.
+name = "trtt-king-private-runtime"
+main = "agent-bridge/private-runtime-worker.mjs"
+compatibility_date = "2026-12-02"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+[[services]]
+binding = "KING_INGRESS"
+service = "trtt-king-trigger-bridge"
+
+[[services]]
+binding = "KING_AGENT_EXECUTOR"
+service = "trtt-king-agent-executor"

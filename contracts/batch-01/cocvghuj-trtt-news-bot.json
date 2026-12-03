@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project_code": "DR-TRTT-OPS-001",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+  "contract_status": "provisional_read_only",
+  "enrollment_status": "not_enrolled",
+  "runtime_enabled": false,
+  "allowed_operations": [
+    "inspect_metadata",
+    "dry_run"
+  ],
+  "allowed_api_methods": [
+    "GET"
+  ],
+  "allowed_endpoints": [
+    "/repos/TRTT-VOYAGE/Cocvghuj-trtt-news-bot"
+  ],
+  "evidence": {
+    "checked_on": "2026-11-28",
+    "repository_metadata_fetched": true,
+    "source_contents_reviewed": false,
+    "identity_provenance_license_and_platform_security_review": "not_complete",
+    "metadata_verified_at": "2026-11-28",
+    "metadata": {
+      "repository_id": 1397728099,
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false
+    }
+  },
+  "safety": {
+    "writes": false,
+    "secrets": false,
+    "publishing": false,
+    "deployment": false,
+    "deletion": false,
+    "force_push": false
+  },
+  "notes": "Batch-01 metadata reconnaissance only. Candidate role: news-bot-project. This contract authorizes only unauthenticated public repository metadata GET; it does not authorize source-content reads, workflow execution, secrets, writes, enrollment, publishing or deployment."
+}

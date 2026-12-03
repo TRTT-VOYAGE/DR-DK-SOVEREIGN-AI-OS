@@ -282,3 +282,14 @@ Tests use an in-memory storage driver for schema bounds, cloning, migration, rep
 **SaaS boundary:** IndexedDB is local browser persistence, not a server database or multi-tenant SaaS persistence. The editor's existing JSON import/export flow is not yet wired to this repository. No server API, PostgreSQL, authentication, tenant isolation, cloud sync, backups, collaborative editing or production database connection is implemented.
 
 **T15 status: IN PROGRESS — NOT PASS.** Repository contract and IndexedDB adapter are implemented; editor integration and real-browser recovery remain TODO/NOT TESTED.
+
+
+## T16 — Cloud storage and render-job orchestration contracts (2026-12-03)
+
+Added a provider-neutral object-storage boundary with normalized relative object keys, MIME/size/SHA-256 validation, upload byte-length checks, adapter checksum confirmation, stored-byte size verification and short-lived HTTPS download URL enforcement. No cloud provider, credentials, network request or media upload is enabled.
+
+Added a render-job repository contract and in-memory reference adapter. The queue supports idempotency keys, optimistic version writes, worker leases, monotonic progress, completion, cancellation, bounded error text, exponential retry with a five-attempt ceiling and expired-lease recovery. Seven Node tests cover storage validation/integrity and the job lifecycle.
+
+**Production boundary:** the in-memory repository is a test/reference adapter, not durable distributed queue infrastructure. Production storage must enforce authenticated tenant/project authorization server-side; a production database must enforce unique idempotency keys and atomic claim/compare-and-swap semantics. No S3/R2/GCS provider, multipart transfer, malware scanning, encryption/key management, retention/deletion policy, distributed worker, real MP4 render worker, queue broker, webhook, observability or cloud integration is connected.
+
+**T16 status: IN PROGRESS — NOT PASS.** Domain contracts and isolated tests pass locally; production cloud storage, durable queue and worker deployment remain NOT IMPLEMENTED.

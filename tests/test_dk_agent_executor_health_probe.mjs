@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {runAgentExecutorHealthProbe} from "../scripts/dk_agent_executor_health_probe.mjs";
+test("Trigger 005 verifies healthy and fail-closed Agent Executor configuration",async()=>{const r=await runAgentExecutorHealthProbe({clock:()=>"2026-12-03T00:00:00.000Z"});assert.equal(r.trigger_id,5);assert.equal(r.execution_status,"completed");assert.equal(r.readiness,"contract_verified");assert.equal(r.scenarios.length,9);assert.ok(r.scenarios.every(s=>s.passed));assert.equal(r.scenarios.find(s=>s.name==="healthy_configuration").observed.readiness,"configured");for(const s of r.scenarios.filter(x=>x.name!=="healthy_configuration"))assert.equal(s.observed.readiness,"not_configured");});
+test("Trigger 005 never contacts production executor",async()=>{const r=await runAgentExecutorHealthProbe();assert.equal(r.production_executor_contacted,false);assert.ok(r.limitations.some(x=>x.includes("does not contact a deployed Worker")));});
+test("Trigger 005 keeps liveness separate from readiness",async()=>{const r=await runAgentExecutorHealthProbe();for(const s of r.scenarios)assert.equal(s.observed.status,"alive");});
+test("Trigger 005 health responses expose no credential values",async()=>{const r=await runAgentExecutorHealthProbe();const serialized=JSON.stringify(r);for(const v of ["6021380","188165628","PRIVATE KEY","a".repeat(64),"fixture-key"])assert.equal(serialized.includes(v),false);for(const s of r.scenarios)assert.deepEqual(s.observed.body_keys,["readiness","status"]);});

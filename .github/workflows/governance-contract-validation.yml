@@ -1,0 +1,157 @@
+name: DR-DK Governance Contract Validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "main"
+      - "feature/**"
+    paths:
+      - "config/dk-100-trigger-registry.json"
+      - "scripts/dk_os_ai_trigger.mjs"
+      - "tests/test_dk_os_ai_trigger.mjs"
+      - ".github/workflows/dk-os-ai-execution-worker.yml"
+      - "agent-bridge/**"
+      - "tests/test_dk_callback_integrity_audit.mjs"
+      - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
+      - "tests/test_kings_trigger_worker.mjs"
+      - "tests/test_dk_callback_integrity_audit.mjs"
+      - "tests/test_kings_trigger_private_runtime.mjs"
+      - "tests/test_kings_trigger_agent_executor.mjs"
+      - "wrangler.ingress.toml"
+      - "wrangler.private-runtime.toml"
+      - "wrangler.agent-executor.toml"
+      - "scripts/probe_github_staging.mjs"
+      - ".github/workflows/kings-trigger-staging-read-probe.yml"
+      - "tests/test_kings_trigger_agent_bridge.mjs"
+      - "tests/test_kings_trigger_d1_event_store.mjs"
+      - "tests/test_kings_trigger_github_write_client.mjs"
+      - "tests/test_kings_trigger_worker.mjs"
+      - "tests/test_kings_trigger_private_runtime.mjs"
+      - "agent-bridge/agent-executor-worker.mjs"
+      - "tests/test_kings_trigger_agent_executor.mjs"
+      - "scripts/dispatch_kings_trigger_event.mjs"
+      - "scripts/kings_trigger_comment.mjs"
+      - "tests/test_kings_trigger_comment.mjs"
+      - ".github/workflows/trtt-sovereign-trigger.yml"
+      - "tests/test_kings_trigger_event_dispatch.mjs"
+      - "scripts/kings_trigger_comment.mjs"
+      - "tests/test_kings_trigger_comment.mjs"
+      - "wrangler.agent-executor.toml"
+      - "wrangler.private-runtime.toml"
+      - "wrangler.ingress.toml"
+      - "tests/test_kings_trigger_github_write_client.mjs"
+      - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
+      - ".github/workflows/governance-contract-validation.yml"
+  pull_request:
+    paths:
+      - "schemas/governance-policy.schema.json"
+      - "schemas/task-lifecycle.schema.json"
+      - "schemas/approval-gate.schema.json"
+      - "schemas/audit-event.schema.json"
+      - "examples/governance-policy.json"
+      - "examples/task-lifecycle.json"
+      - "examples/approval-gate.pending.json"
+      - "examples/audit-event.json"
+      - "scripts/validate_governance_contracts.py"
+      - "tests/test_governance_contracts.py"
+      - "docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md"
+      - "schemas/kings-trigger-task-state.schema.json"
+      - "examples/kings-trigger-task-state.example.json"
+      - "scripts/validate_kings_trigger_state.py"
+      - "tests/test_kings_trigger_state.py"
+      - "docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md"
+      - "apps/kings-trigger-console/**"
+      - "tests/test_kings_trigger_ui.mjs"
+      - "scripts/kings_trigger_queue.mjs"
+      - "scripts/dispatch_kings_trigger_event.mjs"
+      - "tests/test_kings_trigger_event_dispatch.mjs"
+      - "tests/test_kings_trigger_queue.mjs"
+      - "docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
+      - "agent-bridge/**"
+      - "tests/test_dk_callback_integrity_audit.mjs"
+      - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
+      - "tests/test_kings_trigger_worker.mjs"
+      - "tests/test_kings_trigger_private_runtime.mjs"
+      - "tests/test_kings_trigger_agent_executor.mjs"
+      - "wrangler.ingress.toml"
+      - "wrangler.private-runtime.toml"
+      - "wrangler.agent-executor.toml"
+      - "scripts/probe_github_staging.mjs"
+      - "tests/test_kings_trigger_agent_bridge.mjs"
+      - "tests/test_kings_trigger_d1_event_store.mjs"
+      - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
+      - ".github/workflows/trtt-sovereign-trigger.yml"
+      - ".github/workflows/governance-contract-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-governance-contract-validation
+  cancel-in-progress: false
+
+jobs:
+  validate-governance-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator
+        run: python -m py_compile scripts/validate_governance_contracts.py
+      - name: Validate schemas and examples
+        run: python scripts/validate_governance_contracts.py
+      - name: Run governance tests
+        run: python -m unittest tests.test_governance_contracts -v
+      - name: Compile KING trigger state validator
+        run: python -m py_compile scripts/validate_kings_trigger_state.py
+      - name: Validate KING trigger state schema and example
+        run: python scripts/validate_kings_trigger_state.py
+      - name: Run KING trigger state tests
+        run: python -m unittest tests.test_kings_trigger_state -v
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run DK-100 trigger registry contract tests
+        run: node --test tests/test_dk_os_ai_trigger.mjs
+      - name: Run KING trigger UI contract tests
+        run: node --test tests/test_kings_trigger_ui.mjs
+      - name: Run KING trigger GitHub queue contract tests
+        run: node --test tests/test_kings_trigger_queue.mjs
+
+      - name: Run KING Trigger Agent Bridge contract tests
+        run: node --test tests/test_kings_trigger_agent_bridge.mjs
+      - name: Run KING Trigger D1 event-store contract tests
+        run: node --test tests/test_kings_trigger_d1_event_store.mjs
+      - name: Run KING Trigger Cloudflare Worker ingress contract tests
+        run: node --test tests/test_kings_trigger_worker.mjs
+      - name: Run DK-008 callback integrity audit
+        run: node --test tests/test_dk_callback_integrity_audit.mjs
+      - name: Run KING Trigger private runtime contract tests
+        run: node --test tests/test_kings_trigger_private_runtime.mjs
+      - name: Run KING Trigger Agent Executor contract tests
+        run: node --test tests/test_kings_trigger_agent_executor.mjs
+      - name: Run KING Trigger owner issue-comment start contract tests
+        run: node --test tests/test_kings_trigger_comment.mjs
+      - name: Run KING Trigger Cloudflare event-dispatch contract tests
+        run: node --test tests/test_kings_trigger_event_dispatch.mjs
+      - name: Run KING Trigger scoped GitHub write-client contract tests
+        run: node --test tests/test_kings_trigger_github_write_client.mjs
+      - name: Syntax-check Worker ingress
+        run: node --check agent-bridge/worker.mjs
+      - name: Syntax-check private runtime Worker
+        run: node --check agent-bridge/private-runtime-worker.mjs
+      - name: Syntax-check Agent Executor Worker
+        run: node --check agent-bridge/agent-executor-worker.mjs
+      - name: Syntax-check Cloudflare event dispatcher
+        run: node --check scripts/dispatch_kings_trigger_event.mjs
+      - name: Syntax-check scoped GitHub write adapter
+        run: node --check agent-bridge/github-app-write-client.mjs
+      - name: Syntax-check staging probe
+        run: node --check scripts/probe_github_staging.mjs

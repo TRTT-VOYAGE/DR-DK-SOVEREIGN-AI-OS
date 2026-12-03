@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11152D"><title>DR-DK SOVEREIGN AI OS</title>
+<style>
+:root{--pink:#E98BAF;--piyaji:#B77991;--gold:#D6A542;--midnight:#11152D}
+*{box-sizing:border-box}body{margin:0;background:#f8f6f7;color:#17172a;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.shell{max-width:900px;margin:auto;padding:16px}header{background:var(--midnight);color:white;padding:28px 20px;border-bottom:5px solid var(--gold);border-radius:18px;text-align:center}
+.eyebrow{color:var(--pink);font-weight:800;letter-spacing:.15em;font-size:.8rem}h1{font-size:clamp(1.7rem,6vw,2.7rem);margin:10px 0}header p{color:#f5eaf0}
+.status{display:inline-block;background:#272b46;padding:7px 12px;border-radius:20px;font-size:.85rem}
+.panel{background:white;border:1px solid #eadfe4;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 6px 20px #11152d0b}.panel h2{color:var(--midnight);margin-top:0}
+.messages{display:grid;gap:10px;max-height:48vh;overflow:auto}.bubble{padding:12px;border-radius:12px;background:#f5eef2}.bubble.user{background:#f9e1eb}.bubble p{white-space:pre-wrap;margin:5px 0 0}
+form{display:grid;gap:10px;margin-top:12px}textarea{width:100%;padding:12px;border:1px solid #cfc5cc;border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;background:var(--midnight);color:white;padding:12px;font-weight:800;font-size:1rem}button:disabled{opacity:.5}
+.notice{border-left:4px solid var(--gold);padding:10px;background:#fff9e9}footer{text-align:center;padding:20px;color:#686b7d}
+
+/* Mobile hardening: prevent narrow-screen overflow and improve touch/input comfort. */
+html{min-width:0;overflow-x:hidden}
+body{min-width:0;overflow-x:hidden}
+#root,.shell,header,.panel,.messages,.bubble,form{min-width:0;max-width:100%}
+.shell{width:100%;padding:clamp(12px,3vw,16px)}
+header{padding:clamp(20px,5vw,28px) clamp(14px,4vw,20px)}
+header p,.status,.bubble p,.notice{overflow-wrap:anywhere}
+.panel{padding:clamp(14px,3vw,18px)}
+.messages{max-height:min(48vh,28rem);overscroll-behavior:contain}
+.bubble{overflow-wrap:anywhere;word-break:normal}
+.bubble p{white-space:pre-wrap;overflow-wrap:anywhere}
+form{grid-template-columns:minmax(0,1fr)}
+textarea{display:block;min-width:0;max-width:100%;min-height:6.5rem;font-size:16px;line-height:1.45;resize:vertical}
+button{min-height:44px;touch-action:manipulation}
+.panel ul{padding-inline-start:1.25rem}
+@media (max-width:600px){
+  .shell{padding:12px}
+  header{border-radius:14px}
+  .panel{margin:12px 0;border-radius:14px}
+  .messages{max-height:42vh}
+  form{gap:10px}
+  button{width:100%}
+  footer{padding:16px 8px}
+}
+@media (max-width:360px){
+  .eyebrow{letter-spacing:.1em;font-size:.72rem}
+  h1{font-size:clamp(1.45rem,7vw,2rem)}
+  .status{font-size:.8rem;padding:6px 9px}
+}
+</style>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script></head>
+<body><div id="root"></div><script type="text/babel" src="./app.jsx"></script></body></html>

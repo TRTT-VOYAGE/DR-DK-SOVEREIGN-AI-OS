@@ -1,0 +1,47 @@
+name: DR-DK Batch-01 Public Metadata Reconnaissance
+
+on:
+  pull_request:
+    paths:
+      - "contracts/batch-01/**"
+      - ".github/workflows/batch-01-metadata-pilot.yml"
+  push:
+    branches:
+      - feature/drdk-batch01-metadata-pilot-20261128
+    paths:
+      - "contracts/batch-01/**"
+      - ".github/workflows/batch-01-metadata-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-batch-01-metadata-recon
+  cancel-in-progress: false
+
+jobs:
+  public-metadata:
+    name: Public metadata GET — ${{ matrix.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - TRTT-VOYAGE/TRTTVOYAG-BLOG
+          - TRTT-VOYAGE/Cocvghuj-trtt-news-bot
+          - TRTT-VOYAGE/newspaper-bot-tg
+          - TRTT-VOYAGE/trtt-voyage-affiliate-compass
+          - TRTT-VOYAGE/trttvoyage-smart-invoice-saas
+          - TRTT-VOYAGE/trtt-ai
+    steps:
+      - name: Checkout Sovereign OS
+        uses: actions/checkout@v4
+      - name: Inspect public repository metadata (GET only)
+        env:
+          TARGET_REPOSITORY: ${{ matrix.repository }}
+        run: |
+          python scripts/sovereign_router.py \
+            --repository "$TARGET_REPOSITORY" \
+            --task inspect
