@@ -134,8 +134,8 @@ test('decoder validates local file, audio context and bounded resource limits', 
     file, audioContext: new FakeAudioContext(4), library: api, maxFileBytes: 32
   }), /file exceeds/i);
   await assert.rejects(decodeLocalAssetAudio({
-    file, mediaDurationSeconds: 2, audioContext: new FakeAudioContext(4),
-    library: api, maxDecodedBytes: 16
+    file, mediaDurationSeconds: 200, audioContext: new FakeAudioContext(4),
+    library: api, maxDecodedBytes: 1024
   }), /memory budget/i);
 });
 
