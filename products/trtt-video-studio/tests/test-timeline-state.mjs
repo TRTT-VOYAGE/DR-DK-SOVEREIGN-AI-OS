@@ -52,6 +52,27 @@ test('audio timeline state validates non-negative fades and trimmed duration bou
   );
 });
 
+test('video clip effect stacks are bounded, unique and restricted to supported effects', () => {
+  assert.throws(() => createTimelineDocument({
+    clips: [{ id: 'fx', assetId: 'video-fx', track: 'A', effects: 'mono' }]
+  }), /effects must be an array/i);
+  assert.throws(() => createTimelineDocument({
+    clips: [{ id: 'fx', assetId: 'video-fx', track: 'A', effects: ['mono', 'mono'] }]
+  }), /cannot contain duplicates/i);
+  assert.throws(() => createTimelineDocument({
+    clips: [{ id: 'fx', assetId: 'video-fx', track: 'A', effects: ['unknown'] }]
+  }), /unsupported effect/i);
+  assert.throws(() => createTimelineDocument({
+    clips: [{ id: 'fx', assetId: 'video-fx', track: 'A', effects: ['mono', 'warm', 'cool', 'vivid', 'soft', 'mono', 'warm', 'cool', 'soft'] }]
+  }), /at most 8/i);
+  const history = createTimelineHistory({ clips: [{ id: 'fx', assetId: 'video-fx', track: 'A' }] });
+  applyTimelineCommand(history, {
+    type: 'clip.update',
+    payload: { id: 'fx', patch: { effects: ['warm', 'vivid'] } }
+  });
+  assert.deepEqual(history.snapshot().clips[0].effects, ['warm', 'vivid']);
+});
+
 test('clip update supports source trims, track assignment and timeline offsets atomically', () => {
   const history = createTimelineHistory(initial);
   const next = applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'ov1', patch: { inPoint: 0.5, outPoint: 1.5, timelineStart: 4 } } });
