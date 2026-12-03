@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   MP4_ENGINE_VERSION, DEFAULT_MP4_CONFIG,
-  buildFrameSchedule, validateMp4ExportInputs, seekVideoToTime
+  buildFrameSchedule, validateMp4ExportInputs, seekVideoToTime, renderCanvasToMp4
 } from '../prototype/mp4-export-engine.mjs';
 
 const audio = (duration=3, sampleRate=48000, numberOfChannels=2) => ({
@@ -134,4 +134,76 @@ test('source video seek can be cancelled while waiting for the seeked event', as
 test('source video seek times out when the browser never emits seeked', async () => {
   const video=new FakeVideo({autoSeek:false});
   await assert.rejects(seekVideoToTime(video,2,{timeoutMs:5}),/Timed out waiting for source video event: seeked/);
+});
+
+async function withMp4TestGlobals(run) {
+  const keys=['HTMLCanvasElement','VideoEncoder','AudioEncoder'];
+  const previous=new Map(keys.map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
+  class TestCanvas { constructor(){this.width=320;this.height=180;} }
+  class TestEncoder { static async isConfigSupported(config){return {supported:true,config};} }
+  Object.defineProperty(globalThis,'HTMLCanvasElement',{configurable:true,writable:true,value:TestCanvas});
+  Object.defineProperty(globalThis,'VideoEncoder',{configurable:true,writable:true,value:TestEncoder});
+  Object.defineProperty(globalThis,'AudioEncoder',{configurable:true,writable:true,value:TestEncoder});
+  try { await run(TestCanvas); }
+  finally {
+    for(const key of keys){
+      const descriptor=previous.get(key);
+      if(descriptor)Object.defineProperty(globalThis,key,descriptor);
+      else delete globalThis[key];
+    }
+  }
+}
+
+function createMockMp4Library({failAudioSource=false}={}) {
+  class BufferTarget { constructor(){this.buffer=null;} }
+  class Mp4OutputFormat {}
+  class Quality { constructor(options){this.options=options;} }
+  class CanvasSource {
+    constructor(){CanvasSource.last=this;this.closed=false;this.frames=[];}
+    async add(timestamp,duration){this.frames.push({timestamp,duration});}
+    close(){this.closed=true;}
+  }
+  class AudioBufferSource {
+    constructor(){if(failAudioSource)throw new Error('simulated audio source setup failure');AudioBufferSource.last=this;this.closed=false;}
+    async add(buffer){this.buffer=buffer;}
+    close(){this.closed=true;}
+  }
+  class Output {
+    constructor({target}){this.target=target;this.cancelled=false;Output.last=this;}
+    addVideoTrack(){}
+    addAudioTrack(){}
+    async start(){}
+    async finalize(){this.target.buffer=Uint8Array.from([0,0,0,24,102,116,121,112,105,115,111,109,0,0,0,0,105,115,111,109,0,0,0,0]).buffer;}
+    async cancel(){this.cancelled=true;}
+  }
+  return {Output,Mp4OutputFormat,BufferTarget,CanvasSource,AudioBufferSource,Quality};
+}
+
+test('MP4 engine produces a validated Blob through the injected muxer contract', async () => {
+  await withMp4TestGlobals(async TestCanvas=>{
+    const library=createMockMp4Library();
+    const audioBuffer=audio(1);
+    const drawn=[];
+    const blob=await renderCanvasToMp4({
+      canvas:new TestCanvas(),durationSeconds:1,audioBuffer,library,
+      drawFrame:async(timestamp,index)=>drawn.push({timestamp,index})
+    });
+    assert.equal(blob.type,'video/mp4');
+    assert.equal(drawn.length,30);
+    assert.equal(library.CanvasSource.last.frames.length,30);
+    assert.equal(library.CanvasSource.last.closed,true);
+    assert.equal(library.AudioBufferSource.last.closed,true);
+  });
+});
+
+test('MP4 engine cancels output and closes partial sources when source setup fails', async () => {
+  await withMp4TestGlobals(async TestCanvas=>{
+    const library=createMockMp4Library({failAudioSource:true});
+    await assert.rejects(renderCanvasToMp4({
+      canvas:new TestCanvas(),durationSeconds:1,audioBuffer:audio(1),library,
+      drawFrame:async()=>{}
+    }),/simulated audio source setup failure/);
+    assert.equal(library.Output.last.cancelled,true);
+    assert.equal(library.CanvasSource.last.closed,true);
+  });
 });
