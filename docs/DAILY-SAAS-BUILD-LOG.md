@@ -67,3 +67,11 @@ Append new records at the end. Never delete or rewrite historical entries. Recor
 - **Issue #210:** Dispatch was accepted in run #8, and callback code/tests exist, but live readiness, D1 persistence, actual README read, and authenticated terminal callback remain NOT VERIFIED. No deployment or secret change.
 - **Separate Racing enhancement:** Driver personal records/history implemented on feature branch; CI run 47046725558 passed 23/23 tests. Local storage only; no deployment.
 - **PR handling:** PR #231 was opened by repository automation after the feature-branch push; no explicit create-PR action was called. PR #232 is also present. The feature branch is dirty/behind main and was not merged. No issues were closed by this branch.
+
+
+## 2026-12-03 — Feature branch synchronization
+
+- Merged current main commit 4679f69efda3221b80e0a9d302693801657a4c82 into feature/resolve-open-issues-20261203 using merge commit 5c4024f9030c97653e850909aec4309a22be4340.
+- Compare now reports ahead 30 / behind 0; PR #231 is mergeable=true and remains open.
+- PR #231 body now records that #91 was completed separately by PR #230; #77 and #210 remain unresolved.
+- No merge to main or issue closure was performed.
