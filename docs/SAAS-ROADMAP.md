@@ -58,3 +58,16 @@ Add new decisions and product entries below. Do not erase prior roadmap history.
 - **Privacy:** File processing stays in the browser; no network calls, tokens, cookies, or tracking.
 - **Limitations:** Static/offline export viewer only; it does not fetch live GitHub data or change issue/PR state.
 - **Status:** Implemented on feature branch; CI and owner review pending.
+
+
+## 2026-12-03 — Daily SaaS Factory completion correction
+
+- Issue #91 is completed by the TRTT Issue Radar MVP, not by the Racing profile enhancement.
+- PR #230 was merged by the repository owner; Product Factory CI run 47046291361 completed SUCCESS, and issue #91 was subsequently closed by github-actions[bot].
+- The earlier “CI and owner review pending” status for Issue Radar is superseded by this verified merge and CI result.
+
+## 2026-12-03 — Active Racing workspace enhancement
+
+- Personal Race Records & Recent History is a separate enhancement in products/trtt-world-racing/.
+- Feature-branch CI run 47046725558 passed 23/23 tests.
+- Local-storage-only; not deployed and not counted as a separate Daily SaaS MVP.

@@ -1,3 +1,4 @@
+import {summarizeRaces} from "./race-stats.mjs";
 (() => {
   "use strict";
   const STORE_KEY = "trtt-world-racing-v1";
@@ -42,7 +43,23 @@
   function buyUpgrade(id){const u=upgradeDefs.find(x=>x.id===id);if(!u)return;const levels=data.upgrades[data.selectedCar]||(data.upgrades[data.selectedCar]={engine:0,tyres:0,steering:0});const level=levels[id]||0;const cost=u.cost*(level+1);if(level>=3){toast("Upgrade is already at maximum level.");return}if(data.credits<cost){toast("Earn more credits by racing.");return}data.credits-=cost;levels[id]=level+1;saveData();renderGarage();renderStats();renderRaceSetup();toast(u.name+" upgraded to level "+(level+1))}
   function renderEvents(){$("eventGrid").innerHTML=tracks.map(t=>`<article class="panel event-card"><div class="track-card-art" style="background:linear-gradient(145deg,${t.colors[0]},${t.colors[1]} 58%,${t.colors[2]})"></div><div class="event-card-content"><span class="eyebrow">${t.region}</span><h2>${t.name}</h2><p>${t.description}</p><div class="event-details"><span>${t.length.toFixed(1)} KM</span><span>${t.level}</span><span>UP TO ${t.reward} CR</span></div><button class="btn btn-primary" data-event-track="${t.id}">ENTER EVENT ↗</button></div></article>`).join("")}
   function renderLeaderboard(){const sorted=[...data.races].sort((a,b)=>b.distance-a.distance).slice(0,12);$("leaderboardRows").innerHTML=sorted.length?sorted.map((r,i)=>`<div class="leader-row"><div class="leader-driver"><span class="rank-badge">${String(i+1).padStart(2,"0")}</span><span><b>${escapeHtml(r.driver)}</b><small>${r.car}</small></span></div><span>${r.track}</span><span>${r.distance.toFixed(2)} KM</span><span>+${fmt(r.reward)} CR</span></div>`).join(""):`<div class="leader-row"><span>No races yet — take your first lap!</span><span>—</span><span>—</span><span>—</span></div>`}
-  function renderProfile(){renderStats()}
+  function renderProfile(){renderStats();renderRaceHistory()}
+  function formatRaceDuration(ms){const seconds=Math.max(0,Math.floor(ms/1000));return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+  function renderRaceHistory(){
+    const summary=summarizeRaces(data.races);
+    const cards=[
+      ["RACES COMPLETED",String(summary.totalRaces)],
+      ["TOTAL DISTANCE",summary.totalDistance.toFixed(2)+" KM"],
+      ["FASTEST RUN",summary.fastestRace?formatRaceDuration(summary.fastestRace.durationMs):"—"],
+      ["CLEANEST RUN",summary.cleanestRace?summary.cleanestRace.collisions+" CONTACTS":"—"]
+    ];
+    $("raceHistorySummary").innerHTML=cards.map(([label,value])=>'<div class="race-record-card"><span>'+label+'</span><b>'+value+'</b></div>').join("");
+    $("raceHistory").innerHTML=summary.recentRaces.length?summary.recentRaces.map(race=>{
+      const stamp=Date.parse(race.date||"");
+      const date=Number.isFinite(stamp)?new Date(stamp).toLocaleDateString():"Date unavailable";
+      return '<div class="race-history-row"><div><b>'+escapeHtml(race.track||"Unknown track")+'</b><small>'+escapeHtml(race.car||"Unknown car")+' · '+date+'</small></div><strong>'+race.distance.toFixed(2)+' KM</strong><span>'+formatRaceDuration(race.durationMs)+'</span><span>'+race.collisions+' contacts</span></div>';
+    }).join(""):'<p class="muted race-history-empty">No completed races yet. Your next finish will appear here.</p>';
+  }
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
   function drawIdleTrack(){const canvas=$("raceCanvas");if(!canvas)return;const ctx=canvas.getContext("2d");drawScene(ctx,canvas.width,canvas.height,0,0,[],false)}
   function drawScene(ctx,w,h,offset,playerX,traffic,running,tokens=[]){const t=currentTrack();const horizon=h*.28;const sky=ctx.createLinearGradient(0,0,0,horizon);sky.addColorStop(0,t.colors[0]);sky.addColorStop(1,t.colors[1]);ctx.fillStyle=sky;ctx.fillRect(0,0,w,horizon);ctx.fillStyle=t.colors[2];ctx.fillRect(0,horizon,w,h-horizon);ctx.fillStyle="rgba(255,255,255,.08)";for(let i=0;i<8;i++){const x=((i*167+offset*.12)%(w+100))-50;ctx.beginPath();ctx.arc(x,horizon*.55,18+i%3*8,0,Math.PI*2);ctx.fill()}const roadTop=w*.27,roadBottom=w*.91;ctx.fillStyle="#11152D";ctx.beginPath();ctx.moveTo(w/2-roadTop/2,horizon);ctx.lineTo(w/2+roadTop/2,horizon);ctx.lineTo(w/2+roadBottom/2,h);ctx.lineTo(w/2-roadBottom/2,h);ctx.closePath();ctx.fill();ctx.strokeStyle="#FFFFFF";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(w/2-roadTop/2,horizon);ctx.lineTo(w/2-roadBottom/2,h);ctx.moveTo(w/2+roadTop/2,horizon);ctx.lineTo(w/2+roadBottom/2,h);ctx.stroke();ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=3;ctx.setLineDash([35,28]);ctx.lineDashOffset=-offset%63;for(let lane=-1;lane<=1;lane++){const top=w/2+lane*roadTop/6,bottom=w/2+lane*roadBottom/6;ctx.beginPath();ctx.moveTo(top,horizon);ctx.lineTo(bottom,h);ctx.stroke()}ctx.setLineDash([]);tokens.forEach(token=>{ctx.save();ctx.translate(w/2+token.x*(roadBottom*.42),token.y);ctx.rotate(Math.PI/4);ctx.fillStyle="#FFD700";ctx.fillRect(-8,-8,16,16);ctx.restore()});traffic.forEach(car=>drawCar(ctx,w/2+car.x*(roadBottom*.42),car.y,car.color,car.scale,false));if(running)drawCar(ctx,w/2+playerX*(roadBottom*.42),h*.79,"#E98BAF",1.08,true);else drawCar(ctx,w/2,h*.79,"#E98BAF",1.08,true);ctx.fillStyle="rgba(255,255,255,.55)";ctx.font="700 12px Orbitron";ctx.textAlign="center";ctx.fillText(t.name.toUpperCase(),w/2,24)}

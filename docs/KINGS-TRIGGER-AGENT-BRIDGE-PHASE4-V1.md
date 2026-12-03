@@ -448,3 +448,178 @@ The manual staging workflow was executed successfully and independently inspecte
 ## Readiness diagnostics — /readyz
 
 The public ingress exposes `GET /readyz` as a read-only readiness diagnostic. It checks that the configured D1 database contains the six required application tables (`tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log`) and calls the private runtime health endpoint through the existing Service Binding. The private runtime in turn probes the agent executor through its private Service Binding. The response exposes only component states; it never returns credentials, secret values, raw exceptions, or internal binding names. HTTP 200 means these configuration/connectivity checks passed; HTTP 503 means at least one component is not ready. This is a read-only check: it does not create a task, mutate D1, or prove that a GitHub event can complete end-to-end. A controlled staging event remains a separate verification step.
+
+
+
+## Cloudflare account availability checkpoint — 2026-12-02
+
+The owner confirmed that a Cloudflare account exists. This is an owner-reported fact; no Cloudflare connector/API access is available in this workspace, and no account, zone, Workers project, D1 database, billing state, free-tier eligibility, or permissions have been independently inspected. Treat Workers + D1 as a candidate only. Next safe step is owner-led read-only inspection of the Cloudflare dashboard and confirmation that Workers and D1 are available on the intended account. Do not request API tokens or secret values in chat. Do not create resources, change DNS, add secrets, or deploy without explicit approval. Blogger remains unchanged and is not the backend runtime.
+
+
+## Wrangler D1 provisioning command checkpoint — 2026-12-02
+
+The owner supplied `wrangler d1 create my-db-name` as the proposed D1 provisioning command. This is a real Cloudflare resource-creation operation when run in an authenticated Wrangler environment; it was **not executed** in this workspace. No Cloudflare CLI/session or Cloudflare account connector is available here, and no D1 database existence has been verified. Suggested resource name `trtt-king-memory` is only a naming suggestion, not a created resource. Before running, confirm the intended Cloudflare account and explicitly authorize creation; after execution, capture only the non-secret database name, database ID and binding details. Never share API tokens or credentials in chat. No Worker, D1 database, DNS, secret, deployment or Blogger change was made.
+
+
+## Wrangler D1 provisioning command checkpoint — 2026-12-02
+
+The owner supplied `wrangler d1 create my-db-name` as the proposed D1 provisioning command. This is a real Cloudflare resource-creation operation when run in an authenticated Wrangler environment; it was **not executed** in this workspace. No Cloudflare CLI/session or Cloudflare account connector is available here, and no D1 database existence has been verified. Suggested resource name `trtt-king-memory` is only a naming suggestion, not a created resource. Before running, confirm the intended Cloudflare account and explicitly authorize creation; after execution, capture only the non-secret database name, database ID and binding details. Never share API tokens or credentials in chat. No Worker, D1 database, DNS, secret, deployment or Blogger change was made.
+
+
+## Cloudflare D1 — owner-reported database creation and initial schema (2026-12-02)
+
+The owner reports that D1 database `trtt-king-db` was created successfully; dashboard showed storage 12.29 kB and Number of Tables 0. This is owner-reported and not independently read through Cloudflare API. The following initial schema is proposed for the existing GitHub Agent Bridge task/event model. It has **not** been executed against D1; table creation and SQL validation remain NOT TESTED until owner applies it and reads back the table list.
+
+Design: six tables — `tasks` (canonical task snapshot and unique task idempotency key), `events` (immutable inbound event records, event_id primary key), `execution_attempts` (retry/claim lifecycle), `checkpoints` (append-only verification evidence), `owner_approvals` (separate approval state/evidence), and `audit_log` (append-only audit trail). JSON arrays/objects mirror the existing task-state schema. Events, checkpoints and audit_log have update/delete rejection triggers. Foreign keys and indexes are included. Cloudflare D1 enforces foreign keys by default; the SQL intentionally does not try to toggle `PRAGMA foreign_keys` inside a D1 query.
+
+Security boundary: do not store HMAC secrets, GitHub tokens, private keys, OAuth credentials or any secret values in D1. Keep secrets in the runtime's secret manager. The database is not a substitute for the existing GitHub issue task source of truth until a D1 adapter is implemented, tested and approved.
+
+### Proposed SQL (not yet applied)
+
+```sql
+-- TRTT KING Trigger — initial Cloudflare D1 schema
+-- Apply once to database: trtt-king-db
+-- No credentials, API tokens, HMAC keys or private keys belong in this database.
+
+CREATE TABLE IF NOT EXISTS tasks (
+  task_id TEXT PRIMARY KEY,
+  issue_number INTEGER UNIQUE,
+  repository TEXT NOT NULL CHECK (repository = 'TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS'),
+  title TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 160),
+  owner_brief TEXT NOT NULL CHECK (length(owner_brief) BETWEEN 1 AND 4000),
+  macro_stage INTEGER NOT NULL CHECK (macro_stage BETWEEN 1 AND 6),
+  trigger_id INTEGER NOT NULL CHECK (trigger_id BETWEEN 1 AND 100),
+  status TEXT NOT NULL CHECK (status IN ('proposed','queued','in_progress','checkpoint_pending','waiting_for_owner','blocked','pr_open','completed','cancelled')),
+  risk_tier TEXT NOT NULL CHECK (risk_tier IN ('low','moderate','high')),
+  requested_action TEXT NOT NULL CHECK (requested_action IN ('inspect','dry_run','write_scoped_files','create_branch','create_pull_request','merge','delete','force_push','production_deploy','live_publish','dns_change','security_account_change','account_access_change','billing_payment','external_distribution')),
+  read_scope_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(read_scope_json)),
+  write_scope_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(write_scope_json)),
+  branch TEXT,
+  head_sha TEXT,
+  pull_request_url TEXT,
+  approval_required INTEGER NOT NULL DEFAULT 0 CHECK (approval_required IN (0,1)),
+  approval_status TEXT NOT NULL CHECK (approval_status IN ('not_required','pending','approved','rejected','expired','revoked')),
+  completed_steps_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(completed_steps_json)),
+  acceptance_checks_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(acceptance_checks_json)),
+  next_step TEXT,
+  stop_condition TEXT NOT NULL,
+  idempotency_key TEXT NOT NULL UNIQUE,
+  record_json TEXT NOT NULL CHECK (json_valid(record_json)),
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  last_verified_at TEXT,
+  CHECK (branch IS NULL OR branch LIKE 'feature/%'),
+  CHECK (head_sha IS NULL OR (length(head_sha) = 40 AND head_sha NOT GLOB '*[^0-9a-f]*')),
+  CHECK (approval_required = 1 OR approval_status = 'not_required'),
+  CHECK (risk_tier <> 'high' OR approval_required = 1)
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  event_id TEXT PRIMARY KEY,
+  task_id TEXT NOT NULL REFERENCES tasks(task_id),
+  event_type TEXT NOT NULL CHECK (event_type = 'kings.trigger.task.requested'),
+  action TEXT NOT NULL CHECK (action IN ('START','CONTINUE','VERIFY')),
+  payload_json TEXT NOT NULL CHECK (json_valid(payload_json)),
+  received_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS execution_attempts (
+  attempt_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  event_id TEXT NOT NULL REFERENCES events(event_id),
+  task_id TEXT NOT NULL REFERENCES tasks(task_id),
+  attempt_number INTEGER NOT NULL CHECK (attempt_number >= 1),
+  status TEXT NOT NULL CHECK (status IN ('claimed','completed','failed')),
+  started_at TEXT NOT NULL,
+  finished_at TEXT,
+  error_code TEXT,
+  output_summary TEXT,
+  UNIQUE (event_id, attempt_number)
+);
+
+CREATE TABLE IF NOT EXISTS checkpoints (
+  checkpoint_id TEXT PRIMARY KEY,
+  task_id TEXT NOT NULL REFERENCES tasks(task_id),
+  attempt_id INTEGER REFERENCES execution_attempts(attempt_id),
+  checkpoint_type TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('passed','failed','not_tested','not_verified','blocked')),
+  summary TEXT NOT NULL,
+  evidence_url TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS owner_approvals (
+  approval_id TEXT PRIMARY KEY,
+  task_id TEXT NOT NULL REFERENCES tasks(task_id),
+  requested_action TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','approved','rejected','expired','revoked')),
+  requested_at TEXT NOT NULL,
+  decided_at TEXT,
+  decided_by TEXT,
+  evidence_url TEXT,
+  decision_note TEXT
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  audit_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  actor_type TEXT NOT NULL CHECK (actor_type IN ('owner','agent','system')),
+  actor_id TEXT,
+  action TEXT NOT NULL,
+  resource_type TEXT NOT NULL,
+  resource_id TEXT NOT NULL,
+  details_json TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(details_json)),
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_tasks_status_updated ON tasks(status, updated_at);
+CREATE INDEX IF NOT EXISTS idx_events_task_received ON events(task_id, received_at);
+CREATE INDEX IF NOT EXISTS idx_attempts_task_started ON execution_attempts(task_id, started_at);
+CREATE INDEX IF NOT EXISTS idx_checkpoints_task_created ON checkpoints(task_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_approvals_task_status ON owner_approvals(task_id, status);
+CREATE INDEX IF NOT EXISTS idx_audit_resource_created ON audit_log(resource_type, resource_id, created_at);
+
+-- Append-only history tables: changes are recorded as new rows, never overwritten.
+CREATE TRIGGER IF NOT EXISTS events_no_update
+BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT, 'events are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS events_no_delete
+BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT, 'events are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS checkpoints_no_update
+BEFORE UPDATE ON checkpoints BEGIN SELECT RAISE(ABORT, 'checkpoints are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS checkpoints_no_delete
+BEFORE DELETE ON checkpoints BEGIN SELECT RAISE(ABORT, 'checkpoints are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS audit_log_no_update
+BEFORE UPDATE ON audit_log BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS audit_log_no_delete
+BEFORE DELETE ON audit_log BEGIN SELECT RAISE(ABORT, 'audit_log is append-only'); END;
+
+```
+
+### Apply and verify
+
+1. Select the existing `trtt-king-db` database in Cloudflare Dashboard > Workers & Pages > D1 > Console.
+2. Paste and execute the SQL above once. It uses `IF NOT EXISTS` for tables, indexes and triggers, so it can be re-run safely if a partial apply occurred; still inspect errors.
+3. Verify with `SELECT name, type FROM sqlite_master WHERE type IN ('table','index','trigger') ORDER BY type, name;` and `PRAGMA foreign_key_check;`.
+4. Expected six application tables: `tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log`; SQLite may also show `sqlite_sequence` because attempts/audit use AUTOINCREMENT.
+5. Do not populate production task data until the Worker/D1 adapter and migration tests are ready.
+
+**Status:** database creation — PASS (owner-reported); schema design — prepared; schema execution/read-back — NOT TESTED; production Agent Bridge runtime — NOT VERIFIED.
+
+
+## D1 schema execution and owner-console verification — PASS (2026-12-02)
+
+The owner applied the documented SQL to Cloudflare D1 database `trtt-king-db` and supplied console read-back. The inventory query returned all six application tables (`tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log`), all six planned performance indexes, and all six append-only triggers:
+
+- `events_no_update`, `events_no_delete`
+- `checkpoints_no_update`, `checkpoints_no_delete`
+- `audit_log_no_update`, `audit_log_no_delete`
+
+The output also included expected SQLite/Cloudflare system objects: constraint autoindexes, `sqlite_sequence`, and `_cf_KV`. The owner reports `PRAGMA foreign_key_check;` executed successfully with no violation rows. Therefore D1 schema object creation and current foreign-key integrity are **PASS based on owner-provided Cloudflare Console output**; the agent has not accessed the Cloudflare API directly.
+
+This verification does not establish a Worker/D1 adapter, migrations tested against Cloudflare, production HTTPS hosting, production secrets, a live Agent Bridge runtime, task execution, GitHub write access, or automatic ChatGPT wake-up. The append-only triggers block ordinary SQL UPDATE/DELETE operations on the three history tables, but are not tamper-proof against a database administrator altering the schema or dropping triggers. Do not populate production task data until the D1 adapter and migration/integration tests are ready.
+
+
+## Issue #210 live smoke-test reconciliation — 2026-12-03
+
+- The owner-only /king-trigger START comment was accepted and workflow run 46954907235 completed SUCCESS; the recorded outcome is dispatch accepted to the Cloudflare Agent Bridge.
+- The ingress worker contains an authenticated terminal callback route at /v1/runtime/events/{event_id}/complete|fail; the private runtime contains the callback handoff. Automated tests cover callback authentication, active-attempt matching, duplicate handling, and readiness checks.
+- A successful dispatch is not a terminal callback. Live /readyz success, D1 persistence for task TRTT-20261202-KING-SMOKE01, the runtime's actual README read, and a terminal completion callback remain NOT VERIFIED from the issue history.
+- Keep issue #210 open until a live staging run records the terminal result. No production deployment or secret access is authorized by this record.
