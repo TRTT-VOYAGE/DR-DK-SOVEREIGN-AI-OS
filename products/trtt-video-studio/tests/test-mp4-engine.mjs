@@ -66,16 +66,17 @@ test('export preflight rejects invalid dimensions, duration limits and malformed
 });
 
 class FakeVideo extends EventTarget {
-  constructor({ duration=5, currentTime=0, readyState=2 }={}) {
+  constructor({ duration=5, currentTime=0, readyState=2, autoSeek=true }={}) {
     super();
     this.duration=duration;
     this._currentTime=currentTime;
     this.readyState=readyState;
+    this.autoSeek=autoSeek;
   }
   get currentTime(){ return this._currentTime; }
   set currentTime(value){
     this._currentTime=value;
-    this.dispatchEvent(new Event('seeked'));
+    if(this.autoSeek)this.dispatchEvent(new Event('seeked'));
   }
 }
 
@@ -102,4 +103,35 @@ test('source video seek respects cancellation before starting', async () => {
   const controller=new AbortController();
   controller.abort();
   await assert.rejects(seekVideoToTime(new FakeVideo(),1,{signal:controller.signal}),{name:'AbortError'});
+});
+
+test('source video seek rejects the exact end timestamp because no frame exists there', async () => {
+  await assert.rejects(seekVideoToTime(new FakeVideo(),5),RangeError);
+});
+
+test('source video seek does not skip a small but meaningful timestamp difference', async () => {
+  const video=new FakeVideo({currentTime:1.5001});
+  const result=await seekVideoToTime(video,1.5);
+  assert.equal(result.actualTime,1.5);
+});
+
+test('source video seek waits for metadata before validating and seeking', async () => {
+  const video=new FakeVideo({readyState:0});
+  const pending=seekVideoToTime(video,2,{timeoutMs:100});
+  setTimeout(()=>{video.readyState=2;video.dispatchEvent(new Event('loadedmetadata'));},0);
+  const result=await pending;
+  assert.equal(result.actualTime,2);
+});
+
+test('source video seek can be cancelled while waiting for the seeked event', async () => {
+  const controller=new AbortController();
+  const video=new FakeVideo({autoSeek:false});
+  const pending=seekVideoToTime(video,2,{signal:controller.signal,timeoutMs:100});
+  controller.abort();
+  await assert.rejects(pending,{name:'AbortError'});
+});
+
+test('source video seek times out when the browser never emits seeked', async () => {
+  const video=new FakeVideo({autoSeek:false});
+  await assert.rejects(seekVideoToTime(video,2,{timeoutMs:5}),/Timed out waiting for source video event: seeked/);
 });
