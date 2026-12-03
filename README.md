@@ -198,3 +198,11 @@ All 100 selector values match the Owner's canonical trigger list. Each has a tas
 - [Live read-only Command Dashboard](apps/dk-command-dashboard/index.html)
 - [👑💎 One-Tap Trigger Board](apps/dk-command-dashboard/triggers.html) — mobile-first view of all 100 registry entries.
 - [Simple 1–100 Trigger Counter](apps/dk-command-dashboard/counter.html) — one button increments and saves a local count from 0 to 100; it does not dispatch jobs.
+
+
+## TRTT Video Studio — Bangladesh-first video SaaS workspace
+
+- [Product workspace](products/trtt-video-studio/README.md)
+- [Product requirements](docs/TRTT-VIDEO-STUDIO-PRD.md)
+- [Technical architecture](docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md)
+- [Local subtitle prototype](products/trtt-video-studio/prototype/index.html) — local preview, editable caption cues and SRT export only; no AI/cloud/MP4 rendering claim.
