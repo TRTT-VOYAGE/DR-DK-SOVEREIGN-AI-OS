@@ -59,6 +59,8 @@ The GitHub Pages deployment is a static browser demo. It intentionally does not 
 
 For a separately hosted API, define `window.DRDK_API_BASE` before loading `app.jsx`, for example with a deployment-specific configuration script that sets the base URL to the HTTPS API origin. The API host must implement the `GET /api/health` and `POST /api/chat` JSON contract. Do not put credentials in this browser configuration. The UI validates the response content type and JSON shape before displaying an answer.
 
+The local `GET /api/health` endpoint now distinguishes gateway liveness from AI readiness. It probes Ollama's `/api/tags` endpoint and reports `readiness: ready` only when the configured model is installed; an unreachable Ollama service, missing model, or invalid response is reported as `not_ready`. The browser status reflects that readiness instead of treating any HTTP 200 response as a working AI.
+
 ### Mobile / install-free boundary
 GitHub Pages can display the static interface without installing software on the phone. GitHub Pages does not execute Python or host the Llama model. Actual local inference requires Ollama, the Llama 3 model, and the Python gateway running on the same computer/device.
 
