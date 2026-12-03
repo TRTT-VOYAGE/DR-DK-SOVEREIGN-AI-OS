@@ -89,9 +89,12 @@ export async function decodeLocalAssetAudio({
       throw new Error('The primary audio track has invalid timing metadata.');
     }
     const audioEnd = Math.max(0, duration);
+    // Standalone audio clips start at their first decoded presentation sample.
+    // Video audio instead receives the video track origin from the editor so
+    // any audio lead/lag remains correctly positioned on the video timeline.
+    const mediaStart = mediaStartTimestamp === null ? firstTimestamp : Number(mediaStartTimestamp);
     const timelineDuration = Number.isFinite(mediaDurationSeconds) && mediaDurationSeconds > 0
-      ? mediaDurationSeconds : audioEnd;
-    const mediaStart = Number(mediaStartTimestamp);
+      ? mediaDurationSeconds : audioEnd - mediaStart;
     if (!Number.isFinite(timelineDuration) || timelineDuration <= 0 || !Number.isFinite(mediaStart) || mediaStart < 0) {
       throw new Error('Media timeline duration or start timestamp is invalid.');
     }
