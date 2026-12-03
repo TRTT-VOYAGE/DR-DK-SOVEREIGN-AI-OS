@@ -264,7 +264,8 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    if(!clips.length){setStatus('Add at least one clip to Video Track A before rendering.');return}
    if(typeof MediaRecorder==='undefined'||!HTMLCanvasElement.prototype.captureStream){setStatus('This browser does not support local WebM rendering.');return}
    if(typeof AudioContext==='undefined'&&!window.webkitAudioContext){setStatus('Web Audio is unavailable; audio mixing cannot run in this browser.');return}
-   const candidates=format==='mp4'?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.42E01E','video/mp4']:['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];\n   const mimeType=candidates.find(type=>MediaRecorder.isTypeSupported(type));
+   const candidates=format==='mp4'?['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1.42E01E','video/mp4']:['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+   const mimeType=candidates.find(type=>MediaRecorder.isTypeSupported(type));
    if(!mimeType){setStatus(format==='mp4'?'MP4 export is unavailable: this browser does not expose a supported MP4 recording codec. No file was created.':'No supported WebM recording codec was found in this browser.');return}
    const parsedCues=[];
    for(let i=0;i<state.cues.length;i++){const cue=state.cues[i],start=timeToMs(cue.start),end=timeToMs(cue.end);if(start===null||end===null||end<=start||!cue.text.trim()){setStatus('Caption '+(i+1)+': fix start/end times and text before rendering.');return}parsedCues.push({start,end,text:cue.text.trim()})}
