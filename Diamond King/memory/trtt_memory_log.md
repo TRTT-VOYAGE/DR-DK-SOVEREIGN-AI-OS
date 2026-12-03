@@ -2541,3 +2541,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Sovereign Command Router:** run 46989335267 completed SUCCESS; route and adapter unit tests passed.
 - **Read-back:** main.py, app.jsx, tests/test_main_health.py, README.md, memory log and TRTT MAGIC dashboard were read back from the PR branch. PR metadata refresh reported mergeable=true, changed_files=6, additions=152, deletions=9.
 - **Remaining:** PR is not merged. Actual Ollama inference, GitHub Pages runtime, Cloudflare deployment/readiness, real task event end-to-end execution, automatic ChatGPT wake-up and current per-fork audit remain NOT VERIFIED. No GitLab backup, Blogger or Telegram action.
+
+
+## 2026-12-03 — Standing rules are given once, then applied automatically
+
+- **Trigger:** Owner clarified that rules and operating instructions are provided once and must be followed across future chats; do not ask the owner to repeat the same rules in every conversation.
+- **Decision:** Treat established project instructions, durable preferences, approval boundaries, security requirements and response conventions as standing rules. Apply them automatically in each relevant chat without repeatedly asking for confirmation or restatement.
+- **Clarification boundary:** Ask only when a genuinely new decision, missing essential detail, changed scope, or approval-gated action requires the owner's input. A previously granted standing instruction is not a reason to ask again.
+- **Truth requirement:** Never claim that every historical chat has been imported or that GitHub memory is complete unless each source and update has been verified. Distinguish ChatGPT context/memory from GitHub append-only records.
+- **Scope:** This is a governance/memory update only. No unrelated repository changes, secrets, merge, deployment, GitLab backup, Blogger publishing or Telegram publication.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/standing-rules-one-time-20261203
+- **Verification:** Feature branch created from main. Read-back, PR creation and PR status are pending; do not claim PASS until verified.
