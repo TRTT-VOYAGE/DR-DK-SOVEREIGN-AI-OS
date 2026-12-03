@@ -69,7 +69,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
 </main>
 <script type="module">
 import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mjs';
-import { getVideoEffectFilter, normalizeVideoEffects } from './timeline-export-core.mjs';
+import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes, interpolateOverlayTransform } from './timeline-export-core.mjs';
 (() => {
  const $ = id => document.getElementById(id);
  const state = {assets:[],clips:[],audioClips:[],cues:[],activeClip:0,selectedClip:null,objectUrl:null,playing:false,sequence:false};
@@ -90,22 +90,8 @@ import { getVideoEffectFilter, normalizeVideoEffects } from './timeline-export-c
  const msToSrt=ms=>{const n=Math.max(0,Math.round(ms)),h=Math.floor(n/3600000),m=Math.floor(n%3600000/60000),s=Math.floor(n%60000/1000),z=n%1000;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(z).padStart(3,'0')};
  const seconds=value=>{const n=Number(value);return Number.isFinite(n)&&n>=0?n:0};
  const safeName=name=>String(name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function overlayKeyframes(clip){
-   const fallback=[
-     {at:0,x:clip.x??72,y:clip.y??8,width:clip.width??24,opacity:clip.opacity??1},
-     {at:1,x:clip.endX??clip.x??72,y:clip.endY??clip.y??8,width:clip.endWidth??clip.width??24,opacity:clip.endOpacity??clip.opacity??1}
-   ];
-   const source=Array.isArray(clip.keyframes)&&clip.keyframes.length?clip.keyframes:fallback;
-   return source.map(frame=>({at:Math.max(0,Math.min(1,Number(frame.at)||0)),x:Math.max(0,Math.min(100,Number(frame.x??72))),y:Math.max(0,Math.min(100,Number(frame.y??8))),width:Math.max(5,Math.min(100,Number(frame.width??24))),opacity:Math.max(0,Math.min(1,Number(frame.opacity??1))),easing:['linear','ease-in','ease-out','ease-in-out'].includes(frame.easing)?frame.easing:'linear'})).sort((a,b)=>a.at-b.at);
- }
- function overlayTransformAt(clip,progress){
-   const frames=overlayKeyframes(clip),t=Math.max(0,Math.min(1,progress));
-   if(t<=frames[0].at)return frames[0];
-   for(let i=1;i<frames.length;i++){
-     if(t<=frames[i].at){const a=frames[i-1],b=frames[i],span=b.at-a.at,raw=span?Math.max(0,Math.min(1,(t-a.at)/span)):1;const p=a.easing==='ease-in'?raw*raw:a.easing==='ease-out'?1-(1-raw)*(1-raw):a.easing==='ease-in-out'?(raw<.5?2*raw*raw:1-Math.pow(-2*raw+2,2)/2):raw;return {x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,width:a.width+(b.width-a.width)*p,opacity:a.opacity+(b.opacity-a.opacity)*p};}
-   }
-   return frames[frames.length-1];
- }
+ function overlayKeyframes(clip){return normalizeOverlayKeyframes(clip)}
+ function overlayTransformAt(clip,progress){return interpolateOverlayTransform(overlayKeyframes(clip),progress)}
  function renderOverlayKeyframes(clip,container){
    container.replaceChildren();
    const heading=document.createElement('strong');heading.textContent='Motion keyframes';container.append(heading);
@@ -473,7 +459,7 @@ import { getVideoEffectFilter, normalizeVideoEffects } from './timeline-export-c
      if(data.format!=='trtt-video-studio-project'||![1,2,3].includes(data.version)||!Array.isArray(data.clips)||!Array.isArray(data.captions))throw new Error('Unsupported project format.');
      if(data.clips.length>500||data.captions.length>5000)throw new Error('Project exceeds supported item limits.');
      state.selectedClip=null;
-     const loadedClips=data.clips.map((c,index)=>({id:String(c.id||newTimelineId('video-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool','vivid','soft'].includes(c.effect)?c.effect:'none',effects:Array.isArray(c.effects)?c.effects.filter(effect=>['mono','warm','cool','vivid','soft'].includes(effect)).slice(0,8):normalizeVideoEffects(['none','mono','warm','cool','vivid','soft'].includes(c.effect)?c.effect:'none'),fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?c.keyframes.slice(0,100).map(k=>({at:Math.max(0,Math.min(1,Number(k.at)||0)),x:Math.max(0,Math.min(100,Number(k.x??72))),y:Math.max(0,Math.min(100,Number(k.y??8))),width:Math.max(5,Math.min(100,Number(k.width??24))),opacity:Math.max(0,Math.min(1,Number(k.opacity??1))),easing:['linear','ease-in','ease-out','ease-in-out'].includes(k.easing)?k.easing:'linear'})):undefined}));
+     const loadedClips=data.clips.map((c,index)=>({id:String(c.id||newTimelineId('video-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool','vivid','soft'].includes(c.effect)?c.effect:'none',effects:Array.isArray(c.effects)?c.effects.filter(effect=>['mono','warm','cool','vivid','soft'].includes(effect)).slice(0,8):normalizeVideoEffects(['none','mono','warm','cool','vivid','soft'].includes(c.effect)?c.effect:'none'),fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?normalizeOverlayKeyframes({...c,keyframes:c.keyframes.slice(0,100)}):undefined}));
      const loadedAudioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map((c,index)=>({id:String(c.id||newTimelineId('audio-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0)),fadeIn:Math.max(0,Number(c.fadeIn)||0),fadeOut:Math.max(0,Number(c.fadeOut)||0)}));
      const loadedCues=data.captions.map((c,index)=>({id:String(c.id||newTimelineId('caption-'+(index+1))),start:String(c.start||''),end:String(c.end||''),text:String(c.text||'').slice(0,10000)}));
      dispatchTimelineCommand({type:'timeline.replace',payload:{document:{clips:loadedClips,audioClips:loadedAudioClips,cues:loadedCues}}});
