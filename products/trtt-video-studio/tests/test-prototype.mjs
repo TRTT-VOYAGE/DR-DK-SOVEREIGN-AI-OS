@@ -242,3 +242,32 @@ test('MP4 engine test bench exposes an active cancellation control', async () =>
   assert.match(harness, /signal:activeController\.signal/);
   assert.match(harness, /activeController\.abort\(\)/);
 });
+
+
+test('T03 editor workspace keeps media-bin rendering independent from clip inspector state', () => {
+  const start = html.indexOf('function renderAssets(){');
+  const end = html.indexOf('function renderClipInspector(){', start);
+  assert.ok(start >= 0 && end > start, 'media-bin renderer and clip inspector have separate boundaries');
+  const mediaBin = html.slice(start, end);
+  assert.ok(!mediaBin.includes('trackName'), 'media-bin rendering must not depend on a timeline track variable');
+  assert.ok(!mediaBin.includes('clip.'), 'media-bin rendering must not reference an undefined clip');
+  assert.match(mediaBin, /addClip\(asset\.id\)/);
+  assert.match(mediaBin, /addAudioClip\(asset\.id\)/);
+});
+
+test('T03 clip inspector edits the selected clip and exposes track-specific controls', () => {
+  assert.match(html, /id="clipInspector"/);
+  assert.match(html, /state\.selectedClip/);
+  assert.match(html, /function renderClipInspector\(\)/);
+  assert.match(html, /Visual effect/);
+  assert.match(html, /renderOverlayKeyframes\(clip,keyframes\)/);
+  assert.match(html, /selectClip\.addEventListener\('click'/);
+});
+
+test('T03 editor keyboard shortcuts ignore editable controls and support playback, delete and escape', () => {
+  assert.match(html, /document\.addEventListener\('keydown'/);
+  assert.match(html, /event\.code==='Space'/);
+  assert.match(html, /event\.key==='Delete'\|\|event\.key==='Backspace'/);
+  assert.match(html, /event\.key==='Escape'/);
+  assert.match(html, /target\.isContentEditable/);
+});
