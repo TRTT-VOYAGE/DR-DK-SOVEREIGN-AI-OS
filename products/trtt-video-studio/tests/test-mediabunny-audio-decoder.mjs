@@ -254,3 +254,43 @@ test('decoder rejects missing Mediabunny API components', async () => {
     library: { Input: class {}, ALL_FORMATS: [], BlobSource: class {} }
   }), /missing AudioBufferSink/i);
 });
+
+
+test('decoder rejects malformed decoded audio chunk metadata before allocating source nodes', async () => {
+  await withOfflineContext(async () => {
+    const malformed = [
+      { length: 0 },
+      { numberOfChannels: 0 },
+      { numberOfChannels: 33 },
+      { sampleRate: Infinity },
+      { duration: NaN }
+    ];
+    for (const patch of malformed) {
+      const buffer = new FakeAudioBuffer(1, 4, 4);
+      Object.assign(buffer, patch);
+      const { api, state } = createLibrary({
+        chunks: [{ timestamp: 0.5, buffer }]
+      });
+      await assert.rejects(decodeLocalAssetAudio({
+        file, mediaDurationSeconds: 2, audioContext: new FakeAudioContext(4),
+        library: api
+      }), /invalid decoded audio chunk/i);
+      assert.equal(state.disposed, true);
+    }
+  });
+});
+
+test('decoder rejects unsafe decoded chunk byte arithmetic', async () => {
+  await withOfflineContext(async () => {
+    const buffer = new FakeAudioBuffer(32, Number.MAX_SAFE_INTEGER, 48000);
+    buffer.duration = 1;
+    const { api, state } = createLibrary({
+      chunks: [{ timestamp: 0.5, buffer }]
+    });
+    await assert.rejects(decodeLocalAssetAudio({
+      file, mediaDurationSeconds: 2, audioContext: new FakeAudioContext(4),
+      library: api
+    }), /chunk size is outside the safe memory range/i);
+    assert.equal(state.disposed, true);
+  });
+});
