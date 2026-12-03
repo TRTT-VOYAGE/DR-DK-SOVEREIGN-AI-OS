@@ -96,7 +96,8 @@ export async function decodeLocalAssetAudio({
       throw new Error('Media timeline duration or start timestamp is invalid.');
     }
     const mediaEnd = Math.min(mediaStart + timelineDuration, audioEnd);
-    if (mediaEnd <= mediaStart || mediaStart >= audioEnd) {
+    const decodeStart = Math.max(mediaStart, firstTimestamp);
+    if (mediaEnd <= decodeStart || decodeStart >= audioEnd) {
       throw new Error('The primary audio track has no samples inside the media timeline.');
     }
     const frameCount = Math.max(1, Math.ceil(timelineDuration * audioContext.sampleRate));
@@ -112,7 +113,7 @@ export async function decodeLocalAssetAudio({
     const sink = new api.AudioBufferSink(track);
     let chunks = 0;
     let decodedInputBytes = 0;
-    for await (const wrapped of sink.buffers(mediaStart, mediaEnd)) {
+    for await (const wrapped of sink.buffers(decodeStart, mediaEnd)) {
       if (signal?.aborted) throw abortError();
       const buffer = wrapped?.buffer;
       const timestamp = Number(wrapped?.timestamp);
@@ -122,7 +123,7 @@ export async function decodeLocalAssetAudio({
       decodedInputBytes += buffer.length * buffer.numberOfChannels * Float32Array.BYTES_PER_ELEMENT;
       if (decodedInputBytes > maxDecodedBytes) throw new RangeError('Decoded audio chunks exceed the configured memory budget.');
       const destinationTime = Math.max(0, timestamp - mediaStart);
-      const sourceOffset = Math.max(0, mediaStart - timestamp);
+      const sourceOffset = Math.max(0, decodeStart - timestamp);
       const availableDuration = Math.min(buffer.duration - sourceOffset, timelineDuration - destinationTime);
       if (availableDuration <= 0 || destinationTime >= timelineDuration) continue;
       const source = offline.createBufferSource();
