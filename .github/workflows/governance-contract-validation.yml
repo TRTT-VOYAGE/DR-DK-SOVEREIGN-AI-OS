@@ -13,6 +13,7 @@ on:
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
       - "tests/test_kings_trigger_worker.mjs"
+      - "tests/test_dk_callback_integrity_audit.mjs"
       - "tests/test_kings_trigger_private_runtime.mjs"
       - "tests/test_kings_trigger_agent_executor.mjs"
       - "wrangler.ingress.toml"
@@ -126,6 +127,8 @@ jobs:
         run: node --test tests/test_kings_trigger_d1_event_store.mjs
       - name: Run KING Trigger Cloudflare Worker ingress contract tests
         run: node --test tests/test_kings_trigger_worker.mjs
+      - name: Run DK-008 callback integrity audit
+        run: node --test tests/test_dk_callback_integrity_audit.mjs
       - name: Run KING Trigger private runtime contract tests
         run: node --test tests/test_kings_trigger_private_runtime.mjs
       - name: Run KING Trigger Agent Executor contract tests
