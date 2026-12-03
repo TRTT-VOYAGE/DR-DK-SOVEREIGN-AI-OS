@@ -3378,3 +3378,26 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Added a dedicated probe, contract tests, registry activation criteria, execution-worker dispatch/test/artifact steps, updated trigger-routing regression tests and this append-only memory record.
 - Ollama Local AI Engine remains a separate future trigger and is not included in DK-006.
 - Branch: `feature/dk-006-end-to-end-readiness-gate-20261203`. CI, receipt upload, complete read-back and PR verification pending; no main write or production deployment.
+
+## 2026-12-03 — DK-006 initial CI syntax failure and repair
+
+- Execution Worker run 47070102479 passed registry routing and the DK-002 through DK-005 probe suites, then failed while parsing the new DK-006 probe at the in-memory D1 fixture object literal; no DK-006 probe execution or receipt upload occurred.
+- Governance Contract Validation run 47070102494 passed, including registry consistency and existing governance/Agent Bridge contracts.
+- Corrected the D1 fixture's nested object/function braces without changing the readiness contract or production boundary. A fresh feature-branch push is required before DK-006 can be verified.
+- The failure is retained as evidence. DK-006 remains pending until its rerun, receipt upload and PR checks pass.
+
+## 2026-12-03 — DK-006 second CI failure and assertion refinement
+
+- After repairing the D1 fixture syntax, run 47070481812 passed the four structural readiness tests: healthy full-stack readiness; all five fail-closed degradation cases; liveness/readiness separation; and explicit no-production-contact receipt fields.
+- The fifth test failed because it prohibited generic diagnostic field-name text rather than checking for leaked secrets or exceptions. The receipt is designed to report component states; field-name matching was overbroad.
+- Refined that assertion to check actual private-key markers, fixture credential labels, exception text and private-key environment variable names. Credential-value non-disclosure remains separately asserted.
+- DK-006 remains pending the next CI run, receipt artifact and PR checks.
+
+## 2026-12-03 — DK-006 feature-branch verification and follow-up PR required
+
+- Corrected DK-006 D1 fixture syntax and refined the non-disclosure test after recording both failed CI attempts; the failure history is intentionally preserved above.
+- Execution Worker run `47070650558` on commit `a5e9edd383e47080b13511154978a835c6e16a77` completed SUCCESS. Registry validation, DK-003/004/005/002 probe suites, all five DK-006 tests, DK-006 receipt execution, full Agent Bridge/Worker/Runtime/Executor/Trigger contracts, durable task-state validation/tests and all six receipt uploads passed.
+- DK-006 receipt artifact: `dk-trigger-006-end-to-end-readiness-25`, artifact ID `15701579106` (932 bytes, not expired). It records six passing scenarios and all production-contact flags false.
+- PR #242 was merged at the earlier head `420d6bb9ba194184bdde56d00a1dd349b6bd2d36` as merge commit `3c6d89a453687478490d278f946f1062680bc1b0`, before the subsequent CI repairs. Main now contains the DK-006 registry, plan, workflow and initial probe/tests, but not the follow-up fixture/test repairs.
+- Follow-up PR is required to bring the verified repair commits to main. Do not mark the repaired DK-006 implementation fully integrated until that follow-up PR is checked, merged and read back from main.
+- No production ingress, D1, runtime, executor or GitHub App operation was contacted. No production deployment was performed. Ollama remains separate and out of scope.
