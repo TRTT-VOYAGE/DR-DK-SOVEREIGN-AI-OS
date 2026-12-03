@@ -3286,3 +3286,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 - First GitHub Actions run 47060956840 exposed one over-broad receipt test: it rejected the descriptive word "secrets" in a limitation statement, not an actual credential value.
 - Refined the limitation wording to state that production bindings/D1 are not inspected; no credentials were present in the receipt. Re-run required before Trigger 002 can count as verified.
+
+
+## 2026-12-03 — DK-100 Trigger 002 CI verification
+
+- Corrected the initial over-broad receipt-text assertion; the second run completed successfully.
+- GitHub Actions run 47061061380: SUCCESS. Trigger 002 contract suite, deterministic ingress health probe, existing Agent Bridge/Worker/Runtime/Executor contract suites, durable task-state validation and unit tests all passed.
+- Trigger 002 receipt artifact: dk-trigger-002-ingress-health-5 (artifact ID 15697710542, 627 bytes). Trigger 001 receipt artifact: dk-trigger-001-receipt-5 (artifact ID 15697730274).
+- The probe is CI-local with in-memory bindings; deployment_probe_performed=false. No production endpoint or secrets were contacted.
+- PR #236 remains OPEN and unmerged. Branch registry records two implemented triggers; canonical main remains at one implemented trigger until owner merges PR #236. No main write or production deployment.
