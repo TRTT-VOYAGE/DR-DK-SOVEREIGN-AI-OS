@@ -616,6 +616,16 @@
     <li>CI, branch read-back and PR review are pending. No production D1 access, deployment, secret access or main write.</li>
   </ul>
 </section>
+
+<section id="dk003-workflow-syntax-repair-2026-12-03">
+  <h2>2026-12-03 — DK-003 workflow syntax repair</h2>
+  <ul>
+    <li>Initial Actions run <code>47065840948</code> failed before job creation; GitHub reported zero jobs.</li>
+    <li>Root cause: workflow-dispatch validation command was authored as a plain YAML scalar containing a colon-space sequence.</li>
+    <li>Replaced it with a folded YAML block scalar and corrected the trigger registry test title.</li>
+    <li>Rerun and CI evidence remain pending; DK-003 is not yet verified.</li>
+  </ul>
+</section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

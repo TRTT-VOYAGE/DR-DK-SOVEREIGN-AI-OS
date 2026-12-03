@@ -3315,3 +3315,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Scope: read SQLite schema metadata only through a D1-compatible binding; require the six canonical tables; fail closed for missing binding, malformed result, query error or missing tables; emit a non-secret receipt with production_d1_contacted=false.
 - No production D1 binding/data, Cloudflare deployment, secrets, customer rows, external repository or main branch writes are touched.
 - DK-003 must remain unactivated until CI checks and read-back prove the implementation; then open/update one PR for owner review.
+
+
+## 2026-12-03 — DK-003 workflow syntax repair
+
+- Initial feature-branch Actions run 47065840948 failed before job creation (zero jobs); the workflow-dispatch validation command was a plain YAML scalar containing a colon-space sequence.
+- Changed that command to a folded YAML block scalar so the embedded JavaScript is parsed as a shell command, not YAML mapping syntax.
+- Corrected the registry test title to match its asserted three implemented / 97 planned state.
+- The initial failure is retained as evidence; rerun required before DK-003 can be marked verified.
