@@ -196,3 +196,4 @@ All 100 selector values match the Owner's canonical trigger list. Each has a tas
 - [Memory OS, Write Power and Command Dashboard architecture and acceptance contract](docs/DR-DK-CORE-CAPABILITY-PILLARS.md)
 - [Core capability implementation foundation and verified boundaries](docs/DR-DK-CORE-CAPABILITY-IMPLEMENTATION.md)
 - [Live read-only Command Dashboard](apps/dk-command-dashboard/index.html)
+- [👑💎 One-Tap Trigger Board](apps/dk-command-dashboard/triggers.html) — mobile-first view of all 100 registry entries; opens the matching GitHub workflow form and preserves the explicit dispatch confirmation.
