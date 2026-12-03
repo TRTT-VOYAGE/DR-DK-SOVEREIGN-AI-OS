@@ -53,7 +53,7 @@ function createLibrary({ audioTrack = true, chunks = [{ timestamp: 0.5, buffer: 
     async getPrimaryAudioTrack() {
       if (!audioTrack) return null;
       return {
-        async computeDuration() { return 1; },
+        async computeDuration() { return 1.5; },
         async getFirstTimestamp() { return 0.5; },
         async getCodecParameterString() { return 'mp4a.40.2'; }
       };
