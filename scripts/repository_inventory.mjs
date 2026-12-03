@@ -12,7 +12,7 @@ export async function fetchOwnerRepositories({owner, token, fetchImpl = globalTh
 
   const repositories = [];
   for (let page = 1; page <= maxPages; page++) {
-    const url = `https://api.github.com/users/${owner}/repos?type=owner&sort=updated&per_page=${PAGE_SIZE}&page=${page}`;
+    const url = `https://api.github.com/users/${owner}/repos?type=owner&sort=created&direction=asc&per_page=${PAGE_SIZE}&page=${page}`;
     const response = await fetchImpl(url, {
       method: "GET",
       headers: {
@@ -39,7 +39,7 @@ export async function fetchOwnerRepositories({owner, token, fetchImpl = globalTh
   throw new Error(`Safety stop: repository pagination exceeded ${maxPages} pages`);
 }
 
-export function buildInventoryReport(rows, owner, generatedAt = new Date().toISOString()) {
+export function buildInventoryReport(rows, owner, generatedAt = new Date().toISOString(), tokenSource = "unspecified") {
   if (!Array.isArray(rows)) throw new Error("repository rows must be an array");
   if (typeof owner !== "string" || !/^[A-Za-z0-9-]+$/.test(owner)) throw new Error("owner is invalid");
   const repositories = rows.map(row => {
@@ -80,7 +80,8 @@ export function buildInventoryReport(rows, owner, generatedAt = new Date().toISO
     generated_at: generatedAt,
     owner,
     source: "GitHub REST API: users/{owner}/repos with pagination",
-    scope: "Repositories returned by this workflow token. A repository-scoped GITHUB_TOKEN does not prove complete private-repository coverage.",
+    token_source: tokenSource,
+    scope: "Repositories returned by this workflow token. A repository-scoped GITHUB_TOKEN does not prove complete owner or private-repository coverage; a dedicated read-only owner token can expand visibility but still does not prove authorship or licence.",
     counts,
     repositories
   };
@@ -93,6 +94,7 @@ export function renderStepSummary(report) {
     "",
     `- Generated: ${report.generated_at}`,
     `- Owner queried: ${report.owner}`,
+    `- Token source: ${report.token_source}`,
     `- Total returned: **${c.total_returned}**`,
     `- Public: ${c.public} · Private visible to token: ${c.private}`,
     `- Forks: ${c.forks} · Non-fork candidates: ${c.first_party_candidates} · Unknown fork status: ${c.unknown_fork_status}`,
@@ -109,7 +111,7 @@ async function main() {
   const owner = process.env.OWNER || "TRTT-VOYAGE";
   const token = process.env.GH_TOKEN;
   const rows = await fetchOwnerRepositories({owner, token});
-  const report = buildInventoryReport(rows, owner);
+  const report = buildInventoryReport(rows, owner, new Date().toISOString(), process.env.TOKEN_SOURCE || "unspecified");
   await writeFile("trtt-repository-inventory.json", JSON.stringify(report, null, 2) + "\n");
   const summary = renderStepSummary(report) + "\n";
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
