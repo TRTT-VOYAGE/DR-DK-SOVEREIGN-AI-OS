@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  MP4_ENGINE_VERSION,
-  DEFAULT_MP4_CONFIG,
-  buildFrameSchedule
+  MP4_ENGINE_VERSION, DEFAULT_MP4_CONFIG,
+  buildFrameSchedule, validateMp4ExportInputs
 } from '../prototype/mp4-export-engine.mjs';
+
+const audio = (duration=3, sampleRate=48000, numberOfChannels=2) => ({
+  duration, sampleRate, numberOfChannels,
+  length: Math.round(duration * sampleRate)
+});
 
 test('MP4 engine pins a reviewed Mediabunny version and bounded prototype profile', () => {
   assert.equal(MP4_ENGINE_VERSION, 'mediabunny@1.66.5');
@@ -28,11 +32,35 @@ test('frame schedule preserves the exact requested final duration', () => {
   assert.ok(Math.abs(frames[4].duration - 0.1) < 1e-10);
 });
 
-test('frame schedule rejects invalid duration and unsafe frame rates', () => {
+test('frame schedule rejects invalid duration, unsafe frame rates and oversized schedules', () => {
   for (const duration of [0, -1, NaN, Infinity]) {
     assert.throws(() => buildFrameSchedule(duration, 30), RangeError);
   }
   for (const frameRate of [0, -1, 1.5, 61, NaN]) {
     assert.throws(() => buildFrameSchedule(1, frameRate), RangeError);
   }
+  assert.throws(() => buildFrameSchedule(100_001, 1), RangeError);
+});
+
+test('export preflight accepts an aligned audio buffer and returns a bounded frame count', () => {
+  const result = validateMp4ExportInputs({
+    durationSeconds: 3, frameRate: 30, width: 1280, height: 720, audioBuffer: audio()
+  });
+  assert.equal(result.frameCount, 90);
+  assert.ok(result.durationTolerance >= 1 / 48000);
+});
+
+test('export preflight rejects audio duration drift greater than one sample', () => {
+  assert.throws(() => validateMp4ExportInputs({
+    durationSeconds: 3, audioBuffer: audio(3.01)
+  }), /audio duration must match/i);
+});
+
+test('export preflight rejects invalid dimensions, duration limits and malformed audio', () => {
+  const base = { durationSeconds: 3, audioBuffer: audio() };
+  assert.throws(() => validateMp4ExportInputs({ ...base, width: 4096 }), RangeError);
+  assert.throws(() => validateMp4ExportInputs({ ...base, height: 0 }), RangeError);
+  assert.throws(() => validateMp4ExportInputs({ ...base, durationSeconds: 31 }), RangeError);
+  assert.throws(() => validateMp4ExportInputs({ ...base, audioBuffer: null }), TypeError);
+  assert.throws(() => validateMp4ExportInputs({ ...base, audioBuffer: audio(3, 0) }), TypeError);
 });
