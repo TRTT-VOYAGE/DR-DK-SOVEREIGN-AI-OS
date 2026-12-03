@@ -178,3 +178,8 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 - Merge only when the owner has explicitly authorized that merge and GitHub confirms the current PR head is mergeable and all required protections/reviews/checks are satisfied. Never bypass a protection or fabricate a passing result.
 - Reply briefly with the outcome and essential evidence only. Use the exact closing phrase “Boss, problem fixed.” only when the fix is verified; otherwise state the actual blocker/status in one concise sentence.
 - This communication rule never overrides security, owner approval, repository boundaries, or truthful status reporting.
+
+
+## 👑💎 Clickable 100-Trigger Control Panel
+
+Open the repository **Actions** tab, choose **DR-DK — Clickable 100-Trigger Control Panel**, click **Run workflow**, select `TRIGGER-001` through `TRIGGER-100`, confirm `I_CONFIRM_READ_ONLY_ROUTING`, then click **Run workflow**. Open the resulting run to inspect its Summary and JSON receipt. This first release routes a selected trigger to its unique task definition and records an audit receipt; it does not wake ChatGPT or execute the task automatically. See [the full control-panel guide](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md).
