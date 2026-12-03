@@ -357,3 +357,16 @@ test('T11 Bengali Voice Studio records locally with explicit permission and adds
   assert.match(html, /getTracks\(\)\)track\.stop\(\)/);
   assert.match(html, /Nothing was uploaded/);
 });
+
+
+test('T12 AI creation workflow exposes a local plan preview and explicit reviewed apply action', () => {
+  assert.match(html, /ai-creation-workflow\.mjs/);
+  assert.match(html, /id="creationPrompt"/);
+  assert.match(html, /id="generateCreationPlan"/);
+  assert.match(html, /id="creationPlanPreview"/);
+  assert.match(html, /id="applyCreationPlan" disabled/);
+  assert.match(html, /createCreationPlan\(/);
+  assert.match(html, /type:'caption\.add'/);
+  assert.match(html, /state\.cues\.length\+pendingCreationPlan\.scenes\.length>5000/);
+  assert.match(html, /No AI API connected/);
+});

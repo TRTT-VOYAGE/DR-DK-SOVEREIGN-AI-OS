@@ -247,3 +247,14 @@ Regression source-contract coverage checks the explicit recording controls, micr
 **T11 scope boundary:** this is local microphone recording, not Bengali text-to-speech or voice cloning. No AI/TTS provider, external API, paid service, secret, server upload, speech recognition, transcript alignment, speaker diarization, noise-removal model, waveform visualization or cloud voice storage is integrated. Codec availability, microphone permission UX, recording recovery after tab suspension, actual recorded-file playback, Android/iOS device behavior, long-session memory and human Bengali voice-quality review remain NOT TESTED. Browser MediaRecorder output format varies by device; the selected extension follows the recorder-reported MIME type but is not a universal compatibility guarantee.
 
 **T11 status: IN PROGRESS — NOT PASS.** The local recording-to-Audio-Track foundation is implemented; Bengali voice generation and full cross-device audio acceptance remain open.
+
+
+## T12 — AI Creation Workflows: local starter-plan foundation (2026-12-03)
+
+Added a local creation-planning panel. A creator enters a brief, chooses Bengali/English/mixed caption language, duration (15/30/45/60 seconds) and output layout (9:16, 16:9 or 1:1), then previews a deterministic scene outline and starter captions. The creator must explicitly apply the reviewed captions; applying adds normal editable caption cues to the transactional timeline and respects the 5,000-caption limit and undo history.
+
+The new DOM-independent `ai-creation-workflow.mjs` module validates brief length (2,000 characters), language, duration and layout; classifies a small set of common brief categories; creates bounded scene timing and safe generic starter captions; and formats timestamps. Prompt and preview content are inserted as text, not HTML. No model call, network access, media upload, provider credential or external AI service is used.
+
+**Important honesty boundary:** this is a deterministic offline template planner and workflow scaffold, not generative AI. It does not understand arbitrary creative intent, generate scripts from facts, inspect media, create images/video, synthesize voice, or guarantee that suggested captions fit the actual footage. Every suggestion requires human review. A future model/provider adapter, consent and data-retention policy, cost controls, prompt-injection defenses, structured output validation and provider-specific evaluation are NOT IMPLEMENTED.
+
+**T12 status: IN PROGRESS — NOT PASS.** Unit and integration tests plus Product Factory CI are the next evidence gate; model-backed generation and end-to-end creator QA remain TODO.
