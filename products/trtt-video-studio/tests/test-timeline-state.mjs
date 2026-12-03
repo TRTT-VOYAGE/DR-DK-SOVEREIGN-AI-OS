@@ -32,6 +32,26 @@ test('timeline document validates clip tracks, trims, offsets and audio gain', (
   assert.throws(() => createTimelineDocument({ ...initial, audioClips: [{ ...initial.audioClips[0], gain: 3 }] }), /gain/i);
 });
 
+test('audio timeline state validates non-negative fades and trimmed duration bounds', () => {
+  assert.throws(() => createTimelineDocument({
+    ...initial,
+    audioClips: [{ ...initial.audioClips[0], fadeIn: -0.1 }]
+  }), /audio fade-in/i);
+  assert.throws(() => createTimelineDocument({
+    ...initial,
+    audioClips: [{ ...initial.audioClips[0], fadeIn: 2, fadeOut: 2 }]
+  }), /cannot overlap beyond/i);
+  const history = createTimelineHistory(initial);
+  applyTimelineCommand(history, {
+    type: 'audio.update',
+    payload: { id: 'a1', patch: { fadeIn: 0.5, fadeOut: 0.5 } }
+  });
+  assert.deepEqual(
+    [history.snapshot().audioClips[0].fadeIn, history.snapshot().audioClips[0].fadeOut],
+    [0.5, 0.5]
+  );
+});
+
 test('clip update supports source trims, track assignment and timeline offsets atomically', () => {
   const history = createTimelineHistory(initial);
   const next = applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'ov1', patch: { inPoint: 0.5, outPoint: 1.5, timelineStart: 4 } } });
