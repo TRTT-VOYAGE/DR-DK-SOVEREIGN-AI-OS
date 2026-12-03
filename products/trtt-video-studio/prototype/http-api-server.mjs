@@ -4,8 +4,9 @@ import { resolveVerifiedTenantPrincipal, authorizeTenantAction } from './tenant-
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 const REQUEST_ID = /^[A-Za-z0-9._:-]{1,128}$/;
+const BEARER = /^Bearer [A-Za-z0-9._~+/-]+=*$/i;
 const DEFAULT_BODY_LIMIT = 1024 * 1024;
-const JSON_TYPE = /^application\\/json(?:\\s*;|$)/i;
+const JSON_TYPE = /^application\/json(?:\s*;|$)/i;
 
 function httpError(status, code, message) {
   const error = new Error(message);
@@ -43,7 +44,7 @@ async function readJson(req, limit) {
   const type = req.headers['content-type'] ?? '';
   if (!JSON_TYPE.test(type)) throw httpError(415, 'JSON_REQUIRED', 'Content-Type application/json is required.');
   const declared = req.headers['content-length'];
-  if (declared !== undefined && (!/^\\d+$/.test(declared) || Number(declared) > limit)) {
+  if (declared !== undefined && (!/^\d+$/.test(declared) || Number(declared) > limit)) {
     throw httpError(413, 'BODY_TOO_LARGE', 'Request body exceeds the configured limit.');
   }
   const chunks = [];
@@ -80,16 +81,14 @@ function statusFor(error) {
   if (error?.code === 'UNAUTHENTICATED') return 401;
   if (error?.name === 'AuthorizationError') return 403;
   if (error?.name === 'ProjectConflictError') return 409;
-  if (error?.name === 'TypeError' || error?.name === 'RangeError') return 400;
   return 500;
 }
 
 function publicError(error, status) {
-  const known = status < 500;
   return {
     error: {
-      code: known ? (error.code ?? error.name ?? 'BAD_REQUEST') : 'INTERNAL_ERROR',
-      message: known ? error.message : 'An internal error occurred.'
+      code: status < 500 ? (error.code ?? error.name ?? 'REQUEST_ERROR') : 'INTERNAL_ERROR',
+      message: status < 500 ? error.message : 'An internal error occurred.'
     }
   };
 }
@@ -120,6 +119,9 @@ export function createVideoStudioApiServer({
   const origins = new Set(allowedOrigins.map(normalizeOrigin));
 
   async function principalFor(req, tenantId) {
+    if (typeof req.headers.authorization !== 'string' || !BEARER.test(req.headers.authorization)) {
+      throw httpError(401, 'UNAUTHENTICATED', 'A bearer access token is required.');
+    }
     let identity;
     try { identity = await authenticate(req); }
     catch { throw httpError(401, 'UNAUTHENTICATED', 'Authentication is required.'); }
@@ -136,16 +138,19 @@ export function createVideoStudioApiServer({
       const ready = result?.ready === true;
       return json(res, ready ? 200 : 503, { status: ready ? 'ready' : 'not_ready', requestId: rid });
     }
-    const collection = url.pathname.match(/^\\/v1\\/tenants\\/([^/]+)\\/projects$/);
-    const item = url.pathname.match(/^\\/v1\\/tenants\\/([^/]+)\\/projects\\/([^/]+)$/);
+    const collection = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects$/);
+    const item = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)$/);
     if (!collection && !item) throw httpError(404, 'NOT_FOUND', 'Route not found.');
-    const tenantId = safeId(decodeURIComponent((collection ?? item)[1]), 'Tenant id');
+    let tenantId;
+    try { tenantId = safeId(decodeURIComponent((collection ?? item)[1]), 'Tenant id'); }
+    catch (error) { if (error.status) throw error; throw httpError(400, 'INVALID_IDENTIFIER', 'Tenant id is invalid.'); }
     const principal = await principalFor(req, tenantId);
 
     if (collection && req.method === 'GET') {
       authorizeTenantAction({ principal, resource: { id: tenantId, tenantId }, action: 'project:read' });
       const records = await projects.listForTenant({ tenantId, principal });
-      if (!Array.isArray(records)) throw new TypeError('Project service must return an array.');
+      if (!Array.isArray(records)) throw new Error('Project service must return an array.');
+      if (records.some(record => record?.tenantId !== tenantId)) throw new Error('Project service returned a cross-tenant record.');
       return json(res, 200, { data: records, requestId: rid });
     }
     if (collection && req.method === 'POST') {
@@ -159,7 +164,9 @@ export function createVideoStudioApiServer({
       return json(res, 201, { data: created, requestId: rid }, { location: '/v1/tenants/' + tenantId + '/projects/' + projectId });
     }
     if (!item) throw httpError(405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
-    const projectId = safeId(decodeURIComponent(item[2]), 'Project id');
+    let projectId;
+    try { projectId = safeId(decodeURIComponent(item[2]), 'Project id'); }
+    catch (error) { if (error.status) throw error; throw httpError(400, 'INVALID_IDENTIFIER', 'Project id is invalid.'); }
     const project = await projects.getForTenant({ tenantId, projectId, principal });
     if (!project) throw httpError(404, 'NOT_FOUND', 'Project not found.');
     if (project.tenantId !== tenantId || project.id !== projectId) throw new Error('Project service violated tenant-scoped lookup contract.');
@@ -171,8 +178,7 @@ export function createVideoStudioApiServer({
     if (req.method === 'PATCH') {
       authorizeTenantAction({ principal, resource: project, action: 'project:update' });
       const body = await readJson(req, maxBodyBytes);
-      const allowed = Object.keys(body).every(key => ['name', 'document', 'expectedRevision'].includes(key));
-      if (!allowed) throw httpError(400, 'INVALID_PROJECT_PATCH', 'Only name, document and expectedRevision may be updated.');
+      if (!Object.keys(body).every(key => ['name', 'document', 'expectedRevision'].includes(key))) throw httpError(400, 'INVALID_PROJECT_PATCH', 'Only name, document and expectedRevision may be updated.');
       if (body.name !== undefined && (typeof body.name !== 'string' || !body.name.trim() || body.name.length > 160)) throw httpError(400, 'INVALID_PROJECT_NAME', 'Project name must contain 1–160 characters.');
       if (body.document !== undefined && (!body.document || typeof body.document !== 'object' || Array.isArray(body.document))) throw httpError(400, 'INVALID_PROJECT_DOCUMENT', 'Project document must be a JSON object.');
       if (body.expectedRevision !== undefined && (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 0)) throw httpError(400, 'INVALID_REVISION', 'expectedRevision must be a non-negative safe integer.');
@@ -204,10 +210,10 @@ export function createVideoStudioApiServer({
     }
     try {
       await route(req, res, rid);
-      logger.info({ event: 'http.request.completed', requestId: rid, method: req.method, path: new URL(req.url ?? '/', 'http://api.invalid').pathname, statusCode: res.statusCode });
+      try { logger.info({ event: 'http.request.completed', requestId: rid, method: req.method, path: new URL(req.url ?? '/', 'http://api.invalid').pathname, statusCode: res.statusCode }); } catch {}
     } catch (error) {
       const status = statusFor(error);
-      logger.error({ event: 'http.request.failed', requestId: rid, method: req.method, statusCode: status, errorCode: status >= 500 ? 'INTERNAL_ERROR' : (error.code ?? error.name ?? 'REQUEST_ERROR') });
+      try { logger.error({ event: 'http.request.failed', requestId: rid, method: req.method, statusCode: status, errorCode: status >= 500 ? 'INTERNAL_ERROR' : (error.code ?? error.name ?? 'REQUEST_ERROR') }); } catch {}
       if (!res.headersSent) json(res, status, { ...publicError(error, status), requestId: rid }, cors);
       else res.destroy();
     }
