@@ -3410,3 +3410,26 @@ This file is an append-only operational record. Add new entries at the end; neve
 - PR #243 is closed/merged. Main read-back at `209df7accf7f31a7b665562f38ad5a7334237f09` confirms the repaired probe, refined test, registry count 6, execution plan, workflow, and both canonical memory files.
 - The earlier note that a follow-up PR was required is historical and was resolved by PR #243. DK-006 is now integrated on main. CI evidence proves in-process contracts only; production ingress, D1, runtime, executor and GitHub App were not contacted, and no production deployment occurred.
 - Ollama Local AI Engine remains a separate future trigger, not part of DK-006.
+
+
+## 2026-12-03 — Core capability foundation implementation proposal
+
+- **Scope:** First bounded implementation foundation for the owner-approved Memory OS, Write Power and Command Dashboard pillars. This is cross-cutting work; no DK-100 trigger ID is created or activated by this change.
+- **Memory OS:** Add an adapter-based append-only journal contract with stable event/task identity, idempotency, repository validation, credential-shaped payload rejection and integrity/read-back checks. The adapter requires an atomic append-if-absent store; no production D1 or deployed persistence is claimed.
+- **Write Power:** Reuse the existing GitHub App write adapter and its fixture tests for feature-branch-only scoped writes, explicit path allowlists, permission checks and PR creation without merge/delete operations. No production App token or repository secret is used by CI.
+- **Command Dashboard:** Add a mobile-first read-only dashboard that retrieves the public canonical registry, open PRs, recent Actions runs and latest memory-file commit from GitHub public APIs. It shows source freshness/errors and keeps the durable task feed explicitly NOT CONNECTED until a verified task API exists.
+- **Safety:** No direct main write, no force push, no merge, no deployment, no secret access and no mutation outside this repository.
+- **Branch:** feature/core-capability-foundation-20261203
+- **Verification:** Pending branch read-back, deterministic tests, GitHub Actions and PR checks.
+- **Next step:** Owner reviews and merges the PR; production persistence, authenticated multi-repository write orchestration and a private task feed remain separate milestones.
+
+
+## 2026-12-03 — Core capability foundation CI verification
+
+- Feature branch: feature/core-capability-foundation-20261203
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/246 (OPEN; not merged).
+- GitHub Actions execution worker run 47076824959: SUCCESS. Combined Node test command: 115 tests, 115 passed, 0 failed. The new core capability suite passed its five tests, including append/idempotency/read-back, credential rejection, dashboard registry reconciliation and explicit NOT CONNECTED task-feed state.
+- Existing GitHub App Write Power fixture tests passed within the worker suite; no production installation token was used.
+- Governance Contract Validation run 47076825030: SUCCESS. Auto-Pilot run 47076825093: SUCCESS. PR required checks are being reconciled against the final head.
+- No production D1, Cloudflare runtime, external repository, deployment, secret or main-branch write was contacted. Trigger registry count was not changed.
+- **Verified boundary:** memory journal is an adapter contract backed only by CI fixture storage; production persistence/recovery is NOT VERIFIED. Dashboard uses public GitHub registry/PR/Actions/memory-commit metadata; durable task feed is NOT CONNECTED.

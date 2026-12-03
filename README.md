@@ -194,3 +194,5 @@ All 100 selector values match the Owner's canonical trigger list. Each has a tas
 ## DR-DK OS — Three Core Capability Pillars
 
 - [Memory OS, Write Power and Command Dashboard architecture and acceptance contract](docs/DR-DK-CORE-CAPABILITY-PILLARS.md)
+- [Core capability implementation foundation and verified boundaries](docs/DR-DK-CORE-CAPABILITY-IMPLEMENTATION.md)
+- [Live read-only Command Dashboard](apps/dk-command-dashboard/index.html)
