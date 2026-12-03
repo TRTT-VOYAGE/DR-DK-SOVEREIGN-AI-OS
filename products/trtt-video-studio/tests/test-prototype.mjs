@@ -32,6 +32,14 @@ test('project edit data can be saved and safely loaded with bounded input', () =
   assert.match(html, /Re-import source media/);
 });
 
+test('SRT export uses strict shared timestamp parsing and deferred object URL cleanup', () => {
+  assert.match(html, /parseCaptionTimestamp, serializeSrt/);
+  assert.match(html, /const timeToMs=parseCaptionTimestamp/);
+  assert.match(html, /const content=serializeSrt\(state\.cues\)/);
+  assert.match(html, /setTimeout\(\(\)=>URL\.revokeObjectURL\(url\),60000\)/);
+  assert.doesNotMatch(html, /URL\.revokeObjectURL\(url\);setStatus\('SRT exported/);
+});
+
 test('Bangla and English caption cues retain validated SRT export', () => {
   assert.match(html, /বাংলা \(Bangla\)/);
   assert.match(html, /id="exportSrt"/);
