@@ -1,4 +1,6 @@
+import re
 import unittest
+from pathlib import Path
 from scripts.dk_trigger_catalog import TASKS, build_receipt
 
 class TriggerCatalogTests(unittest.TestCase):
@@ -7,6 +9,12 @@ class TriggerCatalogTests(unittest.TestCase):
         self.assertEqual(len(set(TASKS)), 100)
         self.assertEqual(list(TASKS)[0], 'TRIGGER-001')
         self.assertEqual(list(TASKS)[-1], 'TRIGGER-100')
+
+    def test_workflow_exposes_the_same_100_trigger_options(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "dk-100-trigger-control-panel.yml"
+        content = workflow.read_text(encoding="utf-8")
+        options = re.findall(r"^\\s+- (TRIGGER-\\d{3})$", content, re.MULTILINE)
+        self.assertEqual(options, list(TASKS))
 
     def test_every_trigger_routes_to_a_distinct_task(self):
         self.assertEqual(len(set(TASKS.values())), 100)
