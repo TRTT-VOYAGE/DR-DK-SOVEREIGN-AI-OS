@@ -169,3 +169,10 @@ The browser prototype now exposes a keyframe editor for each Video B overlay. A 
 ## 2026-12-03 — Keyframe easing extension
 
 The local Video B overlay editor now supports per-segment easing values (linear, ease-in, ease-out, ease-in-out). Easing is stored on the source keyframe and shapes interpolation toward the following keyframe; new keyframes default to linear. Import normalization accepts only the four known values and falls back to linear for missing or unknown values. This is prototype-level motion interpolation only; it does not introduce a frame-accurate timebase, curve graph, deterministic rendering or production render-worker capability.
+
+
+## 2026-12-03 — Browser-native MP4 export capability gate
+
+The local prototype now exposes separate WebM and MP4 export actions through one shared render path. MP4 selection is restricted to MediaRecorder.isTypeSupported() candidates with an explicit video/mp4 MIME type. If the browser exposes no supported MP4 recorder type, the export is blocked with a clear message; it must never fall back to WebM while assigning an .mp4 filename. The Blob MIME type comes from the selected recorder MIME type.
+
+This is a constrained browser-native capability, not a universal MP4 encoder. Browser/OS support, H.264/AAC availability, output compatibility, actual MP4 playback and mobile behavior remain NOT TESTED. Cross-browser MP4 coverage still requires a separately validated WebCodecs/muxer or isolated FFmpeg worker path. No external encoder, vendor, cloud service or paid resource was provisioned.
