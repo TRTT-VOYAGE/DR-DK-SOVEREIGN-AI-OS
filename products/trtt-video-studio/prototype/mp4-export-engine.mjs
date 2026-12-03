@@ -204,9 +204,9 @@ export async function renderCanvasToMp4({
     // Ask the muxer for its finalized, track-derived MIME declaration.
     const finalizedMimeType = await output.getMimeType();
     if (typeof finalizedMimeType !== 'string' ||
-        !/^video\\/mp4(?:;|$)/i.test(finalizedMimeType) ||
-        !/avc1\\./i.test(finalizedMimeType) ||
-        !/mp4a\\.40\\.2/i.test(finalizedMimeType)) {
+        !/^video\/mp4(?:;|$)/i.test(finalizedMimeType) ||
+        !/avc1\./i.test(finalizedMimeType) ||
+        !/mp4a\.40\.2/i.test(finalizedMimeType)) {
       throw new Error('Finalized MP4 is missing the expected H.264 video and AAC audio track declarations.');
     }
     const buffer = output.target.buffer;
