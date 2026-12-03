@@ -1,0 +1,165 @@
+# TRTT Video Studio — Product Requirements Document
+
+**Product:** TRTT Video Studio  
+**Workspace:** `products/trtt-video-studio/`  
+**Control plane:** DR-DK SOVEREIGN AI OS  
+**Market:** Bangladesh-first, global-ready  
+**Product scope:** Browser-based video editor + AI video generation  
+**Investment posture:** High-budget, phased delivery; budget is not permission to incur vendor spend  
+**Status:** Foundation specification; implementation and market validation in progress
+
+## 1. Product vision
+
+Build an accessible, reliable video creation platform for individuals and teams who need to create, edit, localize and distribute video. Serve beginners and professional workflows without pretending that one interface can satisfy every segment equally well.
+
+Bangladesh is the first launch market. The product must handle Bangla and English content well, work on common mobile devices and variable network connections, and support local business workflows. Global expansion follows only after product-market evidence and operational readiness.
+
+## 2. Audience and jobs to be done
+
+| Segment | Core job | Initial priority |
+|---|---|---|
+| Facebook/social commerce sellers | Turn product photos and clips into trustworthy promotional videos | P0 |
+| YouTube / Facebook / TikTok creators | Edit long and short videos, captions and reusable formats | P0 |
+| Freelancers and editors | Produce repeatable client deliverables efficiently | P1 |
+| Digital marketing agencies | Manage clients, brand kits, approvals and batch exports | P1 |
+| SMEs and internal marketing teams | Create consistent product, training and campaign videos | P1 |
+| Enterprise / education / publishers | Governed collaboration, scale, support and access controls | P2 |
+
+## 3. Product pillars
+
+### A. Video Editor
+- Upload and manage video, audio, image and font assets.
+- Multi-track timeline with trim, split, reorder, crop, resize and transitions.
+- Text, captions, subtitle tracks, overlays, audio mixing and brand assets.
+- Canvas presets: 9:16, 16:9, 1:1 and configurable dimensions.
+- Project autosave, version history and resumable export jobs.
+- Preview proxy workflow and background rendering for final output.
+
+### B. AI Creation Studio
+- Text-to-video and image-to-video through replaceable provider adapters.
+- Product-photo-to-ad workflows with editable scenes and templates.
+- Script, storyboard, shot list and caption generation.
+- Speech-to-text, subtitle alignment and optional voiceover.
+- Long-video highlight and short-clip suggestions.
+- Human-editable outputs; AI results are suggestions, not silently published content.
+
+### C. Collaboration and commerce
+- Personal workspaces, team workspaces, roles and project sharing.
+- Brand kits, reusable templates, review comments and approval states.
+- Usage metering for storage, transcription, generation and rendering.
+- Subscription plans, invoices, quota controls and admin support tools.
+- Bangladesh payment integrations only after merchant onboarding, provider approval and sandbox verification.
+
+## 4. Bangladesh-first product requirements
+
+- Bangla and English UI/content support; Unicode-safe text end-to-end.
+- User-selectable Bangla fonts with correct shaping in preview and render.
+- Editable Bangla transcripts, punctuation and subtitle timing.
+- Local commerce templates for product, price, offer, delivery and contact details.
+- Mobile-first upload and project recovery on unstable networks.
+- Transparent BDT pricing experiments; no fabricated local payment availability.
+- Data minimization, clear retention controls and consent for AI processing.
+- Do not infer customer claims, product specifications or endorsements.
+
+## 5. MVP release sequence
+
+### Foundation 0 — Research and specification
+- Competitor and customer discovery across all target segments.
+- Product positioning, use cases, pricing hypotheses and unit economics.
+- UX flows, design system, threat model, architecture and acceptance criteria.
+- License and provider review for all proposed engines and AI APIs.
+
+### MVP 1 — Core editing workflow
+- Authentication and isolated user workspaces.
+- Upload, media library, project creation and local preview.
+- Timeline editing for basic cuts, trims, text and subtitle tracks.
+- SRT import/export and Bangla font/rendering validation.
+- Background render queue, progress, retry and downloadable MP4.
+- Responsive mobile web interface.
+
+### MVP 2 — AI assistance
+- Script/storyboard assistance.
+- Speech transcription and subtitle timing.
+- Provider-adapter framework for text/image-to-video and voiceover.
+- Per-job cost estimates, quotas, consent and failure handling.
+- AI output provenance and editable scene timeline.
+
+### MVP 3 — Business and team
+- Product-ad templates, brand kits and batch variations.
+- Team roles, client workspaces, comments and approvals.
+- Subscription, usage ledger, billing and customer support.
+- Agency workflows and export presets.
+
+### MVP 4 — Scale and global readiness
+- Regional storage/CDN strategy, render autoscaling and observability.
+- Accessibility, load, security, privacy and restore testing.
+- Localization and currency/provider expansion.
+- Production operations, incident response and support SLAs.
+
+## 6. Non-functional requirements
+
+- Tenant isolation enforced server-side for every object and job.
+- Private media by default; short-lived signed access URLs.
+- Encryption in transit and at rest; secret manager for credentials.
+- Upload limits, MIME/content validation, malware scanning and quota checks.
+- Idempotent render/generation jobs with retries and cancellation.
+- Durable job status and event audit trail.
+- Backups, restore drills, retention and deletion workflows.
+- WCAG-informed accessible controls and keyboard-operable editor actions.
+- Performance budgets defined from measured device/network baselines.
+- Dependency, license, secret and vulnerability scanning in CI.
+
+## 7. Business model hypotheses
+
+- Free trial with strict storage/export and AI quotas.
+- Creator plan for individuals.
+- Pro plan for advanced editing and higher export limits.
+- Business plan for commerce sellers and small teams.
+- Agency plan for multi-client workflows and brand kits.
+- Enterprise plan for governance, support and custom capacity.
+
+All prices and quotas remain hypotheses until customer interviews, competitor analysis and compute-cost modelling are complete. AI generation and rendering must be metered against actual provider and infrastructure costs.
+
+## 8. Success measures
+
+- Activation: user completes first export.
+- Time to first useful video.
+- Weekly active creators and repeat projects.
+- Export completion rate and median render latency.
+- Subtitle correction rate for Bangla and English.
+- Cost per exported minute and per AI-generated asset.
+- Trial-to-paid conversion, churn and support burden.
+- Commerce campaign reuse and agency retention.
+
+Do not claim product-market fit or profitability from sign-ups, stars, page views or generated demos alone.
+
+## 9. Risks and controls
+
+| Risk | Control |
+|---|---|
+| High GPU/API cost | Quotas, per-job estimates, provider abstraction, spend alerts |
+| Bangla font/shaping defects | Script-specific fixture set and rendered visual QA |
+| Unauthorized media use | User rights attestation, takedown path, license review |
+| Deepfake / deceptive content | Consent and provenance controls; prohibit impersonation and deceptive endorsements |
+| Tenant data leakage | Server-side authorization, isolation tests and security review |
+| Long render times | Async queue, progress, cancellation, retry and capacity limits |
+| Provider lock-in | Adapter interfaces and exportable project manifests |
+| Payment availability uncertainty | Merchant onboarding and sandbox/live verification before launch |
+
+## 10. Definition of done for public beta
+
+- Core edit → render → download workflow works end-to-end.
+- AI features are labelled by provider and verified capability; failures are visible.
+- Bangla and English subtitle fixtures pass visual and text tests.
+- Tenant isolation, access controls and secret scanning pass review.
+- Privacy notice, terms, retention, support and refund policies are reviewed.
+- Load, backup/restore and cost-control tests have evidence.
+- Staging deployment and rollback are verified.
+- Owner approves production release explicitly.
+
+## 11. Current honest status
+
+- Product decision: ALL segments; Editor + AI Generator; high-budget phased build.
+- This document is a product specification, not a market-validation report.
+- No payment provider, AI model, cloud account, GPU capacity or production host is confirmed.
+- No customer demand, pricing, performance, security or production readiness is claimed.
