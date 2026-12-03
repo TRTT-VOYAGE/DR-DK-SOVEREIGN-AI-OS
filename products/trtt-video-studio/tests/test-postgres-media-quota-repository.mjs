@@ -75,7 +75,7 @@ test("reserve is idempotent for the same project and byte count",async()=>{
   const h=harness([{rows:[quotaRow()]},{rows:[reservationRow("reserved")]}]);
   const result=await repoFor(h).reserve({tenantId:tenant,projectId:"project-a",reservationId:"asset-1",bytes:200});
   assert.equal(result.idempotent,true);
-  assert.equal(h.calls.length,4);
+  assert.equal(h.calls.length,5);
 });
 
 test("reserve rejects reused reservation ids with different inputs",async()=>{
@@ -153,7 +153,7 @@ test("release reverses reserved quota and is idempotent",async()=>{
   assert.match(h.calls[5].sql,/status = \$3/);
   const again=harness([{rows:[quotaRow()]},{rows:[reservationRow("released")]}]);
   assert.equal(await repoFor(again).release({tenantId:tenant,reservationId:"asset-1",bytes:200}),true);
-  assert.equal(again.calls.length,4);
+  assert.equal(again.calls.length,5);
 });
 
 test("release of a committed asset decrements used bytes after provider deletion",async()=>{
