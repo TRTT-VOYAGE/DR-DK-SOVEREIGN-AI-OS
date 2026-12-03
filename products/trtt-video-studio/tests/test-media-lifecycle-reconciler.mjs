@@ -110,7 +110,7 @@ test("quota release failure remains retryable after provider abort",async()=>{
   const f=fixture({releaseError:Object.assign(new Error("quota offline"),{code:"QUOTA_OFFLINE"})});
   const result=await f.reconciler.expireUploads();
   assert.equal(result[0].status,"retry");
-  assert.equal(f.uploads[0].status,"expired");
+  assert.equal(f.uploads[0].status,"initiated");
 });
 
 test("provider delete failure leaves asset in deleting state for retry",async()=>{
