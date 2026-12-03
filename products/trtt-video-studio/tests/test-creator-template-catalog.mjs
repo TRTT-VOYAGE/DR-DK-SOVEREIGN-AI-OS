@@ -30,8 +30,13 @@ test('template validation rejects overlapping scenes, unknown ratios and embedde
   assert.throws(() => validateTemplate(media), /cannot embed/);
 });
 
-test('unapproved built-in templates cannot be instantiated for publication', () => {
-  assert.throws(() => instantiateTemplate(TEMPLATE_CATALOG[0].id), /rights are not approved/);
+test('unapproved templates can create private drafts but remain blocked for publication', () => {
+  const plan = instantiateTemplate(TEMPLATE_CATALOG[0].id, { durationSeconds: 30 });
+  assert.equal(plan.durationSeconds, 30);
+  assert.equal(plan.scenes.length, 4);
+  assert.ok(plan.scenes.every(scene => scene.reviewRequired && scene.mediaAssetId === null));
+  assert.equal(plan.provenance.publicationAllowed, false);
+  assert.equal(plan.provenance.rightsStatus, 'review-required');
 });
 
 test('asset publication requires explicit approved rights metadata', () => {

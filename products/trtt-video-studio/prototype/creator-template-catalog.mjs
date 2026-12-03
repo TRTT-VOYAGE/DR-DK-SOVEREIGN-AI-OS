@@ -164,9 +164,7 @@ export function getTemplateById(id) {
 export function instantiateTemplate(id, { durationSeconds, language } = {}) {
   const template = getTemplateById(id);
   validateTemplate(template);
-  if (template.rights.status !== 'approved') {
-    throw new Error('Template rights are not approved for publication; owner review is required.');
-  }
+  // Draft instantiation is allowed; publication remains blocked until rights approval.
   const duration = durationSeconds == null
     ? template.durationSeconds
     : finite(durationSeconds, 'Requested duration', 1, TEMPLATE_LIMITS.maxDurationSeconds);
