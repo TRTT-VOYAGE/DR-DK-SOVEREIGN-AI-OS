@@ -149,6 +149,20 @@ export async function assertMp4EncoderSupport({
   return { videoConfig: video.config, audioConfig: audio.config };
 }
 
+function awaitAbortable(operation, signal) {
+  if (!signal) return Promise.resolve().then(operation);
+  if (signal.aborted) return Promise.reject(new DOMException('MP4 export cancelled.', 'AbortError'));
+  let onAbort;
+  const aborted = new Promise((_, reject) => {
+    onAbort = () => reject(new DOMException('MP4 export cancelled.', 'AbortError'));
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
+  const work = Promise.resolve().then(operation);
+  return Promise.race([work, aborted]).finally(() => {
+    signal.removeEventListener('abort', onAbort);
+  });
+}
+
 export async function renderCanvasToMp4({
   canvas, durationSeconds, audioBuffer, drawFrame,
   onProgress = () => {}, signal,
@@ -179,6 +193,17 @@ export async function renderCanvasToMp4({
   let videoSource;
   let audioSource;
   let finalized = false;
+  let cancelRequested = false;
+  let cancelPromise;
+  const cancelOutput = () => {
+    if (!cancelRequested && typeof output.cancel === 'function') {
+      cancelRequested = true;
+      cancelPromise = Promise.resolve().then(() => output.cancel()).catch(() => {});
+    }
+    return cancelPromise;
+  };
+  const onAbort = () => { void cancelOutput(); };
+  signal?.addEventListener('abort', onAbort, { once: true });
   try {
     videoSource = new CanvasSource(canvas, {
       codec: 'avc', quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.videoBitrate })
@@ -188,19 +213,19 @@ export async function renderCanvasToMp4({
     });
     output.addVideoTrack(videoSource, { frameRate });
     output.addAudioTrack(audioSource);
-    await output.start();
+    await awaitAbortable(() => output.start(), signal);
     for (const frame of schedule) {
       if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
       await drawFrame(frame.timestamp, frame.index);
       if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
-      await videoSource.add(frame.timestamp, frame.duration);
+      await awaitAbortable(() => videoSource.add(frame.timestamp, frame.duration), signal);
       onProgress({ completed: frame.index + 1, total: schedule.length, fraction: (frame.index + 1) / schedule.length });
     }
     if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
-    await audioSource.add(audioBuffer);
+    await awaitAbortable(() => audioSource.add(audioBuffer), signal);
     videoSource.close();
     audioSource.close();
-    await output.finalize();
+    await awaitAbortable(() => output.finalize(), signal);
     finalized = true;
     // Do not infer track codecs from the file extension or ftyp box.
     // Ask the muxer for its finalized, track-derived MIME declaration.
@@ -230,11 +255,10 @@ export async function renderCanvasToMp4({
     });
     return new Blob([bytes], { type: finalizedMimeType });
   } catch (error) {
-    if (!finalized && typeof output.cancel === 'function') {
-      try { await output.cancel(); } catch { /* preserve original failure */ }
-    }
+    if (!finalized) await cancelOutput();
     throw error;
   } finally {
+    signal?.removeEventListener('abort', onAbort);
     try { videoSource?.close(); } catch { /* already closed or not constructed */ }
     try { audioSource?.close(); } catch { /* already closed or not constructed */ }
   }
