@@ -169,7 +169,7 @@ test('audio mixer aligns source audio and imported clips into the timeline buffe
     audioClips: [{ id: 'm1', assetId: 'music', inPoint: 1, outPoint: 3, timelineStart: 1, gain: 0.5 }],
     assetDurations: { a: 4, music: 3 }
   });
-  const source = new FakeAudioBuffer(1, 12, 4);
+  const source = new FakeAudioBuffer(1, 16, 4);
   source.data[0].fill(0.25);
   const music = new FakeAudioBuffer(1, 12, 4);
   music.data[0].fill(0.5);
