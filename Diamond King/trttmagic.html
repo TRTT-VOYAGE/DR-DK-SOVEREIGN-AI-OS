@@ -639,17 +639,7 @@
 <section id="dk004-private-runtime-health-probe-2026-12-03"><h2>2026-12-03 — DK-003 merged; DK-004 started</h2><ul><li>DK-003 PR #238 merged as <code>9bef8d49195e1069e888aa3ac1c3d8c544f5506f</code>.</li><li>DK-004 started on <code>feature/dk-004-private-runtime-health-probe-20261203</code>.</li><li>In-process /healthz contract checks healthy readiness, missing ingress/secret and executor outage/exception; receipt states <code>production_runtime_contacted=false</code>.</li><li>Five contract scenarios and CI run <code>47066816513</code> PASS; artifact <code>dk-trigger-004-private-runtime-health-15</code>. Registry activation is recorded on the feature branch. Production runtime not contacted.</li></ul></section>
 <section id="dk004-ci-repair-2026-12-03"><h2>DK-004 CI repair in progress</h2><p>Initial run <code>47066580780</code> failed at JavaScript parse time due to newline escaping. DK-004 has been returned to planned until repaired tests pass. No production runtime was contacted.</p></section>
 <section id="dk005-agent-executor-health-probe-2026-12-03"><h2>2026-12-03 — DK-005 Agent Executor Health Probe</h2><ul><li>Owner approved DK-005; baseline main had DK-001–DK-004 implemented and DK-005 planned.</li><li>In-process /healthz probe uses isolated fixtures to verify valid configuration and fail-closed missing/malformed GitHub App ID, installation ID, private-key marker and ingress secret.</li><li>Credential values are never included in health output or receipts; production_executor_contacted=false.</li><li>CI/read-back/PR verification required before main activation. No deployed Worker, real credential or production secret access.</li></ul></section>
-<section id="dk-006-end-to-end-readiness-gate-2026-12-03">
-  <h2>2026-12-03 — DK-006 End-to-End Readiness Gate</h2>
-  <ul>
-    <li>DK-005 merged to main as <code>828fe2d5b27f8900764fda7ca6bafd8762440686</code> (PR #241).</li>
-    <li>DK-006 composes the real ingress, private-runtime and Agent Executor health handlers in one in-process stack with an isolated D1 schema fixture.</li>
-    <li>Six scenarios cover healthy readiness and fail-closed missing D1, runtime, ingress binding, callback secret and executor credentials.</li>
-    <li>Production ingress, D1, runtime and executor contact are explicitly false; this is CI contract evidence, not production readiness.</li>
-    <li>Ollama Local AI Engine remains a separate future trigger.</li>
-    <li>Branch <code>feature/dk-006-end-to-end-readiness-gate-20261203</code>; CI and PR evidence pending.</li>
-  </ul>
-</section>
+
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>
@@ -1731,6 +1721,14 @@ Owner rule: Instructions and rules supplied once are standing rules and must be 
     <li>Reconciled the Memory OS, Write Power and Command Dashboard proposal with current main and retained its acceptance contract.</li>
     <li>Added a registry consistency regression test for two implemented and 98 planned triggers.</li>
     <li>PR #237 remains open pending checks and owner review; no merge, deployment, secret access or direct main write.</li>
+  </ul>
+</section>
+<section id="dk-006-ci-syntax-repair-2026-12-03">
+  <h2>2026-12-03 — DK-006 initial CI failure and repair</h2>
+  <ul>
+    <li>Execution Worker run <code>47070102479</code> passed DK-002–DK-005 and registry routing, then detected a syntax error in the new D1 fixture object; DK-006 execution and receipt upload were skipped.</li>
+    <li>Governance Contract Validation run <code>47070102494</code> passed.</li>
+    <li>Corrected the fixture object structure. DK-006 remains pending a fresh CI run and receipt.</li>
   </ul>
 </section>
 </body>

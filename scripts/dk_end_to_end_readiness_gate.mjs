@@ -17,7 +17,15 @@ function d1Fixture({missing=false}={}) {
   return {
     prepare(sql) {
       if(!sql.includes("sqlite_master"))throw new Error("unexpected metadata query");
-      return {bind(...names){return {async all(){return {results:REQUIRED_TABLES.filter(name=>names.includes(name)).map(name=>({name}));}};}};};
+      return {
+        bind(...names) {
+          return {
+            async all() {
+              return {results:REQUIRED_TABLES.filter(name=>names.includes(name)).map(name=>({name}))};
+            }
+          };
+        }
+      };
     },
     batch(){}
   };

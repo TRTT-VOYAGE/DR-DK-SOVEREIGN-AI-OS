@@ -3378,3 +3378,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Added a dedicated probe, contract tests, registry activation criteria, execution-worker dispatch/test/artifact steps, updated trigger-routing regression tests and this append-only memory record.
 - Ollama Local AI Engine remains a separate future trigger and is not included in DK-006.
 - Branch: `feature/dk-006-end-to-end-readiness-gate-20261203`. CI, receipt upload, complete read-back and PR verification pending; no main write or production deployment.
+
+## 2026-12-03 — DK-006 initial CI syntax failure and repair
+
+- Execution Worker run 47070102479 passed registry routing and the DK-002 through DK-005 probe suites, then failed while parsing the new DK-006 probe at the in-memory D1 fixture object literal; no DK-006 probe execution or receipt upload occurred.
+- Governance Contract Validation run 47070102494 passed, including registry consistency and existing governance/Agent Bridge contracts.
+- Corrected the D1 fixture's nested object/function braces without changing the readiness contract or production boundary. A fresh feature-branch push is required before DK-006 can be verified.
+- The failure is retained as evidence. DK-006 remains pending until its rerun, receipt upload and PR checks pass.
