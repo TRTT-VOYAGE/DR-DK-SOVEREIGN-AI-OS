@@ -3514,3 +3514,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The four frame-schedule tests passed, and the 27 existing prototype assertions passed in that run. Both test expectations were corrected; the engine runtime code was not changed by this assertion repair.
 - A fresh Product Factory run for the corrected test head has not yet been returned by the workflow API; CI for the final head is **NOT VERIFIED**. Do not treat the first failed run as a pass.
 - Actual browser MP4 generation, container/track inspection, playback, audio and mobile QA remain **NOT TESTED**.
+
+ 
+## 2026-12-03 — Video Studio PR integrity audit and implementation blueprint
+- Audited PR #253 against main. Found an accidental destructive replacement in the feature branch: the append-only memory log and TRTT MAGIC dashboard had been reduced to short fragments. Restored both from main and appended the branch's Video Studio records/sections. Read-back confirmed the original memory header and full dashboard document are present; comparison now reports zero deletions in both files.
+- Tightened source-video seek validation: reject timestamp at or beyond media duration; reduce seek no-op tolerance to 1 microsecond. Added behavioral tests for exact-end rejection, small timestamp differences, metadata readiness, in-flight cancellation and seek timeout.
+- Hardened MP4 render setup cleanup: output cancellation and partial source cleanup now cover failures while constructing audio/video sources or adding tracks, not only failures after render start.
+- Added injected-muxer behavioral tests for successful MP4 Blob creation and cleanup on source setup failure.
+- Added docs/TRTT-VIDEO-STUDIO-IMPLEMENTATION-BLUEPRINT.md covering product boundaries, seven capability areas, module contracts, MP4/decoder requirements, Bengali language and voice quality, SaaS architecture, privacy/security, release gates, delivery phases and honest implementation status.
+- Latest tested code head: 4115b3ea6ab82647ed56ad796ef8a0e5577532c4. Product Factory CI run 47116806275 SUCCESS; Video Studio Node suite 44 PASS, 0 FAIL; Python suite 103 tests, 1 skipped; Issue Radar 5/5 PASS. Local Brain Starter CI 47116806292 SUCCESS; Clickable Trigger Control Panel CI 47116806351 SUCCESS.
+- CI is source-level evidence only. Real browser execution of the Mediabunny harness, independent MP4 track/codec inspection, real-media export, playback, audio synchronization, Android/iOS device QA and Bengali native-speaker visual review remain NOT TESTED.
+- PR #253 remains OPEN and unmerged. Owner retains merge authority. No deployment, paid service, secret, media upload or production cloud worker was provisioned.
