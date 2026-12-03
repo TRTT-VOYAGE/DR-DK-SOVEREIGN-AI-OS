@@ -160,3 +160,14 @@ The browser editor now routes clip creation, removal, reorder, source trim edits
 ### Owner target clarification — production-grade SaaS by T19
 
 The acceptance target is **a complete production-grade SaaS by the end of T19**, not merely a local editor prototype. T14–T18 build the identity, tenant-scoped persistence, private storage/render-job infrastructure, billing, and security/tenancy foundations. **T19 (Observability & Reliability) is the integrated SaaS readiness gate**: structured logs, metrics, traces, actionable alerts, SLO/error-budget definitions, operational dashboards, backup/restore evidence, recovery and fault drills, capacity/performance evidence, and incident runbooks must work with the real application. T20 remains the final owner-approved production launch/release gate; it must not be used to defer missing core SaaS capabilities from T19.
+
+
+## T05 — Media ingest & decode hardening increment (2026-12-03)
+
+Local browser media ingestion now rejects empty or malformed file metadata, files larger than 1 GiB, and files whose browser-reported MIME type is not video, audio or image. The local media bin is capped at 500 assets, and generated asset IDs use the same collision-resistant ID helper as timeline entities. Accepted files remain browser-local; this does not add a cloud upload path.
+
+The Mediabunny audio decoder now validates decoded chunk metadata before creating Web Audio source nodes: positive safe frame length, 1–32 channels, finite positive sample rate and duration, and safe byte arithmetic. Malformed chunks fail closed, and the decoder's existing cleanup block disposes the input on these failures. Regression coverage was added for malformed chunk metadata, unsafe decoded byte arithmetic and the local ingest validation boundary.
+
+**T05 evidence boundary:** implementation and test source have been read back from the active feature branch. The updated Node test suite has not been executed in this environment, and no Product Factory CI run has been verified for this head. Real-file codec/container compatibility, browser decode matrix, image decode validation, actual memory profiling, cancellation under real browser decoders, object-URL lifecycle cleanup, and mobile device QA remain NOT TESTED. Cloud ingest/storage adapters are intentionally NOT IMPLEMENTED; local-only processing remains the current privacy boundary. The 1 GiB file and 500-asset limits are prototype-side safeguards, not server-side SaaS quotas.
+
+**Status: IN PROGRESS — NOT PASS.** This increment hardens local ingest and decoded-audio validation; it does not complete production media ingest, cloud storage, real-world decode certification or the full SaaS architecture.
