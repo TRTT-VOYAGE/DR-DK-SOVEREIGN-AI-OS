@@ -23,7 +23,7 @@ test('principal resolution requires verified identity and active server-side mem
   await assert.rejects(resolveVerifiedTenantPrincipal({ verifiedIdentity: identity, tenantId: 'tenant-a', membershipRepository: repoFor(null) }), error => error.code === 'TENANT_MEMBERSHIP_REQUIRED');
   await assert.rejects(resolveVerifiedTenantPrincipal({ verifiedIdentity: identity, tenantId: 'tenant-a', membershipRepository: repoFor(membership('editor', 'suspended')) }), error => error.code === 'TENANT_MEMBERSHIP_REQUIRED');
   const resolved = await resolveVerifiedTenantPrincipal({ verifiedIdentity: identity, tenantId: 'tenant-a', membershipRepository: repoFor(membership('editor')) });
-  assert.deepEqual(resolved, { issuer: 'https://identity.example.test', subject: 'user-1', tenantId: 'tenant-a', role: 'editor' });
+  assert.deepEqual(resolved, { verified: true, issuer: 'https://identity.example.test', subject: 'user-1', tenantId: 'tenant-a', role: 'editor' });
 });
 
 test('principal resolution rejects mismatched or invalid membership identity', async () => {
