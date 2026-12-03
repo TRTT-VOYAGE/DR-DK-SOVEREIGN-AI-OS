@@ -3525,3 +3525,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Latest tested code head: 4115b3ea6ab82647ed56ad796ef8a0e5577532c4. Product Factory CI run 47116806275 SUCCESS; Video Studio Node suite 44 PASS, 0 FAIL; Python suite 103 tests, 1 skipped; Issue Radar 5/5 PASS. Local Brain Starter CI 47116806292 SUCCESS; Clickable Trigger Control Panel CI 47116806351 SUCCESS.
 - CI is source-level evidence only. Real browser execution of the Mediabunny harness, independent MP4 track/codec inspection, real-media export, playback, audio synchronization, Android/iOS device QA and Bengali native-speaker visual review remain NOT TESTED.
 - PR #253 remains OPEN and unmerged. Owner retains merge authority. No deployment, paid service, secret, media upload or production cloud worker was provisioned.
+
+
+## Video Studio T16 durable PostgreSQL render queue — 2026-12-03
+
+- Owner requested a 5,000-line push. Work was scoped to a meaningful T16 durable render-job implementation; no filler or duplicate code was added to force a line count.
+- Product repo: `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- Feature branch: `feature/video-studio-durable-render-queue-20261203`; based on main commit `f190525c34c0d137a8211bd62623576c8d7bc728`.
+- Added `products/trtt-video-studio/prototype/postgres-render-job-queue.mjs`: tenant-scoped PostgreSQL queue with transaction-local tenant context, explicit tenant predicates, idempotent enqueue, bounded listing, atomic `FOR UPDATE SKIP LOCKED` claims, worker leases, monotonic heartbeat, completion, retry/backoff, cancellation and expired lease recovery.
+- Added migration `003_video_studio_render_jobs.sql`: tenant-composite key, project FK, per-tenant idempotency uniqueness, state/lease/output constraints, partial claim/recovery indexes and forced RLS.
+- Added `tests/test-postgres-render-job-queue.mjs` with scripted fake-pool contract coverage; updated Video Studio README with implementation and verification boundaries.
+- Commit sequence: adapter `e7203952ef08b7a75578b210eb5298232e22beee`; migration `cb8199d7a04da1220d76b23c62a0f6a989b2b38a`; tests `f102b8d5b48de98d616c053b7f2ef27dccfc6d68`; README `7f1332b2bbb3d34644886f299627d43f1a180eae`.
+- **Verification boundary:** fake-pool contract tests do not prove live PostgreSQL migration, RLS or concurrent multi-process behavior. Product Factory CI is pending until PR is opened and run.
+- **5,000-line request:** exact 5,000-line target has NOT been met or claimed; purposeful implementation takes precedence over padding.
+- **Marker:** `video-studio-t16-postgres-render-queue-20261203`
