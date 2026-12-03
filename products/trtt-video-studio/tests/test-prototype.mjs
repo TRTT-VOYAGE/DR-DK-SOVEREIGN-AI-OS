@@ -8,7 +8,7 @@ test('prototype imports local video assets without uploading them', () => {
   assert.match(html, /accept="video\/\*,audio\/\*,image\/\*"/);
   assert.match(html, /URL\.createObjectURL\(file\)/);
   assert.match(html, /No upload occurred/);
-  assert.match(html, /does not render or export an MP4/);
+  assert.match(html, /does not provide universal MP4 export/);
 });
 
 test('timeline supports multiple clips, source trims, tracks and sequence preview', () => {
