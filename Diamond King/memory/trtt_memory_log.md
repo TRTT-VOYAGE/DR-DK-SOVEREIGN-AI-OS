@@ -3704,3 +3704,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Separate push-triggered execution-worker run 47102635929: FAILURE with zero jobs returned by the Jobs API; root cause NOT VERIFIED. This is not the Product Factory PR test workflow and must not be conflated with its successful result.
 - PR #253 live metadata: OPEN, merged=false, mergeable=true; branch feature/trtt-video-studio-foundation-20261203. Owner retains merge authority; no merge performed.
 - Automated CI does not replace real-browser interaction, real-media export, WebM download/playback, mobile/device compatibility, audio synchronization or Bangla font visual QA; all remain NOT TESTED.
+
+
+## 2026-12-03 — TRTT Video Studio browser-native MP4 capability gate
+
+- Added a separate MP4 export action to the existing local render path.
+- MP4 is selected only from explicit video/mp4 MediaRecorder MIME candidates confirmed by MediaRecorder.isTypeSupported().
+- If no MP4 MIME is supported, export is blocked with a clear status; there is no WebM fallback and no extension-only rename. The output Blob retains the selected recorder MIME type.
+- Added automated source-level regression tests for MP4 codec selection, the .mp4 output name, MIME preservation, and rejection of WebM fallback.
+- This is a limited browser-native MP4 capability gate, not a universal MP4 encoder. Actual MP4 generation/playback, H.264/AAC support, mobile/browser compatibility and media QA remain NOT TESTED. FFmpeg worker/WebCodecs muxer remains future work.
+- No vendor, paid service, secrets, cloud service, deployment or merge. PR #253 remains owner-controlled.
