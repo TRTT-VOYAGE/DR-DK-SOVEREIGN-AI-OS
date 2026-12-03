@@ -234,3 +234,16 @@ Regression tests cover strict timestamp parsing, fractional precision, invalid m
 **Evidence:** implementation and regression tests are committed to the Video Studio feature branch. Product Factory CI for the exact final revision is pending verification. Real Bengali video rendering, SRT import in external players, Android/iOS font fallback, screen-reader caption editing and human Bengali linguistic review remain NOT TESTED.
 
 **T10 status: IN PROGRESS — NOT PASS.** Strict caption timing/SRT helpers and an additional Bengali grapheme fallback case are implemented; end-to-end Bengali caption intelligence acceptance remains open.
+
+
+## T11 — Bengali Voice Studio: local voice-recording foundation (2026-12-03)
+
+Added a Bengali-first local voice-recording panel to the Audio Track. Recording starts only after the creator presses the explicit Record voice control and grants the browser microphone permission. The browser requests echo cancellation, noise suppression and automatic gain control where supported. The creator can stop and keep the recording or cancel and discard it. A completed recording becomes a local audio asset and is added directly to the existing transactional Audio Track, where timeline offset, source trim, gain and fade controls already apply.
+
+The recorder selects a browser-supported Opus/WebM, Opus/Ogg or MP4 audio container when available, otherwise it lets MediaRecorder choose its default. It requires a secure context (HTTPS or localhost), checks MediaRecorder support, stops microphone tracks after completion/failure, and enforces a 10-minute / 120 MB recording ceiling. The recording remains in browser memory as a Blob/object URL; it is not uploaded or sent to a voice provider.
+
+Regression source-contract coverage checks the explicit recording controls, microphone permission boundary, local recording, size/time caps, object URL asset creation, audio-track insertion and microphone-track cleanup.
+
+**T11 scope boundary:** this is local microphone recording, not Bengali text-to-speech or voice cloning. No AI/TTS provider, external API, paid service, secret, server upload, speech recognition, transcript alignment, speaker diarization, noise-removal model, waveform visualization or cloud voice storage is integrated. Codec availability, microphone permission UX, recording recovery after tab suspension, actual recorded-file playback, Android/iOS device behavior, long-session memory and human Bengali voice-quality review remain NOT TESTED. Browser MediaRecorder output format varies by device; the selected extension follows the recorder-reported MIME type but is not a universal compatibility guarantee.
+
+**T11 status: IN PROGRESS — NOT PASS.** The local recording-to-Audio-Track foundation is implemented; Bengali voice generation and full cross-device audio acceptance remain open.
