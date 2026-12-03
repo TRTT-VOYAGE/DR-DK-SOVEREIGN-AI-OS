@@ -120,10 +120,17 @@ export async function decodeLocalAssetAudio({
       if (signal?.aborted) throw abortError();
       const buffer = wrapped?.buffer;
       const timestamp = Number(wrapped?.timestamp);
-      if (!buffer || !Number.isFinite(timestamp) || !Number.isFinite(buffer.duration) || buffer.duration <= 0) {
+      if (!buffer || !Number.isFinite(timestamp) || !Number.isSafeInteger(buffer.length) || buffer.length < 1 ||
+          !Number.isInteger(buffer.numberOfChannels) || buffer.numberOfChannels < 1 || buffer.numberOfChannels > 32 ||
+          !Number.isFinite(buffer.sampleRate) || buffer.sampleRate <= 0 ||
+          !Number.isFinite(buffer.duration) || buffer.duration <= 0) {
         throw new Error('Mediabunny returned an invalid decoded audio chunk.');
       }
-      decodedInputBytes += buffer.length * buffer.numberOfChannels * Float32Array.BYTES_PER_ELEMENT;
+      const chunkBytes = buffer.length * buffer.numberOfChannels * Float32Array.BYTES_PER_ELEMENT;
+      if (!Number.isSafeInteger(chunkBytes) || chunkBytes < 1) {
+        throw new RangeError('Decoded audio chunk size is outside the safe memory range.');
+      }
+      decodedInputBytes += chunkBytes;
       // The offline destination buffer and decoded source chunks coexist until
       // rendering completes, so budget their combined peak rather than each
       // allocation independently.
