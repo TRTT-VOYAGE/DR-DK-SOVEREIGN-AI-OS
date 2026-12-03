@@ -43,7 +43,7 @@ test('SRT export uses strict shared timestamp parsing and deferred object URL cl
 test('Bangla and English caption cues retain validated SRT export', () => {
   assert.match(html, /বাংলা \(Bangla\)/);
   assert.match(html, /id="exportSrt"/);
-  assert.match(html, /msToSrt/);
+  assert.match(html, /serializeSrt\(state\.cues\)/);
   assert.match(html, /text\/plain;charset=utf-8/);
   assert.match(html, /end<=start/);
 });
