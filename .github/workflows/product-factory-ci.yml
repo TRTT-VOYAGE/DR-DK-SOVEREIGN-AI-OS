@@ -8,7 +8,7 @@ on:
       - "tests/test_issue_radar.mjs"
       - "products/trtt-issue-radar/**"
       - "products/trtt-video-studio/**"
-      - "tests/test-prototype.mjs"
+      - "products/trtt-video-studio/tests/test-prototype.mjs"
       - "schemas/product-brief.schema.json"
       - "examples/product-brief.static-web.json"
       - "docs/PRODUCT-FACTORY-PIPELINE-V1.md"
