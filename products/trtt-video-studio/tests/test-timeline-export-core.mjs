@@ -7,7 +7,9 @@ import {
   interpolateOverlayTransform,
   mixTimelineAudio,
   wrapCaptionText,
-  drawTimelineFrame
+  drawTimelineFrame,
+  normalizeVideoEffects,
+  getVideoEffectFilter
 } from '../prototype/timeline-export-core.mjs';
 
 const durations = { a: 4, b: 3, overlay: 2, music: 5 };
@@ -19,6 +21,29 @@ const baseVideo = [
 test('timeline export core exposes a versioned deterministic planning module', () => {
   assert.equal(TIMELINE_EXPORT_CORE_VERSION, '1.0.0');
 });
+
+test('video effect stacks normalize legacy presets and compose in a stable order', () => {
+  assert.deepEqual(normalizeVideoEffects('warm'), ['warm']);
+  assert.deepEqual(normalizeVideoEffects(['mono', 'vivid']), ['mono', 'vivid']);
+  assert.equal(getVideoEffectFilter(['warm', 'vivid']), 'sepia(.35) saturate(1.25) saturate(1.35) contrast(1.08)');
+  assert.equal(getVideoEffectFilter([]), 'none');
+  assert.throws(() => normalizeVideoEffects(['mono', 'mono']), /duplicates/i);
+  assert.throws(() => normalizeVideoEffects(['mono', 'warm', 'cool', 'vivid', 'soft', 'mono', 'warm', 'cool', 'soft']), /at most 8/i);
+  assert.throws(() => normalizeVideoEffects(['unknown']), /unsupported video effect/i);
+});
+
+test('export plan preserves a validated non-destructive effect stack', () => {
+  const plan = buildTimelineExportPlan({
+    videoClips: [{ id: 'fx', assetId: 'a', inPoint: 0, outPoint: 2, effects: ['warm', 'vivid'] }],
+    assetDurations: { a: 2 }
+  });
+  assert.deepEqual(plan.baseSegments[0].effects, ['warm', 'vivid']);
+  assert.throws(() => buildTimelineExportPlan({
+    videoClips: [{ assetId: 'a', inPoint: 0, outPoint: 2, effects: ['mono', 'mono'] }],
+    assetDurations: { a: 2 }
+  }), /duplicates/i);
+});
+
 
 test('plan lays Video A clips consecutively and derives exact duration', () => {
   const plan = buildTimelineExportPlan({ videoClips: baseVideo, assetDurations: durations, frameRate: 30 });
