@@ -152,3 +152,10 @@ Before locking stack or vendors:
 ## 11. Not implemented / not verified
 
 This architecture is a proposal. It does not mean PostgreSQL, Supabase, S3, Redis, FFmpeg workers, AI providers, payment gateways, GPU capacity, production hosting or observability are provisioned. No production service or external account has been created.
+
+
+## 10. Browser prototype: overlays, transitions and effects
+
+The local proof of concept now models each Video B clip with an independent timeline start, source trim, normalized X/Y position, width and opacity. Start/end transform values are interpolated over the overlay's trimmed duration to provide basic motion keyframes. Overlay timing is validated against the Video A sequence duration. Video B source audio remains muted.
+
+Video A clips support fade-in and fade-out opacity ramps and four visual presets (none, monochrome, warm, cool) during local canvas rendering. These are prototype-level effects, not a production non-linear transition graph. No cross-dissolve, keyframe curve editor, arbitrary effect stack, GPU acceleration or deterministic frame-accurate render is claimed. Browser codec and real-time capture limitations remain.
