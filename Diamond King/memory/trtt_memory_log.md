@@ -3349,3 +3349,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - DK-004 was returned to planned in the registry until the syntax repair and all contract tests pass. The registry remains 3 implemented / 97 planned during repair.
 - Repair: correct escaped newline literals in the script and ensure the secret-leak test checks actual fixture secret values rather than the ordinary word “secret” in limitations text.
 - This entry preserves the failed run as evidence. DK-004 remains unverified pending rerun.
+
+
+## 2026-12-03 — DK-004 verification PASS and activation
+
+- After preserving the initial syntax failure and repair in prior append-only entries, corrected DK-004 probe newline escaping and verified all five scenarios.
+- GitHub Actions execution worker run 47066816513: SUCCESS. DK-004 contract tests, probe execution, and artifact upload passed; registry routing tests, DK-003 D1 probe/tests, DK-002 ingress probe/tests, Agent Bridge/Worker/Runtime/Executor/queue/UI tests, task-state schema validation, and Python unit tests also passed.
+- Governance Contract Validation run 47066764672: SUCCESS; Auto-Pilot run 47066764737: SUCCESS.
+- DK-004 receipt artifact: dk-trigger-004-private-runtime-health-15 (artifact 15698799505).
+- Activated DK-004 in the feature branch registry after CI evidence; registry now records 4 implemented / 96 planned. Production runtime was not contacted; the probe uses in-process fake service bindings only.
+- Feature branch feature/dk-004-private-runtime-health-probe-20261203 is ready for one PR; no direct main write or production deployment.
