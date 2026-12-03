@@ -173,3 +173,8 @@ The current browser prototype includes independently timed Video B picture-in-pi
 ## Prototype increment — multi-keyframe overlay motion
 
 Video B overlays now expose an editable list of motion keyframes. Each keyframe controls normalized timeline progress, X/Y position, width and opacity; the local WebM renderer linearly interpolates between adjacent keyframes. Project JSON version 3 persists these keyframes while continuing to accept version 1 and 2 projects. Bezier curves, easing presets, frame-accurate playback, and real-browser visual QA remain outside the verified scope.
+
+
+## Prototype increment — overlay keyframe easing
+
+Video B motion keyframes now expose a per-keyframe segment easing selector: linear, ease-in, ease-out and ease-in-out. The selected easing shapes interpolation from that keyframe to the next. New keyframes default to linear. Project JSON v3 persists the easing field within the existing keyframe records; older v1/v2 projects and v3 keyframes without a recognized easing value fall back to linear. This remains a browser-local prototype capability and is not evidence of frame-accurate timeline playback or manual browser QA.
