@@ -104,6 +104,22 @@ test('local audio decode reads the primary track and pads to full source duratio
   });
 });
 
+
+test('video audio is rebased to the video first presentation timestamp', async () => {
+  await withOfflineContext(async () => {
+    const { api, state } = createLibrary({
+      chunks: [{ timestamp: 0.5, buffer: new FakeAudioBuffer(1, 4, 4) }]
+    });
+    const result = await decodeLocalAssetAudio({
+      file, mediaDurationSeconds: 1, mediaStartTimestamp: 0.5,
+      audioContext: new FakeAudioContext(4), library: api
+    });
+    assert.equal(result.audioBuffer.length, 4);
+    assert.deepEqual(state.requestedRange, [0.5, 1.5]);
+    assert.deepEqual(FakeOfflineAudioContext.instances[0].sources[0].startArgs, [0, 0, 1]);
+  });
+});
+
 test('video without an audio track receives an explicit silent buffer', async () => {
   const { api, state } = createLibrary({ audioTrack: false });
   const result = await decodeLocalAssetAudio({
