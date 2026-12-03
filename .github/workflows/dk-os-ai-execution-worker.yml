@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (only 1 is active; planned IDs fail closed)"
+        description: "Implemented trigger ID (1 and 2 are active; planned IDs fail closed)"
         required: true
         default: "1"
         type: string
@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   execute-trigger:
-    name: "Run bounded Trigger 001 repository health audit"
+    name: "Run bounded DR-DK trigger contract task"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,10 +42,10 @@ jobs:
       - name: Validate 100-trigger registry and fail-closed routing
         run: node --test tests/test_dk_os_ai_trigger.mjs
       - name: Run Trigger 002 ingress health contract tests
-        if: github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2'
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         run: node --test tests/test_dk_ingress_health_probe.mjs
       - name: Execute Trigger 002 ingress health probe
-        if: github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2'
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         run: node scripts/dk_ingress_health_probe.mjs
       - name: Run Agent Bridge, Worker, Runtime, Executor and Trigger contract tests
         run: >-
@@ -80,7 +80,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Upload Trigger 002 ingress health receipt
-        if: github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2'
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         uses: actions/upload-artifact@v4
         with:
           name: dk-trigger-002-ingress-health-${{ github.run_number }}
