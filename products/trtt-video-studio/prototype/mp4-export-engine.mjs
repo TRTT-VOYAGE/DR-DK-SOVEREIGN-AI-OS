@@ -200,6 +200,15 @@ export async function renderCanvasToMp4({
     audioSource.close();
     await output.finalize();
     finalized = true;
+    // Do not infer track codecs from the file extension or ftyp box.
+    // Ask the muxer for its finalized, track-derived MIME declaration.
+    const finalizedMimeType = await output.getMimeType();
+    if (typeof finalizedMimeType !== 'string' ||
+        !/^video\\/mp4(?:;|$)/i.test(finalizedMimeType) ||
+        !/avc1\\./i.test(finalizedMimeType) ||
+        !/mp4a\\.40\\.2/i.test(finalizedMimeType)) {
+      throw new Error('Finalized MP4 is missing the expected H.264 video and AAC audio track declarations.');
+    }
     const buffer = output.target.buffer;
     if (!(buffer instanceof ArrayBuffer) && !ArrayBuffer.isView(buffer)) {
       throw new Error('Mediabunny finalized without a readable MP4 buffer.');
@@ -210,7 +219,7 @@ export async function renderCanvasToMp4({
     if (bytes.byteLength < 16 || String.fromCharCode(...bytes.slice(4, 8)) !== 'ftyp') {
       throw new Error('The finalized output does not contain an MP4 ftyp signature.');
     }
-    return new Blob([bytes], { type: 'video/mp4' });
+    return new Blob([bytes], { type: finalizedMimeType });
   } catch (error) {
     if (!finalized && typeof output.cancel === 'function') {
       try { await output.cancel(); } catch { /* preserve original failure */ }
