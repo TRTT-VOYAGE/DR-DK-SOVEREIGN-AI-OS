@@ -73,6 +73,25 @@ test('video clip effect stacks are bounded, unique and restricted to supported e
   assert.deepEqual(history.snapshot().clips[0].effects, ['warm', 'vivid']);
 });
 
+test('timeline state validates ordered Video B keyframe curves and rejects unsafe values', () => {
+  const overlay = { id: 'motion', assetId: 'video-motion', track: 'B', inPoint: 0, outPoint: 2,
+    keyframes: [
+      { at: 0, x: 10, y: 10, width: 20, opacity: 1, easing: 'ease-in' },
+      { at: 1, x: 90, y: 90, width: 80, opacity: 0, easing: 'linear' }
+    ] };
+  assert.equal(createTimelineDocument({ clips: [overlay] }).clips[0].keyframes.length, 2);
+  assert.throws(() => createTimelineDocument({ clips: [{ ...overlay, track: 'A' }] }), /only supported on Video B/i);
+  assert.throws(() => createTimelineDocument({ clips: [{ ...overlay, keyframes: [overlay.keyframes[0]] }] }), /between 2 and 100/i);
+  assert.throws(() => createTimelineDocument({ clips: [{ ...overlay, keyframes: [overlay.keyframes[1], overlay.keyframes[0]] }] }), /ordered and unique/i);
+  assert.throws(() => createTimelineDocument({ clips: [{ ...overlay, keyframes: [{ ...overlay.keyframes[0], x: 101 }, overlay.keyframes[1]] }] }), /outside supported bounds/i);
+  assert.throws(() => createTimelineDocument({ clips: [{ ...overlay, keyframes: [{ ...overlay.keyframes[0], easing: 'bounce' }, overlay.keyframes[1]] }] }), /easing is unsupported/i);
+  const history = createTimelineHistory({ clips: [overlay] });
+  assert.throws(() => applyTimelineCommand(history, {
+    type: 'clip.update', payload: { id: 'motion', patch: { keyframes: [overlay.keyframes[0], overlay.keyframes[0]] } }
+  }), /ordered and unique/i);
+  assert.equal(history.snapshot().clips[0].keyframes[1].at, 1);
+});
+
 test('clip update supports source trims, track assignment and timeline offsets atomically', () => {
   const history = createTimelineHistory(initial);
   const next = applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'ov1', patch: { inPoint: 0.5, outPoint: 1.5, timelineStart: 4 } } });
