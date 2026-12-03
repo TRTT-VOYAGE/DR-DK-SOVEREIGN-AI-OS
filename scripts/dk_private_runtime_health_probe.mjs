@@ -33,10 +33,10 @@ export async function runPrivateRuntimeHealthProbe({clock=()=>new Date().toISOSt
   completed_at:clock()};
 }
 async function main(){
- const receipt=await runPrivateRuntimeHealthProbe();await mkdir(dirname(OUTPUT),{recursive:true});await writeFile(OUTPUT,JSON.stringify(receipt,null,2)+"\\n");
+ const receipt=await runPrivateRuntimeHealthProbe();await mkdir(dirname(OUTPUT),{recursive:true});await writeFile(OUTPUT,JSON.stringify(receipt,null,2)+"\n");
  if(process.env.GITHUB_STEP_SUMMARY){const summary=["## DR-DK Trigger 004 — Private Runtime Health Probe","",
   "- Result: "+receipt.execution_status,"- Scenarios: "+receipt.scenarios.filter(s=>s.passed).length+"/"+receipt.scenarios.length+" passed",
-  "- Production runtime contacted: no","- Receipt: "+OUTPUT,""].join("\\n");await writeFile(process.env.GITHUB_STEP_SUMMARY,summary,{flag:"a"});}
- process.stdout.write(JSON.stringify(receipt,null,2)+"\\n");if(!receipt.scenarios.every(s=>s.passed))process.exitCode=1;
+  "- Production runtime contacted: no","- Receipt: "+OUTPUT,""].join("\n");await writeFile(process.env.GITHUB_STEP_SUMMARY,summary,{flag:"a"});}
+ process.stdout.write(JSON.stringify(receipt,null,2)+"\n");if(!receipt.scenarios.every(s=>s.passed))process.exitCode=1;
 }
-if(process.argv[1]&&import.meta.url.endsWith(process.argv[1]))main().catch(()=>{process.stderr.write("Trigger 004 failed closed.\\n");process.exitCode=1;});
+if(process.argv[1]&&import.meta.url.endsWith(process.argv[1]))main().catch(()=>{process.stderr.write("Trigger 004 failed closed.\n");process.exitCode=1;});
