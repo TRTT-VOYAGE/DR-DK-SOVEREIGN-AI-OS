@@ -99,3 +99,15 @@ test('project version 2 saves audio edits and still loads version 1', () => {
   assert.match(html, /\[1,2\]\.includes\(data\.version\)/);
   assert.match(html, /Array\.isArray\(data\.audioClips\)\?data\.audioClips:\[\]/);
 });
+
+
+test('prototype inline JavaScript parses without syntax errors', () => {
+  const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+  assert.ok(match, 'prototype script element exists');
+  assert.doesNotThrow(() => new Function(match[1]));
+});
+
+test('first Video A playback waits for the scheduled audio timeline start', () => {
+  assert.match(html, /while\\(audioContext\\.currentTime<audioStart\\)/);
+  assert.match(html, /await media\\.play\\(\\)/);
+});
