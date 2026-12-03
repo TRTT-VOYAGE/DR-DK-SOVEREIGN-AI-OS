@@ -49,19 +49,21 @@ test('usage ledger is tenant-scoped, period-scoped and idempotent', async () => 
   await recordUsage({ ...base, idempotencyKey: 'render-2', tenantId: 'tenant-b' });
   assert.equal(await repository.sumUsage({ tenantId: 'tenant-a', metric: 'export_minutes', periodStart: '2026-12-01T00:00:00.000Z' }), 5);
   assert.equal(await repository.sumUsage({ tenantId: 'tenant-b', metric: 'export_minutes', periodStart: '2026-12-01T00:00:00.000Z' }), 5);
-  assert.throws(() => recordUsage({ ...base, quantity: 0 }), /positive safe integer/i);
+  await assert.rejects(recordUsage({ ...base, quantity: 0 }), /positive safe integer/i);
 });
 
 test('webhook reconciliation verifies raw-body signature before parsing or mutation', async () => {
   const repository = createInMemoryBillingRepositories();
+  const plans = catalog();
+  const resolveBillingIdentity = async ({ customerId, priceId }) => ({ tenantId: 'tenant-1', planId: priceId === 'price-creator' && customerId === 'cust-1' ? 'creator' : 'free' });
   const rawBody = JSON.stringify({ id: 'evt-1', type: 'subscription.updated', createdAt: '2026-12-03T10:00:00.000Z',
-    subscription: { id: 'sub-1', tenantId: 'tenant-1', planId: 'creator', status: 'active' } });
+    subscription: { id: 'sub-1', customerId: 'cust-1', priceId: 'price-creator', status: 'active' } });
   await assert.rejects(reconcileBillingWebhook({
-    rawBody, signature: 'bad', verifySignature: async () => false, repository
+    rawBody, signature: 'bad', verifySignature: async () => false, resolveBillingIdentity, catalog: plans, repository
   }), error => error.code === 'INVALID_WEBHOOK_SIGNATURE');
   assert.equal(await repository.getSubscription('sub-1'), null);
   const result = await reconcileBillingWebhook({
-    rawBody, signature: 'valid', verifySignature: async ({ rawBody: body, signature }) => body === rawBody && signature === 'valid', repository
+    rawBody, signature: 'valid', verifySignature: async ({ rawBody: body, signature }) => body === rawBody && signature === 'valid', resolveBillingIdentity, catalog: plans, repository
   });
   assert.equal(result.status, 'applied');
   assert.equal(result.subscription.tenantId, 'tenant-1');
@@ -69,12 +71,14 @@ test('webhook reconciliation verifies raw-body signature before parsing or mutat
 
 test('webhook events are idempotent and older events cannot overwrite newer state', async () => {
   const repository = createInMemoryBillingRepositories();
+  const plans = catalog();
+  const resolveBillingIdentity = async () => ({ tenantId: 'tenant-2', planId: 'creator' });
   const makeBody = (id, createdAt, status) => JSON.stringify({
     id, type: 'subscription.updated', createdAt,
-    subscription: { id: 'sub-2', tenantId: 'tenant-2', planId: 'creator', status }
+    subscription: { id: 'sub-2', customerId: 'cust-2', priceId: 'price-creator', status }
   });
   const verifySignature = async () => true;
-  const apply = (rawBody) => reconcileBillingWebhook({ rawBody, signature: 'ok', verifySignature, repository });
+  const apply = (rawBody) => reconcileBillingWebhook({ rawBody, signature: 'ok', verifySignature, resolveBillingIdentity, catalog: plans, repository });
   assert.equal((await apply(makeBody('evt-new', '2026-12-03T12:00:00.000Z', 'active'))).status, 'applied');
   assert.equal((await apply(makeBody('evt-new', '2026-12-03T12:00:00.000Z', 'active'))).status, 'duplicate');
   assert.equal((await apply(makeBody('evt-old', '2026-12-03T11:00:00.000Z', 'past_due'))).status, 'stale');
@@ -84,14 +88,42 @@ test('webhook events are idempotent and older events cannot overwrite newer stat
 test('deleted subscription events map to canceled without trusting a payload status', async () => {
   const repository = createInMemoryBillingRepositories();
   const rawBody = JSON.stringify({ id: 'evt-del', type: 'subscription.deleted', createdAt: '2026-12-03T13:00:00.000Z',
-    subscription: { id: 'sub-3', tenantId: 'tenant-3', planId: 'creator', status: 'active' } });
-  const result = await reconcileBillingWebhook({ rawBody, signature: 'ok', verifySignature: async () => true, repository });
+    subscription: { id: 'sub-3', customerId: 'cust-3', priceId: 'price-creator', status: 'active' } });
+  const result = await reconcileBillingWebhook({ rawBody, signature: 'ok', verifySignature: async () => true, resolveBillingIdentity: async () => ({ tenantId: 'tenant-3', planId: 'creator' }), catalog: catalog(), repository });
   assert.equal(result.subscription.status, 'canceled');
 });
 
 test('webhook schema rejects unsupported event types and malformed subscription data', async () => {
   const repository = createInMemoryBillingRepositories();
-  const run = rawBody => reconcileBillingWebhook({ rawBody, signature: 'ok', verifySignature: async () => true, repository });
+  const run = rawBody => reconcileBillingWebhook({ rawBody, signature: 'ok', verifySignature: async () => true, resolveBillingIdentity: async () => ({ tenantId: 'tenant-4', planId: 'creator' }), catalog: catalog(), repository });
   await assert.rejects(run(JSON.stringify({ id: 'evt-x', type: 'invoice.paid', createdAt: '2026-12-03T00:00:00.000Z', subscription: {} })), /unsupported/i);
   await assert.rejects(run(JSON.stringify({ id: 'evt-y', type: 'subscription.updated', createdAt: 'bad', subscription: {} })), /valid ISO/i);
+});
+
+test('webhook identity is mapped from provider customer and price instead of trusting payload tenant or plan', async () => {
+  const repository = createInMemoryBillingRepositories();
+  const rawBody = JSON.stringify({ id: 'evt-map', type: 'subscription.updated', createdAt: '2026-12-03T14:00:00.000Z',
+    subscription: { id: 'sub-map', customerId: 'cust-map', priceId: 'price-map', tenantId: 'attacker-tenant', planId: 'attacker-plan', status: 'active' } });
+  const result = await reconcileBillingWebhook({
+    rawBody, signature: 'ok', verifySignature: async () => true, catalog: catalog(),
+    resolveBillingIdentity: async ({ customerId, priceId }) => {
+      assert.equal(customerId, 'cust-map');
+      assert.equal(priceId, 'price-map');
+      return { tenantId: 'trusted-tenant', planId: 'creator' };
+    },
+    repository
+  });
+  assert.equal(result.subscription.tenantId, 'trusted-tenant');
+  assert.equal(result.subscription.planId, 'creator');
+});
+
+test('webhook rejects an unknown internally mapped plan before repository mutation', async () => {
+  const repository = createInMemoryBillingRepositories();
+  const rawBody = JSON.stringify({ id: 'evt-plan', type: 'subscription.updated', createdAt: '2026-12-03T15:00:00.000Z',
+    subscription: { id: 'sub-plan', customerId: 'cust-plan', priceId: 'price-unknown', status: 'active' } });
+  await assert.rejects(reconcileBillingWebhook({
+    rawBody, signature: 'ok', verifySignature: async () => true, catalog: catalog(),
+    resolveBillingIdentity: async () => ({ tenantId: 'tenant-plan', planId: 'missing' }), repository
+  }), /mapped billing plan does not exist/i);
+  assert.equal(await repository.getSubscription('sub-plan'), null);
 });

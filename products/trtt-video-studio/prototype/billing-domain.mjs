@@ -106,7 +106,7 @@ export function createInMemoryBillingRepositories() {
     async applyBillingEventOnce(event) {
       if (processedEvents.has(event.id)) return { status: 'duplicate' };
       const previous = subscriptions.get(event.subscription.id);
-      if (previous && Date.parse(previous.updatedAt) > Date.parse(event.createdAt)) {
+      if (previous && Date.parse(previous.updatedAt) >= Date.parse(event.createdAt)) {
         processedEvents.add(event.id);
         return { status: 'stale' };
       }
@@ -137,7 +137,7 @@ export async function recordUsage({ repository, tenantId, metric, quantity = 1, 
   return Object.freeze({ ...result, total });
 }
 
-function normalizeWebhookEvent(event) {
+async function normalizeWebhookEvent(event, { resolveBillingIdentity, catalog }) {
   if (!event || typeof event !== 'object' || Array.isArray(event)) throw new TypeError('Webhook payload must be an object.');
   const id = requiredString(event.id, 'Webhook event id');
   if (!ID_PATTERN.test(id)) throw new TypeError('Webhook event id is invalid.');
@@ -150,19 +150,24 @@ function normalizeWebhookEvent(event) {
   if (!input || typeof input !== 'object') throw new TypeError('Webhook subscription data is required.');
   const status = type === 'subscription.deleted' ? 'canceled' : input.status;
   if (!BILLING_SUBSCRIPTION_STATUSES.includes(status)) throw new RangeError('Webhook subscription status is invalid.');
-  const subscription = {
-    id: requiredString(input.id, 'Subscription id'),
-    tenantId: requiredString(input.tenantId, 'Subscription tenant id'),
-    planId: requiredString(input.planId, 'Subscription plan id'),
-    status
-  };
-  return Object.freeze({ id, type, createdAt, subscription: Object.freeze(subscription) });
+  const subscriptionId = requiredString(input.id, 'Subscription id');
+  const customerId = requiredString(input.customerId, 'Provider customer id');
+  const priceId = requiredString(input.priceId, 'Provider price id');
+  const identity = await resolveBillingIdentity({ customerId, priceId, subscriptionId });
+  if (!identity || typeof identity !== 'object') throw new TypeError('Billing identity mapping did not return a tenant and plan.');
+  const tenantId = requiredString(identity.tenantId, 'Mapped tenant id');
+  const planId = requiredString(identity.planId, 'Mapped internal plan id');
+  if (!catalog.get(planId)) throw new RangeError('Mapped billing plan does not exist: ' + planId);
+  const subscription = { id: subscriptionId, tenantId, planId, status };
+  return Object.freeze({ id: requiredString(event.id, 'Webhook event id'), type, createdAt, subscription: Object.freeze(subscription) });
 }
 
-export async function reconcileBillingWebhook({ rawBody, signature, verifySignature, repository }) {
+export async function reconcileBillingWebhook({ rawBody, signature, verifySignature, resolveBillingIdentity, catalog, repository }) {
   if (!(typeof rawBody === 'string' || rawBody instanceof Uint8Array)) throw new TypeError('Raw webhook body is required.');
   requiredString(signature, 'Webhook signature', 2048);
   if (typeof verifySignature !== 'function') throw new TypeError('A provider-specific signature verifier is required.');
+  if (typeof resolveBillingIdentity !== 'function') throw new TypeError('A trusted provider-customer and price mapping is required.');
+  if (!catalog || typeof catalog.get !== 'function') throw new TypeError('A validated plan catalog is required.');
   if (!repository || typeof repository.applyBillingEventOnce !== 'function') {
     throw new TypeError('An atomic billing-event repository is required.');
   }
@@ -178,6 +183,6 @@ export async function reconcileBillingWebhook({ rawBody, signature, verifySignat
   } catch {
     throw new TypeError('Billing webhook body must contain valid JSON.');
   }
-  const event = normalizeWebhookEvent(parsed);
+  const event = await normalizeWebhookEvent(parsed, { resolveBillingIdentity, catalog });
   return repository.applyBillingEventOnce(event);
 }
