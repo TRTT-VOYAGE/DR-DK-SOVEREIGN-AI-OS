@@ -163,3 +163,8 @@ Do not claim product-market fit or profitability from sign-ups, stars, page view
 - This document is a product specification, not a market-validation report.
 - No payment provider, AI model, cloud account, GPU capacity or production host is confirmed.
 - No customer demand, pricing, performance, security or production readiness is claimed.
+
+
+## Prototype increment — overlay motion and transition controls
+
+The current browser prototype includes independently timed Video B picture-in-picture overlays with position, size and opacity controls plus linear start/end transform keyframes. Video A clips include fade-in/fade-out controls and basic visual presets. These capabilities are local WebM prototype functionality only; they do not satisfy the full multi-track, frame-accurate editing requirements above. Real-browser QA and device/codec validation remain outstanding.
