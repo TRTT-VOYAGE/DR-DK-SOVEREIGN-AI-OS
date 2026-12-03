@@ -3525,3 +3525,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Remaining verification:** actual browser interaction and Bangla font rendering are NOT TESTED. Full timeline editor, MP4 render, AI transcription/generation, cloud storage, auth, billing, production security and deployment are NOT IMPLEMENTED / NOT VERIFIED.
 - **Other workflow boundary:** push-triggered execution-worker run `47092526326` reported failure with zero jobs returned by the Jobs API; its cause is NOT VERIFIED and it is separate from the successful Product Factory PR CI.
 - **Governance:** PR remains draft and unmerged. No new repository, rename, paid provider account, external service, production deployment or direct main write.
+
+
+## 2026-12-03 — TRTT Video Studio latest-head CI correction
+
+- **Current feature-branch head at verification:** `10da32ae5f772caf5b0db04198711ebd66e2a112`.
+- **PR #253 checks:** 5/5 completed SUCCESS — `python-tests`, `Validate and route selected trigger`, `product-factory-tests`, `jsx-syntax`, and `check`.
+- **Product Factory CI run:** `47092701956` completed SUCCESS. Steps confirmed: Python compile, governance schema validation, full Python test suite, Issue Radar Node tests, TRTT Video Studio prototype Node tests, and example plan validation all SUCCESS.
+- **Prototype-specific automated tests:** 3/3 PASS on the current PR head.
+- **PR state:** #253 remains OPEN, DRAFT, not merged. Latest branch comparison and mergeability must be read from GitHub before any future handoff.
+- **Scope remains:** local-only subtitle prototype; browser manual QA, Bangla font rendering, full editor, MP4 render, AI features, hosted SaaS services, billing and deployment remain NOT TESTED / NOT IMPLEMENTED / NOT VERIFIED as appropriate.
