@@ -3746,3 +3746,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Follow-up code commit: `e7b8826b03efe4e864a74e28b169903694cd8dc2`. Fresh Product Factory CI for the post-follow-up head is pending.
 - This supersedes the earlier implication that the first separator was the only malformed literal newline. Do not mark the overall CI repair PASS until the new Product Factory workflow completes successfully.
 - PR #253 remains OPEN and unmerged; owner approval required. Real browser/media/MP4 output remains NOT TESTED.
+
+
+## 2026-12-03 — Bangladesh-first Video Studio sole priority and quality-first charter
+
+- Owner instruction: stop all other work and focus exclusively on TRTT Video Studio SaaS until further owner direction. All other TRTT projects/tasks remain paused; do not resume them opportunistically.
+- Product ambition: build an original, best-in-class video SaaS for people in Bangladesh and Bengali-speaking creators, not a CapCut clone. Design for broad real-world users including creators, small businesses, teachers, families and everyday phone-first users.
+- Pace: no artificial deadline. Take the time required for sound architecture, implementation, accessibility, usability, security, performance and genuine QA. A seven-day or longer schedule is acceptable if needed; do not rush or inflate code size. Prefer maintainable, tested code over arbitrary line counts.
+- Truth/quality gate: never fabricate PASS, test results, feature completion, rendering, downloads, browser compatibility, sync, deployment or merge. Use PASS only for exact successful evidence; otherwise FAIL / NOT TESTED / NOT VERIFIED / BLOCKED with the precise scope. A source-level check is not real-browser or real-media QA.
+- Defect rule: do not call broken or incomplete functionality done. Reproduce, identify root cause, fix, add regression coverage, run relevant checks and read back the resulting branch before reporting completion.
+- Approval: no merge without explicit owner approval; no direct main writes, force-push, production deployment, paid provider activation, secrets, uploads or destructive changes without separate authorization.
+- Current product: TRTT Video Studio in this repository, PR #253, branch `feature/trtt-video-studio-foundation-20261203`. At the latest check PR #253 was OPEN and unmerged; branch head `26e4b3652c292417dd2e3e401da7b2b40e081df5` preceded this charter update. Re-check current state before further claims.
+- Current verification caveat: the latest Product Factory CI at that prior head failed the Video Studio inline JavaScript syntax test. A second malformed literal newline was then fixed in code commit `e7b8826b03efe4e864a74e28b169903694cd8dc2`; a direct fetched-script `new Function(script)` syntax check passed. Fresh Product Factory CI for the repaired head was queued/pending at the time of this record; overall suite status remains NOT VERIFIED until it completes.
+- Product principle: prioritize a robust end-to-end creator workflow, particularly Bengali-first editing/captions/voice and reliable genuine MP4 export, rather than adding superficial feature counts. Do not claim universal MP4 export until actual supported encoder/container output and playback are proven across the declared target matrix.
+- Status: STANDING OWNER DIRECTIVE RECORDED; no merge or deployment authorized.
