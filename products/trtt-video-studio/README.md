@@ -444,3 +444,20 @@ New focused tests:
 The verified-principal resolver now marks its trusted output with verified: true, allowing server-side media services to distinguish a resolved principal from an unverified identity payload.
 
 **Evidence boundary:** repository tests use scripted fake PostgreSQL pools. They validate SQL shape, transaction ordering and tenant parameters but do not execute migration 004 against a live PostgreSQL server or prove real RLS behavior. The media-ingest tests use an in-memory repository and fake provider adapter. No S3/R2/GCS provider, credentials, multipart network transfer, malware scanner, encryption/key management, real quota ledger, retention policy, scheduled maintenance worker, or user media upload is connected. Production rollout remains blocked on a concrete private storage adapter, transactional quota implementation, live migration/RLS verification, provider failure drills and authenticated API route integration.
+
+
+### Media API transport integration
+
+The Node HTTP API now exposes optional media routes under a tenant-owned project:
+
+- POST /v1/tenants/{tenantId}/projects/{projectId}/media/uploads — create an upload session.
+- POST /media/uploads/{uploadId}/parts — request bounded signed part URLs.
+- POST /media/uploads/{uploadId}/complete — finalize an uploaded object after provider integrity verification.
+- DELETE /media/uploads/{uploadId} — abort an unfinished upload.
+- GET /media/assets — list active project media with a bounded page limit.
+- GET /media/assets/{assetId}/download — request a short-lived private download URL.
+- DELETE /media/assets/{assetId} — begin tenant-authorized deletion.
+
+The API validates tenant and project ownership before dispatch, applies the existing role matrix at the transport boundary, accepts only the expected JSON fields, and returns sanitized errors. The media service repeats authorization and storage-key validation at its own boundary. Direct-to-provider media bytes are not proxied through the Node API; only short-lived signed URLs are returned.
+
+**Integration boundary:** media routes are disabled unless a complete media-ingest service is injected at server construction. The new HTTP tests use a fake service and prove route dispatch, role checks and response contracts only. They do not prove a real identity provider, storage provider, browser multipart transfer, PostgreSQL migration, quota ledger, malware scan or production deployment.
