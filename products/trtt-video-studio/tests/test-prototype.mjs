@@ -151,3 +151,16 @@ test('legacy Video B start/end transforms remain the fallback when no keyframes 
   assert.match(html, /x:clip\.endX\?\?clip\.x\?\?72/);
   assert.match(html, /opacity:clip\.endOpacity\?\?clip\.opacity\?\?1/);
 });
+
+test('Video B keyframe segments expose four easing modes and apply easing before interpolation', () => {
+  for (const fragment of ["'linear','ease-in','ease-out','ease-in-out'", 'Segment easing', "a.easing==='ease-in'", "a.easing==='ease-out'", "a.easing==='ease-in-out'", "Math.pow(-2*raw+2,2)/2"]) {
+    assert.ok(html.includes(fragment), 'missing easing behavior: '+fragment);
+  }
+  assert.match(html, /Keyframe '\+\(index\+1\)\+' segment easing/);
+});
+
+test('project import bounds and preserves supported keyframe easing values', () => {
+  assert.match(html, /easing:\['linear','ease-in','ease-out','ease-in-out'\]\.includes\(k\.easing\)\?k\.easing:'linear'/);
+  assert.match(html, /easing:\['linear','ease-in','ease-out','ease-in-out'\]\.includes\(frame\.easing\)\?frame\.easing:'linear'/);
+  assert.match(html, /frames\.push\(\{at,\.\.\.transform,easing:'linear'\}\)/);
+});
