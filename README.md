@@ -205,4 +205,5 @@ All 100 selector values match the Owner's canonical trigger list. Each has a tas
 - [Product workspace](products/trtt-video-studio/README.md)
 - [Product requirements](docs/TRTT-VIDEO-STUDIO-PRD.md)
 - [Technical architecture](docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md)
+- [End-to-end implementation blueprint and release gates](docs/TRTT-VIDEO-STUDIO-IMPLEMENTATION-BLUEPRINT.md)
 - [Local subtitle prototype](products/trtt-video-studio/prototype/index.html) — local preview, editable caption cues and SRT export only; no AI/cloud/MP4 rendering claim.
