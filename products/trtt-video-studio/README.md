@@ -31,7 +31,7 @@ The Editor's **Render & export MP4** action now routes to `prototype/editor-mp4-
 - Sends the composed canvas frames and mixed AudioBuffer to the H.264/AAC MP4 engine.
 - Fails closed when a local source cannot be decoded, an audio track is missing where required, WebCodecs lacks support, or the configured browser memory/duration limits are exceeded. MP4 does not fall back to WebM.
 
-The current browser prototype remains capped at 30 seconds and has a 256 MiB combined decoded-audio budget. This is not a production cloud renderer. Mediabunny is still loaded from a pinned jsDelivr ESM URL for this development spike; production must bundle/vendor the dependency and complete supply-chain, MPL-2.0 and codec/licensing review.
+The current browser prototype remains capped at 30 seconds and has a 256 MiB combined decoded-audio budget. Serve the editor through HTTPS or a local HTTP server; browsers block the required ES-module imports when the page is opened directly through `file://`. This is not a production cloud renderer. Mediabunny is still loaded from a pinned jsDelivr ESM URL for this development spike; production must bundle/vendor the dependency and complete supply-chain, MPL-2.0 and codec/licensing review.
 
 ### Current implementation evidence boundary
 
