@@ -1,0 +1,121 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  TIMELINE_STATE_VERSION,
+  createTimelineDocument,
+  createTimelineHistory,
+  validateTimelineDocument,
+  applyTimelineCommand
+} from '../prototype/timeline-state.mjs';
+
+const initial = {
+  clips: [{ id: 'v1', assetId: 'video-1', name: 'A', track: 'A', inPoint: 0, outPoint: 8 },
+    { id: 'v2', assetId: 'video-2', name: 'B', track: 'A', inPoint: 1, outPoint: 5 },
+    { id: 'ov1', assetId: 'video-3', name: 'Overlay', track: 'B', inPoint: 0, outPoint: 2, timelineStart: 3 }],
+  audioClips: [{ id: 'a1', assetId: 'audio-1', timelineStart: 2, inPoint: 1, outPoint: 4, gain: 0.8 }],
+  cues: [{ id: 'c1', start: '00:00:01.000', end: '00:00:02.000', text: 'বাংলা' }]
+};
+
+test('timeline state exposes a versioned independent domain model', () => {
+  assert.equal(TIMELINE_STATE_VERSION, '1.0.0');
+  assert.deepEqual(createTimelineDocument(initial), { version: 1, ...initial });
+});
+
+test('timeline document rejects duplicate ids across all lanes', () => {
+  assert.throws(() => createTimelineDocument({ ...initial, audioClips: [{ ...initial.audioClips[0], id: 'v1' }] }), /ids must be unique/i);
+});
+
+test('timeline document validates clip tracks, trims, offsets and audio gain', () => {
+  assert.throws(() => createTimelineDocument({ ...initial, clips: [{ ...initial.clips[0], track: 'C' }] }), /track must be A or B/i);
+  assert.throws(() => createTimelineDocument({ ...initial, clips: [{ ...initial.clips[0], inPoint: 4, outPoint: 4 }] }), /source out must be after/i);
+  assert.throws(() => createTimelineDocument({ ...initial, audioClips: [{ ...initial.audioClips[0], timelineStart: -1 }] }), /timeline start/i);
+  assert.throws(() => createTimelineDocument({ ...initial, audioClips: [{ ...initial.audioClips[0], gain: 3 }] }), /gain/i);
+});
+
+test('clip update supports source trims, track assignment and timeline offsets atomically', () => {
+  const history = createTimelineHistory(initial);
+  const next = applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'ov1', patch: { inPoint: 0.5, outPoint: 1.5, timelineStart: 4 } } });
+  assert.equal(next.clips[2].inPoint, 0.5);
+  assert.equal(next.clips[2].timelineStart, 4);
+  assert.equal(history.undoLabel, 'clip.update');
+});
+
+test('clip add, remove and reorder operate on stable ids within a track', () => {
+  const history = createTimelineHistory(initial);
+  applyTimelineCommand(history, { type: 'clip.reorder', payload: { id: 'v2', toIndex: 0 } });
+  assert.deepEqual(history.snapshot().clips.filter(c => c.track === 'A').map(c => c.id), ['v2', 'v1']);
+  applyTimelineCommand(history, { type: 'clip.add', payload: { clip: { id: 'v3', assetId: 'video-4', track: 'A', inPoint: 0, outPoint: 2 } } });
+  applyTimelineCommand(history, { type: 'clip.remove', payload: { id: 'v3' } });
+  assert.equal(history.snapshot().clips.length, 3);
+});
+
+test('audio clips support add, trim, offset, gain and removal', () => {
+  const history = createTimelineHistory(initial);
+  applyTimelineCommand(history, { type: 'audio.add', payload: { clip: { id: 'a2', assetId: 'audio-2', timelineStart: 0, inPoint: 0, outPoint: 3, gain: 1 } } });
+  applyTimelineCommand(history, { type: 'audio.update', payload: { id: 'a2', patch: { timelineStart: 5, inPoint: 0.5, outPoint: 2.5, gain: 0.5 } } });
+  const audio = history.snapshot().audioClips[1];
+  assert.deepEqual([audio.timelineStart, audio.inPoint, audio.outPoint, audio.gain], [5, 0.5, 2.5, 0.5]);
+  applyTimelineCommand(history, { type: 'audio.remove', payload: { id: 'a2' } });
+  assert.equal(history.snapshot().audioClips.length, 1);
+});
+
+test('caption commands add, edit and remove caption cues', () => {
+  const history = createTimelineHistory(initial);
+  applyTimelineCommand(history, { type: 'caption.add', payload: { cue: { id: 'c2', start: '00:00:02.000', end: '00:00:03.000', text: 'নতুন' } } });
+  applyTimelineCommand(history, { type: 'caption.update', payload: { id: 'c2', patch: { text: 'সংশোধিত' } } });
+  assert.equal(history.snapshot().cues[1].text, 'সংশোধিত');
+  applyTimelineCommand(history, { type: 'caption.remove', payload: { id: 'c2' } });
+  assert.equal(history.snapshot().cues.length, 1);
+});
+
+test('undo and redo restore complete atomic timeline snapshots', () => {
+  const history = createTimelineHistory(initial);
+  applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'v1', patch: { inPoint: 1 } } });
+  applyTimelineCommand(history, { type: 'audio.update', payload: { id: 'a1', patch: { gain: 0.4 } } });
+  assert.equal(history.snapshot().clips[0].inPoint, 1);
+  assert.equal(history.undo().audioClips[0].gain, 0.8);
+  assert.equal(history.undo().clips[0].inPoint, 0);
+  assert.equal(history.redo().clips[0].inPoint, 1);
+  assert.equal(history.redo().audioClips[0].gain, 0.4);
+});
+
+test('failed commands are atomic and do not enter undo history', () => {
+  const history = createTimelineHistory(initial);
+  assert.throws(() => applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'v1', patch: { outPoint: -2 } } }));
+  assert.deepEqual(history.snapshot(), { version: 1, ...initial });
+  assert.equal(history.canUndo, false);
+});
+
+test('new edits clear redo history and bounded history evicts oldest snapshots', () => {
+  const history = createTimelineHistory(initial, { limit: 2 });
+  applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'v1', patch: { inPoint: 1 } } });
+  applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'v1', patch: { inPoint: 2 } } });
+  applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'v1', patch: { inPoint: 3 } } });
+  assert.equal(history.undoDepth, 2);
+  history.undo();
+  applyTimelineCommand(history, { type: 'clip.update', payload: { id: 'v1', patch: { inPoint: 4 } } });
+  assert.equal(history.canRedo, false);
+  assert.throws(() => createTimelineHistory(initial, { limit: 0 }), /history limit/i);
+});
+
+test('timeline replacement and clear are single undoable transactions', () => {
+  const history = createTimelineHistory(initial);
+  applyTimelineCommand(history, { type: 'timeline.clear' });
+  assert.deepEqual(history.snapshot(), { version: 1, clips: [], audioClips: [], cues: [] });
+  history.undo();
+  assert.equal(history.snapshot().clips.length, 3);
+  applyTimelineCommand(history, { type: 'timeline.replace', payload: { document: { clips: [], audioClips: [], cues: [] } } });
+  assert.equal(history.snapshot().clips.length, 0);
+});
+
+test('transactions reject async mutations to preserve deterministic atomicity', () => {
+  const history = createTimelineHistory(initial);
+  assert.throws(() => history.commit('async', async draft => { draft.clips = []; }), /synchronous and atomic/i);
+});
+
+test('timeline snapshots are isolated from caller mutation', () => {
+  const history = createTimelineHistory(initial);
+  const snapshot = history.snapshot();
+  snapshot.clips[0].inPoint = 99;
+  assert.equal(history.snapshot().clips[0].inPoint, 0);
+});
