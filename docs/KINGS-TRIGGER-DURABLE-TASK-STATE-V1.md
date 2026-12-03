@@ -50,6 +50,10 @@ python -m unittest tests.test_kings_trigger_state -v
 
 All validation uses the Python standard library. The Draft 2020-12 schema is supplied for downstream JSON Schema-aware consumers; the Python validator enforces the runtime invariants in this phase.
 
+## Phase 2 consumer
+
+The Counting Trigger Console under `apps/kings-trigger-console/` creates a local draft that follows this v1 record shape and links checkpoints to the stable task ID. It deliberately does not claim that a local browser draft is durable GitHub state.
+
 ## Not included in Phase 1
 
 - No changes to the existing trigger workflow or dashboard UI.
