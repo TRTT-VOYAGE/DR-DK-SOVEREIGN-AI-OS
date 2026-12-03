@@ -287,3 +287,15 @@ test('T03 editor keyboard shortcuts ignore editable controls and support playbac
   assert.match(html, /event\.key==='Escape'/);
   assert.match(html, /target\.isContentEditable/);
 });
+
+
+test('local media ingest validates MIME, empty files, file size and asset count before object URL creation', async () => {
+  const html = await readFile(new URL('../prototype/index.html', import.meta.url), 'utf8');
+  assert.match(html, /MAX_LOCAL_MEDIA_FILE_BYTES=1024\*1024\*1024/);
+  assert.match(html, /MAX_LOCAL_MEDIA_ASSETS=500/);
+  assert.match(html, /function validateLocalMediaFile\(file\)/);
+  assert.match(html, /file\.size<=0/);
+  assert.match(html, /Only browser-recognized video, audio and image MIME types are accepted/);
+  assert.match(html, /URL\.createObjectURL\(file\)/);
+  assert.match(html, /if\(state\.assets\.length>=MAX_LOCAL_MEDIA_ASSETS\)/);
+});
