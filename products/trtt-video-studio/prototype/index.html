@@ -470,7 +470,7 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
      else if(video){video.play().then(()=>{state.playing=true;$('playState').textContent='Playing'}).catch(()=>setStatus('Press play on the preview to continue.'))}
      else playSequence();
    }else if(event.key==='Delete'||event.key==='Backspace'){
-     if(state.selectedClip){event.preventDefault();const index=state.clips.indexOf(state.selectedClip);if(index>=0)state.clips.splice(index,1);state.selectedClip=null;renderTimeline();setStatus('Selected clip removed.')}
+     if(state.selectedClip){event.preventDefault();dispatchTimelineCommand({type:'clip.remove',payload:{id:state.selectedClip.id}});state.selectedClip=null;renderTimeline();setStatus('Selected clip removed.')}
    }else if(event.key==='Escape'){
      if(mp4ExportController){mp4ExportController.abort();setStatus('Cancelling MP4 export…')}
      else{$('stopPreview').click()}
