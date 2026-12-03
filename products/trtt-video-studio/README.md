@@ -293,3 +293,20 @@ Added a render-job repository contract and in-memory reference adapter. The queu
 **Production boundary:** the in-memory repository is a test/reference adapter, not durable distributed queue infrastructure. Production storage must enforce authenticated tenant/project authorization server-side; a production database must enforce unique idempotency keys and atomic claim/compare-and-swap semantics. No S3/R2/GCS provider, multipart transfer, malware scanning, encryption/key management, retention/deletion policy, distributed worker, real MP4 render worker, queue broker, webhook, observability or cloud integration is connected.
 
 **T16 foundation status: PASS — CI VERIFIED.** The committed Product Factory workflow ran the complete Video Studio suite successfully: 155 tests passed, 0 failed, 0 skipped; the seven T16 storage/queue tests are included. This PASS applies to the provider-neutral contracts and reference queue behavior only. **Production SaaS storage/render status: NOT READY.** Durable cloud provider integration, authenticated tenant enforcement, database-backed atomic claims/idempotency, distributed workers and real MP4 job execution are not implemented and cannot be called production-ready.
+
+
+## T17 — Plans & billing foundation (2026-12-03)
+
+Added a provider-neutral billing domain in `prototype/billing-domain.mjs` with focused regression coverage in `tests/test-billing-domain.mjs`.
+
+Implemented in this increment:
+- Validated plan catalog with unique plan IDs, a required free fallback plan, and typed boolean / non-negative integer entitlements. No commercial prices or payment-provider assumptions are hard-coded.
+- Server-domain entitlement resolution: only `active` and `trialing` subscriptions receive their mapped paid-plan entitlements; past-due, paused, canceled and incomplete states fall back to the configured free plan.
+- Safe-integer usage-limit checks and tenant / metric / period scoped usage recording with idempotency keys.
+- Webhook boundary that verifies the raw request body through an injected provider-specific signature verifier before parsing or mutation.
+- Trusted identity mapping: provider customer and price IDs are resolved by an injected server-side mapper into internal tenant and plan IDs. Tenant/plan values supplied in the webhook payload are not trusted.
+- Subscription event idempotency and stale-event protection through an atomic repository contract; deletion events normalize to canceled.
+
+**Evidence boundary:** the included in-memory repositories are reference/test adapters only. They are not durable, distributed or safe for multiple application instances. Production must implement transactional uniqueness and event application in a persistent database, authenticated tenant mapping, provider-specific signature verification, subscription lifecycle reconciliation, invoice records, refunds/tax handling where required, customer portal flows, payment retries, billing emails, pricing/legal review, and sandbox-to-live certification. No payment provider, invoice processor, paid service, secret, charge, or external customer data is connected.
+
+**T17 status: IN PROGRESS — NOT PASS.** Ten focused regression tests are authored. Product Factory CI execution for the final T17 revision is not yet verified. No sandbox lifecycle, real provider webhook, invoice reconciliation, or production billing integration has been tested.
