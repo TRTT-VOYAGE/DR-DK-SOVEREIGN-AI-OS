@@ -19,3 +19,10 @@ The initial capability is intentionally safe: contents:read, manual dispatch onl
 ## Local validation
     python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
     python scripts/dk_trigger_catalog.py --list
+
+
+## Mobile trigger board
+
+Open [the One-Tap Trigger Board](../apps/dk-command-dashboard/triggers.html) from a phone or desktop. It loads the canonical 100-trigger registry from `main`, displays the live implemented/planned split, supports search and status filtering, and routes implemented IDs 001–007 to the bounded execution-worker workflow form. Planned IDs 008–100 route to the read-only contract router. The board does not dispatch workflows itself and never claims a click is execution: GitHub requires the owner to inspect the workflow form and press **Run workflow**. The task-intake link opens the existing Sovereign Trigger workflow so the owner can write their own prompt.
+
+**One-tap limitation:** a static GitHub Pages page cannot securely call GitHub's workflow-dispatch API without an authenticated server-side bridge. Direct one-click dispatch and automatic ChatGPT wake-up remain NOT VERIFIED. Do not put a GitHub token in browser code.
