@@ -62,6 +62,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  <div class="track"><h3>VIDEO TRACK A <span class="pill">base sequence</span></h3><div id="videoTrack"></div></div>
  <div class="track"><h3>VIDEO TRACK B <span class="pill">picture-in-picture overlay · sequential lane</span></h3><div id="videoBTrack"></div><p class="muted">Video B overlays have independent timeline starts, size, position, opacity and animated start/end keyframes. Video A supports per-clip fade transitions and visual effect presets.</p></div>
  <div class="track"><h3>AUDIO TRACK <span class="pill">mixed with Video A source audio</span></h3><div id="audioTrack"></div></div>
+ <div class="track" aria-labelledby="voiceStudioHeading"><h3 id="voiceStudioHeading">BENGALI VOICE STUDIO · LOCAL RECORDING</h3><p class="muted">রেকর্ডিং শুরু করতে মাইক্রোফোনের অনুমতি দিন। অডিও এই ব্রাউজারেই থাকবে; কোথাও upload হবে না। সর্বোচ্চ ১০ মিনিট বা ১২০ MB।</p><div class="row"><button id="recordVoice" class="primary">● Record voice</button><button id="stopVoice" disabled>Stop &amp; add to Audio Track</button><button id="cancelVoice" disabled>Cancel recording</button><span id="voiceRecordStatus" class="status" role="status" aria-live="polite">Ready · local only</span></div></div>
  <div class="track"><h3>CAPTION TRACK <span class="pill">time-aligned text</span></h3><div id="captionTrack"></div></div>
  <div class="row"><button id="undoTimeline" disabled>Undo</button><button id="redoTimeline" disabled>Redo</button><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportMp4">Render &amp; export MP4</button><button id="cancelMp4" disabled>Cancel MP4</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
  <p class="muted">WebM uses the browser real-time recorder. MP4 uses local Mediabunny frame decoding, timeline composition, offline audio mixing and H.264/AAC encoding; it requires compatible WebCodecs and is capped at 30 seconds in this prototype. Unsupported configurations fail closed; MP4 never falls back to WebM.</p>
@@ -75,6 +76,7 @@ import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes,
  const state = {assets:[],clips:[],audioClips:[],cues:[],activeClip:0,selectedClip:null,objectUrl:null,playing:false,sequence:false};
  const timelineHistory=createTimelineHistory({clips:[],audioClips:[],cues:[]});
  let video=null, runToken=0, mp4ExportController=null, timelineIdCounter=0;
+ let voiceRecorder=null,voiceStream=null,voiceChunks=[],voiceCancelled=false,voiceTooLarge=false,voiceStartedAt=0;
  const newTimelineId=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+(++timelineIdCounter).toString(36));
  function syncTimeline(snapshot){const selectedId=state.selectedClip?.id;state.clips=snapshot.clips;state.audioClips=snapshot.audioClips;state.cues=snapshot.cues;state.selectedClip=selectedId?state.clips.find(item=>item.id===selectedId)||null:null;updateTimelineHistoryControls();}
  function updateTimelineHistoryControls(){const undo=$('undoTimeline'),redo=$('redoTimeline');if(undo)undo.disabled=!timelineHistory.canUndo;if(redo)redo.disabled=!timelineHistory.canRedo;}
@@ -239,6 +241,42 @@ import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes,
    dispatchTimelineCommand({type:'clip.add',payload:{clip}});state.selectedClip=state.clips.find(item=>item.id===clip.id)||null;renderTimeline();setStatus('Clip added to timeline.');
  }
  function addAudioClip(assetId){const asset=state.assets.find(a=>a.id===assetId&&a.kind==='audio');if(!asset)return;dispatchTimelineCommand({type:'audio.add',payload:{clip:{id:newTimelineId('audio'),assetId:asset.id,name:asset.name,timelineStart:0,inPoint:0,outPoint:null,gain:1,fadeIn:0,fadeOut:0}}});setStatus('Audio clip added to Audio Track.')}
+ function releaseVoiceStream(){if(voiceStream){for(const track of voiceStream.getTracks())track.stop();voiceStream=null}}
+ async function startVoiceRecording(){
+   if(voiceRecorder)return;
+   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==='undefined'){ $('voiceRecordStatus').textContent='Microphone recording requires HTTPS/localhost and MediaRecorder support.';return }
+   if(state.assets.length>=MAX_LOCAL_MEDIA_ASSETS){$('voiceRecordStatus').textContent='Media bin is full. Remove or clear assets before recording.';return}
+   $('recordVoice').disabled=true;$('voiceRecordStatus').textContent='Requesting microphone permission…';
+   try{
+     voiceStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+     const candidates=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'];
+     const mimeType=candidates.find(type=>MediaRecorder.isTypeSupported(type));
+     voiceRecorder=mimeType?new MediaRecorder(voiceStream,{mimeType}):new MediaRecorder(voiceStream);
+     voiceChunks=[];voiceCancelled=false;voiceTooLarge=false;voiceStartedAt=Date.now();
+     voiceRecorder.addEventListener('dataavailable',event=>{
+       if(event.data?.size)voiceChunks.push(event.data);
+       const total=voiceChunks.reduce((sum,chunk)=>sum+chunk.size,0);
+       const elapsed=Date.now()-voiceStartedAt;
+       $('voiceRecordStatus').textContent='Recording locally · '+Math.floor(elapsed/1000)+' sec';
+       if(total>120*1024*1024||elapsed>=10*60*1000){voiceTooLarge=true;if(voiceRecorder?.state==='recording')voiceRecorder.stop();}
+     });
+     voiceRecorder.addEventListener('error',()=>{voiceCancelled=true;$('voiceRecordStatus').textContent='Recording failed. No audio was added.'});
+     voiceRecorder.addEventListener('stop',()=>{
+       const recorder=voiceRecorder;voiceRecorder=null;releaseVoiceStream();
+       $('recordVoice').disabled=false;$('stopVoice').disabled=true;$('cancelVoice').disabled=true;
+       const blob=new Blob(voiceChunks,{type:recorder?.mimeType||voiceChunks[0]?.type||'audio/webm'});voiceChunks=[];
+       if(voiceCancelled){$('voiceRecordStatus').textContent='Recording cancelled. No audio was added.';return}
+       if(voiceTooLarge||blob.size<=0||blob.size>120*1024*1024){$('voiceRecordStatus').textContent='Recording exceeded the 10-minute / 120 MB limit or was empty. Discarded.';return}
+       if(state.assets.length>=MAX_LOCAL_MEDIA_ASSETS){$('voiceRecordStatus').textContent='Media bin became full. Recording discarded.';return}
+       const extension=blob.type.includes('ogg')?'ogg':blob.type.includes('mp4')?'m4a':'webm';
+       const asset={id:newTimelineId('voice'),name:'Bengali voice recording '+new Date().toISOString().replace(/[:.]/g,'-')+'.'+extension,kind:'audio',size:blob.size,file:blob,url:URL.createObjectURL(blob)};
+       state.assets.push(asset);renderAssets();addAudioClip(asset.id);
+       $('voiceRecordStatus').textContent='Saved locally and added to Audio Track · '+(blob.size/1048576).toFixed(2)+' MB';
+     });
+     voiceRecorder.start(1000);$('stopVoice').disabled=false;$('cancelVoice').disabled=false;$('voiceRecordStatus').textContent='Recording locally · 0 sec';
+   }catch(error){releaseVoiceStream();voiceRecorder=null;$('recordVoice').disabled=false;$('stopVoice').disabled=true;$('cancelVoice').disabled=true;$('voiceRecordStatus').textContent='Microphone unavailable: '+(error?.message||'permission denied')+'. Nothing was uploaded.'}
+ }
+ function stopVoiceRecording(cancel=false){if(!voiceRecorder)return;voiceCancelled=cancel;if(voiceRecorder.state==='recording')voiceRecorder.stop();}
  function moveClip(index,delta){const clip=state.clips[index];if(!clip)return;const lane=state.clips.filter(item=>item.track===clip.track),position=lane.findIndex(item=>item.id===clip.id),target=position+delta;if(target<0||target>=lane.length)return;dispatchTimelineCommand({type:'clip.reorder',payload:{id:clip.id,toIndex:target}})}
  function loadClip(index,seekIn){
    const clip=state.clips[index],asset=clip&&state.assets.find(a=>a.id===clip.assetId);
@@ -430,6 +468,9 @@ import { getVideoEffectFilter, normalizeVideoEffects, normalizeOverlayKeyframes,
    }
    renderAssets();setStatus('Imported '+imported+' local media file(s); rejected '+rejected+'. No upload occurred.');event.target.value='';
  });
+ $('recordVoice').addEventListener('click',startVoiceRecording);
+ $('stopVoice').addEventListener('click',()=>stopVoiceRecording(false));
+ $('cancelVoice').addEventListener('click',()=>stopVoiceRecording(true));
  $('playSequence').addEventListener('click',playSequence);
  $('pausePreview').addEventListener('click',()=>{if(video)video.pause();state.playing=false;state.sequence=false;$('playState').textContent='Paused'});
  $('stopPreview').addEventListener('click',()=>{state.sequence=false;state.playing=false;runToken++;if(video){video.pause();video.currentTime=0}$('playState').textContent='Stopped'});
