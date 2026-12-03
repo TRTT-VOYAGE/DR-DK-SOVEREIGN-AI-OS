@@ -2649,3 +2649,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The branch now compares ahead 30 / behind 0 against main. PR #231 is mergeable=true; it remains open and was not merged.
 - PR #231 metadata/body was updated to separate Issue #91 (already completed by PR #230) from the Racing workspace enhancement, and to retain #77/#210 blockers.
 - No direct main ref update, force-push, issue closure, production deployment, or secret access was performed by this branch.
+
+
+## 2026-12-03 — Final inventory rerun evidence
+
+- Inventory workflow run #1244 (47047546541) completed SUCCESS; pagination/classification tests, collection, and artifact upload all passed.
+- Artifact 15690523084; token source repository_scoped_github_token; coverage PARTIAL_REPOSITORY_TOKEN_ONLY.
+- Counts: 232 public repositories, 188 forks, 44 non-fork candidates, 85 missing SPDX metadata, 0 private repositories visible. Six search-only candidates remain unreconciled; no complete private-repository audit is claimed.
+- Issue #77 remains open pending owner token configuration and reconciliation.
