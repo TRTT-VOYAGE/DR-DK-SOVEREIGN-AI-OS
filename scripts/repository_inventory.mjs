@@ -81,6 +81,8 @@ export function buildInventoryReport(rows, owner, generatedAt = new Date().toISO
     owner,
     source: "GitHub REST API: users/{owner}/repos with pagination",
     token_source: tokenSource,
+    access_mode: tokenSource === "owner_read_token" ? "owner-audit-secret" : "repository-scoped-GITHUB_TOKEN",
+    coverage_status: tokenSource === "owner_read_token" ? "TOKEN_SCOPE_REQUIRES_OWNER_REVIEW" : "PARTIAL_REPOSITORY_TOKEN_ONLY",
     scope: "Repositories returned by this workflow token. A repository-scoped GITHUB_TOKEN does not prove complete owner or private-repository coverage; a dedicated read-only owner token can expand visibility but still does not prove authorship or licence.",
     counts,
     repositories
@@ -94,7 +96,8 @@ export function renderStepSummary(report) {
     "",
     `- Generated: ${report.generated_at}`,
     `- Owner queried: ${report.owner}`,
-    `- Token source: ${report.token_source}`,
+    `- Token source: ${report.token_source} (${report.access_mode})`,
+    `- Coverage status: ${report.coverage_status}`,
     `- Total returned: **${c.total_returned}**`,
     `- Public: ${c.public} · Private visible to token: ${c.private}`,
     `- Forks: ${c.forks} · Non-fork candidates: ${c.first_party_candidates} · Unknown fork status: ${c.unknown_fork_status}`,
