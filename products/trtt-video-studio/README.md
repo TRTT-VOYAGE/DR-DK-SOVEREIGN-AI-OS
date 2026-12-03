@@ -106,7 +106,7 @@ T01 acceptance work:
 - Define stable module boundaries and dependency direction before adding new frameworks or services.
 - Establish a trigger-to-test evidence matrix and prevent overlapping implementations.
 
-**Baseline evidence:** This section records a historical inspection of the development branch. The clean main-based port is submitted separately for owner review. Product Factory CI and real browser/device MP4 QA must be checked against the exact reviewed commit; neither is implied by this documentation.
+**Current product baseline:** PR #253 remains the owner-review Draft. Latest recorded branch head before this program entry: `21a9732ca3be77f79caf975f402368df982fff36`. The current-head Product Factory CI and real browser/device MP4 QA are NOT VERIFIED. This entry does not change those statuses.
 
 
 ### T01 architecture inspection — first pass (2026-12-03)
