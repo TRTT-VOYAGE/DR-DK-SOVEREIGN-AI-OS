@@ -46,8 +46,15 @@ export async function openLocalVideoAsset({
       track.getDisplayHeight()
     ]);
     if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(firstTimestamp) ||
+        firstTimestamp < 0 || firstTimestamp >= duration ||
         !Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
       throw new Error('The primary video track has invalid timing or dimensions.');
+    }
+    // Mediabunny computeDuration() is the track end timestamp, not necessarily
+    // the playable duration when a file has a non-zero first presentation time.
+    const playableDuration = duration - firstTimestamp;
+    if (!Number.isFinite(playableDuration) || playableDuration <= 0) {
+      throw new Error('The primary video track has no positive playable duration.');
     }
     const sink = new api.VideoSampleSink(track);
     let disposed = false;
@@ -61,7 +68,8 @@ export async function openLocalVideoAsset({
       input,
       track,
       sink,
-      duration,
+      duration: playableDuration,
+      endTimestamp: duration,
       firstTimestamp,
       width,
       height,
@@ -90,8 +98,13 @@ export function createVideoFrameIterator(videoAsset, sourceTimestamps) {
     const timestamp = Number(value);
     if (!Number.isFinite(timestamp)) throw new RangeError('Source timestamp ' + index + ' is not finite.');
     if (timestamp < previous) throw new RangeError('Source timestamps must be sorted in presentation order.');
+    if (timestamp < 0 || timestamp >= videoAsset.duration) {
+      throw new RangeError('A source timestamp is outside the playable video duration.');
+    }
     previous = timestamp;
-    return Math.max(videoAsset.firstTimestamp, timestamp);
+    // Timeline source times are relative to the first presented frame. Convert
+    // them to the absolute presentation timestamps expected by Mediabunny.
+    return videoAsset.firstTimestamp + timestamp;
   });
   return videoAsset.sink.samplesAtTimestamps(timestamps);
 }
