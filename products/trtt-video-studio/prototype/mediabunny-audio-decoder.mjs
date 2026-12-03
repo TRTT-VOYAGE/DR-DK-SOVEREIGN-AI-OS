@@ -91,9 +91,14 @@ export async function decodeLocalAssetAudio({
     const audioEnd = Math.max(0, duration);
     const timelineDuration = Number.isFinite(mediaDurationSeconds) && mediaDurationSeconds > 0
       ? mediaDurationSeconds : audioEnd;
-    if (!Number.isFinite(timelineDuration) || timelineDuration <= 0) throw new Error('Media duration metadata is invalid.');
-    const mediaEnd = Math.min(timelineDuration, audioEnd);
-    if (mediaEnd <= firstTimestamp) throw new Error('The primary audio track has no samples inside the media timeline.');
+    const mediaStart = Number(mediaStartTimestamp);
+    if (!Number.isFinite(timelineDuration) || timelineDuration <= 0 || !Number.isFinite(mediaStart) || mediaStart < 0) {
+      throw new Error('Media timeline duration or start timestamp is invalid.');
+    }
+    const mediaEnd = Math.min(mediaStart + timelineDuration, audioEnd);
+    if (mediaEnd <= mediaStart || mediaStart >= audioEnd) {
+      throw new Error('The primary audio track has no samples inside the media timeline.');
+    }
     const frameCount = Math.max(1, Math.ceil(timelineDuration * audioContext.sampleRate));
     const decodedBytes = frameCount * outputChannels * Float32Array.BYTES_PER_ELEMENT;
     if (!Number.isSafeInteger(frameCount) || decodedBytes > maxDecodedBytes) {
@@ -119,13 +124,13 @@ export async function decodeLocalAssetAudio({
       const destinationTime = Math.max(0, timestamp - mediaStart);
       const sourceOffset = Math.max(0, mediaStart - timestamp);
       const availableDuration = Math.min(buffer.duration - sourceOffset, timelineDuration - destinationTime);
-      if (availableDuration <= 0 || destinationTime >= mediaEnd) continue;
+      if (availableDuration <= 0 || destinationTime >= timelineDuration) continue;
       const source = offline.createBufferSource();
       source.buffer = buffer;
       source.connect(offline.destination);
       source.start(destinationTime, sourceOffset, availableDuration);
       chunks += 1;
-      onProgress({ chunks, fraction: Math.min(1, (destinationTime + availableDuration) / mediaEnd) });
+      onProgress({ chunks, fraction: Math.min(1, (destinationTime + availableDuration) / timelineDuration) });
     }
     if (signal?.aborted) throw abortError();
     if (chunks === 0) throw new Error('The primary audio track contains no decodable audio samples.');
