@@ -362,9 +362,9 @@ export function drawTimelineFrame({
       context.globalAlpha = 1;
     }
     for (const cue of frame.captions) {
+      context.font = font;
       const lines = wrapCaptionText(context, cue.text, canvasWidth - 128, locale);
       if (!lines.length) continue;
-      context.font = font;
       context.textAlign = 'center';
       context.textBaseline = 'middle';
       const lineHeight = 48;
