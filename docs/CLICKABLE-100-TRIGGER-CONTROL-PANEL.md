@@ -1,28 +1,21 @@
 # 👑💎 DR-DK Clickable 100-Trigger Control Panel
 
-## How to click a trigger
-1. Open the repository's Actions tab.
-2. Select **DR-DK — Clickable 100-Trigger Control Panel**.
-3. Click **Run workflow**.
-4. Choose one value from TRIGGER-001 through TRIGGER-100.
+## Run a trigger
+1. Open the repository Actions tab.
+2. Select DR-DK — Clickable 100-Trigger Control Panel.
+3. Click Run workflow.
+4. Choose the exact owner-defined ID, e.g. DK-TRIGGER-001-MASTER-WAKE.
 5. Select I_CONFIRM_READ_ONLY_ROUTING.
-6. Click the green **Run workflow** button.
-7. Open the run and inspect its Summary and logs for the trigger receipt.
+6. Click Run workflow and inspect the Summary and JSON receipt.
 
-## What this release does
-- Presents 100 individually selectable trigger IDs in GitHub Actions.
-- Maps every ID to a unique task definition based on the 100-trigger architecture.
-- Validates the catalogue and emits a JSON receipt containing trigger ID, task, requester, UTC timestamp, repository, run ID, result and evidence.
-- Uses contents: read, manual dispatch only, a five-minute timeout and per-trigger concurrency control.
-- Does not listen to push events, preventing this workflow from recursively triggering itself.
+## Canonical trigger contracts
+All 100 option values exactly match the owner's DK-TRIGGER-001 through DK-TRIGGER-100 names. Every entry defines its task name, operation, input fields, output fields, permission, test contract and execution mode. A parity test ensures the workflow selector and catalogue remain identical.
 
-## Important execution boundary
-**This is a clickable trigger router and audit receipt, not an always-on AI agent.** GitHub Actions does not wake a ChatGPT conversation or run the task implementation automatically. The selected task is routed and recorded as ROUTED; actual task execution requires a separately configured and verified agent bridge.
+## Current implementation boundary
+This release is a read-only contract router. A successful run returns ROUTED_NOT_EXECUTED, not PASS for the underlying business task. It validates the selected ID, records requester, UTC timestamp, repository, run ID and evidence, and publishes a receipt. It does not yet execute the domain operation for all 100 triggers, wake a ChatGPT conversation, mutate repositories, dispatch cross-repository work, merge, deploy, publish or access secrets.
 
-This initial release is read-only. It does not write to other repositories, create branches, open PRs, merge, deploy, publish, or access secrets. High-impact actions must be implemented as separately reviewed capabilities with explicit approval gates.
+The initial capability is intentionally safe: contents:read, manual dispatch only, no push-triggered recursion, a bounded job timeout and per-trigger concurrency grouping. Destructive changes, deployment and merge remain outside this workflow and require separate implementation, tests and explicit owner approval.
 
 ## Local validation
-```sh
-python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
-python scripts/dk_trigger_catalog.py --list
-```
+    python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
+    python scripts/dk_trigger_catalog.py --list
