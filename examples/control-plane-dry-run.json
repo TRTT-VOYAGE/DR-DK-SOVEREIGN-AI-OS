@@ -1,0 +1,14 @@
+{
+  "request_id": "DRDK-CONTROL-PLANE-VALIDATION-001",
+  "actor": "owner-validation",
+  "target_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "base_branch": "main",
+  "feature_branch": "feature/drdk-phase2-control-plane",
+  "task_type": "dry_run",
+  "scope": ["schemas/control-plane-task.schema.json", "control_plane/", "scripts/control_plane_cli.py", "tests/test_control_plane.py"],
+  "acceptance_criteria": ["Policy validation passes", "No repository write is performed", "Audit record is redacted and appended"],
+  "approval_level": "read_only",
+  "idempotency_key": "drdk:control-plane:validation:001",
+  "requested_at": "2026-12-03T15:30:00Z",
+  "source_refs": ["https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"]
+}
