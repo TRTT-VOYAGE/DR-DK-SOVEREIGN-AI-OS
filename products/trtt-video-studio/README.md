@@ -329,3 +329,24 @@ Implemented in this increment:
 **Evidence boundary:** eleven focused regression tests are authored. CI for this exact revision, authenticated API integration, database/RLS isolation tests, penetration testing, browser/session security and real multi-tenant concurrency tests are NOT VERIFIED / NOT TESTED.
 
 **T18 status: IN PROGRESS — NOT PASS.** This is a security-policy foundation only; production SaaS tenant isolation and end-to-end security remain NOT READY.
+
+T18 follow-up verification: issuer-validation syntax corrected; local Node.js syntax check and 11/11 focused tests PASS. Product Factory CI and authenticated API/RLS integration remain NOT VERIFIED / NOT TESTED.
+
+
+## T19 — Observability & reliability foundation (2026-12-03)
+
+Added `prototype/observability.mjs` with focused coverage in `tests/test-observability.mjs`.
+
+Implemented in this increment:
+- Validated request/trace correlation context with normalized timestamps and service identity.
+- Structured logging with bounded payloads, recursive sensitive-key redaction, email/Bearer-token masking, and sink-failure isolation so telemetry outages do not break product requests.
+- In-memory counters, gauges and histogram aggregates with strict metric naming, allowlisted low-cardinality labels, cardinality ceilings, stable histogram buckets and overflow checks.
+- Sanitized liveness/readiness check aggregation that reports status without leaking thrown dependency errors; required and optional checks are distinguished.
+
+**T18 corrective follow-up:** read-back exposed literal escaped newline text in the tenant-security issuer-validation block. The source was repaired on the feature branch. Its syntax check and all eleven focused tenant-security tests passed in a local Node.js run. GitHub Product Factory CI for that exact revision remains NOT VERIFIED.
+
+**T19 evidence boundary:** the observability module is a provider-neutral library foundation, not a deployed telemetry system. It is not yet wired to a running API/server because the product still has no production server. No log/metric/trace exporter, dashboards, alert rules, SLO/SLI service, on-call routing, durable audit store, backup/restore automation, disaster-recovery drill, incident-response exercise or production fault-injection test is implemented. The new eight-test suite passed locally under Node.js; Product Factory CI for the exact revision is NOT VERIFIED.
+
+**Production SaaS readiness remains NOT READY.** The current product still lacks a verified production authentication/session service, transactional multi-tenant database and RLS enforcement, durable cloud object storage, distributed render workers/queue, provider-backed billing and webhook deployment, production telemetry exporters/alerts, tested backups and restore, operational runbooks, supply-chain/licensing sign-off, real MP4 browser/device acceptance and a production deployment pipeline. No provider, infrastructure, secret, paid service or external media upload was enabled.
+
+**T19 status: IN PROGRESS — NOT PASS.** These are testable foundations only. Do not mark the product production-ready from local unit tests or a documentation checklist.
