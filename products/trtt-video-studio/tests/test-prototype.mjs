@@ -101,10 +101,12 @@ test('project version 3 saves audio and keyframe edits and still loads versions 
 });
 
 
-test('prototype inline JavaScript parses without syntax errors', () => {
-  const match = html.match(/<script>([\s\S]*?)<\/script>/);
+test('prototype module script parses without syntax errors', () => {
+  const match = html.match(/<script(?: type="module")?>([\s\S]*?)<\/script>/);
   assert.ok(match, 'prototype script element exists');
-  assert.doesNotThrow(() => new Function(match[1]));
+  assert.match(match[0], /timeline-state\.mjs/);
+  const source = match[1].replace(/^\s*import \{[^}]+\} from ['"][^'"]+['"];\s*/, '');
+  assert.doesNotThrow(() => new Function(source));
 });
 
 test('first Video A playback waits for the scheduled audio timeline start', () => {
@@ -162,7 +164,8 @@ test('Video B keyframe segments expose four easing modes and apply easing before
 test('project import bounds and preserves supported keyframe easing values', () => {
   assert.match(html, /easing:\['linear','ease-in','ease-out','ease-in-out'\]\.includes\(k\.easing\)\?k\.easing:'linear'/);
   assert.match(html, /easing:\['linear','ease-in','ease-out','ease-in-out'\]\.includes\(frame\.easing\)\?frame\.easing:'linear'/);
-  assert.match(html, /frames\.push\(\{at,\.\.\.transform,easing:'linear'\}\)/);
+  assert.match(html, /const next=\[\.\.\.frames\.map\(frame=>\(\{\.\.\.frame\}\)\),\{at,\.\.\.transform,easing:'linear'\}\]/);
+  assert.match(html, /type:'clip\.update',payload:\{id:clip\.id,patch:\{keyframes:next\}\}/);
 });
 
 
@@ -243,6 +246,19 @@ test('MP4 engine test bench exposes an active cancellation control', async () =>
   assert.match(harness, /activeController\.abort\(\)/);
 });
 
+
+
+test('T04 timeline editor exposes transactional commands, stable IDs and undo/redo controls', () => {
+  assert.match(html, /timeline-state\.mjs/);
+  assert.match(html, /id="undoTimeline"/);
+  assert.match(html, /id="redoTimeline"/);
+  assert.match(html, /createTimelineHistory/);
+  assert.match(html, /applyTimelineCommand/);
+  assert.match(html, /type:'clip\.reorder'/);
+  assert.match(html, /type:'audio\.update'/);
+  assert.match(html, /type:'caption\.update'/);
+  assert.match(html, /event\.key\.toLowerCase\(\)==='z'/);
+});
 
 test('T03 editor workspace keeps media-bin rendering independent from clip inspector state', () => {
   const start = html.indexOf('function renderAssets(){');
