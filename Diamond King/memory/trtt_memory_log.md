@@ -3535,3 +3535,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Prototype-specific automated tests:** 3/3 PASS on the current PR head.
 - **PR state:** #253 remains OPEN, DRAFT, not merged. Latest branch comparison and mergeability must be read from GitHub before any future handoff.
 - **Scope remains:** local-only subtitle prototype; browser manual QA, Bangla font rendering, full editor, MP4 render, AI features, hosted SaaS services, billing and deployment remain NOT TESTED / NOT IMPLEMENTED / NOT VERIFIED as appropriate.
+
+
+## 2026-12-03 — TRTT Video Studio local timeline build (Trigger continuation)
+
+- Expanded the browser-local prototype to support importing multiple local media assets; adding/removing/reordering video clips; source in/out trim values; Video A and Video B placement lanes; ordered Video A sequence preview; editable Bangla/English captions; SRT export; and version-1 JSON edit-project save/load.
+- Project JSON stores edit decisions and source filenames only. Source media remains local and must be re-imported after loading. No media upload, MP4 render/export, audio mixing, AI transcription/generation, cloud storage or SaaS account/billing is implemented.
+- Video B is a placement lane only and is not composited in preview. The current sequence preview plays ordered Video A clips only.
+- Updated prototype automated tests to cover multi-clip/timeline controls, trim/track/sequence preview, bounded JSON load, subtitle export and safe caption text handling.
+- Product Factory CI run `47094655132` on commit `34b97211c23c2ecb935559e3d83b849d1ac2a9ef`: SUCCESS. Python compile, governance schema validation, full Python test suite, Issue Radar Node tests, Video Studio prototype Node tests and example plan validation all SUCCESS.
+- Prototype test step: SUCCESS (5 test cases defined in the updated test source).
+- Branch commits: timeline implementation `5f79f82ad33519d530f74a304a676ac6427df9d1`; playback/project relinking correction `b2ea8ca8e738dd73fda034b5a2bc6491cbc40a45`; updated automated tests `34b97211c23c2ecb935559e3d83b849d1ac2a9ef`; README capability update `98d05b0d251fd9af81cf3ed42bcfcf2b4fc3e651`.
+- Manual browser interaction, real-media codec compatibility, Bangla font visual QA and sequence behavior across actual files: NOT TESTED.
+- PR #253 remains OPEN, DRAFT, unmerged. No deployment, vendor provisioning, new repository or repository rename.
