@@ -3637,3 +3637,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Existing Product Factory v1 remains a deterministic local pipeline; its documented boundaries are unchanged.
 - PR #253 remains OPEN and unmerged at the last live metadata check; owner merge approval remains required. No merge performed.
 - CI for this documentation increment and latest branch-wide read-back are pending; do not claim PASS until GitHub evidence is retrieved.
+
+
+## 2026-12-03 — TRTT Video Studio multi-keyframe overlay motion (Trigger continuation)
+
+- Interpreted the founder's recurring 👉🦅🔥 TRTT signature as the instruction to continue the active project already entrusted to the agent: TRTT Video Studio. The signature is a continuation trigger, not permission to merge.
+- Continued Video Studio on the existing branch `feature/trtt-video-studio-foundation-20261203` and PR #253; no new repository, branch or product pivot.
+- Added editable multi-keyframe motion controls to each Video B overlay: progress, X/Y position, width and opacity. The renderer interpolates between adjacent keyframes.
+- Project JSON advanced to version 3 and stores overlay keyframes; loader continues to accept v1 and v2 projects. Legacy start/end transform fields remain the fallback for older projects. Loader bounds keyframe arrays to 100 per clip.
+- Updated prototype regression tests, architecture, PRD and workspace README. CI and latest-head runtime verification are pending at this entry.
+- Limitations: linear interpolation only; no Bezier/easing curves, frame-accurate timeline, or manual browser/device QA claim. Actual browser interaction and WebM export remain NOT TESTED here.
+- No direct main write, merge, production deployment, paid provider provisioning, AI provider integration or cloud media upload. Owner merge approval remains required.
