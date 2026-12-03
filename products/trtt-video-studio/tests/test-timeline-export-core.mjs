@@ -8,6 +8,9 @@ import {
   normalizeOverlayKeyframes,
   mixTimelineAudio,
   wrapCaptionText,
+  parseCaptionTimestamp,
+  formatSrtTimestamp,
+  serializeSrt,
   drawTimelineFrame,
   normalizeVideoEffects,
   getVideoEffectFilter
@@ -300,6 +303,33 @@ test('audio mixer fails closed when a required source is missing or sample rates
   }), /sample rate/i);
 });
 
+test('caption timestamps strictly parse and round-trip SRT millisecond precision', () => {
+  assert.equal(parseCaptionTimestamp('00:00:01.5'), 1500);
+  assert.equal(parseCaptionTimestamp('00:00:01,05'), 1050);
+  assert.equal(parseCaptionTimestamp('123:59:59.999'), 446399999);
+  assert.equal(parseCaptionTimestamp('00:60:00'), null);
+  assert.equal(parseCaptionTimestamp('00:00:60'), null);
+  assert.equal(parseCaptionTimestamp('1.5:00:00'), null);
+  assert.equal(parseCaptionTimestamp('00:00.5:00'), null);
+  assert.equal(parseCaptionTimestamp('00:00:01.1234'), null);
+  assert.equal(parseCaptionTimestamp('999999999999999999999:00:00'), null);
+  assert.equal(formatSrtTimestamp(3661007), '01:01:01,007');
+  assert.throws(() => formatSrtTimestamp(-1), /non-negative safe integer/i);
+});
+
+test('SRT serialization preserves Bengali Unicode and multiline cue text while validating every cue', () => {
+  const output = serializeSrt([
+    { start: '00:00:00.000', end: '00:00:02.500', text: 'বাংলা যুক্তাক্ষর\r\nদ্বিতীয় লাইন' },
+    { start: '00:00:02,500', end: '00:00:03,000', text: 'শেষ' }
+  ]);
+  assert.ok(output.startsWith('\\uFEFF1\\r\\n00:00:00,000 --> 00:00:02,500\\r\\nবাংলা যুক্তাক্ষর\\nদ্বিতীয় লাইন'));
+  assert.ok(output.includes('2\\r\\n00:00:02,500 --> 00:00:03,000\\r\\nশেষ'));
+  assert.throws(() => serializeSrt([]), /at least one caption cue/i);
+  assert.throws(() => serializeSrt([{ start: '00:60:00', end: '00:60:01', text: 'ভুল সময়' }]), /invalid timing/i);
+  assert.throws(() => serializeSrt([{ start: '00:00:02', end: '00:00:01', text: 'উল্টো' }]), /invalid timing/i);
+  assert.throws(() => serializeSrt([{ start: '00:00:00', end: '00:00:01', text: '   ' }]), /invalid timing/i);
+});
+
 test('caption wrapping preserves grapheme clusters and breaks overlong words', () => {
   const context = { measureText: text => ({ width: Array.from(text).length * 10 }) };
   const lines = wrapCaptionText(context, 'বাংলা লেখা অনেক বড়', 60, 'bn');
@@ -309,6 +339,18 @@ test('caption wrapping preserves grapheme clusters and breaks overlong words', (
   assert.ok(longWord.length > 1);
 });
 
+
+test('Bengali grapheme fallback keeps ZWNJ conjunct sequences intact', () => {
+  const descriptor = Object.getOwnPropertyDescriptor(Intl, 'Segmenter');
+  try {
+    Object.defineProperty(Intl, 'Segmenter', { configurable: true, writable: true, value: undefined });
+    const context = { measureText: text => ({ width: Array.from(text).length * 10 }) };
+    const lines = wrapCaptionText(context, 'ক্‌ষ', 10, 'bn');
+    assert.deepEqual(lines, ['ক্‌ষ']);
+  } finally {
+    if (descriptor) Object.defineProperty(Intl, 'Segmenter', descriptor);
+  }
+});
 
 test('Bengali grapheme fallback keeps virama conjuncts intact without Intl.Segmenter', () => {
   const descriptor = Object.getOwnPropertyDescriptor(Intl, 'Segmenter');
