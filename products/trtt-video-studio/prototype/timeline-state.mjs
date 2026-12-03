@@ -5,7 +5,7 @@
  */
 export const TIMELINE_STATE_VERSION = '1.0.0';
 
-const clone = value => JSON.parse(JSON.stringify(value));
+const clone = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 const finite = (value, label, min = 0) => {
   const number = Number(value);
   if (!Number.isFinite(number) || number < min) throw new RangeError(label + ' must be a finite number >= ' + min + '.');
@@ -47,7 +47,7 @@ export function validateTimelineDocument(document) {
     if (clip.track !== 'A' && clip.track !== 'B') throw new RangeError('Video clip track must be A or B.');
     const sourceIn = finite(clip.inPoint ?? 0, 'Video clip source in');
     if (clip.outPoint != null && finite(clip.outPoint, 'Video clip source out') <= sourceIn) throw new RangeError('Video clip source out must be after source in.');
-    if (clip.track === 'B') finite(clip.timelineStart ?? 0, 'Overlay timeline start');
+    finite(clip.timelineStart ?? 0, 'Video clip timeline start');
   });
   document.audioClips.forEach((clip, index) => {
     register(clip, 'Audio clip ' + (index + 1));
@@ -91,7 +91,9 @@ function applyCommand(document, command) {
       if (lanePosition !== toPosition) {
         const [moved] = document.clips.splice(from, 1);
         const remainingLane = document.clips.map((item, index) => ({ item, index })).filter(entry => entry.item.track === clip.track);
-        const target = toPosition === remainingLane.length ? document.clips.length : remainingLane[toPosition].index;
+        const target = toPosition < remainingLane.length
+          ? remainingLane[toPosition].index
+          : (remainingLane.length ? remainingLane[remainingLane.length - 1].index + 1 : document.clips.length);
         document.clips.splice(target, 0, moved);
       }
       break;
