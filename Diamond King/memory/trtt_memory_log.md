@@ -3548,3 +3548,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Branch commits: timeline implementation `5f79f82ad33519d530f74a304a676ac6427df9d1`; playback/project relinking correction `b2ea8ca8e738dd73fda034b5a2bc6491cbc40a45`; updated automated tests `34b97211c23c2ecb935559e3d83b849d1ac2a9ef`; README capability update `98d05b0d251fd9af81cf3ed42bcfcf2b4fc3e651`.
 - Manual browser interaction, real-media codec compatibility, Bangla font visual QA and sequence behavior across actual files: NOT TESTED.
 - PR #253 remains OPEN, DRAFT, unmerged. No deployment, vendor provisioning, new repository or repository rename.
+
+
+
+## 2026-12-03 — TRTT Video Studio local WebM render engine (Trigger continuation)
+
+- Added a browser-local render/export path using a 1280×720 canvas, `captureStream(30)`, and `MediaRecorder` with browser-supported WebM codec selection.
+- Renderer sequences ordered Video A clips, applies each source in/out trim, overlays validated Bangla/English caption cues against the sequence timeline, and downloads `trtt-video-studio-render.webm`.
+- Rendering is real-time and depends on browser MediaRecorder/codec support. Output is silent; audio mixing, Video B compositing, MP4 encoding, AI generation/transcription, cloud rendering, accounts and billing are not implemented.
+- Added capability checks, missing-source and trim validation, recorder error handling, stream cleanup and automated source-level regression tests.
+- CI and browser manual tests are pending at this memory entry; do not claim a verified downloadable file until a real browser render is exercised.
+- PR #253 remains OPEN/DRAFT and unmerged. No direct main write, vendor provisioning, new repository, paid service or deployment.
