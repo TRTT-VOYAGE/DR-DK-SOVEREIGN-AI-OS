@@ -1902,3 +1902,17 @@ Owner rule: Instructions and rules supplied once are standing rules and must be 
 <li>Primary product quality gates: genuinely reliable MP4 export, Bengali-first workflow, phone-first usability, real-media playback, audio/video sync and a documented browser/device support matrix.</li>
 </ul>
 </section>
+
+
+<section id="trtt-video-studio-mp4-engine-direction-2026-12-03">
+<h2>👑💎 2026-12-03 — Genuine MP4 export engineering direction</h2>
+<ul>
+<li>Owner reaffirmed Video Studio as the only active workstream; original Bengali-first product, not a CapCut clone. Immediate priority: genuine MP4 export.</li>
+<li>Latest checked PR #253: OPEN, unmerged; feature branch head <code>4db4668aaa2738f1461407d2579b76dc51b3807c</code>. Product Factory CI run <code>47105766130</code> SUCCESS. Log confirms Video Studio source-level tests 23/23, Python 103 tests with 1 skipped, Issue Radar 5/5. This is not real-media QA.</li>
+<li>Current MP4 option still uses the shared MediaRecorder path and remains experimental; actual MP4 file generation/playback, audio sync, mobile support and Bangla font visual QA are NOT TESTED.</li>
+<li>Preferred browser-side engineering spike: separate Mediabunny MP4 adapter with CanvasSource, explicit frame timestamps, timeline-aligned offline audio mix via AudioBufferSource, MP4 muxing, and exact AVC/AAC encoder capability checks.</li>
+<li>WebCodecs does not mux MP4 by itself; browser/device codec availability varies and AAC support has known gaps. Unsupported clients must fail closed or later route to an isolated FFmpeg worker. No worker, cloud account, paid provider, secret, upload endpoint or deployment is provisioned.</li>
+<li>Next acceptance: real fixture export, independent container/codec/duration inspection, actual playback, audible audio, A/V sync, representative mobile/browser matrix, and Bengali shaping/wrapping visual QA. Until then, real-media/device QA remains NOT TESTED.</li>
+<li>No merge or main-branch write; owner approval required.</li>
+</ul>
+</section>
