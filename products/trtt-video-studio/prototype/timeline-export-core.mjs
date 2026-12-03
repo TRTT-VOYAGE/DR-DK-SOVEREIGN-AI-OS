@@ -166,8 +166,14 @@ export function buildTimelineExportPlan({
       timelineEnd,
       sourceIn: range.sourceIn,
       duration: range.duration,
-      gain: finite(clip.gain ?? 1, 'Audio clip gain', { min: 0, max: 2 })
+      gain: finite(clip.gain ?? 1, 'Audio clip gain', { min: 0, max: 2 }),
+      fadeIn: finite(clip.fadeIn ?? 0, 'Audio fade-in', { min: 0, max: range.duration }),
+      fadeOut: finite(clip.fadeOut ?? 0, 'Audio fade-out', { min: 0, max: range.duration })
     });
+    const segment = audioSegments[audioSegments.length - 1];
+    if (segment.fadeIn + segment.fadeOut > segment.duration + 1e-9) {
+      throw new RangeError('Audio fade-in and fade-out cannot overlap beyond the clip duration.');
+    }
   });
   const cues = captionCues.map((cue, index) => {
     const startMs = finite(cue.startMs, 'Caption ' + (index + 1) + ' start', { min: 0 });
@@ -264,7 +270,11 @@ export function mixTimelineAudio({ plan, decodedAudio, audioContext, outputChann
           const sourceChannel = sourceChannels === 1 ? 0 : Math.min(channel, sourceChannels - 1);
           sample = sourceData[sourceChannel][sourceStart + frame];
         }
-        destination[channel][destinationStart + frame] += sample * segment.gain;
+        const elapsed = frame / sampleRate;
+        const fadeInGain = segment.fadeIn > 0 ? Math.min(1, elapsed / segment.fadeIn) : 1;
+        const remaining = segment.duration - elapsed;
+        const fadeOutGain = segment.fadeOut > 0 ? Math.min(1, remaining / segment.fadeOut) : 1;
+        destination[channel][destinationStart + frame] += sample * segment.gain * fadeInGain * fadeOutGain;
       }
     }
     segmentsMixed += 1;
