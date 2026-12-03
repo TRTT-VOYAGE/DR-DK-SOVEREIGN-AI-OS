@@ -77,7 +77,6 @@ The service binds to `0.0.0.0` by default for container platforms; set `HOST=127
 
 This adds a container-ready packaging path, not a live deployment. No cloud account, database, DNS, production secrets or hosting resources are provisioned by this repository change.
 
-
 ## Personal race records and recent history
 
 The driver profile now summarizes completed local sessions with total races, total distance, fastest run, cleanest run, and the five most recent results. The summary is derived from the existing local browser save; it adds no account fields, network calls, or tracking.
