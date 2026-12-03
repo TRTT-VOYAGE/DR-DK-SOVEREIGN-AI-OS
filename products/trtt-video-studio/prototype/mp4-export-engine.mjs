@@ -5,6 +5,8 @@
  * already-mixed AudioBuffer. Editor decoding/mixing remains a separate layer.
  * Mediabunny is loaded lazily from a pinned CDN build for this prototype.
  */
+import { assertMp4Structure } from './mp4-inspector.mjs';
+
 export const MP4_ENGINE_VERSION = 'mediabunny@1.66.5';
 export const DEFAULT_MP4_CONFIG = Object.freeze({
   width: 1280, height: 720, frameRate: 30,
@@ -219,6 +221,13 @@ export async function renderCanvasToMp4({
     if (bytes.byteLength < 16 || String.fromCharCode(...bytes.slice(4, 8)) !== 'ftyp') {
       throw new Error('The finalized output does not contain an MP4 ftyp signature.');
     }
+    // Independently parse the ISO-BMFF structure; do not rely only on the muxer's MIME claim.
+    assertMp4Structure(bytes, {
+      expectedDurationSeconds: durationSeconds,
+      expectedFrameCount: schedule.length,
+      expectedWidth: canvas.width,
+      expectedHeight: canvas.height
+    });
     return new Blob([bytes], { type: finalizedMimeType });
   } catch (error) {
     if (!finalized && typeof output.cancel === 'function') {
