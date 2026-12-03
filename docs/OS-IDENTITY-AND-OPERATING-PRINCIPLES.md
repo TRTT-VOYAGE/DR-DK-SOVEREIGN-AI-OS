@@ -1,4 +1,4 @@
-# DR–DK SOVEREIGN AI OS — Identity and Operating Principles
+# DR–DK SOVEREIGN AI — Workflow System Identity and Operating Principles
 
 **Brand:** TRTT VOYAGE  
 **System:** DR–DK SOVEREIGN AI OS  
@@ -10,9 +10,9 @@
 
 **“We are not a user. We are the OS!”**
 
-This is the project's operating identity and ambition: TRTT Voyage is building and operating its own governed AI operating system, rather than treating AI as a one-off chat interface. The system coordinates specialized engines, tools, repositories, workflows and verification through shared contracts.
+This is the project's brand and long-term ambition. The current implementation is a GitHub-centred, human-governed AI workflow and governance system (control plane), not a general-purpose computer operating system such as Windows or Linux. It coordinates repositories, tools, workflows and verification through shared contracts where those capabilities have been implemented and tested.
 
-This statement is a product and architecture identity—not a claim that the current software has achieved full autonomy or that a human founder is replaced by software.
+The phrase “SOVEREIGN AI OS” is retained as the project brand/vision only. Public descriptions must not imply a kernel, bootable operating system, desktop OS, full autonomy or capabilities that have not been implemented and verified.
 
 ## System layers
 
@@ -36,7 +36,7 @@ This statement is a product and architecture identity—not a claim that the cur
 
 ## Current implementation boundary
 
-The existing repository documents the control-plane architecture, repository registry, engine contracts and product-factory target. The README describes a local Diamond Brain starter, but actual model inference requires a locally running Ollama service and Python gateway. Full autonomous runtime, cross-repository dispatch, production execution and end-to-end engine integration are not established by this identity document.
+The existing repository documents a workflow/control-plane architecture, repository registry, engine contracts and product-factory target. The README describes a local Diamond Brain starter, but actual model inference requires a locally running Ollama service and Python gateway. Full autonomous runtime, cross-repository dispatch, production execution and end-to-end engine integration are not established by this identity document.
 
 ## North-star statement
 
