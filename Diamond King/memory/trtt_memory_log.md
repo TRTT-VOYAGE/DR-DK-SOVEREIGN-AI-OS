@@ -3683,3 +3683,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Documentation updates are being added to README, PRD, architecture, this append-only memory and TRTT MAGIC dashboard. Workflow evidence for this increment is pending; no PASS claim until a run is retrieved.
 - Real-browser interaction, motion visual quality, actual WebM download/playback, mobile/device compatibility, audio synchronization and Bangla font visual QA remain NOT TESTED.
 - PR #253 remains owner-review-only. No merge, main write, production deployment, paid provider provisioning or cloud media upload.
+
+
+## 2026-12-03 — Keyframe easing CI verification correction
+
+- Product Factory CI run 47102457830 completed SUCCESS on PR #253 merge candidate containing branch head 104505ea12b623bcb79d200e9d976066c6378105.
+- Video Studio Node suite: 21/21 PASS, 0 FAIL. The run log confirms the two new easing tests passed and the inline prototype JavaScript syntax test passed.
+- Full Python suite: 103 tests run, OK, 1 skipped. Governance schema/example validation passed.
+- Auto-Pilot run 47102316945: SUCCESS, but this is separate from the Video Studio test evidence.
+- The Product Factory job tested PR merge candidate 82e5cda279c64e95fd1e18983f71d945acb20ecc, which contains branch head 104505ea12b623bcb79d200e9d976066c6378105.
+- These are automated source/CI checks only. Real-browser interaction, real-media render, actual WebM download/playback, mobile/device compatibility, audio synchronization and Bangla font visual QA remain NOT TESTED.
+- PR #253 remains OPEN, unmerged and mergeable. Owner will perform final verification and merge later; no merge or deployment performed.
