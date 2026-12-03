@@ -173,6 +173,10 @@ test('MP4 export button routes the live editor state through the deterministic M
   assert.ok(html.includes('exportEditorTimelineToMp4'));
   assert.ok(html.includes("if(format==='mp4'){await exportMp4WithEngine();return}"));
   assert.ok(html.includes('trtt-video-studio-editor-export.mp4'));
+  assert.ok(html.includes('id="cancelMp4"'));
+  assert.ok(html.includes('new AbortController()'));
+  assert.ok(html.includes('signal:controller.signal'));
+  assert.ok(html.includes('controller.abort()'));
 });
 
 test('MP4 export never falls back to MediaRecorder or WebM', () => {
