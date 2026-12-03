@@ -191,7 +191,7 @@ test('MP4 engine test bench generates synthetic canvas and audio fixtures withou
   assert.match(harness, /mp4-export-engine\.mjs/);
   assert.match(harness, /OfflineAudioContext/);
   assert.match(harness, /বাংলা ঠিকভাবে দেখা যাচ্ছে/);
-  assert.match(harness, /H\.264 \+ AAC/);
+  assert.match(harness, /H\.264 video \+ AAC audio/);
   assert.match(harness, /ftyp/);
   assert.match(harness, /Download generated MP4/);
   assert.match(harness, /does not upload media/i);
