@@ -3295,3 +3295,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Trigger 002 receipt artifact: dk-trigger-002-ingress-health-5 (artifact ID 15697710542, 627 bytes). Trigger 001 receipt artifact: dk-trigger-001-receipt-5 (artifact ID 15697730274).
 - The probe is CI-local with in-memory bindings; deployment_probe_performed=false. No production endpoint or secrets were contacted.
 - PR #236 remains OPEN and unmerged. Branch registry records two implemented triggers; canonical main remains at one implemented trigger until owner merges PR #236. No main write or production deployment.
+
+
+## 2026-12-03 — PR #237 conflict reconciliation and live-state correction
+
+- Reconciled the capability-pillars proposal against current `main` after PR #236 merged as `1f4cedc4078c42779a565eb6fe3064e9609b980f`.
+- Corrected current-state documentation: DK-001 and DK-002 are implemented on main; DK-003–DK-100 remain planned and fail-closed. Historical entries above are retained as append-only snapshots, not rewritten.
+- Preserved the approved Memory OS, Write Power and Command Dashboard architecture proposal and linked it from README and the DK-100 execution plan.
+- Added a registry consistency regression test for the two implemented triggers and 98 planned triggers.
+- Conflict-resolved merge commit will retain the original PR head and current main as its two parents. No main write, force-push, deployment, secret access or external repository mutation.
+- PR #237 remains subject to GitHub Actions checks and owner review; no merge is claimed.
