@@ -128,6 +128,16 @@ export function buildTimelineExportPlan({
       keyframes: normalizeKeyframes(clip)
     };
   });
+  // Frame iterators are keyed by timeline segment id. Reject duplicate
+  // Video A/Video B ids before the browser adapter can alias two sources.
+  const videoSegmentIds = new Set();
+  for (const segment of [...baseSegments, ...overlays]) {
+    if (videoSegmentIds.has(segment.id)) {
+      throw new RangeError('Video timeline segment ids must be unique; duplicate id: ' + segment.id + '.');
+    }
+    videoSegmentIds.add(segment.id);
+  }
+
   const audioSegments = [];
   for (let index = 0; index < baseSegments.length; index += 1) {
     const segment = baseSegments[index];
