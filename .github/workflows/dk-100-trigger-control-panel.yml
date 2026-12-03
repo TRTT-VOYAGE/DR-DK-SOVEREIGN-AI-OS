@@ -1,6 +1,12 @@
 name: "👑💎 DR-DK — Clickable 100-Trigger Control Panel"
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/dk-100-trigger-control-panel.yml"
+      - "scripts/dk_trigger_catalog.py"
+      - "tests/test_dk_trigger_catalog.py"
+      - "docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md"
   workflow_dispatch:
     inputs:
       trigger_id:
@@ -131,7 +137,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate the 100-trigger catalogue
         run: python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
+      - name: Confirm read-only routing selection
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          OWNER_CONFIRMATION: ${{ inputs.owner_confirmation }}
+        run: |
+          test "$OWNER_CONFIRMATION" = "I_CONFIRM_READ_ONLY_ROUTING"
       - name: Route selected trigger and create audit receipt
+        if: github.event_name == 'workflow_dispatch'
         env:
           SELECTED_TRIGGER: ${{ inputs.trigger_id }}
           REQUESTER: ${{ github.actor }}
@@ -144,7 +157,7 @@ jobs:
             --requester "$REQUESTER" \
             --run-id "$ACTIONS_RUN_ID" | tee trigger-receipt.json
       - name: Publish auditable run summary
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         env:
           SELECTED_TRIGGER: ${{ inputs.trigger_id }}
           REQUESTER: ${{ github.actor }}
