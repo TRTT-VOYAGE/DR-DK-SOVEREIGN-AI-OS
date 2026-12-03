@@ -3280,3 +3280,9 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Receipt explicitly sets deployment_probe_performed=false. No Cloudflare production endpoint, production secret, D1 production data or deployed service was contacted.
 - Added tests for healthy readiness, incomplete D1 schema, unready private runtime and truthful credential-free receipt. Updated trigger registry and workflow dispatch so Trigger 002 can run independently; other planned triggers remain fail-closed.
 - Feature branch: feature/dk-trigger-002-ingress-health-probe-20261203. Both canonical memory files appended on this branch. Awaiting GitHub Actions CI and PR review.
+
+
+## 2026-12-03 — DK-002 CI test refinement
+
+- First GitHub Actions run 47060956840 exposed one over-broad receipt test: it rejected the descriptive word "secrets" in a limitation statement, not an actual credential value.
+- Refined the limitation wording to state that production bindings/D1 are not inspected; no credentials were present in the receipt. Re-run required before Trigger 002 can count as verified.

@@ -40,7 +40,7 @@ export async function runIngressHealthProbe({handler=createWorkerHandler(),env=d
    {endpoint:readiness.endpoint,http_status:readiness.http_status,passed:readinessPassed,readiness:readiness.body?.readiness||"unavailable",
     components:readiness.body?.components||{d1:"unknown",private_runtime:"unknown",agent_executor:"unknown"}}
   ],
-  limitations:["This probe invokes the Worker handler in the GitHub runner with in-memory bindings.","It does not contact a deployed Cloudflare endpoint, verify production secrets, or prove production availability."],
+  limitations:["This probe invokes the Worker handler in the GitHub runner with in-memory bindings.","It does not contact a deployed Cloudflare endpoint, inspect production bindings or D1 data, or prove production availability."],
   completed_at:new Date().toISOString()
  };
 }
