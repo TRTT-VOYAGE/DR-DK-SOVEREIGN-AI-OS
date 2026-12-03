@@ -186,6 +186,21 @@ test('MP4 export never falls back to MediaRecorder or WebM', () => {
   assert.ok(mp4Path.includes('maxDurationSeconds:30'));
 });
 
+test('editor MP4 adapter composes local decoder, timeline planner, audio mixer and MP4 engine', async () => {
+  const adapter = await readFile(new URL('../prototype/editor-mp4-export.mjs', import.meta.url), 'utf8');
+  assert.match(adapter, /renderCanvasToMp4/);
+  assert.match(adapter, /buildTimelineExportPlan/);
+  assert.match(adapter, /resolveTimelineFrame/);
+  assert.match(adapter, /mixTimelineAudio/);
+  assert.match(adapter, /drawTimelineFrame/);
+  assert.match(adapter, /decodeLocalAssetAudio/);
+  assert.match(adapter, /openLocalVideoAsset/);
+  assert.match(adapter, /createVideoFrameIterator/);
+  assert.match(adapter, /maxTotalDecodedAudioBytes/);
+  assert.doesNotMatch(adapter, /MediaRecorder|captureStream/);
+});
+
+
 test('MP4 engine test bench generates synthetic canvas and audio fixtures without uploading media', async () => {
   const { readFile } = await import('node:fs/promises');
   const harness = await readFile(new URL('../prototype/mp4-engine-test-bench.html', import.meta.url), 'utf8');
