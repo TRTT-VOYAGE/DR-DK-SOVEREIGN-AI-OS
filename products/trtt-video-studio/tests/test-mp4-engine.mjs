@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { makeMp4Fixture } from './mp4-test-fixture.mjs';
+import { inspectMp4File, assertMp4Structure } from '../prototype/mp4-inspector.mjs';
 import {
   MP4_ENGINE_VERSION, DEFAULT_MP4_CONFIG,
   buildFrameSchedule, validateMp4ExportInputs, seekVideoToTime, renderCanvasToMp4
@@ -173,7 +175,7 @@ function createMockMp4Library({failAudioSource=false,mimeType='video/mp4; codecs
     addVideoTrack(){}
     addAudioTrack(){}
     async start(){}
-    async finalize(){this.target.buffer=Uint8Array.from([0,0,0,24,102,116,121,112,105,115,111,109,0,0,0,0,105,115,111,109,0,0,0,0]).buffer;}
+    async finalize(){this.target.buffer=makeMp4Fixture({durationSeconds:1,frameRate:30,width:320,height:180}).buffer;}
     async getMimeType(){return mimeType;}
     async cancel(){this.cancelled=true;}
   }
@@ -217,4 +219,38 @@ test('MP4 engine cancels output and closes partial sources when source setup fai
     assert.equal(library.Output.last.cancelled,true);
     assert.equal(library.CanvasSource.last.closed,true);
   });
+});
+
+
+test('MP4 inspector reads the container, H.264/AAC tracks, dimensions and durations', () => {
+  const fixture = makeMp4Fixture({ durationSeconds: 2, frameRate: 30, width: 1280, height: 720 });
+  const result = inspectMp4File(fixture);
+  assert.equal(result.fileType.majorBrand, 'isom');
+  assert.equal(result.videoTracks.length, 1);
+  assert.equal(result.audioTracks.length, 1);
+  assert.equal(result.videoTracks[0].codec, 'avc1');
+  assert.equal(result.audioTracks[0].codec, 'mp4a');
+  assert.equal(result.videoTracks[0].sampleCount, 60);
+  assert.equal(result.videoTracks[0].durationSeconds, 2);
+  assert.equal(result.audioTracks[0].durationSeconds, 2);
+  assert.equal(assertMp4Structure(fixture, {
+    expectedDurationSeconds: 2, expectedFrameCount: 60,
+    expectedWidth: 1280, expectedHeight: 720
+  }).mediaDataBytes, 8);
+});
+
+test('MP4 inspector rejects missing tracks, wrong codecs, wrong dimensions and wrong frame counts', () => {
+  assert.throws(() => assertMp4Structure(makeMp4Fixture({ includeAudio: false })), /exactly one audio track/i);
+  assert.throws(() => assertMp4Structure(makeMp4Fixture({ audioCodec: 'ac-3' })), /not AAC/i);
+  assert.throws(() => assertMp4Structure(makeMp4Fixture({ width: 640 }), { expectedWidth: 1280 }), /width does not match/i);
+  assert.throws(() => assertMp4Structure(makeMp4Fixture({ frameRate: 30 }), { expectedFrameCount: 29 }), /sample count does not match/i);
+});
+
+test('MP4 inspector rejects malformed and truncated container boxes', () => {
+  const fixture = makeMp4Fixture();
+  const truncated = fixture.slice(0, fixture.length - 3);
+  assert.throws(() => inspectMp4File(truncated), /extends beyond|truncated|boundary/i);
+  const invalid = fixture.slice();
+  invalid[3] = 0;
+  assert.throws(() => inspectMp4File(invalid), /moov|box/i);
 });
