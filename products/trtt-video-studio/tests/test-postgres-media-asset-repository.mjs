@@ -168,3 +168,30 @@ test("database rows with invalid states or sizes are rejected",async()=>{
   const badSize=harness([{rows:[assetRow({size_bytes:"-1"})]}]);
   await assert.rejects(repoFor(badSize).getAsset({tenantId:tenant,id:"asset-1"}),/invalid asset row/);
 });
+
+
+test("listExpiredUploads selects only expired initiated sessions with a bounded cursor",async()=>{
+  const h=harness([{rows:[uploadRow({status:"initiated"})]}]);
+  const result=await repoFor(h).listExpiredUploads({tenantId:tenant,before:stamp,limit:12});
+  assert.equal(result.length,1);
+  assert.match(h.calls[2].sql,/status = 'initiated' AND expires_at <= \$2/);
+  assert.match(h.calls[2].sql,/ORDER BY expires_at ASC, id ASC LIMIT \$3/);
+  assert.deepEqual(h.calls[2].values,[tenant,stamp,12]);
+  await assert.rejects(repoFor(h).listExpiredUploads({tenantId:tenant,before:stamp,limit:201}),/limit/);
+});
+
+test("listDeletingAssets selects only tenant-owned deletion work",async()=>{
+  const h=harness([{rows:[assetRow({status:"deleting"})]}]);
+  const result=await repoFor(h).listDeletingAssets({tenantId:tenant,limit:9});
+  assert.equal(result[0].status,"deleting");
+  assert.match(h.calls[2].sql,/tenant_id = \$1 AND status = 'deleting'/);
+  assert.match(h.calls[2].sql,/ORDER BY created_at ASC, id ASC LIMIT \$2/);
+  assert.deepEqual(h.calls[2].values,[tenant,9]);
+});
+
+test("maintenance queries fail closed for a different tenant",async()=>{
+  const h=harness();
+  assert.deepEqual(await repoFor(h).listExpiredUploads({tenantId:"tenant-b",before:stamp}),[]);
+  assert.deepEqual(await repoFor(h).listDeletingAssets({tenantId:"tenant-b"}),[]);
+  assert.equal(h.calls.length,0);
+});
