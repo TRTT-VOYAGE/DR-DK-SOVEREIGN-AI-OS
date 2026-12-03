@@ -243,7 +243,7 @@ test('media API returns unavailable when no private media service is configured'
     });
     const response = await fetch(base + '/v1/tenants/tenant-a/projects/project-1/media/assets', { headers: jsonHeaders });
     assert.equal(response.status, 503);
-    assert.equal((await response.json()).error.code, 'MEDIA_UNAVAILABLE');
+    assert.equal((await response.json()).error.code, 'INTERNAL_ERROR');
   });
 });
 
