@@ -17,3 +17,22 @@ The deterministic MP4 engine now performs pure preflight validation before codec
 ### Deterministic source-video seek primitive
 
 The MP4 engine module now exports `seekVideoToTime(video, seconds, options)`. It validates the media element, timestamp and bounded timeout; waits for metadata when needed; rejects out-of-duration seeks; waits for the browser `seeked` event and drawable readiness; and supports AbortSignal cancellation. This is a reusable decoder boundary, not yet wired into the editor's clip/overlay timeline. Automated fake-media tests cover completed seeks, already-positioned frames, invalid inputs and pre-cancelled work. Actual browser decoder behavior and frame-accurate seeking remain NOT TESTED.
+
+
+### Editor-integrated deterministic MP4 pipeline
+
+The Editor's **Render & export MP4** action now routes to `prototype/editor-mp4-export.mjs`, rather than the old native MediaRecorder MP4 capability check. The adapter:
+
+- Builds a validated sequential Video A timeline and independently timed Video B overlays.
+- Reads local source files with Mediabunny `Input`, `BlobSource`, `VideoSampleSink` and `AudioBufferSink`; source media remains in the browser and is not uploaded.
+- Requests presentation-ordered source frames at deterministic output timestamps, then composes Video A, Video B, effects, fades and captions onto the output canvas.
+- Decodes Video A source audio and imported Audio Track sources into a single timeline-aligned offline mix, with a bounded peak limiter.
+- Wraps long Bengali caption words at grapheme boundaries instead of splitting conjuncts.
+- Sends the composed canvas frames and mixed AudioBuffer to the H.264/AAC MP4 engine.
+- Fails closed when a local source cannot be decoded, an audio track is missing where required, WebCodecs lacks support, or the configured browser memory/duration limits are exceeded. MP4 does not fall back to WebM.
+
+The current browser prototype remains capped at 30 seconds and has a 256 MiB combined decoded-audio budget. This is not a production cloud renderer. Mediabunny is still loaded from a pinned jsDelivr ESM URL for this development spike; production must bundle/vendor the dependency and complete supply-chain, MPL-2.0 and codec/licensing review.
+
+### Current implementation evidence boundary
+
+Source modules and regression tests now cover timeline planning, source trim validation, overlay keyframe interpolation, frame-to-source timestamp mapping, decoded audio mixing, audio/video decoder adapters, Unicode-aware caption wrapping and VideoSample canvas composition. These source-level tests do **not** prove that the browser can decode a user's real media, encode a playable MP4, preserve measured A/V sync, or render correctly on Android/iOS. Browser execution, independent MP4 track inspection, real-media playback, performance/memory profiling and device QA remain **NOT TESTED** until those runs are performed.
