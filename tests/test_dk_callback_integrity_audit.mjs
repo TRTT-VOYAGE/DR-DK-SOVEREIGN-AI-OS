@@ -24,7 +24,7 @@ function workerHarness({attempt={task_id:event.task_id,attempt_number:1,status:"
 function callback(outcome="complete",body={task_id:event.task_id,attempt_number:1,result_status:"finished"},options={}){
  return new Request("https://ingress.test/v1/runtime/events/"+event.event_id+"/"+outcome,{
   method:"POST",
-  headers:{"content-type":"application/json","authorization:options.authorization??("Bearer "+runtimeSecret)},
+  headers:{"content-type":"application/json","authorization":options.authorization??("Bearer "+runtimeSecret)},
   body:options.rawBody??JSON.stringify(body)
  });
 }
