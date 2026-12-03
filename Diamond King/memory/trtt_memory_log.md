@@ -2630,3 +2630,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Issue #77: inventory workflow now supports an optional read-only `TRTT_REPOSITORY_AUDIT_TOKEN` secret and explicitly reports partial coverage when only repository-scoped GITHUB_TOKEN is used. No secret was read, created, or changed. A complete owner-repository audit still requires the owner to configure a token with intended repository read access and run the workflow.
 - Issue #210: owner-trigger dispatch was accepted in the existing run, but no verified runtime read result or authenticated terminal callback is present. The task record is read-only and prohibits writes/deployments; no production secret, Cloudflare deployment, or task-scope expansion was attempted. Status remains NOT VERIFIED pending actual staging runtime evidence.
 - No issues closed; no direct main write; no merge or production deployment. PR/CI and remote read-back pending.
+
+
+## 2026-12-03 — TRTT Issue Radar local verification addendum
+
+- Executed `node --test tests/test_issue_radar.mjs` locally.
+- Result: **PASS — 5 tests passed, 0 failed, 0 skipped**.
+- Covered JSON normalization, wrapped export and malformed-row handling, issue/PR counts, filters, and HTTPS-only link validation.
+- GitHub Actions CI has not yet been run; this local test result is not a substitute for PR CI.
