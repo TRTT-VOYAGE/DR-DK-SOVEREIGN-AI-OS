@@ -176,7 +176,7 @@ test('MP4 export button routes the live editor state through the deterministic M
   assert.ok(html.includes('id="cancelMp4"'));
   assert.ok(html.includes('new AbortController()'));
   assert.ok(html.includes('signal:controller.signal'));
-  assert.ok(html.includes('controller.abort()'));
+  assert.ok(html.includes('mp4ExportController.abort()'));
   assert.ok(html.includes("window.location.protocol==='file:'"));
 });
 
