@@ -104,6 +104,8 @@ jobs:
           tests/test_kings_trigger_comment.mjs
           tests/test_kings_trigger_queue.mjs
           tests/test_kings_trigger_ui.mjs
+      - name: Syntax-check Memory OS and Command Dashboard modules
+        run: node --check agent-bridge/memory-journal.mjs && node --check apps/dk-command-dashboard/dashboard-data.mjs && node --check apps/dk-command-dashboard/dashboard.mjs
       - name: Validate durable task-state schema and example
         run: python scripts/validate_kings_trigger_state.py
       - name: Run durable task-state unit tests
