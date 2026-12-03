@@ -34,6 +34,7 @@ function abortError() {
  */
 export async function decodeLocalAssetAudio({
   file, audioContext, library, signal,
+  mediaDurationSeconds,
   maxFileBytes = DEFAULT_AUDIO_DECODE_LIMITS.maxFileBytes,
   maxDecodedBytes = DEFAULT_AUDIO_DECODE_LIMITS.maxDecodedBytes,
   outputChannels = DEFAULT_AUDIO_DECODE_LIMITS.outputChannels,
@@ -67,14 +68,16 @@ export async function decodeLocalAssetAudio({
     if (!(await input.canRead())) throw new Error('Mediabunny cannot read this local media format.');
     const track = await input.getPrimaryAudioTrack();
     if (!track) {
-      const silentFrames = Math.ceil((Number(file.duration) || 0) * audioContext.sampleRate);
+      const silentDuration = Number(mediaDurationSeconds);
+      if (!Number.isFinite(silentDuration) || silentDuration <= 0) throw new Error('Media duration is required when the source has no audio track.');
+      const silentFrames = Math.ceil(silentDuration * audioContext.sampleRate);
       if (silentFrames > 0 && silentFrames * outputChannels * 4 > maxDecodedBytes) {
         throw new RangeError('Silent audio timeline exceeds the configured decoded memory limit.');
       }
       return {
         hasAudio: false,
         audioBuffer: audioContext.createBuffer(outputChannels, Math.max(1, silentFrames), audioContext.sampleRate),
-        sourceDuration: Number(file.duration) || 0,
+        sourceDuration: silentDuration,
         trackCodec: null
       };
     }
@@ -84,8 +87,12 @@ export async function decodeLocalAssetAudio({
     if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(firstTimestamp)) {
       throw new Error('The primary audio track has invalid timing metadata.');
     }
-    const mediaEnd = Math.max(0, firstTimestamp + duration);
-    const frameCount = Math.max(1, Math.ceil(mediaEnd * audioContext.sampleRate));
+    const audioEnd = Math.max(0, firstTimestamp + duration);
+    const timelineDuration = Number.isFinite(mediaDurationSeconds) && mediaDurationSeconds > 0
+      ? mediaDurationSeconds : audioEnd;
+    if (!Number.isFinite(timelineDuration) || timelineDuration <= 0) throw new Error('Media duration metadata is invalid.');
+    const mediaEnd = Math.min(timelineDuration, audioEnd);
+    const frameCount = Math.max(1, Math.ceil(timelineDuration * audioContext.sampleRate));
     const decodedBytes = frameCount * outputChannels * Float32Array.BYTES_PER_ELEMENT;
     if (!Number.isSafeInteger(frameCount) || decodedBytes > maxDecodedBytes) {
       throw new RangeError('Decoded audio exceeds the configured memory budget.');
@@ -125,7 +132,7 @@ export async function decodeLocalAssetAudio({
     return {
       hasAudio: true,
       audioBuffer,
-      sourceDuration: mediaEnd,
+      sourceDuration: timelineDuration,
       trackCodec: await track.getCodecParameterString(),
       decodedChunks: chunks,
       decodedInputBytes
