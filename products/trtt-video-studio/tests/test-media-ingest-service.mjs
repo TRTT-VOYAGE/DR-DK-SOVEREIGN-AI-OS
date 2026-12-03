@@ -41,7 +41,7 @@ function fixture(options = {}) {
     },
     async listAssets({ tenantId, projectId, limit }) {
       return [...assets.values()].filter(x => x.tenantId === tenantId &&
-        x.projectId === projectId && x.status === "active").slice(0, limit).map(structuredClone);
+        x.projectId === projectId && x.status === "active").slice(0, limit).map(x => structuredClone(x));
     },
     async getAsset({ tenantId, id }) {
       const row = assets.get(id);
