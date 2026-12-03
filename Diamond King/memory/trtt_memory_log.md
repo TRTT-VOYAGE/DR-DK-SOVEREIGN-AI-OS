@@ -8,3 +8,9 @@
 - This is an isolated engine spike, NOT integrated into the editor timeline. Current editor renderer lacks deterministic frame seeking and a complete offline mix of Video A source audio + timeline audio. No claim of actual browser encoding or valid output yet.
 - Actual browser execution, independent MP4 track/codec inspection, playback, audible audio, A/V sync, Android/iOS QA and Bengali visual QA remain NOT TESTED. CDN ESM dependency is temporary prototype wiring; production bundling, MPL-2.0 and H.264 licensing review remain required.
 - No merge, deployment, paid provider, secret, upload endpoint or cloud worker. PR #253 remains owner-review-only.
+
+
+## 2026-12-03 — MP4 engine test assertion repair
+- First Product Factory run `47111578523` failed two new assertions only: a stale expected duration value (120 vs the intentionally lowered 30-second memory cap) and a harness-copy regex that did not match the actual “H.264 video + AAC audio” wording.
+- The four frame-schedule tests passed, and the existing 27 prototype assertions passed in that run. The two test expectations were corrected; no production MP4 behavior was changed by this repair.
+- A fresh CI run on the corrected head is required. Actual browser encoding and media QA remain NOT TESTED.
