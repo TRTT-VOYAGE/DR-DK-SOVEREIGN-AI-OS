@@ -219,3 +219,18 @@ Regression tests cover legacy start/end fallback, canonical normalization, sorti
 **Evidence:** implementation and regression-test changes are on the existing Video Studio feature branch. Product Factory CI for this exact revision is pending verification. Real browser preview, MP4/WebM output comparison, frame-accurate motion measurements, long-clip performance, mobile touch QA and undo/redo interaction testing remain NOT TESTED.
 
 **T09 status: IN PROGRESS — NOT PASS.** Shared deterministic interpolation and bounded transactional keyframe validation are implemented; the complete motion-and-keyframes acceptance gate remains open.
+
+
+## T10 — Bengali caption intelligence foundation (2026-12-03)
+
+This increment strengthens the existing Bengali caption pipeline without claiming automatic speech recognition or AI translation. The export core now provides strict shared caption timestamp parsing for `HH:MM:SS` with optional one-to-three digit fractional seconds (dot or comma), safe-integer overflow rejection, canonical SRT timestamp formatting, and validated SubRip serialization. SRT output preserves Bengali Unicode and multiline cue text, validates every cue before creating a download, and defers object-URL revocation so the browser has time to consume the download.
+
+The no-`Intl.Segmenter` fallback now keeps both ZWJ and ZWNJ sequences attached across Bengali grapheme clusters, including virama conjunct cases. Existing browser `Intl.Segmenter` shaping-aware grapheme segmentation remains preferred where available.
+
+Regression tests cover strict timestamp parsing, fractional precision, invalid minute/second fields, malformed fractional fields, overflow, SRT round-trip formatting, Bengali/multiline text preservation, invalid cue rejection, fallback ZWNJ handling and deferred SRT download URL cleanup.
+
+**T10 scope boundary:** this is caption text/timing/export hardening, not a complete Bengali intelligence system. Automatic speech recognition, word-level alignment, punctuation restoration, dialect-aware transcription, translation, karaoke highlighting, WebVTT export, embedded font packaging, human-reviewed Bengali corpus evaluation and cross-platform glyph/line-break visual QA remain TODO or NOT TESTED. Canvas text shaping depends on the active browser and installed font; selecting Noto Sans Bengali does not bundle or guarantee that font exists on the device.
+
+**Evidence:** implementation and regression tests are committed to the Video Studio feature branch. Product Factory CI for the exact final revision is pending verification. Real Bengali video rendering, SRT import in external players, Android/iOS font fallback, screen-reader caption editing and human Bengali linguistic review remain NOT TESTED.
+
+**T10 status: IN PROGRESS — NOT PASS.** Strict caption timing/SRT helpers and an additional Bengali grapheme fallback case are implemented; end-to-end Bengali caption intelligence acceptance remains open.
