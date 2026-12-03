@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (only 1 is active; planned IDs fail closed)"
+        description: "Implemented trigger ID (1 and 2 are active; planned IDs fail closed)"
         required: true
         default: "1"
         type: string
@@ -12,6 +12,8 @@ on:
     paths:
       - "config/dk-100-trigger-registry.json"
       - "scripts/dk_os_ai_trigger.mjs"
+      - "scripts/dk_ingress_health_probe.mjs"
+      - "tests/test_dk_ingress_health_probe.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
@@ -25,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   execute-trigger:
-    name: "Run bounded Trigger 001 repository health audit"
+    name: "Run bounded DR-DK trigger contract task"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -39,6 +41,12 @@ jobs:
           python-version: "3.12"
       - name: Validate 100-trigger registry and fail-closed routing
         run: node --test tests/test_dk_os_ai_trigger.mjs
+      - name: Run Trigger 002 ingress health contract tests
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node --test tests/test_dk_ingress_health_probe.mjs
+      - name: Execute Trigger 002 ingress health probe
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node scripts/dk_ingress_health_probe.mjs
       - name: Run Agent Bridge, Worker, Runtime, Executor and Trigger contract tests
         run: >-
           node --test
@@ -56,16 +64,26 @@ jobs:
         run: python scripts/validate_kings_trigger_state.py
       - name: Run durable task-state unit tests
         run: python -m unittest tests.test_kings_trigger_state -v
-      - name: Write truthful execution receipt
+      - name: Write truthful Trigger 001 execution receipt
+        if: github.event_name != 'workflow_dispatch' || inputs.trigger_id != '2'
         env:
           DK_TRIGGER_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger_id || '1' }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
         run: node scripts/dk_os_ai_trigger.mjs
-      - name: Upload execution receipt
+      - name: Upload Trigger 001 execution receipt
+        if: github.event_name != 'workflow_dispatch' || inputs.trigger_id != '2'
         uses: actions/upload-artifact@v4
         with:
           name: dk-trigger-001-receipt-${{ github.run_number }}
           path: artifacts/dk-trigger-001-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload Trigger 002 ingress health receipt
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-trigger-002-ingress-health-${{ github.run_number }}
+          path: artifacts/dk-trigger-002-ingress-health-receipt.json
           if-no-files-found: error
           retention-days: 90
