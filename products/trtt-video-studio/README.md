@@ -310,3 +310,22 @@ Implemented in this increment:
 **Evidence boundary:** the included in-memory repositories are reference/test adapters only. They are not durable, distributed or safe for multiple application instances. Production must implement transactional uniqueness and event application in a persistent database, authenticated tenant mapping, provider-specific signature verification, subscription lifecycle reconciliation, invoice records, refunds/tax handling where required, customer portal flows, payment retries, billing emails, pricing/legal review, and sandbox-to-live certification. No payment provider, invoice processor, paid service, secret, charge, or external customer data is connected.
 
 **T17 status: IN PROGRESS — NOT PASS.** Ten focused regression tests are authored. Product Factory CI execution for the final T17 revision is not yet verified. No sandbox lifecycle, real provider webhook, invoice reconciliation, or production billing integration has been tested.
+
+
+## T18 — Security & tenant-authorization foundation (2026-12-03)
+
+Added `prototype/tenant-security.mjs` with focused regression coverage in `tests/test-tenant-security.mjs`.
+
+Implemented in this increment:
+- A fail-closed principal resolver that accepts only an identity marked verified by the configured authentication adapter, validates an HTTPS issuer and opaque subject, then loads the tenant role from a trusted membership repository.
+- Active tenant membership is required. Suspended, missing, mismatched or invalid-role memberships are denied.
+- Explicit owner/admin/editor/viewer permission matrix for project, media, render, billing, membership and tenant-settings actions.
+- Cross-tenant resource access is denied before role checks; missing resource context and unknown actions are denied by default.
+- Tenant-scoped object-key construction rejects path traversal, separators and malformed identifiers.
+- Safe-integer tenant quota checks with explicit limit-exceeded errors.
+
+**Security boundary:** this module is an authorization policy layer, not a complete authentication system. It does not verify JWT signatures, issue/revoke sessions, implement MFA/passkeys, CSRF protections, rate limiting, API transport middleware, database row-level security, encryption/key management, audit retention or incident response. The application server must call the principal resolver only after cryptographic token/session verification, obtain membership and resource ownership from trusted server-side storage, enforce authorization on every read/write/download/render operation, and use transactional database constraints/RLS to prevent cross-tenant races. Client-supplied tenant IDs, roles, project ownership and storage paths must never be treated as authoritative. The included functions do not retrofit security onto the existing browser-local editor, IndexedDB, in-memory billing repository or render-job reference adapter.
+
+**Evidence boundary:** eleven focused regression tests are authored. CI for this exact revision, authenticated API integration, database/RLS isolation tests, penetration testing, browser/session security and real multi-tenant concurrency tests are NOT VERIFIED / NOT TESTED.
+
+**T18 status: IN PROGRESS — NOT PASS.** This is a security-policy foundation only; production SaaS tenant isolation and end-to-end security remain NOT READY.
