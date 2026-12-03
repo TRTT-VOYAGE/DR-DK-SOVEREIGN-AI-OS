@@ -221,5 +221,34 @@ export function createPostgresMediaAssetRepository({ pool, tenantId } = {}) {
     });
   }
 
-  return Object.freeze({createUpload,getUpload,markUploadState,finalizeUpload,listAssets,getAsset,markAssetDeleting,finishAssetDelete});
+  async function listExpiredUploads({ tenantId: requestedTenant, before, limit = 100 }) {
+    if (requestedTenant !== tenant) return [];
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new RangeError("Upload cleanup limit is invalid.");
+    const cutoff = new Date(before).toISOString();
+    return transaction(pool, tenant, async client => {
+      const result = await client.query(
+        "SELECT " + UPLOAD_COLUMNS + " FROM video_studio_media_uploads " +
+        "WHERE tenant_id = $1 AND status = 'initiated' AND expires_at <= $2 " +
+        "ORDER BY expires_at ASC, id ASC LIMIT $3",
+        [tenant,cutoff,limit]
+      );
+      return result.rows.map(safeUpload);
+    });
+  }
+
+  async function listDeletingAssets({ tenantId: requestedTenant, limit = 100 }) {
+    if (requestedTenant !== tenant) return [];
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new RangeError("Asset cleanup limit is invalid.");
+    return transaction(pool, tenant, async client => {
+      const result = await client.query(
+        "SELECT " + ASSET_COLUMNS + " FROM video_studio_media_assets " +
+        "WHERE tenant_id = $1 AND status = 'deleting' " +
+        "ORDER BY created_at ASC, id ASC LIMIT $2",
+        [tenant,limit]
+      );
+      return result.rows.map(safeAsset);
+    });
+  }
+
+  return Object.freeze({createUpload,getUpload,markUploadState,finalizeUpload,listAssets,getAsset,markAssetDeleting,finishAssetDelete,listExpiredUploads,listDeletingAssets});
 }
