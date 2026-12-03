@@ -155,12 +155,10 @@ test('Video A supports fade transitions and selectable visual effect presets', (
   assert.match(html, /type:'clip\.update',payload:\{id:clip\.id,patch:\{\[key\]:nextValue\}\}/);
 });
 
-test('Video B supports editable multi-keyframe motion with bounded interpolation', () => {
-  for (const fragment of ['function overlayKeyframes(clip)', 'function overlayTransformAt(clip,progress)', 'function renderOverlayKeyframes(clip,container)', '+ Add keyframe', 'Keyframe ', 'frames.length<=2', 'overlayTransformAt(clipData,progress)']) {
-    assert.ok(html.includes(fragment), 'missing multi-keyframe behavior: '+fragment);
+test('Video B editor preview uses the canonical shared keyframe normalization and interpolation', () => {
+  for (const fragment of ["normalizeOverlayKeyframes, interpolateOverlayTransform", 'function overlayKeyframes(clip){return normalizeOverlayKeyframes(clip)}', 'function overlayTransformAt(clip,progress){return interpolateOverlayTransform(overlayKeyframes(clip),progress)}', 'function renderOverlayKeyframes(clip,container)', '+ Add keyframe', 'Keyframe ', 'frames.length<=2', 'overlayTransformAt(clipData,progress)']) {
+    assert.ok(html.includes(fragment), 'missing shared motion behavior: '+fragment);
   }
-  assert.match(html, /a\.x\+\(b\.x-a\.x\)\*p/);
-  assert.match(html, /a\.opacity\+\(b\.opacity-a\.opacity\)\*p/);
 });
 
 test('project version 3 persists bounded overlay keyframes and remains backward compatible', () => {
