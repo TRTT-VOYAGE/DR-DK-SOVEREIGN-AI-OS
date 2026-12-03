@@ -53,6 +53,19 @@ No vendor is selected or paid for by this architecture document.
 11. Actual resource usage is reconciled to the ledger; failed reservations are released.
 12. Expired temporary files are cleaned by lifecycle policies.
 
+### 3.1 Browser-local prototype renderer (current development stage)
+
+The current proof of concept includes a client-side WebM export adapter to validate the editor-to-render boundary before introducing hosted workers:
+
+- Draw ordered Video A source clips onto a 1280×720 canvas and capture at 30 fps.
+- Apply each clip's source in/out range and composite validated subtitle cues on the sequence timeline.
+- Use the browser MediaRecorder API and a supported WebM codec; the export runs in real time.
+- Keep source media in browser object URLs. No upload or server-side render job is created.
+- Output is silent. Video B compositing, audio mixing, MP4 encoding, effects/transitions, deterministic frame-accurate rendering and background rendering are outside this prototype.
+- Browser codec support and Bangla font shaping vary by device and must be manually tested against a media fixture matrix.
+
+This is a local validation adapter, not the production render architecture. Production exports remain assigned to isolated FFmpeg workers behind the render scheduler described above. The browser renderer must not be used as evidence that cloud rendering, MP4 output or production export reliability is complete.
+
 ## 4. Project manifest principles
 
 - Versioned JSON schema with explicit migration support.
