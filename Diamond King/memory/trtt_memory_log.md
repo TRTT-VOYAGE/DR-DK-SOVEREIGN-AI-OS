@@ -3571,3 +3571,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** renderer, tests, README, architecture, memory and TRTT MAGIC mirror were fetched from the feature branch. Browser runtime, actual WebM download, device/codec matrix and Bangla font visual QA remain NOT TESTED.
 - **Renderer scope:** browser-local, real-time, silent WebM; ordered Video A clips, trim ranges and caption overlays. No MP4, audio mix, Video B compositing, hosted FFmpeg workers, AI, cloud services, billing or deployment.
 - No direct main write, merge, repository promotion, vendor provisioning or paid service.
+
+
+## 2026-12-03 — TRTT Video Studio Video B compositing + audio mix stage
+
+- Added a Video B sequential overlay lane rendered as picture-in-picture over the Video A sequence in the local WebM renderer.
+- Added an Audio Track for imported local audio with timeline start, source in/out trims and gain (0–2).
+- Renderer decodes audio assets through Web Audio, schedules trimmed buffers at timeline offsets, mixes them with Video A source audio and records the combined canvas video + audio stream to WebM.
+- Project JSON advanced to version 2 with audio edit decisions; version 1 remains loadable. Media files are still excluded and must be re-imported.
+- Video B audio is intentionally muted; Video B clip order is sequential from timeline zero, with no independent placement/keyframes. Export remains real-time WebM, not MP4.
+- Automated source-level regression tests added. CI, browser runtime, real media fixtures, sync/codec behaviour and audible playback/export remain pending verification at this memory entry.
+- PR #253 remains OPEN/DRAFT/unmerged. No main-branch write, merge, external vendor, paid service or deployment.
