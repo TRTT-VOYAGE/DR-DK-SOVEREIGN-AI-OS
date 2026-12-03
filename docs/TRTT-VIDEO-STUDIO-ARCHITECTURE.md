@@ -1,0 +1,140 @@
+# TRTT Video Studio — Technical Architecture
+
+**Workspace:** `products/trtt-video-studio/`  
+**Architecture style:** Modular SaaS, asynchronous media pipeline, provider adapters  
+**Status:** Proposed architecture; technology and vendor selections require prototype/load/cost validation
+
+## 1. System boundaries
+
+The DR-DK repository is the governed product-factory workspace and source-of-truth during development. The product runtime will later be promoted to its own repository after validation. Do not mix the SaaS runtime with DR-DK orchestration credentials or internal memory.
+
+### Logical services
+
+1. **Web application:** editor UI, project management, media library, review and billing views.
+2. **API gateway / application API:** identity context, project metadata, authorization, upload intents and job submission.
+3. **Media ingest:** validates uploads, extracts metadata, creates preview proxies and thumbnails.
+4. **Project service:** stores timeline manifests, tracks, clips, text, subtitle cues and revisions.
+5. **Render scheduler:** validates export requests, calculates resource estimates, enqueues jobs and tracks state.
+6. **Render workers:** isolated FFmpeg-based workers; fetch scoped inputs, render outputs, report progress and release temporary files.
+7. **AI orchestration:** provider adapters for transcription, speech, image/video generation and language tasks.
+8. **Usage and billing:** append-only usage ledger, quotas, subscription entitlements and payment-provider adapters.
+9. **Notification service:** email/in-app job completion and account events.
+10. **Admin and support:** moderation, abuse reports, refunds and operational diagnostics with least privilege.
+
+## 2. Reference stack (not yet locked)
+
+| Concern | Candidate | Decision gate |
+|---|---|---|
+| Web UI | Next.js + TypeScript | Editor interaction prototype and accessibility |
+| Timeline/editor primitives | Custom timeline + Remotion where suitable | License, rendering model, browser performance |
+| API | FastAPI or TypeScript service | Team skill, throughput, validation |
+| Relational data | PostgreSQL | Tenant isolation and migration tests |
+| Auth | Supabase Auth or managed OIDC | Security, region, operational fit |
+| Object storage | S3-compatible private buckets | Lifecycle, signed URLs, egress cost |
+| Queue | Redis-backed queue or managed queue | Durability, retry, visibility and cost |
+| Video processing | FFmpeg workers | Codec matrix, licensing, sandboxing |
+| Deployment | Containerized workers + managed web/API | Regional availability, autoscaling and cost |
+| Observability | OpenTelemetry-compatible metrics/logs/traces | Redaction and retention |
+
+No vendor is selected or paid for by this architecture document.
+
+## 3. Media and render pipeline
+
+1. Client requests an upload intent for an authorized project.
+2. API checks membership, quota, declared size and allowed media type.
+3. Client uploads directly to a private object bucket using a short-lived signed URL.
+4. Ingest worker verifies actual file signature, scans, probes metadata and creates safe proxies.
+5. Project service stores asset metadata; original files remain private.
+6. Editor saves a versioned JSON project manifest.
+7. Export API validates manifest, output preset, rights attestation and usage quota.
+8. Scheduler creates an idempotent job and reserves estimated usage.
+9. Isolated worker downloads only authorized inputs, renders to temporary storage and reports progress.
+10. Output is scanned, moved to private output storage and exposed via a short-lived signed URL.
+11. Actual resource usage is reconciled to the ledger; failed reservations are released.
+12. Expired temporary files are cleaned by lifecycle policies.
+
+## 4. Project manifest principles
+
+- Versioned JSON schema with explicit migration support.
+- Stable IDs for projects, tracks, clips, assets, effects and subtitle cues.
+- Timeline timebase defined in integer frames or rational time units; avoid floating-point drift.
+- Store source in/out points separately from timeline placement.
+- Record font family and fallback stack; bundle only fonts with compatible licenses.
+- Preserve source asset references and transformations, not destructive edits.
+- Include project revision and export provenance.
+- Reject unknown or unsafe filter expressions; never pass user strings directly into shell commands.
+
+## 5. Initial data model
+
+- `users` and `workspaces`
+- `workspace_memberships` and `roles`
+- `projects` and `project_revisions`
+- `media_assets` and `asset_variants`
+- `timeline_tracks` and versioned `project_manifests`
+- `render_jobs` and `render_outputs`
+- `ai_jobs` and `provider_usage`
+- `subscriptions`, `entitlements` and `usage_ledger`
+- `payment_events` and `invoices`
+- `audit_events`, `support_cases` and `consent_records`
+
+Every tenant-owned row must have a workspace boundary and server-side authorization policy. Cross-tenant access tests are mandatory.
+
+## 6. AI provider adapter contract
+
+Each provider adapter must expose:
+- capability discovery and supported input/output formats;
+- request validation and consent requirements;
+- estimated cost and quota reservation;
+- idempotent submit/status/cancel operations where supported;
+- normalized result metadata and provider job identifiers;
+- usage reconciliation and failure classification;
+- data retention/training terms and region metadata.
+
+Never assume a provider supports Bangla, commercial usage, user-data exclusion or a particular resolution without current contractual and technical evidence. Provider credentials remain in a server-side secret manager.
+
+## 7. Security and privacy controls
+
+- Private-by-default object storage and expiring signed URLs.
+- Workspace authorization on every API operation and background job.
+- Short-lived least-privilege worker credentials.
+- Sandboxed media processing; CPU, memory, duration and file-size limits.
+- Malware/content scanning and safe codec/container allowlists.
+- No shell interpolation of user-controlled values.
+- Rate limits, abuse detection and per-tenant concurrency limits.
+- Secrets never enter browser bundles, Git, logs, project manifests or memory.
+- Consent and disclosure before third-party AI processing.
+- Configurable retention, account export and deletion workflows.
+- Audit events exclude raw media, credentials and sensitive prompt payloads.
+
+## 8. Bangladesh and global readiness
+
+- UTF-8/Unicode across database, APIs, captions and exports.
+- Bangla font shaping tested in browser and rendered output.
+- Locale-aware dates, numbers and BDT formatting.
+- Mobile upload recovery and resumable transfers.
+- Local payment adapters are optional modules; no provider is assumed approved.
+- Regional storage, egress and data residency decisions based on verified availability and law review.
+
+## 9. Operational model
+
+- Separate web/API, ingest, render and AI worker pools.
+- Queue backpressure and per-tenant fairness.
+- Job cancellation, timeout, retry and dead-letter handling.
+- Metrics: queue delay, render time, failure rate, cost/minute, storage, egress and provider errors.
+- Alerts for spend, abuse, failed backups and elevated render failures.
+- Staging before production; deploy by immutable image digest with rollback.
+
+## 10. Architecture decision gates
+
+Before locking stack or vendors:
+1. Compare editor frameworks and licensing.
+2. Benchmark FFmpeg render profiles on representative 1080p/4K samples.
+3. Validate Bangla subtitle/font rendering with human-reviewed fixtures.
+4. Compare AI provider terms, Bangla quality, latency, price and data handling.
+5. Model cost per exported minute and per generated clip.
+6. Test tenant isolation and worker sandbox boundaries.
+7. Confirm payment provider onboarding and sandbox access.
+
+## 11. Not implemented / not verified
+
+This architecture is a proposal. It does not mean PostgreSQL, Supabase, S3, Redis, FFmpeg workers, AI providers, payment gateways, GPU capacity, production hosting or observability are provisioned. No production service or external account has been created.
