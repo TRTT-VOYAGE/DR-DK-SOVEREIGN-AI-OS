@@ -76,3 +76,10 @@ docker run --rm -p 4173:4173 \
 The service binds to `0.0.0.0` by default for container platforms; set `HOST=127.0.0.1` for local-only binding. `GET /api/health` is a readiness check and returns HTTP 503 when the PostgREST database cannot be reached. Configure the platform health probe to use this route. Apply `database/schema.sql` before starting the service and store secret values only in the host's secret manager.
 
 This adds a container-ready packaging path, not a live deployment. No cloud account, database, DNS, production secrets or hosting resources are provisioned by this repository change.
+
+
+## Personal race records and recent history
+
+The driver profile now summarizes completed local sessions with total races, total distance, fastest run, cleanest run, and the five most recent results. The summary is derived from the existing local browser save; it adds no account fields, network calls, or tracking.
+
+Race history remains device-local in browser storage. It is not synchronized to the cloud account in this workspace build, and clearing local game data removes it. Cloud account, database, production hosting, and device QA remain separate release gates.
