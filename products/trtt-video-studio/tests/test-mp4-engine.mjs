@@ -156,13 +156,13 @@ async function withMp4TestGlobals(run) {
   }
 }
 
-function createMockMp4Library({failAudioSource=false,mimeType='video/mp4; codecs="avc1.42001f, mp4a.40.2"'}={}) {
+function createMockMp4Library({failAudioSource=false,mimeType='video/mp4; codecs="avc1.42001f, mp4a.40.2"',onVideoAdd=()=>{}}={}) {
   class BufferTarget { constructor(){this.buffer=null;} }
   class Mp4OutputFormat {}
   class Quality { constructor(options){this.options=options;} }
   class CanvasSource {
     constructor(){CanvasSource.last=this;this.closed=false;this.frames=[];}
-    async add(timestamp,duration){this.frames.push({timestamp,duration});}
+    async add(timestamp,duration){this.frames.push({timestamp,duration});onVideoAdd();}
     close(){this.closed=true;}
   }
   class AudioBufferSource {
@@ -171,13 +171,13 @@ function createMockMp4Library({failAudioSource=false,mimeType='video/mp4; codecs
     close(){this.closed=true;}
   }
   class Output {
-    constructor({target}){this.target=target;this.cancelled=false;Output.last=this;}
+    constructor({target}){this.target=target;this.cancelled=false;this.cancelCount=0;Output.last=this;}
     addVideoTrack(){}
     addAudioTrack(){}
     async start(){}
     async finalize(){this.target.buffer=makeMp4Fixture({durationSeconds:1,frameRate:30,width:320,height:180}).buffer;}
     async getMimeType(){return mimeType;}
-    async cancel(){this.cancelled=true;}
+    async cancel(){this.cancelled=true;this.cancelCount+=1;}
   }
   return {Output,Mp4OutputFormat,BufferTarget,CanvasSource,AudioBufferSource,Quality};
 }
@@ -194,6 +194,21 @@ test('MP4 engine produces a validated Blob through the injected muxer contract',
     assert.equal(blob.type,'video/mp4; codecs="avc1.42001f, mp4a.40.2"');
     assert.equal(drawn.length,30);
     assert.equal(library.CanvasSource.last.frames.length,30);
+    assert.equal(library.CanvasSource.last.closed,true);
+    assert.equal(library.AudioBufferSource.last.closed,true);
+  });
+});
+
+test('MP4 engine aborts a pending muxer operation and releases its sources', async () => {
+  await withMp4TestGlobals(async TestCanvas=>{
+    const controller=new AbortController();
+    const library=createMockMp4Library({onVideoAdd:()=>controller.abort()});
+    await assert.rejects(renderCanvasToMp4({
+      canvas:new TestCanvas(),durationSeconds:1,audioBuffer:audio(1),library,
+      signal:controller.signal,drawFrame:async()=>{}
+    }),{name:'AbortError'});
+    assert.equal(library.Output.last.cancelled,true);
+    assert.equal(library.Output.last.cancelCount,1);
     assert.equal(library.CanvasSource.last.closed,true);
     assert.equal(library.AudioBufferSource.last.closed,true);
   });
