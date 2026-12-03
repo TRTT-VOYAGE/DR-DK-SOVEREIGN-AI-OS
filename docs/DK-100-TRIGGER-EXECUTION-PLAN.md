@@ -12,9 +12,9 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 ## Current registry
 Machine-readable source: `config/dk-100-trigger-registry.json`.
 - Registered: **100**
-- Implemented: **5** (DK-001 through DK-005)
-- Active: **001–005**
-- Planned and fail-closed: **006–100**
+- Implemented: **6** (DK-001 through DK-006)
+- Active: **001–006**
+- Planned and fail-closed: **007–100**
 
 Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
 
@@ -46,3 +46,7 @@ The owner approved three architecture pillars that span the DK-100 programme: **
 
 ## DK-005 — Agent Executor Health Probe
 An in-process probe exercises the existing Agent Executor `/healthz` handler with isolated fixture configuration. It checks healthy configuration and fail-closed readiness for absent or malformed GitHub App ID, installation ID, private-key marker and ingress secret. Health responses reveal readiness only, never credential values. The receipt records `production_executor_contacted=false`; this does not contact a deployed Worker or prove production availability.
+
+
+## DK-006 — End-to-End Readiness Gate
+A deterministic integration probe composes the actual ingress Worker `/healthz` and `/readyz` handlers, the private-runtime `/healthz` handler and the Agent Executor `/healthz` handler in one in-process stack. It verifies one healthy path plus fail-closed paths for missing D1 binding, runtime binding, runtime ingress binding, callback secret and executor credentials. Liveness remains `alive` and separate from readiness; degraded readiness returns HTTP 503. The D1 binding returns schema metadata from an isolated fixture only, and synthetic credentials are never used for GitHub operations. The receipt explicitly records all four production-contact flags as false. This proves the composed handler contracts in CI only; it does not prove deployed Cloudflare, production D1, real secrets or live executor availability.

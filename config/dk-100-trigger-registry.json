@@ -3,13 +3,14 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 5,
+  "implemented_trigger_count": 6,
   "active_trigger_ids": [
     1,
     2,
     3,
     4,
-    5
+    5,
+    6
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -106,11 +107,17 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "End-to-End Readiness Gate",
-      "status": "planned",
-      "execution_mode": "not_implemented",
-      "owner_approval_required": true,
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Compose the actual ingress Worker, private-runtime handler and Agent Executor /healthz handlers in one in-process health stack",
+        "Verify the healthy stack returns ingress liveness alive/not_checked and readiness HTTP 200 with D1 ready, private runtime ready and executor configured",
+        "Verify missing D1 binding, runtime binding, runtime ingress binding, callback secret and executor credentials each fail readiness closed with HTTP 503",
+        "Keep liveness alive and separate from readiness in every degraded scenario",
+        "Use isolated in-memory D1 metadata and synthetic fixture credentials only; never read task/customer rows or invoke GitHub App operations",
+        "Emit a non-secret JSON receipt with six scenario outcomes and all production-contact flags false",
+        "Run contract tests and upload the receipt in GitHub Actions; do not claim deployed Cloudflare or production readiness"
       ]
     },
     {
