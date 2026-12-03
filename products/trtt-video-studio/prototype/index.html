@@ -59,7 +59,8 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  <div class="row"><h2 class="grow">4. Timeline</h2><button id="addCaption">+ Add caption</button></div>
  <div class="track"><h3>VIDEO TRACK A <span class="pill">ordered clip sequence</span></h3><div id="videoTrack"></div></div>
  <div class="track"><h3>CAPTION TRACK <span class="pill">time-aligned text</span></h3><div id="captionTrack"></div></div>
- <div class="row"><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+ <div class="row"><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+ <p class="muted">WebM rendering runs locally in real time. Output is silent (no audio mix), includes Video A and timed captions, and depends on browser MediaRecorder/codec support. It does not create MP4.</p>
 </section>
 </main>
 <script>
@@ -158,6 +159,91 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    try{await video.play();state.playing=true;$('playState').textContent='Playing sequence';setStatus('Playing ordered Video Track A clips.')}catch{state.sequence=false;setStatus('Browser blocked autoplay. Press play on the preview.')}
    video.addEventListener('ended',()=>{if(state.sequence&&token===runToken)playNext(state.activeClip,token)},{once:true});
  }
+
+ function waitForMedia(media,eventName){
+   return new Promise((resolve,reject)=>{
+     const done=()=>{cleanup();resolve()};
+     const fail=()=>{cleanup();reject(new Error('A source video could not be decoded by this browser.'))};
+     const cleanup=()=>{media.removeEventListener(eventName,done);media.removeEventListener('error',fail)};
+     media.addEventListener(eventName,done,{once:true});media.addEventListener('error',fail,{once:true});
+   });
+ }
+ function drawCaption(ctx,text,width,y,font){
+   ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';
+   const words=String(text).split(/\s+/),lines=[];let line='';
+   for(const word of words){const candidate=line?line+' '+word:word;if(ctx.measureText(candidate).width>width&&line){lines.push(line);line=word}else line=candidate}
+   if(line)lines.push(line);
+   const lineHeight=48,pad=18,total=lines.length*lineHeight+pad*2;
+   ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(48,y-total/2,width-96,total);
+   ctx.fillStyle='#FFFFFF';lines.forEach((value,index)=>ctx.fillText(value,width/2,y-total/2+pad+lineHeight*(index+.5),width-128));
+ }
+ async function exportWebm(){
+   const clips=state.clips.filter(clip=>clip.track==='A');
+   if(!clips.length){setStatus('Add at least one clip to Video Track A before rendering.');return}
+   if(typeof MediaRecorder==='undefined'||!HTMLCanvasElement.prototype.captureStream){setStatus('This browser does not support local WebM rendering.');return}
+   const mimeType=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+   if(!mimeType){setStatus('No supported WebM recording codec was found in this browser.');return}
+   const parsedCues=[];
+   for(let i=0;i<state.cues.length;i++){
+     const cue=state.cues[i],start=timeToMs(cue.start),end=timeToMs(cue.end);
+     if(start===null||end===null||end<=start||!cue.text.trim()){setStatus('Caption '+(i+1)+': fix start/end times and text before rendering.');return}
+     parsedCues.push({start,end,text:cue.text.trim()});
+   }
+   const button=$('exportWebm');button.disabled=true;
+   const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;
+   const ctx=canvas.getContext('2d');if(!ctx){button.disabled=false;setStatus('Canvas rendering is unavailable.');return}
+   const stream=canvas.captureStream(30),chunks=[];let recorder=null,elapsedMs=0;
+   const fontSize=40,font='600 '+fontSize+'px '+$('font').value;
+   const draw=(media,localMs)=>{
+     ctx.fillStyle='#080b19';ctx.fillRect(0,0,canvas.width,canvas.height);
+     if(media.readyState>=2&&media.videoWidth>0&&media.videoHeight>0){
+       const scale=Math.min(canvas.width/media.videoWidth,canvas.height/media.videoHeight);
+       const w=media.videoWidth*scale,h=media.videoHeight*scale;
+       ctx.drawImage(media,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+     }
+     const globalMs=elapsedMs+localMs;
+     for(const cue of parsedCues){if(globalMs>=cue.start&&globalMs<cue.end)drawCaption(ctx,cue.text,canvas.width,canvas.height-92,font)}
+   };
+   try{
+     recorder=new MediaRecorder(stream,{mimeType});
+     recorder.addEventListener('dataavailable',event=>{if(event.data&&event.data.size)chunks.push(event.data)});
+     const stopped=new Promise((resolve,reject)=>{recorder.addEventListener('stop',resolve,{once:true});recorder.addEventListener('error',()=>reject(new Error('Browser recorder failed during export.')),{once:true})});
+     recorder.start(1000);
+     for(let index=0;index<clips.length;index++){
+       const clip=clips[index],asset=state.assets.find(item=>item.id===clip.assetId);
+       if(!asset||asset.kind!=='video')throw new Error('Missing source media for "'+clip.name+'". Re-import the file and rebuild its clip link.');
+       const media=document.createElement('video');media.muted=true;media.playsInline=true;media.preload='auto';media.src=asset.url;
+       await waitForMedia(media,'loadedmetadata');
+       const start=Math.max(0,Number(clip.inPoint)||0),end=clip.outPoint===null?media.duration:Math.min(Number(clip.outPoint),media.duration);
+       if(!Number.isFinite(media.duration)||start>=media.duration||end<=start)throw new Error('Invalid trim range for "'+clip.name+'".');
+       media.currentTime=start;
+       if(media.readyState<2)await waitForMedia(media,'seeked');
+       draw(media,0);
+       await media.play();
+       while(!media.ended&&media.currentTime<end){
+         draw(media,Math.max(0,(media.currentTime-start)*1000));
+         await new Promise(resolve=>requestAnimationFrame(resolve));
+       }
+       media.pause();draw(media,(end-start)*1000);
+       elapsedMs+=(end-start)*1000;media.removeAttribute('src');media.load();
+       setStatus('Rendering clip '+(index+1)+' of '+clips.length+'…');
+     }
+     recorder.stop();await stopped;
+     const blob=new Blob(chunks,{type:mimeType});
+     if(!blob.size)throw new Error('The browser produced an empty recording.');
+     const url=URL.createObjectURL(blob),anchor=document.createElement('a');
+     anchor.href=url;anchor.download='trtt-video-studio-render.webm';anchor.click();
+     setTimeout(()=>URL.revokeObjectURL(url),60000);
+     setStatus('WebM render complete ('+(blob.size/1048576).toFixed(1)+' MB). Local silent video exported.');
+   }catch(error){
+     if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch{}}
+     setStatus('Render stopped: '+error.message);
+   }finally{
+     stream.getTracks().forEach(track=>track.stop());button.disabled=false;
+   }
+ }
+ $('exportWebm').addEventListener('click',exportWebm);
+
  $('mediaFiles').addEventListener('change',event=>{
    for(const file of Array.from(event.target.files||[])){
      const kind=file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':file.type.startsWith('image/')?'image':'';
