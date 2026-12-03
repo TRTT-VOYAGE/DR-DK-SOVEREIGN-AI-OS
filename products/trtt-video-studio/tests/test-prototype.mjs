@@ -164,3 +164,22 @@ test('project import bounds and preserves supported keyframe easing values', () 
   assert.match(html, /easing:\['linear','ease-in','ease-out','ease-in-out'\]\.includes\(frame\.easing\)\?frame\.easing:'linear'/);
   assert.match(html, /frames\.push\(\{at,\.\.\.transform,easing:'linear'\}\)/);
 });
+
+
+test('MP4 export is offered only through an explicitly supported MP4 MediaRecorder codec', () => {
+  assert.match(html, /id="exportMp4"/);
+  assert.match(html, /async function exportRecording\(format\)/);
+  assert.match(html, /format==='mp4'\?\['video\/mp4;codecs=avc1\.42E01E,mp4a\.40\.2','video\/mp4;codecs=avc1\.42E01E','video\/mp4'\]/);
+  assert.match(html, /format==='mp4'\?'MP4 export is unavailable/);
+  assert.match(html, /anchor\.download=format==='mp4'\?'trtt-video-studio-mixed-render\.mp4'/);
+  assert.match(html, /new Blob\(chunks,\{type:mimeType\}\)/);
+  assert.match(html, /exportRecording\('mp4'\)/);
+});
+
+test('MP4 export never falls back to WebM or renames a WebM recording', () => {
+  const match = html.match(/const candidates=format==='mp4'\?\[([\s\S]*?)\]:\[/);
+  assert.ok(match, 'format-specific codec candidates exist');
+  assert.match(match[1], /video\/mp4/);
+  assert.doesNotMatch(match[1], /video\/webm/);
+  assert.match(html, /No file was created/);
+});
