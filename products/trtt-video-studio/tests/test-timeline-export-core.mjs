@@ -102,6 +102,35 @@ test('audio clips are trimmed, positioned, gained and bounded by Video A duratio
   }), /extends beyond/i);
 });
 
+test('audio clip fade envelopes shape samples without changing timeline alignment', () => {
+  const plan = buildTimelineExportPlan({
+    videoClips: [{ id: 'v', assetId: 'a', inPoint: 0, outPoint: 2 }],
+    audioClips: [{
+      id: 'music-fade', assetId: 'music', inPoint: 0, outPoint: 2,
+      timelineStart: 0, gain: 1, fadeIn: 0.5, fadeOut: 0.5
+    }],
+    assetDurations: { a: 2, music: 2 }
+  });
+  const source = new FakeAudioBuffer(1, 8, 4);
+  const music = new FakeAudioBuffer(1, 8, 4);
+  music.data[0].fill(0.8);
+  const result = mixTimelineAudio({
+    plan, decodedAudio: { a: source, music },
+    audioContext: new FakeAudioContext(4)
+  });
+  const mixed = result.audioBuffer.getChannelData(0);
+  assert.equal(mixed[0], 0);
+  assert.ok(Math.abs(mixed[1] - 0.4) < 1e-6);
+  assert.ok(Math.abs(mixed[2] - 0.8) < 1e-6);
+  assert.ok(Math.abs(mixed[6] - 0.8) < 1e-6);
+  assert.ok(Math.abs(mixed[7] - 0.4) < 1e-6);
+  assert.throws(() => buildTimelineExportPlan({
+    videoClips: [{ assetId: 'a', inPoint: 0, outPoint: 2 }],
+    audioClips: [{ assetId: 'music', inPoint: 0, outPoint: 2, fadeIn: 1.5, fadeOut: 1 }],
+    assetDurations: { a: 2, music: 2 }
+  }), /cannot overlap beyond/i);
+});
+
 test('captions are validated and sorted by start time', () => {
   const plan = buildTimelineExportPlan({
     videoClips: baseVideo, assetDurations: durations,
