@@ -246,3 +246,34 @@ test('canvas compositor draws base frame, overlays and active Bengali captions',
   assert.ok(calls.some(call => call[0] === 'drawImage'));
   assert.ok(calls.some(call => call[0] === 'fillText'));
 });
+
+test('canvas compositor accepts decoded VideoSample objects and honors rotation-aware drawing APIs', () => {
+  const calls = [];
+  const context = {
+    save() {}, restore() {},
+    fillRect(...args) { calls.push(['fillRect', ...args]); },
+    drawImage(...args) { calls.push(['drawImage', ...args]); },
+    fillText(...args) { calls.push(['fillText', ...args]); },
+    measureText(text) { return { width: text.length * 10 }; }
+  };
+  const baseSample = {
+    displayWidth: 360, displayHeight: 640,
+    drawWithFit(ctx, options) { calls.push(['base-sample', options.fit]); }
+  };
+  const overlaySample = {
+    displayWidth: 320, displayHeight: 180,
+    draw(ctx, x, y, width, height) { calls.push(['overlay-sample', x, y, width, height]); }
+  };
+  drawTimelineFrame({
+    context, width: 1280, height: 720,
+    frame: {
+      base: { fadeIn: 0, fadeOut: 0, duration: 2, localTime: 1, effect: 'none' },
+      overlays: [{ id: 'ov', transform: { x: 10, y: 10, width: 20, opacity: 1 } }],
+      captions: []
+    },
+    baseMedia: baseSample,
+    overlayMedia: new Map([['ov', overlaySample]])
+  });
+  assert.ok(calls.some(call => call[0] === 'base-sample' && call[1] === 'contain'));
+  assert.ok(calls.some(call => call[0] === 'overlay-sample'));
+});
