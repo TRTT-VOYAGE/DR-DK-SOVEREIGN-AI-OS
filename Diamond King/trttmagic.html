@@ -626,6 +626,15 @@
     <li>Rerun and CI evidence remain pending; DK-003 is not yet verified.</li>
   </ul>
 </section>
+<section id="dk003-ci-verification-correction-2026-12-03">
+  <h2>DK-003 CI verification — PASS</h2>
+  <ul>
+    <li>Execution worker run <code>47065964770</code>: SUCCESS; D1 readiness contract tests, probe execution and receipt upload passed.</li>
+    <li>Governance Contract Validation <code>47065964799</code>: SUCCESS; Auto-Pilot <code>47065964782</code>: SUCCESS.</li>
+    <li>Artifact <code>dk-trigger-003-d1-readiness-10</code> (15699781141).</li>
+    <li>CI uses an in-memory D1-compatible binding only; deployed Cloudflare D1 was not contacted.</li>
+  </ul>
+</section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

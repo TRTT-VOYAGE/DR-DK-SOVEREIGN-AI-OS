@@ -3323,3 +3323,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Changed that command to a folded YAML block scalar so the embedded JavaScript is parsed as a shell command, not YAML mapping syntax.
 - Corrected the registry test title to match its asserted three implemented / 97 planned state.
 - The initial failure is retained as evidence; rerun required before DK-003 can be marked verified.
+
+
+## 2026-12-03 — DK-003 CI verification correction
+
+- Follow-up to workflow syntax repair: GitHub Actions execution worker run 47065964770 completed SUCCESS; registry routing tests, DK-003 D1 readiness contract tests, DK-003 probe execution, DK-002 contract/probe, Agent Bridge/Worker/Runtime/Executor/queue/UI tests, task-state schema validation, Python unit tests, and receipt uploads all passed.
+- Governance Contract Validation run 47065964799 SUCCESS; Auto-Pilot run 47065964782 SUCCESS.
+- DK-003 CI artifact: dk-trigger-003-d1-readiness-10 (artifact 15699781141).
+- DK-003 remains a deterministic CI probe using an in-memory D1-compatible binding. It does not contact deployed Cloudflare D1 or establish production readiness.
+- This append supersedes the earlier note saying a rerun was still required. Feature branch remains under review; no PR was open at the time of this entry.
