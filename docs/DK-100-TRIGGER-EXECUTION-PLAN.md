@@ -12,9 +12,9 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 ## Current registry
 Machine-readable source: `config/dk-100-trigger-registry.json`.
 - Registered: **100**
-- Implemented: **4** (DK-001 through DK-004)
-- Active: **001–004**
-- Planned and fail-closed: **005–100**
+- Implemented: **5** (DK-001 through DK-005)
+- Active: **001–005**
+- Planned and fail-closed: **006–100**
 
 Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
 
@@ -33,7 +33,7 @@ A dedicated deterministic probe queries only SQLite schema metadata through a D1
 A deterministic in-process contract probe exercises the private runtime /healthz handler using isolated fake service bindings. It verifies healthy readiness and fail-closed readiness when ingress binding or callback secret is missing, or when the Agent Executor is unavailable or throws. It preserves the distinction between liveness (alive) and readiness (ready / not_ready). Five scenario tests and the receipt passed in GitHub Actions run 47066816513. The receipt records production_runtime_contacted=false. This does not contact a deployed Cloudflare Worker or prove production availability.
 
 ## Next critical milestone
-Implement DK-005 — Agent Executor Health Probe, then DK-006 — End-to-End Readiness Gate.
+Implement DK-006 — End-to-End Readiness Gate, then DK-007 — Event Idempotency Audit.
 
 ## Deployment boundary
 This change does not deploy Cloudflare Workers, alter D1, access production secrets or write to another repository. Production deployment is a separate operation.
@@ -42,3 +42,7 @@ This change does not deploy Cloudflare Workers, alter D1, access production secr
 ## Owner-approved cross-cutting core capabilities
 
 The owner approved three architecture pillars that span the DK-100 programme: **Memory OS** (durable, append-only, resumable memory); **Write Power** (scoped, tested feature-branch writes and PRs); and **Command Dashboard** (one evidence-backed view of triggers, tasks, checks, PRs and approvals). These are not new trigger IDs and do not activate planned registry entries. See [the capability contract](DR-DK-CORE-CAPABILITY-PILLARS.md) for requirements, existing building blocks, acceptance evidence and delivery sequence.
+
+
+## DK-005 — Agent Executor Health Probe
+An in-process probe exercises the existing Agent Executor `/healthz` handler with isolated fixture configuration. It checks healthy configuration and fail-closed readiness for absent or malformed GitHub App ID, installation ID, private-key marker and ingress secret. Health responses reveal readiness only, never credential values. The receipt records `production_executor_contacted=false`; this does not contact a deployed Worker or prove production availability.

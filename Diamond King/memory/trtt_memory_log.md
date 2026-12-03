@@ -3359,3 +3359,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - DK-004 receipt artifact: dk-trigger-004-private-runtime-health-15 (artifact 15698799505).
 - Activated DK-004 in the feature branch registry after CI evidence; registry now records 4 implemented / 96 planned. Production runtime was not contacted; the probe uses in-process fake service bindings only.
 - Feature branch feature/dk-004-private-runtime-health-probe-20261203 is ready for one PR; no direct main write or production deployment.
+
+
+## 2026-12-03 — DK-005 Agent Executor Health Probe
+
+- Owner approved DK-005. Main inspection confirmed DK-001–DK-004 implemented and DK-005 planned.
+- Scope: deterministic in-process `/healthz` checks with isolated fake environment; healthy configuration plus missing/malformed GitHub App ID, installation ID, private-key marker and ingress secret; liveness/readiness separation; no credential disclosure.
+- Production executor contacted: false. No real credentials, deployed Worker, secret store or production infrastructure accessed.
+- Activation remains conditional on CI tests, receipt upload, read-back and PR merge verification; no main write or production deployment.
