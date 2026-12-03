@@ -138,6 +138,14 @@ test('Video B overlays expose independent timing, position, size, opacity and an
   assert.ok(html.includes('Video B overlay'));
 });
 
+test('Video A exposes ordered non-destructive effect stacks in preview and project persistence', () => {
+  assert.match(html, /Non-destructive effect stack/);
+  assert.match(html, /Add effect/);
+  assert.match(html, /getVideoEffectFilter\(clip\?\.effects\?\?clip\?\.effect\)/);
+  assert.match(html, /effects:Array\.isArray\(effects\)\?effects:undefined/);
+  assert.match(html, /normalizeVideoEffects\(\['none','mono','warm','cool','vivid','soft'\]/);
+});
+
 test('Video A supports fade transitions and selectable visual effect presets', () => {
   for (const fragment of ['Fade in (sec)', 'Fade out (sec)', "grayscale(1)", "sepia(.35)", "hue-rotate(12deg)"]) {
     assert.ok(html.includes(fragment), 'missing fade/effect behavior: '+fragment);
