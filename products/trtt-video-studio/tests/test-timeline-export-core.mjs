@@ -165,9 +165,9 @@ class FakeAudioContext {
 
 test('audio mixer aligns source audio and imported clips into the timeline buffer', () => {
   const plan = buildTimelineExportPlan({
-    videoClips: [{ id: 'v1', assetId: 'a', inPoint: 1, outPoint: 3 }],
+    videoClips: [{ id: 'v1', assetId: 'a', inPoint: 1, outPoint: 4 }],
     audioClips: [{ id: 'm1', assetId: 'music', inPoint: 1, outPoint: 3, timelineStart: 1, gain: 0.5 }],
-    assetDurations: { a: 3, music: 3 }
+    assetDurations: { a: 4, music: 3 }
   });
   const source = new FakeAudioBuffer(1, 12, 4);
   source.data[0].fill(0.25);
@@ -177,7 +177,7 @@ test('audio mixer aligns source audio and imported clips into the timeline buffe
     plan, decodedAudio: { a: source, music },
     audioContext: new FakeAudioContext(4), outputChannels: 2
   });
-  assert.equal(result.audioBuffer.length, 8);
+  assert.equal(result.audioBuffer.length, 12);
   assert.equal(result.segmentsMixed, 2);
   assert.equal(result.audioBuffer.getChannelData(0)[0], 0.25);
   assert.equal(result.audioBuffer.getChannelData(0)[4], 0.25 + 0.25);
