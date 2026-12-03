@@ -1,0 +1,49 @@
+# TRTT Video Studio — DR-DK Product Workspace
+
+**Product:** TRTT Video Studio  
+**Parent workspace:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/products/trtt-video-studio/`  
+**Target:** Bangladesh-first, global-ready  
+**Scope:** Browser video editor + AI video generation  
+**Status:** Foundation workspace; not a deployed SaaS
+
+## Decision record
+
+- Market: all customer segments, with Bangladesh as first launch market.
+- Product: editor and AI generator.
+- Investment: high-budget phased product; no spend or vendor account is authorized by this label.
+- Repository strategy: build and validate inside DR-DK first. Create a dedicated product repository only after the workspace reaches a reviewed promotion gate.
+- Public launch: not authorized.
+
+## Workspace contents
+
+- `../../docs/TRTT-VIDEO-STUDIO-PRD.md` — product requirements and staged releases.
+- `../../docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md` — proposed modular architecture and security boundaries.
+- `prototype/` — local-only subtitle editor proof of concept.
+- `tests/` — deterministic tests for the prototype.
+
+## Product principles
+
+1. One product, two engines: timeline editing and AI creation.
+2. Bangla and English are first-class content languages.
+3. Start with a dependable edit → preview → subtitle → export workflow.
+4. AI generation is provider-agnostic, cost-metered and consent-based.
+5. Private media, tenant isolation and secure background workers are mandatory before accounts/cloud features.
+6. No fake live AI, payment, cloud rendering or production status.
+7. Build on a feature branch; test and read back; submit a PR for owner review.
+
+## Run the prototype
+
+Open `prototype/index.html` in a modern browser. It runs locally and does not upload media. It can preview a selected video, edit caption cues and export an SRT subtitle file. It does **not** render a new MP4, transcribe speech, call an AI model, save to cloud or create an account.
+
+## Promotion gate
+
+A separate `TRTT-VOYAGE/TRTT-VIDEO-STUDIO` repository may be created after:
+- MVP scope and architecture are reviewed;
+- the prototype and automated checks pass;
+- license/provider choices and cost model are documented;
+- product source is separated cleanly from DR-DK internal governance and memory;
+- owner approves the repository promotion.
+
+## Current status
+
+Foundation specification and local subtitle prototype are under development. Market research, customer validation, full timeline editing, cloud rendering, AI generation, billing, security audit and deployment are not yet complete.
