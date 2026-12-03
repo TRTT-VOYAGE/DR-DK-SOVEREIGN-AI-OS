@@ -322,8 +322,8 @@ test('SRT serialization preserves Bengali Unicode and multiline cue text while v
     { start: '00:00:00.000', end: '00:00:02.500', text: 'বাংলা যুক্তাক্ষর\r\nদ্বিতীয় লাইন' },
     { start: '00:00:02,500', end: '00:00:03,000', text: 'শেষ' }
   ]);
-  assert.ok(output.startsWith('\\uFEFF1\\r\\n00:00:00,000 --> 00:00:02,500\\r\\nবাংলা যুক্তাক্ষর\\nদ্বিতীয় লাইন'));
-  assert.ok(output.includes('2\\r\\n00:00:02,500 --> 00:00:03,000\\r\\nশেষ'));
+  assert.ok(output.startsWith('\uFEFF1\r\n00:00:00,000 --> 00:00:02,500\r\nবাংলা যুক্তাক্ষর\nদ্বিতীয় লাইন'));
+  assert.ok(output.includes('2\r\n00:00:02,500 --> 00:00:03,000\r\nশেষ'));
   assert.throws(() => serializeSrt([]), /at least one caption cue/i);
   assert.throws(() => serializeSrt([{ start: '00:60:00', end: '00:60:01', text: 'ভুল সময়' }]), /invalid timing/i);
   assert.throws(() => serializeSrt([{ start: '00:00:02', end: '00:00:01', text: 'উল্টো' }]), /invalid timing/i);
