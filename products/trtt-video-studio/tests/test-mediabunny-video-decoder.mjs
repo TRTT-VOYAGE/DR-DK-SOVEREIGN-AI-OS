@@ -70,7 +70,7 @@ test('video frame iterator clamps pre-roll and preserves sorted timestamp order'
   const second = await iterator.next();
   assert.equal(first.value.timestamp, 0.04);
   assert.equal(second.value.timestamp, 0.5);
-  assert.deepEqual(asset.sink.track ? [0, 0.5, 1.25] : [], [0, 0.5, 1.25]);
+  assert.deepEqual(state.requestedTimestamps, [0.04, 0.5, 1.25]);
   await iterator.return();
   asset.dispose();
 });
