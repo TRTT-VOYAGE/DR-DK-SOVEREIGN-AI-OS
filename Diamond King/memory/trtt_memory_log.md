@@ -3437,3 +3437,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Earlier initial push run:** 47074706111 failed with zero jobs returned by GitHub; the PR-triggered run above is the successful verified rerun. No claim is made from the empty-job run.
 - **Production boundary:** no production ingress, Cloudflare D1, runtime, executor, GitHub App or LLM contacted. File journal remains single-host only; no distributed-lock claim.
 - **Status:** DK-007 implementation and deterministic CI acceptance checks PASS on the feature branch. Main remains 6/100 until owner review and merge; do not merge automatically.
+
+
+## 2026-12-03 — DK-007 merge-state correction (live GitHub read-back)
+
+- **PR #245:** VERIFIED MERGED; state=closed, merged=true; merged_at=2026-12-03T10:00:05Z; merge commit `83204100dcfd1b9b30a8254ef384dbcb5c2567f3`; 8 files changed.
+- **Main registry:** `config/dk-100-trigger-registry.json` read back from main; blob `7b9d41a3f8d18d5df24a96a4a545f147cd6f6ed3`; `implemented_trigger_count=7`; active IDs 001–007; planned/fail-closed IDs 008–100.
+- **Correction:** Earlier main-memory entries saying PR #245 was OPEN/unmerged and main was 6/100 are historical pre-merge snapshots. They remain unchanged for audit history and are superseded by this appended correction.
+- **Verification boundary:** DK-007 deterministic CI evidence remains as recorded in the PR. No production ingress, Cloudflare D1, runtime, executor, GitHub App, LLM or production deployment is claimed.
+- **Next milestone:** DK-008 — Callback Integrity Audit. Start only from the verified main state and preserve the feature-branch + PR + owner-review workflow.
