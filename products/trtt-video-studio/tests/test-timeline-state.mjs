@@ -119,3 +119,68 @@ test('timeline snapshots are isolated from caller mutation', () => {
   snapshot.clips[0].inPoint = 99;
   assert.equal(history.snapshot().clips[0].inPoint, 0);
 });
+
+
+test('timeline document enforces bounded clip, audio and caption payload sizes', () => {
+  const tooManyClips = Array.from({ length: 501 }, (_, index) => ({
+    id: 'v-' + index, assetId: 'asset-' + index, track: 'A', inPoint: 0, outPoint: 1
+  }));
+  assert.throws(() => createTimelineDocument({ clips: tooManyClips }), /video clip limit/i);
+  const tooManyAudio = Array.from({ length: 501 }, (_, index) => ({
+    id: 'a-' + index, assetId: 'audio-' + index, inPoint: 0, outPoint: 1, gain: 1
+  }));
+  assert.throws(() => createTimelineDocument({ audioClips: tooManyAudio }), /audio clip limit/i);
+  const tooManyCaptions = Array.from({ length: 5001 }, (_, index) => ({
+    id: 'c-' + index, start: '00:00:00.000', end: '00:00:01.000', text: ''
+  }));
+  assert.throws(() => createTimelineDocument({ cues: tooManyCaptions }), /caption limit/i);
+  assert.throws(() => createTimelineDocument({
+    cues: [{ id: 'long', start: '', end: '', text: 'x'.repeat(10001) }]
+  }), /text length limit/i);
+});
+
+test('mixed-lane reorder preserves the other lane and exactly matches requested lane order', () => {
+  const clips = [];
+  for (let index = 0; index < 12; index += 1) {
+    clips.push({
+      id: 'a' + index, assetId: 'asset-a' + index, track: 'A',
+      inPoint: 0, outPoint: 1
+    });
+    clips.push({
+      id: 'b' + index, assetId: 'asset-b' + index, track: 'B',
+      inPoint: 0, outPoint: 1
+    });
+  }
+  const history = createTimelineHistory({ clips });
+  let seed = 0x12345678;
+  const random = max => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed % max;
+  };
+  for (let iteration = 0; iteration < 80; iteration += 1) {
+    const lane = iteration % 2 === 0 ? 'A' : 'B';
+    const before = history.snapshot().clips.filter(clip => clip.track === lane).map(clip => clip.id);
+    const untouchedBefore = history.snapshot().clips.filter(clip => clip.track !== lane).map(clip => clip.id);
+    const from = random(before.length);
+    const to = random(before.length);
+    const [moved] = before.splice(from, 1);
+    before.splice(to, 0, moved);
+    applyTimelineCommand(history, {
+      type: 'clip.reorder',
+      payload: { id: moved, toIndex: to }
+    });
+    const after = history.snapshot();
+    assert.deepEqual(after.clips.filter(clip => clip.track === lane).map(clip => clip.id), before);
+    assert.deepEqual(after.clips.filter(clip => clip.track !== lane).map(clip => clip.id), untouchedBefore);
+  }
+});
+
+test('invalid clip reorder leaves both document and history unchanged', () => {
+  const history = createTimelineHistory(initial);
+  const before = history.snapshot();
+  assert.throws(() => applyTimelineCommand(history, {
+    type: 'clip.reorder', payload: { id: 'v1', toIndex: 99 }
+  }), /outside its track/i);
+  assert.deepEqual(history.snapshot(), before);
+  assert.equal(history.canUndo, false);
+});
