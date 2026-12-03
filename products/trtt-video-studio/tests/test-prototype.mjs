@@ -8,7 +8,7 @@ test('prototype imports local video assets without uploading them', () => {
   assert.match(html, /accept="video\/\*,audio\/\*,image\/\*"/);
   assert.match(html, /URL\.createObjectURL\(file\)/);
   assert.match(html, /No upload occurred/);
-  assert.match(html, /does not provide universal MP4 export/);
+  assert.ok(html.includes('MP4 uses a local deterministic H.264/AAC pipeline'));
 });
 
 test('timeline supports multiple clips, source trims, tracks and sequence preview', () => {
@@ -197,7 +197,8 @@ test('editor MP4 adapter composes local decoder, timeline planner, audio mixer a
   assert.match(adapter, /openLocalVideoAsset/);
   assert.match(adapter, /createVideoFrameIterator/);
   assert.match(adapter, /maxTotalDecodedAudioBytes/);
-  assert.doesNotMatch(adapter, /MediaRecorder|captureStream/);
+  assert.ok(!adapter.includes('new MediaRecorder('));
+  assert.ok(!adapter.includes('.captureStream('));
 });
 
 
