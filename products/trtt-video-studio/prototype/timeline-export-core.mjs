@@ -323,12 +323,9 @@ export function drawTimelineFrame({
   try {
     context.fillStyle = '#080b19';
     context.fillRect(0, 0, canvasWidth, canvasHeight);
-    const mediaWidth = baseMedia.videoWidth;
-    const mediaHeight = baseMedia.videoHeight;
+    const mediaWidth = baseMedia.displayWidth ?? baseMedia.videoWidth;
+    const mediaHeight = baseMedia.displayHeight ?? baseMedia.videoHeight;
     if (mediaWidth > 0 && mediaHeight > 0) {
-      const scale = Math.min(canvasWidth / mediaWidth, canvasHeight / mediaHeight);
-      const drawWidth = mediaWidth * scale;
-      const drawHeight = mediaHeight * scale;
       const fadeIn = frame.base.fadeIn > 0 ? Math.min(1, frame.base.localTime / frame.base.fadeIn) : 1;
       const remaining = frame.base.duration - frame.base.localTime;
       const fadeOut = frame.base.fadeOut > 0 ? Math.min(1, Math.max(0, remaining / frame.base.fadeOut)) : 1;
@@ -336,22 +333,32 @@ export function drawTimelineFrame({
         : frame.base.effect === 'warm' ? 'sepia(.35) saturate(1.25)'
         : frame.base.effect === 'cool' ? 'saturate(.85) hue-rotate(12deg)' : 'none';
       context.globalAlpha = Math.min(fadeIn, fadeOut);
-      context.drawImage(baseMedia, (canvasWidth - drawWidth) / 2, (canvasHeight - drawHeight) / 2, drawWidth, drawHeight);
+      if (typeof baseMedia.drawWithFit === 'function') {
+        baseMedia.drawWithFit(context, { fit: 'contain' });
+      } else {
+        const scale = Math.min(canvasWidth / mediaWidth, canvasHeight / mediaHeight);
+        const drawWidth = mediaWidth * scale;
+        const drawHeight = mediaHeight * scale;
+        context.drawImage(baseMedia, (canvasWidth - drawWidth) / 2, (canvasHeight - drawHeight) / 2, drawWidth, drawHeight);
+      }
       context.globalAlpha = 1;
       context.filter = 'none';
     }
     for (const overlay of frame.overlays) {
       const media = overlayMedia instanceof Map ? overlayMedia.get(overlay.id) : overlayMedia[overlay.id];
-      if (!media || media.videoWidth <= 0 || media.videoHeight <= 0) continue;
+      const mediaWidth = media?.displayWidth ?? media?.videoWidth;
+      const mediaHeight = media?.displayHeight ?? media?.videoHeight;
+      if (!media || mediaWidth <= 0 || mediaHeight <= 0) continue;
       const transform = overlay.transform;
       const x = canvasWidth * transform.x / 100;
       const y = canvasHeight * transform.y / 100;
       const overlayWidth = canvasWidth * transform.width / 100;
-      const overlayHeight = overlayWidth * media.videoHeight / media.videoWidth;
+      const overlayHeight = overlayWidth * mediaHeight / mediaWidth;
       context.globalAlpha = transform.opacity;
       context.fillStyle = '#FFFFFF';
       context.fillRect(x - 5, y - 5, overlayWidth + 10, overlayHeight + 10);
-      context.drawImage(media, x, y, overlayWidth, overlayHeight);
+      if (typeof media.draw === 'function') media.draw(context, x, y, overlayWidth, overlayHeight);
+      else context.drawImage(media, x, y, overlayWidth, overlayHeight);
       context.globalAlpha = 1;
     }
     for (const cue of frame.captions) {
