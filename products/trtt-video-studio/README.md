@@ -366,7 +366,7 @@ Implemented in this increment:
 
 **Evidence boundary:** the server is an injectable Node.js transport foundation. No production identity provider, token/session lifecycle, persistent multi-tenant database, database row-level security, durable object store, render worker, payment provider, telemetry exporter, domain, TLS termination, secrets or production deployment is connected. The test project repository is an in-memory fixture only. Do not treat this module as a deployed or production-ready SaaS.
 
-**Verification:** automated test file added; execution and Product Factory CI for this increment remain NOT VERIFIED until the new pull request workflow completes. Browser/mobile MP4 export, cloud rendering, data durability, tenant isolation under database concurrency, backups/restore, billing and operational readiness remain NOT TESTED.
+**Verification:** Product Factory CI run #240 on commit `bfd58ee80e5f387c28cf898b7b32c7571433114c` — **PASS**; all 200 TRTT Video Studio tests passed, including the new HTTP API integration tests. This is automated contract coverage, not production identity/database/cloud integration or live deployment. Browser/mobile MP4 export, cloud rendering, data durability, tenant isolation under database concurrency, backups/restore, billing and operational readiness remain NOT TESTED.
 
 ## Scale target clarification
 
