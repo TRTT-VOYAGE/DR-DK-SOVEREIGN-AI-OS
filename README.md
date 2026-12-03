@@ -196,3 +196,5 @@ All 100 selector values match the Owner's canonical trigger list. Each has a tas
 - [Memory OS, Write Power and Command Dashboard architecture and acceptance contract](docs/DR-DK-CORE-CAPABILITY-PILLARS.md)
 - [Core capability implementation foundation and verified boundaries](docs/DR-DK-CORE-CAPABILITY-IMPLEMENTATION.md)
 - [Live read-only Command Dashboard](apps/dk-command-dashboard/index.html)
+- [👑💎 One-Tap Trigger Board](apps/dk-command-dashboard/triggers.html) — mobile-first view of all 100 registry entries.
+- [Simple 1–100 Trigger Counter](apps/dk-command-dashboard/counter.html) — one button increments and saves a local count from 0 to 100; it does not dispatch jobs.
