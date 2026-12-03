@@ -420,7 +420,7 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
    for(const file of Array.from(event.target.files||[])){
      const kind=file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':file.type.startsWith('image/')?'image':'';
      if(!kind)continue;
-     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,file,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of state.clips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}for(const clip of state.audioClips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}
+     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,file,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of [...state.clips]){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{assetId:asset.id}}});}for(const clip of [...state.audioClips]){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{assetId:asset.id}}});}
    }
    renderAssets();setStatus('Media imported locally. No upload occurred.');event.target.value='';
  });
