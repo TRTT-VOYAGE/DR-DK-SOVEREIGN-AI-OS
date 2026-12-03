@@ -93,10 +93,10 @@ test('WebM renderer mixes source video audio and scheduled audio assets', () => 
   assert.match(html, /trtt-video-studio-mixed-render\.webm/);
 });
 
-test('project version 2 saves audio edits and still loads version 1', () => {
-  assert.match(html, /version:2/);
+test('project version 3 saves audio and keyframe edits and still loads versions 1 and 2', () => {
+  assert.match(html, /version:3/);
   assert.match(html, /audioClips:state\.audioClips/);
-  assert.match(html, /\[1,2\]\.includes\(data\.version\)/);
+  assert.match(html, /\[1,2,3\]\.includes\(data\.version\)/);
   assert.match(html, /Array\.isArray\(data\.audioClips\)\?data\.audioClips:\[\]/);
 });
 
@@ -114,7 +114,7 @@ test('first Video A playback waits for the scheduled audio timeline start', () =
 
 
 test('Video B overlays expose independent timing, position, size, opacity and animated keyframes', () => {
-  for (const fragment of ['Timeline start (sec)', 'X start (%)', 'Y start (%)', 'Width (%)', 'Opacity', 'X end (%)', 'endOpacity', 'const lerp=(a,b)=>a+(b-a)*progress', 'timelineStart:Math.max(0,Number(clip.timelineStart)||0)']) {
+  for (const fragment of ['Timeline start (sec)', 'X start (%)', 'Y start (%)', 'Width (%)', 'Opacity', 'X end (%)', 'endOpacity', 'function overlayTransformAt(clip,progress)', 'timelineStart:Math.max(0,Number(clip.timelineStart)||0)']) {
     assert.ok(html.includes(fragment), 'missing overlay feature: '+fragment);
   }
   assert.ok(html.includes('if(target===activeOverlay)return target>=0?loadedOverlays[target]:null;'));
@@ -148,6 +148,6 @@ test('project version 3 persists bounded overlay keyframes and remains backward 
 
 test('legacy Video B start/end transforms remain the fallback when no keyframes exist', () => {
   assert.match(html, /const fallback=\[/);
-  assert.match(html, /endX:clip\.endX\?\?clip\.x\?\?72/);
-  assert.match(html, /endOpacity:clip\.endOpacity\?\?clip\.opacity\?\?1/);
+  assert.match(html, /x:clip\.endX\?\?clip\.x\?\?72/);
+  assert.match(html, /opacity:clip\.endOpacity\?\?clip\.opacity\?\?1/);
 });
