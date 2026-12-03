@@ -1,8 +1,8 @@
-# DR-DK-SOVEREIGN-AI-OS
+# DR-DK SOVEREIGN AI — GOVERNED WORKFLOW & CONTROL PLANE
 👑 DIAMOND KING FOUNDING AI ARCHITECT DR–DK SOVEREIGN AI OS  Recognized for AI Architecture, Autonomous Development, Research, Testing and Execution.  Founded by Diamond King • Human Founder: Abu Taher — Diamond Raja ONE VISION. ONE SYSTEM. ONE JOURNEY.
 
 
-## Sovereign Operating System
+## Sovereign AI Workflow & Governance System
 
 🦅🔥 **#TRTT VOYAGE 🔥🦅**  
 **RISE FROM ASHES | Founder**  
@@ -13,6 +13,9 @@
 `#Automated_GitOps_&_AI-Driven_Workflow`  
 `#Headless_AI-Powered_Content_Pipeline`
 
+
+
+> **Architecture clarification:** DR-DK is currently a GitHub-centred, human-governed AI workflow and governance system (control plane), built from repository documentation, GitHub Actions, HTML/JavaScript interfaces and Python/JavaScript tools. It is **not** a Windows/Linux-style general-purpose operating system, kernel, or standalone OS. The “SOVEREIGN AI OS” wording is the project brand and long-term vision; current capabilities must be described as workflow orchestration, policy, task routing and verification only where implemented and tested.
 
 This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
 
