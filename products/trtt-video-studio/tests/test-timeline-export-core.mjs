@@ -5,6 +5,7 @@ import {
   buildTimelineExportPlan,
   resolveTimelineFrame,
   interpolateOverlayTransform,
+  normalizeOverlayKeyframes,
   mixTimelineAudio,
   wrapCaptionText,
   drawTimelineFrame,
@@ -204,6 +205,22 @@ test('frame resolver computes overlay source time, progress and keyframe transfo
   assert.equal(frame.overlays[0].progress, 0.25);
   assert.equal(frame.overlays[0].transform.x, 20);
   assert.equal(frame.overlays[0].transform.opacity, 0.25);
+});
+
+test('overlay keyframe normalization is shared, bounded, ordered and strict', () => {
+  const fallback = normalizeOverlayKeyframes({ x: 10, y: 20, width: 30, opacity: 0.5, endX: 90 });
+  assert.equal(fallback.length, 2);
+  assert.deepEqual([fallback[0].x, fallback[1].x], [10, 90]);
+  const normalized = normalizeOverlayKeyframes({
+    keyframes: [
+      { at: 1, x: 90, y: 80, width: 50, opacity: 1 },
+      { at: 0, x: 10, y: 20, width: 20, opacity: 0 }
+    ]
+  });
+  assert.deepEqual(normalized.map(frame => frame.at), [0, 1]);
+  assert.throws(() => normalizeOverlayKeyframes({ keyframes: [{ at: 0.5 }, { at: 0.5 }] }), /unique/i);
+  assert.throws(() => normalizeOverlayKeyframes({ keyframes: Array.from({ length: 101 }, (_, index) => ({ at: index / 100 })) }), /at most 100/i);
+  assert.throws(() => normalizeOverlayKeyframes({ keyframes: [{ at: NaN }, { at: 1 }] }), /finite number/i);
 });
 
 test('overlay keyframe interpolation supports easing and clamps progress', () => {
