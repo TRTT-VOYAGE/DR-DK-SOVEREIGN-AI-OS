@@ -33,7 +33,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  <div class="muted">👑💎 DR-DK PRODUCT FACTORY · LOCAL PROOF OF CONCEPT</div>
  <h1>TRTT Video Studio</h1>
  <p class="muted">Bangla-first video editor · Local multi-clip timeline prototype</p>
- <div class="notice">Runs in this browser only. Media is not uploaded. This build supports a local clip sequence preview and project JSON. It does not render or export an MP4, call AI, or provide cloud storage.</div>
+ <div class="notice">Runs in this browser only. Media is not uploaded. This build supports a local clip sequence preview and project JSON. It does not provide universal MP4 export, call AI, or provide cloud storage.</div>
 </header>
 <section class="panel">
  <h2>1. Import media</h2>
@@ -348,7 +348,8 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    }catch(error){if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch{}}setStatus('Render stopped: '+error.message)}
    finally{for(const item of loadedOverlays){item.media.pause();item.media.removeAttribute('src');item.media.load()}for(const item of preparedVideoA){item.media.pause();item.media.removeAttribute('src');item.media.load()}canvasStream.getTracks().forEach(track=>track.stop());if(audioDestination)audioDestination.stream.getTracks().forEach(track=>track.stop());if(audioContext)await audioContext.close();button.disabled=false}
  }
- $('exportWebm').addEventListener('click',()=>exportRecording('webm'));\n $('exportMp4').addEventListener('click',()=>exportRecording('mp4'));
+ $('exportWebm').addEventListener('click',()=>exportRecording('webm'));
+ $('exportMp4').addEventListener('click',()=>exportRecording('mp4'));
 
  $('mediaFiles').addEventListener('change',event=>{
    for(const file of Array.from(event.target.files||[])){
