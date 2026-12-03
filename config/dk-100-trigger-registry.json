@@ -3,10 +3,11 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 2,
+  "implemented_trigger_count": 3,
   "active_trigger_ids": [
     1,
-    2
+    2,
+    3
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -49,11 +50,16 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "D1 Readiness Probe",
-      "status": "planned",
-      "execution_mode": "not_implemented",
-      "owner_approval_required": true,
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Query only SQLite sqlite_master metadata through a D1-compatible binding; never read task or customer rows",
+        "Require the six canonical DR-DK tables: tasks, events, execution_attempts, checkpoints, owner_approvals and audit_log",
+        "Fail closed for a missing binding, invalid D1 statement/result, query exception or missing required table",
+        "Emit a non-secret receipt with required/found/missing table names and production_d1_contacted=false",
+        "Run healthy, missing-table, missing-binding, malformed-result and query-failure tests in GitHub Actions",
+        "Upload a deterministic CI receipt; do not claim deployed Cloudflare D1 readiness"
       ]
     },
     {

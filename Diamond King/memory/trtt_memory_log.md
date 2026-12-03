@@ -3305,3 +3305,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Added a registry consistency regression test for the two implemented triggers and 98 planned triggers.
 - Conflict-resolved merge commit will retain the original PR head and current main as its two parents. No main write, force-push, deployment, secret access or external repository mutation.
 - PR #237 remains subject to GitHub Actions checks and owner review; no merge is claimed.
+
+
+## 2026-12-03 — PR #237 merge and DK-003 D1 Readiness Probe — feature implementation
+
+- Owner explicitly approved all completed work and future bounded DR-DK work. PR #237 was rechecked after seven successful GitHub Actions checks and clean mergeability, then squash-merged as c0e48831b298c51095a6e9229667b85c3122935b.
+- Main read-back confirmed README, DK-100 execution plan, both canonical memory files and the registry regression test after merge.
+- Started the next lowest-numbered planned trigger, DK-003 D1 Readiness Probe, on feature branch feature/dk-003-d1-readiness-probe-20261203.
+- Scope: read SQLite schema metadata only through a D1-compatible binding; require the six canonical tables; fail closed for missing binding, malformed result, query error or missing tables; emit a non-secret receipt with production_d1_contacted=false.
+- No production D1 binding/data, Cloudflare deployment, secrets, customer rows, external repository or main branch writes are touched.
+- DK-003 must remain unactivated until CI checks and read-back prove the implementation; then open/update one PR for owner review.

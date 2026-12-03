@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (1 and 2 are active; planned IDs fail closed)"
+        description: "Implemented trigger ID (1, 2 and 3 are active; planned IDs fail closed)"
         required: true
         default: "1"
         type: string
@@ -13,6 +13,8 @@ on:
       - "config/dk-100-trigger-registry.json"
       - "scripts/dk_os_ai_trigger.mjs"
       - "scripts/dk_ingress_health_probe.mjs"
+      - "scripts/dk_d1_readiness_probe.mjs"
+      - "tests/test_dk_d1_readiness_probe.mjs"
       - "tests/test_dk_ingress_health_probe.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
@@ -41,6 +43,17 @@ jobs:
           python-version: "3.12"
       - name: Validate 100-trigger registry and fail-closed routing
         run: node --test tests/test_dk_os_ai_trigger.mjs
+      - name: Validate requested trigger is implemented
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          DK_TRIGGER_ID: ${{ inputs.trigger_id }}
+        run: node --input-type=module -e 'import {loadRegistry,resolveTrigger} from "./scripts/dk_os_ai_trigger.mjs"; const trigger=resolveTrigger(process.env.DK_TRIGGER_ID,await loadRegistry()); console.log("Accepted DK-"+String(trigger.id).padStart(3,"0")+": "+trigger.title);'
+      - name: Run Trigger 003 D1 readiness contract tests
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '3') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node --test tests/test_dk_d1_readiness_probe.mjs
+      - name: Execute Trigger 003 D1 readiness probe
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '3') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node scripts/dk_d1_readiness_probe.mjs
       - name: Run Trigger 002 ingress health contract tests
         if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         run: node --test tests/test_dk_ingress_health_probe.mjs
@@ -65,18 +78,26 @@ jobs:
       - name: Run durable task-state unit tests
         run: python -m unittest tests.test_kings_trigger_state -v
       - name: Write truthful Trigger 001 execution receipt
-        if: github.event_name != 'workflow_dispatch' || inputs.trigger_id != '2'
+        if: github.event_name == 'push' || inputs.trigger_id == '1'
         env:
           DK_TRIGGER_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger_id || '1' }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
         run: node scripts/dk_os_ai_trigger.mjs
       - name: Upload Trigger 001 execution receipt
-        if: github.event_name != 'workflow_dispatch' || inputs.trigger_id != '2'
+        if: github.event_name == 'push' || inputs.trigger_id == '1'
         uses: actions/upload-artifact@v4
         with:
           name: dk-trigger-001-receipt-${{ github.run_number }}
           path: artifacts/dk-trigger-001-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload Trigger 003 D1 readiness receipt
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '3') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-trigger-003-d1-readiness-${{ github.run_number }}
+          path: artifacts/dk-trigger-003-d1-readiness-receipt.json
           if-no-files-found: error
           retention-days: 90
       - name: Upload Trigger 002 ingress health receipt
