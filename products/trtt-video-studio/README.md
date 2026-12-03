@@ -171,3 +171,14 @@ The Mediabunny audio decoder now validates decoded chunk metadata before creatin
 **T05 evidence boundary:** implementation and test source have been read back from the active feature branch. The updated Node test suite has not been executed in this environment, and no Product Factory CI run has been verified for this head. Real-file codec/container compatibility, browser decode matrix, image decode validation, actual memory profiling, cancellation under real browser decoders, object-URL lifecycle cleanup, and mobile device QA remain NOT TESTED. Cloud ingest/storage adapters are intentionally NOT IMPLEMENTED; local-only processing remains the current privacy boundary. The 1 GiB file and 500-asset limits are prototype-side safeguards, not server-side SaaS quotas.
 
 **Status: IN PROGRESS — NOT PASS.** This increment hardens local ingest and decoded-audio validation; it does not complete production media ingest, cloud storage, real-world decode certification or the full SaaS architecture.
+
+
+## T06 — MP4 render cancellation hardening (2026-12-03)
+
+The MP4 engine now observes AbortSignal while waiting for muxer operations that can otherwise remain pending: output startup, per-frame video submission, audio submission and finalization. An abort requests muxer cancellation once, rejects the active wait with an `AbortError`, and still closes the video/audio sources through the existing finalization path. Non-abort failures continue to cancel an unfinished output while preserving the original error.
+
+A regression test aborts during a pending video-frame submission and verifies that the export rejects as cancelled, the muxer cancellation request occurs exactly once, and both media sources are closed.
+
+**Evidence boundary:** the implementation and test source are committed to the active feature branch. This environment has not executed the Node test suite or observed a Product Factory CI run for the new head. The change improves cancellation during muxer awaits; it does not interrupt an arbitrary in-flight browser decoder/draw callback, certify real browser encoder cancellation semantics, or establish playable real-media output. Real MP4 export, independent playback, A/V sync measurement, browser/device matrix, and memory/performance profiling remain **NOT TESTED**.
+
+**T06 status: IN PROGRESS — NOT PASS.**
