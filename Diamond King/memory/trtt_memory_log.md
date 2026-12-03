@@ -2553,3 +2553,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
 - **Branch:** feature/standing-rules-one-time-20261203
 - **Verification:** Feature branch created from main. Read-back, PR creation and PR status are pending; do not claim PASS until verified.
+
+
+## 2026-12-03 — Owner instruction: execute standing rules and merge eligible PRs
+
+- **Trigger:** Owner directed DIAMOND KING to merge all and carry out the instructions already supplied, without repeatedly asking the Owner to restate standing rules.
+- **Standing governance:** Apply established instructions across relevant future chats automatically. Do not ask for repetition or reconfirmation of existing rules. Owner has authorized merging eligible open PRs after inspection; do not bypass branch protection, required reviews, failing/pending checks, conflicts, or separate approval gates for production deployment, destructive changes, DNS/security/account changes, Blogger live publishing, or Telegram publication.
+- **Verified merges in this execution:** DR-DK-SOVEREIGN-AI-OS PR #222 merged as `ca8983b377cab6ec4d6dc714a67429fb97cfe75d`; Command Center PR #317 merged as `c067396519657835a8775130432cd6293743b28a`; DR-DK-SOVEREIGN-AI-OS staging-probe PR #174 merged as `b178bb59534e3e6ec8d4581a4125487ab5659be4`.
+- **Checks:** PR #222 and #317 each had a completed GitHub Actions check with conclusion SUCCESS before merge. PR #174 had a completed check with conclusion SUCCESS before merge. All three merge responses reported merged=true; subsequent PR fetches verified #222 and #317 closed/merged.
+- **Open-PR audit:** Search of TRTT-VOYAGE organization returned 35 open PRs before these merges. Metadata inspection found PR #174 mergeable=true; the other 34 open PRs returned mergeable=false. #174 was merged. The remaining 34 are not force-merged; GitHub reports them not mergeable and they require conflict/rebase and check review. This is not a claim that every PR in every accessible repository has been exhaustively audited.
+- **Historical-chat limitation:** Do not claim every historical ChatGPT conversation has been imported into GitHub memory unless each source has been enumerated and verified. Apply all available standing context automatically; record future durable decisions append-only.
+- **Scope:** No force-push, conflict bypass, branch-protection bypass, secrets, production deployment, DNS/security changes, Blogger publication, Telegram publication, or GitLab backup performed.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/owner-merge-all-audit-20261203
+- **Verification:** This record is pending branch read-back, PR creation, check completion, and merge; do not report those stages PASS until verified.
