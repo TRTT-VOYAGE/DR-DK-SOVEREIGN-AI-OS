@@ -189,7 +189,7 @@ test('MP4 engine produces a validated Blob through the injected muxer contract',
       canvas:new TestCanvas(),durationSeconds:1,audioBuffer,library,
       drawFrame:async(timestamp,index)=>drawn.push({timestamp,index})
     });
-    assert.equal(blob.type,'video/mp4');
+    assert.equal(blob.type,'video/mp4; codecs="avc1.42001f, mp4a.40.2"');
     assert.equal(drawn.length,30);
     assert.equal(library.CanvasSource.last.frames.length,30);
     assert.equal(library.CanvasSource.last.closed,true);
