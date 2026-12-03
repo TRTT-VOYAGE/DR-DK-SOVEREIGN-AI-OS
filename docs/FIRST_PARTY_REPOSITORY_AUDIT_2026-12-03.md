@@ -84,3 +84,12 @@ A separate GitHub repository search returned 238 public results and 50 `fork:fal
 ## Verification boundary
 
 This is a metadata inventory and candidate reconciliation, not a source-code, legal, security, originality, or quality audit. `fork=false` is not proof of authorship. No repository was enrolled, modified, deleted, or reclassified by this report. Private repositories outside the selected token's grants remain out of scope.
+
+
+## Stable-pagination rerun and token-source verification
+
+- Latest workflow run: [#1243](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47047002678) — **SUCCESS**.
+- Artifact: trtt-repository-inventory-1243, ID 15691585874, SHA-256 1bae56aa16aca7b88326c490e4f6480d5496e5872c4ce62c2c1ead7285e8f6c6.
+- Token source reported by the workflow: repository_scoped_github_token; the optional owner token was not configured for this run.
+- Stable created ordering returned the same 232 / 188 / 44 counts. The six search-only candidates remain unreconciled; pagination order alone did not resolve the discrepancy.
+- The workflow's test, collection, and artifact-upload steps all completed SUCCESS. Full owner/private coverage remains NOT VERIFIED pending owner-provided read-only token and reconciliation.
