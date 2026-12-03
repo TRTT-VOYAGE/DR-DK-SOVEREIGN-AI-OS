@@ -278,7 +278,7 @@ function fallbackGraphemeSegments(value) {
   let joinNext = false;
   for (const unit of Array.from(value)) {
     const codePoint = unit.codePointAt(0);
-    const isMark = /\\p{M}/u.test(unit);
+    const isMark = /\p{M}/u.test(unit);
     const isJoiner = codePoint === 0x200D;
     const isBengaliViramaFollower = previousCodePoint === 0x09CD;
     if (!current) current = unit;
