@@ -20,7 +20,7 @@ async function loadRegistry(fetchImpl=fetch){
   const response=await fetchImpl(REGISTRY_URL,{headers:{accept:"application/vnd.github+json"}});
   if(!response.ok) throw new Error("GitHub registry request failed: HTTP "+response.status);
   const payload=await response.json();
-  const bytes=Uint8Array.from(atob(payload.content.replace(/\\s/g,"")),c=>c.charCodeAt(0));
+  const bytes=Uint8Array.from(atob(payload.content.replace(/\s/g,"")),c=>c.charCodeAt(0));
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;}
