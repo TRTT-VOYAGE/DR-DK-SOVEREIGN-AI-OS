@@ -218,12 +218,18 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
      const sourceOut=document.createElement('input');sourceOut.type='number';sourceOut.min='0';sourceOut.step='.1';sourceOut.value=clip.outPoint??'';sourceOut.placeholder='End of file';sourceOut.setAttribute('aria-label','Audio '+(index+1)+' source out');outWrap.append(sourceOut);
      const gainWrap=document.createElement('div');gainWrap.innerHTML='<label>Volume (0–2)</label>';
      const gain=document.createElement('input');gain.type='number';gain.min='0';gain.max='2';gain.step='.05';gain.value=clip.gain;gain.setAttribute('aria-label','Audio '+(index+1)+' volume');gainWrap.append(gain);
+     const fadeInWrap=document.createElement('div');fadeInWrap.innerHTML='<label>Fade in (sec)</label>';
+     const fadeIn=document.createElement('input');fadeIn.type='number';fadeIn.min='0';fadeIn.step='.1';fadeIn.value=clip.fadeIn??0;fadeIn.setAttribute('aria-label','Audio '+(index+1)+' fade in');fadeInWrap.append(fadeIn);
+     const fadeOutWrap=document.createElement('div');fadeOutWrap.innerHTML='<label>Fade out (sec)</label>';
+     const fadeOut=document.createElement('input');fadeOut.type='number';fadeOut.min='0';fadeOut.step='.1';fadeOut.value=clip.fadeOut??0;fadeOut.setAttribute('aria-label','Audio '+(index+1)+' fade out');fadeOutWrap.append(fadeOut);
      const remove=document.createElement('button');remove.textContent='Remove';remove.addEventListener('click',()=>dispatchTimelineCommand({type:'audio.remove',payload:{id:clip.id}}));
      start.addEventListener('change',()=>dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{timelineStart:seconds(start.value)}}}));
      sourceIn.addEventListener('change',()=>{const inPoint=seconds(sourceIn.value),outPoint=clip.outPoint!==null&&clip.outPoint<=inPoint?null:clip.outPoint;dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{inPoint,outPoint}}})});
      sourceOut.addEventListener('change',()=>{const v=sourceOut.value.trim()===''?null:Number(sourceOut.value),outPoint=v===null?null:seconds(v);if(outPoint!==null&&outPoint<=clip.inPoint){setStatus('Audio out point must be after source in.');sourceOut.value=clip.outPoint??'';return}dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{outPoint}}})});
      gain.addEventListener('change',()=>dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{gain:Math.max(0,Math.min(2,Number(gain.value)||0))}}}));
-     row.append(name,startWrap,inWrap,outWrap,gainWrap,remove);$('audioTrack').append(row);
+     fadeIn.addEventListener('change',()=>dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{fadeIn:Math.max(0,Number(fadeIn.value)||0)}}}));
+     fadeOut.addEventListener('change',()=>dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{fadeOut:Math.max(0,Number(fadeOut.value)||0)}}}));
+     row.append(name,startWrap,inWrap,outWrap,gainWrap,fadeInWrap,fadeOutWrap,remove);$('audioTrack').append(row);
    });
 
    $('captionTrack').replaceChildren();
@@ -245,7 +251,7 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
    const clip={id:newTimelineId('video'),assetId:asset.id,name:asset.name,inPoint:0,outPoint:null,track:'A',timelineStart:0,x:72,y:8,width:24,opacity:1,endX:72,endY:8,endWidth:24,endOpacity:1,effect:'none',fadeIn:0,fadeOut:0};
    dispatchTimelineCommand({type:'clip.add',payload:{clip}});state.selectedClip=state.clips.find(item=>item.id===clip.id)||null;renderTimeline();setStatus('Clip added to timeline.');
  }
- function addAudioClip(assetId){const asset=state.assets.find(a=>a.id===assetId&&a.kind==='audio');if(!asset)return;dispatchTimelineCommand({type:'audio.add',payload:{clip:{id:newTimelineId('audio'),assetId:asset.id,name:asset.name,timelineStart:0,inPoint:0,outPoint:null,gain:1}}});setStatus('Audio clip added to Audio Track.')}
+ function addAudioClip(assetId){const asset=state.assets.find(a=>a.id===assetId&&a.kind==='audio');if(!asset)return;dispatchTimelineCommand({type:'audio.add',payload:{clip:{id:newTimelineId('audio'),assetId:asset.id,name:asset.name,timelineStart:0,inPoint:0,outPoint:null,gain:1,fadeIn:0,fadeOut:0}}});setStatus('Audio clip added to Audio Track.')}
  function moveClip(index,delta){const clip=state.clips[index];if(!clip)return;const lane=state.clips.filter(item=>item.track===clip.track),position=lane.findIndex(item=>item.id===clip.id),target=position+delta;if(target<0||target>=lane.length)return;dispatchTimelineCommand({type:'clip.reorder',payload:{id:clip.id,toIndex:target}})}
  function loadClip(index,seekIn){
    const clip=state.clips[index],asset=clip&&state.assets.find(a=>a.id===clip.assetId);
@@ -362,11 +368,13 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
      for(let i=0;i<state.audioClips.length;i++){
        const clip=state.audioClips[i],asset=state.assets.find(item=>item.id===clip.assetId&&item.kind==='audio');
        if(!asset||!asset.file)throw new Error('Missing audio source for "'+clip.name+'". Re-import the audio file.');
-       if(!Number.isFinite(clip.timelineStart)||clip.timelineStart<0||clip.inPoint<0||!Number.isFinite(clip.gain)||clip.gain<0||clip.gain>2)throw new Error('Invalid timeline start, source in or volume for audio "'+clip.name+'".');
+       if(!Number.isFinite(clip.timelineStart)||clip.timelineStart<0||clip.inPoint<0||!Number.isFinite(clip.gain)||clip.gain<0||clip.gain>2||!Number.isFinite(clip.fadeIn??0)||(clip.fadeIn??0)<0||!Number.isFinite(clip.fadeOut??0)||(clip.fadeOut??0)<0)throw new Error('Invalid timeline start, source in, volume or fade for audio "'+clip.name+'".');
        const bytes=await asset.file.arrayBuffer(),buffer=await audioContext.decodeAudioData(bytes);
        const end=clip.outPoint===null?buffer.duration:Math.min(Number(clip.outPoint),buffer.duration);
        if(clip.inPoint>=buffer.duration||end<=clip.inPoint)throw new Error('Invalid source trim for audio "'+clip.name+'".');
-       preparedAudio.push({clip,buffer,duration:end-clip.inPoint,end});
+       const duration=end-clip.inPoint,fadeIn=Number(clip.fadeIn??0),fadeOut=Number(clip.fadeOut??0);
+       if(fadeIn+fadeOut>duration+1e-9)throw new Error('Audio fades cannot overlap beyond the trimmed clip duration for "'+clip.name+'".');
+       preparedAudio.push({clip,buffer,duration,end,fadeIn,fadeOut});
      }
      const totalVideoDuration=preparedVideoA.reduce((sum,item)=>sum+item.duration,0);
      for(const item of loadedOverlays){if(!Number.isFinite(item.timelineStart)||item.timelineStart<0||item.timelineStart+item.duration>totalVideoDuration+.05)throw new Error('Video B overlay "'+item.clip.name+'" must fit within the Video A sequence. Adjust its timeline start or trim.');}
@@ -377,7 +385,7 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
      const stopped=new Promise((resolve,reject)=>{recorder.addEventListener('stop',resolve,{once:true});recorder.addEventListener('error',()=>reject(new Error('Browser recorder failed during export.')),{once:true})});
      await audioContext.resume();
      const audioStart=audioContext.currentTime+.2;
-     for(const item of preparedAudio){const source=audioContext.createBufferSource(),gain=audioContext.createGain();source.buffer=item.buffer;gain.gain.value=item.clip.gain;source.connect(gain);gain.connect(audioDestination);source.start(audioStart+item.clip.timelineStart,item.clip.inPoint,item.duration)}
+     for(const item of preparedAudio){const source=audioContext.createBufferSource(),gain=audioContext.createGain(),scheduledStart=audioStart+item.clip.timelineStart,scheduledEnd=scheduledStart+item.duration;source.buffer=item.buffer;source.connect(gain);gain.connect(audioDestination);gain.gain.setValueAtTime(item.fadeIn>0?0:item.clip.gain,scheduledStart);if(item.fadeIn>0)gain.gain.linearRampToValueAtTime(item.clip.gain,scheduledStart+item.fadeIn);if(item.fadeOut>0)gain.gain.linearRampToValueAtTime(0,scheduledEnd);source.start(scheduledStart,item.clip.inPoint,item.duration)}
      recorder.start(1000);
      for(let index=0;index<clips.length;index++){
        const clip=clips[index],loaded=preparedVideoA[index],media=loaded.media,start=loaded.start,end=loaded.end;
@@ -447,7 +455,7 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
    const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-subtitles.srt';a.click();URL.revokeObjectURL(url);setStatus('SRT exported.');
  });
  $('saveProject').addEventListener('click',()=>{
-   const project={format:'trtt-video-studio-project',version:3,language:$('language').value,font:$('font').value,clips:state.clips.map(({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes})=>({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes:Array.isArray(keyframes)?keyframes:undefined})),audioClips:state.audioClips.map(({id,assetId,name,timelineStart,inPoint,outPoint,gain})=>({id,assetId,name,timelineStart,inPoint,outPoint,gain})),captions:state.cues};
+   const project={format:'trtt-video-studio-project',version:3,language:$('language').value,font:$('font').value,clips:state.clips.map(({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes})=>({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes:Array.isArray(keyframes)?keyframes:undefined})),audioClips:state.audioClips.map(({id,assetId,name,timelineStart,inPoint,outPoint,gain,fadeIn,fadeOut})=>({id,assetId,name,timelineStart,inPoint,outPoint,gain,fadeIn:fadeIn??0,fadeOut:fadeOut??0})),captions:state.cues};
    const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-project.json';a.click();URL.revokeObjectURL(url);setStatus('Project edit data saved as JSON; source media is not included.');
  });
  $('loadProject').addEventListener('click',()=>$('projectFile').click());
@@ -460,7 +468,7 @@ import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mj
      if(data.clips.length>500||data.captions.length>5000)throw new Error('Project exceeds supported item limits.');
      state.selectedClip=null;
      const loadedClips=data.clips.map((c,index)=>({id:String(c.id||newTimelineId('video-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool'].includes(c.effect)?c.effect:'none',fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?c.keyframes.slice(0,100).map(k=>({at:Math.max(0,Math.min(1,Number(k.at)||0)),x:Math.max(0,Math.min(100,Number(k.x??72))),y:Math.max(0,Math.min(100,Number(k.y??8))),width:Math.max(5,Math.min(100,Number(k.width??24))),opacity:Math.max(0,Math.min(1,Number(k.opacity??1))),easing:['linear','ease-in','ease-out','ease-in-out'].includes(k.easing)?k.easing:'linear'})):undefined}));
-     const loadedAudioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map((c,index)=>({id:String(c.id||newTimelineId('audio-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0))}));
+     const loadedAudioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map((c,index)=>({id:String(c.id||newTimelineId('audio-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0)),fadeIn:Math.max(0,Number(c.fadeIn)||0),fadeOut:Math.max(0,Number(c.fadeOut)||0)}));
      const loadedCues=data.captions.map((c,index)=>({id:String(c.id||newTimelineId('caption-'+(index+1))),start:String(c.start||''),end:String(c.end||''),text:String(c.text||'').slice(0,10000)}));
      dispatchTimelineCommand({type:'timeline.replace',payload:{document:{clips:loadedClips,audioClips:loadedAudioClips,cues:loadedCues}}});
      $('language').value=['bn','en','mixed'].includes(data.language)?data.language:'bn';
