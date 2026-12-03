@@ -470,3 +470,10 @@ Migration 005 adds a tenant quota balance and idempotent per-upload reservation 
 Quota rows are intentionally not auto-created with an assumed free allowance. A trusted operator must provision a tenant limit before media ingestion can reserve bytes. The media-ingest service releases committed bytes only after provider object deletion; the lifecycle reconciler retries pending deletes and quota release.
 
 **Evidence boundary:** tests use a scripted fake PostgreSQL pool and verify SQL parameterization, lock ordering, idempotency and rollback behavior. The migration and concurrent quota contention have not been tested against a live PostgreSQL server. No quota limits are provisioned in production, and no billing entitlement is connected to quota configuration.
+
+
+### S3-compatible private object storage adapter
+
+A provider adapter now wraps an injected AWS SDK v3-compatible client, command constructors and presigner. It implements private multipart creation, signed part URLs, multipart completion/abort, object deletion and short-lived private download URLs. The adapter validates object keys and HTTPS signatures, and computes SHA-256 by streaming the completed object back through the server; provider metadata supplied by the uploader is not treated as proof of content integrity.
+
+The SDK and credentials remain external dependencies supplied by a deployment. This repository does not include credentials, a bucket name, a cloud account or an activated provider. The streaming checksum verification adds a full server-side read of the uploaded object and therefore has bandwidth, latency and cost implications; production may replace it only with an independently verified provider checksum contract and matching integration tests.
