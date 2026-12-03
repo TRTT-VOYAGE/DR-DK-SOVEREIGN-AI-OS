@@ -58,3 +58,11 @@ Append new records at the end. Never delete or rewrite historical entries. Recor
 - **Tests:** Five Node.js tests authored for normalization, wrapped exports, counts, filters, and unsafe-link rejection. GitHub CI execution pending PR creation.
 - **Known limitations:** Offline export only; no live API access, no mutations, no authentication, no server deployment.
 - **Verification status:** Branch write/read-back and CI pending.
+
+
+### 2026-12-03 — TRTT Issue Radar local test addendum
+
+- **Test command:** `node --test tests/test_issue_radar.mjs`.
+- **Result:** PASS — 5 tests, 5 passed, 0 failed, 0 skipped.
+- **Coverage:** export normalization, wrapped exports/malformed rows, issue/PR/closed counts, filters, and rejection of non-HTTPS links.
+- **Execution environment:** local Node.js test run. GitHub Actions CI and PR checks remain pending.
