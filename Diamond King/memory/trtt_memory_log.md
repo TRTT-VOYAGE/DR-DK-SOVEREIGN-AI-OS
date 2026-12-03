@@ -14,3 +14,10 @@
 - First Product Factory run `47111578523` failed two new assertions only: a stale expected duration value (120 vs the intentionally lowered 30-second memory cap) and a harness-copy regex that did not match the actual “H.264 video + AAC audio” wording.
 - The four frame-schedule tests passed, and the existing 27 prototype assertions passed in that run. The two test expectations were corrected; no production MP4 behavior was changed by this repair.
 - A fresh CI run on the corrected head is required. Actual browser encoding and media QA remain NOT TESTED.
+
+
+## Follow-up — first MP4 engine CI failure and assertion correction
+- Product Factory run `47111578523` failed in the first test-bench increment: one assertion still expected a 120-second limit after the engine was deliberately capped at 30 seconds; another regex expected different wording than the harness actually displayed.
+- The four frame-schedule tests passed, and the 27 existing prototype assertions passed in that run. Both test expectations were corrected; the engine runtime code was not changed by this assertion repair.
+- A fresh Product Factory run for the corrected test head has not yet been returned by the workflow API; CI for the final head is **NOT VERIFIED**. Do not treat the first failed run as a pass.
+- Actual browser MP4 generation, container/track inspection, playback, audio and mobile QA remain **NOT TESTED**.
