@@ -47,3 +47,14 @@ The workflow at .github/workflows/daily-saas.yml schedules a dated GitHub issue 
 ## Append-only update rule
 
 Add new decisions and product entries below. Do not erase prior roadmap history. Correct mistakes with a dated clarification.
+
+
+## 2026-12-03 — TRTT Issue Radar MVP selected
+
+- **Problem:** Owners managing multiple GitHub repositories need a quick, low-friction view of exported issue and pull-request queues without granting a tool account access or exposing API credentials.
+- **Target user:** TRTT repository owner and maintainers reviewing GitHub JSON exports.
+- **MVP:** Local JSON import, issue/PR classification, open/closed summary, search, type/state filters, and safe HTTPS-only issue links.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, `products/trtt-issue-radar/`.
+- **Privacy:** File processing stays in the browser; no network calls, tokens, cookies, or tracking.
+- **Limitations:** Static/offline export viewer only; it does not fetch live GitHub data or change issue/PR state.
+- **Status:** Implemented on feature branch; CI and owner review pending.
