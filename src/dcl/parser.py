@@ -144,9 +144,12 @@ class _Parser:
             expected_kind = allowed.get(key)
             if expected_kind is None:
                 raise ValueError
-            value = self.expect(kind=expected_kind).value
-            if key == "require-approval" and value not in {"true", "false"}:
-                raise ValueError
+            if expected_kind == "boolean":
+                value = self.expect(kind="keyword").value
+                if value not in {"true", "false"}:
+                    raise ValueError
+            else:
+                value = self.expect(kind=expected_kind).value
             self.line_end()
             entries.append((key, value))
 
