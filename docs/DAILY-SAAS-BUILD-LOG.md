@@ -46,3 +46,15 @@ Append new records at the end. Never delete or rewrite historical entries. Recor
 - **Organization code search:** Zero indexed matches for both distinctive phrases after cleanup. This is not a scan of all non-default branches, forks, archives, or external services.
 - **Attribution:** GitHub API confirms merged state; it does not identify this assistant as the actor who merged the PRs.
 - **Live publish / backup:** Blogger, public-site publish, GitLab, and Telegram stages were not run.
+
+
+## 2026-12-03 — TRTT Issue Radar MVP
+
+- **Problem / target user:** Offline, privacy-preserving triage of exported GitHub issues and pull requests for repository owners and maintainers.
+- **MVP scope:** Import JSON locally; classify issues and PRs; summarize open issues, open PRs and closed records; search titles/numbers/labels; filter by type and state.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Branch:** `feature/fix-issues-77-91-210-20261203`.
+- **Changed files:** `products/trtt-issue-radar/{index.html,styles.css,app.mjs,issue-radar.mjs,README.md}`; `tests/test_issue_radar.mjs`; Product Factory CI; roadmap; this log; memory files.
+- **Tests:** Five Node.js tests authored for normalization, wrapped exports, counts, filters, and unsafe-link rejection. GitHub CI execution pending PR creation.
+- **Known limitations:** Offline export only; no live API access, no mutations, no authentication, no server deployment.
+- **Verification status:** Branch write/read-back and CI pending.
