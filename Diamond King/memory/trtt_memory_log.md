@@ -3737,3 +3737,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Fix commits: 3e5ce9a8898171bf254d0fd788b192eded639cb7; fc180f4862fab59b76d3d892ec3d55f7a2b46dda; b26845a4e724e630c2ec93f994c70ae59f01ca46.
 - Post-fix Product Factory CI, final branch-head read-back and real-browser/real-media export QA are pending. Do not mark the fix PASS until a fresh CI run confirms it.
 - PR #253 remains OPEN and unmerged. No deployment, paid provider, external encoder or secret provisioning performed; owner retains merge authority.
+
+
+## 2026-12-03 — Follow-up correction: second literal newline in MP4 path
+
+- The first syntax repair corrected the separator between the WebM and MP4 event listeners, but the next Product Factory run 47105093986 still failed the inline-script parser. A direct `new Function` syntax check against the fetched branch file found a second literal backslash-n immediately before the WebM `mimeType` selection statement.
+- Replaced that second malformed separator with a real newline. A fresh read-back of the complete inline script then passed `new Function(script)` syntax parsing. The remaining `\uFEFF` and `\r\n` sequences are intentional SRT string escapes, not syntax defects.
+- Follow-up code commit: `e7b8826b03efe4e864a74e28b169903694cd8dc2`. Fresh Product Factory CI for the post-follow-up head is pending.
+- This supersedes the earlier implication that the first separator was the only malformed literal newline. Do not mark the overall CI repair PASS until the new Product Factory workflow completes successfully.
+- PR #253 remains OPEN and unmerged; owner approval required. Real browser/media/MP4 output remains NOT TESTED.
