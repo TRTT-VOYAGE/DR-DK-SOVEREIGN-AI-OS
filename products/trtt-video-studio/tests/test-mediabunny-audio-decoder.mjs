@@ -205,6 +205,25 @@ test('decoder validates local file, audio context and bounded resource limits', 
   }), /memory budget/i);
 });
 
+test('decoder enforces the combined peak budget for output and decoded source buffers', async () => {
+  await withOfflineContext(async () => {
+    const { api } = createLibrary({
+      firstTimestamp: 0.5,
+      duration: 64.5,
+      chunks: [{ timestamp: 0.5, buffer: new FakeAudioBuffer(1, 128, 4) }]
+    });
+    await assert.rejects(decodeLocalAssetAudio({
+      file,
+      mediaDurationSeconds: 64,
+      mediaStartTimestamp: 0.5,
+      audioContext: new FakeAudioContext(4),
+      library: api,
+      outputChannels: 1,
+      maxDecodedBytes: 1024
+    }), /combined decoded audio buffers exceed/i);
+  });
+});
+
 test('decoder honors cancellation before allocating the input', async () => {
   const { api, state } = createLibrary();
   const controller = new AbortController();
