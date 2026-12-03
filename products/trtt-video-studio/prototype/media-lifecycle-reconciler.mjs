@@ -65,8 +65,8 @@ export function createMediaLifecycleReconciler({
       }
       try {
         await storage.abortMultipartUpload({ key: row.objectKey, uploadId: row.providerUploadId });
-        await repository.markUploadState({ tenantId: tenant, id: row.id, status: "expired" });
         await quota.release({ tenantId: tenant, reservationId: row.id, bytes: row.expectedBytes });
+        await repository.markUploadState({ tenantId: tenant, id: row.id, status: "expired" });
         results.push(Object.freeze({ id: row.id, status: "expired" }));
       } catch (error) {
         results.push(Object.freeze({ id: row.id, status: "retry", code: safeCode(error) }));
