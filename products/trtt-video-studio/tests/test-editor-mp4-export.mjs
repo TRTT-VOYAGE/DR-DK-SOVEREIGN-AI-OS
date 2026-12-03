@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { makeMp4Fixture } from './mp4-test-fixture.mjs';
 import { exportEditorTimelineToMp4 } from '../prototype/editor-mp4-export.mjs';
 
 class FakeAudioBuffer {
@@ -97,10 +98,9 @@ function createLibrary() {
     addAudioTrack() {}
     async start() {}
     async finalize() {
-      this.target.buffer = Uint8Array.from([
-        0,0,0,24,102,116,121,112,105,115,111,109,0,0,0,0,
-        105,115,111,109,0,0,0,0
-      ]).buffer;
+      this.target.buffer = makeMp4Fixture({
+        durationSeconds: 2, frameRate: 30, width: 1280, height: 720
+      }).buffer;
     }
     async getMimeType() { return state.outputMime; }
     async cancel() {}
