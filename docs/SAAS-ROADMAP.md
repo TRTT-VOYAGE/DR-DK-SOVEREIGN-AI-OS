@@ -47,3 +47,13 @@ The workflow at .github/workflows/daily-saas.yml schedules a dated GitHub issue 
 ## Append-only update rule
 
 Add new decisions and product entries below. Do not erase prior roadmap history. Correct mistakes with a dated clarification.
+
+
+## 2026-12-03 — Daily build selection clarification (#91)
+
+- **Selected work:** TRTT World Racing — Personal Race Records & Recent History.
+- **Problem / target user:** Local drivers can see aggregate race totals but cannot review recent sessions or compare their fastest and cleanest runs.
+- **MVP:** Add a responsive driver-profile summary and five-result local history using the existing browser save; no new account fields, tracking, backend, or external service.
+- **Workspace:** `products/trtt-world-racing/` in this OS repository; this is a product-workspace increment, not a production release or a change to the separate Racing repository.
+- **Status:** Implemented on `feature/resolve-open-issues-20261203`; automated CI and owner review pending.
+- **Limitations:** History is local to the current browser/device and is not included in cloud backup/restore. Production deployment and physical-device QA are not performed.
