@@ -187,3 +187,14 @@ Video B motion keyframes now expose a per-keyframe segment easing selector: line
 - This browser-native path is an incremental compatibility gate, not the universal MP4 requirement for the product.
 - MVP acceptance still requires actual MP4 files validated for container/codec, audio, playback, duration, sync and representative mobile/browser compatibility. This acceptance remains **NOT MET / NOT TESTED** until real media QA is recorded.
 - Cross-browser production MP4 export remains assigned to a validated WebCodecs + MP4 muxer or isolated FFmpeg worker.
+
+
+## 2026-12-03 — Video Studio MP4 handler syntax regression repair
+
+- Latest PR Product Factory CI run 47103856247 failed only in Video Studio subtest 13: inline JavaScript syntax parsing; the other 22 Video Studio subtests passed (22 PASS, 1 FAIL). The full Python suite passed 103 tests with 1 skipped, governance schema validation passed, and Issue Radar tests passed 5/5.
+- Root cause confirmed from workflow logs and branch read-back: a literal backslash-n sequence had been inserted between the WebM and MP4 click-handler registrations, producing JavaScript SyntaxError "Invalid or unexpected token". This was a source syntax defect, not an MP4 codec/runtime result.
+- Fixed the handler separator to a real newline, aligned the prototype header and README wording with the constrained native MP4 capability gate, and updated the regression assertion to state that universal MP4 export is not provided.
+- Changed files: products/trtt-video-studio/prototype/index.html; products/trtt-video-studio/tests/test-prototype.mjs; products/trtt-video-studio/README.md.
+- Fix commits: 3e5ce9a8898171bf254d0fd788b192eded639cb7; fc180f4862fab59b76d3d892ec3d55f7a2b46dda; b26845a4e724e630c2ec93f994c70ae59f01ca46.
+- Post-fix Product Factory CI, final branch-head read-back and real-browser/real-media export QA are pending. Do not mark the fix PASS until a fresh CI run confirms it.
+- PR #253 remains OPEN and unmerged. No deployment, paid provider, external encoder or secret provisioning performed; owner retains merge authority.
