@@ -33,7 +33,7 @@
 
 ## Run the prototype
 
-Open `prototype/index.html` in a modern browser. It runs locally and does not upload media. Import multiple local media files, add video clips to the timeline, set source in/out points, reorder clips, assign Video A/B tracks, preview the ordered Video A sequence, edit Bangla/English caption cues, export SRT, and save/load version-1 project JSON. Project JSON stores edit decisions and source filenames only; re-import media after loading. Video B is a placement lane only and is not composited in preview. The prototype can now render a **silent local WebM** from ordered Video A clips with timed captions using Canvas capture and the browser MediaRecorder API. Rendering runs in real time and depends on browser codec support. It does **not** create MP4, mix audio, transcribe speech, call an AI model, save media to cloud or create accounts.
+Open `prototype/index.html` in a modern browser. It runs locally and does not upload media. Import multiple local media files, add video clips to the timeline, set source in/out points, reorder clips, assign Video A/B tracks, preview the ordered Video A sequence, edit Bangla/English caption cues, export SRT, and save/load version-2 project JSON (version-1 projects remain loadable). Project JSON stores edit decisions and source filenames only; re-import media after loading. Video B clips are composited as a sequential picture-in-picture overlay over Video A in the local WebM renderer. The Audio Track supports imported audio clips with timeline start, source in/out and gain controls; the renderer mixes those clips with Video A source audio using Web Audio. Export remains local, real-time WebM and depends on browser codec support. It does **not** create MP4, provide frame-accurate editing, mix Video B audio, transcribe speech, call an AI model, save media to cloud or create accounts.
 
 ## Promotion gate
 
@@ -46,4 +46,4 @@ A separate `TRTT-VOYAGE/TRTT-VIDEO-STUDIO` repository may be created after:
 
 ## Current status
 
-Foundation specification and local timeline + silent WebM rendering prototype are under development. Manual browser/device codec QA remains pending. Market research, customer validation, full timeline editing, cloud rendering, AI generation, billing, security audit and deployment are not yet complete.
+Foundation specification and local timeline + WebM picture-in-picture and audio-mixing prototype are under development. Manual browser/device codec QA remains pending. Market research, customer validation, full timeline editing, cloud rendering, AI generation, billing, security audit and deployment are not yet complete.
