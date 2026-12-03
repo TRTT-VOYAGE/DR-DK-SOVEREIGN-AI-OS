@@ -63,15 +63,23 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  <div class="track"><h3>VIDEO TRACK B <span class="pill">picture-in-picture overlay · sequential lane</span></h3><div id="videoBTrack"></div><p class="muted">Video B overlays have independent timeline starts, size, position, opacity and animated start/end keyframes. Video A supports per-clip fade transitions and visual effect presets.</p></div>
  <div class="track"><h3>AUDIO TRACK <span class="pill">mixed with Video A source audio</span></h3><div id="audioTrack"></div></div>
  <div class="track"><h3>CAPTION TRACK <span class="pill">time-aligned text</span></h3><div id="captionTrack"></div></div>
- <div class="row"><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportMp4">Render &amp; export MP4</button><button id="cancelMp4" disabled>Cancel MP4</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+ <div class="row"><button id="undoTimeline" disabled>Undo</button><button id="redoTimeline" disabled>Redo</button><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportMp4">Render &amp; export MP4</button><button id="cancelMp4" disabled>Cancel MP4</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
  <p class="muted">WebM uses the browser real-time recorder. MP4 uses local Mediabunny frame decoding, timeline composition, offline audio mixing and H.264/AAC encoding; it requires compatible WebCodecs and is capped at 30 seconds in this prototype. Unsupported configurations fail closed; MP4 never falls back to WebM.</p>
 </section>
 </main>
-<script>
+<script type="module">
+import { createTimelineHistory, applyTimelineCommand } from './timeline-state.mjs';
 (() => {
  const $ = id => document.getElementById(id);
  const state = {assets:[],clips:[],audioClips:[],cues:[],activeClip:0,selectedClip:null,objectUrl:null,playing:false,sequence:false};
- let video=null, runToken=0, mp4ExportController=null;
+ const timelineHistory=createTimelineHistory({clips:[],audioClips:[],cues:[]});
+ let video=null, runToken=0, mp4ExportController=null, timelineIdCounter=0;
+ const newTimelineId=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+(++timelineIdCounter).toString(36));
+ function syncTimeline(snapshot){const selectedId=state.selectedClip?.id;state.clips=snapshot.clips;state.audioClips=snapshot.audioClips;state.cues=snapshot.cues;state.selectedClip=selectedId?state.clips.find(item=>item.id===selectedId)||null:null;updateTimelineHistoryControls();}
+ function updateTimelineHistoryControls(){const undo=$('undoTimeline'),redo=$('redoTimeline');if(undo)undo.disabled=!timelineHistory.canUndo;if(redo)redo.disabled=!timelineHistory.canRedo;}
+ function dispatchTimelineCommand(command){const snapshot=applyTimelineCommand(timelineHistory,command);syncTimeline(snapshot);renderTimeline();return snapshot;}
+ function undoTimeline(){const snapshot=timelineHistory.undo();if(snapshot){syncTimeline(snapshot);renderTimeline();setStatus('Timeline edit undone.');}}
+ function redoTimeline(){const snapshot=timelineHistory.redo();if(snapshot){syncTimeline(snapshot);renderTimeline();setStatus('Timeline edit restored.');}}
  const timeToMs = value => {
    const parts=String(value).trim().replace(',', '.').split(':');
    if(parts.length!==3||parts.some(p=>!/^\d+(\.\d+)?$/.test(p)))return null;
@@ -107,12 +115,12 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      fields.forEach(([label,key,min,max,step])=>{
        const wrap=document.createElement('div'),caption=document.createElement('label'),input=document.createElement('input');
        caption.textContent=label;input.type='number';input.min=String(min);input.max=String(max);input.step=String(step);input.value=key==='at'?Math.round(frame.at*100):frame[key];input.setAttribute('aria-label','Keyframe '+(index+1)+' '+label);
-       input.addEventListener('change',()=>{const value=Math.max(min,Math.min(max,Number(input.value)||0));if(key==='at')frame.at=value/100;else frame[key]=value;clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container)});
+       input.addEventListener('change',()=>{const value=Math.max(min,Math.min(max,Number(input.value)||0));const next=frames.map(item=>({...item}));if(key==='at')next[index].at=value/100;else next[index][key]=value;next.sort((a,b)=>a.at-b.at);dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}});});
        wrap.append(caption,input);row.append(wrap);
      });
-     const easingWrap=document.createElement('div'),easingLabel=document.createElement('label'),easing=document.createElement('select');easingLabel.textContent='Segment easing';easing.setAttribute('aria-label','Keyframe '+(index+1)+' segment easing');[['linear','Linear'],['ease-in','Ease in'],['ease-out','Ease out'],['ease-in-out','Ease in-out']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;easing.append(option)});easing.value=frame.easing||'linear';easing.addEventListener('change',()=>{frame.easing=easing.value;clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at)});easingWrap.append(easingLabel,easing);row.append(easingWrap);
+     const easingWrap=document.createElement('div'),easingLabel=document.createElement('label'),easing=document.createElement('select');easingLabel.textContent='Segment easing';easing.setAttribute('aria-label','Keyframe '+(index+1)+' segment easing');[['linear','Linear'],['ease-in','Ease in'],['ease-out','Ease out'],['ease-in-out','Ease in-out']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;easing.append(option)});easing.value=frame.easing||'linear';easing.addEventListener('change',()=>{const next=frames.map(item=>({...item}));next[index].easing=easing.value;dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}})});easingWrap.append(easingLabel,easing);row.append(easingWrap);
      const remove=document.createElement('button');remove.textContent='Remove';remove.disabled=frames.length<=2;remove.setAttribute('aria-label','Remove keyframe '+(index+1));
-     remove.addEventListener('click',()=>{frames.splice(index,1);clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container)});
+     remove.addEventListener('click',()=>{const next=frames.filter((_,frameIndex)=>frameIndex!==index);dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}})});
      row.append(remove);container.append(row);
    });
    const add=document.createElement('button');add.textContent='+ Add keyframe';add.addEventListener('click',()=>{
@@ -120,7 +128,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      for(let i=1;i<frames.length;i++){const gap=frames[i].at-frames[i-1].at;if(gap>largestGap){largestGap=gap;at=(frames[i].at+frames[i-1].at)/2;}}
      if(largestGap<.02){setStatus('Keyframes are already densely spaced; move or remove one before adding another.');return;}
      const transform=overlayTransformAt({...clip,keyframes:frames},at);
-     frames.push({at,...transform,easing:'linear'});clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container);
+     const next=[...frames.map(frame=>({...frame})),{at,...transform,easing:'linear'}].sort((a,b)=>a.at-b.at);dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{keyframes:next}}});
    });container.append(add);
  }
  function setStatus(message){$('status').textContent=message}
@@ -154,7 +162,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      input.addEventListener('change',()=>{
        const value=Number(input.value);
        if(!Number.isFinite(value)){input.value=String(clip[key]??0);return}
-       clip[key]=Math.max(min,Math.min(max,value));input.value=String(clip[key]);
+       const nextValue=Math.max(min,Math.min(max,value));input.value=String(nextValue);dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{[key]:nextValue}}});
      });
      wrap.append(caption,input);grid.append(wrap);
    });
@@ -163,7 +171,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      const wrap=document.createElement('div'),caption=document.createElement('label'),select=document.createElement('select');
      caption.textContent='Visual effect';
      [['none','None'],['mono','Monochrome'],['warm','Warm'],['cool','Cool']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});
-     select.value=clip.effect||'none';select.addEventListener('change',()=>clip.effect=select.value);wrap.append(caption,select);container.append(wrap);
+     select.value=clip.effect||'none';select.addEventListener('change',()=>dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{effect:select.value}}}));wrap.append(caption,select);container.append(wrap);
    }else{
      const keyframes=document.createElement('div');keyframes.style.marginTop='10px';renderOverlayKeyframes(clip,keyframes);container.append(keyframes);
    }
@@ -189,11 +197,10 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
        const preview=document.createElement('button');preview.textContent='Preview';preview.addEventListener('click',()=>loadClip(index,true));
        const up=document.createElement('button');up.textContent='↑';up.disabled=trackIndex===0;up.setAttribute('aria-label','Move clip up');up.addEventListener('click',()=>moveClip(index,-1));
        const down=document.createElement('button');down.textContent='↓';down.disabled=trackIndex===trackClips.length-1;down.setAttribute('aria-label','Move clip down');down.addEventListener('click',()=>moveClip(index,1));
-       const remove=document.createElement('button');remove.textContent='×';remove.setAttribute('aria-label','Remove clip');remove.addEventListener('click',()=>{state.clips.splice(index,1);renderTimeline();setStatus('Clip removed.')});
-       start.addEventListener('change',()=>{clip.inPoint=seconds(start.value);if(clip.outPoint!==null&&clip.outPoint<=clip.inPoint)clip.outPoint=null});
-       end.addEventListener('change',()=>{const v=end.value.trim()===''?null:Number(end.value);clip.outPoint=v===null?null:seconds(v);if(clip.outPoint!==null&&clip.outPoint<=clip.inPoint){clip.outPoint=null;setStatus('Out point must be after in point.')}});
-       track.addEventListener('change',()=>{clip.track=track.value;renderTimeline()});
-       remove.addEventListener('click',()=>{if(state.selectedClip===clip)state.selectedClip=null});
+       const remove=document.createElement('button');remove.textContent='×';remove.setAttribute('aria-label','Remove clip');remove.addEventListener('click',()=>{dispatchTimelineCommand({type:'clip.remove',payload:{id:clip.id}});setStatus('Clip removed.')});
+       start.addEventListener('change',()=>{const inPoint=seconds(start.value),outPoint=clip.outPoint!==null&&clip.outPoint<=inPoint?null:clip.outPoint;dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{inPoint,outPoint}}})});
+       end.addEventListener('change',()=>{const v=end.value.trim()===''?null:Number(end.value),outPoint=v===null?null:seconds(v);if(outPoint!==null&&outPoint<=clip.inPoint){setStatus('Out point must be after in point.');end.value=clip.outPoint??'';return}dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{outPoint}}})});
+       track.addEventListener('change',()=>dispatchTimelineCommand({type:'clip.update',payload:{id:clip.id,patch:{track:track.value}}}));
        actions.append(selectClip,preview,up,down,remove);row.append(name,startWrap,endWrap,trackWrap,actions);container.append(row);
      });
    }
@@ -211,11 +218,11 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      const sourceOut=document.createElement('input');sourceOut.type='number';sourceOut.min='0';sourceOut.step='.1';sourceOut.value=clip.outPoint??'';sourceOut.placeholder='End of file';sourceOut.setAttribute('aria-label','Audio '+(index+1)+' source out');outWrap.append(sourceOut);
      const gainWrap=document.createElement('div');gainWrap.innerHTML='<label>Volume (0–2)</label>';
      const gain=document.createElement('input');gain.type='number';gain.min='0';gain.max='2';gain.step='.05';gain.value=clip.gain;gain.setAttribute('aria-label','Audio '+(index+1)+' volume');gainWrap.append(gain);
-     const remove=document.createElement('button');remove.textContent='Remove';remove.addEventListener('click',()=>{state.audioClips.splice(index,1);renderTimeline()});
-     start.addEventListener('change',()=>clip.timelineStart=seconds(start.value));
-     sourceIn.addEventListener('change',()=>clip.inPoint=seconds(sourceIn.value));
-     sourceOut.addEventListener('change',()=>{const v=sourceOut.value.trim()===''?null:Number(sourceOut.value);clip.outPoint=v===null?null:seconds(v)});
-     gain.addEventListener('change',()=>clip.gain=Math.max(0,Math.min(2,Number(gain.value)||0)));
+     const remove=document.createElement('button');remove.textContent='Remove';remove.addEventListener('click',()=>dispatchTimelineCommand({type:'audio.remove',payload:{id:clip.id}}));
+     start.addEventListener('change',()=>dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{timelineStart:seconds(start.value)}}}));
+     sourceIn.addEventListener('change',()=>{const inPoint=seconds(sourceIn.value),outPoint=clip.outPoint!==null&&clip.outPoint<=inPoint?null:clip.outPoint;dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{inPoint,outPoint}}})});
+     sourceOut.addEventListener('change',()=>{const v=sourceOut.value.trim()===''?null:Number(sourceOut.value),outPoint=v===null?null:seconds(v);if(outPoint!==null&&outPoint<=clip.inPoint){setStatus('Audio out point must be after source in.');sourceOut.value=clip.outPoint??'';return}dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{outPoint}}})});
+     gain.addEventListener('change',()=>dispatchTimelineCommand({type:'audio.update',payload:{id:clip.id,patch:{gain:Math.max(0,Math.min(2,Number(gain.value)||0))}}}));
      row.append(name,startWrap,inWrap,outWrap,gainWrap,remove);$('audioTrack').append(row);
    });
 
@@ -228,18 +235,18 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      const b=document.createElement('div');b.innerHTML='<label>End (hh:mm:ss)</label>';
      const end=document.createElement('input');end.value=cue.end;end.setAttribute('aria-label','Caption '+(index+1)+' end');b.append(end);
      const cap=document.createElement('div');cap.innerHTML='<label>Caption text</label>';const text=document.createElement('textarea');text.rows=2;text.value=cue.text;text.setAttribute('aria-label','Caption '+(index+1)+' text');cap.append(text);
-     const del=document.createElement('button');del.textContent='Remove';del.addEventListener('click',()=>{state.cues.splice(index,1);renderTimeline()});
-     start.addEventListener('change',()=>cue.start=start.value);end.addEventListener('change',()=>cue.end=end.value);text.addEventListener('input',()=>cue.text=text.value);
+     const del=document.createElement('button');del.textContent='Remove';del.addEventListener('click',()=>dispatchTimelineCommand({type:'caption.remove',payload:{id:cue.id}}));
+     start.addEventListener('change',()=>dispatchTimelineCommand({type:'caption.update',payload:{id:cue.id,patch:{start:start.value}}}));end.addEventListener('change',()=>dispatchTimelineCommand({type:'caption.update',payload:{id:cue.id,patch:{end:end.value}}}));text.addEventListener('change',()=>dispatchTimelineCommand({type:'caption.update',payload:{id:cue.id,patch:{text:text.value}}}));
      row.append(a,b,cap,del);$('captionTrack').append(row);
    });
  }
  function addClip(assetId){
    const asset=state.assets.find(a=>a.id===assetId);if(!asset)return;
-   const clip={assetId:asset.id,name:asset.name,inPoint:0,outPoint:null,track:'A',timelineStart:0,x:72,y:8,width:24,opacity:1,endX:72,endY:8,endWidth:24,endOpacity:1,effect:'none',fadeIn:0,fadeOut:0};state.clips.push(clip);state.selectedClip=clip;
-   renderTimeline();setStatus('Clip added to timeline.');
+   const clip={id:newTimelineId('video'),assetId:asset.id,name:asset.name,inPoint:0,outPoint:null,track:'A',timelineStart:0,x:72,y:8,width:24,opacity:1,endX:72,endY:8,endWidth:24,endOpacity:1,effect:'none',fadeIn:0,fadeOut:0};
+   dispatchTimelineCommand({type:'clip.add',payload:{clip}});state.selectedClip=state.clips.find(item=>item.id===clip.id)||null;renderTimeline();setStatus('Clip added to timeline.');
  }
- function addAudioClip(assetId){const asset=state.assets.find(a=>a.id===assetId&&a.kind==='audio');if(!asset)return;state.audioClips.push({assetId:asset.id,name:asset.name,timelineStart:0,inPoint:0,outPoint:null,gain:1});renderTimeline();setStatus('Audio clip added to Audio Track.')}
- function moveClip(index,delta){const clip=state.clips[index];if(!clip)return;const lane=state.clips.map((item,i)=>({item,i})).filter(entry=>entry.item.track===clip.track);const position=lane.findIndex(entry=>entry.i===index),target=lane[position+delta];if(!target)return;[state.clips[index],state.clips[target.i]]=[state.clips[target.i],state.clips[index]];renderTimeline()}
+ function addAudioClip(assetId){const asset=state.assets.find(a=>a.id===assetId&&a.kind==='audio');if(!asset)return;dispatchTimelineCommand({type:'audio.add',payload:{clip:{id:newTimelineId('audio'),assetId:asset.id,name:asset.name,timelineStart:0,inPoint:0,outPoint:null,gain:1}}});setStatus('Audio clip added to Audio Track.')}
+ function moveClip(index,delta){const clip=state.clips[index];if(!clip)return;const lane=state.clips.filter(item=>item.track===clip.track),position=lane.findIndex(item=>item.id===clip.id),target=position+delta;if(target<0||target>=lane.length)return;dispatchTimelineCommand({type:'clip.reorder',payload:{id:clip.id,toIndex:target}})}
  function loadClip(index,seekIn){
    const clip=state.clips[index],asset=clip&&state.assets.find(a=>a.id===clip.assetId);
    if(!clip||!asset){setStatus('Source media is not available. Re-import it to continue.');return false}
@@ -404,6 +411,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    }catch(error){if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch{}}setStatus('Render stopped: '+error.message)}
    finally{for(const item of loadedOverlays){item.media.pause();item.media.removeAttribute('src');item.media.load()}for(const item of preparedVideoA){item.media.pause();item.media.removeAttribute('src');item.media.load()}canvasStream.getTracks().forEach(track=>track.stop());if(audioDestination)audioDestination.stream.getTracks().forEach(track=>track.stop());if(audioContext)await audioContext.close();button.disabled=false}
  }
+ $('undoTimeline').addEventListener('click',undoTimeline);$('redoTimeline').addEventListener('click',redoTimeline);
  $('exportWebm').addEventListener('click',()=>exportRecording('webm'));
  $('exportMp4').addEventListener('click',()=>exportRecording('mp4'));
  $('cancelMp4').addEventListener('click',()=>{if(mp4ExportController){mp4ExportController.abort();setStatus('Cancelling MP4 export…')}});
@@ -419,8 +427,8 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  $('playSequence').addEventListener('click',playSequence);
  $('pausePreview').addEventListener('click',()=>{if(video)video.pause();state.playing=false;state.sequence=false;$('playState').textContent='Paused'});
  $('stopPreview').addEventListener('click',()=>{state.sequence=false;state.playing=false;runToken++;if(video){video.pause();video.currentTime=0}$('playState').textContent='Stopped'});
- $('addCaption').addEventListener('click',()=>{state.cues.push({start:'00:00:00.000',end:'00:00:02.000',text:''});renderTimeline()});
- $('clearTimeline').addEventListener('click',()=>{state.clips=[];state.audioClips=[];state.cues=[];renderTimeline();setStatus('Timeline cleared.')});
+ $('addCaption').addEventListener('click',()=>dispatchTimelineCommand({type:'caption.add',payload:{cue:{id:newTimelineId('caption'),start:'00:00:00.000',end:'00:00:02.000',text:''}}}));
+ $('clearTimeline').addEventListener('click',()=>{dispatchTimelineCommand({type:'timeline.clear'});state.selectedClip=null;renderTimeline();setStatus('Timeline cleared.')});
  $('exportSrt').addEventListener('click',()=>{
    if(!state.cues.length){setStatus('Add at least one caption first.');return}
    const lines=[];
@@ -428,7 +436,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-subtitles.srt';a.click();URL.revokeObjectURL(url);setStatus('SRT exported.');
  });
  $('saveProject').addEventListener('click',()=>{
-   const project={format:'trtt-video-studio-project',version:3,language:$('language').value,font:$('font').value,clips:state.clips.map(({assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes})=>({assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes:Array.isArray(keyframes)?keyframes:undefined})),audioClips:state.audioClips.map(({assetId,name,timelineStart,inPoint,outPoint,gain})=>({assetId,name,timelineStart,inPoint,outPoint,gain})),captions:state.cues};
+   const project={format:'trtt-video-studio-project',version:3,language:$('language').value,font:$('font').value,clips:state.clips.map(({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes})=>({id,assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes:Array.isArray(keyframes)?keyframes:undefined})),audioClips:state.audioClips.map(({id,assetId,name,timelineStart,inPoint,outPoint,gain})=>({id,assetId,name,timelineStart,inPoint,outPoint,gain})),captions:state.cues};
    const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-project.json';a.click();URL.revokeObjectURL(url);setStatus('Project edit data saved as JSON; source media is not included.');
  });
  $('loadProject').addEventListener('click',()=>$('projectFile').click());
@@ -440,9 +448,10 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      if(data.format!=='trtt-video-studio-project'||![1,2,3].includes(data.version)||!Array.isArray(data.clips)||!Array.isArray(data.captions))throw new Error('Unsupported project format.');
      if(data.clips.length>500||data.captions.length>5000)throw new Error('Project exceeds supported item limits.');
      state.selectedClip=null;
-     state.clips=data.clips.map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool'].includes(c.effect)?c.effect:'none',fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?c.keyframes.slice(0,100).map(k=>({at:Math.max(0,Math.min(1,Number(k.at)||0)),x:Math.max(0,Math.min(100,Number(k.x??72))),y:Math.max(0,Math.min(100,Number(k.y??8))),width:Math.max(5,Math.min(100,Number(k.width??24))),opacity:Math.max(0,Math.min(1,Number(k.opacity??1))),easing:['linear','ease-in','ease-out','ease-in-out'].includes(k.easing)?k.easing:'linear'})):undefined}));
-     state.audioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0))}));
-     state.cues=data.captions.map(c=>({start:String(c.start||''),end:String(c.end||''),text:String(c.text||'').slice(0,10000)}));
+     const loadedClips=data.clips.map((c,index)=>({id:String(c.id||newTimelineId('video-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool'].includes(c.effect)?c.effect:'none',fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?c.keyframes.slice(0,100).map(k=>({at:Math.max(0,Math.min(1,Number(k.at)||0)),x:Math.max(0,Math.min(100,Number(k.x??72))),y:Math.max(0,Math.min(100,Number(k.y??8))),width:Math.max(5,Math.min(100,Number(k.width??24))),opacity:Math.max(0,Math.min(1,Number(k.opacity??1))),easing:['linear','ease-in','ease-out','ease-in-out'].includes(k.easing)?k.easing:'linear'})):undefined}));
+     const loadedAudioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map((c,index)=>({id:String(c.id||newTimelineId('audio-'+(index+1))),assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0))}));
+     const loadedCues=data.captions.map((c,index)=>({id:String(c.id||newTimelineId('caption-'+(index+1))),start:String(c.start||''),end:String(c.end||''),text:String(c.text||'').slice(0,10000)}));
+     dispatchTimelineCommand({type:'timeline.replace',payload:{document:{clips:loadedClips,audioClips:loadedAudioClips,cues:loadedCues}}});
      $('language').value=['bn','en','mixed'].includes(data.language)?data.language:'bn';
      $('font').value=['system-ui','Noto Sans Bengali, sans-serif','sans-serif'].includes(data.font)?data.font:'system-ui';
      renderTimeline();setStatus('Project edit data loaded. Re-import source media; media files are not embedded.');
@@ -453,6 +462,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  document.addEventListener('keydown',event=>{
    const target=event.target;
    const editing=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(target.tagName));
+   if((event.ctrlKey||event.metaKey)&&!event.altKey&&!editing&&event.key.toLowerCase()==='z'){event.preventDefault();if(event.shiftKey)redoTimeline();else undoTimeline();return;}
    if(editing||event.altKey||event.ctrlKey||event.metaKey)return;
    if(event.code==='Space'){
      event.preventDefault();
@@ -467,7 +477,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    }
  });
  window.addEventListener('beforeunload',revokeAssets);
- renderAssets();renderTimeline();
+ updateTimelineHistoryControls();renderAssets();renderTimeline();
 })();
 </script>
 </body>
