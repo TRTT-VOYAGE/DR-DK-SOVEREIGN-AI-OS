@@ -2638,3 +2638,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Result: **PASS — 5 tests passed, 0 failed, 0 skipped**.
 - Covered JSON normalization, wrapped export and malformed-row handling, issue/PR counts, filters, and HTTPS-only link validation.
 - GitHub Actions CI has not yet been run; this local test result is not a substitute for PR CI.
+
+
+## 2026-12-03 — Governance correction: Contents API branch targeting
+
+- **Correction to the preceding remediation entry:** The GitHub Contents API writes supplied with a feature-branch parameter did not consistently target the requested feature branch. Commit history confirms that the Issue Radar files, inventory workflow update, Product Factory CI update, and initial roadmap/build-log/memory/dashboard entries were committed directly to `main` by the authenticated GitHub integration.
+- The earlier statement that no direct main write occurred was incorrect and is superseded by this correction.
+- No merge, production deployment, secret change, issue closure, or destructive operation occurred. The commits were ordinary file additions/updates; no history rewrite or rollback was attempted.
+- The follow-up local test addendum is on feature branch `feature/fix-issues-77-91-210-20261203`; PR #232 contains only its branch-specific delta and does not contain the initial product implementation already present on main.
+- No rollback is being attempted because reverting could destroy owner work and requires explicit, commit-scoped authorization.
+- Preventive rule: do not rely on the Contents API connector's branch parameter without independently verifying the target ref. Use Git Data API tree/commit/update-ref with an expected head SHA, then read back the exact branch and PR diff.
