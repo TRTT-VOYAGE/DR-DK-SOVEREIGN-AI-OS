@@ -226,8 +226,8 @@ test('MP4 engine uses deterministic frame timestamps and bounded export duration
   const engine = await readFile(new URL('../prototype/mp4-export-engine.mjs', import.meta.url), 'utf8');
   assert.match(engine, /buildFrameSchedule/);
   assert.match(engine, /index \/ frameRate/);
-  assert.match(engine, /await videoSource\.add\(frame\.timestamp, frame\.duration\)/);
-  assert.match(engine, /await audioSource\.add\(audioBuffer\)/);
+  assert.match(engine, /await awaitAbortable\(\(\) => videoSource\.add\(frame\.timestamp, frame\.duration\), signal\)/);
+  assert.match(engine, /await awaitAbortable\(\(\) => audioSource\.add\(audioBuffer\), signal\)/);
   assert.match(engine, /maxDurationSeconds: 30/);
   assert.ok(engine.includes('video\\/mp4'), 'final MIME validator checks the MP4 media type');
   assert.ok(engine.includes('avc1\\.'), 'final MIME validator requires H.264/AVC');
