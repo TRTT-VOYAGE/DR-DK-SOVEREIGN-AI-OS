@@ -176,3 +176,14 @@ The local Video B overlay editor now supports per-segment easing values (linear,
 The local prototype now exposes separate WebM and MP4 export actions through one shared render path. MP4 selection is restricted to MediaRecorder.isTypeSupported() candidates with an explicit video/mp4 MIME type. If the browser exposes no supported MP4 recorder type, the export is blocked with a clear message; it must never fall back to WebM while assigning an .mp4 filename. The Blob MIME type comes from the selected recorder MIME type.
 
 This is a constrained browser-native capability, not a universal MP4 encoder. Browser/OS support, H.264/AAC availability, output compatibility, actual MP4 playback and mobile behavior remain NOT TESTED. Cross-browser MP4 coverage still requires a separately validated WebCodecs/muxer or isolated FFmpeg worker path. No external encoder, vendor, cloud service or paid resource was provisioned.
+
+
+## 2026-12-03 — Video Studio MP4 handler syntax regression repair
+
+- Latest PR Product Factory CI run 47103856247 failed only in Video Studio subtest 13: inline JavaScript syntax parsing; the other 22 Video Studio subtests passed (22 PASS, 1 FAIL). The full Python suite passed 103 tests with 1 skipped, governance schema validation passed, and Issue Radar tests passed 5/5.
+- Root cause confirmed from workflow logs and branch read-back: a literal backslash-n sequence had been inserted between the WebM and MP4 click-handler registrations, producing JavaScript SyntaxError "Invalid or unexpected token". This was a source syntax defect, not an MP4 codec/runtime result.
+- Fixed the handler separator to a real newline, aligned the prototype header and README wording with the constrained native MP4 capability gate, and updated the regression assertion to state that universal MP4 export is not provided.
+- Changed files: products/trtt-video-studio/prototype/index.html; products/trtt-video-studio/tests/test-prototype.mjs; products/trtt-video-studio/README.md.
+- Fix commits: 3e5ce9a8898171bf254d0fd788b192eded639cb7; fc180f4862fab59b76d3d892ec3d55f7a2b46dda; b26845a4e724e630c2ec93f994c70ae59f01ca46.
+- Post-fix Product Factory CI, final branch-head read-back and real-browser/real-media export QA are pending. Do not mark the fix PASS until a fresh CI run confirms it.
+- PR #253 remains OPEN and unmerged. No deployment, paid provider, external encoder or secret provisioning performed; owner retains merge authority.
