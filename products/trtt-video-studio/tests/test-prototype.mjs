@@ -128,3 +128,26 @@ test('Video A supports fade transitions and selectable visual effect presets', (
   assert.ok(html.includes('clip.fadeIn'));
   assert.ok(html.includes('clip.fadeOut'));
 });
+
+
+test('Video B supports editable multi-keyframe motion with bounded interpolation', () => {
+  for (const fragment of ['function overlayKeyframes(clip)', 'function overlayTransformAt(clip,progress)', 'function renderOverlayKeyframes(clip,container)', '+ Add keyframe', 'Keyframe ', 'frames.length<=2', 'overlayTransformAt(clipData,progress)']) {
+    assert.ok(html.includes(fragment), 'missing multi-keyframe behavior: '+fragment);
+  }
+  assert.match(html, /a\.x\+\(b\.x-a\.x\)\*p/);
+  assert.match(html, /a\.opacity\+\(b\.opacity-a\.opacity\)\*p/);
+});
+
+test('project version 3 persists bounded overlay keyframes and remains backward compatible', () => {
+  assert.match(html, /version:3/);
+  assert.match(html, /\[1,2,3\]\.includes\(data\.version\)/);
+  assert.match(html, /keyframes:Array\.isArray\(keyframes\)\?keyframes:undefined/);
+  assert.match(html, /c\.keyframes\.slice\(0,100\)/);
+  assert.match(html, /keyframes:Array\.isArray\(c\.keyframes\)/);
+});
+
+test('legacy Video B start/end transforms remain the fallback when no keyframes exist', () => {
+  assert.match(html, /const fallback=\[/);
+  assert.match(html, /endX:clip\.endX\?\?clip\.x\?\?72/);
+  assert.match(html, /endOpacity:clip\.endOpacity\?\?clip\.opacity\?\?1/);
+});
