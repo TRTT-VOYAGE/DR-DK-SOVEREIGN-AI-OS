@@ -4,7 +4,7 @@ import { createVideoStudioApiServer } from '../prototype/http-api-server.mjs';
 
 const identity = Object.freeze({ verified: true, issuer: 'https://identity.example.test', subject: 'user-1' });
 
-function fixture({ role = 'owner', authenticate = async () => identity, readiness = async () => ({ ready: true }), allowedOrigins = ['https://studio.example.test'], maxBodyBytes } = {}) {
+function fixture({ role = 'owner', authenticate = async () => identity, readiness = async () => ({ ready: true }), allowedOrigins = ['https://studio.example.test'], maxBodyBytes, mediaEnabled = false } = {}) {
   const rows = new Map();
   const calls = [];
   const membershipRepository = {
@@ -36,11 +36,34 @@ function fixture({ role = 'owner', authenticate = async () => identity, readines
     },
     async deleteForTenant({ tenantId, projectId }) { calls.push('delete'); return rows.delete(tenantId + ':' + projectId); }
   };
+  const mediaCalls = [];
+  const media = {
+    async beginUpload(input) {
+      mediaCalls.push(['beginUpload', input]);
+      return { id: 'upload-1', tenantId: input.principal.tenantId, projectId: input.projectId, status: 'initiated' };
+    },
+    async createPartUrls(input) {
+      mediaCalls.push(['createPartUrls', input]);
+      return [{ partNumber: 1, url: 'https://storage.example.test/part/1' }];
+    },
+    async completeUpload(input) {
+      mediaCalls.push(['completeUpload', input]);
+      return { id: 'asset-1', tenantId: input.principal.tenantId, projectId: 'project-1', status: 'active' };
+    },
+    async abortUpload(input) { mediaCalls.push(['abortUpload', input]); return true; },
+    async listAssets(input) {
+      mediaCalls.push(['listAssets', input]);
+      return [{ id: 'asset-1', tenantId: input.principal.tenantId, projectId: input.projectId, status: 'active' }];
+    },
+    async createDownloadUrl(input) { mediaCalls.push(['createDownloadUrl', input]); return 'https://storage.example.test/private/asset-1'; },
+    async deleteAsset(input) { mediaCalls.push(['deleteAsset', input]); return true; }
+  };
   const server = createVideoStudioApiServer({
-    authenticate, membershipRepository, projects, readiness, allowedOrigins, maxBodyBytes,
+    authenticate, membershipRepository, projects, media: mediaEnabled ? media : undefined,
+    readiness, allowedOrigins, maxBodyBytes,
     logger: { info() {}, error() {} }
   });
-  return { server, rows, calls };
+  return { server, rows, calls, mediaCalls };
 }
 
 async function withServer(f, options) {
@@ -163,4 +186,84 @@ test('project conflicts return HTTP 409 without disclosing storage details', asy
     assert.equal((await fetch(url, { method: 'POST', headers: jsonHeaders, body })).status, 201);
     assert.equal((await fetch(url, { method: 'POST', headers: jsonHeaders, body })).status, 409);
   });
+});
+
+
+test('media upload, signed parts and completion are routed through the tenant-scoped service', async () => {
+  await withServer(async (base, state) => {
+    const projectResponse = await fetch(base + '/v1/tenants/tenant-a/projects', {
+      method: 'POST', headers: jsonHeaders,
+      body: JSON.stringify({ id: 'project-1', name: 'Media project', document: {} })
+    });
+    assert.equal(projectResponse.status, 201);
+    const root = base + '/v1/tenants/tenant-a/projects/project-1/media';
+    const started = await fetch(root + '/uploads', {
+      method: 'POST', headers: jsonHeaders,
+      body: JSON.stringify({ fileName: 'clip.mp4', contentType: 'video/mp4', size: 10, checksum: 'a'.repeat(64) })
+    });
+    assert.equal(started.status, 201);
+    assert.equal((await started.json()).data.id, 'upload-1');
+    const parts = await fetch(root + '/uploads/upload-1/parts', {
+      method: 'POST', headers: jsonHeaders, body: JSON.stringify({ partNumbers: [1] })
+    });
+    assert.equal(parts.status, 200);
+    assert.match((await parts.json()).data[0].url, /^https:/);
+    const complete = await fetch(root + '/uploads/upload-1/complete', {
+      method: 'POST', headers: jsonHeaders, body: JSON.stringify({ parts: [{ partNumber: 1, etag: 'etag-1' }] })
+    });
+    assert.equal(complete.status, 200);
+    assert.equal((await complete.json()).data.status, 'active');
+    assert.deepEqual(state.mediaCalls.map(x => x[0]), ['beginUpload', 'createPartUrls', 'completeUpload']);
+  }, { mediaEnabled: true });
+});
+
+test('media asset list, private download URL and deletion use explicit HTTP methods', async () => {
+  await withServer(async (base, state) => {
+    await fetch(base + '/v1/tenants/tenant-a/projects', {
+      method: 'POST', headers: jsonHeaders,
+      body: JSON.stringify({ id: 'project-1', name: 'Media project', document: {} })
+    });
+    const root = base + '/v1/tenants/tenant-a/projects/project-1/media';
+    const list = await fetch(root + '/assets?limit=20', { headers: jsonHeaders });
+    assert.equal(list.status, 200);
+    assert.equal((await list.json()).data[0].id, 'asset-1');
+    const download = await fetch(root + '/assets/asset-1/download', { headers: jsonHeaders });
+    assert.match((await download.json()).data.url, /^https:/);
+    const deleted = await fetch(root + '/assets/asset-1', { method: 'DELETE', headers: jsonHeaders });
+    assert.equal((await deleted.json()).data.deleted, true);
+    assert.deepEqual(state.mediaCalls.map(x => x[0]), ['listAssets', 'createDownloadUrl', 'deleteAsset']);
+  }, { mediaEnabled: true });
+});
+
+test('media API returns unavailable when no private media service is configured', async () => {
+  await withServer(async base => {
+    await fetch(base + '/v1/tenants/tenant-a/projects', {
+      method: 'POST', headers: jsonHeaders,
+      body: JSON.stringify({ id: 'project-1', name: 'Media project', document: {} })
+    });
+    const response = await fetch(base + '/v1/tenants/tenant-a/projects/project-1/media/assets', { headers: jsonHeaders });
+    assert.equal(response.status, 503);
+    assert.equal((await response.json()).error.code, 'MEDIA_UNAVAILABLE');
+  });
+});
+
+test('media API enforces role permissions and rejects unexpected upload fields', async () => {
+  await withServer(async (base, state) => {
+    state.rows.set('tenant-a:project-1', { id: 'project-1', tenantId: 'tenant-a', name: 'Existing', document: {}, revision: 1 });
+    const denied = await fetch(base + '/v1/tenants/tenant-a/projects/project-1/media/uploads', {
+      method: 'POST', headers: jsonHeaders,
+      body: JSON.stringify({ fileName: 'clip.mp4', contentType: 'video/mp4', size: 10, checksum: 'a'.repeat(64) })
+    });
+    assert.equal(denied.status, 403);
+    assert.deepEqual(state.mediaCalls, []);
+  }, { role: 'viewer', mediaEnabled: true });
+  await withServer(async (base, state) => {
+    state.rows.set('tenant-a:project-1', { id: 'project-1', tenantId: 'tenant-a', name: 'Existing', document: {}, revision: 1 });
+    const invalid = await fetch(base + '/v1/tenants/tenant-a/projects/project-1/media/uploads', {
+      method: 'POST', headers: jsonHeaders,
+      body: JSON.stringify({ fileName: 'clip.mp4', contentType: 'video/mp4', size: 10, checksum: 'a'.repeat(64), tenantId: 'tenant-b' })
+    });
+    assert.equal(invalid.status, 400);
+    assert.deepEqual(state.mediaCalls, []);
+  }, { mediaEnabled: true });
 });
