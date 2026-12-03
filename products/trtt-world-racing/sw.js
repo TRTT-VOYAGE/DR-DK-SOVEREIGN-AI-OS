@@ -1,11 +1,12 @@
 "use strict";
 
-const CACHE_NAME = "trtt-world-racing-shell-v1";
+const CACHE_NAME = "trtt-world-racing-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./race-stats.mjs",
   "./pwa.js",
   "./cloud.js",
   "./cloud.css",
