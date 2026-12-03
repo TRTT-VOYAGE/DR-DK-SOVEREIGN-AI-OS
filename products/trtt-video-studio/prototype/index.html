@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11152D">
+<title>TRTT Video Studio — Local Prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#11152D;--panel:#191f3d;--pink:#E98BAF;--rose:#B77991;--gold:#D6A542;--white:#fff;--cyan:#67E8F9;--muted:#b9bfd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1120px,calc(100% - 28px));margin:24px auto}header,.panel{background:var(--panel);border:1px solid #B7799166;border-radius:16px;padding:18px;margin-bottom:16px}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);color:var(--pink);margin:0}h2{font-size:1.05rem;color:var(--gold);margin:0 0 12px}
+.muted{color:var(--muted)}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+button,.file{border:1px solid var(--gold);background:#292c4b;color:white;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+button.primary{background:var(--gold);color:#11152D;font-weight:800}button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;background:#10152d;color:white;border:1px solid #64708f;border-radius:8px;padding:9px;font:inherit}
+label{display:block;color:var(--muted);font-size:.85rem;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.video-wrap{background:#080b19;border-radius:12px;min-height:230px;display:grid;place-items:center;overflow:hidden}
+video{width:100%;max-height:520px;display:block}.empty{padding:34px;text-align:center;color:var(--muted)}
+.cue{display:grid;grid-template-columns:90px 90px 1fr auto;gap:8px;align-items:end;border-top:1px solid #ffffff20;padding:12px 0}
+.cue button{padding:8px 10px}.status{color:var(--cyan);min-height:1.5em}
+.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#ffffff08;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.cue{grid-template-columns:1fr 1fr}.cue .caption-field{grid-column:1/-1}.cue button{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="muted">👑💎 DR-DK PRODUCT FACTORY · LOCAL PROOF OF CONCEPT</div>
+ <h1>TRTT Video Studio</h1>
+ <p class="muted">Bangla-first subtitle workspace · Editor foundation</p>
+ <div class="notice">This prototype works locally in your browser. Your video is not uploaded. It does not provide AI transcription or MP4 rendering.</div>
+</header>
+<section class="panel">
+ <h2>1. Import a video</h2>
+ <div class="row"><input class="grow" id="videoFile" type="file" accept="video/*"><span class="muted" id="fileInfo">No video selected</span></div>
+</section>
+<div class="grid">
+ <section class="panel">
+  <h2>2. Preview</h2>
+  <div class="video-wrap" id="videoWrap"><div class="empty">Choose a video to preview it here</div></div>
+  <p class="muted" id="previewStatus">Local preview only</p>
+ </section>
+ <section class="panel">
+  <h2>3. Subtitle settings</h2>
+  <div><label for="language">Subtitle language</label><select id="language"><option value="bn">বাংলা (Bangla)</option><option value="en">English</option><option value="mixed">বাংলা + English</option></select></div>
+  <div style="margin-top:12px"><label for="font">Font family</label><select id="font"><option value="system-ui">System UI</option><option value="Noto Sans Bengali, sans-serif">Noto Sans Bengali (if installed)</option><option value="sans-serif">Sans-serif</option></select></div>
+  <p class="muted">Subtitle cues can be edited and exported as an SRT file.</p>
+ </section>
+</div>
+<section class="panel">
+ <div class="row"><h2 class="grow">4. Subtitle timeline</h2><button id="addCue">+ Add caption</button></div>
+ <div id="cues"></div>
+ <div class="row"><button class="primary" id="exportSrt">Export SRT</button><button id="clearCues">Clear captions</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+</section>
+</main>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const state = { cues: [], objectUrl: null };
+ const timeToMs = value => {
+   const parts = value.trim().replace(',', '.').split(':');
+   if (parts.length !== 3 || parts.some(p => !/^\d+(\.\d+)?$/.test(p))) return null;
+   const [h,m,s] = parts.map(Number);
+   if (m >= 60 || s >= 60 || h < 0 || m < 0 || s < 0) return null;
+   return Math.round((h*3600 + m*60 + s)*1000);
+ };
+ const msToSrt = ms => {
+   const n = Math.max(0, Math.round(ms));
+   const h = Math.floor(n/3600000), m = Math.floor(n%3600000/60000), s = Math.floor(n%60000/1000), z = n%1000;
+   return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(z).padStart(3,'0');
+ };
+ const escapeText = text => String(text).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ function render() {
+   $('cues').replaceChildren();
+   state.cues.forEach((cue,index) => {
+     const row=document.createElement('div'); row.className='cue';
+     const start=document.createElement('div'); start.innerHTML='<label>Start (hh:mm:ss)</label>';
+     const startInput=document.createElement('input'); startInput.value=cue.start; startInput.setAttribute('aria-label','Caption '+(index+1)+' start time'); start.append(startInput);
+     const end=document.createElement('div'); end.innerHTML='<label>End (hh:mm:ss)</label>';
+     const endInput=document.createElement('input'); endInput.value=cue.end; endInput.setAttribute('aria-label','Caption '+(index+1)+' end time'); end.append(endInput);
+     const cap=document.createElement('div'); cap.className='caption-field'; cap.innerHTML='<label>Caption text</label>';
+     const caption=document.createElement('textarea'); caption.rows=2; caption.value=cue.text; caption.setAttribute('aria-label','Caption '+(index+1)+' text'); cap.append(caption);
+     const remove=document.createElement('button'); remove.type='button'; remove.textContent='Remove'; remove.setAttribute('aria-label','Remove caption '+(index+1));
+     startInput.addEventListener('change',()=>cue.start=startInput.value);
+     endInput.addEventListener('change',()=>cue.end=endInput.value);
+     caption.addEventListener('input',()=>cue.text=caption.value);
+     remove.addEventListener('click',()=>{state.cues.splice(index,1);render();});
+     row.append(start,end,cap,remove); $('cues').append(row);
+   });
+ }
+ $('videoFile').addEventListener('change', event => {
+   const file=event.target.files?.[0]; if(!file) return;
+   if(!file.type.startsWith('video/')) { $('status').textContent='Please select a video file.'; return; }
+   if(state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+   state.objectUrl=URL.createObjectURL(file);
+   const video=document.createElement('video'); video.controls=true; video.preload='metadata'; video.src=state.objectUrl;
+   $('videoWrap').replaceChildren(video);
+   $('fileInfo').textContent=file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB';
+   $('previewStatus').textContent='Local browser preview; file remains on this device.';
+   $('status').textContent='Video ready for subtitle timing.';
+ });
+ $('addCue').addEventListener('click',()=>{state.cues.push({start:'00:00:00.000',end:'00:00:02.000',text:''});render();});
+ $('clearCues').addEventListener('click',()=>{state.cues=[];render();$('status').textContent='Captions cleared.';});
+ $('exportSrt').addEventListener('click',()=>{
+   if(!state.cues.length){$('status').textContent='Add at least one caption first.';return;}
+   const lines=[];
+   for(let i=0;i<state.cues.length;i++){
+     const c=state.cues[i], start=timeToMs(c.start), end=timeToMs(c.end);
+     if(start===null||end===null||end<=start||!c.text.trim()){
+       $('status').textContent='Caption '+(i+1)+': check times and enter text.';return;
+     }
+     lines.push(String(i+1),msToSrt(start)+' --> '+msToSrt(end),c.text.trim(),'');
+   }
+   const blob=new Blob([ '\uFEFF'+lines.join('\r\n') ],{type:'text/plain;charset=utf-8'});
+   const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download='trtt-video-studio-subtitles.srt';a.click();URL.revokeObjectURL(url);
+   $('status').textContent='SRT exported successfully.';
+ });
+ window.addEventListener('beforeunload',()=>{if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);});
+ render();
+})();
+</script>
+</body>
+</html>
