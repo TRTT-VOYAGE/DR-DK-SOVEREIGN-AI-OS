@@ -63,7 +63,7 @@ test('video input reads local file metadata and exposes a frame sink', async () 
 });
 
 test('video frame iterator clamps pre-roll and preserves sorted timestamp order', async () => {
-  const { api } = createLibrary();
+  const { api, state } = createLibrary();
   const asset = await openLocalVideoAsset({ file, library: api });
   const iterator = createVideoFrameIterator(asset, [0, 0.5, 1.25]);
   const first = await iterator.next();
