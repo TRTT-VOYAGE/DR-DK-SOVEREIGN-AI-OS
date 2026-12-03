@@ -159,12 +159,13 @@ export function createPostgresMediaQuotaRepository({ pool, tenantId } = {}) {
       if (reservation.bytes !== amount) throw new PostgresMediaQuotaError("Quota commit byte count does not match reservation.", "RESERVATION_SIZE_MISMATCH");
       if (reservation.status === "committed") return true;
       if (reservation.status !== "reserved") throw new PostgresMediaQuotaError("Quota reservation is not active.", "RESERVATION_NOT_ACTIVE");
-      await client.query(
+      const quotaChanged = await client.query(
         "UPDATE video_studio_media_quotas " +
         "SET reserved_bytes = reserved_bytes - $2, used_bytes = used_bytes + $2, updated_at = clock_timestamp() " +
-        "WHERE tenant_id = $1 AND reserved_bytes >= $2",
+        "WHERE tenant_id = $1 AND reserved_bytes >= $2 RETURNING tenant_id",
         [tenant,amount]
       );
+      if (quotaChanged.rows.length !== 1) throw new PostgresMediaQuotaError("Quota reservation balance is inconsistent.", "QUOTA_LEDGER_UNDERFLOW");
       const changed = await client.query(
         "UPDATE video_studio_media_quota_reservations SET status = 'committed', updated_at = clock_timestamp() " +
         "WHERE tenant_id = $1 AND reservation_id = $2 AND status = 'reserved' RETURNING reservation_id",
