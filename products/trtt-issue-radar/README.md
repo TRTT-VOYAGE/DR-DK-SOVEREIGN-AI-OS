@@ -3,7 +3,7 @@
 A small, offline-first issue and pull-request triage tool. Load a GitHub Issues API JSON export to count open issues, open pull requests and closed records, then search and filter the queue.
 
 ## Run
-Open `index.html` in a modern browser, choose a JSON export, and use the search/type/state filters.
+From this directory, run `python -m http.server 8000`, then open `http://localhost:8000` in a modern browser. Choose a JSON export and use the search/type/state filters. The local server serves static files only; no data is sent anywhere.
 
 Accepted input:
 - A JSON array of GitHub issue objects.
