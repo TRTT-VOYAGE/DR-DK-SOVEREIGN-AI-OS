@@ -596,6 +596,9 @@
   </ul>
 </section>
 
+
+<!-- drdk-repository-network-20261203 -->
+<section id="drdk-repository-network-2026-12-03"><h2>2026-12-03 — DK-100+ Sovereign Repository Network</h2><ul><li>Live GitHub search returned 238 TRTT-VOYAGE repository entries; fork:false search returned 50. Remaining 188 await per-repository fork metadata verification and are not assumed to be confirmed forks.</li><li>First bounded feature: paginated inventory collector, owner/fork classification tests, architecture documentation and inventory artifact workflow.</li><li>Private-repository coverage depends on the configured token's read access; repository-scoped GITHUB_TOKEN may not see other private repositories.</li><li>License compatibility, security posture, dependencies and capability compatibility remain NOT ASSESSED until dedicated scans complete. Forks stay read-only.</li><li>Branch: feature/repository-network-inventory-20261203. No main write, deployment, secret exposure or external fork modification.</li></ul></section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

@@ -1,0 +1,50 @@
+name: "DR-DK Repository Network Inventory"
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "scripts/drdk_repository_network_inventory.mjs"
+      - "tests/test_drdk_repository_network_inventory.mjs"
+      - "docs/DR-DK-REPOSITORY-NETWORK-ARCHITECTURE.md"
+      - ".github/workflows/repository-network-inventory.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/drdk_repository_network_inventory.mjs"
+      - "tests/test_drdk_repository_network_inventory.mjs"
+      - "docs/DR-DK-REPOSITORY-NETWORK-ARCHITECTURE.md"
+      - ".github/workflows/repository-network-inventory.yml"
+permissions:
+  contents: read
+concurrency:
+  group: drdk-repository-network-inventory-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node --test tests/test_drdk_repository_network_inventory.mjs
+  inventory:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    needs: contract-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Collect repositories visible to configured token
+        env:
+          DRDK_REPOSITORY_READ_TOKEN: ${{ secrets.DRDK_REPOSITORY_READ_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/drdk_repository_network_inventory.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drdk-repository-network-inventory-${{ github.run_number }}
+          path: artifacts/repository-network-inventory.json
+          if-no-files-found: error
+          retention-days: 90
