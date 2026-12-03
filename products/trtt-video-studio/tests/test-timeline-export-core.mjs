@@ -60,6 +60,21 @@ test('plan rejects missing source assets, empty Video A and invalid frame rates'
   assert.throws(() => buildTimelineExportPlan({ videoClips: baseVideo, assetDurations: durations, frameRate: 30.5 }), /integer/i);
 });
 
+test('plan rejects duplicate Video A and Video B segment ids before frame iterator creation', () => {
+  assert.throws(() => buildTimelineExportPlan({
+    videoClips: [
+      { id: 'duplicate', assetId: 'a', inPoint: 0, outPoint: 1 },
+      { id: 'duplicate', assetId: 'b', inPoint: 0, outPoint: 1 }
+    ],
+    assetDurations: durations
+  }), /segment ids must be unique/i);
+  assert.throws(() => buildTimelineExportPlan({
+    videoClips: [{ id: 'shared', assetId: 'a', inPoint: 0, outPoint: 1 }],
+    overlayClips: [{ id: 'shared', assetId: 'overlay', inPoint: 0, outPoint: 1 }],
+    assetDurations: durations
+  }), /segment ids must be unique/i);
+});
+
 test('plan rejects timeline and frame-count limits before rendering', () => {
   assert.throws(() => buildTimelineExportPlan({ videoClips: baseVideo, assetDurations: durations, maxDurationSeconds: 3 }), /export limit/i);
   assert.throws(() => buildTimelineExportPlan({
