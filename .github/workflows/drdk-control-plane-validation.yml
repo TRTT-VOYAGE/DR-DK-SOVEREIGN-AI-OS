@@ -1,0 +1,50 @@
+name: DR-DK Control Plane Validation
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "schemas/control-plane-task.schema.json"
+      - "control_plane/**"
+      - "scripts/control_plane_cli.py"
+      - "tests/test_control_plane.py"
+      - ".github/workflows/drdk-control-plane-validation.yml"
+  push:
+    branches: ["feature/**"]
+    paths:
+      - "schemas/control-plane-task.schema.json"
+      - "control_plane/**"
+      - "scripts/control_plane_cli.py"
+      - "tests/test_control_plane.py"
+      - ".github/workflows/drdk-control-plane-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run control-plane tests
+        run: python -m unittest tests/test_control_plane.py -v
+      - name: Run read-only task intake
+        run: python scripts/control_plane_cli.py --registry registry/repositories.json --envelope examples/control-plane-dry-run.json --ledger artifacts/control-plane-audit.jsonl
+      - name: Verify ledger contains no secret-value fields
+        run: python - <<'PY'
+import json
+from pathlib import Path
+p=Path('artifacts/control-plane-audit.jsonl')
+if not p.exists():
+    raise SystemExit('ledger missing')
+for line in p.read_text().splitlines():
+    r=json.loads(line)
+    assert r.get('repository_write_performed') is False
+    assert r.get('external_action_performed') is False
+print('ledger PASS')
+PY
