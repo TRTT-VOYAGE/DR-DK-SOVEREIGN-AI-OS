@@ -2578,3 +2578,23 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
 - **Branch:** feature/owner-worker-self-description-20261203
 - **Status:** Proposed on feature branch; PR and merge verification pending.
+
+
+## 2026-12-03 — TRTT-WORLD-RACING tyre-grip collision fix
+
+- **Owner instruction:** Independently select one TRTT-owned first-party repository, identify a real problem, explain its cause and remedy, implement the fix, test it, and submit it for Owner approval.
+- **Selected repository:** `TRTT-VOYAGE/TRTT-WORLD-RACING` (GitHub metadata verified `fork=false`; default branch `main`; Owner write permission verified).
+- **Problem:** Garage Performance Tyres upgrades had no gameplay effect. The race loop calculated the selected car's grip, but collision handling used a fixed speed loss and fixed lateral knockback.
+- **Root cause:** The computed `grip` value was unused in collision response.
+- **Fix:** Added `racing-saas/physics.js` with bounded grip-based collision response; wired speed loss and lateral drift to grip; loaded and cached the helper in the PWA shell; extended unit coverage and CI/publisher syntax checks.
+- **Changed files (8):** `.github/workflows/publish-racing-pages.yml`, `.github/workflows/racing-saas-ci.yml`, `racing-saas/README.md`, `racing-saas/app.js`, `racing-saas/index.html`, `racing-saas/physics.js`, `racing-saas/sw.js`, `racing-saas/tests/smoke.test.js`.
+- **Feature branch:** `feature/fix-tyre-grip-collision-physics-20261203`.
+- **Head commit:** `117fb7deafad5341691951697b238cd069d37ae0`.
+- **Pull request:** [TRTT-WORLD-RACING #10](https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING/pull/10) — OPEN, unmerged, GitHub mergeable=true at verification. Owner approval required before merge.
+- **Test 1 — PASS:** Collision physics unit test. Grip 58 gives 35 speed loss / 0.122 drift; grip 78 gives 28 speed loss / 0.102 drift. Higher grip reduces both collision penalties.
+- **Test 2 — PASS:** Node syntax checks for physics.js, app.js, pwa.js and sw.js; app asset integration, DOM references and navigation targets verified.
+- **Test 3 — PASS:** PWA manifest, offline app-shell cache, install/connection handling, responsive CSS, and CI/publisher integration verified.
+- **GitHub Actions:** TRTT World Racing CI run [47034622389](https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING/actions/runs/47034622389) — SUCCESS; all 9 Node smoke tests passed, 0 failed.
+- **Read-back:** All 8 changed files fetched from the feature branch; compare against main reports ahead_by=8, behind_by=0, exactly 8 changed files.
+- **Not tested:** Real-browser gameplay, physical Android/device QA, and production Pages deployment.
+- **Safety:** No direct main write, merge, production deployment, or Pages publish performed. One repository code fix only; no unrelated product changes.
