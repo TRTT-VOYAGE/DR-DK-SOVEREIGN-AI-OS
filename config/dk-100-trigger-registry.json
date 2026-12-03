@@ -1,0 +1,1316 @@
+{
+  "schema_version": "1.0",
+  "program": "DR-DK 100 Trigger OS-AI Build",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "total_triggers": 100,
+  "implemented_trigger_count": 1,
+  "active_trigger_ids": [
+    1
+  ],
+  "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
+  "triggers": [
+    {
+      "id": 1,
+      "key": "core-engine-health-audit",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Core Engine Health Audit",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
+      "acceptance": [
+        "Run existing Agent Bridge, Worker, Runtime, Executor and queue contract suites",
+        "Validate durable task-state schema and unit tests",
+        "Write a non-secret GitHub Actions execution receipt",
+        "Record model_runtime_invoked=false"
+      ]
+    },
+    {
+      "id": 2,
+      "key": "ingress-health-probe",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Ingress Health Probe",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 3,
+      "key": "d1-readiness-probe",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "D1 Readiness Probe",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 4,
+      "key": "private-runtime-health-probe",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Private Runtime Health Probe",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 5,
+      "key": "agent-executor-health-probe",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Agent Executor Health Probe",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 6,
+      "key": "end-to-end-readiness-gate",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "End-to-End Readiness Gate",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 7,
+      "key": "event-idempotency-audit",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Event Idempotency Audit",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 8,
+      "key": "callback-integrity-audit",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Callback Integrity Audit",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 9,
+      "key": "task-lifecycle-validator",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Task Lifecycle Validator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 10,
+      "key": "execution-evidence-reporter",
+      "phase": 1,
+      "phase_name": "OS Core & Health",
+      "title": "Execution Evidence Reporter",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 11,
+      "key": "trigger-counter",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Trigger Counter",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 12,
+      "key": "task-id-generator",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Task ID Generator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 13,
+      "key": "trigger-router",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Trigger Router",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 14,
+      "key": "priority-scheduler",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Priority Scheduler",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 15,
+      "key": "queue-dispatcher",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Queue Dispatcher",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 16,
+      "key": "retry-controller",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Retry Controller",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 17,
+      "key": "checkpoint-manager",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Checkpoint Manager",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 18,
+      "key": "duplicate-suppression",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Duplicate Suppression",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 19,
+      "key": "failure-classifier",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Failure Classifier",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 20,
+      "key": "next-step-planner",
+      "phase": 2,
+      "phase_name": "Trigger Intelligence",
+      "title": "Next-Step Planner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 21,
+      "key": "owned-repository-inventory",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Owned Repository Inventory",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 22,
+      "key": "repository-ownership-classifier",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Repository Ownership Classifier",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 23,
+      "key": "fork-provenance-audit",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Fork Provenance Audit",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 24,
+      "key": "license-compatibility-audit",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "License Compatibility Audit",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 25,
+      "key": "repository-capability-scanner",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Repository Capability Scanner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 26,
+      "key": "repository-contract-generator",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Repository Contract Generator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 27,
+      "key": "repository-health-scanner",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Repository Health Scanner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 28,
+      "key": "repository-enrollment",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Repository Enrollment",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 29,
+      "key": "repository-exclusion-guard",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Repository Exclusion Guard",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 30,
+      "key": "cross-repository-task-router",
+      "phase": 3,
+      "phase_name": "Repository Network",
+      "title": "Cross-Repository Task Router",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 31,
+      "key": "reusable-tool-registry",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Reusable Tool Registry",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 32,
+      "key": "local-brain-indexer",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Local Brain Indexer",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 33,
+      "key": "documentation-retriever",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Documentation Retriever",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 34,
+      "key": "skill-compatibility-checker",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Skill Compatibility Checker",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 35,
+      "key": "dependency-risk-scanner",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Dependency Risk Scanner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 36,
+      "key": "secret-exposure-scanner",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Secret Exposure Scanner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 37,
+      "key": "code-provenance-tracker",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Code Provenance Tracker",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 38,
+      "key": "upstream-change-monitor",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Upstream Change Monitor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 39,
+      "key": "tool-version-registry",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Tool Version Registry",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 40,
+      "key": "capability-evidence-ledger",
+      "phase": 4,
+      "phase_name": "Knowledge & Tooling",
+      "title": "Capability Evidence Ledger",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 41,
+      "key": "model-provider-adapter",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Model Provider Adapter",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 42,
+      "key": "prompt-policy-gateway",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Prompt Policy Gateway",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 43,
+      "key": "context-builder",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Context Builder",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 44,
+      "key": "plan-generator",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Plan Generator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 45,
+      "key": "plan-validator",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Plan Validator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 46,
+      "key": "tool-call-authorizer",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Tool-Call Authorizer",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 47,
+      "key": "bounded-agent-executor",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Bounded Agent Executor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 48,
+      "key": "runtime-callback-handler",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Runtime Callback Handler",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 49,
+      "key": "model-usage-meter",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Model Usage Meter",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 50,
+      "key": "runtime-fallback-controller",
+      "phase": 5,
+      "phase_name": "AI Runtime",
+      "title": "Runtime Fallback Controller",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 51,
+      "key": "issue-triage",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Issue Triage",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 52,
+      "key": "bug-reproduction",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Bug Reproduction",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 53,
+      "key": "test-generator",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Test Generator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 54,
+      "key": "regression-test-runner",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Regression Test Runner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 55,
+      "key": "code-change-planner",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Code Change Planner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 56,
+      "key": "feature-branch-builder",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Feature Branch Builder",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 57,
+      "key": "scoped-file-writer",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Scoped File Writer",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 58,
+      "key": "pull-request-composer",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Pull Request Composer",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 59,
+      "key": "pull-request-verifier",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Pull Request Verifier",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 60,
+      "key": "merge-eligibility-gate",
+      "phase": 6,
+      "phase_name": "Engineering Automation",
+      "title": "Merge Eligibility Gate",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 61,
+      "key": "product-opportunity-scanner",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Product Opportunity Scanner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 62,
+      "key": "saas-readiness-scorer",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "SaaS Readiness Scorer",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 63,
+      "key": "product-specification-builder",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Product Specification Builder",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 64,
+      "key": "architecture-generator",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Architecture Generator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 65,
+      "key": "starter-template-selector",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Starter Template Selector",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 66,
+      "key": "application-scaffold-builder",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Application Scaffold Builder",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 67,
+      "key": "api-contract-generator",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "API Contract Generator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 68,
+      "key": "database-migration-planner",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Database Migration Planner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 69,
+      "key": "authentication-readiness-audit",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Authentication Readiness Audit",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 70,
+      "key": "billing-integration-readiness",
+      "phase": 7,
+      "phase_name": "SaaS Product Factory",
+      "title": "Billing Integration Readiness",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 71,
+      "key": "unit-test-orchestrator",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Unit Test Orchestrator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 72,
+      "key": "integration-test-orchestrator",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Integration Test Orchestrator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 73,
+      "key": "end-to-end-test-orchestrator",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "End-to-End Test Orchestrator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 74,
+      "key": "accessibility-audit",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Accessibility Audit",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 75,
+      "key": "performance-audit",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Performance Audit",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 76,
+      "key": "security-test-orchestrator",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Security Test Orchestrator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 77,
+      "key": "license-compliance-gate",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "License Compliance Gate",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 78,
+      "key": "release-notes-generator",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Release Notes Generator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 79,
+      "key": "preview-deployment-gate",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Preview Deployment Gate",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 80,
+      "key": "production-release-gate",
+      "phase": 8,
+      "phase_name": "Quality & Release",
+      "title": "Production Release Gate",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 81,
+      "key": "owner-approval-verifier",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Owner Approval Verifier",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 82,
+      "key": "policy-contract-validator",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Policy Contract Validator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 83,
+      "key": "append-only-memory-writer",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Append-Only Memory Writer",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 84,
+      "key": "audit-trail-verifier",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Audit Trail Verifier",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 85,
+      "key": "data-boundary-enforcer",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Data Boundary Enforcer",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 86,
+      "key": "permission-scope-auditor",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Permission Scope Auditor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 87,
+      "key": "protected-action-gate",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Protected Action Gate",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 88,
+      "key": "incident-recorder",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Incident Recorder",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 89,
+      "key": "recovery-planner",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Recovery Planner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 90,
+      "key": "governance-drift-detector",
+      "phase": 9,
+      "phase_name": "Governance & Memory",
+      "title": "Governance Drift Detector",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 91,
+      "key": "worker-availability-monitor",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Worker Availability Monitor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 92,
+      "key": "queue-backlog-monitor",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Queue Backlog Monitor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 93,
+      "key": "runtime-latency-monitor",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Runtime Latency Monitor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 94,
+      "key": "execution-cost-monitor",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Execution Cost Monitor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 95,
+      "key": "error-rate-monitor",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Error Rate Monitor",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 96,
+      "key": "automated-recovery-coordinator",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Automated Recovery Coordinator",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 97,
+      "key": "repository-scorecard",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Repository Scorecard",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 98,
+      "key": "saas-operations-dashboard",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "SaaS Operations Dashboard",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 99,
+      "key": "customer-feedback-intake",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Customer Feedback Intake",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    },
+    {
+      "id": 100,
+      "key": "portfolio-improvement-planner",
+      "phase": 10,
+      "phase_name": "Operations & Growth",
+      "title": "Portfolio Improvement Planner",
+      "status": "planned",
+      "execution_mode": "not_implemented",
+      "owner_approval_required": true,
+      "acceptance": [
+        "Implementation, security review, automated tests and operational evidence required before activation"
+      ]
+    }
+  ]
+}
