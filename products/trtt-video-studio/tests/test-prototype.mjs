@@ -183,3 +183,29 @@ test('MP4 export never falls back to WebM or renames a WebM recording', () => {
   assert.doesNotMatch(match[1], /video\/webm/);
   assert.match(html, /No file was created/);
 });
+
+
+test('MP4 engine test bench generates synthetic canvas and audio fixtures without uploading media', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const harness = await readFile(new URL('../prototype/mp4-engine-test-bench.html', import.meta.url), 'utf8');
+  assert.match(harness, /mp4-export-engine\.mjs/);
+  assert.match(harness, /OfflineAudioContext/);
+  assert.match(harness, /বাংলা ঠিকভাবে দেখা যাচ্ছে/);
+  assert.match(harness, /H\.264 \+ AAC/);
+  assert.match(harness, /ftyp/);
+  assert.match(harness, /Download generated MP4/);
+  assert.match(harness, /does not upload media/i);
+});
+
+test('MP4 engine uses deterministic frame timestamps and bounded export duration', async () => {
+  const engine = await readFile(new URL('../prototype/mp4-export-engine.mjs', import.meta.url), 'utf8');
+  assert.match(engine, /buildFrameSchedule/);
+  assert.match(engine, /index \/ frameRate/);
+  assert.match(engine, /await videoSource\.add\(frame\.timestamp, frame\.duration\)/);
+  assert.match(engine, /await audioSource\.add\(audioBuffer\)/);
+  assert.match(engine, /maxDurationSeconds: 30/);
+  assert.match(engine, /video\/mp4/);
+  assert.match(engine, /ftyp/);
+  assert.match(engine, /VideoEncoder\.isConfigSupported/);
+  assert.match(engine, /AudioEncoder\.isConfigSupported/);
+});
