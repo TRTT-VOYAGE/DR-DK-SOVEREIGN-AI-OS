@@ -3367,3 +3367,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Scope: deterministic in-process `/healthz` checks with isolated fake environment; healthy configuration plus missing/malformed GitHub App ID, installation ID, private-key marker and ingress secret; liveness/readiness separation; no credential disclosure.
 - Production executor contacted: false. No real credentials, deployed Worker, secret store or production infrastructure accessed.
 - Activation remains conditional on CI tests, receipt upload, read-back and PR merge verification; no main write or production deployment.
+
+## 2026-12-03 — DK-005 merge verification and DK-006 End-to-End Readiness Gate
+
+- DK-005 Agent Executor Health Probe was merged to main as `828fe2d5b27f8900764fda7ca6bafd8762440686`; PR #241 was closed as merged after successful CI and main read-back.
+- Owner approved DK-006. Inspected main registry, execution plan, ingress/private-runtime/Agent Executor handlers, existing health probes, workflow and both canonical memory files before editing.
+- DK-006 scope: compose the actual ingress Worker, private-runtime handler and Agent Executor health handlers into one in-process readiness stack; use only isolated D1 schema metadata and synthetic fixture configuration.
+- Six scenarios: healthy full stack; missing D1 binding; missing runtime binding; missing runtime ingress binding; missing runtime callback secret; missing executor credentials. Every scenario checks ingress liveness separately from readiness; all degraded cases must return HTTP 503.
+- Receipt contract explicitly records production_ingress_contacted=false, production_d1_contacted=false, production_runtime_contacted=false and production_executor_contacted=false. No deployed Worker, production D1, production secret, customer row or GitHub App operation is contacted.
+- Added a dedicated probe, contract tests, registry activation criteria, execution-worker dispatch/test/artifact steps, updated trigger-routing regression tests and this append-only memory record.
+- Ollama Local AI Engine remains a separate future trigger and is not included in DK-006.
+- Branch: `feature/dk-006-end-to-end-readiness-gate-20261203`. CI, receipt upload, complete read-back and PR verification pending; no main write or production deployment.
