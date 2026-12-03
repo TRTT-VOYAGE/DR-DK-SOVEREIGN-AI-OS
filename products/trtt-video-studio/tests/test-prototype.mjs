@@ -68,3 +68,35 @@ test('rendering clearly excludes MP4 and audio mixing', () => {
   assert.match(html, /media\.muted=true/);
   assert.doesNotMatch(html, /audioContext\.createMediaStreamDestination/);
 });
+
+
+test('Video B clips are composited as a sequential picture-in-picture overlay', () => {
+  assert.match(html, /VIDEO TRACK B/);
+  assert.match(html, /ctx\\.drawImage\\(overlay,x,y,ow,oh\\)/);
+  assert.match(html, /syncOverlay\\(globalMs\\)/);
+  assert.match(html, /loadedOverlays/);
+});
+
+test('audio track supports imported clips with timeline offsets, trims and gain', () => {
+  assert.match(html, /AUDIO TRACK/);
+  assert.match(html, /function addAudioClip/);
+  assert.match(html, /timelineStart/);
+  assert.match(html, /decodeAudioData/);
+  assert.match(html, /createBufferSource/);
+  assert.match(html, /createMediaStreamDestination/);
+  assert.match(html, /gain\\.gain\\.value=item\\.clip\\.gain/);
+});
+
+test('WebM renderer mixes source video audio and scheduled audio assets', () => {
+  assert.match(html, /createMediaElementSource\\(media\\)/);
+  assert.match(html, /audioDestination\\.stream\\.getAudioTracks\\(\\)/);
+  assert.match(html, /opus/);
+  assert.match(html, /trtt-video-studio-mixed-render\\.webm/);
+});
+
+test('project version 2 saves audio edits and still loads version 1', () => {
+  assert.match(html, /version:2/);
+  assert.match(html, /audioClips:state\\.audioClips/);
+  assert.match(html, /\\[1,2\\]\\.includes\\(data\\.version\\)/);
+  assert.match(html, /data\\.audioClips\\?data\\.audioClips:\\[\\]/);
+});
