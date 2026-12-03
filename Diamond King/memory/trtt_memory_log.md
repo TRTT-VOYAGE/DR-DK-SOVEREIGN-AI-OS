@@ -3410,3 +3410,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - PR #243 is closed/merged. Main read-back at `209df7accf7f31a7b665562f38ad5a7334237f09` confirms the repaired probe, refined test, registry count 6, execution plan, workflow, and both canonical memory files.
 - The earlier note that a follow-up PR was required is historical and was resolved by PR #243. DK-006 is now integrated on main. CI evidence proves in-process contracts only; production ingress, D1, runtime, executor and GitHub App were not contacted, and no production deployment occurred.
 - Ollama Local AI Engine remains a separate future trigger, not part of DK-006.
+
+
+## 2026-12-03 — DK-007 Event Idempotency Audit — feature proposal
+
+- **Trigger:** DK-007 — Event Idempotency Audit; next available registry ID after DK-001–DK-006.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Branch:** `feature/dk-007-event-idempotency-audit-20261203`; based on main `0bbcebcb016ae573e80e9b0d8f86427327c2a0e0`.
+- **Preflight:** Registry confirmed 100 unique numbered entries, 6 implemented and DK-007 planned. Branch inventory pages 1–2 contained no DK-007 branch; the two existing DK-041/Ollama branches were left untouched. GitHub REST open-PR query returned an empty list at inspection time.
+- **Bounded scope:** Deterministic idempotency audit for the persistent file event journal plus existing isolated FakeD1 and stubbed-dispatch regression suites. No production service or cross-repository operation.
+- **Acceptance:** One accepted claim under 12 concurrent duplicate deliveries; terminal completion suppresses repeats; failed events retry with incremented attempt; stale locks return busy without lock stealing; malformed journal and invalid IDs fail closed.
+- **Changes proposed:** DK-007 registry activation criteria; dedicated audit runner and test; worker dispatch/test/receipt steps; execution plan; append-only memory and dashboard status.
+- **Safety boundary:** No production ingress, D1, runtime, executor, GitHub App, LLM or customer data contacted. The file journal remains single-host only; no distributed-lock claim.
+- **Verification at proposal creation:** Tests, CI receipt, branch read-back and PR are pending. Main remains 6/100 implemented until the proposal is reviewed and merged.
+- **Status:** IN PROGRESS — owner review required after CI and PR evidence.

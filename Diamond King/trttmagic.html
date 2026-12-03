@@ -640,6 +640,19 @@
 <section id="dk004-ci-repair-2026-12-03"><h2>DK-004 CI repair in progress</h2><p>Initial run <code>47066580780</code> failed at JavaScript parse time due to newline escaping. DK-004 has been returned to planned until repaired tests pass. No production runtime was contacted.</p></section>
 <section id="dk005-agent-executor-health-probe-2026-12-03"><h2>2026-12-03 — DK-005 Agent Executor Health Probe</h2><ul><li>Owner approved DK-005; baseline main had DK-001–DK-004 implemented and DK-005 planned.</li><li>In-process /healthz probe uses isolated fixtures to verify valid configuration and fail-closed missing/malformed GitHub App ID, installation ID, private-key marker and ingress secret.</li><li>Credential values are never included in health output or receipts; production_executor_contacted=false.</li><li>CI/read-back/PR verification required before main activation. No deployed Worker, real credential or production secret access.</li></ul></section>
 
+
+<section id="dk-007-event-idempotency-audit-2026-12-03">
+  <h2>2026-12-03 — DK-007 Event Idempotency Audit</h2>
+  <ul>
+    <li>Registry proposal: DK-007, deterministic CI audit; proposed count 7/100 on the feature branch. Main remains 6/100 until owner review and merge.</li>
+    <li>Branch: <code>feature/dk-007-event-idempotency-audit-20261203</code>.</li>
+    <li>Checks: concurrent duplicate suppression, completed-event terminal behavior, retry attempt sequencing, stale-lock fail-closed behavior, malformed journal rejection and invalid event ID rejection.</li>
+    <li>Existing D1 event-store and event-dispatch suites run with isolated FakeD1 and stubbed fetch.</li>
+    <li>No production ingress, D1, runtime, executor, GitHub App or LLM contact; no production deployment.</li>
+    <li>Status: implementation proposal; CI and PR verification pending.</li>
+  </ul>
+</section>
+
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

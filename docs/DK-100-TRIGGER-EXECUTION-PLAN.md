@@ -12,9 +12,9 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 ## Current registry
 Machine-readable source: `config/dk-100-trigger-registry.json`.
 - Registered: **100**
-- Implemented: **6** (DK-001 through DK-006)
-- Active: **001–006**
-- Planned and fail-closed: **007–100**
+- Implemented: **7** (DK-001 through DK-007)
+- Active: **001–007**
+- Planned and fail-closed: **008–100**
 
 Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
 
@@ -33,7 +33,7 @@ A dedicated deterministic probe queries only SQLite schema metadata through a D1
 A deterministic in-process contract probe exercises the private runtime /healthz handler using isolated fake service bindings. It verifies healthy readiness and fail-closed readiness when ingress binding or callback secret is missing, or when the Agent Executor is unavailable or throws. It preserves the distinction between liveness (alive) and readiness (ready / not_ready). Five scenario tests and the receipt passed in GitHub Actions run 47066816513. The receipt records production_runtime_contacted=false. This does not contact a deployed Cloudflare Worker or prove production availability.
 
 ## Next critical milestone
-Implement DK-006 — End-to-End Readiness Gate, then DK-007 — Event Idempotency Audit.
+DK-006 — End-to-End Readiness Gate and DK-007 — Event Idempotency Audit are implemented on the proposal branch; next planned milestone is DK-008 — Callback Integrity Audit.
 
 ## Deployment boundary
 This change does not deploy Cloudflare Workers, alter D1, access production secrets or write to another repository. Production deployment is a separate operation.
@@ -50,3 +50,8 @@ An in-process probe exercises the existing Agent Executor `/healthz` handler wit
 
 ## DK-006 — End-to-End Readiness Gate
 A deterministic integration probe composes the actual ingress Worker `/healthz` and `/readyz` handlers, the private-runtime `/healthz` handler and the Agent Executor `/healthz` handler in one in-process stack. It verifies one healthy path plus fail-closed paths for missing D1 binding, runtime binding, runtime ingress binding, callback secret and executor credentials. Liveness remains `alive` and separate from readiness; degraded readiness returns HTTP 503. The D1 binding returns schema metadata from an isolated fixture only, and synthetic credentials are never used for GitHub operations. The receipt explicitly records all four production-contact flags as false. This proves the composed handler contracts in CI only; it does not prove deployed Cloudflare, production D1, real secrets or live executor availability.
+
+
+## DK-007 — Event Idempotency Audit
+
+A deterministic CI audit exercises the persistent single-host file event journal under duplicate concurrency and retry conditions. Twelve concurrent deliveries of one stable event ID must produce exactly one accepted claim; completed events remain terminal; failed events may retry with the next attempt number; stale locks return busy without lock stealing; malformed journals and invalid IDs fail closed. The same worker run executes the existing D1 event-store suite with isolated FakeD1 and the event-dispatch suite with stubbed fetch. The receipt records all production-contact flags as false. This is not a distributed-lock or production Cloudflare D1 guarantee.
