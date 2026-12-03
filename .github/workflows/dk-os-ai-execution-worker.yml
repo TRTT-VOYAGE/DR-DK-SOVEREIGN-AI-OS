@@ -1,0 +1,71 @@
+name: "👑💎 DR-DK OS-AI — 100 Trigger Execution Worker"
+on:
+  workflow_dispatch:
+    inputs:
+      trigger_id:
+        description: "Implemented trigger ID (only 1 is active; planned IDs fail closed)"
+        required: true
+        default: "1"
+        type: string
+  push:
+    branches: ["main","feature/**"]
+    paths:
+      - "config/dk-100-trigger-registry.json"
+      - "scripts/dk_os_ai_trigger.mjs"
+      - "tests/test_dk_os_ai_trigger.mjs"
+      - ".github/workflows/dk-os-ai-execution-worker.yml"
+      - "agent-bridge/**"
+      - "tests/test_kings_trigger_*.mjs"
+      - "schemas/kings-trigger-task-state.schema.json"
+      - "scripts/validate_kings_trigger_state.py"
+permissions:
+  contents: read
+concurrency:
+  group: dk-os-ai-execution-worker-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  execute-trigger:
+    name: "Run bounded Trigger 001 repository health audit"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        name: Checkout trusted repository code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate 100-trigger registry and fail-closed routing
+        run: node --test tests/test_dk_os_ai_trigger.mjs
+      - name: Run Agent Bridge, Worker, Runtime, Executor and Trigger contract tests
+        run: >-
+          node --test
+          tests/test_kings_trigger_agent_bridge.mjs
+          tests/test_kings_trigger_worker.mjs
+          tests/test_kings_trigger_private_runtime.mjs
+          tests/test_kings_trigger_agent_executor.mjs
+          tests/test_kings_trigger_d1_event_store.mjs
+          tests/test_kings_trigger_github_write_client.mjs
+          tests/test_kings_trigger_event_dispatch.mjs
+          tests/test_kings_trigger_comment.mjs
+          tests/test_kings_trigger_queue.mjs
+          tests/test_kings_trigger_ui.mjs
+      - name: Validate durable task-state schema and example
+        run: python scripts/validate_kings_trigger_state.py
+      - name: Run durable task-state unit tests
+        run: python -m unittest tests.test_kings_trigger_state -v
+      - name: Write truthful execution receipt
+        env:
+          DK_TRIGGER_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger_id || '1' }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: node scripts/dk_os_ai_trigger.mjs
+      - name: Upload execution receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-trigger-001-receipt-${{ github.run_number }}
+          path: artifacts/dk-trigger-001-receipt.json
+          if-no-files-found: error
+          retention-days: 90

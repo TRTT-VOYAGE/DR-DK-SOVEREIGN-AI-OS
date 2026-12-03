@@ -7,6 +7,10 @@ on:
       - "main"
       - "feature/**"
     paths:
+      - "config/dk-100-trigger-registry.json"
+      - "scripts/dk_os_ai_trigger.mjs"
+      - "tests/test_dk_os_ai_trigger.mjs"
+      - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
       - "tests/test_kings_trigger_worker.mjs"
       - "tests/test_kings_trigger_private_runtime.mjs"
@@ -109,6 +113,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Run DK-100 trigger registry contract tests
+        run: node --test tests/test_dk_os_ai_trigger.mjs
       - name: Run KING trigger UI contract tests
         run: node --test tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
