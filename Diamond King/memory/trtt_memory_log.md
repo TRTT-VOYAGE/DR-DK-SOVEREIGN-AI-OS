@@ -3305,3 +3305,30 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Added a registry consistency regression test for the two implemented triggers and 98 planned triggers.
 - Conflict-resolved merge commit will retain the original PR head and current main as its two parents. No main write, force-push, deployment, secret access or external repository mutation.
 - PR #237 remains subject to GitHub Actions checks and owner review; no merge is claimed.
+
+
+## 2026-12-03 — PR #237 merge and DK-003 D1 Readiness Probe — feature implementation
+
+- Owner explicitly approved all completed work and future bounded DR-DK work. PR #237 was rechecked after seven successful GitHub Actions checks and clean mergeability, then squash-merged as c0e48831b298c51095a6e9229667b85c3122935b.
+- Main read-back confirmed README, DK-100 execution plan, both canonical memory files and the registry regression test after merge.
+- Started the next lowest-numbered planned trigger, DK-003 D1 Readiness Probe, on feature branch feature/dk-003-d1-readiness-probe-20261203.
+- Scope: read SQLite schema metadata only through a D1-compatible binding; require the six canonical tables; fail closed for missing binding, malformed result, query error or missing tables; emit a non-secret receipt with production_d1_contacted=false.
+- No production D1 binding/data, Cloudflare deployment, secrets, customer rows, external repository or main branch writes are touched.
+- DK-003 must remain unactivated until CI checks and read-back prove the implementation; then open/update one PR for owner review.
+
+
+## 2026-12-03 — DK-003 workflow syntax repair
+
+- Initial feature-branch Actions run 47065840948 failed before job creation (zero jobs); the workflow-dispatch validation command was a plain YAML scalar containing a colon-space sequence.
+- Changed that command to a folded YAML block scalar so the embedded JavaScript is parsed as a shell command, not YAML mapping syntax.
+- Corrected the registry test title to match its asserted three implemented / 97 planned state.
+- The initial failure is retained as evidence; rerun required before DK-003 can be marked verified.
+
+
+## 2026-12-03 — DK-003 CI verification correction
+
+- Follow-up to workflow syntax repair: GitHub Actions execution worker run 47065964770 completed SUCCESS; registry routing tests, DK-003 D1 readiness contract tests, DK-003 probe execution, DK-002 contract/probe, Agent Bridge/Worker/Runtime/Executor/queue/UI tests, task-state schema validation, Python unit tests, and receipt uploads all passed.
+- Governance Contract Validation run 47065964799 SUCCESS; Auto-Pilot run 47065964782 SUCCESS.
+- DK-003 CI artifact: dk-trigger-003-d1-readiness-10 (artifact 15699781141).
+- DK-003 remains a deterministic CI probe using an in-memory D1-compatible binding. It does not contact deployed Cloudflare D1 or establish production readiness.
+- This append supersedes the earlier note saying a rerun was still required. Feature branch remains under review; no PR was open at the time of this entry.

@@ -606,6 +606,35 @@
 <section id="dk-trigger-002-ci-refinement-2026-12-03"><h2>2026-12-03 — Trigger 002 CI test refinement</h2><ul><li>First run 47060956840 found an over-broad test matching the plain word "secrets" in explanatory limitation text, not an actual credential.</li><li>Adjusted receipt limitation wording. Re-run required; no verified trigger count increase until checks pass.</li></ul></section>
 
 <section id="dk-trigger-002-ci-pass-2026-12-03"><h2>2026-12-03 — Trigger 002 CI verification</h2><ul><li>GitHub Actions run 47061061380 completed SUCCESS; Trigger 002 contract tests and deterministic ingress probe passed alongside existing Agent Bridge/Worker/Runtime/Executor and task-state tests.</li><li>Trigger 002 receipt artifact ID 15697710542 (627 bytes); Trigger 001 receipt artifact ID 15697730274.</li><li>Probe is CI-local with in-memory bindings; deployment_probe_performed=false. No production endpoint or credentials were accessed.</li><li>PR #236 remains open and unmerged. Main registry remains at one implemented trigger until owner merge; branch registry contains two.</li></ul></section>
+
+<section id="dk003-d1-readiness-probe-2026-12-03">
+  <h2>2026-12-03 — PR #237 merged; DK-003 D1 Readiness Probe started</h2>
+  <ul>
+    <li>PR #237 merged as <code>c0e48831b298c51095a6e9229667b85c3122935b</code> after seven successful checks; main read-back verified the five key files.</li>
+    <li>Owner authorized future bounded DR-DK work. DK-003 began on feature branch <code>feature/dk-003-d1-readiness-probe-20261203</code>.</li>
+    <li>Probe reads schema metadata only, checks six required tables, fails closed on degraded/malformed D1 bindings and emits a non-secret receipt with <code>production_d1_contacted=false</code>.</li>
+    <li>CI, branch read-back and PR review are pending. No production D1 access, deployment, secret access or main write.</li>
+  </ul>
+</section>
+
+<section id="dk003-workflow-syntax-repair-2026-12-03">
+  <h2>2026-12-03 — DK-003 workflow syntax repair</h2>
+  <ul>
+    <li>Initial Actions run <code>47065840948</code> failed before job creation; GitHub reported zero jobs.</li>
+    <li>Root cause: workflow-dispatch validation command was authored as a plain YAML scalar containing a colon-space sequence.</li>
+    <li>Replaced it with a folded YAML block scalar and corrected the trigger registry test title.</li>
+    <li>Rerun and CI evidence remain pending; DK-003 is not yet verified.</li>
+  </ul>
+</section>
+<section id="dk003-ci-verification-correction-2026-12-03">
+  <h2>DK-003 CI verification — PASS</h2>
+  <ul>
+    <li>Execution worker run <code>47065964770</code>: SUCCESS; D1 readiness contract tests, probe execution and receipt upload passed.</li>
+    <li>Governance Contract Validation <code>47065964799</code>: SUCCESS; Auto-Pilot <code>47065964782</code>: SUCCESS.</li>
+    <li>Artifact <code>dk-trigger-003-d1-readiness-10</code> (15699781141).</li>
+    <li>CI uses an in-memory D1-compatible binding only; deployed Cloudflare D1 was not contacted.</li>
+  </ul>
+</section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

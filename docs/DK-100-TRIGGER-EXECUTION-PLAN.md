@@ -12,9 +12,9 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 ## Current registry
 Machine-readable source: `config/dk-100-trigger-registry.json`.
 - Registered: **100**
-- Implemented: **2** (DK-001 and DK-002)
-- Active: **001–002**
-- Planned and fail-closed: **003–100**
+- Implemented: **3** (DK-001, DK-002 and DK-003)
+- Active: **001–003**
+- Planned and fail-closed: **004–100**
 
 Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
 
@@ -26,8 +26,11 @@ The receipt explicitly records `model_runtime_invoked: false`. This proves GitHu
 ## Activation policy
 A trigger remains planned until its code, security boundary, tests and operational evidence are complete. Selecting a planned trigger fails closed. Never mark all 100 active merely because they are registered.
 
+## DK-003 — D1 Readiness Probe
+A dedicated deterministic probe queries only SQLite schema metadata through a D1-compatible binding and verifies the six canonical DR-DK tables. Missing bindings, malformed results, query errors or missing tables fail closed. The receipt contains table names only and explicitly records `production_d1_contacted: false`. GitHub Actions runs the healthy/degraded contract tests and uploads a receipt. This is not a live Cloudflare D1 check.
+
 ## Next critical milestone
-Implement DK-002 through DK-006 as live readiness probes against deployed ingress, D1, private runtime and Agent Executor. Then connect a real model provider through a separately configured secret-managed adapter. No credentials belong in this repository.
+Implement DK-004 — Private Runtime Health Probe, keeping runtime liveness/readiness distinct from D1 schema readiness. Then DK-005 — Agent Executor Health Probe and DK-006 — End-to-End Readiness Gate. Production probes and deployments remain separate, explicitly authorized operations.
 
 ## Deployment boundary
 This change does not deploy Cloudflare Workers, alter D1, access production secrets or write to another repository. Production deployment is a separate operation.
