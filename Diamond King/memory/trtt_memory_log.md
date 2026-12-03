@@ -3559,3 +3559,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Added capability checks, missing-source and trim validation, recorder error handling, stream cleanup and automated source-level regression tests.
 - CI and browser manual tests are pending at this memory entry; do not claim a verified downloadable file until a real browser render is exercised.
 - PR #253 remains OPEN/DRAFT and unmerged. No direct main write, vendor provisioning, new repository, paid service or deployment.
+
+
+
+## 2026-12-03 — TRTT Video Studio render-stage CI verification
+
+- **PR:** #253 remains OPEN, DRAFT, unmerged; branch `feature/trtt-video-studio-foundation-20261203`.
+- **Verified code/test commit:** `20458ad07774f0ee721ab805588b13a1512221183`; Product Factory CI run `47095436415` completed SUCCESS and the Video Studio Node suite reported 8 tests, 8 passed, 0 failed.
+- **Latest architecture-head verification before this memory append:** `54e3fa4a50d1c64ad03c1af82a481db02bc6cb37`; PR workflows `47095586309` (Product Factory CI), `47095586240` (trigger validation), and `47095586417` (Local Brain Starter CI) all completed SUCCESS. Product Factory log again confirms Video Studio tests 8/8 PASS.
+- **Separate workflow caveat:** push-triggered execution-worker run `47095575079` reported failure and returned zero jobs from the Jobs API. Its root cause is NOT VERIFIED; it is separate from the successful PR Product Factory and PR check workflows. No repair or retry was performed as part of this product-render task.
+- **Read-back:** renderer, tests, README, architecture, memory and TRTT MAGIC mirror were fetched from the feature branch. Browser runtime, actual WebM download, device/codec matrix and Bangla font visual QA remain NOT TESTED.
+- **Renderer scope:** browser-local, real-time, silent WebM; ordered Video A clips, trim ranges and caption overlays. No MP4, audio mix, Video B compositing, hosted FFmpeg workers, AI, cloud services, billing or deployment.
+- No direct main write, merge, repository promotion, vendor provisioning or paid service.
