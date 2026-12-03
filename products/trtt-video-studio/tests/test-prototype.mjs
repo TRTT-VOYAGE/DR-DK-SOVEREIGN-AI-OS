@@ -187,7 +187,7 @@ test('legacy Video B start/end transforms remain the fallback when no keyframes 
 });
 
 test('Video B keyframe editor exposes four easing modes backed by shared deterministic interpolation', () => {
-  for (const fragment of ["'linear','ease-in','ease-out','ease-in-out'", "previous.easing === 'ease-in'", "previous.easing === 'ease-out'", "previous.easing === 'ease-in-out'", "Math.pow(-2 * raw + 2, 2) / 2"]) {
+  for (const fragment of ["['linear', 'ease-in', 'ease-out', 'ease-in-out']", "previous.easing === 'ease-in'", "previous.easing === 'ease-out'", "previous.easing === 'ease-in-out'", "Math.pow(-2 * raw + 2, 2) / 2"]) {
     assert.ok(timelineCore.includes(fragment), 'missing shared easing behavior: '+fragment);
   }
   assert.match(html, /Segment easing/);
