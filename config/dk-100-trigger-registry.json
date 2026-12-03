@@ -3,12 +3,13 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 4,
+  "implemented_trigger_count": 5,
   "active_trigger_ids": [
     1,
     2,
     3,
-    4
+    4,
+    5
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -87,11 +88,16 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Agent Executor Health Probe",
-      "status": "planned",
-      "execution_mode": "not_implemented",
-      "owner_approval_required": true,
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Exercise Agent Executor /healthz in-process with isolated fixture configuration only; never contact a deployed Worker",
+        "Verify healthy readiness requires numeric GitHub App ID, numeric installation ID, PEM private-key marker and a valid hexadecimal ingress secret",
+        "Verify missing or malformed App ID, installation ID, private key and ingress secret fail closed",
+        "Keep liveness alive distinct from readiness configured/not_configured; expose no credential values",
+        "Emit non-secret CI receipt with production_executor_contacted=false and scenario outcomes",
+        "Run contract tests and upload receipt in GitHub Actions"
       ]
     },
     {
