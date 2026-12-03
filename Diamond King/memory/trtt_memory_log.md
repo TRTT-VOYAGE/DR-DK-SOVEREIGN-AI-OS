@@ -3401,3 +3401,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - PR #242 was merged at the earlier head `420d6bb9ba194184bdde56d00a1dd349b6bd2d36` as merge commit `3c6d89a453687478490d278f946f1062680bc1b0`, before the subsequent CI repairs. Main now contains the DK-006 registry, plan, workflow and initial probe/tests, but not the follow-up fixture/test repairs.
 - Follow-up PR is required to bring the verified repair commits to main. Do not mark the repaired DK-006 implementation fully integrated until that follow-up PR is checked, merged and read back from main.
 - No production ingress, D1, runtime, executor or GitHub App operation was contacted. No production deployment was performed. Ollama remains separate and out of scope.
+
+## 2026-12-03 — DK-006 final merge and main read-back — PASS
+
+- Follow-up PR #243 was squash-merged successfully as `209df7accf7f31a7b665562f38ad5a7334237f09` after final-head checks passed.
+- Final-head Execution Worker run `47070874672` completed SUCCESS on `60436abdfbeed3eacfd3336f5d937397934d4427`; DK-006 tests and probe passed, all existing contract/state tests passed, and receipt artifact `dk-trigger-006-end-to-end-readiness-26` (ID `15701611956`, 932 bytes) uploaded successfully.
+- PR checks passed: clickable trigger panel run `47070902648`; Engine Foundation Metadata Pilot run `47070902810`; Core-03 Public Metadata Pilot run `47070902586`.
+- PR #243 is closed/merged. Main read-back at `209df7accf7f31a7b665562f38ad5a7334237f09` confirms the repaired probe, refined test, registry count 6, execution plan, workflow, and both canonical memory files.
+- The earlier note that a follow-up PR was required is historical and was resolved by PR #243. DK-006 is now integrated on main. CI evidence proves in-process contracts only; production ingress, D1, runtime, executor and GitHub App were not contacted, and no production deployment occurred.
+- Ollama Local AI Engine remains a separate future trigger, not part of DK-006.
