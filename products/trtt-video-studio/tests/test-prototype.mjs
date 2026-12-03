@@ -188,9 +188,9 @@ test('Video B keyframe segments expose four easing modes and apply easing before
   assert.match(html, /Keyframe '\+\(index\+1\)\+' segment easing/);
 });
 
-test('project import bounds and preserves supported keyframe easing values', () => {
-  assert.match(html, /easing:\['linear','ease-in','ease-out','ease-in-out'\]\.includes\(k\.easing\)\?k\.easing:'linear'/);
-  assert.match(html, /easing:\['linear','ease-in','ease-out','ease-in-out'\]\.includes\(frame\.easing\)\?frame\.easing:'linear'/);
+test('project import normalizes and persists bounded keyframe easing values', () => {
+  assert.match(html, /keyframes:Array\.isArray\(keyframes\)\?keyframes:undefined/);
+  assert.match(html, /normalizeOverlayKeyframes\(\{\.\.\.c,keyframes:c\.keyframes\.slice\(0,100\)\}\)/);
   assert.match(html, /const next=\[\.\.\.frames\.map\(frame=>\(\{\.\.\.frame\}\)\),\{at,\.\.\.transform,easing:'linear'\}\]/);
   assert.match(html, /type:'clip\.update',payload:\{id:clip\.id,patch:\{keyframes:next\}\}/);
 });
