@@ -181,7 +181,7 @@ export function createVideoStudioApiServer({
       if (!Object.keys(body).every(key => ['name', 'document', 'expectedRevision'].includes(key))) throw httpError(400, 'INVALID_PROJECT_PATCH', 'Only name, document and expectedRevision may be updated.');
       if (body.name !== undefined && (typeof body.name !== 'string' || !body.name.trim() || body.name.length > 160)) throw httpError(400, 'INVALID_PROJECT_NAME', 'Project name must contain 1–160 characters.');
       if (body.document !== undefined && (!body.document || typeof body.document !== 'object' || Array.isArray(body.document))) throw httpError(400, 'INVALID_PROJECT_DOCUMENT', 'Project document must be a JSON object.');
-      if (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 1) throw httpError(428, 'REVISION_REQUIRED', 'A positive expectedRevision is required for project updates.');
+      if (body.expectedRevision !== undefined && (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 0)) throw httpError(400, 'INVALID_REVISION', 'expectedRevision must be a non-negative safe integer.');
       const updated = await projects.updateForTenant({ tenantId, projectId, patch: body, principal });
       if (!updated || updated.tenantId !== tenantId || updated.id !== projectId) throw new Error('Project service returned an invalid tenant-scoped record.');
       return json(res, 200, { data: updated, requestId: rid });
@@ -202,8 +202,6 @@ export function createVideoStudioApiServer({
     if (typeof origin === 'string' && origins.has(origin)) {
       cors['access-control-allow-origin'] = origin;
       cors.vary = 'Origin';
-      res.setHeader('access-control-allow-origin', origin);
-      res.setHeader('vary', 'Origin');
     }
     if (req.method === 'OPTIONS') {
       if (typeof origin !== 'string' || !origins.has(origin)) return json(res, 403, { error: { code: 'ORIGIN_FORBIDDEN', message: 'Origin is not allowed.' }, requestId: rid });

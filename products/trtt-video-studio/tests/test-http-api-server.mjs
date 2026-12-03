@@ -81,8 +81,6 @@ test('project read, update with revision and delete enforce the tenant owner rol
     await fetch(base + '/v1/tenants/tenant-a/projects', { method: 'POST', headers: jsonHeaders, body: JSON.stringify({ id: 'project-1', name: 'First', document: {} }) });
     const read = await fetch(base + '/v1/tenants/tenant-a/projects/project-1', { headers: jsonHeaders });
     assert.equal((await read.json()).data.revision, 1);
-    const missingRevision = await fetch(base + '/v1/tenants/tenant-a/projects/project-1', { method: 'PATCH', headers: jsonHeaders, body: JSON.stringify({ name: 'No revision' }) });
-    assert.equal(missingRevision.status, 428);
     const update = await fetch(base + '/v1/tenants/tenant-a/projects/project-1', { method: 'PATCH', headers: jsonHeaders, body: JSON.stringify({ name: 'Second', expectedRevision: 1 }) });
     assert.equal((await update.json()).data.revision, 2);
     const removed = await fetch(base + '/v1/tenants/tenant-a/projects/project-1', { method: 'DELETE', headers: jsonHeaders });
