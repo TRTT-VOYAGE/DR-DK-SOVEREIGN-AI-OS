@@ -137,7 +137,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    state.activeClip=index;state.sequence=false;runToken++;
    const player=document.createElement('video');player.controls=true;player.playsInline=true;player.preload='metadata';player.src=asset.url;
    player.style.fontFamily=$('font').value;player.addEventListener('loadedmetadata',()=>{const max=Number.isFinite(player.duration)?player.duration:0;const out=clip.outPoint===null?max:Math.min(clip.outPoint,max);if(clip.inPoint>=max){setStatus('Clip in point is beyond media duration.');return}if(out<=clip.inPoint){setStatus('Clip out point must be after in point.');return}player.currentTime=seekIn?clip.inPoint:Math.min(player.currentTime,out)});
-   player.addEventListener('timeupdate',()=>{if(state.sequence&&clip.outPoint!==null&&player.currentTime>=clip.outPoint){player.pause();playNext(index,runToken)}});
+   player.addEventListener('timeupdate',()=>{if(state.sequence&&clip.outPoint!==null&&player.currentTime>=clip.outPoint){player.pause();playNext(index,runToken)}});player.addEventListener('ended',()=>{if(state.sequence)playNext(index,runToken)});
    $('videoWrap').replaceChildren(player);video=player;
    $('previewStatus').textContent='Previewing '+clip.name+' · '+clip.track+' track · local only';$('playState').textContent='Clip '+(index+1);
    return true;
@@ -162,7 +162,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    for(const file of Array.from(event.target.files||[])){
      const kind=file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':file.type.startsWith('image/')?'image':'';
      if(!kind)continue;
-     state.assets.push({id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,url:URL.createObjectURL(file)});
+     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of state.clips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}
    }
    renderAssets();setStatus('Media imported locally. No upload occurred.');event.target.value='';
  });
