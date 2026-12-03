@@ -3433,3 +3433,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Governance Contract Validation run 47076825030: SUCCESS. Auto-Pilot run 47076825093: SUCCESS. PR required checks are being reconciled against the final head.
 - No production D1, Cloudflare runtime, external repository, deployment, secret or main-branch write was contacted. Trigger registry count was not changed.
 - **Verified boundary:** memory journal is an adapter contract backed only by CI fixture storage; production persistence/recovery is NOT VERIFIED. Dashboard uses public GitHub registry/PR/Actions/memory-commit metadata; durable task feed is NOT CONNECTED.
+
+
+## 2026-12-03 — Core capability foundation merge-state correction (live GitHub read-back)
+
+- **PR #246:** VERIFIED MERGED; state=closed, merged=true; merged_at=2026-12-03T09:35:20Z; merge commit `709012331231c0f974dd00ee67d2c27785b8f944`; 11 files changed. The earlier entries that describe PR #246 as OPEN/unmerged are historical pre-merge snapshots and are superseded by this correction; they remain unchanged for audit history.
+- **Main implementation:** Memory OS journal contract, scoped Write Power adapter reuse, mobile-first read-only Command Dashboard, and implementation documentation are present from the merged PR.
+- **Current limitations remain:** production D1 persistence, backup/restore and fresh-session recovery are NOT VERIFIED; production GitHub App credentials and universal multi-repository write orchestration are NOT VERIFIED; dashboard durable task/event feed remains NOT CONNECTED.
+- **PR #245 (DK-007):** separately VERIFIED OPEN and unmerged at this read-back. Do not treat its feature-branch trigger count (7) as main. Main registry remains 6/100 until PR #245 is reviewed and merged.
+- **Correction branch:** fix/core-capability-merge-state-20261203. This entry records a read-back correction only; no trigger IDs or production capabilities are activated by it.
