@@ -198,3 +198,10 @@ Video B motion keyframes now expose a per-keyframe segment easing selector: line
 - Fix commits: 3e5ce9a8898171bf254d0fd788b192eded639cb7; fc180f4862fab59b76d3d892ec3d55f7a2b46dda; b26845a4e724e630c2ec93f994c70ae59f01ca46.
 - Post-fix Product Factory CI, final branch-head read-back and real-browser/real-media export QA are pending. Do not mark the fix PASS until a fresh CI run confirms it.
 - PR #253 remains OPEN and unmerged. No deployment, paid provider, external encoder or secret provisioning performed; owner retains merge authority.
+
+
+## 2026-12-03 — Genuine MP4 export workstream
+
+The current MediaRecorder MP4 option is experimental and does not satisfy the MVP MP4 acceptance gate. The next engineering increment is a separate MP4 export adapter using a validated MP4 muxing layer (Mediabunny is the preferred spike candidate) and runtime checks for exact H.264/AVC and AAC encoder configurations. The editor-composed canvas must be encoded using explicit frame timestamps; timeline audio must be mixed against the same project time origin. Unsupported browser/device configurations must fail clearly or route to a future isolated FFmpeg worker; never rename WebM as MP4 or silently downgrade the requested export.
+
+This is an engineering direction, not a completed implementation. Real MP4 container inspection, audio/video sync, playback, Android/iOS coverage and Bangla typography rendering remain **NOT TESTED** until fixture-based QA evidence is recorded.
