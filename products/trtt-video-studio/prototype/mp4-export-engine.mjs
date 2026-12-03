@@ -60,6 +60,65 @@ export function validateMp4ExportInputs({
   return { frameCount: buildFrameSchedule(durationSeconds, frameRate).length, durationTolerance };
 }
 
+/**
+ * Seek a decoded HTMLVideoElement to a requested source timestamp.
+ * Resolves only after the browser reports seek completion and a drawable frame.
+ * This is the deterministic source-frame boundary used by the future editor adapter.
+ */
+function waitForMediaEvent(video, successEvent, { signal, timeoutMs }) {
+  return new Promise((resolve, reject) => {
+    let timer;
+    const cleanup = () => {
+      clearTimeout(timer);
+      video.removeEventListener(successEvent, onSuccess);
+      video.removeEventListener('error', onError);
+      signal?.removeEventListener('abort', onAbort);
+    };
+    const onSuccess = () => { cleanup(); resolve(); };
+    const onError = () => { cleanup(); reject(new Error('The browser failed while decoding the source video.')); };
+    const onAbort = () => { cleanup(); reject(new DOMException('Video frame seek cancelled.', 'AbortError')); };
+    if (signal?.aborted) return onAbort();
+    video.addEventListener(successEvent, onSuccess, { once: true });
+    video.addEventListener('error', onError, { once: true });
+    signal?.addEventListener('abort', onAbort, { once: true });
+    timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Timed out waiting for source video event: '+successEvent+'.'));
+    }, timeoutMs);
+  });
+}
+
+export async function seekVideoToTime(video, seconds, { signal, timeoutMs = 10_000 } = {}) {
+  if (!video || typeof video.addEventListener !== 'function' ||
+      typeof video.removeEventListener !== 'function' ||
+      typeof video.currentTime !== 'number') {
+    throw new TypeError('A browser HTMLVideoElement is required.');
+  }
+  if (!Number.isFinite(seconds) || seconds < 0) {
+    throw new RangeError('Source seek time must be a non-negative finite number.');
+  }
+  if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > 60_000) {
+    throw new RangeError('Seek timeout must be between 1 and 60000 milliseconds.');
+  }
+  if (signal?.aborted) throw new DOMException('Video frame seek cancelled.', 'AbortError');
+  if (video.readyState < 1) {
+    await waitForMediaEvent(video, 'loadedmetadata', { signal, timeoutMs });
+  }
+  if (!Number.isFinite(video.duration) || seconds > video.duration) {
+    throw new RangeError('Requested source timestamp is outside the video duration.');
+  }
+  if (Math.abs(video.currentTime - seconds) > 0.0005) {
+    const seeked = waitForMediaEvent(video, 'seeked', { signal, timeoutMs });
+    video.currentTime = seconds;
+    await seeked;
+  }
+  if (video.readyState < 2) {
+    await waitForMediaEvent(video, 'loadeddata', { signal, timeoutMs });
+  }
+  if (signal?.aborted) throw new DOMException('Video frame seek cancelled.', 'AbortError');
+  return { requestedTime: seconds, actualTime: video.currentTime, readyState: video.readyState };
+}
+
 export async function assertMp4EncoderSupport({
   width = DEFAULT_MP4_CONFIG.width, height = DEFAULT_MP4_CONFIG.height,
   frameRate = DEFAULT_MP4_CONFIG.frameRate, audioBuffer
