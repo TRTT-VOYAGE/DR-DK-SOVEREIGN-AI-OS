@@ -1,22 +1,14 @@
 /**
  * TRTT Video Studio — deterministic MP4 engine foundation.
  *
- * This module deliberately does not own editor state or decode source media.
- * The caller supplies a fully composed canvas frame-by-frame and one
- * timeline-aligned, already-mixed AudioBuffer. That boundary keeps timeline
- * decisions separate from container/codec work.
- *
+ * The caller supplies composed canvas frames and one timeline-aligned,
+ * already-mixed AudioBuffer. Editor decoding/mixing remains a separate layer.
  * Mediabunny is loaded lazily from a pinned CDN build for this prototype.
- * Production packaging must vendor/bundle the dependency and review MPL-2.0.
  */
-
 export const MP4_ENGINE_VERSION = 'mediabunny@1.66.5';
 export const DEFAULT_MP4_CONFIG = Object.freeze({
-  width: 1280,
-  height: 720,
-  frameRate: 30,
-  videoBitrate: 5_000_000,
-  audioBitrate: 192_000,
+  width: 1280, height: 720, frameRate: 30,
+  videoBitrate: 5_000_000, audioBitrate: 192_000,
   maxDurationSeconds: 30
 });
 
@@ -28,6 +20,9 @@ export function buildFrameSchedule(durationSeconds, frameRate = DEFAULT_MP4_CONF
     throw new RangeError('Frame rate must be an integer from 1 to 60.');
   }
   const frameCount = Math.ceil(durationSeconds * frameRate);
+  if (!Number.isSafeInteger(frameCount) || frameCount > 100_000) {
+    throw new RangeError('The requested frame schedule exceeds the safe in-memory limit.');
+  }
   return Array.from({ length: frameCount }, (_, index) => ({
     index,
     timestamp: index / frameRate,
@@ -35,11 +30,39 @@ export function buildFrameSchedule(durationSeconds, frameRate = DEFAULT_MP4_CONF
   }));
 }
 
+/** Pure preflight validation, kept separate so malformed jobs fail before codecs or muxers allocate resources. */
+export function validateMp4ExportInputs({
+  durationSeconds, frameRate = DEFAULT_MP4_CONFIG.frameRate,
+  width = DEFAULT_MP4_CONFIG.width, height = DEFAULT_MP4_CONFIG.height,
+  audioBuffer, maxDurationSeconds = DEFAULT_MP4_CONFIG.maxDurationSeconds
+} = {}) {
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) {
+    throw new RangeError('Export duration must be a positive finite number.');
+  }
+  if (!Number.isFinite(maxDurationSeconds) || maxDurationSeconds <= 0 || durationSeconds > maxDurationSeconds) {
+    throw new RangeError('Export duration exceeds the configured '+maxDurationSeconds+' second limit.');
+  }
+  if (!Number.isInteger(frameRate) || frameRate < 1 || frameRate > 60) {
+    throw new RangeError('Frame rate must be an integer from 1 to 60.');
+  }
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 16 || height < 16 || width > 3840 || height > 2160 || width * height > 8_294_400) {
+    throw new RangeError('Canvas dimensions must be valid and no larger than 3840×2160.');
+  }
+  if (!audioBuffer || !Number.isFinite(audioBuffer.sampleRate) || audioBuffer.sampleRate < 8_000 ||
+      !Number.isInteger(audioBuffer.numberOfChannels) || audioBuffer.numberOfChannels < 1 ||
+      !Number.isFinite(audioBuffer.duration) || !Number.isInteger(audioBuffer.length) || audioBuffer.length < 1) {
+    throw new TypeError('A decoded, timeline-mixed AudioBuffer is required for MP4 export.');
+  }
+  const durationTolerance = Math.max(1 / audioBuffer.sampleRate, 0.0001);
+  if (Math.abs(audioBuffer.duration - durationSeconds) > durationTolerance) {
+    throw new RangeError('The mixed audio duration must match the video duration within one audio sample.');
+  }
+  return { frameCount: buildFrameSchedule(durationSeconds, frameRate).length, durationTolerance };
+}
+
 export async function assertMp4EncoderSupport({
-  width = DEFAULT_MP4_CONFIG.width,
-  height = DEFAULT_MP4_CONFIG.height,
-  frameRate = DEFAULT_MP4_CONFIG.frameRate,
-  audioBuffer
+  width = DEFAULT_MP4_CONFIG.width, height = DEFAULT_MP4_CONFIG.height,
+  frameRate = DEFAULT_MP4_CONFIG.frameRate, audioBuffer
 } = {}) {
   if (typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined') {
     throw new Error('This browser does not expose WebCodecs video and audio encoders.');
@@ -48,15 +71,11 @@ export async function assertMp4EncoderSupport({
     throw new Error('A decoded, timeline-mixed AudioBuffer is required for MP4 export.');
   }
   const videoConfig = {
-    codec: 'avc1.42001f',
-    width,
-    height,
-    bitrate: DEFAULT_MP4_CONFIG.videoBitrate,
-    framerate: frameRate
+    codec: 'avc1.42001f', width, height,
+    bitrate: DEFAULT_MP4_CONFIG.videoBitrate, framerate: frameRate
   };
   const audioConfig = {
-    codec: 'mp4a.40.2',
-    sampleRate: audioBuffer.sampleRate,
+    codec: 'mp4a.40.2', sampleRate: audioBuffer.sampleRate,
     numberOfChannels: audioBuffer.numberOfChannels,
     bitrate: DEFAULT_MP4_CONFIG.audioBitrate
   };
@@ -70,42 +89,36 @@ export async function assertMp4EncoderSupport({
 }
 
 export async function renderCanvasToMp4({
-  canvas,
-  durationSeconds,
-  audioBuffer,
-  drawFrame,
-  onProgress = () => {},
-  signal,
+  canvas, durationSeconds, audioBuffer, drawFrame,
+  onProgress = () => {}, signal,
   frameRate = DEFAULT_MP4_CONFIG.frameRate,
-  library,
-  maxDurationSeconds = DEFAULT_MP4_CONFIG.maxDurationSeconds
+  library, maxDurationSeconds = DEFAULT_MP4_CONFIG.maxDurationSeconds
 }) {
-  if (!(canvas instanceof HTMLCanvasElement) && !(typeof OffscreenCanvas !== 'undefined' && canvas instanceof OffscreenCanvas)) {
-    throw new TypeError('A canvas element is required for MP4 rendering.');
-  }
+  const isCanvas = typeof HTMLCanvasElement !== 'undefined' && canvas instanceof HTMLCanvasElement;
+  const isOffscreenCanvas = typeof OffscreenCanvas !== 'undefined' && canvas instanceof OffscreenCanvas;
+  if (!isCanvas && !isOffscreenCanvas) throw new TypeError('A canvas element is required for MP4 rendering.');
   if (typeof drawFrame !== 'function') throw new TypeError('drawFrame(timestamp, frameIndex) callback is required.');
-  if (durationSeconds > maxDurationSeconds) {
-    throw new RangeError('This browser MP4 prototype is limited to '+maxDurationSeconds+' seconds per export.');
-  }
+  validateMp4ExportInputs({
+    durationSeconds, frameRate, width: canvas.width, height: canvas.height,
+    audioBuffer, maxDurationSeconds
+  });
+  if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
   const schedule = buildFrameSchedule(durationSeconds, frameRate);
   await assertMp4EncoderSupport({ width: canvas.width, height: canvas.height, frameRate, audioBuffer });
+  if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
+
   const api = library || await import('https://cdn.jsdelivr.net/npm/mediabunny@1.66.5/+esm');
-  const {
-    Output, Mp4OutputFormat, BufferTarget, CanvasSource,
-    AudioBufferSource, Quality
-  } = api;
+  const { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, Quality } = api;
   for (const [name, value] of Object.entries({ Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, Quality })) {
     if (typeof value !== 'function') throw new Error('Mediabunny API is missing '+name+'.');
   }
 
   const output = new Output({ format: new Mp4OutputFormat(), target: new BufferTarget() });
   const videoSource = new CanvasSource(canvas, {
-    codec: 'avc',
-    quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.videoBitrate })
+    codec: 'avc', quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.videoBitrate })
   });
   const audioSource = new AudioBufferSource({
-    codec: 'aac',
-    quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.audioBitrate })
+    codec: 'aac', quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.audioBitrate })
   });
   output.addVideoTrack(videoSource, { frameRate });
   output.addAudioTrack(audioSource);
@@ -115,9 +128,11 @@ export async function renderCanvasToMp4({
     for (const frame of schedule) {
       if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
       await drawFrame(frame.timestamp, frame.index);
+      if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
       await videoSource.add(frame.timestamp, frame.duration);
       onProgress({ completed: frame.index + 1, total: schedule.length, fraction: (frame.index + 1) / schedule.length });
     }
+    if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
     await audioSource.add(audioBuffer);
     videoSource.close();
     audioSource.close();
@@ -127,15 +142,20 @@ export async function renderCanvasToMp4({
     if (!(buffer instanceof ArrayBuffer) && !ArrayBuffer.isView(buffer)) {
       throw new Error('Mediabunny finalized without a readable MP4 buffer.');
     }
-    const bytes = buffer instanceof ArrayBuffer ? new Uint8Array(buffer) : new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
+    const bytes = buffer instanceof ArrayBuffer
+      ? new Uint8Array(buffer)
+      : new Uint8Array(buffer.buffer, buffer.byteOffset, buffer.byteLength);
     if (bytes.byteLength < 16 || String.fromCharCode(...bytes.slice(4, 8)) !== 'ftyp') {
       throw new Error('The finalized output does not contain an MP4 ftyp signature.');
     }
     return new Blob([bytes], { type: 'video/mp4' });
   } catch (error) {
     if (!finalized) {
-      try { await output.cancel(); } catch { /* preserve the original failure */ }
+      try { await output.cancel(); } catch { /* preserve original failure */ }
     }
     throw error;
+  } finally {
+    try { videoSource.close(); } catch { /* already closed */ }
+    try { audioSource.close(); } catch { /* already closed */ }
   }
 }
