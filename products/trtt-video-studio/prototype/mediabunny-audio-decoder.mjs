@@ -87,7 +87,7 @@ export async function decodeLocalAssetAudio({
     if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(firstTimestamp)) {
       throw new Error('The primary audio track has invalid timing metadata.');
     }
-    const audioEnd = Math.max(0, firstTimestamp + duration);
+    const audioEnd = Math.max(0, duration);
     const timelineDuration = Number.isFinite(mediaDurationSeconds) && mediaDurationSeconds > 0
       ? mediaDurationSeconds : audioEnd;
     if (!Number.isFinite(timelineDuration) || timelineDuration <= 0) throw new Error('Media duration metadata is invalid.');
