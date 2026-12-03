@@ -448,3 +448,11 @@ The manual staging workflow was executed successfully and independently inspecte
 ## Readiness diagnostics — /readyz
 
 The public ingress exposes `GET /readyz` as a read-only readiness diagnostic. It checks that the configured D1 database contains the six required application tables (`tasks`, `events`, `execution_attempts`, `checkpoints`, `owner_approvals`, `audit_log`) and calls the private runtime health endpoint through the existing Service Binding. The private runtime in turn probes the agent executor through its private Service Binding. The response exposes only component states; it never returns credentials, secret values, raw exceptions, or internal binding names. HTTP 200 means these configuration/connectivity checks passed; HTTP 503 means at least one component is not ready. This is a read-only check: it does not create a task, mutate D1, or prove that a GitHub event can complete end-to-end. A controlled staging event remains a separate verification step.
+
+
+## Issue #210 live smoke-test reconciliation — 2026-12-03
+
+- The owner-only `/king-trigger START` comment was accepted and workflow run [46954907235](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46954907235) completed SUCCESS; the recorded outcome is dispatch accepted to the Cloudflare Agent Bridge.
+- The ingress worker contains an authenticated terminal callback route at `/v1/runtime/events/{event_id}/complete|fail`; the private runtime contains the callback handoff. Automated tests cover callback authentication, active-attempt matching, duplicate handling, and readiness checks.
+- A successful dispatch is not a terminal callback. Live `/readyz` success, D1 persistence for task `TRTT-20261202-KING-SMOKE01`, the runtime's actual README read, and a terminal completion callback remain **NOT VERIFIED** from the issue history.
+- Keep issue #210 open until a live staging run records the terminal result. No production deployment or secret access is authorized by this record.
