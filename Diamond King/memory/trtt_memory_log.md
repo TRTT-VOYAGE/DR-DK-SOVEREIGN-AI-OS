@@ -3492,3 +3492,23 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Counter source and board link read back from the feature branch. Browser interaction itself has not been exercised in a real browser; therefore runtime UI behavior remains **NOT TESTED** outside static/CI assertions.
 - A separate push-triggered `dk-os-ai-execution-worker.yml` run (#77) reported failure with zero jobs returned by the Jobs API. This is not one of the five PR check-runs; root cause remains **NOT VERIFIED** and was not altered as part of this counter change.
 - PR #252 remains OPEN and unmerged. No deployment claimed.
+
+
+## TRTT Video Studio — governed product workspace
+
+- Product decision: all customer segments; Bangladesh-first with global expansion readiness; video editor + AI video generator; high-budget phased investment posture. The budget label does not authorize vendor spend or production services.
+- Development location: `products/trtt-video-studio/` inside DR-DK SOVEREIGN AI OS. No new repository was created and no existing repository was renamed.
+- Added product requirements: `docs/TRTT-VIDEO-STUDIO-PRD.md`.
+- Added proposed technical architecture: `docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md`.
+- Added workspace README and local subtitle prototype: `products/trtt-video-studio/README.md`, `prototype/index.html`, and `tests/test-prototype.mjs`.
+- Prototype capability: local video preview, editable caption cues, validation and SRT download. Media stays in the browser. It does not upload files, render MP4, transcribe speech, call AI models, provide accounts, billing or cloud services.
+- Branch: `feature/trtt-video-studio-foundation-20261203`.
+- Initial implementation commits: PRD `9d7ee98285849346ce193bee1c1e2e2c5df3960d`; architecture `8093e55d01d3a80cfbefddee70ac5cf14ae120f3`; workspace README `0a64a2f3237751b80daa345f0e065dfb87fdb006`; prototype `8348677b217297b11ddc5e006f017110fb3bd024`; test source `d8947aa2ee52b9af27da7c81bb1275a9f990f0b0`.
+- Test execution: NOT TESTED in a local Node/browser runtime during this operation. Automated test source has been added; CI result and browser interaction remain pending.
+- Market validation, provider/license decisions, cloud infrastructure, payment onboarding, production security review and deployment: NOT DONE / NOT VERIFIED.
+- Promotion rule: only after validated MVP and owner review may a dedicated product repository be created. Keep DR-DK internal governance and memory out of the product runtime.
+
+## 2026-12-03 — PR #252 live merge-state correction
+
+- Live GitHub metadata read-back reports PR #252 state=closed, merged=true; merge commit `44b25d1c39999e63284309baf0bcb42e0a0cfd94`. Earlier entries recording it as open/unmerged are historical snapshots and remain unchanged.
+- This confirms merge state only; it does not by itself prove deployment or browser runtime behavior.
