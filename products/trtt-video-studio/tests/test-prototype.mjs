@@ -87,10 +87,10 @@ test('audio track supports imported clips with timeline offsets, trims and gain'
 });
 
 test('WebM renderer mixes source video audio and scheduled audio assets', () => {
-  assert.match(html, /createMediaElementSource\\(media\\)/);
+  assert.match(html, /createMediaElementSource\(media\)/);
   assert.match(html, /audioDestination\.stream\.getAudioTracks\(\)/);
   assert.match(html, /opus/);
-  assert.match(html, /trtt-video-studio-mixed-render\\.webm/);
+  assert.match(html, /trtt-video-studio-mixed-render\.webm/);
 });
 
 test('project version 2 saves audio edits and still loads version 1', () => {
