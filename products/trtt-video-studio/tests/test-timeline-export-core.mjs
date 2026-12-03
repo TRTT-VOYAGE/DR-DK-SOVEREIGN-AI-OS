@@ -223,6 +223,21 @@ test('caption wrapping preserves grapheme clusters and breaks overlong words', (
   assert.ok(longWord.length > 1);
 });
 
+
+test('Bengali grapheme fallback keeps virama conjuncts intact without Intl.Segmenter', () => {
+  const descriptor = Object.getOwnPropertyDescriptor(Intl, 'Segmenter');
+  try {
+    Object.defineProperty(Intl, 'Segmenter', { configurable: true, writable: true, value: undefined });
+    const context = { measureText: text => ({ width: Array.from(text).length * 10 }) };
+    const lines = wrapCaptionText(context, 'ক্ষত্রিয়জ্ঞ', 20, 'bn');
+    assert.ok(lines.includes('ক্ষ'));
+    assert.ok(lines.includes('জ্ঞ'));
+    assert.ok(lines.length > 1);
+  } finally {
+    if (descriptor) Object.defineProperty(Intl, 'Segmenter', descriptor);
+  }
+});
+
 test('canvas compositor draws base frame, overlays and active Bengali captions', () => {
   const calls = [];
   const context = {
