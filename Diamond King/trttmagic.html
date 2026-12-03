@@ -219,6 +219,12 @@
 <p>Fixed the separator, aligned prototype/README wording with the constrained native MP4 gate, and updated the regression assertion. Commits: <code>3e5ce9a</code>, <code>fc180f4</code>, <code>b26845a</code>.</p>
 <p>Do not claim universal MP4 export. Fresh CI and branch-head read-back are pending; real MP4 output, playback, codec, audio sync and mobile QA remain NOT TESTED. PR #253 remains open and unmerged; owner approval required.</p>
 </section>
+
+<section class="panel" id="trtt-video-studio-mp4-followup-fix">
+<h2>👑💎 Video Studio — second MP4-path syntax correction</h2>
+<p>The first repair exposed a second literal backslash-n before WebM MIME selection. That separator is now a real newline. A complete fetched inline-script parse check using <code>new Function(script)</code> returned PASS.</p>
+<p>Code commit: <code>e7b8826b03efe4e864a74e28b169903694cd8dc2</code>. Fresh Product Factory CI is pending; overall CI is not yet PASS. Browser, actual MP4, codec, audio sync and mobile QA remain NOT TESTED. PR #253 stays open and unmerged.</p>
+</section>
 </main>
 
 <script>
