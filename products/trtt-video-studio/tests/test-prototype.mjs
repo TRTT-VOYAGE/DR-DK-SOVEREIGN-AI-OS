@@ -166,22 +166,22 @@ test('project import bounds and preserves supported keyframe easing values', () 
 });
 
 
-test('MP4 export is offered only through an explicitly supported MP4 MediaRecorder codec', () => {
+test('MP4 export button routes the live editor state through the deterministic MP4 adapter', () => {
   assert.match(html, /id="exportMp4"/);
-  assert.match(html, /async function exportRecording\(format\)/);
-  assert.match(html, /format==='mp4'\?\['video\/mp4;codecs=avc1\.42E01E,mp4a\.40\.2','video\/mp4;codecs=avc1\.42E01E','video\/mp4'\]/);
-  assert.match(html, /format==='mp4'\?'MP4 export is unavailable/);
-  assert.match(html, /anchor\.download=format==='mp4'\?'trtt-video-studio-mixed-render\.mp4'/);
-  assert.match(html, /new Blob\(chunks,\{type:mimeType\}\)/);
-  assert.match(html, /exportRecording\('mp4'\)/);
+  assert.match(html, /async function exportMp4WithEngine\\(\\)/);
+  assert.match(html, /import\\('\\.\\/editor-mp4-export\\.mjs'\\)/);
+  assert.match(html, /exportEditorTimelineToMp4/);
+  assert.match(html, /format==='mp4'\\)\\{await exportMp4WithEngine\\(\\);return\\}/);
+  assert.match(html, /trtt-video-studio-editor-export\\.mp4/);
 });
 
-test('MP4 export never falls back to WebM or renames a WebM recording', () => {
-  const match = html.match(/const candidates=format==='mp4'\?\[([\s\S]*?)\]:\[/);
-  assert.ok(match, 'format-specific codec candidates exist');
-  assert.match(match[1], /video\/mp4/);
-  assert.doesNotMatch(match[1], /video\/webm/);
-  assert.match(html, /No file was created/);
+test('MP4 export never falls back to MediaRecorder or WebM', () => {
+  const start = html.indexOf('async function exportMp4WithEngine');
+  const end = html.indexOf('async function exportRecording', start);
+  assert.ok(start >= 0 && end > start, 'isolated MP4 engine entrypoint exists');
+  const mp4Path = html.slice(start, end);
+  assert.doesNotMatch(mp4Path, /MediaRecorder|captureStream|video\\/webm/);
+  assert.match(mp4Path, /maxDurationSeconds:30/);
 });
 
 
