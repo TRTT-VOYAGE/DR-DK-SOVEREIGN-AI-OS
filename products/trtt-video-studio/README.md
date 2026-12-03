@@ -47,3 +47,8 @@ A separate `TRTT-VOYAGE/TRTT-VIDEO-STUDIO` repository may be created after:
 ## Current status
 
 Foundation specification and local timeline + WebM picture-in-picture and audio-mixing prototype are under development. Manual browser/device codec QA remains pending. Market research, customer validation, full timeline editing, cloud rendering, AI generation, billing, security audit and deployment are not yet complete.
+
+
+## MP4 export capability gate (2026-12-03)
+
+The prototype now has a separate MP4 export action. It runs only when MediaRecorder.isTypeSupported() reports a video/mp4 MIME type; otherwise it blocks the export and explains that no MP4 was created. It never renames WebM bytes to .mp4. This does not guarantee MP4 support on every browser and is not a substitute for the planned FFmpeg worker. Actual MP4 output, playback, codec compatibility and mobile behavior remain NOT TESTED.
