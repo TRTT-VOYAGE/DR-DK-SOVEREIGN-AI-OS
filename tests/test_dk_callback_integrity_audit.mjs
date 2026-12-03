@@ -18,7 +18,7 @@ function workerHarness({attempt={task_id:event.task_id,attempt_number:1,status:"
   async fail(_id,reason,n){calls.fail.push({reason,attemptNumber:n});return "failed";}
  };
  const handler=createWorkerHandler({eventStoreFactory:()=>store});
- const env={KING_RUNTIME_CALLBACK_SECRET:secret};
+ const env={KING_RUNTIME_CALLBACK_SECRET:secret,TRTT_KING_DB:{prepare(){return {};},batch(){return [];}}};
  return {handler,env,calls};
 }
 function callback(outcome="complete",body={task_id:event.task_id,attempt_number:1,result_status:"finished"},options={}){
@@ -91,7 +91,7 @@ test("DK-008: invalid event route and malformed payload do not mutate state",asy
  assert.equal(malformed.status,400);assert.equal(h.calls.complete.length,0);
 });
 test("DK-008: private runtime executor callback authenticates and forwards exact terminal payload",async()=>{
- const calls=[];const env={KING_AGENT_EXECUTOR_CALLBACK_SECRET:executorSecret,KING_INGRESS:{async fetch(req){calls.push({url:req.url,body:await req.json()});return new Response('{"status":"completed"}',{status:200});}}};
+ const calls=[];const env={KING_AGENT_EXECUTOR_CALLBACK_SECRET:executorSecret,KING_RUNTIME_CALLBACK_SECRET:runtimeSecret,KING_INGRESS:{async fetch(req){calls.push({url:req.url,body:await req.json()});return new Response('{"status":"completed"}',{status:200});}}};
  const req=new Request("https://runtime.test/v1/executor/events/"+event.event_id+"/complete",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+executorSecret},body:JSON.stringify({task_id:event.task_id,attempt_number:1,result_status:"finished"})});
  const r=await createPrivateRuntimeHandler()(req,env);assert.equal(r.status,200);assert.equal(calls.length,1);
  assert.equal(calls[0].body.task_id,event.task_id);assert.equal(calls[0].body.attempt_number,1);
