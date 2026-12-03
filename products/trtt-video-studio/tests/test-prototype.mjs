@@ -116,7 +116,7 @@ test('first Video A playback waits for the scheduled audio timeline start', () =
 
 
 test('Video B overlays expose independent timing, position, size, opacity and animated keyframes', () => {
-  for (const fragment of ['Timeline start (sec)', 'X start (%)', 'Y start (%)', 'Width (%)', 'Opacity', 'X end (%)', 'endOpacity', 'function overlayTransformAt(clip,progress)', 'timelineStart:Math.max(0,Number(clip.timelineStart)||0)']) {
+  for (const fragment of ['Timeline start (sec)', 'X (%)', 'Y (%)', 'Width (%)', 'Opacity', 'X end (%)', 'endOpacity', 'function overlayTransformAt(clip,progress)', 'timelineStart:Math.max(0,Number(clip.timelineStart)||0)']) {
     assert.ok(html.includes(fragment), 'missing overlay feature: '+fragment);
   }
   assert.ok(html.includes('if(target===activeOverlay)return target>=0?loadedOverlays[target]:null;'));
@@ -125,12 +125,12 @@ test('Video B overlays expose independent timing, position, size, opacity and an
 
 test('Video A supports fade transitions and selectable visual effect presets', () => {
   for (const fragment of ['Fade in (sec)', 'Fade out (sec)', "grayscale(1)", "sepia(.35)", "hue-rotate(12deg)"]) {
-    assert.ok(html.includes(fragment), 'missing transition/effect feature: '+fragment);
+    assert.ok(html.includes(fragment), 'missing fade/effect behavior: '+fragment);
   }
-  assert.ok(html.includes('clip.fadeIn'));
-  assert.ok(html.includes('clip.fadeOut'));
+  assert.match(html, /fadeIn/);
+  assert.match(html, /fadeOut/);
+  assert.match(html, /type:'clip\.update',payload:\{id:clip\.id,patch:\{\[key\]:nextValue\}\}/);
 });
-
 
 test('Video B supports editable multi-keyframe motion with bounded interpolation', () => {
   for (const fragment of ['function overlayKeyframes(clip)', 'function overlayTransformAt(clip,progress)', 'function renderOverlayKeyframes(clip,container)', '+ Add keyframe', 'Keyframe ', 'frames.length<=2', 'overlayTransformAt(clipData,progress)']) {
