@@ -209,3 +209,12 @@ test('MP4 engine uses deterministic frame timestamps and bounded export duration
   assert.match(engine, /VideoEncoder\.isConfigSupported/);
   assert.match(engine, /AudioEncoder\.isConfigSupported/);
 });
+
+test('MP4 engine test bench exposes an active cancellation control', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const harness = await readFile(new URL('../prototype/mp4-engine-test-bench.html', import.meta.url), 'utf8');
+  assert.match(harness, /id="cancel"/);
+  assert.match(harness, /new AbortController\(\)/);
+  assert.match(harness, /signal:activeController\.signal/);
+  assert.match(harness, /activeController\.abort\(\)/);
+});
