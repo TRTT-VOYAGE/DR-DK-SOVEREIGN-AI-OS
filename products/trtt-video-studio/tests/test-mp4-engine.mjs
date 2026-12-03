@@ -243,7 +243,7 @@ test('MP4 inspector rejects missing tracks, wrong codecs, wrong dimensions and w
   assert.throws(() => assertMp4Structure(makeMp4Fixture({ includeAudio: false })), /exactly one audio track/i);
   assert.throws(() => assertMp4Structure(makeMp4Fixture({ audioCodec: 'ac-3' })), /not AAC/i);
   assert.throws(() => assertMp4Structure(makeMp4Fixture({ width: 640 }), { expectedWidth: 1280 }), /width does not match/i);
-  assert.throws(() => assertMp4Structure(makeMp4Fixture({ frameRate: 30 }), { expectedFrameCount: 29 }), /width does not match/i);
+  assert.throws(() => assertMp4Structure(makeMp4Fixture({ frameRate: 30, width: 1280, height: 720 }), { expectedFrameCount: 29, expectedWidth: 1280, expectedHeight: 720 }), /sample tables do not match/i);
 });
 
 test('MP4 inspector rejects malformed and truncated container boxes', () => {
