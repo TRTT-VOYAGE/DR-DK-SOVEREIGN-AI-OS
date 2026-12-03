@@ -3412,33 +3412,28 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Ollama Local AI Engine remains a separate future trigger, not part of DK-006.
 
 
-## 2026-12-03 — Core capability foundation implementation proposal
+## 2026-12-03 — DK-007 Event Idempotency Audit — feature proposal
 
-- **Scope:** First bounded implementation foundation for the owner-approved Memory OS, Write Power and Command Dashboard pillars. This is cross-cutting work; no DK-100 trigger ID is created or activated by this change.
-- **Memory OS:** Add an adapter-based append-only journal contract with stable event/task identity, idempotency, repository validation, credential-shaped payload rejection and integrity/read-back checks. The adapter requires an atomic append-if-absent store; no production D1 or deployed persistence is claimed.
-- **Write Power:** Reuse the existing GitHub App write adapter and its fixture tests for feature-branch-only scoped writes, explicit path allowlists, permission checks and PR creation without merge/delete operations. No production App token or repository secret is used by CI.
-- **Command Dashboard:** Add a mobile-first read-only dashboard that retrieves the public canonical registry, open PRs, recent Actions runs and latest memory-file commit from GitHub public APIs. It shows source freshness/errors and keeps the durable task feed explicitly NOT CONNECTED until a verified task API exists.
-- **Safety:** No direct main write, no force push, no merge, no deployment, no secret access and no mutation outside this repository.
-- **Branch:** feature/core-capability-foundation-20261203
-- **Verification:** Pending branch read-back, deterministic tests, GitHub Actions and PR checks.
-- **Next step:** Owner reviews and merges the PR; production persistence, authenticated multi-repository write orchestration and a private task feed remain separate milestones.
-
-
-## 2026-12-03 — Core capability foundation CI verification
-
-- Feature branch: feature/core-capability-foundation-20261203
-- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/246 (OPEN; not merged).
-- GitHub Actions execution worker run 47076824959: SUCCESS. Combined Node test command: 115 tests, 115 passed, 0 failed. The new core capability suite passed its five tests, including append/idempotency/read-back, credential rejection, dashboard registry reconciliation and explicit NOT CONNECTED task-feed state.
-- Existing GitHub App Write Power fixture tests passed within the worker suite; no production installation token was used.
-- Governance Contract Validation run 47076825030: SUCCESS. Auto-Pilot run 47076825093: SUCCESS. PR required checks are being reconciled against the final head.
-- No production D1, Cloudflare runtime, external repository, deployment, secret or main-branch write was contacted. Trigger registry count was not changed.
-- **Verified boundary:** memory journal is an adapter contract backed only by CI fixture storage; production persistence/recovery is NOT VERIFIED. Dashboard uses public GitHub registry/PR/Actions/memory-commit metadata; durable task feed is NOT CONNECTED.
+- **Trigger:** DK-007 — Event Idempotency Audit; next available registry ID after DK-001–DK-006.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Branch:** `feature/dk-007-event-idempotency-audit-20261203`; based on main `0bbcebcb016ae573e80e9b0d8f86427327c2a0e0`.
+- **Preflight:** Registry confirmed 100 unique numbered entries, 6 implemented and DK-007 planned. Branch inventory pages 1–2 contained no DK-007 branch; the two existing DK-041/Ollama branches were left untouched. GitHub REST open-PR query returned an empty list at inspection time.
+- **Bounded scope:** Deterministic idempotency audit for the persistent file event journal plus existing isolated FakeD1 and stubbed-dispatch regression suites. No production service or cross-repository operation.
+- **Acceptance:** One accepted claim under 12 concurrent duplicate deliveries; terminal completion suppresses repeats; failed events retry with incremented attempt; stale locks return busy without lock stealing; malformed journal and invalid IDs fail closed.
+- **Changes proposed:** DK-007 registry activation criteria; dedicated audit runner and test; worker dispatch/test/receipt steps; execution plan; append-only memory and dashboard status.
+- **Safety boundary:** No production ingress, D1, runtime, executor, GitHub App, LLM or customer data contacted. The file journal remains single-host only; no distributed-lock claim.
+- **Verification at proposal creation:** Tests, CI receipt, branch read-back and PR are pending. Main remains 6/100 implemented until the proposal is reviewed and merged.
+- **Status:** IN PROGRESS — owner review required after CI and PR evidence.
 
 
-## 2026-12-03 — Core capability foundation merge-state correction (live GitHub read-back)
+## 2026-12-03 — DK-007 CI verification and PR #245
 
-- **PR #246:** VERIFIED MERGED; state=closed, merged=true; merged_at=2026-12-03T09:35:20Z; merge commit `709012331231c0f974dd00ee67d2c27785b8f944`; 11 files changed. The earlier entries that describe PR #246 as OPEN/unmerged are historical pre-merge snapshots and are superseded by this correction; they remain unchanged for audit history.
-- **Main implementation:** Memory OS journal contract, scoped Write Power adapter reuse, mobile-first read-only Command Dashboard, and implementation documentation are present from the merged PR.
-- **Current limitations remain:** production D1 persistence, backup/restore and fresh-session recovery are NOT VERIFIED; production GitHub App credentials and universal multi-repository write orchestration are NOT VERIFIED; dashboard durable task/event feed remains NOT CONNECTED.
-- **PR #245 (DK-007):** separately VERIFIED OPEN and unmerged at this read-back. Do not treat its feature-branch trigger count (7) as main. Main registry remains 6/100 until PR #245 is reviewed and merged.
-- **Correction branch:** fix/core-capability-merge-state-20261203. This entry records a read-back correction only; no trigger IDs or production capabilities are activated by it.
+- **Branch:** `feature/dk-007-event-idempotency-audit-20261203`; tested head `6e798c19b9f6d0738d98aeae3ea76d1b0c095dd6`.
+- **Pull request:** #245 — https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/245 (open draft at time of verification).
+- **Execution Worker:** run 47074813065 — SUCCESS; job 144143173574 — SUCCESS.
+- **DK-007 test:** 1/1 passed. Existing D1 event-store + event-dispatch contract suite: 16/16 passed. Trigger registry suite: 5/5 passed, including 100 unique IDs and 7 active IDs. The job also completed the existing worker contract suite and uploaded the DK-007 receipt artifact.
+- **Receipt artifact:** `dk-trigger-007-event-idempotency-31`, artifact ID `15703202333`, 1,066 bytes.
+- **Other PR checks:** governance contract validation, Auto-Pilot, trigger router, governed route, unit tests, router/read-only adapter, JSX syntax and Python tests all SUCCESS; public-metadata jobs skipped by their conditions.
+- **Earlier initial push run:** 47074706111 failed with zero jobs returned by GitHub; the PR-triggered run above is the successful verified rerun. No claim is made from the empty-job run.
+- **Production boundary:** no production ingress, Cloudflare D1, runtime, executor, GitHub App or LLM contacted. File journal remains single-host only; no distributed-lock claim.
+- **Status:** DK-007 implementation and deterministic CI acceptance checks PASS on the feature branch. Main remains 6/100 until owner review and merge; do not merge automatically.

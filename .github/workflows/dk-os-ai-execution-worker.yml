@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (1 through 6 are active; planned IDs fail closed)"
+        description: "Implemented trigger ID (1 through 7 are active; planned IDs fail closed)"
         required: true
         default: "1"
         type: string
@@ -16,9 +16,9 @@ on:
       - "scripts/dk_d1_readiness_probe.mjs"
       - "scripts/dk_private_runtime_health_probe.mjs"
       - "scripts/dk_agent_executor_health_probe.mjs"
-      - "scripts/dk_end_to_end_readiness_gate.mjs"
+      - "scripts/dk_end_to_end_readiness_gate.mjs"\n      - "scripts/dk_event_idempotency_audit.mjs"
       - "tests/test_dk_agent_executor_health_probe.mjs"
-      - "tests/test_dk_end_to_end_readiness_gate.mjs"
+      - "tests/test_dk_end_to_end_readiness_gate.mjs"\n      - "tests/test_dk_event_idempotency_audit.mjs"
       - "tests/test_dk_private_runtime_health_probe.mjs"
       - "tests/test_dk_d1_readiness_probe.mjs"
       - "tests/test_dk_private_runtime_health_probe.mjs"
@@ -90,6 +90,12 @@ jobs:
       - name: Execute Trigger 006 end-to-end readiness gate
         if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '6') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         run: node scripts/dk_end_to_end_readiness_gate.mjs
+      - name: Run Trigger 007 event idempotency audit contract tests
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '7') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node --test tests/test_dk_event_idempotency_audit.mjs tests/test_kings_trigger_d1_event_store.mjs tests/test_kings_trigger_event_dispatch.mjs
+      - name: Execute Trigger 007 event idempotency audit
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '7') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node scripts/dk_event_idempotency_audit.mjs
       - name: Run Agent Bridge, Worker, Runtime, Executor and Trigger contract tests
         run: >-
           node --test
@@ -155,6 +161,14 @@ jobs:
         with:
           name: dk-trigger-006-end-to-end-readiness-${{ github.run_number }}
           path: artifacts/dk-trigger-006-end-to-end-readiness-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload Trigger 007 event idempotency receipt
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '7') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-trigger-007-event-idempotency-${{ github.run_number }}
+          path: artifacts/dk-trigger-007-event-idempotency-receipt.json
           if-no-files-found: error
           retention-days: 90
       - name: Upload Trigger 002 ingress health receipt

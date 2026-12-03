@@ -3,14 +3,15 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 6,
+  "implemented_trigger_count": 7,
   "active_trigger_ids": [
     1,
     2,
     3,
     4,
     5,
-    6
+    6,
+    7
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -126,11 +127,16 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Event Idempotency Audit",
-      "status": "planned",
-      "execution_mode": "not_implemented",
-      "owner_approval_required": true,
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Audit persistent file-journal event claims with concurrent duplicate deliveries; exactly one claim may be accepted",
+        "Verify completed event IDs remain terminal and duplicate delivery cannot create another attempt",
+        "Verify failed events may be retried exactly once at the next attempt number",
+        "Verify stale locks return busy without automatic lock stealing and malformed journals fail closed",
+        "Run existing D1 event-store and event-dispatch idempotency contract suites using isolated fakes only",
+        "Write a non-secret JSON receipt with scenario outcomes and production-contact flags false"
       ]
     },
     {
