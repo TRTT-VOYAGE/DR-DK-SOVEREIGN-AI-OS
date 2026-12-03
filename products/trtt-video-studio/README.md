@@ -391,3 +391,26 @@ The HTTP API now requires a positive \`expectedRevision\` on project PATCH and r
 The SaaS API now has a separate opaque-session lifecycle module. It issues 256-bit random bearer tokens, stores only SHA-256 token digests, verifies expiry/revocation, updates last-seen timestamps, and supports one-time rotation through a repository contract. The PostgreSQL adapter uses parameterized SQL and a transaction for consume-and-replace rotation; migration `002_video_studio_sessions.sql` defines the session table and indexes.
 
 **Integration boundary:** this increment does not implement a sign-up/login UI, password handling, email verification, OAuth/OIDC provider integration, MFA, device management, CSRF/browser-cookie policy, or account recovery. The PostgreSQL adapter contract tests use a fake pool; execution against a live PostgreSQL server, migration application, concurrent rotation race testing, retention cleanup and production DB-role grants remain **NOT TESTED**. The session table must be accessible only to the trusted authentication service role. Raw tokens must be delivered over TLS and never logged.
+
+
+## T16 follow-up — durable tenant-scoped PostgreSQL render queue
+
+Added `prototype/postgres-render-job-queue.mjs` and migration `003_video_studio_render_jobs.sql`.
+
+The PostgreSQL queue is constructed with a tenant identifier that must come from a verified server-side principal. Every operation opens a transaction, installs transaction-local `app.tenant_id`, retains explicit tenant predicates and relies on forced row-level security as defense in depth. The migration adds tenant-composite identity, project foreign-key ownership, per-tenant idempotency uniqueness, bounded JSON payloads, job-state constraints and partial indexes for queued claims and expired leases.
+
+The queue supports:
+- Idempotent enqueue scoped to tenant and project.
+- Tenant-scoped get and bounded cursor-style list filtering.
+- Atomic worker claims using `FOR UPDATE SKIP LOCKED`.
+- Lease-bound, monotonic progress heartbeats.
+- Lease-bound completion with safe relative output keys.
+- Bounded exponential retry, terminal attempt limits and sanitized error text.
+- Cancellation and bounded expired-lease recovery.
+- Transaction rollback and connection release on failure.
+
+The new Node contract suite checks tenant context, SQL parameterization, transaction boundaries, queue transitions, idempotency, lease ownership, retry scheduling, cancellation, recovery, bounds and failure cleanup.
+
+**Verification boundary:** tests use a scripted fake PostgreSQL pool. They validate the adapter's query contract but do not execute SQL against a real PostgreSQL server. Migration application, RLS enforcement, concurrent multi-process claims, connection-pool reuse under load, object-store integration, durable media upload and real render execution remain NOT TESTED. A production database role must be a non-superuser without BYPASSRLS; tenant context must never be accepted from the browser.
+
+**T16 follow-up status:** implementation and fake-pool contract coverage added; Product Factory CI and live database verification pending.
