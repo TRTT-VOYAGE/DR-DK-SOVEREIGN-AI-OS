@@ -164,3 +164,8 @@ Video A clips support fade-in and fade-out opacity ramps and four visual presets
 ## 2026-12-03 — Multi-keyframe overlay motion increment
 
 The browser prototype now exposes a keyframe editor for each Video B overlay. A clip can hold multiple normalized keyframes; each keyframe stores progress (0–100%), X/Y position, width and opacity. The renderer interpolates between neighboring keyframes. Project JSON advances to version 3 and stores up to 100 keyframes per clip on load; versions 1 and 2 remain accepted, and legacy start/end transform values remain the fallback when no keyframe array exists. This remains linear interpolation with no bezier/curve editor, easing controls, frame-accurate timeline, or manual browser QA claim.
+
+
+## 2026-12-03 — Keyframe easing extension
+
+The local Video B overlay editor now supports per-segment easing values (linear, ease-in, ease-out, ease-in-out). Easing is stored on the source keyframe and shapes interpolation toward the following keyframe; new keyframes default to linear. Import normalization accepts only the four known values and falls back to linear for missing or unknown values. This is prototype-level motion interpolation only; it does not introduce a frame-accurate timebase, curve graph, deterministic rendering or production render-worker capability.
