@@ -271,6 +271,29 @@ export function mixTimelineAudio({ plan, decodedAudio, audioContext, outputChann
 }
 
 /** Unicode-aware caption wrapping; never splits a Bengali grapheme cluster. */
+function fallbackGraphemeSegments(value) {
+  const clusters = [];
+  let current = '';
+  let previousCodePoint = null;
+  let joinNext = false;
+  for (const unit of Array.from(value)) {
+    const codePoint = unit.codePointAt(0);
+    const isMark = /\\p{M}/u.test(unit);
+    const isJoiner = codePoint === 0x200D;
+    const isBengaliViramaFollower = previousCodePoint === 0x09CD;
+    if (!current) current = unit;
+    else if (isMark || isJoiner || joinNext || isBengaliViramaFollower) current += unit;
+    else {
+      clusters.push(current);
+      current = unit;
+    }
+    joinNext = isJoiner;
+    previousCodePoint = codePoint;
+  }
+  if (current) clusters.push(current);
+  return clusters;
+}
+
 export function wrapCaptionText(context, value, maxWidth, locale = 'bn') {
   const text = String(value ?? '').trim();
   const width = finite(maxWidth, 'Caption maximum width', { min: 1 });
@@ -282,7 +305,7 @@ export function wrapCaptionText(context, value, maxWidth, locale = 'bn') {
     ? new Intl.Segmenter(locale, { granularity: 'grapheme' })
     : null;
   const splitLongWord = word => {
-    const units = graphemes ? Array.from(graphemes.segment(word), part => part.segment) : Array.from(word);
+    const units = graphemes ? Array.from(graphemes.segment(word), part => part.segment) : fallbackGraphemeSegments(word);
     const chunks = [];
     let chunk = '';
     for (const unit of units) {
