@@ -66,7 +66,7 @@ export async function resolveVerifiedTenantPrincipal({ verifiedIdentity, tenantI
   if (membership.tenantId !== tenant || membership.subject !== subject || membership.issuer !== issuer) {
     throw deny('Membership identity does not match the verified principal.', 'MEMBERSHIP_IDENTITY_MISMATCH');
   }
-  return Object.freeze({ issuer, subject, tenantId: tenant, role: membership.role });
+  return Object.freeze({ verified: true, issuer, subject, tenantId: tenant, role: membership.role });
 }
 
 export function authorizeTenantAction({ principal, resource, action }) {
