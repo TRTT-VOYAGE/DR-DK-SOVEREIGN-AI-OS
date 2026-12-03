@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11152D"><meta name="description" content="DR-DK governed 100-trigger board.">
+<title>DR-DK One-Tap Trigger Board 👑💎</title>
+<style>
+:root{color-scheme:dark;--bg:#11152D;--pink:#E98BAF;--rose:#B77991;--gold:#D6A542;--white:#fff;--cyan:#67E8F9;--line:#39405d;--muted:#c9cbd6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#34304a,transparent 42%),var(--bg);color:var(--white);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:16px}header,.panel{background:#ffffff09;border:1px solid #B7799166;border-radius:16px;padding:18px;margin:0 0 14px}
+.eyebrow{color:var(--gold);font-size:.76rem;font-weight:850;letter-spacing:.13em}h1{color:var(--pink);font-size:clamp(1.9rem,7vw,3rem);line-height:1.08;margin:.35rem 0}h2{font-size:1.05rem;color:var(--gold);margin:0 0 10px}
+.muted,small{color:var(--muted)}.status{border-left:3px solid var(--cyan);background:#18263a;padding:10px 12px;border-radius:5px}
+.toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin:14px 0}.toolbar input,.toolbar select{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid #59617e;background:#10162c;color:white;font:inherit}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#10162c;border:1px solid var(--line);border-radius:12px;padding:12px}.metric strong{display:block;color:var(--cyan);font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}.trigger{border:1px solid var(--line);background:linear-gradient(145deg,#202744,#171c34);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px}.trigger h3{font-size:.98rem;margin:0}.trigger p{font-size:.82rem;color:var(--muted);margin:0;flex:1}.meta{font-size:.75rem;color:var(--muted)}.pill{display:inline-block;width:max-content;border-radius:999px;padding:3px 9px;background:#343c5c;color:#fff;font-size:.72rem;font-weight:800}.pill.active{background:#164a49;color:#c5ffff}.pill.planned{background:#493b25;color:#ffe7b0}
+a.action,button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:0;border-radius:999px;padding:10px 13px;background:var(--gold);color:#17172a;font-weight:850;text-decoration:none;cursor:pointer}a.secondary{background:#343c5c;color:#fff;border:1px solid #626b8a}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.notice{font-size:.84rem;border-left:3px solid var(--gold);background:#29243a;padding:12px;border-radius:6px;color:#f8e9c9}
+@media(max-width:520px){main{padding:10px}header,.panel{padding:14px}.toolbar{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:8px}.metric strong{font-size:1.2rem}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="eyebrow">DR-DK SOVEREIGN AI OS 👑💎 · DR-TRTT-OPS-001</div>
+<h1>One-Tap Trigger Board</h1>
+<p>Choose one bounded trigger. GitHub opens the relevant workflow form; inspect its inputs and press <strong>Run workflow</strong> to dispatch.</p>
+<p id="load-state" class="status" role="status" aria-live="polite">Loading canonical main registry…</p>
+<div class="toolbar"><input id="search" type="search" placeholder="Search trigger ID or task…" aria-label="Search triggers"><select id="filter" aria-label="Filter triggers"><option value="all">All 100 triggers</option><option value="active">Implemented only</option><option value="planned">Planned / blocked</option></select></div>
+<div class="metrics"><div class="metric"><strong id="total">—</strong><small>Catalogued</small></div><div class="metric"><strong id="active">—</strong><small>Implemented</small></div><div class="metric"><strong id="planned">—</strong><small>Not active</small></div></div>
+</header>
+<section class="panel"><h2>Before you trigger</h2><p class="notice">Honest boundary: buttons open GitHub Actions; a static GitHub Pages page cannot securely dispatch a workflow by itself. You must press Run workflow in GitHub. Triggers 001–007 have bounded deterministic CI tasks. Triggers 008–100 remain fail-closed until implemented. The 100-trigger control-panel route is read-only and returns ROUTED_NOT_EXECUTED. No button wakes ChatGPT automatically yet; Agent Bridge activation is NOT VERIFIED.</p>
+<p><a class="action secondary" href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/workflows/trtt-sovereign-trigger.yml">Open task intake — write your own prompt</a></p>
+</section>
+<section class="panel"><h2>Trigger catalogue</h2><div id="triggers" class="grid"><p class="muted">Fetching registry…</p></div></section>
+<footer class="muted">Source: config/dk-100-trigger-registry.json on main · Status is taken from the canonical registry, not inferred from UI clicks.</footer>
+</main><script type="module" src="./trigger-board.mjs"></script></body></html>
