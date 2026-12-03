@@ -2618,3 +2618,26 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Every trigger contract now defines task name, operation description, input fields, output fields, contents:read permission, test contract and read-only-contract execution mode.
 - Receipt status ROUTED_NOT_EXECUTED is routing evidence only, not task completion. No cross-repository writes, merge, deployment, publishing or ChatGPT wake-up is implemented.
 - Single PR retained: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/228.
+
+
+## 2026-12-03 — Issues #77, #91 and #210 remediation work
+
+- Owner instruction: fix the remaining DR-DK Sovereign AI OS issues before closing them; never close an issue without completion evidence.
+- Repository: `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; feature branch: `feature/fix-issues-77-91-210-20261203`.
+- Issue #91: selected and built the offline-first TRTT Issue Radar MVP under `products/trtt-issue-radar/`. It imports GitHub issue JSON locally, classifies issues/PRs, summarizes open/closed work, and supports search and filters. It makes no network calls and does not mutate GitHub state.
+- Added five Node tests for export normalization, wrapped input, counts, filters, and unsafe URL rejection; wired them into Product Factory CI. Test execution is pending CI.
+- Updated SaaS roadmap and appended this build to the daily log.
+- Issue #77: inventory workflow now supports an optional read-only `TRTT_REPOSITORY_AUDIT_TOKEN` secret and explicitly reports partial coverage when only repository-scoped GITHUB_TOKEN is used. No secret was read, created, or changed. A complete owner-repository audit still requires the owner to configure a token with intended repository read access and run the workflow.
+- Issue #210: owner-trigger dispatch was accepted in the existing run, but no verified runtime read result or authenticated terminal callback is present. The task record is read-only and prohibits writes/deployments; no production secret, Cloudflare deployment, or task-scope expansion was attempted. Status remains NOT VERIFIED pending actual staging runtime evidence.
+- No issues closed; no direct main write; no merge or production deployment. PR/CI and remote read-back pending.
+
+
+## 2026-12-03 — Owner instruction: resolve remaining DR-DK issues
+
+- Owner instruction in this conversation: “You fix.” Scope was the then-open issues #77, #91, and #210 in TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- Issue #91 was completed separately by the TRTT Issue Radar MVP: PR #230 merged by TRTT-VOYAGE; Product Factory CI run 47046291361 succeeded; issue #91 was closed by github-actions[bot]. Do not attribute this merge or closure to this worker.
+- Issue #77 inventory workflow: branch run #1243 (47047002678) succeeded and uploaded artifact 15691585874. It returned 232 public repositories: 188 forks, 44 non-fork candidates, 85 missing SPDX metadata, and zero private repositories visible to the repository-scoped token. Six individually verified public non-fork candidates from repository search were not returned by the REST inventory. Optional TRTT_REPOSITORY_AUDIT_TOKEN was not configured; full owner/private coverage remains PARTIAL.
+- Issue #210: existing owner START run 46954907235 succeeded at dispatch acceptance. Authenticated callback code and tests exist, but live /readyz, D1 persistence, actual README read, and terminal callback remain NOT VERIFIED. No Cloudflare deployment, production secret access, or task-scope expansion occurred.
+- Separate active Racing workspace enhancement: local personal race records/recent history added under products/trtt-world-racing; CI run 47046725558 passed 23 tests, 0 failed. Local browser storage only; no cloud sync or deployment. This is not the Issue #91 Daily SaaS MVP.
+- Feature branch: feature/resolve-open-issues-20261203. PR #231 was opened by repository automation after the branch push; the assistant did not invoke a create-PR action. PR #232 is a separate repository automation PR. PR #231 was dirty/behind main at the last comparison; no merge or main write by this branch.
+- No issue was closed by this branch. #77 and #210 remain open pending owner token coverage/reconciliation and live staging callback evidence.
