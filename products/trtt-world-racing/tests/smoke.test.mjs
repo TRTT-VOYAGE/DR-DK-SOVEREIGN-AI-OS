@@ -84,8 +84,8 @@ test("cloud account, save and global leaderboard controls are wired", () => {
 test("driver profile includes personal race history and local records", () => {
   assert.ok(html.includes('id="raceHistorySummary"'));
   assert.ok(html.includes('id="raceHistory"'));
-  assert.match(js, /import \\{summarizeRaces\\} from "\.\/race-stats\.mjs"/);
-  assert.match(js, /function renderRaceHistory\\(\\)/);
+  assert.ok(js.includes('import {summarizeRaces} from "./race-stats.mjs"'));
+  assert.ok(js.includes("function renderRaceHistory()"));
   assert.match(sw, /race-stats\.mjs/);
 });
 
