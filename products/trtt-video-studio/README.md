@@ -271,3 +271,14 @@ Regression tests cover catalog uniqueness, metadata, aspect/language filtering, 
 **Product boundary:** this is a reusable catalog/domain foundation, not a finished template marketplace or asset delivery service. No template preview renderer, asset upload/storage, thumbnail pipeline, search index, licensing contract, commercial redistribution grant, marketplace checkout, creator payouts or real-user catalog UI is implemented. No third-party assets are bundled. Owner/legal review is required before approving commercial publication terms.
 
 **T13 status: IN PROGRESS — NOT PASS.** Source and test files are committed to the active feature branch; CI and runtime integration must be verified before any PASS claim.
+
+
+## T15 — Database & project persistence foundation (2026-12-03)
+
+Added a versioned project envelope and repository boundary in `prototype/project-persistence.mjs`. Records include stable id, name, schema version, revision, timestamps and a JSON document. The repository provides save/load/list/delete, optimistic revision checks, defensive copies, legacy-envelope migration and a 25 MiB serialized-record ceiling. A browser IndexedDB adapter creates a dedicated object store and updatedAt index; mutations compare the stored revision inside a read/write transaction.
+
+Tests use an in-memory storage driver for schema bounds, cloning, migration, repository lifecycle, stale revisions and compare-and-swap conflict behavior. The IndexedDB adapter has a missing-dependency boundary test only; real browser IndexedDB integration and tab contention are NOT TESTED.
+
+**SaaS boundary:** IndexedDB is local browser persistence, not a server database or multi-tenant SaaS persistence. The editor's existing JSON import/export flow is not yet wired to this repository. No server API, PostgreSQL, authentication, tenant isolation, cloud sync, backups, collaborative editing or production database connection is implemented.
+
+**T15 status: IN PROGRESS — NOT PASS.** Repository contract and IndexedDB adapter are implemented; editor integration and real-browser recovery remain TODO/NOT TESTED.
