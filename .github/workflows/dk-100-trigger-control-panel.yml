@@ -1,0 +1,175 @@
+name: "👑💎 DR-DK — Clickable 100-Trigger Control Panel"
+
+on:
+  workflow_dispatch:
+    inputs:
+      trigger_id:
+        description: "Choose one of the 100 individually defined DR-DK tasks"
+        required: true
+        type: choice
+        options:
+          - TRIGGER-001
+          - TRIGGER-002
+          - TRIGGER-003
+          - TRIGGER-004
+          - TRIGGER-005
+          - TRIGGER-006
+          - TRIGGER-007
+          - TRIGGER-008
+          - TRIGGER-009
+          - TRIGGER-010
+          - TRIGGER-011
+          - TRIGGER-012
+          - TRIGGER-013
+          - TRIGGER-014
+          - TRIGGER-015
+          - TRIGGER-016
+          - TRIGGER-017
+          - TRIGGER-018
+          - TRIGGER-019
+          - TRIGGER-020
+          - TRIGGER-021
+          - TRIGGER-022
+          - TRIGGER-023
+          - TRIGGER-024
+          - TRIGGER-025
+          - TRIGGER-026
+          - TRIGGER-027
+          - TRIGGER-028
+          - TRIGGER-029
+          - TRIGGER-030
+          - TRIGGER-031
+          - TRIGGER-032
+          - TRIGGER-033
+          - TRIGGER-034
+          - TRIGGER-035
+          - TRIGGER-036
+          - TRIGGER-037
+          - TRIGGER-038
+          - TRIGGER-039
+          - TRIGGER-040
+          - TRIGGER-041
+          - TRIGGER-042
+          - TRIGGER-043
+          - TRIGGER-044
+          - TRIGGER-045
+          - TRIGGER-046
+          - TRIGGER-047
+          - TRIGGER-048
+          - TRIGGER-049
+          - TRIGGER-050
+          - TRIGGER-051
+          - TRIGGER-052
+          - TRIGGER-053
+          - TRIGGER-054
+          - TRIGGER-055
+          - TRIGGER-056
+          - TRIGGER-057
+          - TRIGGER-058
+          - TRIGGER-059
+          - TRIGGER-060
+          - TRIGGER-061
+          - TRIGGER-062
+          - TRIGGER-063
+          - TRIGGER-064
+          - TRIGGER-065
+          - TRIGGER-066
+          - TRIGGER-067
+          - TRIGGER-068
+          - TRIGGER-069
+          - TRIGGER-070
+          - TRIGGER-071
+          - TRIGGER-072
+          - TRIGGER-073
+          - TRIGGER-074
+          - TRIGGER-075
+          - TRIGGER-076
+          - TRIGGER-077
+          - TRIGGER-078
+          - TRIGGER-079
+          - TRIGGER-080
+          - TRIGGER-081
+          - TRIGGER-082
+          - TRIGGER-083
+          - TRIGGER-084
+          - TRIGGER-085
+          - TRIGGER-086
+          - TRIGGER-087
+          - TRIGGER-088
+          - TRIGGER-089
+          - TRIGGER-090
+          - TRIGGER-091
+          - TRIGGER-092
+          - TRIGGER-093
+          - TRIGGER-094
+          - TRIGGER-095
+          - TRIGGER-096
+          - TRIGGER-097
+          - TRIGGER-098
+          - TRIGGER-099
+      owner_confirmation:
+        description: "Confirm this is a read-only task-routing run"
+        required: true
+        type: choice
+        options:
+          - "I_CONFIRM_READ_ONLY_ROUTING"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-100-trigger-control-panel-${{ github.workflow }}-${{ inputs.trigger_id }}
+  cancel-in-progress: false
+
+jobs:
+  route-trigger:
+    name: "Route ${{ inputs.trigger_id }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout selected workflow revision
+        uses: actions/checkout@v4
+      - name: Validate the 100-trigger catalogue
+        run: python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
+      - name: Route selected trigger and create audit receipt
+        env:
+          SELECTED_TRIGGER: ${{ inputs.trigger_id }}
+          REQUESTER: ${{ github.actor }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+          ACTIONS_RUN_ID: ${{ github.run_id }}
+        run: |
+          python scripts/dk_trigger_catalog.py \
+            --trigger "$SELECTED_TRIGGER" \
+            --repository "$TARGET_REPOSITORY" \
+            --requester "$REQUESTER" \
+            --run-id "$ACTIONS_RUN_ID" | tee trigger-receipt.json
+      - name: Publish auditable run summary
+        if: always()
+        env:
+          SELECTED_TRIGGER: ${{ inputs.trigger_id }}
+          REQUESTER: ${{ github.actor }}
+          TARGET_REPOSITORY: ${{ github.repository }}
+          ACTIONS_RUN_ID: ${{ github.run_id }}
+        run: |
+          {
+            echo "# 👑💎 DR-DK Trigger Run"
+            echo ""
+            echo "- Trigger: $SELECTED_TRIGGER"
+            echo "- Requested by: $REQUESTER"
+            echo "- Repository: $TARGET_REPOSITORY"
+            echo "- UTC timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- GitHub Actions run: $ACTIONS_RUN_ID"
+            echo "- Result: inspect the routing step; ROUTED means a receipt was generated."
+            echo ""
+            echo "## Execution boundary"
+            echo "This first release routes a selected trigger to its unique task definition and records a run receipt. It does not execute repository mutations, wake ChatGPT, merge pull requests, or deploy."
+            echo ""
+            echo "## Evidence"
+            if [ -f trigger-receipt.json ]; then
+              echo '```json'
+              cat trigger-receipt.json
+              echo '```'
+            else
+              echo "No receipt was produced; inspect preceding step logs."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
