@@ -93,3 +93,11 @@ This is a metadata inventory and candidate reconciliation, not a source-code, le
 - Token source reported by the workflow: repository_scoped_github_token; the optional owner token was not configured for this run.
 - Stable created ordering returned the same 232 / 188 / 44 counts. The six search-only candidates remain unreconciled; pagination order alone did not resolve the discrepancy.
 - The workflow's test, collection, and artifact-upload steps all completed SUCCESS. Full owner/private coverage remains NOT VERIFIED pending owner-provided read-only token and reconciliation.
+
+
+## Final inventory collector rerun
+
+- Workflow run #1244: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47047546541 — SUCCESS; all six job steps passed.
+- Artifact ID 15690523084, SHA-256 77d2d5e86c39da85d4d6422e90f10faf74919b2e77d62607de667aca595f217b.
+- Token source: repository_scoped_github_token; coverage status: PARTIAL_REPOSITORY_TOKEN_ONLY.
+- Final verified counts remain 232 public, 188 forks, 44 non-fork candidates, 85 missing SPDX metadata, and 0 private repositories visible to this token.
