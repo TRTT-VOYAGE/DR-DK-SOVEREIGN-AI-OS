@@ -192,3 +192,15 @@ Regression tests cover fade validation, project/UI source contracts, exact fade 
 **T07 evidence boundary:** Product Factory CI is required to establish the automated source-level regression result for this increment. No waveform display, waveform cache, dedicated voice-recording/voice-track workflow, ducking/side-chain compressor, loudness normalization standard, measured latency or A/V sync certification is claimed. Browser audio-node automation, real media playback, clipping behavior on physical devices, Bluetooth/device route changes, sample-accurate sync and long-session memory behavior remain **NOT TESTED**. The current peak limiter is a bounded offline peak-scaling pass, not a look-ahead mastering limiter or loudness processor.
 
 **T07 status: IN PROGRESS — NOT PASS.** This increment adds editable fades and consistent local mix envelopes; it does not complete the entire Audio Studio deliverable or production audio subsystem.
+
+## T08 — Effects & transitions: non-destructive effect-stack increment (2026-12-03)
+
+Video Track A now supports an ordered, non-destructive stack of up to eight visual effects per clip. Supported effects are monochrome, warm, cool, vivid and soft contrast. The editor lets a creator add and remove effects without changing the source asset; the ordered stack is stored in project JSON and remains compatible with older projects that contain the former single `effect` preset. The timeline state rejects non-array stacks, unsupported effects, duplicates and stacks above the limit.
+
+The deterministic export planner carries the validated stack into each Video A segment. A shared effect-normalization/filter helper defines the supported order and CSS filter composition. The MP4 canvas compositor and local WebM renderer both consume the same helper, avoiding separate hand-maintained effect mappings. Regression tests cover legacy normalization, stable filter composition, stack limits, invalid values, export-plan propagation and editor/project integration.
+
+**T08 scope boundary:** this is a first effects-stack increment, not a complete effect graph. Per-effect keyframed parameters, adjustment layers, LUT/color-management workflows, overlay-track effect controls, GPU acceleration and render-parity/performance profiling remain TODO or NOT TESTED. A true transition graph with cross-dissolve, wipe and multi-source overlap rendering is NOT IMPLEMENTED; the existing per-clip fade-to-background controls remain the only transition-like behavior. No claim of visual parity is made until real browser renders are compared.
+
+**Evidence:** source and regression tests were added on the existing Video Studio feature branch. Product Factory CI for this exact revision is pending verification. Browser preview, actual MP4/WebM output comparison, frame-level effect parity, performance on lower-spec Android devices and touch usability remain NOT TESTED.
+
+**T08 status: IN PROGRESS — NOT PASS.** This increment establishes ordered, persisted, shared-renderer visual effect stacks. The full effects-and-transitions acceptance gate remains open.
