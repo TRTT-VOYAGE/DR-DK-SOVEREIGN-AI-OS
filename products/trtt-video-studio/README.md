@@ -2,9 +2,9 @@
 
 ## Deterministic MP4 engine spike (2026-12-03)
 
-A separate engine module now exists at `prototype/mp4-export-engine.mjs`. It uses a pinned Mediabunny 1.66.5 browser module, deterministic frame timestamps, H.264/AVC + AAC WebCodecs preflight, MP4 muxing and a 30-second in-memory prototype duration limit. The caller must supply a composed canvas frame callback and a single timeline-aligned mixed AudioBuffer. The existing editor renderer is intentionally not connected yet because its current real-time media-element playback does not provide deterministic frame seeking or a complete offline source-audio mix.
+A separate engine module now exists at `prototype/mp4-export-engine.mjs`. It uses a pinned Mediabunny 1.66.5 browser module, deterministic frame timestamps, H.264/AVC + AAC WebCodecs preflight, MP4 muxing and a 30-second in-memory prototype duration limit. The editor adapter now supplies composed canvas frames and a single timeline-aligned mixed AudioBuffer. It decodes local media through Mediabunny and does not use the real-time MediaRecorder path for MP4.
 
-Open `prototype/mp4-engine-test-bench.html` through a local HTTP server (not file://) to generate a synthetic 3-second test video with a test audio tone and Bengali text. The bench checks the MP4 `ftyp` signature and provides an in-browser playback element and download link. **This is an isolated engine harness, not editor-project export.** Browser execution, actual MP4 playback, audible audio, codec metadata and mobile compatibility remain NOT TESTED until a human runs the bench on real devices.
+Open `prototype/mp4-engine-test-bench.html` through a local HTTP server (not file://) to generate a synthetic 3-second test video with a test audio tone and Bengali text. The bench remains an isolated engine harness; the editor has a separate local-media MP4 adapter. Browser execution, actual MP4 playback, audible audio, codec metadata and mobile compatibility remain NOT TESTED until exercised with real browser media.
 
 The prototype currently loads Mediabunny from a pinned jsDelivr ESM URL; this is a development spike dependency, not an acceptable production supply-chain strategy. Production must bundle/vendor the dependency, review MPL-2.0 obligations and H.264 licensing, and add independent container/track inspection.
 
@@ -39,3 +39,8 @@ The current browser prototype remains capped at 30 seconds and has a 256 MiB com
 ### Current implementation evidence boundary
 
 Source modules and regression tests now cover timeline planning, source trim validation, overlay keyframe interpolation, frame-to-source timestamp mapping, decoded audio mixing, audio/video decoder adapters, Unicode-aware caption wrapping and VideoSample canvas composition. These source-level tests do **not** prove that the browser can decode a user's real media, encode a playable MP4, preserve measured A/V sync, or render correctly on Android/iOS. Browser execution, independent MP4 track inspection, real-media playback, performance/memory profiling and device QA remain **NOT TESTED** until those runs are performed.
+
+
+### Non-zero media presentation timestamps
+
+The local video decoder now treats `computeDuration()` as the track end timestamp and subtracts the first presentation timestamp to obtain the playable timeline duration. Timeline source times are rebased onto the absolute presentation timestamps requested from Mediabunny. The audio decoder receives the video track's presentation origin and rebases decoded audio chunks to the same zero point, while preserving any audio-track offset relative to the video. Regression tests cover non-zero video origins and audio rebasing. These are source-level tests; real-file timestamp behavior remains NOT TESTED until verified with browser-decoded media.
