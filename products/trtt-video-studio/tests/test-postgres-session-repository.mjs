@@ -9,7 +9,8 @@ function poolFixture({ rows = [] } = {}) {
       calls.push({ sql, params });
       if (sql === 'BEGIN' || sql === 'COMMIT' || sql === 'ROLLBACK') return { rows: [], rowCount: 0 };
       if (sql.includes('UPDATE video_studio_sessions') && sql.includes('RETURNING issuer')) {
-        return { rows: rows.splice(0, 1), rowCount: rows.length ? 1 : 0 };
+        const consumed = rows.splice(0, 1);
+        return { rows: consumed, rowCount: consumed.length };
       }
       if (sql.includes('INSERT INTO video_studio_sessions')) {
         return { rows: [{ id: 'session-1', issuer: 'issuer-a', subject: 'user-a', created_at: '100', expires_at: '200', metadata: {} }], rowCount: 1 };
