@@ -35,6 +35,7 @@ function abortError() {
 export async function decodeLocalAssetAudio({
   file, audioContext, library, signal,
   mediaDurationSeconds,
+  mediaStartTimestamp = 0,
   maxFileBytes = DEFAULT_AUDIO_DECODE_LIMITS.maxFileBytes,
   maxDecodedBytes = DEFAULT_AUDIO_DECODE_LIMITS.maxDecodedBytes,
   outputChannels = DEFAULT_AUDIO_DECODE_LIMITS.outputChannels,
@@ -106,7 +107,7 @@ export async function decodeLocalAssetAudio({
     const sink = new api.AudioBufferSink(track);
     let chunks = 0;
     let decodedInputBytes = 0;
-    for await (const wrapped of sink.buffers(firstTimestamp, mediaEnd)) {
+    for await (const wrapped of sink.buffers(mediaStart, mediaEnd)) {
       if (signal?.aborted) throw abortError();
       const buffer = wrapped?.buffer;
       const timestamp = Number(wrapped?.timestamp);
@@ -115,9 +116,9 @@ export async function decodeLocalAssetAudio({
       }
       decodedInputBytes += buffer.length * buffer.numberOfChannels * Float32Array.BYTES_PER_ELEMENT;
       if (decodedInputBytes > maxDecodedBytes) throw new RangeError('Decoded audio chunks exceed the configured memory budget.');
-      const destinationTime = Math.max(0, timestamp);
-      const sourceOffset = Math.max(0, -timestamp);
-      const availableDuration = Math.min(buffer.duration - sourceOffset, mediaEnd - destinationTime);
+      const destinationTime = Math.max(0, timestamp - mediaStart);
+      const sourceOffset = Math.max(0, mediaStart - timestamp);
+      const availableDuration = Math.min(buffer.duration - sourceOffset, timelineDuration - destinationTime);
       if (availableDuration <= 0 || destinationTime >= mediaEnd) continue;
       const source = offline.createBufferSource();
       source.buffer = buffer;
