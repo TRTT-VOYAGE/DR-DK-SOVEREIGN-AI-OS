@@ -7,6 +7,9 @@ on:
       - "scripts/dk_trigger_catalog.py"
       - "tests/test_dk_trigger_catalog.py"
       - "docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md"
+      - "README.md"
+      - "Diamond King/memory/trtt_memory_log.md"
+      - "Diamond King/trttmagic.html"
   workflow_dispatch:
     inputs:
       trigger_id:
