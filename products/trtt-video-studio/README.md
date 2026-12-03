@@ -18,7 +18,7 @@
 
 - `../../docs/TRTT-VIDEO-STUDIO-PRD.md` — product requirements and staged releases.
 - `../../docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md` — proposed modular architecture and security boundaries.
-- `prototype/` — local-only subtitle editor proof of concept.
+- `prototype/` — local-only multi-clip timeline and subtitle editor proof of concept.
 - `tests/` — deterministic tests for the prototype.
 
 ## Product principles
@@ -33,7 +33,7 @@
 
 ## Run the prototype
 
-Open `prototype/index.html` in a modern browser. It runs locally and does not upload media. It can preview a selected video, edit caption cues and export an SRT subtitle file. It does **not** render a new MP4, transcribe speech, call an AI model, save to cloud or create an account.
+Open `prototype/index.html` in a modern browser. It runs locally and does not upload media. Import multiple local media files, add video clips to the timeline, set source in/out points, reorder clips, assign Video A/B tracks, preview the ordered Video A sequence, edit Bangla/English caption cues, export SRT, and save/load version-1 project JSON. Project JSON stores edit decisions and source filenames only; re-import media after loading. Video B is a placement lane only and is not composited in preview. The prototype does **not** render/export MP4, mix audio, transcribe speech, call an AI model, save media to cloud or create accounts.
 
 ## Promotion gate
 
