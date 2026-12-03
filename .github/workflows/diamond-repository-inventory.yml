@@ -41,7 +41,8 @@ jobs:
         run: node --test tests/test_repository_inventory.mjs
       - name: Collect paginated owner repository metadata
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.TRTT_REPOSITORY_AUDIT_TOKEN || github.token }}
+          TOKEN_SOURCE: ${{ secrets.TRTT_REPOSITORY_AUDIT_TOKEN != '' && 'owner_read_token' || 'repository_scoped_github_token' }}
           OWNER: TRTT-VOYAGE
         run: node scripts/repository_inventory.mjs
       - name: Upload machine-readable inventory
