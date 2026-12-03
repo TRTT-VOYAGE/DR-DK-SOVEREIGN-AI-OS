@@ -12,6 +12,8 @@ on:
       - "tests/test_dk_os_ai_trigger.mjs"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
+      - "tests/test_dk_callback_integrity_audit.mjs"
+      - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
       - "tests/test_kings_trigger_worker.mjs"
       - "tests/test_dk_callback_integrity_audit.mjs"
       - "tests/test_kings_trigger_private_runtime.mjs"
