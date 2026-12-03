@@ -114,18 +114,17 @@ test('first Video A playback waits for the scheduled audio timeline start', () =
 
 
 test('Video B overlays expose independent timing, position, size, opacity and animated keyframes', () => {
-  assert.match(html, /Timeline start \\(sec\\)/);
-  assert.match(html, /X start \\(\%\\)/);
-  assert.match(html, /endX/);
-  assert.match(html, /endOpacity/);
-  assert.match(html, /timelineStart:Math.max\\(0,Number\\(clip\\.timelineStart\\)\\|\\|0\\)/);
-  assert.match(html, /const lerp=\\(a,b\\)=>a\\+\\(b-a\\)\\*progress/);
+  for (const fragment of ['Timeline start (sec)', 'X start (%)', 'Y start (%)', 'Width (%)', 'Opacity', 'X end (%)', 'endOpacity', 'const lerp=(a,b)=>a+(b-a)*progress', 'timelineStart:Math.max(0,Number(clip.timelineStart)||0)']) {
+    assert.ok(html.includes(fragment), 'missing overlay feature: '+fragment);
+  }
+  assert.ok(html.includes('if(target===activeOverlay)return target>=0?loadedOverlays[target]:null;'));
+  assert.ok(html.includes('Video B overlay'));
 });
 
 test('Video A supports fade transitions and selectable visual effect presets', () => {
-  assert.match(html, /Fade in \\(sec\\)/);
-  assert.match(html, /Fade out \\(sec\\)/);
-  assert.match(html, /grayscale\\(1\\)/);
-  assert.match(html, /sepia\\(\\.35\\)/);
-  assert.match(html, /hue-rotate\\(12deg\\)/);
+  for (const fragment of ['Fade in (sec)', 'Fade out (sec)', "grayscale(1)", "sepia(.35)", "hue-rotate(12deg)"]) {
+    assert.ok(html.includes(fragment), 'missing transition/effect feature: '+fragment);
+  }
+  assert.ok(html.includes('clip.fadeIn'));
+  assert.ok(html.includes('clip.fadeOut'));
 });
