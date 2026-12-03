@@ -107,3 +107,29 @@ T01 acceptance work:
 - Establish a trigger-to-test evidence matrix and prevent overlapping implementations.
 
 **Current product baseline:** PR #253 remains the owner-review Draft. Latest recorded branch head before this program entry: `21a9732ca3be77f79caf975f402368df982fff36`. The current-head Product Factory CI and real browser/device MP4 QA are NOT VERIFIED. This entry does not change those statuses.
+
+
+### T01 architecture inspection — first pass (2026-12-03)
+
+Files read back from the active feature branch:
+- `prototype/index.html` — 429 lines; currently combines page structure, design tokens/styles, editor state, DOM rendering, event handlers, preview playback, WebM recording, project JSON import/export and MP4 export orchestration in one inline-script page.
+- `prototype/editor-mp4-export.mjs` — browser adapter that converts editor state to the deterministic export plan and coordinates local video/audio decoding and MP4 rendering.
+- `prototype/timeline-export-core.mjs` — DOM-independent timeline plan, frame resolution, audio mixing, compositing and caption wrapping primitives.
+- `tests/test-editor-mp4-export.mjs` — focused adapter regression tests with fake media/audio/canvas dependencies.
+- Earlier inspected modules include `prototype/mp4-export-engine.mjs`, `prototype/mp4-inspector.mjs`, `prototype/mediabunny-video-decoder.mjs` and `prototype/mediabunny-audio-decoder.mjs`, with corresponding test files.
+
+Confirmed structural findings:
+1. The current editor is a browser-local prototype, not yet a multi-tenant web application.
+2. The UI shell and most editor interaction logic are coupled in one large `index.html`; media/export logic is beginning to move into ES modules.
+3. MP4 export has a separate adapter/core/decoder/engine boundary, while WebM still uses the inline editor's MediaRecorder flow.
+4. The prototype imports local media through browser File objects and object URLs; project save/load currently uses downloadable/uploaded JSON rather than server persistence.
+5. A product-local `products/trtt-video-studio/package.json` was not found at the inspected path. This is not proof that no repository-level package manifest or CI setup exists; repository-wide build configuration still needs inventory.
+6. No evidence from this inspection establishes authentication, tenant isolation, cloud media storage, distributed render workers, billing or production deployment.
+
+T01 architecture decision candidates (not yet implemented):
+- Preserve the existing tested MP4 core as a stable, framework-independent package boundary.
+- Extract the inline editor into separately testable modules in controlled increments: domain/project model, timeline state/commands, media asset registry, UI components and export orchestration.
+- Keep browser-local processing as the default until explicit storage/provider policy and consent exist.
+- Introduce backend/SaaS services only after domain contracts and threat model are reviewed; do not add a framework or cloud provider just to inflate code size.
+
+**T01 remains IN PROGRESS — NOT PASS.** This is a first-pass inspection of selected files, not a complete repository-wide dependency, security, accessibility, build and deployment audit. No application behavior was changed by this inspection.
