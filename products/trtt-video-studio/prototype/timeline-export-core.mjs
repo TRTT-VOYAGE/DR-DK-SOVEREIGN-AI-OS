@@ -53,7 +53,7 @@ const sourceRange = (clip, durations, label) => {
   return { sourceIn: start, sourceOut: end, duration: end - start };
 };
 
-function normalizeKeyframes(clip) {
+export function normalizeOverlayKeyframes(clip) {
   const fallback = [
     { at: 0, x: clip.x ?? 72, y: clip.y ?? 8, width: clip.width ?? 24, opacity: clip.opacity ?? 1, easing: 'linear' },
     { at: 1, x: clip.endX ?? clip.x ?? 72, y: clip.endY ?? clip.y ?? 8, width: clip.endWidth ?? clip.width ?? 24, opacity: clip.endOpacity ?? clip.opacity ?? 1, easing: 'linear' }
@@ -151,7 +151,7 @@ export function buildTimelineExportPlan({
       sourceIn: range.sourceIn,
       sourceOut: range.sourceOut,
       duration: range.duration,
-      keyframes: normalizeKeyframes(clip)
+      keyframes: normalizeOverlayKeyframes(clip)
     };
   });
   // Frame iterators are keyed by timeline segment id. Reject duplicate
