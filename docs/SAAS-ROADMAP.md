@@ -49,11 +49,25 @@ The workflow at .github/workflows/daily-saas.yml schedules a dated GitHub issue 
 Add new decisions and product entries below. Do not erase prior roadmap history. Correct mistakes with a dated clarification.
 
 
-## 2026-12-03 — Daily build selection clarification (#91)
+## 2026-12-03 — TRTT Issue Radar MVP selected
 
-- **Selected work:** TRTT World Racing — Personal Race Records & Recent History.
-- **Problem / target user:** Local drivers can see aggregate race totals but cannot review recent sessions or compare their fastest and cleanest runs.
-- **MVP:** Add a responsive driver-profile summary and five-result local history using the existing browser save; no new account fields, tracking, backend, or external service.
-- **Workspace:** `products/trtt-world-racing/` in this OS repository; this is a product-workspace increment, not a production release or a change to the separate Racing repository.
-- **Status:** Implemented on `feature/resolve-open-issues-20261203`; automated CI and owner review pending.
-- **Limitations:** History is local to the current browser/device and is not included in cloud backup/restore. Production deployment and physical-device QA are not performed.
+- **Problem:** Owners managing multiple GitHub repositories need a quick, low-friction view of exported issue and pull-request queues without granting a tool account access or exposing API credentials.
+- **Target user:** TRTT repository owner and maintainers reviewing GitHub JSON exports.
+- **MVP:** Local JSON import, issue/PR classification, open/closed summary, search, type/state filters, and safe HTTPS-only issue links.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, `products/trtt-issue-radar/`.
+- **Privacy:** File processing stays in the browser; no network calls, tokens, cookies, or tracking.
+- **Limitations:** Static/offline export viewer only; it does not fetch live GitHub data or change issue/PR state.
+- **Status:** Implemented on feature branch; CI and owner review pending.
+
+
+## 2026-12-03 — Daily SaaS Factory completion correction
+
+- Issue #91 is completed by the TRTT Issue Radar MVP, not by the Racing profile enhancement.
+- PR #230 was merged by the repository owner; Product Factory CI run 47046291361 completed SUCCESS, and issue #91 was subsequently closed by github-actions[bot].
+- The earlier “CI and owner review pending” status for Issue Radar is superseded by this verified merge and CI result.
+
+## 2026-12-03 — Active Racing workspace enhancement
+
+- Personal Race Records & Recent History is a separate enhancement in products/trtt-world-racing/.
+- Feature-branch CI run 47046725558 passed 23/23 tests.
+- Local-storage-only; not deployed and not counted as a separate Daily SaaS MVP.
