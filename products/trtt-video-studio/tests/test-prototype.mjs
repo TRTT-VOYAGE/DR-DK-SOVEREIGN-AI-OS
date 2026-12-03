@@ -69,9 +69,9 @@ test('rendering excludes MP4 and mutes Video B source audio', () => {
 });
 
 
-test('Video B clips are composited as a sequential picture-in-picture overlay', () => {
+test('Video B clips are composited with independent timing and picture-in-picture transforms', () => {
   assert.match(html, /VIDEO TRACK B/);
-  assert.match(html, /ctx\.drawImage\(overlay,x,y,ow,oh\)/);
+  assert.match(html, /ctx\.drawImage\(item\.media,x,y,ow,oh\)/);
   assert.match(html, /syncOverlay\(globalMs\)/);
   assert.match(html, /loadedOverlays/);
 });
