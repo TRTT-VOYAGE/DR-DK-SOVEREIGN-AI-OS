@@ -3648,3 +3648,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated prototype regression tests, architecture, PRD and workspace README. CI and latest-head runtime verification are pending at this entry.
 - Limitations: linear interpolation only; no Bezier/easing curves, frame-accurate timeline, or manual browser/device QA claim. Actual browser interaction and WebM export remain NOT TESTED here.
 - No direct main write, merge, production deployment, paid provider provisioning, AI provider integration or cloud media upload. Owner merge approval remains required.
+
+
+## 2026-12-03 — Video Studio multi-keyframe source validation
+
+- Read back the updated Video Studio prototype and regression test source from the feature branch.
+- Inline prototype JavaScript syntax compilation: PASS using a JavaScript parser.
+- Focused source checks: 7/7 PASS (keyframe helpers, editable keyframe UI, largest-gap insertion, renderer interpolation, project v3 migration support, 100-keyframe import bound, and regression-test presence).
+- Product Factory CI run `47100927893` was observed IN_PROGRESS at this snapshot; final conclusion not yet verified. Trigger-panel validation run `47100927635` had its routing job SUCCESS; do not treat this as Video Studio test evidence.
+- Real-browser interaction, real-media render, downloadable WebM verification, mobile/device compatibility and Bangla font visual QA remain NOT TESTED.
