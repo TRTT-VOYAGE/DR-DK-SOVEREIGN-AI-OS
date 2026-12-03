@@ -89,7 +89,7 @@ export function makeMp4Fixture({
 
   if (includeVideo) {
     tracks.push(track({
-      handler: 'vide', codec, width, height,
+      handler: 'vide', codec: videoCodec, width, height,
       timescale: frameRate, durationTicks: frameCount,
       sampleCount: frameCount, sampleDelta: 1
     }));
