@@ -7,6 +7,31 @@
  */
 export const TIMELINE_EXPORT_CORE_VERSION = '1.0.0';
 
+export const VIDEO_EFFECT_TYPES = Object.freeze(['mono', 'warm', 'cool', 'vivid', 'soft']);
+const VIDEO_EFFECT_FILTERS = Object.freeze({
+  mono: 'grayscale(1)',
+  warm: 'sepia(.35) saturate(1.25)',
+  cool: 'saturate(.85) hue-rotate(12deg)',
+  vivid: 'saturate(1.35) contrast(1.08)',
+  soft: 'contrast(.92) brightness(1.04)'
+});
+
+export function normalizeVideoEffects(value = []) {
+  const effects = Array.isArray(value) ? value : (value && value !== 'none' ? [value] : []);
+  if (effects.length > 8) throw new RangeError('A clip may contain at most 8 stacked video effects.');
+  const normalized = [];
+  for (const effect of effects) {
+    if (!VIDEO_EFFECT_TYPES.includes(effect)) throw new RangeError('Unsupported video effect: ' + effect);
+    if (normalized.includes(effect)) throw new RangeError('Video effect stacks cannot contain duplicates.');
+    normalized.push(effect);
+  }
+  return normalized;
+}
+
+export function getVideoEffectFilter(value = []) {
+  return normalizeVideoEffects(value).map(effect => VIDEO_EFFECT_FILTERS[effect]).join(' ') || 'none';
+}
+
 const finite = (value, label, { min = -Infinity, max = Infinity } = {}) => {
   const number = Number(value);
   if (!Number.isFinite(number) || number < min || number > max) {
@@ -101,7 +126,8 @@ export function buildTimelineExportPlan({
       sourceIn: range.sourceIn,
       sourceOut: range.sourceOut,
       duration: range.duration,
-      effect: ['none', 'mono', 'warm', 'cool'].includes(clip.effect) ? clip.effect : 'none',
+      effect: ['none', ...VIDEO_EFFECT_TYPES].includes(clip.effect) ? clip.effect : 'none',
+      effects: normalizeVideoEffects(clip.effects ?? clip.effect),
       fadeIn: finite(clip.fadeIn ?? 0, 'Video A fade-in', { min: 0, max: range.duration }),
       fadeOut: finite(clip.fadeOut ?? 0, 'Video A fade-out', { min: 0, max: range.duration }),
       sourceGain: finite(clip.sourceGain ?? 1, 'Video A source gain', { min: 0, max: 2 })
@@ -372,9 +398,7 @@ export function drawTimelineFrame({
       const fadeIn = frame.base.fadeIn > 0 ? Math.min(1, frame.base.localTime / frame.base.fadeIn) : 1;
       const remaining = frame.base.duration - frame.base.localTime;
       const fadeOut = frame.base.fadeOut > 0 ? Math.min(1, Math.max(0, remaining / frame.base.fadeOut)) : 1;
-      context.filter = frame.base.effect === 'mono' ? 'grayscale(1)'
-        : frame.base.effect === 'warm' ? 'sepia(.35) saturate(1.25)'
-        : frame.base.effect === 'cool' ? 'saturate(.85) hue-rotate(12deg)' : 'none';
+      context.filter = getVideoEffectFilter(frame.base.effects ?? frame.base.effect);
       context.globalAlpha = Math.min(fadeIn, fadeOut);
       if (typeof baseMedia.drawWithFit === 'function') {
         baseMedia.drawWithFit(context, { fit: 'contain' });
