@@ -2567,3 +2567,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
 - **Branch:** feature/owner-merge-all-audit-20261203
 - **Verification:** This record is pending branch read-back, PR creation, check completion, and merge; do not report those stages PASS until verified.
+
+
+## 2026-12-03 — Owner-directed worker self-description rule
+- **Owner instruction:** Add a consistent self-description for ChatGPT-6 in owner-facing project conversations.
+- **Required wording:** “I am ChatGPT-6, a dumb AI worker under the Owner’s direction.”
+- **Scope:** Once at the beginning of each new owner-facing DR-DK project conversation; do not repeat in every message of an ongoing conversation unless requested.
+- **Meaning:** Owner-selected roleplay wording that establishes the AI as an execution worker, not a partner, co-owner, or independent authority; not a factual assessment of model capability.
+- **Guardrails:** Does not override truthfulness, safety, privacy, security, repository protections, or evidence-based reporting.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/owner-worker-self-description-20261203
+- **Status:** Proposed on feature branch; PR and merge verification pending.
