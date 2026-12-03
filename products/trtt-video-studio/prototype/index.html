@@ -19,12 +19,12 @@ label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:4px}
 video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:center;color:var(--muted)}
 .notice{border-left:3px solid var(--gold);padding:9px 11px;background:#ffffff08;color:var(--muted);font-size:.88rem}
 .status{color:var(--cyan);min-height:1.5em}.asset,.clip,.cue{display:grid;gap:8px;align-items:center;border-top:1px solid #ffffff20;padding:10px 0}
-.asset{grid-template-columns:1fr auto}.clip{grid-template-columns:1.2fr repeat(4,.7fr) auto}.clip.overlay-clip{grid-template-columns:1.2fr repeat(5,.62fr) auto}.cue{grid-template-columns:100px 100px 1fr auto}
+.asset{grid-template-columns:1fr auto}.clip{grid-template-columns:1.2fr repeat(4,.7fr) auto}.clip.overlay-clip{grid-template-columns:1.2fr repeat(5,.62fr) auto}.keyframe-row{grid-template-columns:repeat(5,minmax(82px,1fr)) minmax(120px,1.1fr) auto}.cue{grid-template-columns:100px 100px 1fr auto}
 .track{border:1px solid #64708f;border-radius:10px;padding:10px;margin:9px 0;background:#111831}
 .track h3{margin:0 0 6px;font-size:.9rem;color:var(--cyan)}
 .pill{display:inline-block;border:1px solid #64708f;border-radius:999px;padding:2px 8px;font-size:.75rem;color:var(--muted)}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
-@media(max-width:780px){.grid{grid-template-columns:1fr}.clip{grid-template-columns:1fr 1fr}.clip .clip-name{grid-column:1/-1}.cue{grid-template-columns:1fr 1fr}.cue .caption-field{grid-column:1/-1}.cue button{grid-column:1/-1}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.clip{grid-template-columns:1fr 1fr}.keyframe-row{grid-template-columns:1fr 1fr}.clip .clip-name{grid-column:1/-1}.cue{grid-template-columns:1fr 1fr}.cue .caption-field{grid-column:1/-1}.cue button{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -85,13 +85,13 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      {at:1,x:clip.endX??clip.x??72,y:clip.endY??clip.y??8,width:clip.endWidth??clip.width??24,opacity:clip.endOpacity??clip.opacity??1}
    ];
    const source=Array.isArray(clip.keyframes)&&clip.keyframes.length?clip.keyframes:fallback;
-   return source.map(frame=>({at:Math.max(0,Math.min(1,Number(frame.at)||0)),x:Math.max(0,Math.min(100,Number(frame.x??72))),y:Math.max(0,Math.min(100,Number(frame.y??8))),width:Math.max(5,Math.min(100,Number(frame.width??24))),opacity:Math.max(0,Math.min(1,Number(frame.opacity??1)))})).sort((a,b)=>a.at-b.at);
+   return source.map(frame=>({at:Math.max(0,Math.min(1,Number(frame.at)||0)),x:Math.max(0,Math.min(100,Number(frame.x??72))),y:Math.max(0,Math.min(100,Number(frame.y??8))),width:Math.max(5,Math.min(100,Number(frame.width??24))),opacity:Math.max(0,Math.min(1,Number(frame.opacity??1))),easing:['linear','ease-in','ease-out','ease-in-out'].includes(frame.easing)?frame.easing:'linear'})).sort((a,b)=>a.at-b.at);
  }
  function overlayTransformAt(clip,progress){
    const frames=overlayKeyframes(clip),t=Math.max(0,Math.min(1,progress));
    if(t<=frames[0].at)return frames[0];
    for(let i=1;i<frames.length;i++){
-     if(t<=frames[i].at){const a=frames[i-1],b=frames[i],span=b.at-a.at,p=span?Math.max(0,Math.min(1,(t-a.at)/span)):1;return {x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,width:a.width+(b.width-a.width)*p,opacity:a.opacity+(b.opacity-a.opacity)*p};}
+     if(t<=frames[i].at){const a=frames[i-1],b=frames[i],span=b.at-a.at,raw=span?Math.max(0,Math.min(1,(t-a.at)/span)):1;const p=a.easing==='ease-in'?raw*raw:a.easing==='ease-out'?1-(1-raw)*(1-raw):a.easing==='ease-in-out'?(raw<.5?2*raw*raw:1-Math.pow(-2*raw+2,2)/2):raw;return {x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,width:a.width+(b.width-a.width)*p,opacity:a.opacity+(b.opacity-a.opacity)*p};}
    }
    return frames[frames.length-1];
  }
@@ -100,7 +100,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    const heading=document.createElement('strong');heading.textContent='Motion keyframes';container.append(heading);
    const frames=overlayKeyframes(clip);
    frames.forEach((frame,index)=>{
-     const row=document.createElement('div');row.className='clip';
+     const row=document.createElement('div');row.className='clip keyframe-row';
      const fields=[['At (%)','at',0,100,1],['X (%)','x',0,100,1],['Y (%)','y',0,100,1],['Width (%)','width',5,100,1],['Opacity','opacity',0,1,.05]];
      fields.forEach(([label,key,min,max,step])=>{
        const wrap=document.createElement('div'),caption=document.createElement('label'),input=document.createElement('input');
@@ -108,6 +108,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
        input.addEventListener('change',()=>{const value=Math.max(min,Math.min(max,Number(input.value)||0));if(key==='at')frame.at=value/100;else frame[key]=value;clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container)});
        wrap.append(caption,input);row.append(wrap);
      });
+     const easingWrap=document.createElement('div'),easingLabel=document.createElement('label'),easing=document.createElement('select');easingLabel.textContent='Segment easing';easing.setAttribute('aria-label','Keyframe '+(index+1)+' segment easing');[['linear','Linear'],['ease-in','Ease in'],['ease-out','Ease out'],['ease-in-out','Ease in-out']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;easing.append(option)});easing.value=frame.easing||'linear';easing.addEventListener('change',()=>{frame.easing=easing.value;clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at)});easingWrap.append(easingLabel,easing);row.append(easingWrap);
      const remove=document.createElement('button');remove.textContent='Remove';remove.disabled=frames.length<=2;remove.setAttribute('aria-label','Remove keyframe '+(index+1));
      remove.addEventListener('click',()=>{frames.splice(index,1);clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container)});
      row.append(remove);container.append(row);
@@ -117,7 +118,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      for(let i=1;i<frames.length;i++){const gap=frames[i].at-frames[i-1].at;if(gap>largestGap){largestGap=gap;at=(frames[i].at+frames[i-1].at)/2;}}
      if(largestGap<.02){setStatus('Keyframes are already densely spaced; move or remove one before adding another.');return;}
      const transform=overlayTransformAt({...clip,keyframes:frames},at);
-     frames.push({at,...transform});clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container);
+     frames.push({at,...transform,easing:'linear'});clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container);
    });container.append(add);
  }
  function setStatus(message){$('status').textContent=message}
@@ -380,7 +381,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      const data=JSON.parse(await file.text());
      if(data.format!=='trtt-video-studio-project'||![1,2,3].includes(data.version)||!Array.isArray(data.clips)||!Array.isArray(data.captions))throw new Error('Unsupported project format.');
      if(data.clips.length>500||data.captions.length>5000)throw new Error('Project exceeds supported item limits.');
-     state.clips=data.clips.map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool'].includes(c.effect)?c.effect:'none',fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?c.keyframes.slice(0,100).map(k=>({at:Math.max(0,Math.min(1,Number(k.at)||0)),x:Math.max(0,Math.min(100,Number(k.x??72))),y:Math.max(0,Math.min(100,Number(k.y??8))),width:Math.max(5,Math.min(100,Number(k.width??24))),opacity:Math.max(0,Math.min(1,Number(k.opacity??1)))})):undefined}));
+     state.clips=data.clips.map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool'].includes(c.effect)?c.effect:'none',fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?c.keyframes.slice(0,100).map(k=>({at:Math.max(0,Math.min(1,Number(k.at)||0)),x:Math.max(0,Math.min(100,Number(k.x??72))),y:Math.max(0,Math.min(100,Number(k.y??8))),width:Math.max(5,Math.min(100,Number(k.width??24))),opacity:Math.max(0,Math.min(1,Number(k.opacity??1))),easing:['linear','ease-in','ease-out','ease-in-out'].includes(k.easing)?k.easing:'linear'})):undefined}));
      state.audioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0))}));
      state.cues=data.captions.map(c=>({start:String(c.start||''),end:String(c.end||''),text:String(c.text||'').slice(0,10000)}));
      $('language').value=['bn','en','mixed'].includes(data.language)?data.language:'bn';
