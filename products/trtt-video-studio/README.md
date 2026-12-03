@@ -350,3 +350,38 @@ Implemented in this increment:
 **Production SaaS readiness remains NOT READY.** The current product still lacks a verified production authentication/session service, transactional multi-tenant database and RLS enforcement, durable cloud object storage, distributed render workers/queue, provider-backed billing and webhook deployment, production telemetry exporters/alerts, tested backups and restore, operational runbooks, supply-chain/licensing sign-off, real MP4 browser/device acceptance and a production deployment pipeline. No provider, infrastructure, secret, paid service or external media upload was enabled.
 
 **T19 status: IN PROGRESS — NOT PASS.** These are testable foundations only. Do not mark the product production-ready from local unit tests or a documentation checklist.
+
+
+## SaaS HTTP API foundation (2026-12-03)
+
+Added \`prototype/http-api-server.mjs\` as a Node.js HTTP transport boundary for a future hosted Video Studio service, with \`tests/test-http-api-server.mjs\` covering the public contract.
+
+Implemented in this increment:
+- Bearer-token-only transport contract; the injected authentication adapter must cryptographically verify tokens and return a verified identity. This module does not issue tokens or implement an identity provider.
+- Tenant membership resolution through the existing fail-closed authorization policy.
+- Tenant-scoped project collection and item routes for list, create, read, revision-aware update and delete.
+- Explicit role authorization for every project operation; project service adapters must enforce tenant predicates transactionally in persistent storage.
+- JSON content-type enforcement, bounded request bodies, identifier validation, exact-origin CORS allowlists, request correlation IDs and security response headers.
+- Liveness/readiness endpoints and sanitized structured request logs; internal exception details and credentials are not returned to clients.
+
+**Evidence boundary:** the server is an injectable Node.js transport foundation. No production identity provider, token/session lifecycle, persistent multi-tenant database, database row-level security, durable object store, render worker, payment provider, telemetry exporter, domain, TLS termination, secrets or production deployment is connected. The test project repository is an in-memory fixture only. Do not treat this module as a deployed or production-ready SaaS.
+
+**Verification:** Product Factory CI run #240 on commit `bfd58ee80e5f387c28cf898b7b32c7571433114c` — **PASS**; all 200 TRTT Video Studio tests passed, including the new HTTP API integration tests. This is automated contract coverage, not production identity/database/cloud integration or live deployment. Browser/mobile MP4 export, cloud rendering, data durability, tenant isolation under database concurrency, backups/restore, billing and operational readiness remain NOT TESTED.
+
+## Scale target clarification
+
+The Owner's current long-term scale target is **500,000 lines of valid, purposeful code**. This is not a quality gate and must never be reached through padding, duplicated modules, generated filler or unnecessary complexity. Count only tracked, non-blank source lines in an explicitly defined source-code scope; report the counting method and repository commit. Product acceptance depends on working capabilities, tests, security, performance and operational evidence—not line count.
+
+
+## PostgreSQL tenant project persistence foundation (2026-12-03)
+
+Added:
+- \`migrations/001_video_studio_projects.sql\`: tenant-composite project primary key, bounded project metadata, JSONB document constraint, revision counter, tenant/update index, forced row-level security and a tenant-context policy.
+- \`prototype/postgres-project-service.mjs\`: injected PostgreSQL-compatible pool adapter. Each operation opens a transaction, sets transaction-local \`app.tenant_id\` from the server-supplied tenant context, and also includes explicit tenant predicates in parameterized SQL. Project updates use revision compare-and-swap; uniqueness conflicts are normalized.
+- \`tests/test-postgres-project-service.mjs\`: fake-pool contract tests for transaction boundaries, tenant context, parameterized queries, conflict handling and connection release.
+
+The HTTP API now requires a positive \`expectedRevision\` on project PATCH and returns HTTP 428 when the precondition is absent.
+
+**Critical deployment requirements:** no PostgreSQL server or driver is bundled or provisioned. The deployment must run the migration, use a dedicated non-superuser role without \`BYPASSRLS\`, keep application queries inside the adapter's transaction boundary, and never accept tenant context from a client. The transaction-local GUC policy is defense-in-depth for a trusted application server; it is not protection against arbitrary SQL execution by a compromised database role. Verify the migration and isolation behavior against a real PostgreSQL instance before production.
+
+**Verification:** Product Factory CI run #245 on the current API + PostgreSQL adapter revision — **PASS**; 209/209 Video Studio tests and 5/5 Issue Radar tests passed. This includes the new PostgreSQL adapter fake-pool contract tests and HTTP revision-precondition test. Real PostgreSQL execution, migration rollback, concurrent tenant isolation, pool reuse, backups and restore remain NOT TESTED.
