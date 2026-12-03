@@ -101,11 +101,11 @@ export async function renderCanvasToMp4({
   const output = new Output({ format: new Mp4OutputFormat(), target: new BufferTarget() });
   const videoSource = new CanvasSource(canvas, {
     codec: 'avc',
-    bitrate: new Quality({ bitrate: DEFAULT_MP4_CONFIG.videoBitrate })
+    quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.videoBitrate })
   });
   const audioSource = new AudioBufferSource({
     codec: 'aac',
-    bitrate: new Quality({ bitrate: DEFAULT_MP4_CONFIG.audioBitrate })
+    quality: new Quality({ bitrate: DEFAULT_MP4_CONFIG.audioBitrate })
   });
   output.addVideoTrack(videoSource, { frameRate });
   output.addAudioTrack(audioSource);
