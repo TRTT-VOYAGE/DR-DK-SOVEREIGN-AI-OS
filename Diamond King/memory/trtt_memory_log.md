@@ -3270,3 +3270,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Security posture, dependency inventory, license compatibility and capability compatibility are explicitly NOT ASSESSED until dedicated scans/reviews run. Missing license metadata is not permission to copy. Forks remain read-only.
 - Both canonical memory files are appended in this feature branch. No direct main write, production deployment, secret exposure, cross-repository mutation or external fork modification.
 - Next phases: verify fork parent/source for all entries; scan manifests/dependencies; security and license review; select capabilities; propose per-repository adapters and PRs.
+
+ 
+## 2026-12-03 — DK-100 Trigger 002 ingress health probe
+
+- Canonical registry confirmed Trigger 001 implemented; Trigger 002 was the lowest-numbered planned trigger: ingress-health-probe.
+- Implemented Trigger 002 as deterministic CI-only health contract probe reusing existing Worker-native /healthz and /readyz handlers; no duplicate endpoint implementation.
+- Added a runner that checks liveness and readiness with in-memory D1/runtime bindings, fails closed when required D1 tables or private runtime readiness are missing, and writes a non-secret receipt.
+- Receipt explicitly sets deployment_probe_performed=false. No Cloudflare production endpoint, production secret, D1 production data or deployed service was contacted.
+- Added tests for healthy readiness, incomplete D1 schema, unready private runtime and truthful credential-free receipt. Updated trigger registry and workflow dispatch so Trigger 002 can run independently; other planned triggers remain fail-closed.
+- Feature branch: feature/dk-trigger-002-ingress-health-probe-20261203. Both canonical memory files appended on this branch. Awaiting GitHub Actions CI and PR review.
