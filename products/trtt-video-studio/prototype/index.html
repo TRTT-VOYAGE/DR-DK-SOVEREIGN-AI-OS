@@ -57,16 +57,18 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
 </div>
 <section class="panel">
  <div class="row"><h2 class="grow">4. Timeline</h2><button id="addCaption">+ Add caption</button></div>
- <div class="track"><h3>VIDEO TRACK A <span class="pill">ordered clip sequence</span></h3><div id="videoTrack"></div></div>
+ <div class="track"><h3>VIDEO TRACK A <span class="pill">base sequence</span></h3><div id="videoTrack"></div></div>
+ <div class="track"><h3>VIDEO TRACK B <span class="pill">picture-in-picture overlay · sequential lane</span></h3><p class="muted">Video B clips play over Video A in order, from the beginning of the sequence.</p></div>
+ <div class="track"><h3>AUDIO TRACK <span class="pill">mixed with Video A source audio</span></h3><div id="audioTrack"></div></div>
  <div class="track"><h3>CAPTION TRACK <span class="pill">time-aligned text</span></h3><div id="captionTrack"></div></div>
  <div class="row"><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
- <p class="muted">WebM rendering runs locally in real time. Output is silent (no audio mix), includes Video A and timed captions, and depends on browser MediaRecorder/codec support. It does not create MP4.</p>
+ <p class="muted">WebM rendering runs locally in real time. Video B is composited as picture-in-picture; Video A source audio and imported Audio Track clips are mixed in-browser. Browser MediaRecorder/codec support is required. MP4 is not created.</p>
 </section>
 </main>
 <script>
 (() => {
  const $ = id => document.getElementById(id);
- const state = {assets:[],clips:[],cues:[],activeClip:0,objectUrl:null,playing:false,sequence:false};
+ const state = {assets:[],clips:[],audioClips:[],cues:[],activeClip:0,objectUrl:null,playing:false,sequence:false};
  let video=null, runToken=0;
  const timeToMs = value => {
    const parts=String(value).trim().replace(',', '.').split(':');
@@ -87,6 +89,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      const info=document.createElement('span');info.textContent=asset.name+' · '+asset.kind+' · '+(asset.size/1048576).toFixed(1)+' MB';
      const actions=document.createElement('div');actions.className='actions';
      if(asset.kind==='video'){const add=document.createElement('button');add.textContent='Add video clip';add.addEventListener('click',()=>addClip(asset.id));actions.append(add)}
+     if(asset.kind==='audio'){const add=document.createElement('button');add.textContent='Add audio clip';add.addEventListener('click',()=>addAudioClip(asset.id));actions.append(add)}
      row.append(info,actions);$('assets').append(row);
    });
  }
@@ -112,6 +115,28 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      track.addEventListener('change',()=>clip.track=track.value);
      actions.append(preview,up,down,remove);row.append(name,startWrap,endWrap,trackWrap,actions);$('videoTrack').append(row);
    });
+
+   $('audioTrack').replaceChildren();
+   if(!state.audioClips.length)$('audioTrack').textContent='Add audio files from the media bin above.';
+   state.audioClips.forEach((clip,index)=>{
+     const row=document.createElement('div');row.className='clip';
+     const name=document.createElement('div');name.className='clip-name';name.textContent=(index+1)+'. '+clip.name;
+     const startWrap=document.createElement('div');startWrap.innerHTML='<label>Timeline start (sec)</label>';
+     const start=document.createElement('input');start.type='number';start.min='0';start.step='.1';start.value=clip.timelineStart;start.setAttribute('aria-label','Audio '+(index+1)+' timeline start');startWrap.append(start);
+     const inWrap=document.createElement('div');inWrap.innerHTML='<label>Source in (sec)</label>';
+     const sourceIn=document.createElement('input');sourceIn.type='number';sourceIn.min='0';sourceIn.step='.1';sourceIn.value=clip.inPoint;sourceIn.setAttribute('aria-label','Audio '+(index+1)+' source in');inWrap.append(sourceIn);
+     const outWrap=document.createElement('div');outWrap.innerHTML='<label>Source out (sec)</label>';
+     const sourceOut=document.createElement('input');sourceOut.type='number';sourceOut.min='0';sourceOut.step='.1';sourceOut.value=clip.outPoint??'';sourceOut.placeholder='End of file';sourceOut.setAttribute('aria-label','Audio '+(index+1)+' source out');outWrap.append(sourceOut);
+     const gainWrap=document.createElement('div');gainWrap.innerHTML='<label>Volume (0–2)</label>';
+     const gain=document.createElement('input');gain.type='number';gain.min='0';gain.max='2';gain.step='.05';gain.value=clip.gain;gain.setAttribute('aria-label','Audio '+(index+1)+' volume');gainWrap.append(gain);
+     const remove=document.createElement('button');remove.textContent='Remove';remove.addEventListener('click',()=>{state.audioClips.splice(index,1);renderTimeline()});
+     start.addEventListener('change',()=>clip.timelineStart=seconds(start.value));
+     sourceIn.addEventListener('change',()=>clip.inPoint=seconds(sourceIn.value));
+     sourceOut.addEventListener('change',()=>{const v=sourceOut.value.trim()===''?null:Number(sourceOut.value);clip.outPoint=v===null?null:seconds(v)});
+     gain.addEventListener('change',()=>clip.gain=Math.max(0,Math.min(2,Number(gain.value)||0)));
+     row.append(name,startWrap,inWrap,outWrap,gainWrap,remove);$('audioTrack').append(row);
+   });
+
    $('captionTrack').replaceChildren();
    if(!state.cues.length)$('captionTrack').textContent='No caption cues yet.';
    state.cues.forEach((cue,index)=>{
@@ -131,6 +156,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    state.clips.push({assetId:asset.id,name:asset.name,inPoint:0,outPoint:null,track:'A'});
    renderTimeline();setStatus('Clip added to timeline.');
  }
+ function addAudioClip(assetId){const asset=state.assets.find(a=>a.id===assetId&&a.kind==='audio');if(!asset)return;state.audioClips.push({assetId:asset.id,name:asset.name,timelineStart:0,inPoint:0,outPoint:null,gain:1});renderTimeline();setStatus('Audio clip added to Audio Track.')}
  function moveClip(index,delta){const target=index+delta;if(target<0||target>=state.clips.length)return;[state.clips[index],state.clips[target]]=[state.clips[target],state.clips[index]];renderTimeline()}
  function loadClip(index,seekIn){
    const clip=state.clips[index],asset=clip&&state.assets.find(a=>a.id===clip.assetId);
@@ -179,68 +205,88 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  }
  async function exportWebm(){
    const clips=state.clips.filter(clip=>clip.track==='A');
+   const overlays=state.clips.filter(clip=>clip.track==='B');
    if(!clips.length){setStatus('Add at least one clip to Video Track A before rendering.');return}
    if(typeof MediaRecorder==='undefined'||!HTMLCanvasElement.prototype.captureStream){setStatus('This browser does not support local WebM rendering.');return}
-   const mimeType=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
+   if(typeof AudioContext==='undefined'&&!window.webkitAudioContext){setStatus('Web Audio is unavailable; audio mixing cannot run in this browser.');return}
+   const mimeType=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(type=>MediaRecorder.isTypeSupported(type));
    if(!mimeType){setStatus('No supported WebM recording codec was found in this browser.');return}
    const parsedCues=[];
-   for(let i=0;i<state.cues.length;i++){
-     const cue=state.cues[i],start=timeToMs(cue.start),end=timeToMs(cue.end);
-     if(start===null||end===null||end<=start||!cue.text.trim()){setStatus('Caption '+(i+1)+': fix start/end times and text before rendering.');return}
-     parsedCues.push({start,end,text:cue.text.trim()});
-   }
+   for(let i=0;i<state.cues.length;i++){const cue=state.cues[i],start=timeToMs(cue.start),end=timeToMs(cue.end);if(start===null||end===null||end<=start||!cue.text.trim()){setStatus('Caption '+(i+1)+': fix start/end times and text before rendering.');return}parsedCues.push({start,end,text:cue.text.trim()})}
    const button=$('exportWebm');button.disabled=true;
    const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;
    const ctx=canvas.getContext('2d');if(!ctx){button.disabled=false;setStatus('Canvas rendering is unavailable.');return}
-   const stream=canvas.captureStream(30),chunks=[];let recorder=null,elapsedMs=0;
+   const canvasStream=canvas.captureStream(30),chunks=[];let recorder=null,audioContext=null,audioDestination=null,elapsedMs=0;
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
    const fontSize=40,font='600 '+fontSize+'px '+$('font').value;
-   const draw=(media,localMs)=>{
+   const draw=(media,localMs,overlay)=>{
      ctx.fillStyle='#080b19';ctx.fillRect(0,0,canvas.width,canvas.height);
-     if(media.readyState>=2&&media.videoWidth>0&&media.videoHeight>0){
-       const scale=Math.min(canvas.width/media.videoWidth,canvas.height/media.videoHeight);
-       const w=media.videoWidth*scale,h=media.videoHeight*scale;
-       ctx.drawImage(media,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
-     }
+     if(media.readyState>=2&&media.videoWidth>0&&media.videoHeight>0){const scale=Math.min(canvas.width/media.videoWidth,canvas.height/media.videoHeight),w=media.videoWidth*scale,h=media.videoHeight*scale;ctx.drawImage(media,(canvas.width-w)/2,(canvas.height-h)/2,w,h)}
+     if(overlay&&overlay.readyState>=2&&overlay.videoWidth>0&&overlay.videoHeight>0){const ow=canvas.width*.32,oh=ow*overlay.videoHeight/overlay.videoWidth,x=canvas.width-ow-42,y=42;ctx.fillStyle='#FFFFFF';ctx.fillRect(x-5,y-5,ow+10,oh+10);ctx.drawImage(overlay,x,y,ow,oh)}
      const globalMs=elapsedMs+localMs;
      for(const cue of parsedCues){if(globalMs>=cue.start&&globalMs<cue.end)drawCaption(ctx,cue.text,canvas.width,canvas.height-92,font)}
    };
+   const loadVideo=async(clip,muted)=>{
+     const asset=state.assets.find(item=>item.id===clip.assetId);
+     if(!asset||asset.kind!=='video')throw new Error('Missing source video for "'+clip.name+'". Re-import the file and rebuild its clip link.');
+     const media=document.createElement('video');media.muted=muted;media.playsInline=true;media.preload='auto';media.src=asset.url;
+     await waitForMedia(media,'loadedmetadata');
+     const start=Math.max(0,Number(clip.inPoint)||0),end=clip.outPoint===null?media.duration:Math.min(Number(clip.outPoint),media.duration);
+     if(!Number.isFinite(media.duration)||start>=media.duration||end<=start)throw new Error('Invalid trim range for "'+clip.name+'".');
+     return {media,start,end,duration:end-start};
+   };
+   const loadedOverlays=[];
    try{
+     audioContext=new AudioContextClass();audioDestination=audioContext.createMediaStreamDestination();
+     for(const clip of overlays){const loaded=await loadVideo(clip,true);loadedOverlays.push({...loaded,clip,timelineStart:loadedOverlays.reduce((sum,item)=>sum+item.duration,0)})}
+     const preparedAudio=[];
+     for(let i=0;i<state.audioClips.length;i++){
+       const clip=state.audioClips[i],asset=state.assets.find(item=>item.id===clip.assetId&&item.kind==='audio');
+       if(!asset||!asset.file)throw new Error('Missing audio source for "'+clip.name+'". Re-import the audio file.');
+       if(!Number.isFinite(clip.timelineStart)||clip.timelineStart<0||clip.inPoint<0||!Number.isFinite(clip.gain)||clip.gain<0||clip.gain>2)throw new Error('Invalid timeline start, source in or volume for audio "'+clip.name+'".');
+       const bytes=await asset.file.arrayBuffer(),buffer=await audioContext.decodeAudioData(bytes);
+       const end=clip.outPoint===null?buffer.duration:Math.min(Number(clip.outPoint),buffer.duration);
+       if(clip.inPoint>=buffer.duration||end<=clip.inPoint)throw new Error('Invalid source trim for audio "'+clip.name+'".');
+       preparedAudio.push({clip,buffer,duration:end-clip.inPoint,end});
+     }
+     const stream=new MediaStream([...canvasStream.getVideoTracks(),...audioDestination.stream.getAudioTracks()]);
      recorder=new MediaRecorder(stream,{mimeType});
      recorder.addEventListener('dataavailable',event=>{if(event.data&&event.data.size)chunks.push(event.data)});
      const stopped=new Promise((resolve,reject)=>{recorder.addEventListener('stop',resolve,{once:true});recorder.addEventListener('error',()=>reject(new Error('Browser recorder failed during export.')),{once:true})});
+     await audioContext.resume();
+     const audioStart=audioContext.currentTime+.2;
+     for(const item of preparedAudio){const source=audioContext.createBufferSource(),gain=audioContext.createGain();source.buffer=item.buffer;gain.gain.value=item.clip.gain;source.connect(gain);gain.connect(audioDestination);source.start(audioStart+item.clip.timelineStart,item.clip.inPoint,item.duration)}
      recorder.start(1000);
      for(let index=0;index<clips.length;index++){
-       const clip=clips[index],asset=state.assets.find(item=>item.id===clip.assetId);
-       if(!asset||asset.kind!=='video')throw new Error('Missing source media for "'+clip.name+'". Re-import the file and rebuild its clip link.');
-       const media=document.createElement('video');media.muted=true;media.playsInline=true;media.preload='auto';media.src=asset.url;
-       await waitForMedia(media,'loadedmetadata');
-       const start=Math.max(0,Number(clip.inPoint)||0),end=clip.outPoint===null?media.duration:Math.min(Number(clip.outPoint),media.duration);
-       if(!Number.isFinite(media.duration)||start>=media.duration||end<=start)throw new Error('Invalid trim range for "'+clip.name+'".');
-       media.currentTime=start;
-       if(media.readyState<2)await waitForMedia(media,'seeked');
-       draw(media,0);
-       await media.play();
+       const clip=clips[index],loaded=await loadVideo(clip,false),media=loaded.media,start=loaded.start,end=loaded.end;
+       const sourceNode=audioContext.createMediaElementSource(media),sourceGain=audioContext.createGain();sourceGain.gain.value=1;sourceNode.connect(sourceGain);sourceGain.connect(audioDestination);
+       media.currentTime=start;if(media.readyState<2)await waitForMedia(media,'seeked');
+       let activeOverlay=-1,overlayMedia=null;
+       const syncOverlay=async(globalMs)=>{
+         const target=loadedOverlays.findIndex(item=>globalMs>=item.timelineStart*1000&&globalMs<(item.timelineStart+item.duration)*1000);
+         if(target===activeOverlay)return overlayMedia;
+         if(overlayMedia){overlayMedia.pause();overlayMedia=null}
+         activeOverlay=target;
+         if(target>=0){const item=loadedOverlays[target];overlayMedia=item.media;overlayMedia.currentTime=item.start+(globalMs-item.timelineStart*1000)/1000;if(overlayMedia.readyState<2)await waitForMedia(overlayMedia,'seeked');await overlayMedia.play()}
+         return overlayMedia;
+       };
+       draw(media,0,null);await media.play();
        while(!media.ended&&media.currentTime<end){
-         draw(media,Math.max(0,(media.currentTime-start)*1000));
+         const localMs=Math.max(0,(media.currentTime-start)*1000),globalMs=elapsedMs+localMs,overlay=await syncOverlay(globalMs);
+         draw(media,localMs,overlay);
          await new Promise(resolve=>requestAnimationFrame(resolve));
        }
-       media.pause();draw(media,(end-start)*1000);
+       media.pause();const finalLocal=(end-start)*1000,finalOverlay=await syncOverlay(elapsedMs+finalLocal);draw(media,finalLocal,finalOverlay);
+       for(const item of loadedOverlays)item.media.pause();
        elapsedMs+=(end-start)*1000;media.removeAttribute('src');media.load();
-       setStatus('Rendering clip '+(index+1)+' of '+clips.length+'…');
+       setStatus('Rendering Video A clip '+(index+1)+' of '+clips.length+' with '+overlays.length+' Video B overlay clips…');
      }
      recorder.stop();await stopped;
-     const blob=new Blob(chunks,{type:mimeType});
-     if(!blob.size)throw new Error('The browser produced an empty recording.');
-     const url=URL.createObjectURL(blob),anchor=document.createElement('a');
-     anchor.href=url;anchor.download='trtt-video-studio-render.webm';anchor.click();
-     setTimeout(()=>URL.revokeObjectURL(url),60000);
-     setStatus('WebM render complete ('+(blob.size/1048576).toFixed(1)+' MB). Local silent video exported.');
-   }catch(error){
-     if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch{}}
-     setStatus('Render stopped: '+error.message);
-   }finally{
-     stream.getTracks().forEach(track=>track.stop());button.disabled=false;
-   }
+     const blob=new Blob(chunks,{type:mimeType});if(!blob.size)throw new Error('The browser produced an empty recording.');
+     const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='trtt-video-studio-mixed-render.webm';anchor.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+     setStatus('WebM render complete ('+(blob.size/1048576).toFixed(1)+' MB). Video B overlay and mixed audio included where supplied.');
+   }catch(error){if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch{}}setStatus('Render stopped: '+error.message)}
+   finally{for(const item of loadedOverlays){item.media.pause();item.media.removeAttribute('src');item.media.load()}canvasStream.getTracks().forEach(track=>track.stop());if(audioDestination)audioDestination.stream.getTracks().forEach(track=>track.stop());if(audioContext)await audioContext.close();button.disabled=false}
  }
  $('exportWebm').addEventListener('click',exportWebm);
 
@@ -248,7 +294,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    for(const file of Array.from(event.target.files||[])){
      const kind=file.type.startsWith('video/')?'video':file.type.startsWith('audio/')?'audio':file.type.startsWith('image/')?'image':'';
      if(!kind)continue;
-     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of state.clips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}
+     const asset={id:'asset-'+(state.assets.length+1)+'-'+Date.now(),name:file.name,kind,size:file.size,file,url:URL.createObjectURL(file)};state.assets.push(asset);for(const clip of state.clips){if(clip.name===asset.name&&!state.assets.some(a=>a.id===clip.assetId))clip.assetId=asset.id;}
    }
    renderAssets();setStatus('Media imported locally. No upload occurred.');event.target.value='';
  });
@@ -256,7 +302,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  $('pausePreview').addEventListener('click',()=>{if(video)video.pause();state.playing=false;state.sequence=false;$('playState').textContent='Paused'});
  $('stopPreview').addEventListener('click',()=>{state.sequence=false;state.playing=false;runToken++;if(video){video.pause();video.currentTime=0}$('playState').textContent='Stopped'});
  $('addCaption').addEventListener('click',()=>{state.cues.push({start:'00:00:00.000',end:'00:00:02.000',text:''});renderTimeline()});
- $('clearTimeline').addEventListener('click',()=>{state.clips=[];state.cues=[];renderTimeline();setStatus('Timeline cleared.')});
+ $('clearTimeline').addEventListener('click',()=>{state.clips=[];state.audioClips=[];state.cues=[];renderTimeline();setStatus('Timeline cleared.')});
  $('exportSrt').addEventListener('click',()=>{
    if(!state.cues.length){setStatus('Add at least one caption first.');return}
    const lines=[];
@@ -264,7 +310,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-subtitles.srt';a.click();URL.revokeObjectURL(url);setStatus('SRT exported.');
  });
  $('saveProject').addEventListener('click',()=>{
-   const project={format:'trtt-video-studio-project',version:1,language:$('language').value,font:$('font').value,clips:state.clips.map(({assetId,name,inPoint,outPoint,track})=>({assetId,name,inPoint,outPoint,track})),captions:state.cues};
+   const project={format:'trtt-video-studio-project',version:2,language:$('language').value,font:$('font').value,clips:state.clips.map(({assetId,name,inPoint,outPoint,track})=>({assetId,name,inPoint,outPoint,track})),audioClips:state.audioClips.map(({assetId,name,timelineStart,inPoint,outPoint,gain})=>({assetId,name,timelineStart,inPoint,outPoint,gain})),captions:state.cues};
    const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-project.json';a.click();URL.revokeObjectURL(url);setStatus('Project edit data saved as JSON; source media is not included.');
  });
  $('loadProject').addEventListener('click',()=>$('projectFile').click());
@@ -273,9 +319,10 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    try{
      if(file.size>2*1024*1024)throw new Error('Project file is too large.');
      const data=JSON.parse(await file.text());
-     if(data.format!=='trtt-video-studio-project'||data.version!==1||!Array.isArray(data.clips)||!Array.isArray(data.captions))throw new Error('Unsupported project format.');
+     if(data.format!=='trtt-video-studio-project'||![1,2].includes(data.version)||!Array.isArray(data.clips)||!Array.isArray(data.captions))throw new Error('Unsupported project format.');
      if(data.clips.length>500||data.captions.length>5000)throw new Error('Project exceeds supported item limits.');
      state.clips=data.clips.map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A'}));
+     state.audioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0))}));
      state.cues=data.captions.map(c=>({start:String(c.start||''),end:String(c.end||''),text:String(c.text||'').slice(0,10000)}));
      $('language').value=['bn','en','mixed'].includes(data.language)?data.language:'bn';
      $('font').value=['system-ui','Noto Sans Bengali, sans-serif','sans-serif'].includes(data.font)?data.font:'system-ui';
