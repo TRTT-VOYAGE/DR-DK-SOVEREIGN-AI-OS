@@ -12,7 +12,7 @@ const runtimeSecret="a".repeat(64),executorSecret="b".repeat(64),ingressSecret="
 function workerHarness({attempt={task_id:event.task_id,attempt_number:1,status:"claimed"},active=attempt,secret=runtimeSecret}={}){
  const calls={complete:[],fail:[]};
  const store={
-  async getAttempt(_id,n){return n===attempt.attempt_number?attempt:null;},
+  async getAttempt(_id,n){return attempt && n===attempt.attempt_number?attempt:null;},
   async getActiveAttempt(){return active;},
   async complete(_id,details){calls.complete.push(details);return "completed";},
   async fail(_id,reason,n){calls.fail.push({reason,attemptNumber:n});return "failed";}
@@ -41,7 +41,10 @@ test("DK-008: invalid or missing callback bearer is rejected before store mutati
  }
 });
 test("DK-008: missing or malformed configured secret fails closed",async()=>{
- for(const secret of [undefined,"short","z".repeat(64)]){
+ const missing=workerHarness();delete missing.env.KING_RUNTIME_CALLBACK_SECRET;
+ const missingResponse=await missing.handler(callback(),missing.env);
+ assert.equal(missingResponse.status,503);assert.equal(missing.calls.complete.length,0);
+ for(const secret of ["short","z".repeat(64)]){
   const h=workerHarness({secret});const r=await h.handler(callback(),h.env);
   assert.equal(r.status,503);assert.equal(h.calls.complete.length,0);
  }
