@@ -3714,3 +3714,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Added automated source-level regression tests for MP4 codec selection, the .mp4 output name, MIME preservation, and rejection of WebM fallback.
 - This is a limited browser-native MP4 capability gate, not a universal MP4 encoder. Actual MP4 generation/playback, H.264/AAC support, mobile/browser compatibility and media QA remain NOT TESTED. FFmpeg worker/WebCodecs muxer remains future work.
 - No vendor, paid service, secrets, cloud service, deployment or merge. PR #253 remains owner-controlled.
+
+
+## 2026-12-03 — MP4 export gate branch verification snapshot
+
+- MP4 capability-gate implementation commit: 2de882a3b70db68410e6292107ce30b2030fde7d.
+- Automated regression tests added in commit: 0a772941b6ea7c035ed76ea853697b6747bd788e.
+- Architecture, README, PRD, this append-only memory and TRTT MAGIC dashboard updated on the feature branch.
+- Latest branch head at snapshot: 4a161547ca45c127786efde22b39169846206960.
+- Auto-Pilot push run 47103742769: SUCCESS (check job passed). This is not Video Studio product test evidence.
+- Product Factory PR test run for this exact head: NOT FOUND in the returned PR workflow runs; combined commit status returned no statuses. Product Factory CI for this increment is therefore NOT VERIFIED. Push execution-worker run 47103740576: FAILURE; its cause is NOT VERIFIED and it is separate from product tests.
+- Browser MP4 codec availability, actual MP4 generation/playback, H.264/AAC compatibility, mobile behavior and real-media QA remain NOT TESTED.
+- PR #253 remains OPEN and unmerged. No merge or deployment; owner retains approval.
