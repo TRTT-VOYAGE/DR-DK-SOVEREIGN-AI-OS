@@ -111,3 +111,21 @@ test('first Video A playback waits for the scheduled audio timeline start', () =
   assert.match(html, /while\(audioContext\.currentTime<audioStart\)/);
   assert.match(html, /await media\.play\(\)/);
 });
+
+
+test('Video B overlays expose independent timing, position, size, opacity and animated keyframes', () => {
+  assert.match(html, /Timeline start \\(sec\\)/);
+  assert.match(html, /X start \\(\%\\)/);
+  assert.match(html, /endX/);
+  assert.match(html, /endOpacity/);
+  assert.match(html, /timelineStart:Math.max\\(0,Number\\(clip\\.timelineStart\\)\\|\\|0\\)/);
+  assert.match(html, /const lerp=\\(a,b\\)=>a\\+\\(b-a\\)\\*progress/);
+});
+
+test('Video A supports fade transitions and selectable visual effect presets', () => {
+  assert.match(html, /Fade in \\(sec\\)/);
+  assert.match(html, /Fade out \\(sec\\)/);
+  assert.match(html, /grayscale\\(1\\)/);
+  assert.match(html, /sepia\\(\\.35\\)/);
+  assert.match(html, /hue-rotate\\(12deg\\)/);
+});
