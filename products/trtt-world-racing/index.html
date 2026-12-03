@@ -12,7 +12,7 @@
   <title>TRTT World Racing — Drive Beyond Limits</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cloud.css">
-  <script defer src="app.js"></script>
+  <script type="module" src="app.js"></script>
   <script defer src="cloud.js"></script>
   <script defer src="pwa.js"></script>
 </head>
@@ -99,6 +99,7 @@
       <section class="view" id="view-profile">
         <div class="page-heading"><div><span class="eyebrow">DRIVER IDENTITY</span><h1>Your <em>profile.</em></h1><p>Set your callsign and track your personal progress.</p></div></div>
         <div class="profile-layout"><div class="panel profile-card"><div class="profile-avatar">DK</div><span class="eyebrow">TRTT MOTORSPORT LICENCE</span><h2 id="profileDriverName">Rookie Driver</h2><span class="pill">ROOKIE CLASS</span><div class="profile-divider"></div><div class="profile-stat"><span>Races completed</span><b id="profileRaces">0</b></div><div class="profile-stat"><span>Best distance</span><b id="profileBest">0 km</b></div><div class="profile-stat"><span>Total credits</span><b id="profileCredits">1,250 CR</b></div></div><div class="panel profile-settings"><span class="eyebrow">PERSONAL SETTINGS</span><h2>Driver callsign</h2><label for="callsign">Display name</label><input id="callsign" maxlength="20" value="Rookie Driver" autocomplete="nickname"><button class="btn btn-primary" id="saveProfile">SAVE PROFILE ↗</button><p class="muted">Your callsign is stored locally. Create an account to enable encrypted-transport cloud sync.</p><div class="profile-divider"></div><h3>Prototype data</h3><button class="btn btn-ghost danger-btn" id="resetData">RESET LOCAL GAME DATA</button><small class="muted">This only clears racing progress saved in this browser.</small></div></div>
+        <section class="panel race-history-panel" aria-labelledby="race-history-title"><div class="race-history-heading"><div><span class="eyebrow">PERSONAL RECORDS</span><h2 id="race-history-title">Your race history.</h2><p class="muted">Recent local sessions, fastest run and cleanest finish.</p></div></div><div id="raceHistorySummary" class="race-history-summary" aria-live="polite"></div><div id="raceHistory" class="race-history-list"></div></section>
       </section>
 
       <footer class="footer"><span>© 2026 TRTT VOYAGE · TRTT WORLD RACING</span><span>ORIGINAL FAMILY-FRIENDLY RACING PROTOTYPE</span><span>DESIGNED WITH ♥ BY TRTT VOYAGE</span></footer>

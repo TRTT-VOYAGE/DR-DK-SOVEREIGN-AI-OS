@@ -6,7 +6,7 @@ on:
       - "products/trtt-world-racing/**"
       - ".github/workflows/trtt-racing-workspace-ci.yml"
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
     paths:
       - "products/trtt-world-racing/**"
       - ".github/workflows/trtt-racing-workspace-ci.yml"

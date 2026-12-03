@@ -80,6 +80,15 @@ test("cloud account, save and global leaderboard controls are wired", () => {
   assert.match(cloudCss, /\.cloud-panel/);
 });
 
+
+test("driver profile includes personal race history and local records", () => {
+  assert.ok(html.includes('id="raceHistorySummary"'));
+  assert.ok(html.includes('id="raceHistory"'));
+  assert.ok(js.includes('import {summarizeRaces} from "./race-stats.mjs"'));
+  assert.ok(js.includes("function renderRaceHistory()"));
+  assert.match(sw, /race-stats\.mjs/);
+});
+
 test("race results include bounded cloud leaderboard metadata", () => {
   assert.match(js, /carId:race\.car\.id/);
   assert.match(js, /trackId:race\.track\.id/);
