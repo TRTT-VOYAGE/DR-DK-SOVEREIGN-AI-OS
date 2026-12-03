@@ -15,3 +15,17 @@ test("invalid and duplicate registry entries fail closed",()=>{
  const triggers=Array.from({length:100},(_,i)=>({id:i+1,key:"k"+i,title:"T"+i,status:"planned"}));triggers[99].id=99;
  assert.throws(()=>buildTriggerBoardModel({total_triggers:100,triggers}),/unique/);
 });
+
+test("simple counter has one bounded increment control and browser persistence",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const {fileURLToPath}=await import("node:url");
+ const path= new URL("../apps/dk-command-dashboard/counter.html",import.meta.url);
+ const html=await readFile(fileURLToPath(path),"utf8");
+ assert.match(html,/<button id="trigger" class="trigger">👑💎 TRIGGER<\/button>/);
+ assert.match(html,/count>=100/);
+ assert.match(html,/count\+=1/);
+ assert.match(html,/localStorage\.setItem\(KEY,String\(count\)\)/);
+ assert.match(html,/localStorage\.removeItem\(KEY\)/);
+ assert.match(html,/100\/100 COMPLETE/);
+ assert.match(html,/কোনো GitHub কাজ চালায় না/);
+});
