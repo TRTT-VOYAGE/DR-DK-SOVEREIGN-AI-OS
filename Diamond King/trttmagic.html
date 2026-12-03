@@ -707,6 +707,22 @@
 <li>Fresh Product Factory run for corrected head not yet returned; final-head CI NOT VERIFIED. Browser/media QA NOT TESTED.</li>
 </ul>
 </section>
+
+<section id="video-studio-t16-postgres-render-queue-20261203" data-project="DR-TRTT-OPS-001">
+<h2>2026-12-03 — Video Studio T16 durable PostgreSQL render queue</h2>
+<p>Owner requested a 5,000-line push. Implemented a bounded, meaningful T16 increment without filler or duplicate code.</p>
+<ul>
+<li><code>prototype/postgres-render-job-queue.mjs</code>: tenant-scoped PostgreSQL queue; transaction-local tenant context; explicit tenant predicates; idempotent enqueue; bounded list; atomic <code>FOR UPDATE SKIP LOCKED</code> claim; worker leases; monotonic heartbeat; completion; retry/backoff; cancellation; expired-lease recovery.</li>
+<li><code>migrations/003_video_studio_render_jobs.sql</code>: tenant-composite identity, project FK, per-tenant idempotency uniqueness, state/lease/output constraints, partial indexes and forced RLS.</li>
+<li><code>tests/test-postgres-render-job-queue.mjs</code>: scripted fake-pool contract tests.</li>
+<li>Video Studio README updated with implementation and verification boundaries.</li>
+</ul>
+<p><strong>Branch:</strong> <code>feature/video-studio-durable-render-queue-20261203</code></p>
+<p><strong>Verification boundary:</strong> live PostgreSQL migration, RLS, concurrent multi-process claims, cloud storage and real render execution remain NOT TESTED. Product Factory CI pending PR creation.</p>
+<p><strong>5,000-line request:</strong> exact line target NOT MET; no filler added.</p>
+<p><strong>Marker:</strong> <code>video-studio-t16-postgres-render-queue-20261203</code></p>
+</section>
+
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>
