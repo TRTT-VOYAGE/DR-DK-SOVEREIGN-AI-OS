@@ -133,3 +133,13 @@ T01 architecture decision candidates (not yet implemented):
 - Introduce backend/SaaS services only after domain contracts and threat model are reviewed; do not add a framework or cloud provider just to inflate code size.
 
 **T01 remains IN PROGRESS — NOT PASS.** This is a first-pass inspection of selected files, not a complete repository-wide dependency, security, accessibility, build and deployment audit. No application behavior was changed by this inspection.
+
+## T03 — Professional editor workspace increment
+
+The local editor workspace now separates media-bin rendering from selected-clip inspection. Timeline clips can be selected into a dedicated Clip Inspector; Video A exposes visual effect and fade controls, while Video B exposes independent transform/timing fields and motion keyframes. New clips are selected automatically. Removing a selected clip clears the inspector selection.
+
+The editor also exposes keyboard shortcuts: Space toggles preview playback, Delete/Backspace removes the selected timeline clip, and Escape stops preview or requests MP4 cancellation. Shortcuts are suppressed while typing in editable controls or while modifier keys are held.
+
+**Regression fixed:** the prior media-bin renderer contained clip-inspector code that referenced timeline-only variables (trackName and clip) outside their scope. Importing media could therefore throw a ReferenceError. The clip-specific controls have been moved into the dedicated inspector, and regression tests now assert that media-bin rendering has no dependency on timeline clip variables.
+
+**Evidence boundary:** the inline editor script passed a V8 syntax parse after the change. Three focused T03 static regression tests were added. Product Factory CI has not yet been observed for this revision, and browser interaction, keyboard accessibility, touch behavior and phone/tablet/desktop visual QA remain NOT TESTED. The workspace still uses the existing prototype shell; this does not complete T02's full design-system and responsive-shell deliverable.
