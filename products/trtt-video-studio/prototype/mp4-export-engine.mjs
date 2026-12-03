@@ -167,6 +167,7 @@ export async function renderCanvasToMp4({
   if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
 
   const api = library || await import('https://cdn.jsdelivr.net/npm/mediabunny@1.66.5/+esm');
+  if (signal?.aborted) throw new DOMException('MP4 export cancelled.', 'AbortError');
   const { Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, Quality } = api;
   for (const [name, value] of Object.entries({ Output, Mp4OutputFormat, BufferTarget, CanvasSource, AudioBufferSource, Quality })) {
     if (typeof value !== 'function') throw new Error('Mediabunny API is missing '+name+'.');
