@@ -9,8 +9,8 @@ function makeQueue() {
     jobs,
     async enqueue() {
       const job = {
-        id: String(++nextId), projectId: "project-a", attempts: 1,
-        status: "running", progress: 0, outputKey: null,
+        id: String(++nextId), projectId: "project-a", attempts: 0,
+        status: "queued", progress: 0, outputKey: null,
       };
       jobs.set(job.id, job);
       return job;
@@ -18,7 +18,7 @@ function makeQueue() {
     async claim(workerId) {
       const job = [...jobs.values()].find(item => item.status === "queued");
       if (!job) return null;
-      Object.assign(job, { status: "running", workerId });
+      Object.assign(job, { status: "running", workerId, attempts: job.attempts + 1 });
       return structuredClone(job);
     },
     async heartbeat(id, workerId, progress) {
