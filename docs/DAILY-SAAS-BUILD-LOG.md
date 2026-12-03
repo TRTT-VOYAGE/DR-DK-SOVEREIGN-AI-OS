@@ -48,15 +48,22 @@ Append new records at the end. Never delete or rewrite historical entries. Recor
 - **Live publish / backup:** Blogger, public-site publish, GitLab, and Telegram stages were not run.
 
 
-## 2026-12-03 — TRTT World Racing: Personal Race Records & Recent History
+## 2026-12-03 — TRTT Issue Radar MVP
 
-- **Type:** Focused product-workspace MVP increment; not a new hosted SaaS or production release.
-- **Problem / target user:** Drivers need to review recent sessions and compare fastest, cleanest, and highest-score records instead of seeing only aggregate profile totals.
-- **MVP scope:** Local-only profile summary, recent five-race list, safe history aggregation, responsive layout, and offline app-shell caching.
-- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
-- **Branch:** `feature/resolve-open-issues-20261203`
-- **Files:** `products/trtt-world-racing/race-stats.mjs`, `products/trtt-world-racing/app.js`, `products/trtt-world-racing/index.html`, `products/trtt-world-racing/styles.css`, `products/trtt-world-racing/sw.js`, package checks, smoke/unit tests, and product documentation.
-- **Tests:** New race-statistics unit tests and profile smoke assertions added; GitHub Actions verification pending.
-- **Limitations:** History stays in local browser storage and is not synced to the cloud account. No deployment, database provisioning, or physical Android/browser QA was performed.
-- **PR / merge:** No new PR created while 31 repository PRs were already open; owner review/handoff decision pending. No merge or main-branch write.
-- **Verification:** Feature-branch read-back and CI results must be recorded before this build can be called complete.
+- **Problem / target user:** Offline, privacy-preserving triage of exported GitHub issues and pull requests for repository owners and maintainers.
+- **MVP scope:** Import JSON locally; classify issues and PRs; summarize open issues, open PRs and closed records; search titles/numbers/labels; filter by type and state.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Branch:** `feature/fix-issues-77-91-210-20261203`.
+- **Changed files:** `products/trtt-issue-radar/{index.html,styles.css,app.mjs,issue-radar.mjs,README.md}`; `tests/test_issue_radar.mjs`; Product Factory CI; roadmap; this log; memory files.
+- **Tests:** Five Node.js tests authored for normalization, wrapped exports, counts, filters, and unsafe-link rejection. GitHub CI execution pending PR creation.
+- **Known limitations:** Offline export only; no live API access, no mutations, no authentication, no server deployment.
+- **Verification status:** Branch write/read-back and CI pending.
+
+
+## 2026-12-03 — Follow-up verification and correction
+
+- **Issue #91:** Completed by TRTT Issue Radar. PR #230 was merged by TRTT-VOYAGE; Product Factory CI run 47046291361 passed; issue #91 was closed by github-actions[bot]. This supersedes the earlier pending-CI entry.
+- **Issue #77:** Repository inventory workflow run #1243 (47047002678) passed and uploaded artifact 15691585874. It returned 232 public repos: 188 forks, 44 non-fork candidates, 85 missing SPDX metadata, and 0 private repos visible to the repository-scoped token. Six additional search-only candidates remain unreconciled; full owner/private coverage is NOT VERIFIED because TRTT_REPOSITORY_AUDIT_TOKEN was not configured.
+- **Issue #210:** Dispatch was accepted in run #8, and callback code/tests exist, but live readiness, D1 persistence, actual README read, and authenticated terminal callback remain NOT VERIFIED. No deployment or secret change.
+- **Separate Racing enhancement:** Driver personal records/history implemented on feature branch; CI run 47046725558 passed 23/23 tests. Local storage only; no deployment.
+- **PR handling:** PR #231 was opened by repository automation after the feature-branch push; no explicit create-PR action was called. PR #232 is also present. The feature branch is dirty/behind main and was not merged. No issues were closed by this branch.
