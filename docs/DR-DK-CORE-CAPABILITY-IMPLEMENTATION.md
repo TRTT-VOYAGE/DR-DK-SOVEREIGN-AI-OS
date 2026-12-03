@@ -38,3 +38,12 @@
 - Execution worker run [47076824959](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47076824959): SUCCESS; combined Node test suite 115/115 passed, 0 failed. The new core-capability tests passed 5/5.
 - Governance Contract Validation run 47076825030: SUCCESS. Auto-Pilot run 47076825093: SUCCESS.
 - Write Power verification used test fixtures only. Production memory persistence, backup/recovery, multi-repository write autonomy and durable dashboard task feed remain NOT VERIFIED / NOT CONNECTED.
+
+
+## Live merge-state correction — 2026-12-03
+
+The earlier pre-merge status in this document is retained as historical evidence. A subsequent live GitHub read-back confirms PR [#246](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/246) is **CLOSED and MERGED** at 2026-12-03T09:35:20Z, merge commit `709012331231c0f974dd00ee67d2c27785b8f944`. Its Memory OS foundation, scoped Write Power foundation, read-only Command Dashboard and this implementation documentation are on main.
+
+PR [#245](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/245) remains a separate **OPEN / UNMERGED** DK-007 proposal at this read-back. Main trigger count remains 6/100 until that PR is reviewed and merged.
+
+The merge does not change the evidence boundary: production D1 persistence, backup/restore and fresh-session recovery are NOT VERIFIED; production GitHub App credentials and broad multi-repository write orchestration are NOT VERIFIED; durable dashboard task/event feed remains NOT CONNECTED.
