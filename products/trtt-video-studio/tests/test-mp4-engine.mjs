@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   MP4_ENGINE_VERSION, DEFAULT_MP4_CONFIG,
-  buildFrameSchedule, validateMp4ExportInputs
+  buildFrameSchedule, validateMp4ExportInputs, seekVideoToTime
 } from '../prototype/mp4-export-engine.mjs';
 
 const audio = (duration=3, sampleRate=48000, numberOfChannels=2) => ({
@@ -63,4 +63,43 @@ test('export preflight rejects invalid dimensions, duration limits and malformed
   assert.throws(() => validateMp4ExportInputs({ ...base, durationSeconds: 31 }), RangeError);
   assert.throws(() => validateMp4ExportInputs({ ...base, audioBuffer: null }), TypeError);
   assert.throws(() => validateMp4ExportInputs({ ...base, audioBuffer: audio(3, 0) }), TypeError);
+});
+
+class FakeVideo extends EventTarget {
+  constructor({ duration=5, currentTime=0, readyState=2 }={}) {
+    super();
+    this.duration=duration;
+    this._currentTime=currentTime;
+    this.readyState=readyState;
+  }
+  get currentTime(){ return this._currentTime; }
+  set currentTime(value){
+    this._currentTime=value;
+    this.dispatchEvent(new Event('seeked'));
+  }
+}
+
+test('source video seek waits for seek completion and returns the decoded timestamp', async () => {
+  const video=new FakeVideo();
+  const result=await seekVideoToTime(video,2.25);
+  assert.deepEqual(result,{requestedTime:2.25,actualTime:2.25,readyState:2});
+});
+
+test('source video seek accepts an already-positioned decoded frame without a redundant seek', async () => {
+  const video=new FakeVideo({currentTime:1.5});
+  const result=await seekVideoToTime(video,1.5);
+  assert.equal(result.actualTime,1.5);
+});
+
+test('source video seek rejects invalid timestamps, video objects and timeout bounds', async () => {
+  await assert.rejects(seekVideoToTime(null,1),TypeError);
+  await assert.rejects(seekVideoToTime(new FakeVideo(),-1),RangeError);
+  await assert.rejects(seekVideoToTime(new FakeVideo(),6),RangeError);
+  await assert.rejects(seekVideoToTime(new FakeVideo(),1,{timeoutMs:0}),RangeError);
+});
+
+test('source video seek respects cancellation before starting', async () => {
+  const controller=new AbortController();
+  controller.abort();
+  await assert.rejects(seekVideoToTime(new FakeVideo(),1,{signal:controller.signal}),{name:'AbortError'});
 });
