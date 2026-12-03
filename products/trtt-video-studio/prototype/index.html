@@ -79,6 +79,44 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  const msToSrt=ms=>{const n=Math.max(0,Math.round(ms)),h=Math.floor(n/3600000),m=Math.floor(n%3600000/60000),s=Math.floor(n%60000/1000),z=n%1000;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(z).padStart(3,'0')};
  const seconds=value=>{const n=Number(value);return Number.isFinite(n)&&n>=0?n:0};
  const safeName=name=>String(name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function overlayKeyframes(clip){
+   const fallback=[
+     {at:0,x:clip.x??72,y:clip.y??8,width:clip.width??24,opacity:clip.opacity??1},
+     {at:1,x:clip.endX??clip.x??72,y:clip.endY??clip.y??8,width:clip.endWidth??clip.width??24,opacity:clip.endOpacity??clip.opacity??1}
+   ];
+   const source=Array.isArray(clip.keyframes)&&clip.keyframes.length?clip.keyframes:fallback;
+   return source.map(frame=>({at:Math.max(0,Math.min(1,Number(frame.at)||0)),x:Math.max(0,Math.min(100,Number(frame.x??72))),y:Math.max(0,Math.min(100,Number(frame.y??8))),width:Math.max(5,Math.min(100,Number(frame.width??24))),opacity:Math.max(0,Math.min(1,Number(frame.opacity??1)))})).sort((a,b)=>a.at-b.at);
+ }
+ function overlayTransformAt(clip,progress){
+   const frames=overlayKeyframes(clip),t=Math.max(0,Math.min(1,progress));
+   if(t<=frames[0].at)return frames[0];
+   for(let i=1;i<frames.length;i++){
+     if(t<=frames[i].at){const a=frames[i-1],b=frames[i],span=b.at-a.at,p=span?Math.max(0,Math.min(1,(t-a.at)/span)):1;return {x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p,width:a.width+(b.width-a.width)*p,opacity:a.opacity+(b.opacity-a.opacity)*p};}
+   }
+   return frames[frames.length-1];
+ }
+ function renderOverlayKeyframes(clip,container){
+   container.replaceChildren();
+   const heading=document.createElement('strong');heading.textContent='Motion keyframes';container.append(heading);
+   const frames=overlayKeyframes(clip);
+   frames.forEach((frame,index)=>{
+     const row=document.createElement('div');row.className='clip';
+     const fields=[['At (%)','at',0,100,1],['X (%)','x',0,100,1],['Y (%)','y',0,100,1],['Width (%)','width',5,100,1],['Opacity','opacity',0,1,.05]];
+     fields.forEach(([label,key,min,max,step])=>{
+       const wrap=document.createElement('div'),caption=document.createElement('label'),input=document.createElement('input');
+       caption.textContent=label;input.type='number';input.min=String(min);input.max=String(max);input.step=String(step);input.value=key==='at'?Math.round(frame.at*100):frame[key];input.setAttribute('aria-label','Keyframe '+(index+1)+' '+label);
+       input.addEventListener('change',()=>{const value=Math.max(min,Math.min(max,Number(input.value)||0));if(key==='at')frame.at=value/100;else frame[key]=value;clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container)});
+       wrap.append(caption,input);row.append(wrap);
+     });
+     const remove=document.createElement('button');remove.textContent='Remove';remove.disabled=frames.length<=2;remove.setAttribute('aria-label','Remove keyframe '+(index+1));
+     remove.addEventListener('click',()=>{frames.splice(index,1);clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container)});
+     row.append(remove);container.append(row);
+   });
+   const add=document.createElement('button');add.textContent='+ Add keyframe';add.addEventListener('click',()=>{
+     const at=frames.length?Math.min(.95,Math.max(.05,frames[frames.length-1].at+.2)):.5,transform=overlayTransformAt({...clip,keyframes:frames},at);
+     frames.push({at,...transform});clip.keyframes=frames.slice().sort((a,b)=>a.at-b.at);renderOverlayKeyframes(clip,container);
+   });container.append(add);
+ }
  function setStatus(message){$('status').textContent=message}
  function revokeAssets(){for(const asset of state.assets)URL.revokeObjectURL(asset.url);state.assets=[];if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);state.objectUrl=null;video=null}
  function renderAssets(){
@@ -91,6 +129,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
        if(trackName==='B'){
          const fields=[['Timeline start (sec)','timelineStart',0,300,0.1],['X start (%)','x',0,100,1],['Y start (%)','y',0,100,1],['Width (%)','width',5,100,1],['Opacity','opacity',0,1,0.05],['X end (%)','endX',0,100,1],['Y end (%)','endY',0,100,1],['Width end (%)','endWidth',5,100,1],['Opacity end','endOpacity',0,1,0.05]];
          fields.forEach(([label,key,min,max,step])=>{const wrap=document.createElement('div');const caption=document.createElement('label');caption.textContent=label;const input=document.createElement('input');input.type='number';input.min=String(min);input.max=String(max);input.step=String(step);input.value=clip[key]??({timelineStart:0,x:72,y:8,width:24,opacity:1,endX:72,endY:8,endWidth:24,endOpacity:1}[key]);input.setAttribute('aria-label','Overlay '+label);input.addEventListener('change',()=>{clip[key]=Math.max(min,Math.min(max,Number(input.value)||0))});wrap.append(caption,input);row.append(wrap)});
+         const keyframePanel=document.createElement('div');keyframePanel.style.gridColumn='1/-1';renderOverlayKeyframes(clip,keyframePanel);row.append(keyframePanel);
        }else{
          const effectWrap=document.createElement('div');effectWrap.innerHTML='<label>Visual effect</label>';const effect=document.createElement('select');effect.innerHTML='<option value="none">None</option><option value="mono">Monochrome</option><option value="warm">Warm</option><option value="cool">Cool</option>';effect.value=clip.effect||'none';effect.addEventListener('change',()=>clip.effect=effect.value);effectWrap.append(effect);
          const fadeInWrap=document.createElement('div');fadeInWrap.innerHTML='<label>Fade in (sec)</label>';const fadeIn=document.createElement('input');fadeIn.type='number';fadeIn.min='0';fadeIn.max='10';fadeIn.step='.1';fadeIn.value=clip.fadeIn??0;fadeIn.addEventListener('change',()=>clip.fadeIn=Math.max(0,Math.min(10,Number(fadeIn.value)||0)));fadeInWrap.append(fadeIn);
@@ -235,7 +274,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      ctx.fillStyle='#080b19';ctx.fillRect(0,0,canvas.width,canvas.height);
      if(media.readyState>=2&&media.videoWidth>0&&media.videoHeight>0){const scale=Math.min(canvas.width/media.videoWidth,canvas.height/media.videoHeight),w=media.videoWidth*scale,h=media.videoHeight*scale;const effect=clip?.effect||'none';ctx.filter=effect==='mono'?'grayscale(1)':effect==='warm'?'sepia(.35) saturate(1.25)':effect==='cool'?'saturate(.85) hue-rotate(12deg)':'none';const fadeIn=Math.max(0,Number(clip?.fadeIn)||0)*1000,fadeOut=Math.max(0,Number(clip?.fadeOut)||0)*1000;const fadeAlpha=Math.min(fadeIn?Math.min(1,localMs/fadeIn):1,fadeOut?Math.min(1,Math.max(0,(durationMs-localMs)/fadeOut)):1);ctx.globalAlpha=fadeAlpha;ctx.drawImage(media,(canvas.width-w)/2,(canvas.height-h)/2,w,h);ctx.globalAlpha=1;ctx.filter='none'}
      const globalMs=elapsedMs+localMs;
-     if(overlayItem&&overlayItem.media.readyState>=2&&overlayItem.media.videoWidth>0&&overlayItem.media.videoHeight>0){const item=overlayItem,clipData=item.clip,progress=Math.max(0,Math.min(1,(globalMs-item.timelineStart*1000)/(item.duration*1000)));const lerp=(a,b)=>a+(b-a)*progress;const x=canvas.width*lerp(clipData.x??72,clipData.endX??clipData.x??72)/100,y=canvas.height*lerp(clipData.y??8,clipData.endY??clipData.y??8)/100,ow=canvas.width*lerp(clipData.width??24,clipData.endWidth??clipData.width??24)/100,oh=ow*item.media.videoHeight/item.media.videoWidth,alpha=lerp(clipData.opacity??1,clipData.endOpacity??clipData.opacity??1);ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.fillStyle='#FFFFFF';ctx.fillRect(x-5,y-5,ow+10,oh+10);ctx.drawImage(item.media,x,y,ow,oh);ctx.globalAlpha=1}
+     if(overlayItem&&overlayItem.media.readyState>=2&&overlayItem.media.videoWidth>0&&overlayItem.media.videoHeight>0){const item=overlayItem,clipData=item.clip,progress=Math.max(0,Math.min(1,(globalMs-item.timelineStart*1000)/(item.duration*1000))),transform=overlayTransformAt(clipData,progress);const x=canvas.width*transform.x/100,y=canvas.height*transform.y/100,ow=canvas.width*transform.width/100,oh=ow*item.media.videoHeight/item.media.videoWidth,alpha=transform.opacity;ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.fillStyle='#FFFFFF';ctx.fillRect(x-5,y-5,ow+10,oh+10);ctx.drawImage(item.media,x,y,ow,oh);ctx.globalAlpha=1}
      for(const cue of parsedCues){if(globalMs>=cue.start&&globalMs<cue.end)drawCaption(ctx,cue.text,canvas.width,canvas.height-92,font)}
    };
    const loadVideo=async(clip,muted)=>{
@@ -327,7 +366,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-subtitles.srt';a.click();URL.revokeObjectURL(url);setStatus('SRT exported.');
  });
  $('saveProject').addEventListener('click',()=>{
-   const project={format:'trtt-video-studio-project',version:2,language:$('language').value,font:$('font').value,clips:state.clips.map(({assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut})=>({assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut})),audioClips:state.audioClips.map(({assetId,name,timelineStart,inPoint,outPoint,gain})=>({assetId,name,timelineStart,inPoint,outPoint,gain})),captions:state.cues};
+   const project={format:'trtt-video-studio-project',version:3,language:$('language').value,font:$('font').value,clips:state.clips.map(({assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes})=>({assetId,name,inPoint,outPoint,track,timelineStart,x,y,width,opacity,endX,endY,endWidth,endOpacity,effect,fadeIn,fadeOut,keyframes:Array.isArray(keyframes)?keyframes:undefined})),audioClips:state.audioClips.map(({assetId,name,timelineStart,inPoint,outPoint,gain})=>({assetId,name,timelineStart,inPoint,outPoint,gain})),captions:state.cues};
    const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='trtt-video-studio-project.json';a.click();URL.revokeObjectURL(url);setStatus('Project edit data saved as JSON; source media is not included.');
  });
  $('loadProject').addEventListener('click',()=>$('projectFile').click());
@@ -336,9 +375,9 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    try{
      if(file.size>2*1024*1024)throw new Error('Project file is too large.');
      const data=JSON.parse(await file.text());
-     if(data.format!=='trtt-video-studio-project'||![1,2].includes(data.version)||!Array.isArray(data.clips)||!Array.isArray(data.captions))throw new Error('Unsupported project format.');
+     if(data.format!=='trtt-video-studio-project'||![1,2,3].includes(data.version)||!Array.isArray(data.clips)||!Array.isArray(data.captions))throw new Error('Unsupported project format.');
      if(data.clips.length>500||data.captions.length>5000)throw new Error('Project exceeds supported item limits.');
-     state.clips=data.clips.map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool'].includes(c.effect)?c.effect:'none',fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0))}));
+     state.clips=data.clips.map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Clip').slice(0,250),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),track:c.track==='B'?'B':'A',timelineStart:seconds(c.timelineStart),x:Math.max(0,Math.min(100,Number(c.x??72))),y:Math.max(0,Math.min(100,Number(c.y??8))),width:Math.max(5,Math.min(100,Number(c.width??24))),opacity:Math.max(0,Math.min(1,Number(c.opacity??1))),endX:Math.max(0,Math.min(100,Number(c.endX??c.x??72))),endY:Math.max(0,Math.min(100,Number(c.endY??c.y??8))),endWidth:Math.max(5,Math.min(100,Number(c.endWidth??c.width??24))),endOpacity:Math.max(0,Math.min(1,Number(c.endOpacity??c.opacity??1))),effect:['none','mono','warm','cool'].includes(c.effect)?c.effect:'none',fadeIn:Math.max(0,Math.min(10,Number(c.fadeIn)||0)),fadeOut:Math.max(0,Math.min(10,Number(c.fadeOut)||0)),keyframes:Array.isArray(c.keyframes)?c.keyframes.slice(0,100).map(k=>({at:Math.max(0,Math.min(1,Number(k.at)||0)),x:Math.max(0,Math.min(100,Number(k.x??72))),y:Math.max(0,Math.min(100,Number(k.y??8))),width:Math.max(5,Math.min(100,Number(k.width??24))),opacity:Math.max(0,Math.min(1,Number(k.opacity??1)))})):undefined}));
      state.audioClips=(Array.isArray(data.audioClips)?data.audioClips:[]).slice(0,500).map(c=>({assetId:String(c.assetId||''),name:String(c.name||'Audio').slice(0,250),timelineStart:seconds(c.timelineStart),inPoint:seconds(c.inPoint),outPoint:c.outPoint===null?null:seconds(c.outPoint),gain:Math.max(0,Math.min(2,Number(c.gain)||0))}));
      state.cues=data.captions.map(c=>({start:String(c.start||''),end:String(c.end||''),text:String(c.text||'').slice(0,10000)}));
      $('language').value=['bn','en','mixed'].includes(data.language)?data.language:'bn';
