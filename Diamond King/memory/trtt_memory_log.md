@@ -3595,3 +3595,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Audio/video start is aligned to the AudioContext clock at the start of the first Video A clip. This is a scheduling improvement, not proof of frame-accurate or device-independent synchronization.
 - Manual browser QA, real media fixtures, audible export verification, codec/device compatibility, mobile behavior and Bangla font visual QA remain **NOT TESTED**.
 - PR #253 remains OPEN/DRAFT, unmerged; owner review required. No main-branch write, merge, repository promotion, vendor provisioning, paid services or deployment.
+
+
+## 2026-12-03 — TRTT Video Studio overlay motion and transition stage
+
+- Continued on feature branch `feature/trtt-video-studio-foundation-20261203`, PR #253; no new repository, main-branch write, merge, paid vendor, secrets or deployment.
+- Video B overlay clips now expose independent timeline start, X/Y position, width, opacity, and start/end transform values. Renderer linearly interpolates position/size/opacity over the trimmed overlay duration; overlays are rejected if they extend beyond the Video A sequence.
+- Video A clips now expose fade-in/fade-out opacity ramps and visual presets: none, monochrome, warm and cool.
+- Added source-level regression coverage for independent overlay timing/keyframes, overlay bounds validation, fade controls and effect presets. CI has not yet been run for this increment at this memory entry; report its result only after GitHub Actions read-back.
+- Manual browser interaction, visual keyframe quality, real media fixtures, transitions/effects output, audible export, sync, mobile/device compatibility and Bangla font visual QA remain **NOT TESTED**.
+- Rendering remains browser-local, real-time WebM; no MP4, deterministic frame-accurate rendering, cross-dissolve, arbitrary effect graph, AI generation/transcription, cloud rendering, accounts, billing or production deployment is implemented.
+- PR #253 remains OPEN/DRAFT/unmerged; owner review required.
