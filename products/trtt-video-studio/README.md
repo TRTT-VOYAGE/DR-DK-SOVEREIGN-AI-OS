@@ -12,3 +12,8 @@ The prototype currently loads Mediabunny from a pinned jsDelivr ESM URL; this is
 ### MP4 export hardening increment
 
 The deterministic MP4 engine now performs pure preflight validation before codec/muxer allocation: export duration and frame count bounds, 16:9-independent canvas dimension safety limits, required decoded audio metadata, and audio/video duration alignment within one audio sample. It checks cancellation before encoder work and during frame submission, and closes media sources on success or failure. Regression tests cover invalid dimensions, malformed audio, duration drift and oversized frame schedules. These are source-level checks only; browser encoding, MP4 track inspection, real-media playback and device QA remain NOT TESTED.
+
+
+### Deterministic source-video seek primitive
+
+The MP4 engine module now exports `seekVideoToTime(video, seconds, options)`. It validates the media element, timestamp and bounded timeout; waits for metadata when needed; rejects out-of-duration seeks; waits for the browser `seeked` event and drawable readiness; and supports AbortSignal cancellation. This is a reusable decoder boundary, not yet wired into the editor's clip/overlay timeline. Automated fake-media tests cover completed seeks, already-positioned frames, invalid inputs and pre-cancelled work. Actual browser decoder behavior and frame-accurate seeking remain NOT TESTED.
