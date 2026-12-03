@@ -105,7 +105,7 @@ export async function decodeLocalAssetAudio({
     const sink = new api.AudioBufferSink(track);
     let chunks = 0;
     let decodedInputBytes = 0;
-    for await (const wrapped of sink.buffers(Math.max(0, firstTimestamp), mediaEnd)) {
+    for await (const wrapped of sink.buffers(firstTimestamp, mediaEnd)) {
       if (signal?.aborted) throw abortError();
       const buffer = wrapped?.buffer;
       const timestamp = Number(wrapped?.timestamp);
