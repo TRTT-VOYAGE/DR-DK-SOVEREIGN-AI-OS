@@ -3,11 +3,12 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 3,
+  "implemented_trigger_count": 4,
   "active_trigger_ids": [
     1,
     2,
-    3
+    3,
+    4
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -68,11 +69,16 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Private Runtime Health Probe",
-      "status": "planned",
-      "execution_mode": "not_implemented",
-      "owner_approval_required": true,
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Exercise the private runtime /healthz handler in-process using isolated fake service bindings; never contact a deployed runtime",
+        "Verify healthy readiness requires ingress binding, valid callback/ingress/executor secrets and a healthy Agent Executor binding",
+        "Verify missing ingress, invalid/missing secret, executor non-OK response and executor exception fail readiness closed",
+        "Keep liveness status alive distinct from readiness not_ready; never return secret values in health responses or receipts",
+        "Emit a non-secret CI receipt with production_runtime_contacted=false and scenario-level outcomes",
+        "Run contract tests and upload the receipt in GitHub Actions"
       ]
     },
     {

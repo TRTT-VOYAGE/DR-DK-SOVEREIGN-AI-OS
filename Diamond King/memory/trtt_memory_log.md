@@ -3332,3 +3332,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - DK-003 CI artifact: dk-trigger-003-d1-readiness-10 (artifact 15699781141).
 - DK-003 remains a deterministic CI probe using an in-memory D1-compatible binding. It does not contact deployed Cloudflare D1 or establish production readiness.
 - This append supersedes the earlier note saying a rerun was still required. Feature branch remains under review; no PR was open at the time of this entry.
+
+
+## 2026-12-03 — DK-003 merge and DK-004 Private Runtime Health Probe start
+
+- DK-003 PR #238 merged successfully after all three GitHub Actions workflows passed. Merge commit: 9bef8d49195e1069e888aa3ac1c3d8c544f5506f. Main read-back verified registry, D1 probe, D1 tests, execution plan and both canonical memory files.
+- Started DK-004 on feature branch feature/dk-004-private-runtime-health-probe-20261203.
+- Scope: exercise the existing private runtime /healthz handler in-process with fake service bindings; verify healthy readiness and fail-closed states for missing ingress, missing callback secret, unavailable executor and executor exception; preserve liveness/readiness distinction; emit a non-secret receipt with production_runtime_contacted=false.
+- No deployed Worker, production secret, customer data or main branch write is touched. DK-004 remains pending CI/read-back/PR verification.

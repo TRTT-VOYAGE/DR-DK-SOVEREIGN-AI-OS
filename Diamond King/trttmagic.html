@@ -635,6 +635,8 @@
     <li>CI uses an in-memory D1-compatible binding only; deployed Cloudflare D1 was not contacted.</li>
   </ul>
 </section>
+
+<section id="dk004-private-runtime-health-probe-2026-12-03"><h2>2026-12-03 — DK-003 merged; DK-004 started</h2><ul><li>DK-003 PR #238 merged as <code>9bef8d49195e1069e888aa3ac1c3d8c544f5506f</code>.</li><li>DK-004 started on <code>feature/dk-004-private-runtime-health-probe-20261203</code>.</li><li>In-process /healthz contract checks healthy readiness, missing ingress/secret and executor outage/exception; receipt states <code>production_runtime_contacted=false</code>.</li><li>CI, read-back and PR pending. No production runtime or secret access.</li></ul></section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

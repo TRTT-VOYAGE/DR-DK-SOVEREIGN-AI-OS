@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (1, 2 and 3 are active; planned IDs fail closed)"
+        description: "Implemented trigger ID (1, 2, 3 and 4 are active; planned IDs fail closed)"
         required: true
         default: "1"
         type: string
@@ -14,7 +14,10 @@ on:
       - "scripts/dk_os_ai_trigger.mjs"
       - "scripts/dk_ingress_health_probe.mjs"
       - "scripts/dk_d1_readiness_probe.mjs"
+      - "scripts/dk_private_runtime_health_probe.mjs"
+      - "tests/test_dk_private_runtime_health_probe.mjs"
       - "tests/test_dk_d1_readiness_probe.mjs"
+      - "tests/test_dk_private_runtime_health_probe.mjs"
       - "tests/test_dk_ingress_health_probe.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
       - "docs/DK-100-TRIGGER-EXECUTION-PLAN.md"
@@ -58,6 +61,12 @@ jobs:
       - name: Execute Trigger 003 D1 readiness probe
         if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '3') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         run: node scripts/dk_d1_readiness_probe.mjs
+      - name: Run Trigger 004 private runtime health contract tests
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '4') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node --test tests/test_dk_private_runtime_health_probe.mjs
+      - name: Execute Trigger 004 private runtime health probe
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '4') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node scripts/dk_private_runtime_health_probe.mjs
       - name: Run Trigger 002 ingress health contract tests
         if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '2') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         run: node --test tests/test_dk_ingress_health_probe.mjs
@@ -102,6 +111,14 @@ jobs:
         with:
           name: dk-trigger-003-d1-readiness-${{ github.run_number }}
           path: artifacts/dk-trigger-003-d1-readiness-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload Trigger 004 private runtime health receipt
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '4') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-trigger-004-private-runtime-health-${{ github.run_number }}
+          path: artifacts/dk-trigger-004-private-runtime-health-receipt.json
           if-no-files-found: error
           retention-days: 90
       - name: Upload Trigger 002 ingress health receipt
