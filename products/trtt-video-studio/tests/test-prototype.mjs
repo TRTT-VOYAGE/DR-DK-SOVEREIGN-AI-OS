@@ -204,7 +204,9 @@ test('MP4 engine uses deterministic frame timestamps and bounded export duration
   assert.match(engine, /await videoSource\.add\(frame\.timestamp, frame\.duration\)/);
   assert.match(engine, /await audioSource\.add\(audioBuffer\)/);
   assert.match(engine, /maxDurationSeconds: 30/);
-  assert.match(engine, /video\/mp4/);
+  assert.ok(engine.includes('video\\/mp4'), 'final MIME validator checks the MP4 media type');
+  assert.ok(engine.includes('avc1\\.'), 'final MIME validator requires H.264/AVC');
+  assert.ok(engine.includes('mp4a\\.40\\.2'), 'final MIME validator requires AAC');
   assert.match(engine, /ftyp/);
   assert.match(engine, /VideoEncoder\.isConfigSupported/);
   assert.match(engine, /AudioEncoder\.isConfigSupported/);
