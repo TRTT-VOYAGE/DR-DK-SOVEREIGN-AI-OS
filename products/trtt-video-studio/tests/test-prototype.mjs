@@ -167,12 +167,12 @@ test('project import bounds and preserves supported keyframe easing values', () 
 
 
 test('MP4 export button routes the live editor state through the deterministic MP4 adapter', () => {
-  assert.match(html, /id="exportMp4"/);
-  assert.match(html, /async function exportMp4WithEngine\\(\\)/);
-  assert.match(html, /import\\('\\.\\/editor-mp4-export\\.mjs'\\)/);
-  assert.match(html, /exportEditorTimelineToMp4/);
-  assert.match(html, /format==='mp4'\\)\\{await exportMp4WithEngine\\(\\);return\\}/);
-  assert.match(html, /trtt-video-studio-editor-export\\.mp4/);
+  assert.ok(html.includes('id="exportMp4"'));
+  assert.ok(html.includes('async function exportMp4WithEngine()'));
+  assert.ok(html.includes("import('./editor-mp4-export.mjs')"));
+  assert.ok(html.includes('exportEditorTimelineToMp4'));
+  assert.ok(html.includes("if(format==='mp4'){await exportMp4WithEngine();return}"));
+  assert.ok(html.includes('trtt-video-studio-editor-export.mp4'));
 });
 
 test('MP4 export never falls back to MediaRecorder or WebM', () => {
@@ -180,10 +180,11 @@ test('MP4 export never falls back to MediaRecorder or WebM', () => {
   const end = html.indexOf('async function exportRecording', start);
   assert.ok(start >= 0 && end > start, 'isolated MP4 engine entrypoint exists');
   const mp4Path = html.slice(start, end);
-  assert.doesNotMatch(mp4Path, /MediaRecorder|captureStream|video\\/webm/);
-  assert.match(mp4Path, /maxDurationSeconds:30/);
+  assert.ok(!mp4Path.includes('MediaRecorder'));
+  assert.ok(!mp4Path.includes('captureStream'));
+  assert.ok(!mp4Path.includes('video/webm'));
+  assert.ok(mp4Path.includes('maxDurationSeconds:30'));
 });
-
 
 test('MP4 engine test bench generates synthetic canvas and audio fixtures without uploading media', async () => {
   const { readFile } = await import('node:fs/promises');
