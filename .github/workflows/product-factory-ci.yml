@@ -54,6 +54,6 @@ jobs:
       - name: Test TRTT Issue Radar MVP
         run: node --test tests/test_issue_radar.mjs
       - name: Test TRTT Video Studio local prototype
-        run: node --test products/trtt-video-studio/tests/test-prototype.mjs
+        run: node --test products/trtt-video-studio/tests/*.mjs
       - name: Validate example plan
         run: python scripts/product_factory.py plan --brief examples/product-brief.static-web.json
