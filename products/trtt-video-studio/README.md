@@ -414,3 +414,33 @@ The new Node contract suite checks tenant context, SQL parameterization, transac
 **Verification boundary:** tests use a scripted fake PostgreSQL pool. They validate the adapter's query contract but do not execute SQL against a real PostgreSQL server. Migration application, RLS enforcement, concurrent multi-process claims, connection-pool reuse under load, object-store integration, durable media upload and real render execution remain NOT TESTED. A production database role must be a non-superuser without BYPASSRLS; tenant context must never be accepted from the browser.
 
 **T16 follow-up status:** implementation and fake-pool contract coverage added; Product Factory CI and live database verification pending.
+
+
+## T16 follow-up — private multipart media ingest and lifecycle recovery
+
+The media-ingest service now defines a provider-neutral multipart upload lifecycle for private project media:
+
+- Requires a server-resolved verified tenant principal and checks the existing media:write, media:read and media:delete role permissions against the target project or asset.
+- Validates safe basenames, allowlisted media MIME types, declared size, SHA-256 digest, multipart part bounds, unique contiguous part numbers and bounded URL lifetimes.
+- Reserves tenant quota before creating a provider multipart session; compensates the reservation and provider session if persistence fails.
+- Keeps provider upload IDs server-side. Browser-facing upload-session snapshots contain no provider upload IDs or signed URLs.
+- Signs only explicitly requested part numbers through an injected storage adapter; all returned upload and download URLs must be credential-free HTTPS URLs.
+- Completes multipart uploads, independently checks stored byte size and SHA-256 metadata, and creates the asset record only after integrity checks pass.
+- Uses an atomic PostgreSQL repository transaction to insert media metadata and transition the upload session to completed.
+- Makes assets unavailable before provider deletion; failed deletes remain in a retryable deleting state.
+- Adds a bounded maintenance reconciler for expired multipart sessions and pending object deletions. The reconciler is explicitly invoked by trusted server operations; it does not schedule itself.
+
+New modules:
+- prototype/media-ingest-service.mjs
+- prototype/postgres-media-asset-repository.mjs
+- prototype/media-lifecycle-reconciler.mjs
+- migrations/004_video_studio_media_assets.sql
+
+New focused tests:
+- tests/test-media-ingest-service.mjs
+- tests/test-postgres-media-asset-repository.mjs
+- tests/test-media-lifecycle-reconciler.mjs
+
+The verified-principal resolver now marks its trusted output with verified: true, allowing server-side media services to distinguish a resolved principal from an unverified identity payload.
+
+**Evidence boundary:** repository tests use scripted fake PostgreSQL pools. They validate SQL shape, transaction ordering and tenant parameters but do not execute migration 004 against a live PostgreSQL server or prove real RLS behavior. The media-ingest tests use an in-memory repository and fake provider adapter. No S3/R2/GCS provider, credentials, multipart network transfer, malware scanner, encryption/key management, real quota ledger, retention policy, scheduled maintenance worker, or user media upload is connected. Production rollout remains blocked on a concrete private storage adapter, transactional quota implementation, live migration/RLS verification, provider failure drills and authenticated API route integration.
