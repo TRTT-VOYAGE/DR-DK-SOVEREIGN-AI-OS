@@ -204,3 +204,18 @@ The deterministic export planner carries the validated stack into each Video A s
 **Evidence:** source and regression tests were added on the existing Video Studio feature branch. Product Factory CI for this exact revision is pending verification. Browser preview, actual MP4/WebM output comparison, frame-level effect parity, performance on lower-spec Android devices and touch usability remain NOT TESTED.
 
 **T08 status: IN PROGRESS — NOT PASS.** This increment establishes ordered, persisted, shared-renderer visual effect stacks. The full effects-and-transitions acceptance gate remains open.
+
+
+## T09 — Motion & keyframes: shared interpolation and transactional validation (2026-12-03)
+
+This increment hardens the existing Video B motion-keyframe system rather than rebuilding it. The DOM-independent timeline export core now exposes the canonical `normalizeOverlayKeyframes` helper. Both the MP4 export planner and the editor's live preview use the same normalized keyframe data and `interpolateOverlayTransform` implementation, removing a second hand-maintained easing/interpolation implementation from the editor.
+
+Timeline state now validates overlay keyframe curves transactionally: keyframes are restricted to Video B overlays; supplied curves contain 2–100 points; positions are finite, ordered and unique within [0, 1]; transform values stay within supported X/Y/width/opacity bounds; and easing is limited to linear, ease-in, ease-out and ease-in-out. The editor prevents duplicate-position edits and disables adding points at the 100-keyframe limit. Project import passes keyframes through the canonical normalizer, which sorts valid imported points and rejects malformed or duplicate positions instead of silently turning invalid numeric data into misleading motion.
+
+Regression tests cover legacy start/end fallback, canonical normalization, sorting, invalid/duplicate/non-finite positions, the 100-point limit, transform bounds, supported easing, transactional rollback on invalid edits and editor use of the shared interpolation function.
+
+**T09 scope boundary:** this is a motion-foundation hardening increment, not a complete animation system. Bezier/custom curve editor, per-property curve controls, motion paths, reusable animation presets, keyframe clipboard/copy-paste, graph editor, audio-reactive motion and frame-by-frame preview scrubbing remain TODO. Only the existing four easing modes are supported. Motion rendering on real footage and preview/export parity still require browser evidence.
+
+**Evidence:** implementation and regression-test changes are on the existing Video Studio feature branch. Product Factory CI for this exact revision is pending verification. Real browser preview, MP4/WebM output comparison, frame-accurate motion measurements, long-clip performance, mobile touch QA and undo/redo interaction testing remain NOT TESTED.
+
+**T09 status: IN PROGRESS — NOT PASS.** Shared deterministic interpolation and bounded transactional keyframe validation are implemented; the complete motion-and-keyframes acceptance gate remains open.
