@@ -653,6 +653,18 @@
   </ul>
 </section>
 
+
+<section id="dk-007-ci-verification-2026-12-03">
+<h2>2026-12-03 — DK-007 CI verification</h2>
+<ul>
+<li>PR #245, branch <code>feature/dk-007-event-idempotency-audit-20261203</code>, tested head <code>6e798c19b9f6d0738d98aeae3ea76d1b0c095dd6</code>.</li>
+<li>Execution Worker run <code>47074813065</code> and job <code>144143173574</code>: SUCCESS.</li>
+<li>DK-007 audit: 1/1; D1 event-store + event-dispatch suites: 16/16; registry tests: 5/5; all passed.</li>
+<li>Receipt artifact <code>dk-trigger-007-event-idempotency-31</code>, ID <code>15703202333</code>.</li>
+<li>Other required PR checks passed. No production service was contacted.</li>
+<li>Feature branch count 7/100; main remains 6/100 until owner review and merge.</li>
+</ul>
+</section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>

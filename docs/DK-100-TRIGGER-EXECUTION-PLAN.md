@@ -55,3 +55,8 @@ A deterministic integration probe composes the actual ingress Worker `/healthz` 
 ## DK-007 — Event Idempotency Audit
 
 A deterministic CI audit exercises the persistent single-host file event journal under duplicate concurrency and retry conditions. Twelve concurrent deliveries of one stable event ID must produce exactly one accepted claim; completed events remain terminal; failed events may retry with the next attempt number; stale locks return busy without lock stealing; malformed journals and invalid IDs fail closed. The same worker run executes the existing D1 event-store suite with isolated FakeD1 and the event-dispatch suite with stubbed fetch. The receipt records all production-contact flags as false. This is not a distributed-lock or production Cloudflare D1 guarantee.
+
+
+## DK-007 — CI verification
+
+Execution Worker run `47074813065` passed on the PR branch. DK-007 audit test: 1/1 passed; existing D1 event-store and event-dispatch contract tests: 16/16 passed; trigger registry tests: 5/5 passed. Receipt artifact `dk-trigger-007-event-idempotency-31` (ID `15703202333`) uploaded. Governance, Auto-Pilot and all required PR checks passed. No production ingress, D1, runtime, executor, GitHub App or LLM was contacted. Main remains at 6/100 until owner review and merge.

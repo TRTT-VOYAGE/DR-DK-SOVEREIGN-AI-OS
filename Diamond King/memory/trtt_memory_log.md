@@ -3424,3 +3424,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety boundary:** No production ingress, D1, runtime, executor, GitHub App, LLM or customer data contacted. The file journal remains single-host only; no distributed-lock claim.
 - **Verification at proposal creation:** Tests, CI receipt, branch read-back and PR are pending. Main remains 6/100 implemented until the proposal is reviewed and merged.
 - **Status:** IN PROGRESS — owner review required after CI and PR evidence.
+
+
+## 2026-12-03 — DK-007 CI verification and PR #245
+
+- **Branch:** `feature/dk-007-event-idempotency-audit-20261203`; tested head `6e798c19b9f6d0738d98aeae3ea76d1b0c095dd6`.
+- **Pull request:** #245 — https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/245 (open draft at time of verification).
+- **Execution Worker:** run 47074813065 — SUCCESS; job 144143173574 — SUCCESS.
+- **DK-007 test:** 1/1 passed. Existing D1 event-store + event-dispatch contract suite: 16/16 passed. Trigger registry suite: 5/5 passed, including 100 unique IDs and 7 active IDs. The job also completed the existing worker contract suite and uploaded the DK-007 receipt artifact.
+- **Receipt artifact:** `dk-trigger-007-event-idempotency-31`, artifact ID `15703202333`, 1,066 bytes.
+- **Other PR checks:** governance contract validation, Auto-Pilot, trigger router, governed route, unit tests, router/read-only adapter, JSX syntax and Python tests all SUCCESS; public-metadata jobs skipped by their conditions.
+- **Earlier initial push run:** 47074706111 failed with zero jobs returned by GitHub; the PR-triggered run above is the successful verified rerun. No claim is made from the empty-job run.
+- **Production boundary:** no production ingress, Cloudflare D1, runtime, executor, GitHub App or LLM contacted. File journal remains single-host only; no distributed-lock claim.
+- **Status:** DK-007 implementation and deterministic CI acceptance checks PASS on the feature branch. Main remains 6/100 until owner review and merge; do not merge automatically.
