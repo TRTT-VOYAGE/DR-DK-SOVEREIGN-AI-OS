@@ -3385,3 +3385,10 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Governance Contract Validation run 47070102494 passed, including registry consistency and existing governance/Agent Bridge contracts.
 - Corrected the D1 fixture's nested object/function braces without changing the readiness contract or production boundary. A fresh feature-branch push is required before DK-006 can be verified.
 - The failure is retained as evidence. DK-006 remains pending until its rerun, receipt upload and PR checks pass.
+
+## 2026-12-03 — DK-006 second CI failure and assertion refinement
+
+- After repairing the D1 fixture syntax, run 47070481812 passed the four structural readiness tests: healthy full-stack readiness; all five fail-closed degradation cases; liveness/readiness separation; and explicit no-production-contact receipt fields.
+- The fifth test failed because it prohibited generic diagnostic field-name text rather than checking for leaked secrets or exceptions. The receipt is designed to report component states; field-name matching was overbroad.
+- Refined that assertion to check actual private-key markers, fixture credential labels, exception text and private-key environment variable names. Credential-value non-disclosure remains separately asserted.
+- DK-006 remains pending the next CI run, receipt artifact and PR checks.

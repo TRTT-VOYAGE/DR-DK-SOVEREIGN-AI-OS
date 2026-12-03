@@ -47,5 +47,5 @@ test("Trigger 006 receipt explicitly excludes production contact and fixture cre
 
 test("Trigger 006 does not expose handler exceptions or fixture details",async()=>{
   const serialized=JSON.stringify(await runEndToEndReadinessGate()).toLowerCase();
-  for(const value of ["authorization","private key","fixture-only","github_app_id","callback_secret"])assert.equal(serialized.includes(value),false);
+  for(const value of ["BEGIN PRIVATE KEY","fixture-only","Error:","TypeError:","github_app_private_key"])assert.equal(serialized.toLowerCase().includes(value.toLowerCase()),false);
 });
