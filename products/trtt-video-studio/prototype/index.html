@@ -61,7 +61,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  <div class="track"><h3>VIDEO TRACK B <span class="pill">picture-in-picture overlay · sequential lane</span></h3><div id="videoBTrack"></div><p class="muted">Video B overlays have independent timeline starts, size, position, opacity and animated start/end keyframes. Video A supports per-clip fade transitions and visual effect presets.</p></div>
  <div class="track"><h3>AUDIO TRACK <span class="pill">mixed with Video A source audio</span></h3><div id="audioTrack"></div></div>
  <div class="track"><h3>CAPTION TRACK <span class="pill">time-aligned text</span></h3><div id="captionTrack"></div></div>
- <div class="row"><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportMp4">Render &amp; export MP4</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
+ <div class="row"><button class="primary" id="exportWebm">Render &amp; export WebM</button><button class="primary" id="exportMp4">Render &amp; export MP4</button><button id="cancelMp4" disabled>Cancel MP4</button><button class="primary" id="exportSrt">Export SRT</button><button id="clearTimeline">Clear timeline</button><span class="status" id="status" role="status" aria-live="polite"></span></div>
  <p class="muted">WebM uses the browser real-time recorder. MP4 uses local Mediabunny frame decoding, timeline composition, offline audio mixing and H.264/AAC encoding; it requires compatible WebCodecs and is capped at 30 seconds in this prototype. Unsupported configurations fail closed; MP4 never falls back to WebM.</p>
 </section>
 </main>
@@ -69,7 +69,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
 (() => {
  const $ = id => document.getElementById(id);
  const state = {assets:[],clips:[],audioClips:[],cues:[],activeClip:0,objectUrl:null,playing:false,sequence:false};
- let video=null, runToken=0;
+ let video=null, runToken=0, mp4ExportController=null;
  const timeToMs = value => {
    const parts=String(value).trim().replace(',', '.').split(':');
    if(parts.length!==3||parts.some(p=>!/^\d+(\.\d+)?$/.test(p)))return null;
@@ -259,18 +259,19 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
    ctx.fillStyle='#FFFFFF';lines.forEach((value,index)=>ctx.fillText(value,width/2,y-total/2+pad+lineHeight*(index+.5),width-128));
  }
  async function exportMp4WithEngine(){
-   const button=$('exportMp4');
+   const button=$('exportMp4'),cancelButton=$('cancelMp4');
    if(!state.clips.some(clip=>clip.track==='A')){setStatus('Add at least one clip to Video Track A before rendering MP4.');return}
    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
    if(!AudioContextClass){setStatus('Web Audio is unavailable; MP4 audio decoding cannot run in this browser.');return}
-   button.disabled=true;
+   button.disabled=true;cancelButton.disabled=false;
+   const controller=new AbortController();mp4ExportController=controller;
    const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;
    let audioContext=null;
    try{
      audioContext=new AudioContextClass();
      const {exportEditorTimelineToMp4}=await import('./editor-mp4-export.mjs');
      const result=await exportEditorTimelineToMp4({
-       state,canvas,audioContext,fontFamily:$('font').value,maxDurationSeconds:30,
+       state,canvas,audioContext,fontFamily:$('font').value,maxDurationSeconds:30,signal:controller.signal,
        onProgress:progress=>{
          if(progress.stage==='encode-mp4')setStatus('MP4 encoding frame '+progress.completed+' of '+progress.total+'…');
          else setStatus('Preparing MP4: '+progress.stage+'…');
@@ -281,7 +282,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
      setTimeout(()=>URL.revokeObjectURL(url),60000);
      setStatus('MP4 export complete ('+(blob.size/1048576).toFixed(1)+' MB, '+blob.type+').');
    }catch(error){setStatus('MP4 export stopped: '+error.message)}
-   finally{if(audioContext){try{await audioContext.close()}catch{}}button.disabled=false}
+   finally{if(audioContext){try{await audioContext.close()}catch{}}mp4ExportController=null;cancelButton.disabled=true;button.disabled=false}
  }
  async function exportRecording(format){
    if(format==='mp4'){await exportMp4WithEngine();return}
@@ -377,6 +378,7 @@ video{width:100%;max-height:440px;display:block}.empty{padding:28px;text-align:c
  }
  $('exportWebm').addEventListener('click',()=>exportRecording('webm'));
  $('exportMp4').addEventListener('click',()=>exportRecording('mp4'));
+ $('cancelMp4').addEventListener('click',()=>{if(mp4ExportController){mp4ExportController.abort();setStatus('Cancelling MP4 export…')}});
 
  $('mediaFiles').addEventListener('change',event=>{
    for(const file of Array.from(event.target.files||[])){
