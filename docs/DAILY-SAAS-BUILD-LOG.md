@@ -75,3 +75,9 @@ Append new records at the end. Never delete or rewrite historical entries. Recor
 - Compare now reports ahead 30 / behind 0; PR #231 is mergeable=true and remains open.
 - PR #231 body now records that #91 was completed separately by PR #230; #77 and #210 remain unresolved.
 - No merge to main or issue closure was performed.
+
+
+## 2026-12-03 — Final repository inventory rerun
+
+- Workflow run #1244 (47047546541) passed all steps and uploaded artifact 15690523084.
+- Repository-scoped token result: 232 public, 188 forks, 44 non-fork candidates, 85 missing SPDX metadata, 0 private visible. Six search-only candidates remain unreconciled; issue #77 stays open.
