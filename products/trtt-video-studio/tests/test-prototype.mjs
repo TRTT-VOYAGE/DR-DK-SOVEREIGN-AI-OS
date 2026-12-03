@@ -83,7 +83,22 @@ test('audio track supports imported clips with timeline offsets, trims and gain'
   assert.match(html, /decodeAudioData/);
   assert.match(html, /createBufferSource/);
   assert.match(html, /createMediaStreamDestination/);
-  assert.match(html, /gain\.gain\.value=item\.clip\.gain/);
+  assert.match(html, /gain\.gain\.setValueAtTime/);
+  assert.match(html, /gain\.gain\.linearRampToValueAtTime/);
+  assert.match(html, /fadeIn/);
+  assert.match(html, /fadeOut/);
+});
+
+test('Audio Track exposes editable fade controls and persists fade settings in projects', () => {
+  for (const fragment of [
+    "innerHTML='<label>Fade in (sec)</label>'",
+    "innerHTML='<label>Fade out (sec)</label>'",
+    "patch:{fadeIn:Math.max(0,Number(fadeIn.value)||0)}",
+    "patch:{fadeOut:Math.max(0,Number(fadeOut.value)||0)}",
+    "fadeIn:fadeIn??0,fadeOut:fadeOut??0",
+    "fadeIn:Math.max(0,Number(c.fadeIn)||0)",
+    "fadeOut:Math.max(0,Number(c.fadeOut)||0)"
+  ]) assert.ok(html.includes(fragment), 'missing audio fade behavior: '+fragment);
 });
 
 test('WebM renderer mixes source video audio and scheduled audio assets', () => {
