@@ -44,3 +44,27 @@ test('caption text is inserted as text, not executable markup', () => {
   assert.match(html, /createElement\('textarea'\)/);
   assert.doesNotMatch(html, /innerHTML\s*=\s*cue\.text/);
 });
+
+
+test('local WebM renderer records canvas output with browser capability checks', () => {
+  assert.match(html, /id="exportWebm"/);
+  assert.match(html, /canvas\.captureStream\(30\)/);
+  assert.match(html, /new MediaRecorder\(stream/);
+  assert.match(html, /trtt-video-studio-render\.webm/);
+  assert.match(html, /Video Track A/);
+  assert.match(html, /silent video exported/);
+});
+
+test('WebM renderer validates caption timing and clip trim ranges', () => {
+  assert.match(html, /Caption '\+\(i\+1\)\+': fix start\/end times and text before rendering/);
+  assert.match(html, /end<=start/);
+  assert.match(html, /start>=media\.duration\|\|end<=start/);
+  assert.match(html, /Missing source media/);
+});
+
+test('rendering clearly excludes MP4 and audio mixing', () => {
+  assert.match(html, /does not create MP4/);
+  assert.match(html, /Local silent video exported/);
+  assert.match(html, /media\.muted=true/);
+  assert.doesNotMatch(html, /audioContext\.createMediaStreamDestination/);
+});
