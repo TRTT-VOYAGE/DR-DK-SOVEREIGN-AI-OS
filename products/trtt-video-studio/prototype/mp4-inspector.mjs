@@ -130,6 +130,7 @@ function parseSampleDescription(bytes, box) {
     entries.push(type);
     offset += size;
   }
+  if (offset !== box.end) throw new Error('MP4 stsd entries do not fill the sample-description box.');
   return entries;
 }
 
@@ -201,6 +202,7 @@ function parseFileType(bytes, box) {
   const majorBrand = readFourCC(bytes, box.payloadStart);
   const minorVersion = readU32(bytes, box.payloadStart + 4, 'ftyp minor version');
   const compatibleBrands = [];
+  if ((box.end - (box.payloadStart + 8)) % 4 !== 0) throw new Error('MP4 ftyp compatible-brand table is malformed.');
   for (let offset = box.payloadStart + 8; offset + 4 <= box.end; offset += 4) {
     compatibleBrands.push(readFourCC(bytes, offset));
   }
@@ -269,9 +271,17 @@ export function assertMp4Structure(input, {
     if (Math.abs(audio.durationSeconds - expectedDurationSeconds) > tolerance) {
       throw new Error('Finalized MP4 audio duration does not match the requested timeline duration.');
     }
+    if (video.timingDurationSeconds == null || Math.abs(video.timingDurationSeconds - expectedDurationSeconds) > tolerance) {
+      throw new Error('Finalized MP4 video timing table does not match the requested timeline duration.');
+    }
+    if (audio.timingDurationSeconds == null || Math.abs(audio.timingDurationSeconds - expectedDurationSeconds) > tolerance) {
+      throw new Error('Finalized MP4 audio timing table does not match the requested timeline duration.');
+    }
   }
-  if (expectedFrameCount != null && video.sampleCount !== expectedFrameCount) {
-    throw new Error('Finalized MP4 video sample count does not match the deterministic frame schedule.');
+  if (expectedFrameCount != null && (
+    video.sampleCount !== expectedFrameCount || video.timingSampleCount !== expectedFrameCount
+  )) {
+    throw new Error('Finalized MP4 video sample tables do not match the deterministic frame schedule.');
   }
   if (!video.sampleCount || video.sampleCount < 1) throw new Error('Finalized MP4 contains no video samples.');
   return inspection;
