@@ -29,6 +29,7 @@ on:
       - "Diamond King/trttmagic.html"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
+      - "apps/dk-command-dashboard/**"
       - "tests/test_kings_trigger_*.mjs"
       - "schemas/kings-trigger-task-state.schema.json"
       - "scripts/validate_kings_trigger_state.py"
@@ -98,6 +99,7 @@ jobs:
           tests/test_kings_trigger_agent_executor.mjs
           tests/test_kings_trigger_d1_event_store.mjs
           tests/test_kings_trigger_github_write_client.mjs
+          tests/test_kings_trigger_core_capabilities.mjs
           tests/test_kings_trigger_event_dispatch.mjs
           tests/test_kings_trigger_comment.mjs
           tests/test_kings_trigger_queue.mjs
