@@ -3582,3 +3582,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Video B audio is intentionally muted; Video B clip order is sequential from timeline zero, with no independent placement/keyframes. Export remains real-time WebM, not MP4.
 - Automated source-level regression tests added. CI, browser runtime, real media fixtures, sync/codec behaviour and audible playback/export remain pending verification at this memory entry.
 - PR #253 remains OPEN/DRAFT/unmerged. No main-branch write, merge, external vendor, paid service or deployment.
+
+
+## 2026-12-03 — TRTT Video Studio audio/overlay CI verification and sync hardening
+
+- Latest code/test head before this memory append: \`9370f5cb1931225c23412d684bc2309173fd2b3b\`.
+- Product Factory CI run \`47097692313\`: **SUCCESS**. Python compile, governance schema validation, full Python test suite, Issue Radar tests, Video Studio tests and example plan validation all completed successfully.
+- Video Studio prototype Node tests: **14/14 PASS, 0 FAIL**. Added inline JavaScript syntax parsing and an assertion that first Video A playback waits for the scheduled Web Audio timeline start.
+- PR workflows \`47097692174\` (Local Brain Starter CI) and \`47097691963\` (100-trigger control panel) were running at the last status read; they are not represented as passed here.
+- Separate push-triggered execution-worker run \`47097683379\` failed. This is separate from successful PR Product Factory CI; root cause remains **NOT VERIFIED**.
+- Implementation: separate Video A and Video B lanes; sequential picture-in-picture compositing; Audio Track with timeline offsets, source in/out trims and gain; Web Audio mix of Video A source audio plus imported audio clips; local real-time WebM output; project JSON v2 with v1 load compatibility.
+- Audio/video start is aligned to the AudioContext clock at the start of the first Video A clip. This is a scheduling improvement, not proof of frame-accurate or device-independent synchronization.
+- Manual browser QA, real media fixtures, audible export verification, codec/device compatibility, mobile behavior and Bangla font visual QA remain **NOT TESTED**.
+- PR #253 remains OPEN/DRAFT, unmerged; owner review required. No main-branch write, merge, repository promotion, vendor provisioning, paid services or deployment.
