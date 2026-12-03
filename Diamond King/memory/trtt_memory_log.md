@@ -3455,3 +3455,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **DK-008 scope:** audit the ingress terminal callback and private-runtime executor callback for authentication, event/task/attempt identity, stale-attempt rejection, duplicate/conflicting terminal outcomes, strict payload validation and fail-closed behavior.
 - **Feature branch:** `feature/dk-008-callback-integrity-audit-20261203`; dedicated isolated contract tests and CI workflow gate are being added. Trigger 008 remains planned until CI passes and the PR is reviewed/merged.
 - **Production boundary:** no deployed Worker, production D1, live secrets, public callback endpoint, executor, GitHub App operation or production service was contacted.
+
+
+## 2026-12-03 — DK-008 merge verification and callback fixture repair
+
+- **PR #250:** VERIFIED MERGED at 2026-12-03T10:07:47Z; merge commit `013d73d7a604c2205ce311c7f9623d61e947c2f0`; 5 files changed.
+- **Post-merge Governance Contract Validation:** run `47082963285` FAILED at dedicated DK-008 callback audit; 4/14 tests passed and 10/14 failed. Existing steps before DK-008 completed successfully; later steps were skipped by job failure.
+- **Failure diagnosis:** the worker callback harness omitted the required `TRTT_KING_DB` binding, so the handler correctly failed closed with 503 before invoking the injected in-memory event store. The private-runtime forwarding fixture omitted `KING_RUNTIME_CALLBACK_SECRET`, so its internal ingress callback correctly failed closed and returned 502.
+- **Repair branch:** `fix/dk-008-callback-fixture-repair-20261203`; add only an isolated D1 binding stub and the required callback secret to the test fixture. No production binding, real secret, endpoint or service is used.
+- **Main registry:** still 7/100; active IDs 001–007. DK-008 remains uncounted/unactivated until the repaired tests pass and the correction is merged and read back.
+- **Production boundary:** no deployed Worker, production D1, real secrets, live executor, GitHub App operation or production service was contacted.
