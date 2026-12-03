@@ -3512,3 +3512,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 - Live GitHub metadata read-back reports PR #252 state=closed, merged=true; merge commit `44b25d1c39999e63284309baf0bcb42e0a0cfd94`. Earlier entries recording it as open/unmerged are historical snapshots and remain unchanged.
 - This confirms merge state only; it does not by itself prove deployment or browser runtime behavior.
+
+
+## 2026-12-03 — TRTT Video Studio foundation CI and PR update
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/253 — OPEN, DRAFT, not merged.
+- **Branch:** `feature/trtt-video-studio-foundation-20261203`; compare main...branch: ahead 10, behind 0.
+- **Product Factory CI:** run `47092534748` completed SUCCESS on head `4b0bd23994866c75c39ca92a08879e81f61f580b`.
+- **Verified steps:** Python factory compile, governance schema validation, full Python test suite, Issue Radar Node tests, TRTT Video Studio Node tests, and example plan validation all SUCCESS.
+- **Prototype tests:** 3/3 tests passed (local video preview/source boundary, editable captions/SRT validation, and safe text handling).
+- **Read-back:** all 9 changed files confirmed on the feature branch; PR compare reports 9 files changed, ahead 10 / behind 0.
+- **Remaining verification:** actual browser interaction and Bangla font rendering are NOT TESTED. Full timeline editor, MP4 render, AI transcription/generation, cloud storage, auth, billing, production security and deployment are NOT IMPLEMENTED / NOT VERIFIED.
+- **Other workflow boundary:** push-triggered execution-worker run `47092526326` reported failure with zero jobs returned by the Jobs API; its cause is NOT VERIFIED and it is separate from the successful Product Factory PR CI.
+- **Governance:** PR remains draft and unmerged. No new repository, rename, paid provider account, external service, production deployment or direct main write.
