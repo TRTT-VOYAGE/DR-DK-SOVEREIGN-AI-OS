@@ -50,3 +50,8 @@ An in-process probe exercises the existing Agent Executor `/healthz` handler wit
 
 ## DK-006 — End-to-End Readiness Gate
 A deterministic integration probe composes the actual ingress Worker `/healthz` and `/readyz` handlers, the private-runtime `/healthz` handler and the Agent Executor `/healthz` handler in one in-process stack. It verifies one healthy path plus fail-closed paths for missing D1 binding, runtime binding, runtime ingress binding, callback secret and executor credentials. Liveness remains `alive` and separate from readiness; degraded readiness returns HTTP 503. The D1 binding returns schema metadata from an isolated fixture only, and synthetic credentials are never used for GitHub operations. The receipt explicitly records all four production-contact flags as false. This proves the composed handler contracts in CI only; it does not prove deployed Cloudflare, production D1, real secrets or live executor availability.
+
+
+## 2026-12-03 — Core capability foundation proposal
+
+A separate feature branch adds a testable adapter-based append-only memory journal contract, documents and tests the existing scoped GitHub App Write Power boundary, and introduces a mobile-first read-only dashboard backed by public GitHub registry/PR/Actions/memory-commit data. This work does not create or activate DK-100 trigger IDs. The memory journal still requires a production atomic persistence adapter; the dashboard task feed remains NOT CONNECTED until a verified task API is available. See [implementation status](DR-DK-CORE-CAPABILITY-IMPLEMENTATION.md). No production service, secret or deployment is part of this CI proposal.
