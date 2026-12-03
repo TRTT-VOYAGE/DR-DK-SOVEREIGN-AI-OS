@@ -3465,3 +3465,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repair branch:** `fix/dk-008-callback-fixture-repair-20261203`; add only an isolated D1 binding stub and the required callback secret to the test fixture. No production binding, real secret, endpoint or service is used.
 - **Main registry:** still 7/100; active IDs 001–007. DK-008 remains uncounted/unactivated until the repaired tests pass and the correction is merged and read back.
 - **Production boundary:** no deployed Worker, production D1, real secrets, live executor, GitHub App operation or production service was contacted.
+
+
+## 2026-12-03 — Mobile One-Tap Trigger Board added (feature branch)
+
+- Added `apps/dk-command-dashboard/triggers.html` and `trigger-board.mjs`: mobile-first searchable 100-trigger board sourced from the canonical main registry; implemented/planned status is not inferred.
+- Implemented triggers 001–007 open the bounded execution-worker workflow form; planned triggers 008–100 open the read-only 100-trigger contract router. The task-intake link opens the existing Sovereign Trigger workflow where the owner can write their own prompt.
+- Added a link from the read-only Command Dashboard and README, plus `tests/test_dk_trigger_board.mjs` for exact 100-entry uniqueness, 7/93 status split and safe routing.
+- **Dispatch boundary:** a static page cannot securely dispatch GitHub Actions without an authenticated server-side bridge. Each button opens GitHub's workflow form; owner must inspect and press Run workflow. No one-click API dispatch or automatic ChatGPT wake-up is claimed.
+- **Current registry snapshot:** 7/100 implemented; 93/100 planned/fail-closed. DK-008 remains uncounted until its repaired acceptance workflow is verified on main.
+- Branch: `feature/one-tap-trigger-board-20261203`. Tests and PR validation pending; no merge or deployment claimed.
