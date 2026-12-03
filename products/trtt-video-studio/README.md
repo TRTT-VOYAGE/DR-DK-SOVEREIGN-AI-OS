@@ -182,3 +182,13 @@ A regression test aborts during a pending video-frame submission and verifies th
 **Evidence boundary:** the implementation and test source are committed to the active feature branch. This environment has not executed the Node test suite or observed a Product Factory CI run for the new head. The change improves cancellation during muxer awaits; it does not interrupt an arbitrary in-flight browser decoder/draw callback, certify real browser encoder cancellation semantics, or establish playable real-media output. Real MP4 export, independent playback, A/V sync measurement, browser/device matrix, and memory/performance profiling remain **NOT TESTED**.
 
 **T06 status: IN PROGRESS — NOT PASS.**
+
+## T07 — Audio Studio fade and mix-control increment (2026-12-03)
+
+The local Audio Track now exposes per-clip fade-in and fade-out controls alongside the existing timeline offset, source trim and gain controls. Fade settings are included in version-3 project save/load; older projects without these fields default to zero fades. Timeline state rejects negative fade values and rejects fade pairs that exceed a known trimmed source duration. The MP4 export planner independently validates the decoded trim duration and carries fade envelopes into the deterministic audio plan. The sample mixer applies those envelopes per output sample before the existing bounded peak limiter. The WebM preview/export path schedules equivalent Web Audio gain ramps so the two local render paths use the same fade intent.
+
+Regression tests cover fade validation, project/UI source contracts, exact fade envelope samples at the configured sample rate, and rejection when fade durations exceed the trimmed clip duration.
+
+**T07 evidence boundary:** Product Factory CI is required to establish the automated source-level regression result for this increment. No waveform display, waveform cache, dedicated voice-recording/voice-track workflow, ducking/side-chain compressor, loudness normalization standard, measured latency or A/V sync certification is claimed. Browser audio-node automation, real media playback, clipping behavior on physical devices, Bluetooth/device route changes, sample-accurate sync and long-session memory behavior remain **NOT TESTED**. The current peak limiter is a bounded offline peak-scaling pass, not a look-ahead mastering limiter or loudness processor.
+
+**T07 status: IN PROGRESS — NOT PASS.** This increment adds editable fades and consistent local mix envelopes; it does not complete the entire Audio Studio deliverable or production audio subsystem.
