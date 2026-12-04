@@ -3,7 +3,7 @@ BEGIN;
 CREATE TABLE IF NOT EXISTS video_studio_identity_rate_limits (
   bucket_hash char(64) PRIMARY KEY CHECK (bucket_hash ~ '^[0-9a-f]{64}$'),
   action text NOT NULL CHECK (action ~ '^[a-z_]{3,32}$'),
-  dimension text NOT NULL CHECK (dimension IN ('ip', 'account', 'email', 'device')),
+  dimension text NOT NULL CHECK (dimension IN ('ip', 'account', 'email', 'device', 'key')),
   window_started_at timestamptz NOT NULL,
   hits integer NOT NULL CHECK (hits >= 1 AND hits <= 1000000),
   blocked_until timestamptz,
