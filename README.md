@@ -82,7 +82,7 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [Repository Provenance Snapshot](registry/repository-provenance.json)
 - [Repository Discovery Registry](registry/repositories.json)
 - [Audited Repository Scope — TRTT Voyage / DR-DK](docs/AUDITED-REPOSITORY-SCOPE.md)
-- [👑💎 TRTT MAGIC COMMAND CENTER — Diamond Version](Diamond%20King/trttmagic.html)
+- [👑💎 Diamond King ChatGPT-6 — Command Center](Diamond%20King/diamond-king-chatgpt6.html)
 - [Manual Repository Inventory Trigger](.github/workflows/diamond-repository-inventory.yml)
 - [👑💎 TRTT Sovereign Trigger Console](.github/workflows/trtt-sovereign-trigger.yml)
 - [Owner-Directed Worker Execution Rules](docs/OWNER-DIRECTED-WORKER-EXECUTION-RULES.md)
