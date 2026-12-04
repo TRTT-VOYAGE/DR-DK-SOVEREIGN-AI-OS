@@ -82,10 +82,13 @@
       art.style.setProperty("--art-glow", item.glow);
       art.setAttribute("role","img");
       art.setAttribute("aria-label", item.name[language] + " illustration");
-      const icon = document.createElement("span");
-      icon.className = "card-icon";
-      icon.textContent = item.icon;
-      art.append(icon);
+      const illustration = document.createElement("img");
+      illustration.className = "card-illustration";
+      illustration.src = item.image;
+      illustration.alt = "";
+      illustration.loading = "lazy";
+      illustration.decoding = "async";
+      art.append(illustration);
       const body = document.createElement("div");
       body.className = "card-body";
       const kicker = document.createElement("span");
