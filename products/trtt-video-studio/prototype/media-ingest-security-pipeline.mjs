@@ -195,7 +195,7 @@ export function createMediaSecurityPipeline({
   probeTimeoutMs = 30000,
   requireScanner = true,
   requireProbe = true,
-  allowedFormats = Object.keys(MIME_FORMATS)
+  allowedFormats = [...new Set(Object.values(MIME_FORMATS).flatMap(formats => [...formats]))]
 } = {}) {
   requireAdapter(scanner, ["scan"], "Malware scanner");
   requireAdapter(probe, ["inspect", "readPrefix"], "Media probe");

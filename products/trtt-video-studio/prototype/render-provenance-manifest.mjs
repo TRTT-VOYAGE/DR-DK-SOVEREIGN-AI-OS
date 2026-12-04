@@ -24,6 +24,7 @@ function required(value, label, max = 256) {
   if (typeof value !== "string" || !value.trim() || value.length > max) throw new TypeError(label + " is invalid.");
   return value.trim();
 }
+function identifier(value, label) { const result = required(value, label, 128); if (!ID.test(result)) throw new TypeError(label + " is invalid."); return result; }
 function digest(value, label) {
   const result = required(value, label, 64).toLowerCase();
   if (!SHA256.test(result)) throw new TypeError(label + " must be SHA-256 hex.");
@@ -54,7 +55,7 @@ function hash(value) {
 function normalizeSource(source) {
   const size = safeInteger(source?.size, "Source size", 1, MAX_BYTES);
   return Object.freeze({
-    assetId: required(source?.assetId, "Source asset id", 128),
+    assetId: identifier(source?.assetId, "Source asset id"),
     checksum: digest(source?.checksum, "Source checksum"),
     size,
     contentType: required(source?.contentType, "Source content type", 160).toLowerCase()
@@ -79,9 +80,9 @@ function normalizeOutput(output) {
   });
 }
 export function createRenderProvenanceManifest(input) {
-  const tenantId = required(input?.tenantId, "Tenant id", 128);
-  const projectId = required(input?.projectId, "Project id", 128);
-  const renderJobId = required(input?.renderJobId, "Render job id", 128);
+  const tenantId = identifier(input?.tenantId, "Tenant id");
+  const projectId = identifier(input?.projectId, "Project id");
+  const renderJobId = identifier(input?.renderJobId, "Render job id");
   const timelineRevision = safeInteger(input?.timelineRevision, "Timeline revision", 1, Number.MAX_SAFE_INTEGER);
   const createdAt = safeTimestamp(input?.createdAt, "Manifest creation time");
   const engine = required(input?.engine, "Render engine", 128);

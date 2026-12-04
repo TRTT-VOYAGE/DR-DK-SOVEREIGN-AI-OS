@@ -144,7 +144,7 @@ test("queue health evaluator requires metrics providers", () => {
 function retentionFixture({ row, rows, deleteError, mark = true, now = 1800000000000 } = {}) {
   const calls = [];
   const repository = {
-    async getArtifact(input) { calls.push(["get", input]); return row ?? {
+    async getArtifact(input) { calls.push(["get", input]); return Object.hasOwn(options, "row") ? row : {
       id: "artifact-1", tenantId: "tenant-1", objectKey: "tenant-1/project-1/renders/job-1.mp4",
       status: "active", createdAt: new Date(now - 40 * 86400000).toISOString(),
       retentionUntil: new Date(now - 2 * 86400000).toISOString(), legalHold: false, version: 3

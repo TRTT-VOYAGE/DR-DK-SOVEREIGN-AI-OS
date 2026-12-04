@@ -125,6 +125,7 @@ export function createRenderWorkerSupervisor({
         } else {
           delay = minPollDelayMs;
           emit("worker.iteration", { workerId, outcome: result?.status ?? "unknown" });
+          await abortableDelay(0, signal);
         }
       } catch (error) {
         failedIterations += 1;

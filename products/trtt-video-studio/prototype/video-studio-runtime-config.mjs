@@ -46,7 +46,7 @@ function databaseUrl(raw) {
 }
 function reference(raw, key) {
   const result = text(raw, key, 256);
-  if (!NAME.test(result)) throw new RuntimeConfigError(key + " must be a non-secret key reference identifier.", "CONFIG_FIELD_INVALID", [key]);
+  if (!/^[A-Za-z0-9][A-Za-z0-9_.:-]*(?:\/[A-Za-z0-9][A-Za-z0-9_.:-]*)*$/.test(result)) throw new RuntimeConfigError(key + " must be a non-secret key reference identifier.", "CONFIG_FIELD_INVALID", [key]);
   return result;
 }
 function parseOrigins(raw, appOrigin) {

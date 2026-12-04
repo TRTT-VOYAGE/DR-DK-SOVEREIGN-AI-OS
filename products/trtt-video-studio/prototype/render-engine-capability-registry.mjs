@@ -74,7 +74,8 @@ export function createRenderCapabilityRegistry({ clock = () => Date.now(), ttlMs
   function supports(worker, requirements) {
     const requiredCodecs = requirements.codecs ?? [];
     const requiredContainers = requirements.containers ?? [];
-    return requiredCodecs.every(codec => worker.codecs.includes(codec.toLowerCase())) &&
+    return (requirements.pool === undefined || worker.pool === requirements.pool) &&
+      requiredCodecs.every(codec => worker.codecs.includes(codec.toLowerCase())) &&
       requiredContainers.every(format => worker.containers.includes(format.toLowerCase())) &&
       (requirements.width ?? 0) <= worker.maxWidth &&
       (requirements.height ?? 0) <= worker.maxHeight &&

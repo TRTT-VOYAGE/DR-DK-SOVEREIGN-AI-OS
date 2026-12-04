@@ -19,7 +19,7 @@ test("unknown and malformed error codes fail closed without retry", () => {
   assert.equal(policy.classify({ code: "untrusted-code" }).code, "UNKNOWN_FAILURE");
 });
 test("exponential retry delay grows and caps at configured maximum", () => {
-  const policy = createRenderRetryPolicy({ baseDelayMs: 1000, maxDelayMs: 4000, jitterRatio: 0, random: () => 0 });
+  const policy = createRenderRetryPolicy({ baseDelayMs: 1000, maxDelayMs: 4000, jitterRatio: 0.2, random: () => 0 });
   assert.equal(policy.delay(1), 800);
   assert.equal(policy.delay(2), 1600);
   assert.equal(policy.delay(3), 3200);
@@ -27,7 +27,7 @@ test("exponential retry delay grows and caps at configured maximum", () => {
   assert.equal(policy.delay(5), 4000);
 });
 test("Retry-After is respected but bounded", () => {
-  const policy = createRenderRetryPolicy({ baseDelayMs: 1000, maxDelayMs: 5000, retryAfterMaxMs: 10000, jitterRatio: 0, random: () => 0 });
+  const policy = createRenderRetryPolicy({ baseDelayMs: 1000, maxDelayMs: 5000, retryAfterMaxMs: 10000, jitterRatio: 0.2, random: () => 0 });
   assert.equal(policy.delay(1, 7000), 5600);
   assert.equal(policy.delay(1, 10000), 8000);
 });
@@ -52,7 +52,7 @@ test("terminal failures never retry even on first attempt", () => {
   assert.equal(result.nextDelayMs, null);
 });
 test("transient failure decision includes safe delay and classification", () => {
-  const policy = createRenderRetryPolicy({ jitterRatio: 0, random: () => 0 });
+  const policy = createRenderRetryPolicy({ jitterRatio: 0.2, random: () => 0 });
   const result = policy.decide({ error: { code: "STORAGE_THROTTLED" }, attempt: 2 });
   assert.equal(result.category, "transient");
   assert.equal(result.retry, true);
