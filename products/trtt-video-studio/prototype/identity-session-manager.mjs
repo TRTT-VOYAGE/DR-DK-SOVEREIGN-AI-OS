@@ -39,10 +39,13 @@ function publicSession(row, currentSessionId) {
       !Number.isSafeInteger(row.createdAt) || !Number.isSafeInteger(row.expiresAt)) {
     throw new Error('Session inventory repository returned a malformed row.');
   }
+  const createdAt = safeEpoch(row.createdAt, 'Created at');
+  const expiresAt = safeEpoch(row.expiresAt, 'Expiry time');
+  if (expiresAt <= createdAt) throw new Error('Session expiry must follow its creation time.');
   return Object.freeze({
     id: row.id,
-    createdAt: row.createdAt,
-    expiresAt: row.expiresAt,
+    createdAt,
+    expiresAt,
     lastSeenAt: row.lastSeenAt == null ? null : safeEpoch(row.lastSeenAt, 'Last seen time'),
     current: row.id === currentSessionId,
     deviceLabel: safeLabel(row.deviceLabel),
