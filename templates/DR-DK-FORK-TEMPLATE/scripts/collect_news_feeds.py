@@ -148,7 +148,7 @@ def collect(feeds_file=FEEDS_FILE, manifest=MANIFEST):
             added += 1
     existing["items"] = items[-300:]
     manifest.parent.mkdir(parents=True, exist_ok=True)
-    manifest.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    manifest.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Added {added} new RSS/Atom metadata record(s).")
     return added
 
