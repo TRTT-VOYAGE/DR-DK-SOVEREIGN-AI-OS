@@ -3619,3 +3619,9 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Wired the daily draft workflow to collect repository commit metadata before draft generation; added offline tests and updated CI validation.
 - No general/travel news scraping, cross-repository/private data access, Blogger publishing, deployment or direct main push.
 - T-6 work is in PR #285 on the existing feature branch; validation pending read-back.
+
+
+## 2026-12-04 — T-6 verification addendum
+- Root GitHub Actions validation run `47415764250` completed SUCCESS; all 14 steps passed, including both Python regression suites and seven-section draft generation.
+- Trigger panel run `47415764258` passed contract validation; action execution steps were skipped for this pull-request event.
+- PR #285 remains OPEN / NOT MERGED; compare is 44 commits ahead and 3 behind main; no reviews recorded and branch protection remains NOT VERIFIED. No merge or bypass.
