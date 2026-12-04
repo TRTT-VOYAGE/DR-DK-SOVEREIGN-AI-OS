@@ -1,0 +1,486 @@
+openapi: 3.1.0
+info:
+  title: TRTT Video Studio HTTP API
+  version: 1.0.0-draft
+  description: |
+    Contract for the tenant-scoped project and private media routes currently
+    implemented by the prototype HTTP API server. This specification is not
+    evidence of a production deployment. Tenant path values are selectors only;
+    authorization must derive from a verified bearer principal and membership.
+servers:
+  - url: https://api.example.invalid
+    description: Deployment placeholder; replace with an approved HTTPS origin.
+security:
+  - bearerAuth: []
+tags:
+  - name: Health
+  - name: Projects
+  - name: Media Uploads
+  - name: Media Assets
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      security: []
+      summary: Process liveness
+      responses:
+        '200':
+          description: Process is responding.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Health'}
+  /health/ready:
+    get:
+      tags: [Health]
+      security: []
+      summary: Required dependency readiness
+      responses:
+        '200':
+          description: Required dependencies are ready.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Readiness'}
+        '503':
+          description: One or more required dependencies are unavailable.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Readiness'}
+  /v1/tenants/{tenantId}/projects:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    get:
+      tags: [Projects]
+      summary: List projects visible to the verified tenant principal
+      responses:
+        '200':
+          description: Tenant-scoped project list.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, requestId]
+                properties:
+                  data: {type: array, items: {$ref: '#/components/schemas/Project'}}
+                  requestId: {type: string}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+    post:
+      tags: [Projects]
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, name, document]
+              properties:
+                id: {$ref: '#/components/schemas/Identifier'}
+                name: {type: string, minLength: 1, maxLength: 160}
+                document: {type: object}
+      responses:
+        '201':
+          description: Project created.
+          headers:
+            Location: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ProjectEnvelope'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+  /v1/tenants/{tenantId}/projects/{projectId}:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      tags: [Projects]
+      summary: Get a project
+      responses:
+        '200':
+          description: Project record.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ProjectEnvelope'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    patch:
+      tags: [Projects]
+      summary: Optimistically update project name or document
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                name: {type: string, minLength: 1, maxLength: 160}
+                document: {type: object}
+                expectedRevision: {type: integer, minimum: 0}
+      responses:
+        '200':
+          description: Updated project.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ProjectEnvelope'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '409': {$ref: '#/components/responses/Conflict'}
+    delete:
+      tags: [Projects]
+      summary: Delete a tenant-scoped project
+      responses:
+        '200':
+          description: Project deletion result.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DeleteResult'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /v1/tenants/{tenantId}/projects/{projectId}/media/uploads:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+    post:
+      tags: [Media Uploads]
+      summary: Begin a private multipart upload
+      description: Server creates the private object key, quota reservation and provider upload session.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [fileName, contentType, size, checksum]
+              properties:
+                fileName: {type: string, maxLength: 180}
+                contentType: {type: string, maxLength: 160}
+                size: {type: integer, minimum: 1, maximum: 2147483648}
+                checksum: {type: string, pattern: '^[a-fA-F0-9]{64}$'}
+      responses:
+        '201':
+          description: Upload session created.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UploadEnvelope'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /v1/tenants/{tenantId}/projects/{projectId}/media/uploads/{uploadId}/parts:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/UploadId'
+    post:
+      tags: [Media Uploads]
+      summary: Create bounded, short-lived multipart part URLs
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [partNumbers]
+              properties:
+                partNumbers:
+                  type: array
+                  minItems: 1
+                  maxItems: 10000
+                  uniqueItems: true
+                  items: {type: integer, minimum: 1, maximum: 10000}
+      responses:
+        '200':
+          description: Signed part URLs. Treat each URL as a bearer credential.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, requestId]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [partNumber, url]
+                      properties:
+                        partNumber: {type: integer}
+                        url: {type: string, format: uri}
+                  requestId: {type: string}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /v1/tenants/{tenantId}/projects/{projectId}/media/uploads/{uploadId}/complete:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/UploadId'
+    post:
+      tags: [Media Uploads]
+      summary: Complete and verify a multipart upload
+      description: |
+        The server verifies object length and checksum, invokes the configured
+        media security inspection gate, commits quota and promotes the upload
+        into the tenant asset library only after the clean result is returned.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [parts]
+              properties:
+                parts:
+                  type: array
+                  minItems: 1
+                  maxItems: 10000
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [partNumber, etag]
+                    properties:
+                      partNumber: {type: integer, minimum: 1}
+                      etag: {type: string, maxLength: 256}
+      responses:
+        '200':
+          description: Verified active media asset.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AssetEnvelope'}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422':
+          description: Integrity or security inspection failed.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+  /v1/tenants/{tenantId}/projects/{projectId}/media/uploads/{uploadId}:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/UploadId'
+    delete:
+      tags: [Media Uploads]
+      summary: Abort an incomplete multipart upload
+      responses:
+        '200':
+          description: Upload abort result.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DeleteResult'}
+  /v1/tenants/{tenantId}/projects/{projectId}/media/assets:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+    get:
+      tags: [Media Assets]
+      summary: List active assets with bounded pagination
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 50}
+        - name: before
+          in: query
+          schema: {type: string, maxLength: 256}
+      responses:
+        '200':
+          description: Active media assets.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, requestId]
+                properties:
+                  data: {type: array, items: {$ref: '#/components/schemas/Asset'}}
+                  requestId: {type: string}
+  /v1/tenants/{tenantId}/projects/{projectId}/media/assets/{assetId}/download:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/AssetId'
+    get:
+      tags: [Media Assets]
+      summary: Create a short-lived private download URL
+      parameters:
+        - name: expiresInSeconds
+          in: query
+          schema: {type: integer, minimum: 30, maximum: 900, default: 300}
+      responses:
+        '200':
+          description: Signed URL. Never persist or log this credential.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, requestId]
+                properties:
+                  data:
+                    type: object
+                    required: [url]
+                    properties:
+                      url: {type: string, format: uri}
+                  requestId: {type: string}
+  /v1/tenants/{tenantId}/projects/{projectId}/media/assets/{assetId}:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+      - $ref: '#/components/parameters/ProjectId'
+      - $ref: '#/components/parameters/AssetId'
+    delete:
+      tags: [Media Assets]
+      summary: Request tenant-scoped asset deletion
+      responses:
+        '200':
+          description: Deletion or pending-delete result.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DeleteResult'}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque-session
+  parameters:
+    TenantId:
+      name: tenantId
+      in: path
+      required: true
+      description: Selector only; never proof of tenant membership.
+      schema: {$ref: '#/components/schemas/Identifier'}
+    ProjectId:
+      name: projectId
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Identifier'}
+    UploadId:
+      name: uploadId
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Identifier'}
+    AssetId:
+      name: assetId
+      in: path
+      required: true
+      schema: {$ref: '#/components/schemas/Identifier'}
+  schemas:
+    Identifier:
+      type: string
+      pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$'
+    Health:
+      type: object
+      required: [status, requestId]
+      properties:
+        status: {type: string, const: ok}
+        requestId: {type: string}
+    Readiness:
+      type: object
+      required: [status, requestId]
+      properties:
+        status: {type: string, enum: [ready, not_ready]}
+        requestId: {type: string}
+    Project:
+      type: object
+      required: [id, tenantId, name, document]
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        tenantId: {$ref: '#/components/schemas/Identifier'}
+        name: {type: string}
+        document: {type: object}
+        revision: {type: integer, minimum: 1}
+    ProjectEnvelope:
+      type: object
+      required: [data, requestId]
+      properties:
+        data: {$ref: '#/components/schemas/Project'}
+        requestId: {type: string}
+    Upload:
+      type: object
+      required: [id, tenantId, projectId, status, expectedBytes, expectedParts, expiresAt]
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        tenantId: {$ref: '#/components/schemas/Identifier'}
+        projectId: {$ref: '#/components/schemas/Identifier'}
+        status: {type: string, enum: [initiated, completing, completed, aborted, failed, expired]}
+        expectedBytes: {type: integer, minimum: 1}
+        expectedParts: {type: integer, minimum: 1, maximum: 10000}
+        expiresAt: {type: string, format: date-time}
+    UploadEnvelope:
+      type: object
+      required: [data, requestId]
+      properties:
+        data: {$ref: '#/components/schemas/Upload'}
+        requestId: {type: string}
+    Asset:
+      type: object
+      required: [id, tenantId, projectId, status, size, checksum, contentType]
+      properties:
+        id: {$ref: '#/components/schemas/Identifier'}
+        tenantId: {$ref: '#/components/schemas/Identifier'}
+        projectId: {$ref: '#/components/schemas/Identifier'}
+        status: {type: string, enum: [active, deleting, deleted]}
+        size: {type: integer, minimum: 1}
+        checksum: {type: string, pattern: '^[a-f0-9]{64}$'}
+        contentType: {type: string}
+        createdAt: {type: string, format: date-time}
+    AssetEnvelope:
+      type: object
+      required: [data, requestId]
+      properties:
+        data: {$ref: '#/components/schemas/Asset'}
+        requestId: {type: string}
+    DeleteResult:
+      type: object
+      required: [data, requestId]
+      properties:
+        data:
+          type: object
+          required: [id]
+          properties:
+            id: {$ref: '#/components/schemas/Identifier'}
+            deleted: {type: boolean}
+            aborted: {type: boolean}
+        requestId: {type: string}
+    Error:
+      type: object
+      required: [error, requestId]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+        requestId: {type: string}
+  responses:
+    BadRequest:
+      description: Request fields or identifiers are invalid.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unauthorized:
+      description: A verified identity session is required.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Forbidden:
+      description: Tenant membership or action permission is missing.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    NotFound:
+      description: Resource not found in the verified tenant scope.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Conflict:
+      description: State or optimistic-version conflict.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+    Unavailable:
+      description: Required service adapter is not configured.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
