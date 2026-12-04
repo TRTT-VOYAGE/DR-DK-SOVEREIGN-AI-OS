@@ -3596,3 +3596,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - The 1,000-repository coordination statement is a roadmap target; a fork alone grants no cross-repository access.
 - Source work is in PR #283. Available CI checks passed on the code commit; branch protection/required-review configuration remains blocked by a 403 read permission.
 - The new menu uses Diamond King branding. Historical internal filenames and compatibility identifiers remain until loader/iframe dependencies are safely migrated.
+
+
+# T-1 editorial slot clarification
+
+The six requested daily content slots are:
+1. Travel news.
+2. Free-tool page or update.
+3. Public TRTT project diary.
+4. Verified GitHub/project news about the Owner and AI collaborator's actual work.
+5. Diamond King AI collaborator update, based only on real assistant work and verified outputs; no invented personal life or feelings.
+6. Abu Taher personal diary, private and owner-supplied only.
+
+This replaces the earlier shorthand label “TRTT/product news” for slot 5. Public drafts still require factual review; private diary content must never be published without explicit owner approval.
