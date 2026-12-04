@@ -155,9 +155,9 @@ test('PostgreSQL audit append serializes stream and stores hash-chained payload'
   assert.match(statements[3], /INSERT INTO video_studio_identity_audit_events/);
   assert.equal(statements[4], 'COMMIT');
   assert.equal(h.released, 1);
-  assert.deepEqual(h.calls[1].values, ['b'.repeat(64)]);
   assert.deepEqual(h.calls[2].values, ['b'.repeat(64)]);
-  assert.equal(h.calls[3].values[6], 'e'.repeat(64));
+  assert.deepEqual(h.calls[3].values, ['b'.repeat(64)]);
+  assert.equal(h.calls[4].values[6], 'e'.repeat(64));
 });
 
 test('PostgreSQL audit append starts a zero-hash chain for a new account', async () => {
