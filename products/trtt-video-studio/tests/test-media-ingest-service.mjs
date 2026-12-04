@@ -288,3 +288,47 @@ test("asset records never expose provider upload ids or signed upload URLs", asy
   assert.equal("url" in upload, false);
   assert.equal("providerUploadId" in urls[0], false);
 });
+
+
+test("complete requires a clean security inspection before promoting the asset", async () => {
+  const inspected = [];
+  const f = fixture({ serviceOptions: {
+    securityPipeline: { async inspect(input) { inspected.push(input); return { accepted: true, status: "clean", malware: { verdict: "clean" } }; } }
+  } });
+  const upload = await f.begin();
+  const asset = await f.service.completeUpload({ principal: principal(), uploadId: upload.id, parts: parts() });
+  assert.equal(asset.status, "active");
+  assert.equal(inspected.length, 1);
+  assert.equal(inspected[0].objectKey, upload.objectKey);
+  assert.equal(inspected[0].checksum, hash);
+});
+
+test("complete fails closed when media inspection rejects a file", async () => {
+  const f = fixture({ serviceOptions: {
+    securityPipeline: { async inspect() { throw Object.assign(new Error("malware detected"), { code: "MALWARE_DETECTED" }); } }
+  } });
+  const upload = await f.begin();
+  await assert.rejects(f.service.completeUpload({ principal: principal(), uploadId: upload.id, parts: parts() }), /malware detected/);
+  assert.equal(f.uploads.get(upload.id).status, "failed");
+  assert.equal(f.reservations.get(upload.id).state, "released");
+  assert.ok(f.calls.some(x => x[0] === "deleteObject"));
+  assert.equal(f.assets.has(upload.id), false);
+});
+
+test("complete does not promote media requiring manual security review", async () => {
+  const f = fixture({ serviceOptions: {
+    securityPipeline: { async inspect() { return { accepted: false, status: "review_required" }; } }
+  } });
+  const upload = await f.begin();
+  await assert.rejects(f.service.completeUpload({ principal: principal(), uploadId: upload.id, parts: parts() }),
+    error => error.code === "MEDIA_SECURITY_REVIEW_REQUIRED");
+  assert.equal(f.assets.has(upload.id), false);
+  assert.equal(f.uploads.get(upload.id).status, "failed");
+});
+
+test("media ingest rejects malformed security pipeline dependencies", () => {
+  assert.throws(() => createMediaIngestService({
+    repository: {}, storage: {}, quota: {}, idFactory: () => "x",
+    securityPipeline: {}
+  }), /repository/);
+});
