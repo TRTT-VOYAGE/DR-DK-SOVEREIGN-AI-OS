@@ -137,6 +137,7 @@ function requireMethods(service, methods) {
 export function createIdentityHttpServer({
   identity,
   authenticate,
+  identityIssuer,
   allowedOrigins = [],
   maxBodyBytes = DEFAULT_BODY_LIMIT,
   logger = { info() {}, error() {} },
@@ -147,6 +148,9 @@ export function createIdentityHttpServer({
     'resetPassword', 'changePassword', 'deactivateAccount', 'logout'
   ]);
   if (typeof authenticate !== 'function') throw new TypeError('A cryptographic session authentication adapter is required.');
+  if (typeof identityIssuer !== 'string' || !identityIssuer.startsWith('https://') || identityIssuer.length > 512) {
+    throw new TypeError('A configured HTTPS identity issuer is required.');
+  }
   if (!Number.isSafeInteger(maxBodyBytes) || maxBodyBytes < 1024 || maxBodyBytes > 64 * 1024) {
     throw new RangeError('maxBodyBytes must be between 1 KiB and 64 KiB.');
   }
@@ -161,7 +165,7 @@ export function createIdentityHttpServer({
     try { result = await authenticate(token); }
     catch { throw new IdentityHttpError(401, 'UNAUTHENTICATED', 'Authentication is required.'); }
     if (!result || result.verified !== true || typeof result.subject !== 'string' || !result.subject ||
-        typeof result.issuer !== 'string' || !result.issuer.startsWith('https://')) {
+        result.issuer !== identityIssuer) {
       throw new IdentityHttpError(401, 'UNAUTHENTICATED', 'Authentication is required.');
     }
     return { token, accountId: result.subject, issuer: result.issuer };
