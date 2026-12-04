@@ -235,7 +235,7 @@ test('PostgreSQL claim uses SKIP LOCKED and bounded transactional lease', async 
   const statements = f.calls.filter(call => typeof call.sql === 'string').map(call => call.sql);
   assert.equal(statements[0], 'BEGIN');
   assert.match(statements[1], /FOR UPDATE SKIP LOCKED/);
-  assert.match(statements[1], /LIMIT \\$2/);
+  assert.match(statements[1], /LIMIT \$2/);
   assert.equal(statements[2], 'COMMIT');
   assert.ok(f.calls.some(call => call.release));
 });
