@@ -17,6 +17,45 @@
 
 > **Architecture clarification:** DR-DK is currently a GitHub-centred, human-governed AI workflow and governance system (control plane), built from repository documentation, GitHub Actions, HTML/JavaScript interfaces and Python/JavaScript tools. It is **not** a Windows/Linux-style general-purpose operating system, kernel, or standalone OS. The “SOVEREIGN AI OS” wording is the project brand and long-term vision; current capabilities must be described as workflow orchestration, policy, task routing and verification only where implemented and tested.
 
+## Role in the TRTT Voyage ecosystem
+
+DR-DK SOVEREIGN AI OS is the governed orchestration and policy layer for the TRTT Voyage project ecosystem. It is not a replacement for the independent repositories it coordinates, and it does not grant itself authority to merge, publish, deploy, change DNS, access private data, or modify another repository outside an explicitly approved scope.
+
+| Ecosystem component | Responsibility | Governance boundary |
+|---|---|---|
+| TRTT Voyage | Public brand, website and publishing ecosystem | Public content and production changes require their own review |
+| DR-DK SOVEREIGN AI OS | Central workflow contracts, repository registry, trigger definitions and verification guidance | Human-governed; scoped actions and evidence required |
+| Diamond King Command Center | Independent owner control desk, operating rules and project memory | Remains independent; this OS README does not absorb or replace it |
+| Learning Journey | Public learning and project-history documentation | Records progress; does not certify untested capabilities |
+| TRTT Free Tools | Public-facing utility collection | Each tool's availability and status must be verified separately |
+| Founder profile | Public professional identity and portfolio | Claims must remain accurate and evidence-backed |
+
+Private vaults and private idea repositories are intentionally not enumerated as public ecosystem destinations here.
+
+## Capability and execution status
+
+This repository contains architecture documents, governance contracts, registry data, workflow definitions, dashboards and product workspaces. Their presence in GitHub is not, by itself, proof that an external service is connected or that a workflow is running in production.
+
+Use explicit evidence labels when reporting work:
+
+- **PASS** — the named check ran and its result was verified.
+- **FAIL** — the named check ran and failed.
+- **NOT TESTED** — no test was run.
+- **NOT VERIFIED** — evidence is insufficient to confirm the claim.
+- **BLOCKED** — a required permission, dependency or owner decision is missing.
+
+A queued task, trigger selection, workflow dispatch or successful routing receipt must not be described as completed domain work unless the worker's actual output is independently verified. A README link is documentation, not a runtime health check.
+
+## Repository change and release policy
+
+- Inspect the target repository and exact files before making changes.
+- Keep changes limited to the approved task and use a feature branch plus a pull request.
+- Do not push directly to `main`.
+- Do not merge without explicit owner approval; approval does not override failing checks or repository protections.
+- Do not deploy, publish, alter DNS, rotate secrets, or change production configuration as part of a documentation task.
+- Preserve source ownership, license notices, repository provenance and private/public boundaries.
+- Record what was actually changed, tested, read back and left unverified.
+
 This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
 
 - [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
@@ -207,3 +246,31 @@ All 100 selector values match the Owner's canonical trigger list. Each has a tas
 - [Technical architecture](docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md)
 - [End-to-end implementation blueprint and release gates](docs/TRTT-VIDEO-STUDIO-IMPLEMENTATION-BLUEPRINT.md)
 - [Local subtitle prototype](products/trtt-video-studio/prototype/index.html) — local preview, editable caption cues and SRT export only; no AI/cloud/MP4 rendering claim.
+
+---
+
+## How to work with this repository
+
+Use this repository as a governance and orchestration source, not as evidence that every planned agent or integration is operational.
+
+1. **Discover:** identify the exact repository, task, owner and requested outcome.
+2. **Authorize:** confirm the task is within approved scope and required permissions exist.
+3. **Plan:** define allowed paths, expected outputs, validation steps and stop conditions.
+4. **Execute:** use a dedicated feature branch and keep changes within approved paths.
+5. **Verify:** read back changed files, run relevant checks and capture actual results.
+6. **Review:** open a PR; the owner reviews and explicitly approves any merge.
+
+## Trigger and workflow status model
+
+A trigger button, issue, queue record, workflow dispatch or task acknowledgement is only a request/transport event. It does not prove that an agent completed the requested work. Report each stage separately: **REQUESTED → QUEUED → RUNNING → OUTPUT PRODUCED → VERIFIED → OWNER REVIEW → MERGED**. If execution evidence is missing, use **NOT VERIFIED** or **BLOCKED**.
+
+## Operator checklist
+
+- Confirm the canonical repository name and visibility before acting.
+- Confirm the default branch and exact target paths.
+- Stop ambiguous, destructive, cross-repository or production actions until separately authorized.
+- Never expose secret values in issues, logs, PRs or README examples.
+- Preserve source licences, attribution and private/public boundaries.
+- Record commit, PR, checks, read-back and unresolved blockers.
+
+This README describes the documented governance model and components. It does not promise unattended execution, universal repository access, guaranteed memory or automatic approval. The human owner remains the authority for scope, access, merge, release and publication decisions.
