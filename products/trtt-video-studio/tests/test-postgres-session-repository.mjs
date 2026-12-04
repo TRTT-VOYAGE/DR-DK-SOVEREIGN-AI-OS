@@ -85,3 +85,18 @@ test('rotation rolls back and releases client when replacement insert fails', as
   assert.ok(calls.includes('ROLLBACK'));
   assert.equal(calls.at(-1), 'RELEASE');
 });
+
+
+test('subject-wide revocation is issuer-scoped and touches only active sessions', async () => {
+  const { pool, calls } = poolFixture();
+  const repo = createPostgresSessionRepository({ pool });
+  const count = await repo.revokeAllSessionsForSubject({
+    issuer: 'https://identity.example.test',
+    subject: 'account-1',
+    revokedAt: 1800000000
+  });
+  assert.equal(count, 1);
+  assert.match(calls[0].sql, /issuer = \$1 AND subject = \$2 AND revoked_at IS NULL/);
+  assert.match(calls[0].sql, /expires_at > to_timestamp\(\$3\)/);
+  assert.deepEqual(calls[0].params, ['https://identity.example.test', 'account-1', 1800000000]);
+});
