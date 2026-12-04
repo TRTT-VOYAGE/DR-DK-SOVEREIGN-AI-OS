@@ -3539,3 +3539,22 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification boundary:** fake-pool contract tests do not prove live PostgreSQL migration, RLS or concurrent multi-process behavior. Product Factory CI is pending until PR is opened and run.
 - **5,000-line request:** exact 5,000-line target has NOT been met or claimed; purposeful implementation takes precedence over padding.
 - **Marker:** `video-studio-t16-postgres-render-queue-20261203`
+
+
+## 2026-12-04 — Owner-designated nine-repository reference set
+
+- **Project:** DR-TRTT-OPS-001.
+- **Owner:** ABU TAHER / DIAMOND RAJA.
+- **Trigger:** Owner supplied nine exact GitHub repository URLs and explicitly requested that the list be added to GitHub memory/registry through a Pull Request.
+- **Decision:** Preserve the nine URLs as an owner-designated curated core reference set in `docs/REPOSITORY-REGISTRY.md`; append this record to the memory log. Do not treat the list as the complete inventory or as proof of personal authorship.
+- **Repositories recorded:** `TRTT-VOYAGE/TRTT-VOYAGE`; `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`; `TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-`; `TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS`; `TRTT-VOYAGE/ABU-TAHER`; `TRTT-VOYAGE/TRTT-VOYAGE-ASHES-FALL-KING`; `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`; `Trttvoyage/TRTT-VOYAGE-DOAMOND-KING--CHAT-GPT6`.
+- **Live metadata check:** All nine exact GitHub URLs resolved on 2026-12-04. All reported `fork=false`, `archived=false`, default branch `main`. Seven public; two private: `TRTT-VOYAGE/TRTT-VOYAGE-ASHES-FALL-KING` and `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`.
+- **Important boundaries:** The Command Center remains an independent control repository and must not be copied into ASHES-FALL-KING. ASHES-FALL-KING remains private. PRIVATE-VAULT remains private and untouched; no access or content operation was performed. `ABU-TAHER` is distinct from `abu-taher`. Preserve the exact `Trttvoyage` owner casing and `DOAMOND` spelling in repository #9.
+- **Scope:** Registry and append-only memory documentation only. No source repository content, settings, visibility, branches or files were changed. No copy, move, consolidation, merge or deployment was performed.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/owner-core-repository-registry-20261204`.
+- **Files:** `docs/REPOSITORY-REGISTRY.md` and this append-only memory log.
+- **PR / commit:** To be recorded after file read-back and PR creation.
+- **Verification boundary:** Metadata check PASS; file read-back and PR creation pending at time of this entry. Tests/build/deployment NOT RUN (documentation-only change).
+- **Marker:** `owner-designated-nine-repository-registry-20261204`.
+
