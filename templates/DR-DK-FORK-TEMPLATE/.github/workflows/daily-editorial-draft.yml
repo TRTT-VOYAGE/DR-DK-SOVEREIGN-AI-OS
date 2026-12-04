@@ -1,0 +1,35 @@
+name: DR-DK OS — Daily Editorial Draft
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dr-dk-daily-editorial
+  cancel-in-progress: false
+
+jobs:
+  create-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate six-stream editorial draft
+        run: python scripts/create_daily_draft.py
+      - name: Commit daily draft
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add editorial/drafts
+          if git diff --cached --quiet; then
+            echo "Draft already exists; nothing to commit."
+            exit 0
+          fi
+          git commit -m "content: create daily editorial draft"
+          git push
