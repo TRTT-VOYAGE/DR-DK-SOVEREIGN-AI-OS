@@ -178,7 +178,7 @@ test('memory rate-limit repository rejects malformed bucket digests and counters
   }), /SHA-256/);
   await assert.rejects(repository.consumeBucket({
     bucketHash: 'a'.repeat(64), limit: 0, windowSeconds: 60, cooldownSeconds: 60, now: 1
-  }), /safe integers/);
+  }), /permitted bounds/);
 });
 
 test('audit log requires a repository and independent pseudonymization key', () => {
