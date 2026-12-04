@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-roadmap-3178C6?logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-contracts-3178C6?logo=typescript&logoColor=white)
 
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
@@ -112,3 +112,6 @@ See [FORKING.md](FORKING.md) for the safe onboarding model.
 ## Language and implementation policy
 
 Use Python for governance and validation tools, JavaScript/TypeScript for web interfaces and workflow utilities, CSS for presentation, JSON/YAML for configuration, and Markdown for policy and architecture. Add languages only when they provide tested functionality; never add filler code to manipulate GitHub language statistics.
+
+
+The requested six-item daily editorial draft queue is documented in the [daily content pipeline](editorial/daily-six-content-pipeline.md). It requires source checks and editorial review before public publishing.
