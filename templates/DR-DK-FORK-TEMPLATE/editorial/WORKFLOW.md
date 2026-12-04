@@ -1,7 +1,15 @@
 # DR-DK OS Workflow
 
 ## Daily output
-Create one reviewable draft containing six streams: curated general news, travel news, GitHub news, travel diary, Diamond King AI/build journal, and one free tool.
+Create one reviewable daily Markdown draft containing six editorial streams plus one separate free-tool brief:
+
+1. Curated general news.
+2. Travel news.
+3. GitHub news.
+4. Travel diary.
+5. Diamond King AI/build journal.
+6. Diamond Raja owner diary.
+7. One daily free tool brief for a relevant page (separate from the six editorial streams).
 
 ## Source and evidence rules
 - GitHub build claims must link to real commits, pull requests, workflow runs or releases.
