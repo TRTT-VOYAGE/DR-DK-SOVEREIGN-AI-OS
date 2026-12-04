@@ -87,7 +87,7 @@ function fixture(options = {}) {
   const sessionService = {
     async create(input) {
       calls.push(['session.create', input]);
-      const token = 'session-token-' + (++nextSession);
+      const token = Buffer.alloc(32, ++nextSession).toString('base64url');
       const session = { id: 'session-' + nextSession, subject: input.subject };
       sessions.set(token, session);
       return { token, session };
@@ -206,7 +206,7 @@ test('login requires active verified account and creates an opaque session', asy
   const f = fixture();
   await registerAndVerify(f);
   const result = await f.service.login({ email: 'CREATOR@example.com', password: 'correct horse battery' });
-  assert.match(result.token, /^session-token-/);
+  assert.match(result.token, /^[A-Za-z0-9_-]{43}$/);
   assert.equal(result.account.status, 'active');
   assert.equal(result.session.subject, result.account.id);
 });
