@@ -462,3 +462,29 @@ The HTTP server is a separate injectable transport; it is not yet mounted into t
 The outbox requires a KMS-backed authenticated-encryption adapter with key rotation and context binding. It must not be configured with a home-grown cipher or plaintext fallback. The delivery adapter should honor the supplied idempotency key because a provider may accept a message even if the worker loses its database lease before marking delivery. The SQL migration, concurrency behavior, KMS integration, provider delivery, and end-to-end account flows have not been tested against live infrastructure.
 
 **Verification status:** GitHub Actions run #281 on PR head `a5710101ab096a753cdd94a0865c0cdb94c9366a` completed successfully. The Video Studio local prototype suite reported **383 passed, 0 failed**. This is repository CI evidence only. Live database migration/concurrency, KMS, mail provider, browser security, abuse/load, and production deployment remain **NOT TESTED**.
+
+
+## T14 — identity security hardening and atomic lifecycle increment
+
+This increment adds a composable server-side identity security layer alongside the earlier HTTP transport and encrypted email outbox:
+
+- `prototype/identity-rate-limit.mjs` implements multi-dimensional rate-limit policies with HMAC pseudonyms. Its action names match the current lifecycle service (`register`, `login`, `verify_email`, `password_reset_request`, `password_reset_complete`, `password_change`, `account_deactivate`). Raw email, account, IP, device and request-key values are not sent to the repository.
+- `prototype/postgres-identity-rate-limit-repository.mjs` performs atomic PostgreSQL fixed-window counter updates and bounded cleanup. It relies on a dedicated HMAC key and the migration's indexed bucket table.
+- `prototype/identity-audit-log.mjs` records allowlisted pseudonymous identity events. Per-account streams use a SHA-256 hash chain; metadata keys and values are allowlisted to avoid storing passwords, tokens, emails or provider response bodies.
+- `prototype/postgres-identity-audit-repository.mjs` serializes per-stream appends with transaction-scoped advisory locks. Migration 008 installs a database trigger that rejects ordinary UPDATE/DELETE attempts on audit rows. This is tamper-evidence, not a digital signature or protection against a privileged database administrator.
+- `prototype/identity-audit-verifier.mjs` verifies contiguous pages, previous-hash links, event hashes and export manifests. `prototype/identity-audit-integrity-monitor.mjs` scans pages read-only and emits bounded alerts without attempting to repair or rewrite the chain.
+- `prototype/identity-principal.mjs` resolves a principal from a valid opaque bearer session, pins the HTTPS issuer, reloads the account's current state and requires an active, verified account by default.
+- `prototype/identity-credential-policy.mjs` applies a length-first password policy and an injected local/privacy-preserving compromised-password checker. It fails closed on checker errors/timeouts when required; do not connect a checker that transmits raw passwords to an external service.
+- `prototype/identity-session-manager.mjs` and `prototype/postgres-identity-session-inventory.mjs` provide owner-scoped active-session inventory and per-session, other-session or all-session revocation.
+- `prototype/postgres-identity-atomic-lifecycle.mjs` performs email verification, password reset, password change and account deactivation together with relevant session revocation in one PostgreSQL transaction. Password change uses an expected-hash compare-and-swap to detect concurrent changes. The lifecycle service accepts this adapter through its optional `atomicLifecycle` dependency; without it, the older adapter-based path remains available.
+- `prototype/identity-security-bundle.mjs` composes the PostgreSQL adapters, rate limiter, audit log, principal resolver, credential policy, session manager and atomic lifecycle adapter. It requires separate 256-bit rate-limit and audit pseudonymization keys.
+
+Migration `008_video_studio_identity_security.sql` creates the rate-limit buckets and hash-chained audit event tables. Apply migrations 006–008 in order through the deployment's reviewed migration process. No migration was executed against a live database in this work.
+
+### Verification evidence
+
+GitHub Actions Product Factory CI run **#332** on PR #262 head `249d74a443f91fd207e84af3e59d174c36ac1214` completed **SUCCESS**. The Video Studio local prototype step reported **541 tests, 541 passed, 0 failed**. The complete workflow, governance checks, Product Factory tests and Issue Radar tests also completed successfully.
+
+### Production boundary
+
+The successful CI run verifies repository tests and static contracts only. It does not prove live PostgreSQL migration execution, concurrent transactions under load, advisory-lock behavior in a real deployment, secret/KMS provisioning, HMAC key rotation, Argon2id implementation review, real compromised-password corpus quality, email-provider delivery, browser cookie/CSRF behavior, MFA/OIDC, abuse/load resistance, backup restoration or production deployment. These remain **NOT TESTED**. No secrets, paid services, user data or media were provisioned or transmitted.
