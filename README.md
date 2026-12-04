@@ -17,6 +17,45 @@
 
 > **Architecture clarification:** DR-DK is currently a GitHub-centred, human-governed AI workflow and governance system (control plane), built from repository documentation, GitHub Actions, HTML/JavaScript interfaces and Python/JavaScript tools. It is **not** a Windows/Linux-style general-purpose operating system, kernel, or standalone OS. The “SOVEREIGN AI OS” wording is the project brand and long-term vision; current capabilities must be described as workflow orchestration, policy, task routing and verification only where implemented and tested.
 
+## Role in the TRTT Voyage ecosystem
+
+DR-DK SOVEREIGN AI OS is the governed orchestration and policy layer for the TRTT Voyage project ecosystem. It is not a replacement for the independent repositories it coordinates, and it does not grant itself authority to merge, publish, deploy, change DNS, access private data, or modify another repository outside an explicitly approved scope.
+
+| Ecosystem component | Responsibility | Governance boundary |
+|---|---|---|
+| TRTT Voyage | Public brand, website and publishing ecosystem | Public content and production changes require their own review |
+| DR-DK SOVEREIGN AI OS | Central workflow contracts, repository registry, trigger definitions and verification guidance | Human-governed; scoped actions and evidence required |
+| Diamond King Command Center | Independent owner control desk, operating rules and project memory | Remains independent; this OS README does not absorb or replace it |
+| Learning Journey | Public learning and project-history documentation | Records progress; does not certify untested capabilities |
+| TRTT Free Tools | Public-facing utility collection | Each tool's availability and status must be verified separately |
+| Founder profile | Public professional identity and portfolio | Claims must remain accurate and evidence-backed |
+
+Private vaults and private idea repositories are intentionally not enumerated as public ecosystem destinations here.
+
+## Capability and execution status
+
+This repository contains architecture documents, governance contracts, registry data, workflow definitions, dashboards and product workspaces. Their presence in GitHub is not, by itself, proof that an external service is connected or that a workflow is running in production.
+
+Use explicit evidence labels when reporting work:
+
+- **PASS** — the named check ran and its result was verified.
+- **FAIL** — the named check ran and failed.
+- **NOT TESTED** — no test was run.
+- **NOT VERIFIED** — evidence is insufficient to confirm the claim.
+- **BLOCKED** — a required permission, dependency or owner decision is missing.
+
+A queued task, trigger selection, workflow dispatch or successful routing receipt must not be described as completed domain work unless the worker's actual output is independently verified. A README link is documentation, not a runtime health check.
+
+## Repository change and release policy
+
+- Inspect the target repository and exact files before making changes.
+- Keep changes limited to the approved task and use a feature branch plus a pull request.
+- Do not push directly to `main`.
+- Do not merge without explicit owner approval; approval does not override failing checks or repository protections.
+- Do not deploy, publish, alter DNS, rotate secrets, or change production configuration as part of a documentation task.
+- Preserve source ownership, license notices, repository provenance and private/public boundaries.
+- Record what was actually changed, tested, read back and left unverified.
+
 This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
 
 - [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
