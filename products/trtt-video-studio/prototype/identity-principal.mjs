@@ -10,7 +10,7 @@ function requiredAdapter(value, method, label) {
 }
 
 function unauthorized() {
-  const error = new Error('A valid active identity session is required.');
+  const error = new Error('A valid active identity session for a verified identity principal is required.');
   error.name = 'IdentityAuthenticationError';
   error.code = 'UNAUTHENTICATED';
   error.status = 401;
