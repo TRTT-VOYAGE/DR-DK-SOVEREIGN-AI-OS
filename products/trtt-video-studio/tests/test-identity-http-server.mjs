@@ -62,8 +62,6 @@ test('factory requires lifecycle methods and cryptographic authentication', () =
 });
 
 test('factory rejects insecure public origins and unsafe body limits', () => {
-  const state = fixture();
-  state.server.close();
   assert.throws(() => createIdentityHttpServer({
     identity: {
       register() {}, login() {}, verifyEmail() {}, requestPasswordReset() {},
@@ -250,10 +248,7 @@ test('CORS only grants exact configured origins and rejects hostile preflights',
   });
 });
 
-test('identity errors preserve safe status while internal failures are sanitized', async () => {
-  await withServer({}, async (base, state) => {
-    state.server.close();
-  });
+test('identity rejects an authenticated session with a non-HTTPS issuer', async () => {
   await withServer({ authenticate: async () => ({ verified: true, issuer: 'http://bad.example', subject: SUBJECT }) }, async base => {
     const response = await fetch(base + '/v1/identity/logout', { method: 'POST', headers: authHeaders, body: '{}' });
     assert.equal(response.status, 401);
