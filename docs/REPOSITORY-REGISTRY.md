@@ -222,3 +222,29 @@
 - Upstream parent, licence, security, and project-purpose review: **NOT TESTED**.
 - Cross-repository automation and live integration tests: **NOT TESTED**.
 - Coverage limitation: GitHub search is a snapshot, not proof of exhaustive coverage across every owner affiliation, organization, branch, archive, or hidden repository.
+
+
+---
+
+## Owner-designated core repository references — 2026-12-04
+
+**Purpose:** Preserve the exact nine repositories explicitly supplied by the Owner as a curated core reference set. This section supplements the dated search inventory above; it does not replace that inventory or claim to be the complete repository list.
+
+| # | Exact repository | GitHub visibility | GitHub fork flag | Owner-designated role / handling |
+|---:|---|---|---|---|
+| 1 | [TRTT-VOYAGE/TRTT-VOYAGE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE) | Public | false | TRTT Voyage website, publishing and digital-tools repository |
+| 2 | [TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Public | false | Primary DR-DK governance and Sovereign AI OS repository |
+| 3 | [TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) | Public | false | Independent governing Command Center; do not copy into ASHES-FALL-KING or consolidate |
+| 4 | [TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) | Public | false | Owner-designated reference; exact repository spelling preserved |
+| 5 | [TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-FREE-TOOLS) | Public | false | TRTT free-tools project repository |
+| 6 | [TRTT-VOYAGE/ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER) | Public | false | Owner-designated repository; keep distinct from `TRTT-VOYAGE/abu-taher` |
+| 7 | [TRTT-VOYAGE/TRTT-VOYAGE-ASHES-FALL-KING](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ASHES-FALL-KING) | Private | false | Private snapshot destination; do not expose or change visibility |
+| 8 | [TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT) | Private | false | Private Vault; no access, content changes, copying or transfer without separate explicit authorization |
+| 9 | [Trttvoyage/TRTT-VOYAGE-DOAMOND-KING--CHAT-GPT6](https://github.com/Trttvoyage/TRTT-VOYAGE-DOAMOND-KING--CHAT-GPT6) | Public | false | Owner-designated reference; preserve the supplied owner casing and `DOAMOND` spelling exactly |
+
+**Verification:** On 2026-12-04, GitHub repository metadata was fetched for all nine exact URLs. All nine resolved; all reported `fork=false`, `archived=false`, and default branch `main`. Seven are public and two are private (ASHES-FALL-KING and PRIVATE-VAULT). This verifies repository metadata only; it does not prove that every repository was personally authored by the Owner or that all contents have been audited.
+
+**Preservation rules:** This is a reference/registry update only. No source repository content, visibility, settings, branches or files were changed. No repository was copied, moved, merged or consolidated. The Command Center remains independent. The private Vault remains untouched. Exact repository names and URLs must not be normalized or conflated with similarly named repositories.
+
+**Registry status:** L0 — owner-designated and metadata-verified. Purpose and technical integration maturity remain unclassified unless stated above and supported by separate evidence.
+
