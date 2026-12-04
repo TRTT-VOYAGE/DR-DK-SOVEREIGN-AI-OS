@@ -63,7 +63,13 @@ export function createIdentityCredentialPolicy({
     }
     const timer = timeoutSignal(config.timeoutMs);
     try {
-      const compromised = await compromisedPasswordChecker.isCompromised(password, { signal: timer.signal });
+      const timedOut = new Promise((_, reject) => {
+        timer.signal.addEventListener('abort', () => reject(new Error('Credential check timed out.')), { once: true });
+      });
+      const compromised = await Promise.race([
+        Promise.resolve().then(() => compromisedPasswordChecker.isCompromised(password, { signal: timer.signal })),
+        timedOut
+      ]);
       if (typeof compromised !== 'boolean') throw new Error('Compromised-password checker returned an invalid result.');
       return Object.freeze({
         accepted: !compromised,
