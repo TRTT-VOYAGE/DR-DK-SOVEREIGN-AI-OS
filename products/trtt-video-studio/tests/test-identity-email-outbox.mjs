@@ -232,10 +232,11 @@ test('PostgreSQL claim uses SKIP LOCKED and bounded transactional lease', async 
   const repository = createPostgresIdentityOutboxRepository({ pool: f.pool });
   const result = await repository.claimMessages({ now: 100, limit: 5, leaseUntil: 160 });
   assert.equal(result[0].accountId, 'account-1');
-  assert.equal(f.calls[0].sql, 'BEGIN');
-  assert.match(f.calls[1].sql, /FOR UPDATE SKIP LOCKED/);
-  assert.match(f.calls[1].sql, /LIMIT \$2/);
-  assert.equal(f.calls[2].sql, 'COMMIT');
+  const statements = f.calls.filter(call => typeof call.sql === 'string').map(call => call.sql);
+  assert.equal(statements[0], 'BEGIN');
+  assert.match(statements[1], /FOR UPDATE SKIP LOCKED/);
+  assert.match(statements[1], /LIMIT \\$2/);
+  assert.equal(statements[2], 'COMMIT');
   assert.ok(f.calls.some(call => call.release));
 });
 
