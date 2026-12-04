@@ -25,7 +25,7 @@ class TextExtractor(HTMLParser):
     def handle_data(self, data):
         self.parts.append(data)
     def text(self):
-        return re.sub(r"\\s+", " ", html.unescape(" ".join(self.parts))).strip()
+        return re.sub(r"\s+", " ", html.unescape(" ".join(self.parts))).strip()
 
 def clean_text(value):
     parser = TextExtractor()
