@@ -13,3 +13,7 @@ The portfolio is a target architecture. Verify mappings and operational status b
 9. DK-CHAT-AI — NOT VERIFIED.
 
 Record URL, default branch, visibility, permissions, deployment URL, and verification date for every mapping.
+
+### T-4 blog mapping clarification
+
+The TRTT Voyage blog/publishing capability is present in [TRTT-VOYAGE-ALL-LIVE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE). This does not verify a separate repository named `DR-DK-NEWS-BLOG`; keep the original NOT VERIFIED status above until the exact repository is found.
