@@ -3,89 +3,179 @@
   "products": [
     {
       "id": "sovereign-ai-os",
-      "name": {"en":"SOVEREIGN AI OS","bn":"SOVEREIGN AI OS"},
-      "description": {"en":"The governance layer: shared identity, permissions, automation contracts and audit.","bn":"গভর্ন্যান্স স্তর: পরিচয়, অনুমতি, অটোমেশন চুক্তি ও অডিট।"},
-      "category":"GOVERNANCE",
-      "icon":"👑",
-      "glow":"#8a651e",
-      "status":{"en":"Core · repository verified","bn":"মূল OS · repository যাচাইকৃত"},
-      "href":"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      "name": {
+        "en": "SOVEREIGN AI OS",
+        "bn": "SOVEREIGN AI OS"
+      },
+      "description": {
+        "en": "The governance layer: shared identity, permissions, automation contracts and audit.",
+        "bn": "গভর্ন্যান্স স্তর: পরিচয়, অনুমতি, অটোমেশন চুক্তি ও অডিট।"
+      },
+      "category": "GOVERNANCE",
+      "icon": "👑",
+      "glow": "#8a651e",
+      "status": {
+        "en": "Core · repository verified",
+        "bn": "মূল OS · repository যাচাইকৃত"
+      },
+      "href": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "image": "../../assets/hub-cards/sovereign-ai-os.svg"
     },
     {
-      "id":"command-center",
-      "name":{"en":"COMMAND CENTER","bn":"কমান্ড সেন্টার"},
-      "description":{"en":"The control room for product health, triggers and operational visibility.","bn":"প্রোডাক্টের health, trigger ও অপারেশন দেখার কন্ট্রোল রুম।"},
-      "category":"OPERATIONS",
-      "icon":"🎛️",
-      "glow":"#6c4a20",
-      "status":{"en":"Repository verified","bn":"Repository যাচাইকৃত"},
-      "href":"https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-"
+      "id": "command-center",
+      "name": {
+        "en": "COMMAND CENTER",
+        "bn": "কমান্ড সেন্টার"
+      },
+      "description": {
+        "en": "The control room for product health, triggers and operational visibility.",
+        "bn": "প্রোডাক্টের health, trigger ও অপারেশন দেখার কন্ট্রোল রুম।"
+      },
+      "category": "OPERATIONS",
+      "icon": "🎛️",
+      "glow": "#6c4a20",
+      "status": {
+        "en": "Repository verified",
+        "bn": "Repository যাচাইকৃত"
+      },
+      "href": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "image": "../../assets/hub-cards/command-center.svg"
     },
     {
-      "id":"learning-journey",
-      "name":{"en":"LEARNING JOURNEY","bn":"লার্নিং জার্নি"},
-      "description":{"en":"Learning paths, tutorials and documented progress from the build journey.","bn":"শেখার পথ, টিউটোরিয়াল ও কাজের নথিভুক্ত অগ্রগতি।"},
-      "category":"LEARNING",
-      "icon":"📚",
-      "glow":"#7b4c37",
-      "status":{"en":"Repository verified","bn":"Repository যাচাইকৃত"},
-      "href":"https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-"
+      "id": "learning-journey",
+      "name": {
+        "en": "LEARNING JOURNEY",
+        "bn": "লার্নিং জার্নি"
+      },
+      "description": {
+        "en": "Learning paths, tutorials and documented progress from the build journey.",
+        "bn": "শেখার পথ, টিউটোরিয়াল ও কাজের নথিভুক্ত অগ্রগতি।"
+      },
+      "category": "LEARNING",
+      "icon": "📚",
+      "glow": "#7b4c37",
+      "status": {
+        "en": "Repository verified",
+        "bn": "Repository যাচাইকৃত"
+      },
+      "href": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "image": "../../assets/hub-cards/learning-journey.svg"
     },
     {
-      "id":"ideas-godown",
-      "name":{"en":"IDEAS GODOWN","bn":"আইডিয়া গোডাউন"},
-      "description":{"en":"Private idea and fork-provenance warehouse. Access is controlled by repository permissions.","bn":"প্রাইভেট আইডিয়া ও fork provenance-এর গোডাউন। Repository permission অনুযায়ী প্রবেশাধিকার।"},
-      "category":"PRIVATE WORKSPACE",
-      "icon":"🏛️",
-      "glow":"#66501c",
-      "status":{"en":"Private · access-controlled","bn":"প্রাইভেট · অনুমতি-নিয়ন্ত্রিত"}
+      "id": "ideas-godown",
+      "name": {
+        "en": "IDEAS GODOWN",
+        "bn": "আইডিয়া গোডাউন"
+      },
+      "description": {
+        "en": "Private idea and fork-provenance warehouse. Access is controlled by repository permissions.",
+        "bn": "প্রাইভেট আইডিয়া ও fork provenance-এর গোডাউন। Repository permission অনুযায়ী প্রবেশাধিকার।"
+      },
+      "category": "PRIVATE WORKSPACE",
+      "icon": "🏛️",
+      "glow": "#66501c",
+      "status": {
+        "en": "Private · access-controlled",
+        "bn": "প্রাইভেট · অনুমতি-নিয়ন্ত্রিত"
+      },
+      "image": "../../assets/hub-cards/ideas-godown.svg"
     },
     {
-      "id":"private-vault",
-      "name":{"en":"PRIVATE VAULT","bn":"প্রাইভেট ভল্ট"},
-      "description":{"en":"Reserved for encrypted private storage. No credentials or vault contents are exposed by this hub.","bn":"এনক্রিপ্টেড ব্যক্তিগত স্টোরেজের জন্য। এই হাব কোনো password বা vault content প্রকাশ করে না।"},
-      "category":"SECURITY",
-      "icon":"🔐",
-      "glow":"#765a29",
-      "status":{"en":"Private · secure integration pending","bn":"প্রাইভেট · নিরাপদ integration বাকি"}
+      "id": "private-vault",
+      "name": {
+        "en": "PRIVATE VAULT",
+        "bn": "প্রাইভেট ভল্ট"
+      },
+      "description": {
+        "en": "Reserved for encrypted private storage. No credentials or vault contents are exposed by this hub.",
+        "bn": "এনক্রিপ্টেড ব্যক্তিগত স্টোরেজের জন্য। এই হাব কোনো password বা vault content প্রকাশ করে না।"
+      },
+      "category": "SECURITY",
+      "icon": "🔐",
+      "glow": "#765a29",
+      "status": {
+        "en": "Private · secure integration pending",
+        "bn": "প্রাইভেট · নিরাপদ integration বাকি"
+      },
+      "image": "../../assets/hub-cards/private-vault.svg"
     },
     {
-      "id":"video-studio",
-      "name":{"en":"VIDEO STUDIO","bn":"ভিডিও স্টুডিও"},
-      "description":{"en":"Creator workspace for video production. A verified public app URL is still needed.","bn":"ভিডিও তৈরির creator workspace। যাচাইকৃত public app URL এখনো যুক্ত হয়নি।"},
-      "category":"CREATOR",
-      "icon":"🎬",
-      "glow":"#7a354d",
-      "status":{"en":"Route pending verification","bn":"Route যাচাই বাকি"}
+      "id": "video-studio",
+      "name": {
+        "en": "VIDEO STUDIO",
+        "bn": "ভিডিও স্টুডিও"
+      },
+      "description": {
+        "en": "Creator workspace for video production. A verified public app URL is still needed.",
+        "bn": "ভিডিও তৈরির creator workspace। যাচাইকৃত public app URL এখনো যুক্ত হয়নি।"
+      },
+      "category": "CREATOR",
+      "icon": "🎬",
+      "glow": "#7a354d",
+      "status": {
+        "en": "Route pending verification",
+        "bn": "Route যাচাই বাকি"
+      },
+      "image": "../../assets/hub-cards/video-studio.svg"
     },
     {
-      "id":"news-blog",
-      "name":{"en":"NEWS BLOG","bn":"নিউজ ব্লগ"},
-      "description":{"en":"News, travel stories and editorial publishing sourced from verified project data.","bn":"যাচাইকৃত project data থেকে সংবাদ, ভ্রমণগল্প ও সম্পাদকীয় প্রকাশ।"},
-      "category":"PUBLISHING",
-      "icon":"📰",
-      "glow":"#7b4d25",
-      "status":{"en":"Repository verified · live site not verified","bn":"Repository যাচাইকৃত · live site যাচাই হয়নি"},
-      "href":"https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE"
+      "id": "news-blog",
+      "name": {
+        "en": "NEWS BLOG",
+        "bn": "নিউজ ব্লগ"
+      },
+      "description": {
+        "en": "News, travel stories and editorial publishing sourced from verified project data.",
+        "bn": "যাচাইকৃত project data থেকে সংবাদ, ভ্রমণগল্প ও সম্পাদকীয় প্রকাশ।"
+      },
+      "category": "PUBLISHING",
+      "icon": "📰",
+      "glow": "#7b4d25",
+      "status": {
+        "en": "Repository verified · live site not verified",
+        "bn": "Repository যাচাইকৃত · live site যাচাই হয়নি"
+      },
+      "href": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+      "image": "../../assets/hub-cards/news-blog.svg"
     },
     {
-      "id":"dk-shop",
-      "name":{"en":"DK SHOP","bn":"ডিকে শপ"},
-      "description":{"en":"The future marketplace for useful products and digital services.","bn":"দরকারি পণ্য ও ডিজিটাল সেবার ভবিষ্যৎ marketplace।"},
-      "category":"COMMERCE",
-      "icon":"🛍️",
-      "glow":"#76521f",
-      "status":{"en":"Product route pending","bn":"Product route বাকি"}
+      "id": "dk-shop",
+      "name": {
+        "en": "DK SHOP",
+        "bn": "ডিকে শপ"
+      },
+      "description": {
+        "en": "The future marketplace for useful products and digital services.",
+        "bn": "দরকারি পণ্য ও ডিজিটাল সেবার ভবিষ্যৎ marketplace।"
+      },
+      "category": "COMMERCE",
+      "icon": "🛍️",
+      "glow": "#76521f",
+      "status": {
+        "en": "Product route pending",
+        "bn": "Product route বাকি"
+      },
+      "image": "../../assets/hub-cards/dk-shop.svg"
     },
     {
-      "id":"voyage",
-      "name":{"en":"TRTT VOYAGE","bn":"TRTT VOYAGE"},
-      "description":{"en":"Travel discovery, practical guides and the TRTT Voyage home.","bn":"ভ্রমণ আবিষ্কার, ব্যবহারিক গাইড ও TRTT Voyage-এর মূল ঠিকানা।"},
-      "category":"TRAVEL",
-      "icon":"✈️",
-      "glow":"#285f69",
-      "status":{"en":"Owner-supplied domain · deployment not checked","bn":"মালিকের দেওয়া domain · deployment যাচাই হয়নি"},
-      "href":"https://trttvoyage.com"
+      "id": "voyage",
+      "name": {
+        "en": "TRTT VOYAGE",
+        "bn": "TRTT VOYAGE"
+      },
+      "description": {
+        "en": "Travel discovery, practical guides and the TRTT Voyage home.",
+        "bn": "ভ্রমণ আবিষ্কার, ব্যবহারিক গাইড ও TRTT Voyage-এর মূল ঠিকানা।"
+      },
+      "category": "TRAVEL",
+      "icon": "✈️",
+      "glow": "#285f69",
+      "status": {
+        "en": "Owner-supplied domain · deployment not checked",
+        "bn": "মালিকের দেওয়া domain · deployment যাচাই হয়নি"
+      },
+      "href": "https://trttvoyage.com",
+      "image": "../../assets/hub-cards/voyage.svg"
     }
   ]
 }
