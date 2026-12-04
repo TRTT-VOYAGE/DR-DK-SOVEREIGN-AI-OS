@@ -31,6 +31,12 @@ class NavigationCatalogTests(unittest.TestCase):
         linked = {p["id"] for p in self.products if p.get("href")}
         self.assertEqual(linked, {"sovereign-ai-os", "command-center", "learning-journey", "news-blog", "voyage"})
 
+    def test_each_destination_has_original_svg_art(self):
+        for product in self.products:
+            self.assertTrue(product["image"].endswith(".svg"))
+            image_path = ROOT.parent.parent / product["image"].replace("../../", "")
+            self.assertTrue(image_path.is_file(), product["id"])
+
     def test_no_fake_one_click_claim(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
         self.assertIn("roadmap", readme)
