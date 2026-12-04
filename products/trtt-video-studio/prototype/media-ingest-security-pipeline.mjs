@@ -112,6 +112,11 @@ const MIME_FORMATS = Object.freeze({
   "image/webp": new Set(["webp"])
 });
 
+function probeInteger(value, label, min, max) {
+  try { return safeInteger(value, label, min, max); }
+  catch (error) { throw new MediaSecurityError(label + " exceeds media-probe policy.", "MEDIA_PROBE_LIMIT_REJECTED", { cause: error }); }
+}
+
 function normalizeProbe(probe, declaredMime) {
   if (!probe || typeof probe !== "object" || Array.isArray(probe)) {
     throw new MediaSecurityError("Media probe returned an invalid result.", "INVALID_MEDIA_PROBE");
@@ -121,14 +126,14 @@ function normalizeProbe(probe, declaredMime) {
   if (duration !== null && (!Number.isFinite(duration) || duration <= 0 || duration > MAX_DURATION_SECONDS)) {
     throw new MediaSecurityError("Media duration exceeds policy.", "MEDIA_DURATION_REJECTED");
   }
-  const width = probe.width == null ? null : safeInteger(probe.width, "Media width", 1, MAX_DIMENSION);
-  const height = probe.height == null ? null : safeInteger(probe.height, "Media height", 1, MAX_DIMENSION);
+  const width = probe.width == null ? null : probeInteger(probe.width, "Media width", 1, MAX_DIMENSION);
+  const height = probe.height == null ? null : probeInteger(probe.height, "Media height", 1, MAX_DIMENSION);
   const frameRate = probe.frameRate == null ? null : Number(probe.frameRate);
   if (frameRate !== null && (!Number.isFinite(frameRate) || frameRate <= 0 || frameRate > 240)) {
     throw new MediaSecurityError("Media frame rate exceeds policy.", "MEDIA_FRAME_RATE_REJECTED");
   }
-  const channels = probe.audioChannels == null ? null : safeInteger(probe.audioChannels, "Audio channel count", 1, MAX_AUDIO_CHANNELS);
-  const sampleRate = probe.audioSampleRate == null ? null : safeInteger(probe.audioSampleRate, "Audio sample rate", 8000, 384000);
+  const channels = probe.audioChannels == null ? null : probeInteger(probe.audioChannels, "Audio channel count", 1, MAX_AUDIO_CHANNELS);
+  const sampleRate = probe.audioSampleRate == null ? null : probeInteger(probe.audioSampleRate, "Audio sample rate", 8000, 384000);
   const videoCodec = probe.videoCodec == null ? null : boundedString(probe.videoCodec, "Video codec", 64);
   const audioCodec = probe.audioCodec == null ? null : boundedString(probe.audioCodec, "Audio codec", 64);
   if (videoCodec && !SAFE_CODEC.test(videoCodec)) throw new MediaSecurityError("Video codec identifier is invalid.", "INVALID_MEDIA_PROBE");
