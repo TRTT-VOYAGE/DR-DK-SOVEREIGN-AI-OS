@@ -18,10 +18,10 @@ function harness(responses = [], { throwAt = -1 } = {}) {
   const client = {
     async query(sql, values = []) {
       calls.push({ sql: String(sql), values });
-      const current = index++;
-      if (current === throwAt) throw new Error('simulated SQL failure');
       const trimmed = String(sql).trim();
       if (['BEGIN', 'COMMIT', 'ROLLBACK'].includes(trimmed)) return { rows: [], rowCount: 0 };
+      const current = index++;
+      if (current === throwAt) throw new Error('simulated SQL failure');
       return responses[current] ?? { rows: [], rowCount: 0 };
     },
     release() { released += 1; }
