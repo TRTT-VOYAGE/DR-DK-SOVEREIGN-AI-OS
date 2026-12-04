@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "trigger": "T-12",
+  "trigger_count": 211,
+  "owner": "Abu Taher",
+  "ai_collaborator": "Diamond King ChatGPT-6",
+  "status": "proposed_and_documented_not_applied_to_github_about_settings",
+  "metadata_write_capability": "The connected GitHub integration exposes repository metadata reads but no update action for About descriptions or Topics.",
+  "fork_automation_claim": {
+    "statement": "One governed repository can coordinate up to 1,000 registered repositories.",
+    "status": "ROADMAP_TARGET_NOT_VERIFIED_AS_LIVE",
+    "requirements": [
+      "explicit repository registration",
+      "owner authorization",
+      "least-privilege GitHub App permissions",
+      "read-only discovery and dry-run",
+      "reviewed execution plan",
+      "repository-specific tests",
+      "audit records",
+      "rate limits and rollback controls"
+    ],
+    "warning": "Forking alone grants no cross-repository access and does not activate automation."
+  },
+  "repositories": [
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "description": "Human-governed AI workflow and GitOps control plane for TRTT Voyage: policy, repository orchestration, approvals, provenance and verification.",
+      "topics": [
+        "dr-dk",
+        "sovereign-ai",
+        "trtt-voyage",
+        "github-actions",
+        "gitops",
+        "ai-governance",
+        "workflow-automation",
+        "multi-repo",
+        "python",
+        "javascript",
+        "security"
+      ],
+      "license": "MIT for original first-party contributions only; third-party licenses preserved"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "description": "Owner-facing command center for TRTT Voyage and Diamond King: project memory, governed workflows, documentation and reusable repository operations.",
+      "topics": [
+        "trtt-voyage",
+        "diamond-king",
+        "dr-dk",
+        "command-center",
+        "ai-workflows",
+        "github-automation",
+        "project-memory",
+        "gitops",
+        "documentation",
+        "governance"
+      ],
+      "license": "MIT for original first-party contributions only; third-party licenses preserved"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "description": "Public human–AI learning journal documenting lessons, product discovery, project history and evidence-based progress for TRTT Voyage.",
+      "topics": [
+        "trtt-voyage",
+        "diamond-king",
+        "learning-journey",
+        "human-ai-collaboration",
+        "project-journal",
+        "documentation",
+        "open-learning",
+        "saas-discovery",
+        "ai-workflows"
+      ],
+      "license": "MIT for original first-party contributions only; third-party licenses preserved"
+    },
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "description": "29 standalone browser-based tools for travel, business, development, design and productivity, maintained by TRTT Voyage.",
+      "topics": [
+        "trtt-voyage",
+        "diamond-king",
+        "free-tools",
+        "web-tools",
+        "html",
+        "javascript",
+        "browser-tools",
+        "productivity",
+        "travel-tools",
+        "developer-tools"
+      ],
+      "license": "MIT for original first-party contributions only; third-party licenses preserved",
+      "alias_note": "Previously referred to as TRTT-VOYAGE-FREE-TOOLS; verified repository name is DR-DK-SAAS-NEW."
+    },
+    {
+      "repository": "TRTT-VOYAGE/ABU-TAHER",
+      "description": "Abu Taher's founder portfolio and TRTT Voyage project hub, connecting DR-DK SOVEREIGN AI OS, Command Center, learning resources and selected digital tools.",
+      "topics": [
+        "abu-taher",
+        "trtt-voyage",
+        "diamond-king",
+        "portfolio",
+        "founder",
+        "seo",
+        "ai-workflows",
+        "gitops",
+        "digital-products",
+        "documentation"
+      ],
+      "license": "MIT for original documentation and first-party material only; third-party assets remain under upstream licenses"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+      "description": "TRTT Voyage website and publishing source with browser tools, Python automation, JavaScript interfaces and governed content workflows.",
+      "topics": [
+        "trtt-voyage",
+        "diamond-king",
+        "travel",
+        "blogger",
+        "javascript",
+        "python",
+        "web-tools",
+        "content-automation",
+        "pwa",
+        "gitops"
+      ],
+      "license": "Existing MIT License retained; third-party components remain subject to upstream terms"
+    }
+  ],
+  "exclusions": [
+    {
+      "repository": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+      "reason": "Private repository; not modified under prior privacy boundaries."
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+      "reason": "Vault/private-data sensitivity and prior do-not-touch boundary; current API metadata unexpectedly reports public visibility, which should be reviewed by the owner. Not modified."
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DOAMOND-KING--CHAT-GPT6",
+      "reason": "Exact repository identity returned HTTP 404; not guessed or modified."
+    }
+  ]
+}
