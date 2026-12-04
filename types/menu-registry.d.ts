@@ -32,6 +32,6 @@ export interface DailyEditorialQueue {
   freeToolUpdate: "draft";
   publicProjectDiary: "draft";
   verifiedGitHubNews: "draft";
-  productNews: "draft";
+  diamondKingAiNews: "draft";
   privateDiary: "owner-only";
 }
