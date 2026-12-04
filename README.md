@@ -71,6 +71,7 @@ A queued task, trigger selection, workflow dispatch or successful routing receip
 
 This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
 
+- [T-4 Godown → OS-AI Idea Promotion Pipeline](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md)
 - [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
 - [Autonomous Product Factory Architecture](docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md)
 - [Six-Trigger Delivery Roadmap](docs/DR-DK-SIX-TRIGGER-ROADMAP.md)
