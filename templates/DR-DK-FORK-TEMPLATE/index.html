@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="DR-DK Diamond King OS — a forkable, search-first SaaS ecosystem starter.">
+  <title>DR-DK DIAMOND KING OS</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Diamond King home">💎 DR-DK</a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+    <nav id="primaryNav" aria-label="Main navigation">
+      <a href="#home" data-i18n="home">Home</a><a href="#editorial" data-i18n="blog">Blog</a>
+      <a href="#editorial" data-i18n="news">News</a><a href="#products" data-i18n="video">Video</a>
+      <a href="#products" data-i18n="godown">Godown</a><a href="#products" data-i18n="vault">Vault</a>
+      <a href="#products" data-i18n="chat">AI Chat</a>
+    </nav>
+    <div class="top-actions">
+      <button id="languageToggle" class="quiet" type="button" aria-label="Switch language">বাংলা</button>
+      <a class="login-link" href="#login">Login</a>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <p class="eyebrow">SOVEREIGN • SEARCH-FIRST • OPEN WORKFLOW</p>
+      <h1>DR-DK <span>DIAMOND KING OS</span></h1>
+      <p class="lead" data-i18n="tagline">What are you looking for? One fork is a starting point for the nine-SaaS roadmap.</p>
+      <form id="searchForm" role="search">
+        <label class="sr-only" for="catalogSearch">Search products</label>
+        <input id="catalogSearch" type="search" placeholder="কি খুঁজতেছো? Search tools, SaaS and resources..." autocomplete="off">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+      <p class="truth-note">Roadmap target: one fork → nine connected SaaS. External services require separate setup and authorization.</p>
+    </section>
+    <section id="products" class="products">
+      <div class="section-heading"><div><p class="eyebrow">THE ECOSYSTEM</p><h2 data-i18n="products">Nine product areas</h2></div><span id="resultCount" aria-live="polite"></span></div>
+      <div id="productGrid" class="product-grid"></div>
+      <p id="emptyState" class="empty" hidden>No matching product. Try another search.</p>
+    </section>
+    <section id="editorial" class="editorial">
+      <p class="eyebrow">DR-DK OS WORKFLOW</p><h2>Six daily editorial streams</h2>
+      <p>Curated News · Travel News · GitHub News · Travel Diary · Diamond King Build Journal · One Free Tool</p>
+      <p class="truth-note">GitHub stores drafts and evidence. Fact-check and owner approval are required before public Blogger publishing.</p>
+    </section>
+  </main>
+  <footer><span>💎 DR-DK SOVEREIGN AI OS</span><span>Owner / Publisher: Abu Taher · AI collaborator: Diamond King</span></footer>
+</body>
+</html>
