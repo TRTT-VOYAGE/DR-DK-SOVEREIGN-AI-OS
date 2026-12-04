@@ -13,7 +13,7 @@
 | 2 | Free-tool page or update | Actual tool source, working behavior, limitations and test evidence | Public draft |
 | 3 | Project diary | Verified work log, decisions and outcomes | Public draft |
 | 4 | GitHub/project news | Commits, merged PRs, releases and successful workflow runs | Public draft |
-| 5 | TRTT Voyage / product news | Verified product status, changes and source evidence | Public draft |
+| 5 | Diamond King AI collaborator update | Verified product status, changes and source evidence | Public draft |
 | 6 | Personal diary | Owner-supplied text only; never inferred from private data | Private, owner-only |
 
 ## Workflow
