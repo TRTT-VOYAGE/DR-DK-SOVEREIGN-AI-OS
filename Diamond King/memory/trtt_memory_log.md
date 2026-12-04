@@ -3587,3 +3587,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **No false live claims:** No product was marked LIVE VERIFIED. No Blogger publishing, theme replacement, Vercel/Cloudflare production deployment, DNS change or external release was performed. The SaaS repository's 29 standalone tool pages remain catalogue/source pages until each is tested and its production URL is verified.
 - **Next steps:** Continue repository intake in bounded batches; verify parent/source and license text; deduplicate against the existing 938-path Godown tree; run focused security/dependency/privacy reviews; create OS-AI candidate decisions; audit the 29-page tools catalogue and news workflows; validate the theme on a separate Blogger staging blog before any production import.
 - **Marker:** `t3-ideas-godown-osai-showroom-theme-progress-20261204`.
+
+
+## 2026-12-04 — T-1 final prompt — Tiger 250
+- Owner direction: unify nine SaaS workspaces under DR-DK SOVEREIGN AI OS with a compact black/gold menu, prominent search, nine cards, Bangla/English and mobile layout.
+- Build the six-item daily editorial draft pipeline: travel news, free-tool update, public project diary, verified GitHub news, TRTT/product news and private owner-only diary.
+- README badges and genuine language files are preferred; no filler code or false GitHub language claims.
+- The 1,000-repository coordination statement is a roadmap target; a fork alone grants no cross-repository access.
+- Source work is in PR #283. Available CI checks passed on the code commit; branch protection/required-review configuration remains blocked by a 403 read permission.
+- The new menu uses Diamond King branding. Historical internal filenames and compatibility identifiers remain until loader/iframe dependencies are safely migrated.
