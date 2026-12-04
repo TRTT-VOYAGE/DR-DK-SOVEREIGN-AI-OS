@@ -104,3 +104,18 @@ The queue reconciliation records these historical PRs as open/unmerged at that s
 - **Change summary:** 7 files, 142 additions, 74 deletions. The deletions are limited to replaced menu/theme configuration and styles, not existing Wiki pages, blog posts or category records.
 - **Main status:** source proposal remains on feature branch; main site/theme is unchanged by PR #179. It remains open rather than being merged into a path that could trigger an external production integration. Owner can inspect the exact diff before deciding.
 - **Marker:** t4-blog-source-menu-repair-pr179-20261204
+
+## T-4 cross-repository README/Wiki link delivery — 2026-12-04
+
+- **DK-IDEAS-GODOWN PR #29:** MERGED, commit 299e9c2bfead09d2e72c83d0d6b71628f1be0bae; 6 files, +61/-0. Added version-controlled Wiki pages for governance, provenance/licensing, promotion to OS-AI and snapshot/restore; README now links to OS-AI.
+- **Private Vault PR #10:** MERGED, commit 9acefa6f770973bc8744cd8fc6613323c62fa178; 6 files, +62/-0. Added Wiki pages for access/privacy, memory continuity, recovery and OS-AI relationship; README now links to OS-AI. GitHub metadata reports this repository PUBLIC despite the Private Vault name. Visibility was not changed; owner review is required before any copy/transfer.
+- **Command Center PR #329:** MERGED, commit 26a8f86b48b7984e9af6ca8677f3b4d880ae2a12; 2 files, +10/-0; README and Wiki Home link to OS-AI; repository validation and analysis PASS.
+- **Learning Journey PR #30:** MERGED, commit a85fbcad458fe05d19668f22853d687d756f7395; 1 file, +5/-0; README links to OS-AI; resource validation PASS.
+- **TRTT Voyage blog source PR #181:** MERGED, commit 546289004f0f3913a3d668e4ff0e5f030bbdf543; 1 file, +5/-0; README links to OS-AI; validation/build/regression/Wiki validation/CodeQL PASS; deployment skipped.
+- **ABU-TAHER profile PR #23:** MERGED, commit 1763d7780b38cc40bae38bc56b5e8f191226088d; 1 file, +5/-0; Wiki Home links to OS-AI; no CI checks configured.
+- Combined six-PR diff: 148 additions, 0 deletions. Main-branch read-back must be checked before declaring all link changes VERIFIED.
+- **Nine-product map:** five roles have confirmed repository mappings (OS-AI, Command Center, Learning Journey, Godown, Vault); Video Studio, separate DR-DK-NEWS-BLOG, DK-SHOP and DK-CHAT-AI remain NOT VERIFIED. ALL-LIVE is the verified blog source; ABU-TAHER is a support/profile repository.
+- **Copy/transfer:** NOT STARTED. No repository was cloned, mirrored, copied or bulk-uploaded to OS-AI. Private content remains protected; source license/provenance review is required.
+- **Blog theme PR #179:** OPEN, not merged; 7 files, +142/-74; source-validation, build, validation, regression and CodeQL PASS; deploy skipped. The deletions are limited to menu/theme configuration replacements, not Wiki pages, blog posts or category records. Hold for the user's specified blueprint/copy/OS-AI sequence; no live Blogger installation or deployment.
+- **Trigger memory:** T-1 through T-15 summaries are recovered in this Wiki. Exact T-16 through T-20 prompt text remains NOT FOUND in the accessible records; historical LIVE TRIGGER 14/220 through 21/220 is a separate numbering system and must not be substituted for T-16…T-20.
+- **Total Tiger:** remains 291. The proposed +20 is not earned until all nine product repositories are mapped, documented without deleting prior Wiki content, and verified.
