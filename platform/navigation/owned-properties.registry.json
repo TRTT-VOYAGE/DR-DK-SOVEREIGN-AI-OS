@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-04",
+  "owner": "Abu Taher / DIAMOND RAJA",
+  "governance": "DR-DK SOVEREIGN AI OS",
+  "purpose": "Single source of truth for verified first-party TRTT Voyage destinations and reciprocal navigation.",
+  "navigation_policy": {
+    "central_hub": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+    "every_first_party_live_page_links_to_hub": true,
+    "every_first_party_live_page_links_to_relevant_sibling_pages": true,
+    "hub_links_to_all_verified_first_party_live_pages": true,
+    "only_publish_verified_public_urls": true,
+    "exclude_private_repositories_and_secrets": true,
+    "exclude_third_party_forks_unless_explicitly_rebranded_and_license_compliant": true,
+    "external_social_links_must_be_owner_confirmed": true,
+    "mobile_accessible_navigation_required": true,
+    "reciprocal_links_must_be_checked_after_deployment": true
+  },
+  "verified_destinations": [
+    {
+      "id": "trtt-voyage-website",
+      "label": "TRTT Voyage",
+      "kind": "website",
+      "url": "https://trttvoyage.com",
+      "verification": "owner-supplied canonical website",
+      "status": "known_url_live_status_not_checked"
+    },
+    {
+      "id": "trtt-voyage-github",
+      "label": "TRTT Voyage on GitHub",
+      "kind": "github-organization",
+      "url": "https://github.com/TRTT-VOYAGE",
+      "verification": "GitHub organization listing",
+      "status": "verified_public_profile"
+    },
+    {
+      "id": "dr-dk-sovereign-ai-os",
+      "label": "DR-DK SOVEREIGN AI OS",
+      "kind": "github-repository",
+      "url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "verification": "GitHub repository listing",
+      "status": "verified_public_repository"
+    },
+    {
+      "id": "diamond-king-command-center",
+      "label": "Diamond King Command Center",
+      "kind": "github-repository",
+      "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "verification": "GitHub repository listing",
+      "status": "verified_public_repository"
+    },
+    {
+      "id": "learning-journey",
+      "label": "TRTT Voyage Learning Journey",
+      "kind": "github-repository",
+      "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "verification": "GitHub repository listing",
+      "status": "verified_public_repository"
+    },
+    {
+      "id": "all-live",
+      "label": "TRTT Voyage All Live",
+      "kind": "github-repository",
+      "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+      "verification": "GitHub repository listing",
+      "status": "verified_public_repository"
+    }
+  ],
+  "pending_owner_urls": {
+    "blogger_blog": null,
+    "buy_me_a_coffee": null,
+    "facebook_page": null,
+    "instagram": null,
+    "linkedin": null,
+    "youtube": null,
+    "x_or_twitter": null,
+    "tiktok": null,
+    "other_social_profiles": [],
+    "vercel_production_pages": [],
+    "cloudflare_pages_or_custom_domains": []
+  },
+  "implementation_status": {
+    "central_registry": "proposed_in_this_pull_request",
+    "shared_navigation_component": "not_implemented",
+    "github_readme_adapters": "not_implemented",
+    "blogger_theme_adapter": "not_implemented",
+    "vercel_adapter": "not_implemented",
+    "cloudflare_adapter": "not_implemented",
+    "reciprocal_link_audit": "not_run",
+    "production_deployment": "not_authorized_or_performed"
+  }
+}
