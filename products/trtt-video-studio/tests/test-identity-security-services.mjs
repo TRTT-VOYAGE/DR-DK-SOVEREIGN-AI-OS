@@ -659,3 +659,46 @@ test('security event guard supports every identity lifecycle rate-limit action',
   }
   assert.equal(seen.length, 7);
 });
+
+
+test('audit-aware security events adapter can be injected directly into identity lifecycle service', async () => {
+  const audits = [];
+  const events = createIdentitySecurityEvents({
+    rateLimiter: {
+      async consume() { return { allowed: false, retryAfterSeconds: 30 }; }
+    },
+    auditLog: {
+      async record(event) { audits.push(event); return { id: 'audit-1' }; }
+    },
+    issuer: ISSUER
+  });
+  const result = await events.consume({
+    action: 'password_reset_request',
+    key: 'normalized-email-request-key'
+  });
+  assert.equal(result.allowed, false);
+  assert.equal(result.retryAfterSeconds, 30);
+  assert.equal(audits.length, 1);
+  assert.equal(audits[0].eventType, 'rate_limit_triggered');
+  assert.equal(JSON.stringify(audits[0]).includes('normalized-email-request-key'), false);
+});
+
+test('audit-aware rate-limit adapter fails closed when audit persistence fails', async () => {
+  const events = createIdentitySecurityEvents({
+    rateLimiter: { async consume() { return { allowed: false, retryAfterSeconds: 30 }; } },
+    auditLog: { async record() { throw new Error('audit database unavailable'); } },
+    issuer: ISSUER
+  });
+  await assert.rejects(events.consume({ action: 'login', key: 'account-key' }), /audit database unavailable/);
+});
+
+test('audit-aware rate-limit adapter does not record successful attempts', async () => {
+  let records = 0;
+  const events = createIdentitySecurityEvents({
+    rateLimiter: { async consume() { return { allowed: true, retryAfterSeconds: 0 }; } },
+    auditLog: { async record() { records += 1; } }, issuer: ISSUER
+  });
+  const result = await events.consume({ action: 'register', key: 'email-key' });
+  assert.equal(result.allowed, true);
+  assert.equal(records, 0);
+});
