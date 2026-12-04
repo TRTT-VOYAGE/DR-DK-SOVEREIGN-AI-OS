@@ -2,7 +2,7 @@
   "use strict";
   const translations = {
     en: {
-      navHome:"Home",navBlog:"Blog",navNews:"News",navVideo:"Video",navGodown:"Godown",navVault:"Vault",navAI:"AI Chat",login:"Login",
+      navHome:"Home",navBlog:"Blog",navNews:"News",navVideo:"Video",navGodown:"Godown",navVault:"Vault",navAI:"AI Chat",login:"Login · soon",
       eyebrow:"TRTT VOYAGE · SOVEREIGN WORKSPACE",heroTitle:"One OS. Nine destinations. One clear way in.",
       heroCopy:"Find tools, learning, travel, news and creator workspaces without digging through endless menus.",
       searchLabel:"Search products and content",searchPlaceholder:"What are you looking for? Search tools, SaaS, travel, news…",searchButton:"Search",
@@ -22,7 +22,7 @@
       footer:"Truth over hype · Built with evidence"
     },
     bn: {
-      navHome:"হোম",navBlog:"ব্লগ",navNews:"সংবাদ",navVideo:"ভিডিও",navGodown:"গোডাউন",navVault:"ভল্ট",navAI:"এআই চ্যাট",login:"লগইন",
+      navHome:"হোম",navBlog:"ব্লগ",navNews:"সংবাদ",navVideo:"ভিডিও",navGodown:"গোডাউন",navVault:"ভল্ট",navAI:"এআই চ্যাট",login:"লগইন · শিগগিরই",
       eyebrow:"TRTT VOYAGE · SOVEREIGN WORKSPACE",heroTitle:"এক OS। নয়টি গন্তব্য। সহজ একটি প্রবেশপথ।",
       heroCopy:"অগণিত মেনু ঘাঁটাঘাঁটি ছাড়াই টুলস, শিক্ষা, ভ্রমণ, সংবাদ ও ক্রিয়েটর ওয়ার্কস্পেস খুঁজে নিন।",
       searchLabel:"প্রোডাক্ট ও কনটেন্ট খুঁজুন",searchPlaceholder:"কি খুঁজতেছো? টুলস, SaaS, ভ্রমণ, সংবাদ…",searchButton:"খুঁজুন",
@@ -50,6 +50,7 @@
   const nav = document.getElementById("primary-nav");
   const toggle = document.getElementById("menu-toggle");
   const langToggle = document.getElementById("language-toggle");
+  const headerSearch = document.getElementById("header-search");
 
   function setLanguage(next) {
     language = next;
@@ -130,6 +131,10 @@
     document.getElementById("products").scrollIntoView({behavior:"smooth"});
   });
   search.addEventListener("input", () => renderProducts(search.value));
+  headerSearch.addEventListener("click", () => {
+    search.focus();
+    document.getElementById("home").scrollIntoView({behavior:"smooth"});
+  });
   langToggle.addEventListener("click", () => setLanguage(language === "en" ? "bn" : "en"));
   toggle.addEventListener("click", () => {
     const expanded = toggle.getAttribute("aria-expanded") === "true";
