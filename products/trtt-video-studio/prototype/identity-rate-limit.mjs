@@ -1,10 +1,10 @@
 import { createHmac } from 'node:crypto';
 
 export const IDENTITY_RATE_LIMIT_POLICIES = Object.freeze({
-  register: Object.freeze({ ip: { limit: 5, windowSeconds: 900, cooldownSeconds: 900 }, email: { limit: 3, windowSeconds: 3600, cooldownSeconds: 3600 } }),
-  login: Object.freeze({ ip: { limit: 30, windowSeconds: 900, cooldownSeconds: 900 }, account: { limit: 8, windowSeconds: 900, cooldownSeconds: 1800 } }),
+  register: Object.freeze({ key: { limit: 5, windowSeconds: 900, cooldownSeconds: 900 }, ip: { limit: 5, windowSeconds: 900, cooldownSeconds: 900 }, email: { limit: 3, windowSeconds: 3600, cooldownSeconds: 3600 } }),
+  login: Object.freeze({ key: { limit: 8, windowSeconds: 900, cooldownSeconds: 1800 }, ip: { limit: 30, windowSeconds: 900, cooldownSeconds: 900 }, account: { limit: 8, windowSeconds: 900, cooldownSeconds: 1800 } }),
   password_reset: Object.freeze({ ip: { limit: 10, windowSeconds: 3600, cooldownSeconds: 3600 }, account: { limit: 4, windowSeconds: 3600, cooldownSeconds: 3600 } }),
-  verify_email: Object.freeze({ ip: { limit: 10, windowSeconds: 3600, cooldownSeconds: 1800 }, account: { limit: 8, windowSeconds: 3600, cooldownSeconds: 3600 } }),
+  verify_email: Object.freeze({ key: { limit: 8, windowSeconds: 3600, cooldownSeconds: 3600 }, ip: { limit: 10, windowSeconds: 3600, cooldownSeconds: 1800 }, account: { limit: 8, windowSeconds: 3600, cooldownSeconds: 3600 } }),
   change_password: Object.freeze({ ip: { limit: 10, windowSeconds: 900, cooldownSeconds: 900 }, account: { limit: 5, windowSeconds: 900, cooldownSeconds: 1800 } }),
   deactivate: Object.freeze({ ip: { limit: 5, windowSeconds: 3600, cooldownSeconds: 3600 }, account: { limit: 3, windowSeconds: 3600, cooldownSeconds: 7200 } }),
   password_reset_request: Object.freeze({ key: { limit: 4, windowSeconds: 3600, cooldownSeconds: 3600 } }),
@@ -88,13 +88,13 @@ export function createIdentityRateLimiter({
     return hmac(key, 'trtt-video-studio\0' + action + '\0' + dimension + '\0' + normalized);
   }
 
-  async function consume({ action, ip, accountId, email, deviceId, requestId } = {}) {
+  async function consume({ action, ip, accountId, email, deviceId, key, requestId } = {}) {
     if (!ACTIONS.has(action)) throw new TypeError('Unsupported identity rate-limit action.');
     if (requestId !== undefined && (typeof requestId !== 'string' || !ID.test(requestId))) {
       throw new TypeError('Rate-limit request id is invalid.');
     }
     const now = Math.floor(safeEpoch(clock(), 'Clock value') / 1000);
-    const dimensions = { ip, account: accountId, email, device: deviceId, key: arguments[0]?.key };
+    const dimensions = { ip, account: accountId, email, device: deviceId, key };
     const results = [];
     let retryAfterSeconds = 0;
     for (const [dimension, policy] of Object.entries(configured[action])) {
