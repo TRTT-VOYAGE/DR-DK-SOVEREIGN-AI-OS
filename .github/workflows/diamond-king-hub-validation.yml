@@ -1,0 +1,32 @@
+name: Diamond King Hub Validation
+
+on:
+  pull_request:
+    paths:
+      - "apps/diamond-king-hub/**"
+      - "assets/diamond-king-hub.*"
+      - ".github/workflows/diamond-king-hub-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/diamond-king-hub/**"
+      - "assets/diamond-king-hub.*"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate navigation catalogue
+        run: python -m unittest apps/diamond-king-hub/test_navigation.py
+      - name: Check JavaScript syntax
+        run: node --check assets/diamond-king-hub.js
