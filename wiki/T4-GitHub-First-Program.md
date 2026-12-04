@@ -93,3 +93,14 @@ The queue reconciliation records these historical PRs as open/unmerged at that s
 - **Current coverage:** Five public repositories now have version-controlled Wiki folders: OS-AI, TRTT Voyage blog/site source, Command Center, Learning Journey and ABU-TAHER profile. Private Ideas Godown and Private Vault were not modified. Four target product names (Video Studio, separate DR-DK-NEWS-BLOG repo, DK-SHOP, DK-CHAT-AI) remain unverified as independent repositories; do not claim a nine-repository Wiki rollout is complete.
 - **Preservation:** No Wiki pages were deleted. The blog PR changed no existing posts, category records, theme XML/widgets, or existing publishing workflows. The current task added source documentation and validation only.
 - **Total Tiger:** Remains 291. The proposed +20 is not granted because nine separate product repositories were not all verified and covered; wait for owner acceptance and the missing repository mappings.
+
+
+## T-4 blog source menu/theme proposal — 2026-12-04
+
+- **PR:** [TRTT-VOYAGE-ALL-LIVE #179](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/179) — OPEN, not merged.
+- **Scope:** five-link flat navigation (Home, Explore, News, Tools, About); aligned GitHub menu JSON and Blogger XML source; original dark/gold source styling; actual menu-config regression test; offline Blogger theme validator; read-only GitHub Actions source-validation workflow.
+- **Preservation:** Travelpayouts marker 787950 and existing Tools destination retained. Existing article records, blog.json labels, Blogger widgets/IDs and publishing workflows were not changed. No live Blogger theme installation or external publishing occurred.
+- **CI:** source-validation PASS; build PASS; repository validation PASS; regression PASS; CodeQL checks PASS. Redirect/header/page checks returned neutral; deploy check SKIPPED.
+- **Change summary:** 7 files, 142 additions, 74 deletions. The deletions are limited to replaced menu/theme configuration and styles, not existing Wiki pages, blog posts or category records.
+- **Main status:** source proposal remains on feature branch; main site/theme is unchanged by PR #179. It remains open rather than being merged into a path that could trigger an external production integration. Owner can inspect the exact diff before deciding.
+- **Marker:** t4-blog-source-menu-repair-pr179-20261204

@@ -3693,3 +3693,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No existing Wiki page, blog post, category record, theme widget, Blogger source XML or existing publishing workflow was deleted/rewritten by this T-4 batch. No external service, live Blogger publication, theme installation, deployment, DNS or account settings were changed.
 - Total Tiger remains 291; proposed +20 awaits Owner acceptance and verified mappings for all nine intended repositories.
 - Marker: t4-github-first-wiki-delivery-evidence-20261204
+
+
+### T-4 blog source menu/theme proposal status — 2026-12-04
+
+- PR #179 in TRTT-VOYAGE-ALL-LIVE is OPEN and NOT MERGED: https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/179.
+- Branch proposes a five-link flat menu (Home, Explore, News, Tools, About), dark/gold original source styling, aligned blog-control.json and Blogger XML menu, actual-config regression test, XML/theme validation update and a read-only GitHub Actions workflow.
+- Travelpayouts marker 787950 and existing Tools destination retained. No blog.json posts/category labels, article content, preserved theme widgets/IDs or existing publishing workflows changed.
+- CI source-validation, build, repository validation, regression and CodeQL PASS; deployment check SKIPPED; redirect/header/page checks neutral.
+- PR diff: 7 files, 142 additions, 74 deletions limited to replacing menu/config/style values; no Wiki pages, blog posts or category records deleted.
+- PR remains branch-only and unmerged. No Blogger theme installation, live publication, Vercel/Cloudflare deployment or external account setting was changed. Do not merge without reviewing possible automatic production side effects.
+- Marker: t4-blog-source-menu-repair-pr179-20261204
