@@ -4,10 +4,26 @@ on:
   pull_request:
     paths:
       - "templates/DR-DK-FORK-TEMPLATE/**"
+      - "README.md"
+      - "index.html"
+      - "main.js"
+      - "style.css"
+      - "site-config.json"
+      - "scripts/**"
+      - "editorial/**"
+      - ".github/workflows/**"
   push:
     branches: [main]
     paths:
       - "templates/DR-DK-FORK-TEMPLATE/**"
+      - "README.md"
+      - "index.html"
+      - "main.js"
+      - "style.css"
+      - "site-config.json"
+      - "scripts/**"
+      - "editorial/**"
+      - ".github/workflows/**"
 
 permissions:
   contents: read
@@ -15,11 +31,16 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: templates/DR-DK-FORK-TEMPLATE
     steps:
       - uses: actions/checkout@v4
+      - name: Resolve template root (nested source or standalone repository)
+        id: root
+        run: |
+          if [ -f templates/DR-DK-FORK-TEMPLATE/site-config.json ]; then
+            echo "path=templates/DR-DK-FORK-TEMPLATE" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=." >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,12 +48,16 @@ jobs:
         with:
           node-version: "22"
       - name: Validate configuration JSON
+        working-directory: ${{ steps.root.outputs.path }}
         run: python -m json.tool site-config.json > /dev/null
       - name: Compile Python draft generator
+        working-directory: ${{ steps.root.outputs.path }}
         run: python -m py_compile scripts/create_daily_draft.py
       - name: Validate JavaScript syntax
+        working-directory: ${{ steps.root.outputs.path }}
         run: node --check main.js
       - name: Validate required files
+        working-directory: ${{ steps.root.outputs.path }}
         run: |
           test -s README.md
           test -s index.html
@@ -40,8 +65,10 @@ jobs:
           test -s .github/workflows/auto-setup.yml
           test -s .github/workflows/daily-editorial-draft.yml
       - name: Test daily draft generation
+        working-directory: ${{ steps.root.outputs.path }}
         run: |
           python scripts/create_daily_draft.py
           test -s editorial/drafts/$(date -u +%F).md
           grep -q "Curated general news" editorial/drafts/$(date -u +%F).md
+          grep -q "Diamond Raja owner diary" editorial/drafts/$(date -u +%F).md
           grep -q "Daily free tool" editorial/drafts/$(date -u +%F).md
