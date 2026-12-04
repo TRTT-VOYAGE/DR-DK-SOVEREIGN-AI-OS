@@ -3748,3 +3748,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Status:** ABU-TAHER portfolio README — MERGED and main read-back PASS. Account-level profile README — NOT CREATED / NOT YET VERIFIED.
 - **Boundary:** No new repository was created in this task. Ask the Owner before creating TRTT-VOYAGE/TRTT-VOYAGE or moving/copying the portfolio content there.
 - **Marker:** github-profile-readme-special-repo-not-present-20261204
+
+
+### T-5 Founder Command Profile and GitHub account profile status — 2026-12-05
+
+- Owner requested the ABU-TAHER Founder Command Profile in the information architecture/style direction of https://msitarzewski.com/, with identity, work, projects, live blog, GitHub and DR-DK in one page; explicitly requested a merged result, not a Build button/draft.
+- **ABU-TAHER repository profile:** PR #24 is already MERGED to main: https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/24. Merge commit 8cdca16f6cc789a1fcd3a3b56be8e69f4f3db8d5. Main README read-back confirms the single-page Markdown portfolio with About, Experience, Selected Work, Skills, working principles, Beyond the Build and Contact; project links include ALL-LIVE blog source, Command Center, DK-IDEAS-GODOWN, DR-DK-SAAS-NEW, Private Vault, Learning Journey and central OS-AI.
+- PR #24 changed README.md only (+169/-80); no files deleted; no deployment, website publishing, secrets, settings, visibility or permissions changed. Documentation-only; application tests NOT TESTED / not applicable.
+- **Account-level GitHub profile page:** GitHub metadata identifies the account login as TRTT-VOYAGE. The special profile README requires a repository named exactly TRTT-VOYAGE with a root README.md. Search of the TRTT-VOYAGE repositories did not find that exact repository; current ABU-TAHER repo does not itself populate the account-level profile README.
+- **Status:** ABU-TAHER founder portfolio — MERGED / main read-back PASS. Account-level profile README — NOT CREATED / NOT YET MERGED. The available GitHub connector exposes no create-repository action, so do not claim this second part is complete and do not create an alternate repository or rename an existing repo without owner approval and a supported GitHub action.
+- Keep the one-page portfolio as the source for any later account-level profile README; adapt it to GitHub profile README constraints and link the existing ABU-TAHER repo. No duplicate project content should be copied from private Godown/Vault records.
+- Marker: t5-founder-command-profile-github-account-profile-gap-20261205
