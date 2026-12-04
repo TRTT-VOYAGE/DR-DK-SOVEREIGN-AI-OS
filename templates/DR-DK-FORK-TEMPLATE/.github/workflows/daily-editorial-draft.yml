@@ -24,9 +24,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/collect_github_evidence.py
+      - name: Collect owner-authorized general and travel RSS metadata
+        run: python scripts/collect_news_feeds.py
       - name: Validate editorial evidence and regression tests
         run: |
-          python -m py_compile scripts/create_daily_draft.py scripts/collect_github_evidence.py
+          python -m py_compile scripts/create_daily_draft.py scripts/collect_github_evidence.py scripts/collect_news_feeds.py
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Generate evidence-aware daily draft
         run: python scripts/create_daily_draft.py
