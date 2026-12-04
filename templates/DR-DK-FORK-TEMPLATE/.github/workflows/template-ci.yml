@@ -50,9 +50,13 @@ jobs:
       - name: Validate configuration JSON
         working-directory: ${{ steps.root.outputs.path }}
         run: python -m json.tool site-config.json > /dev/null
-      - name: Compile Python draft generator
+      - name: Compile Python draft generator and tests
         working-directory: ${{ steps.root.outputs.path }}
-        run: python -m py_compile scripts/create_daily_draft.py
+        run: |
+          python -m py_compile scripts/create_daily_draft.py tests/test_create_daily_draft.py
+      - name: Run editorial generator regression tests
+        working-directory: ${{ steps.root.outputs.path }}
+        run: python -m unittest discover -s tests -v
       - name: Validate JavaScript syntax
         working-directory: ${{ steps.root.outputs.path }}
         run: node --check main.js
@@ -64,6 +68,7 @@ jobs:
           test -s style.css
           test -s .github/workflows/auto-setup.yml
           test -s .github/workflows/daily-editorial-draft.yml
+          test -s tests/test_create_daily_draft.py
       - name: Test daily draft generation
         working-directory: ${{ steps.root.outputs.path }}
         run: |
