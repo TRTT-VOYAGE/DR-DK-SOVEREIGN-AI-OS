@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createIdentityRateLimiter, createMemoryIdentityRateLimitRepository } from '../prototype/identity-rate-limit.mjs';
+import { IDENTITY_RATE_LIMIT_POLICIES, createIdentityRateLimiter, createMemoryIdentityRateLimitRepository } from '../prototype/identity-rate-limit.mjs';
 import { createIdentityAuditLog, createMemoryIdentityAuditRepository } from '../prototype/identity-audit-log.mjs';
 import { createIdentityPrincipalResolver, createIdentityRequestContext, createAuthenticatedHandler } from '../prototype/identity-principal.mjs';
 import { createIdentityCredentialPolicy } from '../prototype/identity-credential-policy.mjs';
@@ -62,7 +62,7 @@ test('rate limiter requires every declared action policy and validates policy bo
   assert.throws(() => createIdentityRateLimiter({
     repository, fingerprintKey: KEY, policies: {}
   }), /Missing rate-limit action policy/);
-  const policies = structuredClone((await import('../prototype/identity-rate-limit.mjs')).IDENTITY_RATE_LIMIT_POLICIES);
+  const policies = structuredClone(IDENTITY_RATE_LIMIT_POLICIES);
   policies.login.account.limit = 0;
   assert.throws(() => createIdentityRateLimiter({ repository, fingerprintKey: KEY, policies }), /Invalid rate-limit policy/);
 });
@@ -192,10 +192,7 @@ test('audit log stores only pseudonymous actor, account, IP and user-agent finge
   const { repository, audit } = auditFixture();
   const result = await audit.record(validAudit());
   assert.equal(result.sequence, 1);
-  const stream = await repository.listEvents({
-    streamFingerprint: (await repository.listEvents({ streamFingerprint: result.previousHash, limit: 1 })).streamFingerprint,
-    limit: 1
-  }).catch(() => []);
+  const stream = await repository.listEvents({ streamFingerprint: result.streamFingerprint, limit: 1 });
   assert.equal(typeof result.eventHash, 'string');
   assert.equal(result.eventHash.length, 64);
   assert.equal(JSON.stringify(stream).includes('192.0.2.10'), false);
@@ -254,14 +251,12 @@ test('audit memory adapter verifies an untampered chain', async () => {
   const { repository, audit } = auditFixture();
   const first = await audit.record(validAudit());
   const second = await audit.record(validAudit({ eventType: 'session_created' }));
-  const events = await repository.listEvents({
-    streamFingerprint: (await repository.listEvents({ streamFingerprint: 'a'.repeat(64) })).streamFingerprint,
-    limit: 10
-  }).catch(() => []);
+  const events = await repository.listEvents({ streamFingerprint: second.streamFingerprint, limit: 10 });
   assert.equal(first.sequence, 1);
   assert.equal(second.sequence, 2);
   assert.equal(typeof repository.verifyStream, 'function');
-  assert.equal(events.length, 0);
+  assert.equal(events.length, 2);
+  assert.equal(await repository.verifyStream(second.streamFingerprint), true);
 });
 
 test('audit repository rejects invalid stream fingerprints and page bounds', async () => {
