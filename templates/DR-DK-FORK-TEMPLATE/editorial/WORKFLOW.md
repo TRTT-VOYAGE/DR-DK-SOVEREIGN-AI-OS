@@ -29,6 +29,12 @@ If no evidence records are supplied, the draft explicitly says **NO VERIFIED EVI
 - The collector reads at most 10 feeds and 12 items per feed, deduplicates by story URL and preserves existing owner evidence.
 - Feed title/summary are source metadata only; do not republish full feed text or images without appropriate rights.
 
+## RSS feed registry
+- Configure feeds in `editorial/sources/feeds.json` with publisher, category (`general_news` or `travel_news`), HTTPS feed URL, HTTPS terms URL and `permission_status: owner_confirmed`.
+- The default registry is intentionally empty. Publicly reachable RSS does not automatically grant commercial reuse rights.
+- The collector reads at most 10 feeds and 12 items per feed, deduplicates by story URL and preserves existing owner evidence.
+- Feed title/summary are source metadata only; do not republish full feed text or images without appropriate rights.
+
 ## Source and editorial rules
 - Prefer primary sources: airlines, airports, government/border authorities, regulators, official company announcements and original research.
 - GitHub build claims must link to real commits, pull requests, workflow runs or releases.
