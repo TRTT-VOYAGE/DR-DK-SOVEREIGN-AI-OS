@@ -178,8 +178,8 @@ Use one primary label and only a few genuinely relevant secondary labels per art
 ## 8. Cross-platform resilience — verified status baseline
 
 - **GitHub:** primary reviewed source history and PR platform.
-- **GitLab:** the Godown audit reports an older one-time import, not a verified current mirror. Commit parity and automatic synchronization remain **NOT VERIFIED**.
-- **Vercel:** the Godown audit reports the connected ALL-LIVE production deployment in **ERROR** and the project live flag false at the time checked. A 17-to-12 serverless function-count mismatch was identified; PR #172 proposes route consolidation and must pass checks plus production verification before this is called fixed.
+- **GitLab:** the private project `trttnews24bd-group/Cocvghuj-trtt-news-bot` is an older one-time import, not a verified current mirror. Its reported `>main` branch tip `5c0a8af913501d7abb0d97d264c9aeb9714fc9e8` does not match GitHub `main` `99e4dde11d81df09820a9c31313272e0e66772a1`; commit parity is **FAIL / NOT IN SYNC**. Automatic synchronization and restore testing remain **NOT VERIFIED**.
+- **Vercel:** current live provider readback shows the ALL-LIVE production deployment **READY** on `main`, commit `99e4dde11d81df09820a9c31313272e0e66772a1`, matching the current GitHub `main` SHA. Deployment URL: `https://cocvghuj-trtt-news-e7oc98rcs-trtt6.vercel.app`. The custom domain alias `trttvoyage.com` was not verified by this check. PR #172 route consolidation is included in that production deployment.
 - **Cloudflare:** account/zone/project connection and DNS/Pages/Workers/R2 state are **NOT VERIFIED** in this execution context.
 - **Blogger:** current production theme export and staging import are **NOT VERIFIED**. No live theme replacement is implied.
 
