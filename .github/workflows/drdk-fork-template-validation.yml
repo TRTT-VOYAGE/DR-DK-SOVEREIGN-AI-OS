@@ -49,8 +49,10 @@ jobs:
         run: |
           python -m py_compile \
             templates/DR-DK-FORK-TEMPLATE/scripts/create_daily_draft.py \
-            templates/DR-DK-FORK-TEMPLATE/tests/test_create_daily_draft.py
-      - name: Run editorial generator regression tests
+            templates/DR-DK-FORK-TEMPLATE/tests/test_create_daily_draft.py \
+            templates/DR-DK-FORK-TEMPLATE/scripts/collect_github_evidence.py \
+            templates/DR-DK-FORK-TEMPLATE/tests/test_collect_github_evidence.py
+      - name: Run editorial generator and GitHub collector regression tests
         working-directory: templates/DR-DK-FORK-TEMPLATE
         run: python -m unittest discover -s tests -v
       - name: Check JavaScript syntax
@@ -66,6 +68,7 @@ jobs:
       - name: Generate and verify all seven daily draft sections
         run: |
           cd templates/DR-DK-FORK-TEMPLATE
+          python -m unittest discover -s tests -v
           python scripts/create_daily_draft.py
           draft="editorial/drafts/$(date -u +%F).md"
           test -s "$draft"
