@@ -20,6 +20,10 @@ Use these five top-level destinations, in this order:
 
 Search is a separate control, not a menu dropdown.
 
+## Site-specific display labels
+
+Keep the same five destinations and information hierarchy across properties. A travel-first property may display **Products** as **Explore** and **Content** as **News** or **News & Blog** when those labels are clearer for its audience. This is a label adaptation, not permission to add extra top-level links or nested dropdowns.
+
 ## Page-based discovery (not dropdowns)
 
 - The **Products** page displays product cards with a short purpose, honest status and one clear destination link.
