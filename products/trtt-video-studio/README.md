@@ -488,3 +488,43 @@ GitHub Actions Product Factory CI run **#332** on PR #262 head `249d74a443f91fd2
 ### Production boundary
 
 The successful CI run verifies repository tests and static contracts only. It does not prove live PostgreSQL migration execution, concurrent transactions under load, advisory-lock behavior in a real deployment, secret/KMS provisioning, HMAC key rotation, Argon2id implementation review, real compromised-password corpus quality, email-provider delivery, browser cookie/CSRF behavior, MFA/OIDC, abuse/load resistance, backup restoration or production deployment. These remain **NOT TESTED**. No secrets, paid services, user data or media were provisioned or transmitted.
+
+
+## T14 second 5K increment — media security and render operations
+
+The second T14 increment expands the same review PR with media-ingest security, render admission, worker operations, provenance, webhook delivery, retention and export validation contracts.
+
+### Media and project safety
+- `prototype/media-ingest-security-pipeline.mjs` checks the stored-object size and SHA-256, inspects container signatures, requires a clean malware verdict by default, bounds media-probe metadata, filters privacy-sensitive metadata and quarantines executable, unsupported or mismatched containers.
+- `prototype/media-ingest-service.mjs` can accept an injected security pipeline and refuses asset promotion unless the result is explicitly clean.
+- `prototype/render-input-snapshot.mjs` creates deterministic, revisioned snapshots from JSON timeline data and server-verified source checksums. It rejects remote media URLs, credential-bearing fields, prototype-pollution keys and oversized/deep structures.
+- `prototype/project-export-validator.mjs` validates portable export manifests, safe relative paths, file hashes, content types and total-size budgets.
+- `prototype/render-artifact-integrity-auditor.mjs` compares tenant-scoped artifact metadata, storage bytes and provenance manifests. It is read-only and records discrepancies through an append-only finding adapter.
+
+### Render control plane
+- `prototype/render-admission-policy.mjs` evaluates trusted plan entitlements, concurrency, duration, resolution, codec, source quota, bitrate and estimated output/storage budgets before reservation.
+- `prototype/render-submission-service.mjs` coordinates project authorization, admission reservation, idempotent queue insertion and compensation when enqueue fails.
+- `prototype/render-worker-supervisor.mjs` manages bounded worker concurrency, polling backoff, readiness, telemetry and graceful shutdown. Worker loops yield between completed iterations to avoid event-loop starvation.
+- `prototype/render-worker-capacity-governor.mjs` derives a conservative worker ceiling from injected CPU, memory and GPU telemetry and manages tenant-scoped capacity leases.
+- `prototype/render-engine-capability-registry.mjs` and `prototype/render-worker-router.mjs` route jobs only to live workers that advertise the required codec, container, dimensions, frame rate, memory and pool.
+- `prototype/render-queue-health-evaluator.mjs` evaluates queue depth, oldest age, failure ratio, worker health and expired leases against configured SLO thresholds.
+- `prototype/render-job-transition-guard.mjs` validates legal render-state transitions, actor permissions, optimistic versions, worker leases and success/failure invariants.
+- `prototype/render-cancellation-coordinator.mjs` coordinates cancellation intent, worker signaling, queue cancellation, staging cleanup and capacity release with explicit cleanup-pending results.
+- `prototype/render-retry-policy.mjs` retries only known transient infrastructure faults with bounded exponential delay and jitter; deterministic media, security and entitlement failures remain terminal.
+
+### Output integrity, webhooks and retention
+- `prototype/render-provenance-manifest.mjs` creates canonical content-addressed provenance manifests and supports optional signing through an injected KMS/HSM adapter.
+- `prototype/render-output-publisher.mjs` verifies staging bytes, copies to a derived immutable destination, re-verifies final bytes and commits publication with a compare-and-set repository adapter.
+- `prototype/render-webhook-signature.mjs` signs exact payload bytes with timestamped HMAC-SHA256 and constant-time verification.
+- `prototype/render-webhook-delivery-worker.mjs` provides bounded at-least-once delivery, an explicit HTTPS host allowlist, redirect rejection, retry/dead-letter behavior and stable event IDs.
+- `prototype/postgres-render-webhook-repository.mjs` persists webhook deliveries with tenant transaction context, idempotency, SKIP LOCKED claims and bounded leases.
+- Migration `009_video_studio_render_webhooks.sql` creates the tenant-isolated webhook outbox and claim/dead-letter indexes. It has not been applied to a live database.
+- `prototype/render-artifact-retention.mjs` implements legal-hold-aware, tenant-scoped two-phase artifact deletion.
+
+### Configuration and API contracts
+- `prototype/video-studio-runtime-config.mjs` validates HTTPS origins, PostgreSQL URLs, key references, CORS allowlists and bounded runtime settings without reading process.env or exposing secret values.
+- `docs/openapi-http-api-v1.yaml` describes the currently implemented project and media HTTP routes; the API host is a deployment placeholder.
+- `docs/production-operations-runbook.md` records deployment gates, rollback, incident playbooks, SLO signals, backup/restore expectations and release evidence requirements.
+
+### Verification boundary
+The 5K increment is measured against the PR diff, not as a claim of production readiness. CI is being rerun after corrections to the newly added tests and worker-loop behavior. Live PostgreSQL execution, migration application, KMS provisioning, object storage, scanner/probe deployment, webhook destinations, worker fleet, backup restoration, load testing and production rollout remain **NOT TESTED**. No secrets, paid services or customer media were provisioned or transmitted.
