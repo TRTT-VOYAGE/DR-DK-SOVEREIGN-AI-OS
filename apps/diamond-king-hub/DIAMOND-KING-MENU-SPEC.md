@@ -41,7 +41,7 @@ The OS shell now loads the nine-card catalogue from platform/navigation/saas-wor
 
 ## Daily editorial pipeline
 
-Six separate daily draft types are requested: travel news; a free-tool page/update; a public project diary; verified GitHub/project news; TRTT Voyage/product news; and a private owner-only personal diary.
+Six separate daily draft types are requested: travel news; a free-tool page/update; a public project diary; verified GitHub/project news; Diamond King AI collaborator update; and a private owner-only personal diary.
 
 GitHub is the evidence source for project updates. Never fabricate news, claim unverified releases, expose private diary content, or publish externally without a separately configured and authorized publishing path. Travelpayouts and Amazon affiliate links must be relevant, exact, disclosed and checked.
 
