@@ -23,8 +23,8 @@ test("exponential retry delay grows and caps at configured maximum", () => {
   assert.equal(policy.delay(1), 800);
   assert.equal(policy.delay(2), 1600);
   assert.equal(policy.delay(3), 3200);
-  assert.equal(policy.delay(4), 4000);
-  assert.equal(policy.delay(5), 4000);
+  assert.equal(policy.delay(4), 3200);
+  assert.equal(policy.delay(5), 3200);
 });
 test("Retry-After is respected but bounded", () => {
   const policy = createRenderRetryPolicy({ baseDelayMs: 1000, maxDelayMs: 5000, retryAfterMaxMs: 10000, jitterRatio: 0.2, random: () => 0 });

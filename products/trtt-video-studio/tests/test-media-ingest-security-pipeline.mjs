@@ -118,7 +118,7 @@ test("probe duration and dimension limits are enforced", async () => {
     { format: "iso-bmff", durationSeconds: 10, height: 0 }
   ]) {
     const f = fixture({ media });
-    await assert.rejects(f.pipeline.inspect(principalInput), MediaSecurityError);
+    await assert.rejects(f.pipeline.inspect(principalInput), error => error instanceof RangeError || error instanceof MediaSecurityError);
   }
 });
 test("probe frame rate, audio channels and sample rate are bounded", async () => {

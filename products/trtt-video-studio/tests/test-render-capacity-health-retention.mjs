@@ -141,7 +141,8 @@ test("queue health evaluator validates metric counters and threshold ranges", as
 test("queue health evaluator requires metrics providers", () => {
   assert.throws(() => createRenderQueueHealthEvaluator(), /providers are required/);
 });
-function retentionFixture({ row, rows, deleteError, mark = true, now = 1800000000000 } = {}) {
+function retentionFixture(options = {}) {
+  const { row, rows, deleteError, mark = true, now = 1800000000000 } = options;
   const calls = [];
   const repository = {
     async getArtifact(input) { calls.push(["get", input]); return Object.hasOwn(options, "row") ? row : {

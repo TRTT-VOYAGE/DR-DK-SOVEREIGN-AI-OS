@@ -83,7 +83,7 @@ test("markDelivered only accepts 2xx and transitions an active delivery", async 
   const repository = createPostgresRenderWebhookRepository({ pool: h.pool, tenantId: "tenant-1" });
   assert.equal(await repository.markDelivered({ deliveryId: "delivery-1", deliveredAt: "2026-12-04T10:00:00Z", responseStatus: 204 }), true);
   assert.match(h.calls[2].sql, /status = 'delivered'/);
-  assert.throws(() => repository.markDelivered({ deliveryId: "delivery-1", deliveredAt: "2026-12-04", responseStatus: 500 }));
+  await assert.rejects(repository.markDelivered({ deliveryId: "delivery-1", deliveredAt: "2026-12-04", responseStatus: 500 }));
 });
 test("scheduleRetry clears lease and persists a bounded reason code", async () => {
   const h = harness([{ rows: [{ id: "delivery-1" }], rowCount: 1 }]);

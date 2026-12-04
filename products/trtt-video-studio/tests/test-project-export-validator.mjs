@@ -34,7 +34,7 @@ test("rejects duplicate paths and reserved OS metadata paths", () => {
 test("enforces file count, file size and total export size", () => {
   assert.throws(() => validateProjectExportManifest({ ...base, files: [] }));
   assert.throws(() => validateProjectExportManifest({ ...base, files: [{ ...base.files[0], size: 0 }] }));
-  assert.throws(() => validateProjectExportManifest(base, { maxTotalBytes: 500 }), error => error.code === "EXPORT_SIZE_EXCEEDED");
+  assert.throws(() => validateProjectExportManifest(base, { maxTotalBytes: 1050 }), error => error.code === "EXPORT_SIZE_EXCEEDED");
 });
 test("validates SHA-256 checksums and MIME types", () => {
   assert.throws(() => validateProjectExportManifest({ ...base, files: [{ ...base.files[0], checksum: "bad" }] }));

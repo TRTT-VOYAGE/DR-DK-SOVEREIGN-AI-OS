@@ -4,7 +4,7 @@ import { createRenderCancellationCoordinator } from "../prototype/render-cancell
 const principal = { verified: true, tenantId: "tenant-1", subject: "user-1", role: "owner" };
 function fixture(options = {}) {
   const calls = [];
-  const job = options.job ?? {
+  const job = Object.hasOwn(options, "job") ? options.job : {
     id: "job-1", tenantId: "tenant-1", subject: "user-1", status: "running", version: 4,
     workerId: "worker-1", stagingKey: "tenant-1/project-1/staging/job-1",
     reservationId: "reservation-1"
