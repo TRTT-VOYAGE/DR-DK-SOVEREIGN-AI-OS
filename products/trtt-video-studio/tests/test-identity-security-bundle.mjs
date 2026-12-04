@@ -89,7 +89,12 @@ test('security bundle can explicitly disable compromised-password lookup for iso
 });
 
 test('security bundle exposes an audit-aware rate limiter compatible with lifecycle consume contract', async () => {
-  const bundle = createVideoStudioIdentitySecurityBundle(validOptions());
+  const database = pool();
+  database.query = async (sql, values) => {
+    database.calls.push({ sql, values });
+    return { rows: [{ hits: 1, blocked_until: null }], rowCount: 1 };
+  };
+  const bundle = createVideoStudioIdentitySecurityBundle(validOptions({ pool: database }));
   const decision = await bundle.rateLimiter.consume({
     action: 'login',
     key: 'normalized-email-or-account-key'
