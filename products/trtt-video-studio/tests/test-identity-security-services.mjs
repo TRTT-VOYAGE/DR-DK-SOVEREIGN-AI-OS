@@ -104,9 +104,9 @@ test('rate limiter normalizes email fingerprints but separates actions and dimen
     return { allowed: true, remaining: 1, retryAfterSeconds: 0 };
   } };
   const limiter = createIdentityRateLimiter({ repository, fingerprintKey: KEY });
-  await limiter.consume({ action: 'login', email: 'Creator@Example.test' });
-  await limiter.consume({ action: 'login', email: 'creator@example.test' });
-  await limiter.consume({ action: 'password_reset', email: 'creator@example.test' });
+  await limiter.consume({ action: 'login', key: 'Creator@Example.test' });
+  await limiter.consume({ action: 'login', key: 'creator@example.test' });
+  await limiter.consume({ action: 'password_reset_request', key: 'creator@example.test' });
   assert.equal(hashes[0], hashes[1]);
   assert.notEqual(hashes[1], hashes[2]);
 });
