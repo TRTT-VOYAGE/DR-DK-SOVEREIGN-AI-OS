@@ -9,8 +9,9 @@ function harness(responses = []) {
   const client = {
     async query(sql, values = []) {
       calls.push({ sql: String(sql), values });
+      const trimmed = String(sql).trim();
+      if (["BEGIN", "COMMIT", "ROLLBACK"].includes(trimmed) || String(sql).includes("set_config('app.tenant_id'")) return { rows: [], rowCount: 0 };
       const current = index++;
-      if (["BEGIN", "COMMIT", "ROLLBACK"].includes(String(sql).trim()) || String(sql).includes("set_config('app.tenant_id'")) return { rows: [], rowCount: 0 };
       return responses[current] ?? { rows: [], rowCount: 0 };
     },
     release() { released += 1; }
