@@ -1,4 +1,8 @@
-# DR-DK SOVEREIGN AI OS 👑💎
+# 💎 DR-DK DIAMOND KING OS — ১টি governed OS থেকে ১,০০০ registered repo সমন্বয়ের লক্ষ্য
+
+**1,000-repository coordination is a roadmap target, not a live one-click promise.** Forking alone does not grant access to other repositories.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-primary-F7DF1E?logo=javascript&logoColor=111) ![Python](https://img.shields.io/badge/Python-governance-3776AB?logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-contracts-3178C6?logo=typescript&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-interface-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-responsive-1572B6?logo=css3&logoColor=white)
 
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
@@ -108,3 +112,8 @@ See [FORKING.md](FORKING.md) for the safe onboarding model.
 ## Language and implementation policy
 
 Use Python for governance and validation tools, JavaScript/TypeScript for web interfaces and workflow utilities, CSS for presentation, JSON/YAML for configuration, and Markdown for policy and architecture. Add languages only when they provide tested functionality; never add filler code to manipulate GitHub language statistics.
+
+
+## T-1 unified menu
+
+The OS shell now has a dark-and-gold responsive menu, prominent workspace search, nine category cards and Bangla/English labels. Private or unverified routes are explicitly marked. See [the menu specification](apps/diamond-king-hub/DIAMOND-KING-MENU-SPEC.md).
