@@ -68,14 +68,14 @@ test('audit integrity monitor emits one bounded alert and stops at first corrupt
   const f = await seededRepository(4);
   const original = f.repository.listEvents.bind(f.repository);
   const alerts = [];
-  f.repository.listEvents = async input => {
+  const tamperedRepository = { async listEvents(input) {
     const rows = await original(input);
     return rows.map((row, index) => input.afterSequence === 0 && index === 1
       ? { ...row, eventHash: 'f'.repeat(64) }
       : row);
-  };
+  } };
   const monitor = createIdentityAuditIntegrityMonitor({
-    repository: f.repository, onAlert: async alert => alerts.push(alert), pageSize: 4
+    repository: tamperedRepository, onAlert: async alert => alerts.push(alert), pageSize: 4
   });
   const result = await monitor.checkStream({ streamFingerprint: f.streamFingerprint });
   assert.equal(result.valid, false);
