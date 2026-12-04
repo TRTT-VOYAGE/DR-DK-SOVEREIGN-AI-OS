@@ -123,6 +123,7 @@ export function createIdentityLifecycleService({
   sessions,
   rateLimiter,
   mailer,
+  atomicLifecycle,
   clock = () => Date.now(),
   random = randomBytes,
   issuer,
@@ -139,6 +140,10 @@ export function createIdentityLifecycleService({
   requiredAdapter(sessions, ['create', 'revoke'], 'Session service');
   requiredAdapter(rateLimiter, ['consume'], 'Rate limiter');
   requiredAdapter(mailer, ['sendVerification', 'sendPasswordReset'], 'Identity mailer');
+  if (atomicLifecycle) requiredAdapter(atomicLifecycle, [
+    'verifyEmailChallenge', 'completePasswordReset',
+    'changePasswordAndRevokeSessions', 'deactivateAccountAndRevokeSessions'
+  ], 'Atomic identity lifecycle');
 
   if (typeof issuer !== 'string' || !issuer.startsWith('https://') || issuer.length > 512) {
     throw new TypeError('A configured HTTPS identity issuer is required.');
@@ -248,6 +253,11 @@ export function createIdentityLifecycleService({
     }
     await rateLimit('verify_email', requestKey ?? hashToken(token));
     const now = nowSeconds();
+    if (atomicLifecycle) {
+      const updated = await atomicLifecycle.verifyEmailChallenge({ tokenHash: hashToken(token), verifiedAt: now });
+      if (!updated) throw new IdentityError('Verification link is invalid or expired.', 'INVALID_CHALLENGE', 400);
+      return Object.freeze({ verified: true, account: publicAccount(assertAccount(updated)) });
+    }
     const challenge = await challenges.consumeChallenge({
       tokenHash: hashToken(token),
       purpose: 'verification',
@@ -292,6 +302,14 @@ export function createIdentityLifecycleService({
     }
     await rateLimit('password_reset_complete', requestKey ?? hashToken(token));
     const now = nowSeconds();
+    if (atomicLifecycle) {
+      const passwordHash = await passwordHasher.hash(validPassword);
+      const completed = await atomicLifecycle.completePasswordReset({
+        tokenHash: hashToken(token), passwordHash, changedAt: now, issuer
+      });
+      if (!completed) throw new IdentityError('Password reset link is invalid or expired.', 'INVALID_CHALLENGE', 400);
+      return Object.freeze({ changed: true });
+    }
     const challenge = await challenges.consumeChallenge({
       tokenHash: hashToken(token),
       purpose: 'password_reset',
@@ -339,6 +357,13 @@ export function createIdentityLifecycleService({
     if (!matches) throw new IdentityError('Current password is incorrect.', 'INVALID_CREDENTIALS', 401);
     const passwordHash = await passwordHasher.hash(nextPassword);
     const now = nowSeconds();
+    if (atomicLifecycle) {
+      await atomicLifecycle.changePasswordAndRevokeSessions({
+        accountId, expectedPasswordHash: account.passwordHash,
+        passwordHash, changedAt: now, issuer
+      });
+      return Object.freeze({ changed: true });
+    }
     await accounts.updatePasswordHash({ accountId, passwordHash, changedAt: now });
     if (typeof sessions.revokeAllForSubject === 'function') {
       await sessions.revokeAllForSubject({ issuer, subject: accountId, revokedAt: now });
@@ -363,6 +388,11 @@ export function createIdentityLifecycleService({
     catch { matches = false; }
     if (!matches) throw new IdentityError('Current password is incorrect.', 'INVALID_CREDENTIALS', 401);
     const now = nowSeconds();
+    if (atomicLifecycle) {
+      const updated = await atomicLifecycle.deactivateAccountAndRevokeSessions({ accountId, changedAt: now, issuer });
+      if (!updated) throw new IdentityError('Account is not active.', 'ACCOUNT_STATE_INVALID', 409);
+      return Object.freeze({ deactivated: true, account: publicAccount(assertAccount(updated)) });
+    }
     const updated = assertAccount(await accounts.setAccountStatus({
       accountId,
       status: 'deactivated',
