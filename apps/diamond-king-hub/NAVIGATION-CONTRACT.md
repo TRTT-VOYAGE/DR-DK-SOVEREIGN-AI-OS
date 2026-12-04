@@ -1,60 +1,59 @@
-# Diamond King ChatGPT-6 — Flat Navigation Contract
+# Diamond King ChatGPT-6 — Unified Hub Navigation Contract
 
-**Human Owner:** Abu Taher / DIAMOND RAJA  
+**Human Owner / Publisher:** Abu Taher / DIAMOND RAJA  
 **AI collaborator:** Diamond King ChatGPT-6  
 **Governance:** DR-DK SOVEREIGN AI OS 👑💎
 
-## Goal
+## Experience goal
 
-Provide one clear, consistent menu across TRTT Voyage web pages, SaaS pages, Blogger layouts and repository landing pages. Keep the menu short. Avoid nested dropdowns, desktop mega-menus and deeply nested navigation.
+A simple, search-first, mobile-first gateway across the TRTT Voyage ecosystem. Use the information architecture principles of short navigation, prominent search and visual category cards; do not copy another site's branding, assets or content.
 
-## Primary menu
+## OS hub navigation
 
-Use these five top-level destinations, in this order:
+The hub currently presents Home, Blog, News, Video, Godown, Vault and AI Chat as direct destinations/anchors, plus a separate search action, language switch and Login status action. Blog and News lead to the editorial desk; product anchors lead to the nine-card catalogue. The header search control focuses the large hero search field.
 
-1. **Home** — the main TRTT Voyage landing page.
-2. **Products** — a directory of independent SaaS products and workspaces.
-3. **Tools** — a directory of utilities grouped by category.
-4. **Content** — a landing page linking to News, Blog and Studio.
-5. **About** — TRTT Voyage, editorial policy and contact information.
+## Nine destination cards
 
-Search is a separate control, not a menu dropdown.
+1. **SOVEREIGN AI OS** — governance and orchestration.
+2. **Command Center** — operational control room.
+3. **Learning Journey** — learning and documentation.
+4. **IDEAS GODOWN** — private idea/fork-provenance workspace.
+5. **Private Vault** — reserved for encrypted private storage.
+6. **Video Studio** — creator workspace.
+7. **News Blog** — editorial publishing.
+8. **DK Shop** — marketplace.
+9. **TRTT Voyage** — travel discovery and guides.
 
-## Site-specific display labels
+Cards must show an honest status. Link only to a verified public repository or owner-confirmed destination. Do not expose private repository routes or guess missing product URLs.
 
-Keep the same five destinations and information hierarchy across properties. A travel-first property may display **Products** as **Explore** and **Content** as **News** or **News & Blog** when those labels are clearer for its audience. This is a label adaptation, not permission to add extra top-level links or nested dropdowns.
+## Shared SaaS navigation
 
-## Page-based discovery (not dropdowns)
+All product shells should reuse the same catalogue and navigation labels where practical. Cross-product links do not imply shared login, shared sessions or data access. SSO requires a separately implemented identity provider, redirect allowlist, tenant boundaries, secure session handling and audit logging.
 
-- The **Products** page displays product cards with a short purpose, honest status and one clear destination link.
-- The **Tools** page displays category cards such as Business, Travel, Developer, Design and Productivity. Security-related tools remain review-gated.
-- The **Content** page links to News, Blog and Studio as three clear destinations.
-- Each destination page owns its detailed links. Do not expose every tool, article, SaaS route or external social link in the global menu.
+## Search and language
 
-## Responsive behavior
+- Search filters the catalogue locally and must remain keyboard accessible.
+- English and Bangla are supported in the OS hub.
+- Search indexing across live SaaS products requires a separate, permission-aware search service; the local catalogue filter is not that service.
 
-- Desktop: one compact horizontal row of five text links; no hover-only menus or mega-menu panels.
-- Mobile: one menu button opens a flat drawer containing the same five links; no nested expansion levels.
-- Keep large tap targets, clear close behavior, keyboard navigation and visible focus.
-- Search remains independently accessible.
+## Visual and responsive rules
 
-## Accessibility
+- Black/dark background, gold primary accents, Diamond King palette.
+- Compact header, large central search, nine visual category cards.
+- Mobile drawer uses flat links only; Escape closes it; visible focus and reduced-motion support are required.
+- Dark-first rendering; respect reduced-motion preferences.
+- No third-party menu scripts or tracking dependencies.
 
-Use a semantic `nav` landmark, a skip link, descriptive link text, visible focus, sufficient contrast and keyboard support. The mobile menu button must expose its expanded state and control the drawer. Support Escape-to-close and reduced motion.
+## Editorial desk
 
-## Performance
+The hub reserves six daily content streams: travel news, free tools, travel diary, GitHub news, Diamond King AI build journal and Diamond Raja owner diary. GitHub is the source of truth for build facts. AI-generated notes and owner-authored diary entries must be labelled separately. Draft, fact-check and owner approval precede public publishing.
 
-Keep navigation lightweight. Avoid third-party menu scripts, heavy icon/font dependencies, layout shifts and blocking scripts. Load page content without requiring the menu JavaScript to run.
+## Automation truth and safety
 
-## Platform adapters
+The 1,000-repository coordination goal is a roadmap, not a live one-click capability. A fork alone grants no permission to other repositories. Every target must be registered, authorized and governed by least privilege, policy checks, CI, approval gates and append-only audit evidence.
 
-1. **Vercel:** shared app-shell navigation using the five primary routes.
-2. **Blogger:** XML-compatible theme markup; preserve Blogger widget IDs and data tags.
-3. **GitHub:** README/profile/Pages links are static navigation, not a dynamic application shell.
-4. **Cloudflare:** static delivery only after the relevant project, zone and deployment are verified.
+Private Vault data, credentials and secrets must never be embedded in the hub or public catalogue. Login, SSO, encrypted Vault access, scheduled publishing and cross-app session sharing are not implemented by this static hub.
 
-Every adapter must use the same labels and information hierarchy, but must be tested independently. A specification is not proof of a deployed adapter.
+## Platform adapters and status
 
-## Status
-
-**Specification updated in T-11.** The five-item flat menu is the target contract. Vercel, Blogger, GitHub Pages and Cloudflare adapters are not certified as deployed by this document. Production changes require separate validation and authorization.
+Vercel, Blogger, GitHub Pages and Cloudflare adapters must be tested separately. The existence of this hub is not proof of production deployment or theme publication. Production changes require explicit deployment authorization and independent verification.
