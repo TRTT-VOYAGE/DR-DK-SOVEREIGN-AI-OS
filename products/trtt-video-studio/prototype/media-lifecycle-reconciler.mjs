@@ -85,7 +85,6 @@ export function createMediaLifecycleReconciler({
       }
       try {
         await storage.deleteObject({ key: row.objectKey });
-        await quota.release({ tenantId: tenant, reservationId: row.id, bytes: row.size });
         await repository.finishAssetDelete({
           tenantId: tenant,
           id: row.id,
