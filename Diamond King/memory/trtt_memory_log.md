@@ -3738,3 +3738,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **External publishing/deployment:** NOT PERFORMED. The profile change affects the GitHub README only; no custom website was created or deployed.
 - **Total Tiger:** No counter increment; this is a portfolio/documentation improvement, not a new product implementation.
 - **Marker:** founder-profile-msitarzewski-inspired-readme-merged-20261204
+
+
+### Profile README destination clarification — 2026-12-04
+
+- **Correction to the preceding portfolio record:** PR #24 redesigned the README in the existing TRTT-VOYAGE/ABU-TAHER repository. It is a polished founder portfolio page, but it does not automatically render as the GitHub account's special profile README.
+- **Verified account login:** GitHub repository metadata identifies the owner login as TRTT-VOYAGE.
+- **Special profile README rule:** The account-level profile README requires a repository named exactly TRTT-VOYAGE with a root README.md. An organization repository search for that exact repository did not find it.
+- **Status:** ABU-TAHER portfolio README — MERGED and main read-back PASS. Account-level profile README — NOT CREATED / NOT YET VERIFIED.
+- **Boundary:** No new repository was created in this task. Ask the Owner before creating TRTT-VOYAGE/TRTT-VOYAGE or moving/copying the portfolio content there.
+- **Marker:** github-profile-readme-special-repo-not-present-20261204
