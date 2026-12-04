@@ -351,7 +351,13 @@ test('lifecycle delegates password reset and session revocation atomically when 
   let f;
   const atomicCalls = [];
   const atomicLifecycle = {
-    async verifyEmailChallenge() { return null; },
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
     async completePasswordReset(input) {
       atomicCalls.push(['reset', input]);
       return { accountId: 'account-1' };
@@ -376,7 +382,13 @@ test('lifecycle uses atomic compare-and-swap password update when configured', a
   let f;
   const atomicCalls = [];
   const atomicLifecycle = {
-    async verifyEmailChallenge() { return null; },
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
     async completePasswordReset() { return null; },
     async changePasswordAndRevokeSessions(input) { atomicCalls.push(input); return true; },
     async deactivateAccountAndRevokeSessions() { return null; }
@@ -399,7 +411,13 @@ test('lifecycle uses atomic account deactivation and session revocation when con
   let f;
   const atomicCalls = [];
   const atomicLifecycle = {
-    async verifyEmailChallenge() { return null; },
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
     async completePasswordReset() { return null; },
     async changePasswordAndRevokeSessions() { return true; },
     async deactivateAccountAndRevokeSessions(input) {
@@ -424,7 +442,13 @@ test('lifecycle uses atomic account deactivation and session revocation when con
 
 test('lifecycle fails closed when atomic repository rejects a password change race', async () => {
   const atomicLifecycle = {
-    async verifyEmailChallenge() { return null; },
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
     async completePasswordReset() { return null; },
     async changePasswordAndRevokeSessions() {
       throw Object.assign(new Error('Password changed concurrently; authenticate again.'), { code: 'PASSWORD_CHANGE_CONFLICT' });
