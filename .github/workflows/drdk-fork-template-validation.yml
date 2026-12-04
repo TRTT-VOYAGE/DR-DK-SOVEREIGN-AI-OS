@@ -1,0 +1,69 @@
+name: DR-DK Fork Template Validation
+
+on:
+  push:
+    branches:
+      - "feature/**"
+    paths:
+      - "templates/DR-DK-FORK-TEMPLATE/**"
+      - ".github/workflows/drdk-fork-template-validation.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "templates/DR-DK-FORK-TEMPLATE/**"
+      - ".github/workflows/drdk-fork-template-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-fork-template-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate template configuration
+        run: python -m json.tool templates/DR-DK-FORK-TEMPLATE/site-config.json > /dev/null
+      - name: Assert nine catalogue entries and roadmap boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          config = json.loads(Path("templates/DR-DK-FORK-TEMPLATE/site-config.json").read_text())
+          assert len(config["products"]) == 9, len(config["products"])
+          assert config["goal_status"] == "ROADMAP_NOT_LIVE"
+          print("nine products and roadmap boundary: PASS")
+          PY
+      - name: Compile daily draft generator
+        run: python -m py_compile templates/DR-DK-FORK-TEMPLATE/scripts/create_daily_draft.py
+      - name: Check JavaScript syntax
+        run: node --check templates/DR-DK-FORK-TEMPLATE/main.js
+      - name: Verify required template files
+        run: |
+          test -s templates/DR-DK-FORK-TEMPLATE/README.md
+          test -s templates/DR-DK-FORK-TEMPLATE/index.html
+          test -s templates/DR-DK-FORK-TEMPLATE/main.js
+          test -s templates/DR-DK-FORK-TEMPLATE/style.css
+          test -s templates/DR-DK-FORK-TEMPLATE/.github/workflows/auto-setup.yml
+          test -s templates/DR-DK-FORK-TEMPLATE/.github/workflows/daily-editorial-draft.yml
+      - name: Generate and verify all seven daily draft sections
+        run: |
+          cd templates/DR-DK-FORK-TEMPLATE
+          python scripts/create_daily_draft.py
+          draft="editorial/drafts/$(date -u +%F).md"
+          test -s "$draft"
+          for heading in "Curated general news" "Travel news" "GitHub news" "Travel diary" "Diamond King AI / build journal" "Diamond Raja owner diary" "Daily free tool"; do
+            grep -Fq "$heading" "$draft"
+          done
+          echo "six editorial streams plus one free-tool brief: PASS"
