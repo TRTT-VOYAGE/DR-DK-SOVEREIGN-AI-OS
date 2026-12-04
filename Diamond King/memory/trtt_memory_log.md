@@ -3652,3 +3652,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Portfolio hypotheses:** AI Builder Workbench; Freelancer Business Desk; Travel Operations Planner; Creator Growth Studio; Personal Utility Vault. These are roadmap candidates requiring customer and market validation, not claims of demand.
 - **Counter:** Do not increment Total Tiger for an open PR or planning artifact. Adjust only after substantive merge, passing checks and main-branch read-back under existing evidence rules.
 - **Marker:** `t2-owner-500-tools-saas-command-center-pr12-20261204`
+
+
+### T-2 merge and CI verification addendum — 2026-12-04
+
+- **SaaS Command Center PR #12:** MERGED — https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/12
+- **Merge commit:** 5c4f57b13fbef2529c36e2bee4f9b5ad328f9531.
+- **Verified main read-back:** Command Center page, source parser, T-2 roadmap, README entry and original owner list all fetched from main. The 500-TOOLS-LIST.md blob SHA remains exactly `4d7e8acf8236dffc66797c2cae020cb04deaaf65`; source preserved unchanged.
+- **SaaS PR checks:** PASS — 10/10 Node tests (7 Agent Trace Lab + 3 new catalogue tests); module syntax check PASS; command-center source-boundary checks PASS.
+- **Repository docs validation:** PASS — 3 Python unit tests; README resource validation reported no missing files or links.
+- **Existing tool-page validation:** PASS — all 30 catalogue pages found; 4 inline JavaScript blocks passed Node syntax checks.
+- **DR-DK memory PR #290:** MERGED — https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/290; merge commit `24beb917c5be292374bdbe19486f887f01c49f3b`. Its two GitHub Actions checks PASS.
+- **Remaining limitations:** Browser runtime/device compatibility not independently tested in this run; GitHub Pages publication not verified. Product remains a browser-local planning MVP, not production SaaS.
+- **Counter:** Total Tiger unchanged at 291. This T-2 delivery is a planning/catalogue MVP and does not count as a production SaaS release.
+- **Marker:** `t2-500-tools-saas-command-center-merged-ci-main-readback-20261204`
