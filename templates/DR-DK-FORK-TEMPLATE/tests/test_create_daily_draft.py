@@ -88,7 +88,7 @@ class DailyDraftTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ISO"):
             GENERATOR.load_evidence(self.manifest)
     def test_existing_daily_draft_is_never_overwritten(self):
-        self.write_manifest({"items": []})
+        self.manifest.write_text('{"items": []}', encoding="utf-8")
         self.output.mkdir(parents=True)
         from datetime import datetime, timezone
         existing = self.output / f"{datetime.now(timezone.utc).date().isoformat()}.md"
