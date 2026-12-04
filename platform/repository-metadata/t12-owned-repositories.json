@@ -142,7 +142,7 @@
   ],
   "last_updated": "2026-12-04",
   "menu": {
-    "status": "source_changes_in_feature_branch_pending_review",
+    "status": "central_registry_and_os_shell_in_feature_branch_pending_review",
     "style": "dark_black_gold",
     "primary_links": [
       "Home",
@@ -161,7 +161,8 @@
       "dark_theme",
       "keyboard_accessibility"
     ],
-    "source": "apps/diamond-king-hub/DIAMOND-KING-MENU-SPEC.md"
+    "source": "apps/diamond-king-hub/DIAMOND-KING-MENU-SPEC.md",
+    "registry": "platform/navigation/saas-workspaces.json"
   },
   "daily_editorial_queue": [
     "travel_news_draft",
