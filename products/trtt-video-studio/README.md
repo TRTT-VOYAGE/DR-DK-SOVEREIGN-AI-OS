@@ -444,3 +444,21 @@ New focused tests:
 The verified-principal resolver now marks its trusted output with verified: true, allowing server-side media services to distinguish a resolved principal from an unverified identity payload.
 
 **Evidence boundary:** repository tests use scripted fake PostgreSQL pools. They validate SQL shape, transaction ordering and tenant parameters but do not execute migration 004 against a live PostgreSQL server or prove real RLS behavior. The media-ingest tests use an in-memory repository and fake provider adapter. No S3/R2/GCS provider, credentials, multipart network transfer, malware scanner, encryption/key management, real quota ledger, retention policy, scheduled maintenance worker, or user media upload is connected. Production rollout remains blocked on a concrete private storage adapter, transactional quota implementation, live migration/RLS verification, provider failure drills and authenticated API route integration.
+
+
+## T14 identity transport and encrypted email delivery increment
+
+The feature branch adds two optional server-side modules:
+
+- `prototype/identity-http-server.mjs` exposes registration, login, email verification, password-reset request/completion, authenticated password change, account deactivation and logout routes. It applies strict JSON field allowlists, bounded request bodies, exact-origin CORS, no-store/security headers, sanitized failures and verified-session subject binding. Password change and deactivation never accept a browser-supplied account ID.
+- `prototype/identity-email-outbox.mjs` adapts the existing identity mailer port to an encrypted durable outbox and provides a bounded worker with lease-aware delivery, retry backoff and dead-letter handling.
+- `prototype/postgres-identity-outbox-repository.mjs` implements parameterized PostgreSQL queue operations using `FOR UPDATE SKIP LOCKED` and lease-token compare-and-set transitions.
+- Migration `007_video_studio_identity_email_outbox.sql` stores ciphertext envelopes, not raw verification/reset tokens.
+
+### Integration contract and limits
+
+The HTTP server is a separate injectable transport; it is not yet mounted into the existing project/media API server. Supply the exact configured `identityIssuer`, an opaque-session `authenticate(token)` adapter, the existing identity lifecycle service, and an exact HTTPS origin allowlist. Bearer tokens are returned only in a no-store login response. This increment does not implement browser cookies, CSRF tokens, MFA, OAuth/OIDC, password-hash cryptography, a KMS, an email provider, or deployment configuration.
+
+The outbox requires a KMS-backed authenticated-encryption adapter with key rotation and context binding. It must not be configured with a home-grown cipher or plaintext fallback. The delivery adapter should honor the supplied idempotency key because a provider may accept a message even if the worker loses its database lease before marking delivery. The SQL migration, concurrency behavior, KMS integration, provider delivery, and end-to-end account flows have not been tested against live infrastructure.
+
+**Verification status:** focused Node test files were added for HTTP contracts, encrypted payload handling, retries, dead-letter transitions and SQL contracts. They have not yet been executed in this session; CI results must be checked on the pull request before reporting PASS. Live database, KMS, mail provider, browser security, abuse/load, and production deployment remain **NOT TESTED**.
