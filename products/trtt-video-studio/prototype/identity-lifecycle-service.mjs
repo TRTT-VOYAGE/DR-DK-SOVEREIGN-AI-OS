@@ -58,7 +58,7 @@ function validatePassword(value) {
       'INVALID_PASSWORD'
     );
   }
-  if (value.includes('\\0')) throw new IdentityError('Password contains an invalid character.', 'INVALID_PASSWORD');
+  if (value.includes('\0')) throw new IdentityError('Password contains an invalid character.', 'INVALID_PASSWORD');
   return value;
 }
 
