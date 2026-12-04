@@ -33,6 +33,8 @@ The public-facing navigation standard has five primary destinations:
 - **Content** groups News, Blog and Studio.
 - **About** contains TRTT Voyage, editorial policy and contact details.
 
+Travel-first properties may use **Explore** as the display label for Products and **News** as the display label for Content. This is a label adaptation only; keep the same five destinations and do not add menu levels.
+
 Use normal page links, not nested dropdowns or desktop mega-menus. Category pages should present clear cards or short lists. On mobile, use one flat drawer with the same five destinations. Search may remain a separate control.
 
 ## What this repository is
