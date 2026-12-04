@@ -1,6 +1,6 @@
 const ACTIONS = new Set([
-  'register', 'login', 'password_reset', 'verify_email',
-  'change_password', 'deactivate'
+  'register', 'login', 'verify_email', 'password_reset_request',
+  'password_reset_complete', 'password_change', 'account_deactivate'
 ]);
 
 function requireAdapter(value, method, label) {
