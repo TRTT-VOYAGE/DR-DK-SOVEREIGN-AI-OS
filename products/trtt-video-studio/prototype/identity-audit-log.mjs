@@ -144,7 +144,19 @@ export function createMemoryIdentityAuditRepository() {
       if (!Number.isSafeInteger(afterSequence) || afterSequence < 0 ||
           !Number.isSafeInteger(limit) || limit < 1 || limit > 500) throw new RangeError('Audit page bounds are invalid.');
       return Object.freeze((streams.get(streamFingerprint) ?? [])
-        .filter(row => row.sequence > afterSequence).slice(0, limit).map(row => Object.freeze(structuredClone(row))));
+        .filter(row => row.sequence > afterSequence).slice(0, limit).map(row => {
+          const { sequence, previousHash, eventHash, ...payload } = row;
+          return Object.freeze({
+            id: payload.id,
+            streamFingerprint,
+            sequence,
+            eventType: payload.eventType,
+            occurredAt: payload.occurredAt,
+            payload: Object.freeze(structuredClone(payload)),
+            previousHash,
+            eventHash
+          });
+        }));
     },
     async verifyStream(streamFingerprint) {
       const rows = streams.get(streamFingerprint) ?? [];
