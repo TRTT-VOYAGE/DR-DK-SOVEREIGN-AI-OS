@@ -105,6 +105,7 @@ export function createIdentityAuditLog({ repository, fingerprintKey, clock = () 
     }
     return Object.freeze({
       id: persisted.id,
+      streamFingerprint: event.accountFingerprint ?? event.actorFingerprint,
       eventType: event.eventType,
       occurredAt: event.occurredAt,
       sequence: persisted.sequence,
