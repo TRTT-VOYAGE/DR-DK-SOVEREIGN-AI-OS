@@ -1,5 +1,14 @@
 # DR-DK SOVEREIGN AI OS 👑💎
 
+> 💎 **DR-DK DIAMOND KING OS — One governed repo can coordinate up to 1,000 registered repos.**  
+> *Roadmap target: repository registration, least-privilege permissions, approvals, CI and audit are required; forking alone does not activate automation.*
+
+![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111)
+![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-roadmap-3178C6?logo=typescript&logoColor=white)
+
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
 🦅🔥 **TRTT VOYAGE** · RISE FROM ASHES | Founder  
@@ -22,20 +31,15 @@ DR-DK SOVEREIGN AI OS coordinates work across independent TRTT repositories thro
 | **Products** | [TRTT World Racing workspace](products/trtt-world-racing/README.md) · [Video Studio workspace](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
 | **Navigation** | [Flat navigation contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md) |
 
-## One simple menu
+## One simple Diamond King menu
 
-The public-facing navigation standard has five primary destinations:
+The OS hub now presents **Home · Blog · News · Video · Godown · Vault · AI Chat**, with a separate header search shortcut, a large central search field, a Bangla/English switch and a login status link.
 
-**Home · Products · Tools · Content · About**
+The home page shows nine visual destination cards: SOVEREIGN AI OS, Command Center, Learning Journey, IDEAS GODOWN, Private Vault, Video Studio, News Blog, DK Shop and TRTT Voyage. Cards show honest availability labels; private destinations are not exposed as public repository links, and unverified app URLs are not guessed.
 
-- **Products** groups the independent SaaS workspaces.
-- **Tools** opens a category page for practical utilities.
-- **Content** groups News, Blog and Studio.
-- **About** contains TRTT Voyage, editorial policy and contact details.
+Use flat links, not nested dropdowns or mega-menus. On mobile, the same navigation appears in a simple drawer. The local search filters the nine-card catalogue; it is not yet a global search service across all SaaS products.
 
-Travel-first properties may use **Explore** as the display label for Products and **News** as the display label for Content. This is a label adaptation only; keep the same five destinations and do not add menu levels.
-
-Use normal page links, not nested dropdowns or desktop mega-menus. Category pages should present clear cards or short lists. On mobile, use one flat drawer with the same five destinations. Search may remain a separate control.
+See the [Diamond King Hub](apps/diamond-king-hub/) and [Unified Hub Navigation Contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md).
 
 ## What this repository is
 
