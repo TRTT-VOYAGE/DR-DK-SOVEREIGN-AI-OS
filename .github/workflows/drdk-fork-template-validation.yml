@@ -45,8 +45,14 @@ jobs:
           assert config["goal_status"] == "ROADMAP_NOT_LIVE"
           print("nine products and roadmap boundary: PASS")
           PY
-      - name: Compile daily draft generator
-        run: python -m py_compile templates/DR-DK-FORK-TEMPLATE/scripts/create_daily_draft.py
+      - name: Compile daily draft generator and tests
+        run: |
+          python -m py_compile \
+            templates/DR-DK-FORK-TEMPLATE/scripts/create_daily_draft.py \
+            templates/DR-DK-FORK-TEMPLATE/tests/test_create_daily_draft.py
+      - name: Run editorial generator regression tests
+        working-directory: templates/DR-DK-FORK-TEMPLATE
+        run: python -m unittest discover -s tests -v
       - name: Check JavaScript syntax
         run: node --check templates/DR-DK-FORK-TEMPLATE/main.js
       - name: Verify required template files
