@@ -3605,3 +3605,9 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Daily GitHub Actions workflow runs Python compilation and tests before draft generation.
 - No news scraping, AI generation, Blogger publishing, deployment, secrets or cross-repository access added.
 - Changes remain on feature/t1-fork-template-editorial-workflow-20261204 in PR #285; merge status remains pending verified PR/check read-back.
+
+
+## 2026-12-04 — T-5 verification addendum
+- Root validation workflow run #22 / run ID 47411518643 completed SUCCESS on head `7b8ea1d990aa2fc2504d2a2a21e58a30d3dde454`; all 14 steps passed, including seven evidence-aware regression tests and draft-section generation.
+- The first CI attempt exposed a faulty test fixture (the existing-draft test wrapped an empty manifest as an evidence record); the fixture was corrected and the rerun passed. The failure and correction are retained in Actions history.
+- PR #285 remains OPEN / NOT MERGED. Compare: 34 commits ahead, 3 behind main; no PR reviews recorded; branch-protection requirements remain NOT VERIFIED (403). No bypass or merge.
