@@ -30,7 +30,7 @@ AI Chat is a top-level shortcut, not a tenth card. Use verified routes only. Pri
 
 ## Cross-SaaS navigation
 
-All product shells should consume one centrally governed product/navigation registry. Each SaaS remains an independently deployable product with its own data boundary and health status. Shared navigation does not imply shared unrestricted data access.
+The OS shell now loads the nine-card catalogue from platform/navigation/saas-workspaces.json. Other product shells should consume the same centrally governed product/navigation registry as adapters are implemented. Each SaaS remains an independently deployable product with its own data boundary and health status. Shared navigation does not imply shared unrestricted data access.
 
 ## Localization, theme and accessibility
 
