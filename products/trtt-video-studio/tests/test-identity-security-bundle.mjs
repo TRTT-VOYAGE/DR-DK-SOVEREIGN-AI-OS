@@ -36,7 +36,7 @@ function validOptions(overrides = {}) {
 test('security bundle composes all PostgreSQL and application adapters', () => {
   const bundle = createVideoStudioIdentitySecurityBundle(validOptions());
   for (const name of [
-    'rateLimitRepository', 'auditRepository', 'sessionRepository',
+    'rateLimitRepository', 'auditRepository', 'sessionRepository', 'atomicLifecycle',
     'rawRateLimiter', 'rateLimiter', 'auditLog', 'securityEvents',
     'credentialPolicy', 'principalResolver', 'sessionManager'
   ]) assert.ok(bundle[name], name);
