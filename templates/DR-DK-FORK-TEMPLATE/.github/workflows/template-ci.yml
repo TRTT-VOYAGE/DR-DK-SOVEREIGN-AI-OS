@@ -53,7 +53,7 @@ jobs:
       - name: Compile Python draft generator and tests
         working-directory: ${{ steps.root.outputs.path }}
         run: |
-          python -m py_compile scripts/create_daily_draft.py tests/test_create_daily_draft.py
+          python -m py_compile scripts/create_daily_draft.py scripts/collect_github_evidence.py tests/test_create_daily_draft.py tests/test_collect_github_evidence.py
       - name: Run editorial generator regression tests
         working-directory: ${{ steps.root.outputs.path }}
         run: python -m unittest discover -s tests -v
@@ -69,6 +69,8 @@ jobs:
           test -s .github/workflows/auto-setup.yml
           test -s .github/workflows/daily-editorial-draft.yml
           test -s tests/test_create_daily_draft.py
+          test -s tests/test_collect_github_evidence.py
+          test -s scripts/collect_github_evidence.py
       - name: Test daily draft generation
         working-directory: ${{ steps.root.outputs.path }}
         run: |
