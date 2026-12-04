@@ -1,60 +1,70 @@
-# Diamond King ChatGPT-6 — Flat Navigation Contract
+# DR-DK Diamond King unified menu — T-1
 
-**Human Owner:** Abu Taher / DIAMOND RAJA  
+**Owner:** Abu Taher — Owner & Publisher  
 **AI collaborator:** Diamond King ChatGPT-6  
-**Governance:** DR-DK SOVEREIGN AI OS 👑💎
+**Governance:** DR-DK SOVEREIGN AI OS 👑💎  
+**Trigger record:** T-1 final prompt · total Tiger count 250
 
-## Goal
+## Experience model
 
-Provide one clear, consistent menu across TRTT Voyage web pages, SaaS pages, Blogger layouts and repository landing pages. Keep the menu short. Avoid nested dropdowns, desktop mega-menus and deeply nested navigation.
+A fast, mobile-first, low-clutter navigation system based on a short top bar, prominent search and visual category discovery. This is an original DR-DK design; it does not copy another site's branding, assets or code.
 
-## Primary menu
+## Top navigation
 
-Use these five top-level destinations, in this order:
+- Brand: 💎 DR-DK
+- Home
+- Blog
+- News
+- Video
+- Godown
+- Vault
+- AI Chat
+- Search
+- Sign-in only when a real identity provider and route are configured
 
-1. **Home** — the main TRTT Voyage landing page.
-2. **Products** — a directory of independent SaaS products and workspaces.
-3. **Tools** — a directory of utilities grouped by category.
-4. **Content** — a landing page linking to News, Blog and Studio.
-5. **About** — TRTT Voyage, editorial policy and contact information.
+Keep the primary navigation flat. Do not add mega-menus or nested dropdowns. On small screens, use a compact drawer with large tap targets and the same information architecture.
 
-Search is a separate control, not a menu dropdown.
+## Search
 
-## Site-specific display labels
+Search is a first-class control in the hero area. It filters the registered SaaS/category cards immediately. Search results must only expose registered routes; unknown routes remain labelled as pending rather than linking to guessed URLs.
 
-Keep the same five destinations and information hierarchy across properties. A travel-first property may display **Products** as **Explore** and **Content** as **News** or **News & Blog** when those labels are clearer for its audience. This is a label adaptation, not permission to add extra top-level links or nested dropdowns.
+## Nine category cards
 
-## Page-based discovery (not dropdowns)
+1. **SOVEREIGN AI OS** — the governance and orchestration parent.
+2. **Command Center** — the owner-facing control room.
+3. **Learning Journey** — learning, tutorials and project history.
+4. **IDEAS GODOWN** — the private idea intake and curation workspace.
+5. **Private Vault** — access-controlled storage; never expose private contents.
+6. **Video Studio** — video creation workspace.
+7. **NEWS BLOG** — editorial and publishing workspace.
+8. **DK SHOP** — commerce workspace; route pending verification.
+9. **VOYAGE** — TRTT Voyage travel discovery and publishing.
 
-- The **Products** page displays product cards with a short purpose, honest status and one clear destination link.
-- The **Tools** page displays category cards such as Business, Travel, Developer, Design and Productivity. Security-related tools remain review-gated.
-- The **Content** page links to News, Blog and Studio as three clear destinations.
-- Each destination page owns its detailed links. Do not expose every tool, article, SaaS route or external social link in the global menu.
+AI Chat is also available as a top-level shortcut. It is not counted as a tenth SaaS card.
 
-## Responsive behavior
+## Cross-SaaS navigation
 
-- Desktop: one compact horizontal row of five text links; no hover-only menus or mega-menu panels.
-- Mobile: one menu button opens a flat drawer containing the same five links; no nested expansion levels.
-- Keep large tap targets, clear close behavior, keyboard navigation and visible focus.
-- Search remains independently accessible.
+All product shells should consume one centrally governed product/navigation registry. A card may link only to a verified route. Private products require authentication and authorization; a menu link is not permission to access data. Each SaaS remains an independently deployable product with its own data boundary and health status.
 
-## Accessibility
+## Localization and theme
 
-Use a semantic `nav` landmark, a skip link, descriptive link text, visible focus, sufficient contrast and keyboard support. The mobile menu button must expose its expanded state and control the drawer. Support Escape-to-close and reduced motion.
+- English and Bangla labels are supported by the UI translation dictionary.
+- Use dark styling for the OS shell and support device-aware theme preferences.
+- Provide accessible contrast, visible focus, semantic landmarks, keyboard navigation, Escape-to-close and reduced-motion support.
 
-## Performance
+## Daily editorial pipeline
 
-Keep navigation lightweight. Avoid third-party menu scripts, heavy icon/font dependencies, layout shifts and blocking scripts. Load page content without requiring the menu JavaScript to run.
+The requested daily editorial queue has six distinct draft types: travel news; a free-tool page/update; a public project diary; verified GitHub/project news; TRTT Voyage/product news; and a private personal diary entry.
 
-## Platform adapters
+The pipeline should create drafts and evidence records from GitHub sources. It must not fabricate news, claim unverified releases, expose private diary content, or publish externally without a separately configured and authorized publishing path. Affiliate links (Travelpayouts and Amazon) must be relevant, exact, disclosed and checked.
 
-1. **Vercel:** shared app-shell navigation using the five primary routes.
-2. **Blogger:** XML-compatible theme markup; preserve Blogger widget IDs and data tags.
-3. **GitHub:** README/profile/Pages links are static navigation, not a dynamic application shell.
-4. **Cloudflare:** static delivery only after the relevant project, zone and deployment are verified.
+## Automation truth boundary
 
-Every adapter must use the same labels and information hierarchy, but must be tested independently. A specification is not proof of a deployed adapter.
+The 1,000-repository objective is a roadmap target. Forking one repository does not grant access to other repositories. Real coordination requires explicit registration, least-privilege app permissions, owner approval, per-repository checks, rate limits, audit records and rollback controls.
 
-## Status
+## Delivery stages
 
-**Specification updated in T-11.** The five-item flat menu is the target contract. Vercel, Blogger, GitHub Pages and Cloudflare adapters are not certified as deployed by this document. Production changes require separate validation and authorization.
+- PASS: this specification and initial OS web shell are included in the T-12 feature branch for review.
+- NOT VERIFIED: GitHub About/Topics settings, external SSO, production routes, Blogger theme, Vercel/Cloudflare deployments and the other eight product shells.
+- NOT IMPLEMENTED: live cross-repository one-click execution across 1,000 repositories.
+- BLOCKED: private Vault, Godown contents and unverified product routes remain outside public navigation until access and destination checks are complete.
