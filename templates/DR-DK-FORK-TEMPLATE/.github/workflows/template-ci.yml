@@ -1,0 +1,47 @@
+name: DR-DK Fork Template CI
+
+on:
+  pull_request:
+    paths:
+      - "templates/DR-DK-FORK-TEMPLATE/**"
+  push:
+    branches: [main]
+    paths:
+      - "templates/DR-DK-FORK-TEMPLATE/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: templates/DR-DK-FORK-TEMPLATE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate configuration JSON
+        run: python -m json.tool site-config.json > /dev/null
+      - name: Compile Python draft generator
+        run: python -m py_compile scripts/create_daily_draft.py
+      - name: Validate JavaScript syntax
+        run: node --check main.js
+      - name: Validate required files
+        run: |
+          test -s README.md
+          test -s index.html
+          test -s style.css
+          test -s .github/workflows/auto-setup.yml
+          test -s .github/workflows/daily-editorial-draft.yml
+      - name: Test daily draft generation
+        run: |
+          python scripts/create_daily_draft.py
+          test -s editorial/drafts/$(date -u +%F).md
+          grep -q "Curated general news" editorial/drafts/$(date -u +%F).md
+          grep -q "Daily free tool" editorial/drafts/$(date -u +%F).md
