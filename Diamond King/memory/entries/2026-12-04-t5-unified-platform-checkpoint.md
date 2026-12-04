@@ -17,5 +17,5 @@
 ## T-5 cross-platform status refresh — 2026-12-04
 
 - Vercel latest production deployment for the ALL-LIVE Git repository is READY on main at commit 99e4dde11d81df09820a9c31313272e0e66772a1; matches GitHub main. Custom domain alias not verified.
-- GitLab private newsbot import branch tip reported as 5c0a8af913501d7abb0d97d264c9aeb9714fc9e8; differs from GitHub main 99e4dde11d81df09820a9c31313272e0e66772a1. Mirror is not in sync. Automatic sync and restore not verified.
+- GitLab private newsbot project's actual default main commit is 95cff41c0ca8453c6e8519f6f59899d5b576edc5 (2026-11-20); differs from GitHub main 99e4dde11d81df09820a9c31313272e0e66772a1 (2026-12-04). Mirror is not in sync. Automatic sync and restore not verified.
 - Cloudflare connection remains not verified.
