@@ -55,7 +55,6 @@ test('factory requires lifecycle methods and cryptographic authentication', () =
   assert.throws(() => createIdentityHttpServer({}), /Identity lifecycle service/);
   const state = fixture();
   assert.ok(state.server);
-  state.server.close();
   assert.throws(() => createIdentityHttpServer({
     identity: state.server,
     authenticate() {}
