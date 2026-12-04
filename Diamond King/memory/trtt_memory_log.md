@@ -3611,3 +3611,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Root validation workflow run #22 / run ID 47411518643 completed SUCCESS on head `7b8ea1d990aa2fc2504d2a2a21e58a30d3dde454`; all 14 steps passed, including seven evidence-aware regression tests and draft-section generation.
 - The first CI attempt exposed a faulty test fixture (the existing-draft test wrapped an empty manifest as an evidence record); the fixture was corrected and the rerun passed. The failure and correction are retained in Actions history.
 - PR #285 remains OPEN / NOT MERGED. Compare: 34 commits ahead, 3 behind main; no PR reviews recorded; branch-protection requirements remain NOT VERIFIED (403). No bypass or merge.
+
+
+## 2026-12-04 — T-6 GitHub repository activity evidence intake
+- Added a repository-scoped GitHub REST commit-metadata collector for the daily editorial evidence queue; exact commit URLs and dates are retained, duplicate records are skipped, and owner evidence is preserved.
+- Introduced the separate `github_api_metadata` status so API-record existence is not misrepresented as fact-checking; commit message truth/importance still requires human review.
+- Wired the daily draft workflow to collect repository commit metadata before draft generation; added offline tests and updated CI validation.
+- No general/travel news scraping, cross-repository/private data access, Blogger publishing, deployment or direct main push.
+- T-6 work is in PR #285 on the existing feature branch; validation pending read-back.
