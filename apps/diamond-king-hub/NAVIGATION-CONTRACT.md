@@ -1,66 +1,56 @@
-# Diamond King ChatGPT-6 — Unified Navigation Contract
+# Diamond King ChatGPT-6 — Flat Navigation Contract
 
-**Canonical owner:** Abu Taher / DIAMOND RAJA  
+**Human Owner:** Abu Taher / DIAMOND RAJA  
 **AI collaborator:** Diamond King ChatGPT-6  
-**Design source:** DR-DK SOVEREIGN AI OS 👑💎
+**Governance:** DR-DK SOVEREIGN AI OS 👑💎
 
-## Purpose
-One consistent navigation experience across the TRTT Voyage blog, showroom, SaaS pages and repository landing pages. This file defines the contract; each platform adapter must be separately tested.
+## Goal
 
-## Navigation schema
-- Home
-- Tools
-  - Business & Finance
-  - Travel & Aviation
-  - Developer & Data
-  - Design & Content
-  - Productivity
-  - Security (review-gated)
-- SaaS
-  - Business Workspace
-  - Creator Workspace
-  - Travel Workspace
-  - AI Workspace
-- News
-  - Latest
-  - Travel
-  - Technology & AI
-  - Research & Explainers
-- Blog
-  - Travel Guides
-  - Destinations
-  - Flight & Airport
-  - Visa & Border Information
-  - Tutorials
-- Studio
-  - Thinking Room
-  - Writing & Research
-  - Video Studio
-- About
-  - TRTT Voyage
-  - Editorial Policy
-  - Contact
+Provide one clear, consistent menu across TRTT Voyage web pages, SaaS pages, Blogger layouts and repository landing pages. Keep the menu short. Avoid nested dropdowns, desktop mega-menus and deeply nested navigation.
+
+## Primary menu
+
+Use these five top-level destinations, in this order:
+
+1. **Home** — the main TRTT Voyage landing page.
+2. **Products** — a directory of independent SaaS products and workspaces.
+3. **Tools** — a directory of utilities grouped by category.
+4. **Content** — a landing page linking to News, Blog and Studio.
+5. **About** — TRTT Voyage, editorial policy and contact information.
+
+Search is a separate control, not a menu dropdown.
+
+## Page-based discovery (not dropdowns)
+
+- The **Products** page displays product cards with a short purpose, honest status and one clear destination link.
+- The **Tools** page displays category cards such as Business, Travel, Developer, Design and Productivity. Security-related tools remain review-gated.
+- The **Content** page links to News, Blog and Studio as three clear destinations.
+- Each destination page owns its detailed links. Do not expose every tool, article, SaaS route or external social link in the global menu.
 
 ## Responsive behavior
-- Desktop: top-level navigation with accessible mega-menu panels, category groupings and global search.
-- Mobile: slide-in drawer with tap-only expansion, back/close controls, large targets and focus management.
-- Search: unified search endpoint/index; filter by content type and show honest availability state.
-- Navigation must work without third-party scripts and must not block first content paint.
 
-## Accessibility requirements
-Semantic `nav` landmarks; skip link; `aria-expanded` and `aria-controls`; keyboard operation; Escape-to-close; visible focus; reduced motion; readable contrast; screen-reader labels.
+- Desktop: one compact horizontal row of five text links; no hover-only menus or mega-menu panels.
+- Mobile: one menu button opens a flat drawer containing the same five links; no nested expansion levels.
+- Keep large tap targets, clear close behavior, keyboard navigation and visible focus.
+- Search remains independently accessible.
 
-## Performance requirements
-Critical CSS inline or preloaded; defer menu/search JavaScript; avoid layout shift; lazy-load non-critical images; cache versioned assets; no autoplay; no heavy external font or icon dependency.
+## Accessibility
+
+Use a semantic `nav` landmark, a skip link, descriptive link text, visible focus, sufficient contrast and keyboard support. The mobile menu button must expose its expanded state and control the drawer. Support Escape-to-close and reduced motion.
+
+## Performance
+
+Keep navigation lightweight. Avoid third-party menu scripts, heavy icon/font dependencies, layout shifts and blocking scripts. Load page content without requiring the menu JavaScript to run.
 
 ## Platform adapters
-1. Vercel: shared app-shell component and server/static route list.
-2. Blogger: XML-compatible markup/CSS adapter; preserve widget IDs and Blogger data tags.
-3. GitHub: README/profile and Pages landing-page links; no assumption that repository README is a dynamic app.
-4. Cloudflare: static asset distribution only after zone and deployment configuration are verified.
 
-## Brand and authorship
-Visible product identity: **Diamond King ChatGPT-6**. Human owner/founder: **Abu Taher / DIAMOND RAJA**. Never label the AI as legal owner or repository owner.
+1. **Vercel:** shared app-shell navigation using the five primary routes.
+2. **Blogger:** XML-compatible theme markup; preserve Blogger widget IDs and data tags.
+3. **GitHub:** README/profile/Pages links are static navigation, not a dynamic application shell.
+4. **Cloudflare:** static delivery only after the relevant project, zone and deployment are verified.
+
+Every adapter must use the same labels and information hierarchy, but must be tested independently. A specification is not proof of a deployed adapter.
 
 ## Status
-Specification only. No platform adapter, production route, Blogger theme import, Cloudflare configuration or Vercel deployment is claimed by this document.
+
+**Specification updated in T-11.** The five-item flat menu is the target contract. Vercel, Blogger, GitHub Pages and Cloudflare adapters are not certified as deployed by this document. Production changes require separate validation and authorization.
