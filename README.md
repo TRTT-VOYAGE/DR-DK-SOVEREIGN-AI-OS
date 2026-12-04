@@ -19,18 +19,31 @@
 
 ## Role in the TRTT Voyage ecosystem
 
-DR-DK SOVEREIGN AI OS is the governed orchestration and policy layer for the TRTT Voyage project ecosystem. It is not a replacement for the independent repositories it coordinates, and it does not grant itself authority to merge, publish, deploy, change DNS, access private data, or modify another repository outside an explicitly approved scope.
+DR-DK SOVEREIGN AI OS is the governed orchestration and policy layer for the TRTT Voyage project ecosystem. It coordinates independent repositories through reviewed registry entries and scoped workflows. It does not grant itself authority to publish, deploy, change DNS, access private data, or modify another repository outside the Owner's authorized scope. Scoped PR merges may proceed under the Owner's standing delegation only when required checks and repository protections allow them.
 
 | Ecosystem component | Responsibility | Governance boundary |
 |---|---|---|
 | TRTT Voyage | Public brand, website and publishing ecosystem | Public content and production changes require their own review |
 | DR-DK SOVEREIGN AI OS | Central workflow contracts, repository registry, trigger definitions and verification guidance | Human-governed; scoped actions and evidence required |
-| Diamond King Command Center | Independent owner control desk, operating rules and project memory | Remains independent; this OS README does not absorb or replace it |
+| Diamond King Command Center | Owner-facing control desk and append-only project memory | Works alongside OS-AI; repository history and private data remain separate |
 | Learning Journey | Public learning and project-history documentation | Records progress; does not certify untested capabilities |
 | TRTT Free Tools | Public-facing utility collection | Each tool's availability and status must be verified separately |
 | Founder profile | Public professional identity and portfolio | Claims must remain accurate and evidence-backed |
 
 Private vaults and private idea repositories are intentionally not enumerated as public ecosystem destinations here.
+
+
+## Cross-platform resilience and release architecture
+
+The OS-AI governance model is designed to preserve recoverability across platforms while keeping credentials and deployment permissions isolated per project.
+
+- **GitHub:** reviewed source of truth for the connected TRTT repositories, PRs and workflow evidence.
+- **GitLab:** planned secondary mirror and recovery platform. A repository is marked backed up only after its remote, visibility, commit parity and repeatable synchronization are verified.
+- **Cloudflare:** DNS, edge routing and caching for domains where the relevant zone and service are verified. No DNS or production routing changes are implied by this README.
+- **Vercel:** build previews and project-specific deployments. Verify the linked project, production domain, live alias and latest deployment before describing a product as live.
+- **Blogger:** publishing and theme operations require a dated backup, staging import, functional/accessibility checks and separate production authorization.
+
+Keep tokens in approved secret stores, never in source files, README text, logs or public repository history. GitHub-to-GitLab backup, Cloudflare routing and Vercel deployment are separate integration workflows; do not assume one repository or credential can safely control every service.
 
 ## Capability and execution status
 
@@ -51,7 +64,7 @@ A queued task, trigger selection, workflow dispatch or successful routing receip
 - Inspect the target repository and exact files before making changes.
 - Keep changes limited to the approved task and use a feature branch plus a pull request.
 - Do not push directly to `main`.
-- Do not merge without explicit owner approval; approval does not override failing checks or repository protections.
+- The assistant may merge narrowly scoped PRs under the Owner's standing delegation after verifying target, diff, required checks and mergeability. Stop for failed checks, conflicts, branch protections, unclear scope or high-impact production changes.
 - Do not deploy, publish, alter DNS, rotate secrets, or change production configuration as part of a documentation task.
 - Preserve source ownership, license notices, repository provenance and private/public boundaries.
 - Record what was actually changed, tested, read back and left unverified.
