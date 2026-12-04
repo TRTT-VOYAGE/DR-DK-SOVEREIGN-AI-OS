@@ -3679,3 +3679,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Preservation rule:** Existing Wiki/history is append-only. Add new index links or dated amendments; do not delete, overwrite or silently rewrite previous instructions. When exact prior trigger text cannot be retrieved, label it unavailable instead of guessing.
 - **Total Tiger:** Remains 291 pending a completed, validated T-4 deliverable and main-branch read-back. Do not grant the proposed +20 until the owner confirms the nine-repository Wiki organization is complete to their standard.
 - **Marker:** `t4-github-first-wiki-memory-blog-repair-20261204`
+
+
+### T-4 delivery verification addendum — 2026-12-04
+
+- OS-AI Wiki PR #288 MERGED (0073be0255200b449d420c0723713d4fb5e98e37); check PASS; main Wiki Home read-back PASS.
+- OS-AI T-4 memory/Wiki PR #292 MERGED (8080e30fdba9e6d033330d8583c26b8342613717); both checks PASS; main read-back PASS. The original DR-DK-NEWS-BLOG — NOT VERIFIED registry line was preserved and the blog mapping clarification was appended separately.
+- TRTT Voyage blog Wiki PR #177 MERGED (a967d761638b6979cb2715601e3ffe08e5eb0ba6); 11 files, 319 additions, 0 deletions; Wiki validation, repository validation, regression, build and CodeQL checks PASS; main read-back of Wiki pages, validator, workflow, README and blog index PASS.
+- Command Center Wiki PR #328 MERGED (ce89977676e1d20c60d6e23374f418f2347d8d94); 6 files, 70 additions, 0 deletions; resource validation and analysis PASS; Wiki Home read-back PASS.
+- Learning Journey Wiki PR #29 MERGED (9c6bfdd46430daa8b21274fe76084439cb163911); 6 files, 68 additions, 0 deletions; resource validation PASS; Wiki Home read-back PASS.
+- ABU-TAHER profile Wiki PR #22 MERGED (e913dc76e3c54d81906c71a2631ee46e42940236); 5 files, 55 additions, 0 deletions; no CI checks were configured; Wiki Home read-back PASS.
+- Five public repos now have version-controlled Wiki folders. DK-IDEAS-GODOWN (private) and Private Vault were not changed. Video Studio, a separate DR-DK-NEWS-BLOG repo, DK-SHOP and DK-CHAT-AI remain unverified as separate repositories. Nine-repository completion is NOT MET.
+- No existing Wiki page, blog post, category record, theme widget, Blogger source XML or existing publishing workflow was deleted/rewritten by this T-4 batch. No external service, live Blogger publication, theme installation, deployment, DNS or account settings were changed.
+- Total Tiger remains 291; proposed +20 awaits Owner acceptance and verified mappings for all nine intended repositories.
+- Marker: t4-github-first-wiki-delivery-evidence-20261204
