@@ -3596,3 +3596,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - GitHub Actions validation on the updated PR head was pending at the time of this log update.
 - Scope remains draft-only: no news scraping, AI generation, Blogger publishing, cross-repository access, SSO or production deployment was added.
 - Changes are on feature/t1-fork-template-editorial-workflow-20261204 in PR #285; no direct main push or merge.
+
+
+## 2026-12-04 — T-5 evidence-aware editorial intake
+- Added an optional daily evidence manifest and strict metadata validation for source title, HTTPS URL, source type, publication/check dates, claim list, verification label and corroboration URL requirements.
+- Draft output now distinguishes supplied metadata validation from actual fact-checking; the workflow does not open sources or verify claims. Empty evidence is labelled NO VERIFIED EVIDENCE PROVIDED; invalid records fail generation.
+- Expanded regression coverage for valid/empty evidence, insecure URLs, missing corroboration, malformed claims/dates and preservation of owner-edited drafts.
+- Daily GitHub Actions workflow runs Python compilation and tests before draft generation.
+- No news scraping, AI generation, Blogger publishing, deployment, secrets or cross-repository access added.
+- Changes remain on feature/t1-fork-template-editorial-workflow-20261204 in PR #285; merge status remains pending verified PR/check read-back.
