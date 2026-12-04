@@ -11,13 +11,25 @@
 
 A forkable, mobile-first Diamond King starter: black-and-gold navigation, local catalogue search, nine configurable product cards, and a scheduled editorial-draft workflow.
 
-## What a fork actually does
+## Template status — important
 
-1. Fork the repository.
-2. Enable GitHub Actions in the fork (GitHub may disable Actions on newly forked repositories).
-3. Run **DR-DK OS — Daily Editorial Draft** manually, or wait for its daily schedule.
-4. The workflow creates a dated Markdown draft with six editorial streams plus one daily free-tool brief. It does **not** invent news, publish to Blogger, deploy SaaS, or access other repositories.
-5. Edit `site-config.json` to add destinations you own and have verified.
+This is currently a **template source folder inside DR-DK SOVEREIGN AI OS**, not a separately created GitHub repository. GitHub repository creation is not available through the connected integration in this workflow.
+
+To make it a working standalone starter:
+1. Create a new repository named `DR-DK-FORK-TEMPLATE` in GitHub.
+2. Copy the contents of this folder to the **root** of that new repository (including its root-level `.github/workflows/` directory).
+3. Enable GitHub Actions in the new repository.
+4. In Settings → Actions → General, confirm the workflow token has the minimum required **read and write permissions** for repository contents. Do not grant unrelated permissions.
+5. Run **DR-DK OS — Daily Editorial Draft** manually, or wait for its daily schedule.
+
+The workflows are nested in this source folder here. They will **not** run while they remain nested inside the OS-AI repository; GitHub only discovers workflows from the repository-root `.github/workflows/` directory.
+
+## What the starter actually does
+
+- The setup workflow validates local files and writes a setup report inside its own repository.
+- The daily workflow creates a dated Markdown draft with six editorial streams plus one daily free-tool brief.
+- It does **not** invent news, publish to Blogger, deploy SaaS, or access other repositories.
+- Edit the `products` array in `main.js` to change visible cards, and keep the machine-readable `site-config.json` manifest in sync. Add only destinations you own and have verified.
 
 ## Nine product areas
 
@@ -26,8 +38,8 @@ The catalogue includes Sovereign AI OS, Command Center, Learning Journey, Ideas 
 ## Files
 
 - `index.html`, `style.css`, `main.js`: responsive menu and local search.
-- `site-config.json`: editable nine-card catalogue.
-- `.github/workflows/auto-setup.yml`: safe fork setup on first push/manual dispatch.
+- `site-config.json`: machine-readable nine-card catalogue manifest (keep it in sync with `main.js`).
+- `.github/workflows/auto-setup.yml`: safe fork setup after copied to the repository root.
 - `.github/workflows/daily-editorial-draft.yml`: scheduled draft generator.
 - `scripts/create_daily_draft.py`: creates six-stream daily draft plus one tool brief.
 - `editorial/WORKFLOW.md`: editorial rules and approval path.
