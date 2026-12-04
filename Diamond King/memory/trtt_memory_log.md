@@ -3587,3 +3587,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **No false live claims:** No product was marked LIVE VERIFIED. No Blogger publishing, theme replacement, Vercel/Cloudflare production deployment, DNS change or external release was performed. The SaaS repository's 29 standalone tool pages remain catalogue/source pages until each is tested and its production URL is verified.
 - **Next steps:** Continue repository intake in bounded batches; verify parent/source and license text; deduplicate against the existing 938-path Godown tree; run focused security/dependency/privacy reviews; create OS-AI candidate decisions; audit the 29-page tools catalogue and news workflows; validate the theme on a separate Blogger staging blog before any production import.
 - **Marker:** `t3-ideas-godown-osai-showroom-theme-progress-20261204`.
+
+
+## 2026-12-04 — T-3 editorial generator regression coverage
+- Added three focused Python regression tests for the DR-DK Fork Template daily draft generator: six editorial streams plus a separate seventh free-tool brief; mandatory WAITING FOR OWNER / not-approved / not-published status; and preservation of an existing owner-edited draft.
+- Updated both the nested standalone-template CI and OS-AI root validation workflow to compile and run the test suite.
+- Local verification: PASS — 3 tests, 0 failures.
+- GitHub Actions validation on the updated PR head was pending at the time of this log update.
+- Scope remains draft-only: no news scraping, AI generation, Blogger publishing, cross-repository access, SSO or production deployment was added.
+- Changes are on feature/t1-fork-template-editorial-workflow-20261204 in PR #285; no direct main push or merge.
