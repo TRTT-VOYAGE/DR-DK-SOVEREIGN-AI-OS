@@ -158,9 +158,10 @@ test('registration normalizes email, hashes password and sends one verification 
     password: 'correct horse battery'
   });
   assert.equal(result.accepted, true);
-  assert.equal(result.account.email, 'creator@example.com');
-  assert.equal(result.account.status, 'pending_verification');
-  assert.equal(Object.hasOwn(result.account, 'passwordHash'), false);
+  assert.deepEqual(result, { accepted: true });
+  const stored = [...f.accounts.values()][0];
+  assert.equal(stored.email, 'creator@example.com');
+  assert.equal(stored.status, 'pending_verification');
   assert.equal(f.calls.filter(call => call[0] === 'verificationMail').length, 1);
   assert.equal(f.challenges.size, 1);
 });
@@ -187,7 +188,7 @@ test('verification activates the account and consumes its challenge exactly once
   const token = f.calls.find(call => call[0] === 'verificationMail')[1].token;
   const verified = await f.service.verifyEmail({ token });
   assert.equal(verified.verified, true);
-  assert.equal(verified.account.id, created.account.id);
+  assert.equal(verified.account.id, [...f.accounts.values()][0].id);
   assert.equal(verified.account.status, 'active');
   await assert.rejects(f.service.verifyEmail({ token }), error => error.code === 'INVALID_CHALLENGE');
 });
@@ -315,6 +316,5 @@ test('password verifier exceptions fail closed', async () => {
 test('public account snapshots never expose password hashes or private metadata', async () => {
   const f = fixture();
   const result = await f.service.register({ email: 'creator@example.com', password: 'correct horse battery' });
-  assert.equal(Object.hasOwn(result.account, 'passwordHash'), false);
-  assert.equal(Object.hasOwn(result.account, 'metadata'), false);
+  assert.deepEqual(result, { accepted: true });
 });
