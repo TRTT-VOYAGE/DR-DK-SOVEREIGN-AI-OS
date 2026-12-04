@@ -84,3 +84,27 @@ No external connection, mirror, deployment or publication is implied by the pres
 **Discover → Inspect → Plan → Build → Test → Review → Merge safely → Read back → Report.**
 
 The human Owner retains repository ownership and final authority. Diamond King is an AI collaborator operating under the Owner's direction, not a human founder, legal owner or independent authority.
+
+## About this repository
+
+DR-DK SOVEREIGN AI OS is the human-governed workflow and control plane for the TRTT Voyage ecosystem. It coordinates registered projects through policy, provenance, approvals, scoped automation and evidence-based verification. It is a software governance platform—not a general-purpose computer operating system or an autonomous authority.
+
+## Forkable, multi-repository architecture
+
+**One governed repository can coordinate a fleet of repositories.** The long-term architecture targets up to 1,000 registered repositories through reusable workflows, repository-specific permissions, policy gates, tests, audit records and rate limits. This is a roadmap target—not a verified one-click capability. A fork alone grants no cross-repository access or permission to modify other repositories.
+
+See [FORKING.md](FORKING.md) for the safe onboarding model.
+
+## Resources
+
+- [README](README.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Support](SUPPORT.md)
+- [License](LICENSE)
+- [Repository metadata and Topics proposal](REPOSITORY-METADATA.md)
+
+## Language and implementation policy
+
+Use Python for governance and validation tools, JavaScript/TypeScript for web interfaces and workflow utilities, CSS for presentation, JSON/YAML for configuration, and Markdown for policy and architecture. Add languages only when they provide tested functionality; never add filler code to manipulate GitHub language statistics.
