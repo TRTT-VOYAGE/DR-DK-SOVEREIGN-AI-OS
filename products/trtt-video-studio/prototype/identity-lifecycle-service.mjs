@@ -37,7 +37,7 @@ function normalizeEmail(value) {
   }
   const normalized = value.normalize('NFKC').toLowerCase();
   const at = normalized.lastIndexOf('@');
-  if (at < 1 || at === normalized.length - 1 || /\\s/.test(normalized)) {
+  if (at < 1 || at === normalized.length - 1 || /\s/.test(normalized)) {
     throw new IdentityError('A valid email address is required.', 'INVALID_EMAIL');
   }
   const local = normalized.slice(0, at);
@@ -209,7 +209,7 @@ export function createIdentityLifecycleService({
       token: challenge.token,
       expiresAt: challenge.expiresAt
     });
-    return Object.freeze({ accepted: true, account: publicAccount(account) });
+    return Object.freeze({ accepted: true });
   }
 
   async function login({ email, password, requestKey } = {}) {
