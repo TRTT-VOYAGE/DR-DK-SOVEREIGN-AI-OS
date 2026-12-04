@@ -71,7 +71,8 @@ export function createPostgresIdentityRateLimitRepository({ pool } = {}) {
            UPDATE video_studio_identity_rate_limits AS current
            SET blocked_until = CASE
              WHEN bumped.hits > $6
-             THEN COALESCE(current.blocked_until, to_timestamp($4 + $7))
+             THEN GREATEST(COALESCE(current.blocked_until, to_timestamp($4)), to_timestamp($4 + $7))
+             WHEN current.blocked_until <= to_timestamp($4) THEN NULL
              ELSE current.blocked_until
            END
            FROM bumped
