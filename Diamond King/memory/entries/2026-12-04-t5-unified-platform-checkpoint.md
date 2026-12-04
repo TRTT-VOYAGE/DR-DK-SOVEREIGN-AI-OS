@@ -12,3 +12,10 @@
 - Human owner remains Abu Taher / DIAMOND RAJA. AI collaborator identity is Diamond King ChatGPT-6; do not claim AI legal ownership.
 - Legacy dashboard user-facing name/path changed to Diamond King ChatGPT-6 in active OS-AI files. Historical repository snapshots and commit history are preserved for provenance.
 - No production deployment, Blogger publishing, DNS change, secrets change, billing activation or source-repository deletion performed.
+
+
+## T-5 cross-platform status refresh — 2026-12-04
+
+- Vercel latest production deployment for the ALL-LIVE Git repository is READY on main at commit 99e4dde11d81df09820a9c31313272e0e66772a1; matches GitHub main. Custom domain alias not verified.
+- GitLab private newsbot import branch tip reported as 5c0a8af913501d7abb0d97d264c9aeb9714fc9e8; differs from GitHub main 99e4dde11d81df09820a9c31313272e0e66772a1. Mirror is not in sync. Automatic sync and restore not verified.
+- Cloudflare connection remains not verified.
