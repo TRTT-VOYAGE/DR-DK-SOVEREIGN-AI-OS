@@ -20,7 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate six-stream editorial draft
+      - name: Validate editorial evidence and regression tests
+        run: |
+          python -m py_compile scripts/create_daily_draft.py
+          python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Generate evidence-aware daily draft
         run: python scripts/create_daily_draft.py
       - name: Commit daily draft
         run: |
@@ -31,5 +35,5 @@ jobs:
             echo "Draft already exists; nothing to commit."
             exit 0
           fi
-          git commit -m "content: create daily editorial draft"
+          git commit -m "content: create evidence-aware daily editorial draft"
           git push
