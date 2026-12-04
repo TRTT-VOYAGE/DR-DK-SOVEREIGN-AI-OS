@@ -19,7 +19,7 @@ function canonical(value) {
 }
 
 function requirePool(pool) {
-  if (!pool || typeof pool.connect !== 'function') throw new TypeError('A PostgreSQL pool with connect() is required.');
+  if (!pool || typeof pool.connect !== 'function' || typeof pool.query !== 'function') throw new TypeError('A PostgreSQL pool with connect() and query() is required.');
 }
 
 function validateEvent(event) {
