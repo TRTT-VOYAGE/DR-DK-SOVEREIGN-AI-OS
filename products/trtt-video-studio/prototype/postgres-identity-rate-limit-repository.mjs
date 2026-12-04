@@ -17,7 +17,7 @@ function safeDigest(value) {
 }
 
 const ACTION = /^[a-z_]{3,32}$/;
-const DIMENSION = /^(ip|account|email|device)$/;
+const DIMENSION = /^(ip|account|email|device|key)$/;
 
 /**
  * Atomic PostgreSQL fixed-window counter adapter.
