@@ -51,6 +51,9 @@ The catalogue includes Sovereign AI OS, Command Center, Learning Journey, Ideas 
 - `scripts/collect_news_feeds.py`: collects RSS/Atom metadata from owner-authorized feeds only.
 - `editorial/sources/feeds.json`: owner-managed feed registry; empty by default.
 - `tests/test_collect_news_feeds.py`: offline RSS/Atom collector regression tests.
+- `scripts/collect_news_feeds.py`: collects RSS/Atom metadata from owner-authorized feeds only.
+- `editorial/sources/feeds.json`: owner-managed feed registry; empty by default.
+- `tests/test_collect_news_feeds.py`: offline RSS/Atom collector regression tests.
 - `editorial/evidence/daily.json`: optional source-evidence intake manifest.
 - `editorial/WORKFLOW.md`: evidence contract, editorial rules and approval path.
 
