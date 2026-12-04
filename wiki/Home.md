@@ -19,3 +19,5 @@ Govern nine distinct SaaS products under one operating system while preserving i
 
 ## Evidence labels
 PASS, FAIL, NOT TESTED, NOT VERIFIED, BLOCKED, WAITING FOR OWNER. Repository activity is not product delivery; prioritize tested behavior and user value.
+
+- [T-4 GitHub-First Program and Recovered Trigger Record](T4-GitHub-First-Program.md)
