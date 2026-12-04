@@ -115,5 +115,13 @@
       "statusBn": "ওয়েবসাইট",
       "access": "public"
     }
+  ],
+  "daily_editorial_queue": [
+    "travel_news_draft",
+    "free_tool_page_or_update",
+    "public_project_diary",
+    "verified_github_project_news",
+    "diamond_king_ai_collaborator_update",
+    "private_owner_only_personal_diary"
   ]
 }
