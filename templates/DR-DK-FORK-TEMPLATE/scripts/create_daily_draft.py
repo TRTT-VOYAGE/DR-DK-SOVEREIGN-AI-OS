@@ -13,7 +13,7 @@ STREAMS = [
     ("05-diamond-king-journal", "Diamond King AI / build journal", "Report only work that can be verified in GitHub commits, PRs, tests or deployments. Separate completed, blocked and not-tested items."),
     ("06-owner-diary", "Diamond Raja owner diary", "Use only facts and experiences supplied or explicitly approved by the owner. Never invent private thoughts, events or personal history."),
 ]
-ALLOWED_VERIFICATION = {"primary_source_checked", "two_source_correlated", "owner_supplied"}
+ALLOWED_VERIFICATION = {"primary_source_checked", "two_source_correlated", "owner_supplied", "github_api_metadata"}
 REQUIRED_FIELDS = {"title", "source_url", "source_type", "published_at", "checked_at", "claims", "verification_status"}
 
 def validate_date(value: str, field: str, index: int) -> None:
@@ -74,6 +74,7 @@ def add_evidence_section(lines: list[str], items: list[dict]) -> None:
     lines.extend([
         f"Evidence records supplied: {len(items)}. Metadata validation: PASS. Independent source review: NOT PERFORMED BY WORKFLOW.",
         "Every claim remains subject to human source review and owner approval; a valid manifest is not proof that its claims are true.",
+        "GitHub API metadata confirms repository records only; it does not validate the truth of a commit message or the significance of a change.",
         "",
     ])
     for index, item in enumerate(items, start=1):
@@ -83,7 +84,7 @@ def add_evidence_section(lines: list[str], items: list[dict]) -> None:
             f"- Source type: {item['source_type']}",
             f"- Published / updated: {item['published_at']}",
             f"- Checked by submitter: {item['checked_at']}",
-            f"- Submitter verification label: {item['verification_status']}",
+            f"- Evidence status: {item['verification_status']}",
             "- Claims:",
         ])
         lines.extend([f"  - {claim}" for claim in item["claims"]])
