@@ -16,7 +16,7 @@ A forkable, mobile-first Diamond King starter: black-and-gold navigation, local 
 1. Fork the repository.
 2. Enable GitHub Actions in the fork (GitHub may disable Actions on newly forked repositories).
 3. Run **DR-DK OS — Daily Editorial Draft** manually, or wait for its daily schedule.
-4. The workflow creates a dated Markdown draft with six editorial sections. It does **not** invent news, publish to Blogger, deploy SaaS, or access other repositories.
+4. The workflow creates a dated Markdown draft with six editorial streams plus one daily free-tool brief. It does **not** invent news, publish to Blogger, deploy SaaS, or access other repositories.
 5. Edit `site-config.json` to add destinations you own and have verified.
 
 ## Nine product areas
@@ -29,19 +29,21 @@ The catalogue includes Sovereign AI OS, Command Center, Learning Journey, Ideas 
 - `site-config.json`: editable nine-card catalogue.
 - `.github/workflows/auto-setup.yml`: safe fork setup on first push/manual dispatch.
 - `.github/workflows/daily-editorial-draft.yml`: scheduled draft generator.
-- `scripts/create_daily_draft.py`: creates six-stream daily draft files.
+- `scripts/create_daily_draft.py`: creates six-stream daily draft plus one tool brief.
 - `editorial/WORKFLOW.md`: editorial rules and approval path.
 
-## Editorial streams (six per day)
+## Six editorial streams (plus one daily free tool)
 
 1. Curated general news — only from cited, checked sources.
 2. Travel news — source/date/fact check required.
 3. GitHub news — repository events, commits and PRs verified against GitHub.
 4. Travel diary — labelled as a draft until the author supplies/approves the experience.
 5. Diamond King AI/build journal — only verified work; AI-authored notes labelled.
-6. One free tool — one useful tool brief per day; test claims before publication.
+6. Diamond Raja owner diary — owner-supplied facts and experiences only; never invented.
 
-All six are **drafts**. A human must fact-check, review affiliate disclosures and approve Blogger publication. The workflow does not auto-publish.
+**Daily free tool:** one useful tool brief for a relevant page, with test evidence, limitations and a privacy note.
+
+All seven outputs are **drafts**. A human must fact-check, review affiliate disclosures and approve Blogger publication. The workflow does not auto-publish.
 
 ## Affiliate links
 
@@ -53,7 +55,7 @@ The workflows request only repository contents write permission to create files 
 
 ## Local preview
 
-Open `index.html` in a browser. Search filters the nine-card catalogue locally; it is not global search across SaaS products.
+Open `index.html` in a browser. Search filters the nine-card catalogue locally; it is not global search across SaaS products. Login is a navigation placeholder; no authentication or SSO is implemented.
 
 **Owner / Publisher:** Abu Taher — TRTT Voyage  
 **AI collaborator:** Diamond King  
