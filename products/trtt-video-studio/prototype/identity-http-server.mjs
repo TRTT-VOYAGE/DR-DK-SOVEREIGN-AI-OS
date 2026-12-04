@@ -177,27 +177,27 @@ export function createIdentityHttpServer({
 
     if (route === '/v1/identity/register' && method === 'POST') {
       const body = exactKeys(await readJson(req, maxBodyBytes), ['email', 'password'], 'Registration');
-      const result = await identity.register({ email: body.email, password: body.password, requestKey: rid });
+      const result = await identity.register({ email: body.email, password: body.password });
       return send(res, 202, { data: result, requestId: rid });
     }
     if (route === '/v1/identity/login' && method === 'POST') {
       const body = exactKeys(await readJson(req, maxBodyBytes), ['email', 'password'], 'Login');
-      const result = await identity.login({ email: body.email, password: body.password, requestKey: rid });
+      const result = await identity.login({ email: body.email, password: body.password });
       return send(res, 200, { data: result, requestId: rid });
     }
     if (route === '/v1/identity/email/verify' && method === 'POST') {
       const body = exactKeys(await readJson(req, maxBodyBytes), ['token'], 'Email verification');
-      const result = await identity.verifyEmail({ token: body.token, requestKey: rid });
+      const result = await identity.verifyEmail({ token: body.token });
       return send(res, 200, { data: result, requestId: rid });
     }
     if (route === '/v1/identity/password-reset/request' && method === 'POST') {
       const body = exactKeys(await readJson(req, maxBodyBytes), ['email'], 'Password reset request');
-      const result = await identity.requestPasswordReset({ email: body.email, requestKey: rid });
+      const result = await identity.requestPasswordReset({ email: body.email });
       return send(res, 202, { data: result, requestId: rid });
     }
     if (route === '/v1/identity/password-reset/complete' && method === 'POST') {
       const body = exactKeys(await readJson(req, maxBodyBytes), ['token', 'newPassword'], 'Password reset completion');
-      const result = await identity.resetPassword({ token: body.token, newPassword: body.newPassword, requestKey: rid });
+      const result = await identity.resetPassword({ token: body.token, newPassword: body.newPassword });
       return send(res, 200, { data: result, requestId: rid });
     }
     if (route === '/v1/identity/password/change' && method === 'POST') {
@@ -207,8 +207,7 @@ export function createIdentityHttpServer({
         accountId: principal.accountId,
         currentPassword: body.currentPassword,
         newPassword: body.newPassword,
-        requestKey: rid
-      });
+              });
       return send(res, 200, { data: result, requestId: rid });
     }
     if (route === '/v1/identity/account/deactivate' && method === 'POST') {
@@ -216,8 +215,7 @@ export function createIdentityHttpServer({
       const body = exactKeys(await readJson(req, maxBodyBytes), ['currentPassword'], 'Account deactivation');
       const result = await identity.deactivateAccount({
         accountId: principal.accountId,
-        currentPassword: body.currentPassword,
-        requestKey: rid
+        currentPassword: body.currentPassword
       });
       return send(res, 200, { data: result, requestId: rid });
     }
