@@ -7,6 +7,7 @@ import { createIdentityCredentialPolicy } from './identity-credential-policy.mjs
 import { createIdentityPrincipalResolver } from './identity-principal.mjs';
 import { createIdentitySessionManager } from './identity-session-manager.mjs';
 import { createPostgresIdentitySessionInventoryRepository } from './postgres-identity-session-inventory.mjs';
+import { createPostgresIdentityAtomicLifecycle } from './postgres-identity-atomic-lifecycle.mjs';
 
 function requireKey(value, label) {
   if (!(value instanceof Uint8Array) || value.byteLength < 32) {
@@ -61,6 +62,7 @@ export function createVideoStudioIdentitySecurityBundle({
   const rateLimitRepository = createPostgresIdentityRateLimitRepository({ pool });
   const auditRepository = createPostgresIdentityAuditRepository({ pool });
   const sessionRepository = createPostgresIdentitySessionInventoryRepository({ pool });
+  const atomicLifecycle = createPostgresIdentityAtomicLifecycle({ pool });
   const rawRateLimiter = createIdentityRateLimiter({
     repository: rateLimitRepository,
     fingerprintKey: rateKey,
@@ -94,6 +96,7 @@ export function createVideoStudioIdentitySecurityBundle({
     rateLimitRepository,
     auditRepository,
     sessionRepository,
+    atomicLifecycle,
     rawRateLimiter,
     rateLimiter: securityEvents,
     auditLog,
