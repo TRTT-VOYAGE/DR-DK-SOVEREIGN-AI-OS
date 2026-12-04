@@ -6,11 +6,15 @@ export const IDENTITY_RATE_LIMIT_POLICIES = Object.freeze({
   password_reset: Object.freeze({ ip: { limit: 10, windowSeconds: 3600, cooldownSeconds: 3600 }, account: { limit: 4, windowSeconds: 3600, cooldownSeconds: 3600 } }),
   verify_email: Object.freeze({ ip: { limit: 10, windowSeconds: 3600, cooldownSeconds: 1800 }, account: { limit: 8, windowSeconds: 3600, cooldownSeconds: 3600 } }),
   change_password: Object.freeze({ ip: { limit: 10, windowSeconds: 900, cooldownSeconds: 900 }, account: { limit: 5, windowSeconds: 900, cooldownSeconds: 1800 } }),
-  deactivate: Object.freeze({ ip: { limit: 5, windowSeconds: 3600, cooldownSeconds: 3600 }, account: { limit: 3, windowSeconds: 3600, cooldownSeconds: 7200 } })
+  deactivate: Object.freeze({ ip: { limit: 5, windowSeconds: 3600, cooldownSeconds: 3600 }, account: { limit: 3, windowSeconds: 3600, cooldownSeconds: 7200 } }),
+  password_reset_request: Object.freeze({ key: { limit: 4, windowSeconds: 3600, cooldownSeconds: 3600 } }),
+  password_reset_complete: Object.freeze({ key: { limit: 6, windowSeconds: 3600, cooldownSeconds: 3600 } }),
+  password_change: Object.freeze({ key: { limit: 5, windowSeconds: 900, cooldownSeconds: 1800 } }),
+  account_deactivate: Object.freeze({ key: { limit: 3, windowSeconds: 3600, cooldownSeconds: 7200 } })
 });
 
 const ACTIONS = new Set(Object.keys(IDENTITY_RATE_LIMIT_POLICIES));
-const DIMENSIONS = new Set(['ip', 'account', 'email', 'device']);
+const DIMENSIONS = new Set(['ip', 'account', 'email', 'device', 'key']);
 const HASH = /^[a-f0-9]{64}$/;
 const ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 
@@ -90,7 +94,7 @@ export function createIdentityRateLimiter({
       throw new TypeError('Rate-limit request id is invalid.');
     }
     const now = Math.floor(safeEpoch(clock(), 'Clock value') / 1000);
-    const dimensions = { ip, account: accountId, email, device: deviceId };
+    const dimensions = { ip, account: accountId, email, device: deviceId, key: arguments[0]?.key };
     const results = [];
     let retryAfterSeconds = 0;
     for (const [dimension, policy] of Object.entries(configured[action])) {
