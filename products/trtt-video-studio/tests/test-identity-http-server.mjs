@@ -21,6 +21,7 @@ function fixture(options = {}) {
   };
   const server = createIdentityHttpServer({
     identity,
+    identityIssuer: ISSUER,
     authenticate: options.authenticate ?? (async token => {
       calls.push(['authenticate', token]);
       return { verified: true, issuer: ISSUER, subject: SUBJECT };
@@ -68,6 +69,7 @@ test('factory rejects insecure public origins and unsafe body limits', () => {
       resetPassword() {}, changePassword() {}, deactivateAccount() {}, logout() {}
     },
     authenticate() {},
+    identityIssuer: ISSUER,
     allowedOrigins: ['http://studio.example.test']
   }), /HTTPS/);
   assert.throws(() => createIdentityHttpServer({
@@ -76,6 +78,7 @@ test('factory rejects insecure public origins and unsafe body limits', () => {
       resetPassword() {}, changePassword() {}, deactivateAccount() {}, logout() {}
     },
     authenticate() {},
+    identityIssuer: ISSUER,
     maxBodyBytes: 128
   }), /maxBodyBytes/);
 });
