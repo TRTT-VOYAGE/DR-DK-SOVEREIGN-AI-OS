@@ -246,3 +246,31 @@ All 100 selector values match the Owner's canonical trigger list. Each has a tas
 - [Technical architecture](docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md)
 - [End-to-end implementation blueprint and release gates](docs/TRTT-VIDEO-STUDIO-IMPLEMENTATION-BLUEPRINT.md)
 - [Local subtitle prototype](products/trtt-video-studio/prototype/index.html) — local preview, editable caption cues and SRT export only; no AI/cloud/MP4 rendering claim.
+
+---
+
+## How to work with this repository
+
+Use this repository as a governance and orchestration source, not as evidence that every planned agent or integration is operational.
+
+1. **Discover:** identify the exact repository, task, owner and requested outcome.
+2. **Authorize:** confirm the task is within approved scope and required permissions exist.
+3. **Plan:** define allowed paths, expected outputs, validation steps and stop conditions.
+4. **Execute:** use a dedicated feature branch and keep changes within approved paths.
+5. **Verify:** read back changed files, run relevant checks and capture actual results.
+6. **Review:** open a PR; the owner reviews and explicitly approves any merge.
+
+## Trigger and workflow status model
+
+A trigger button, issue, queue record, workflow dispatch or task acknowledgement is only a request/transport event. It does not prove that an agent completed the requested work. Report each stage separately: **REQUESTED → QUEUED → RUNNING → OUTPUT PRODUCED → VERIFIED → OWNER REVIEW → MERGED**. If execution evidence is missing, use **NOT VERIFIED** or **BLOCKED**.
+
+## Operator checklist
+
+- Confirm the canonical repository name and visibility before acting.
+- Confirm the default branch and exact target paths.
+- Stop ambiguous, destructive, cross-repository or production actions until separately authorized.
+- Never expose secret values in issues, logs, PRs or README examples.
+- Preserve source licences, attribution and private/public boundaries.
+- Record commit, PR, checks, read-back and unresolved blockers.
+
+This README describes the documented governance model and components. It does not promise unattended execution, universal repository access, guaranteed memory or automatic approval. The human owner remains the authority for scope, access, merge, release and publication decisions.
