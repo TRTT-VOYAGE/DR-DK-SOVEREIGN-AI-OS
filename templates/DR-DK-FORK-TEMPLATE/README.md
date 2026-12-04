@@ -5,8 +5,8 @@
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-enabled-F7DF1E?logo=javascript&logoColor=111)
 ![Python](https://img.shields.io/badge/Python-enabled-3776AB?logo=python&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML5-enabled-E34F26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-enabled-1572B6?logo=css3&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-enabled-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-enabled-1572B6?logo=css3&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-ready-2088FF?logo=githubactions&logoColor=white)
 
 A forkable, mobile-first Diamond King starter: black-and-gold navigation, local catalogue search, nine configurable product cards, and a scheduled editorial-draft workflow.
@@ -27,9 +27,15 @@ The workflows are nested in this source folder here. They will **not** run while
 ## What the starter actually does
 
 - The setup workflow validates local files and writes a setup report inside its own repository.
-- The daily workflow creates a dated Markdown draft with six editorial streams plus one daily free-tool brief.
-- It does **not** invent news, publish to Blogger, deploy SaaS, or access other repositories.
+- The daily workflow validates supplied evidence metadata, runs regression tests and creates a dated Markdown draft with six editorial streams plus one daily free-tool brief.
+- It does **not** fetch or independently verify current news, publish to Blogger, deploy SaaS, or access other repositories.
 - Edit the `products` array in `main.js` to change visible cards, and keep the machine-readable `site-config.json` manifest in sync. Add only destinations you own and have verified.
+
+## Evidence intake
+
+Add optional source records to `editorial/evidence/daily.json`. Each item must include a title, absolute HTTPS source URL, source type, publication date, checked date, claim list and a submitter verification label. A two-source-correlated label requires at least one corroborating HTTPS URL.
+
+The generator validates metadata only; it does not open URLs or prove claims. A valid record is **not** a fact-check. Every item remains **WAITING FOR OWNER**. If the manifest is empty, the draft says **NO VERIFIED EVIDENCE PROVIDED** rather than inventing a news story. Invalid records fail generation.
 
 ## Nine product areas
 
@@ -40,9 +46,10 @@ The catalogue includes Sovereign AI OS, Command Center, Learning Journey, Ideas 
 - `index.html`, `style.css`, `main.js`: responsive menu and local search.
 - `site-config.json`: machine-readable nine-card catalogue manifest (keep it in sync with `main.js`).
 - `.github/workflows/auto-setup.yml`: safe fork setup after copied to the repository root.
-- `.github/workflows/daily-editorial-draft.yml`: scheduled draft generator.
-- `scripts/create_daily_draft.py`: creates six-stream daily draft plus one tool brief.
-- `editorial/WORKFLOW.md`: editorial rules and approval path.
+- `.github/workflows/daily-editorial-draft.yml`: scheduled evidence-aware draft generator and regression tests.
+- `scripts/create_daily_draft.py`: validates evidence metadata and creates six-stream draft plus one tool brief.
+- `editorial/evidence/daily.json`: optional source-evidence intake manifest.
+- `editorial/WORKFLOW.md`: evidence contract, editorial rules and approval path.
 
 ## Six editorial streams (plus one daily free tool)
 
@@ -55,7 +62,7 @@ The catalogue includes Sovereign AI OS, Command Center, Learning Journey, Ideas 
 
 **Daily free tool:** one useful tool brief for a relevant page, with test evidence, limitations and a privacy note.
 
-All seven outputs are **drafts**. A human must fact-check, review affiliate disclosures and approve Blogger publication. The workflow does not auto-publish.
+All seven outputs are **drafts**. A human must open sources, fact-check claims, review affiliate disclosures and approve Blogger publication. The workflow does not auto-publish.
 
 ## Affiliate links
 
