@@ -515,3 +515,147 @@ test('security event facade rejects unsafe metadata counts and request IDs', asy
   await assert.rejects(events.recordSessionRevocation({ accountId: 'account-1', count: -1 }), /count/);
   await assert.rejects(events.recordLogin({ success: true, requestId: 'bad id' }), /request id/);
 });
+
+
+test('rate limiter exposes the exact action names used by the identity lifecycle service', async () => {
+  const calls = [];
+  const limiter = createIdentityRateLimiter({
+    repository: { async consumeBucket(input) {
+      calls.push(input);
+      return { allowed: true, remaining: 5, retryAfterSeconds: 0 };
+    } },
+    fingerprintKey: KEY
+  });
+  const actions = [
+    'register', 'login', 'verify_email', 'password_reset_request',
+    'password_reset_complete', 'password_change', 'account_deactivate'
+  ];
+  for (const action of actions) {
+    const decision = await limiter.consume({ action, key: 'normalized-request-key' });
+    assert.equal(decision.allowed, true, action);
+    assert.equal(decision.dimensions[0].dimension, 'key', action);
+  }
+  assert.equal(calls.length, actions.length);
+});
+
+test('rate limiter keeps IP and opaque request-key buckets independent', async () => {
+  const calls = [];
+  const limiter = createIdentityRateLimiter({
+    repository: { async consumeBucket(input) {
+      calls.push(input);
+      return { allowed: true, remaining: 2, retryAfterSeconds: 0 };
+    } },
+    fingerprintKey: KEY
+  });
+  const decision = await limiter.consume({
+    action: 'login', key: 'account-or-email-key', ip: '203.0.113.22'
+  });
+  assert.equal(decision.dimensions.length, 2);
+  assert.notEqual(calls[0].bucketHash, calls[1].bucketHash);
+});
+
+test('rate limiter produces different pseudonyms after dedicated key rotation', async () => {
+  const hashes = [];
+  const repository = { async consumeBucket(input) {
+    hashes.push(input.bucketHash);
+    return { allowed: true, remaining: 2, retryAfterSeconds: 0 };
+  } };
+  const first = createIdentityRateLimiter({ repository, fingerprintKey: KEY });
+  const second = createIdentityRateLimiter({ repository, fingerprintKey: Buffer.alloc(32, 8) });
+  await first.consume({ action: 'login', key: 'same-value' });
+  await second.consume({ action: 'login', key: 'same-value' });
+  assert.notEqual(hashes[0], hashes[1]);
+});
+
+test('audit log rejects timestamps outside safe integer range', async () => {
+  const { audit } = auditFixture();
+  await assert.rejects(audit.record(validAudit({ occurredAt: Number.MAX_SAFE_INTEGER + 1 })), /timestamp/);
+});
+
+test('audit hash chain is isolated when account pseudonymization key rotates', async () => {
+  const repository = createMemoryIdentityAuditRepository();
+  const first = createIdentityAuditLog({ repository, fingerprintKey: KEY, clock: () => 1_800_000_000_000 });
+  const second = createIdentityAuditLog({ repository, fingerprintKey: Buffer.alloc(32, 8), clock: () => 1_800_000_000_000 });
+  const a = await first.record(validAudit());
+  const b = await second.record(validAudit());
+  assert.equal(a.sequence, 1);
+  assert.equal(b.sequence, 1);
+  assert.notEqual(a.streamFingerprint, b.streamFingerprint);
+});
+
+test('principal resolver rejects duplicate authorization header arrays and query token shortcuts', async () => {
+  let calls = 0;
+  const resolver = createIdentityPrincipalResolver({
+    authenticate: async () => { calls += 1; return null; },
+    accounts: { async findAccountById() { return null; } },
+    identityIssuer: ISSUER
+  });
+  await assert.rejects(resolver.resolve({ headers: { authorization: ['Bearer ' + TOKEN] }, url: '/?access_token=' + TOKEN }), /active identity session/);
+  assert.equal(calls, 0);
+});
+
+test('principal resolver rejects mismatched account identity returned by repository', async () => {
+  const resolver = createIdentityPrincipalResolver({
+    authenticate: async () => ({ verified: true, issuer: ISSUER, subject: 'account-1' }),
+    accounts: { async findAccountById() { return { id: 'account-2', status: 'active', emailVerifiedAt: 1 }; } },
+    identityIssuer: ISSUER
+  });
+  await assert.rejects(resolver.resolve({ headers: { authorization: 'Bearer ' + TOKEN } }), /active identity session/);
+});
+
+test('principal resolver rejects malformed session metadata', async () => {
+  const resolver = createIdentityPrincipalResolver({
+    authenticate: async () => ({
+      verified: true, issuer: ISSUER, subject: 'account-1',
+      session: { id: 'session-1', expiresAt: 'later' }
+    }),
+    accounts: { async findAccountById() { return { id: 'account-1', status: 'active', emailVerifiedAt: 1 }; } },
+    identityIssuer: ISSUER
+  });
+  await assert.rejects(resolver.resolve({ headers: { authorization: 'Bearer ' + TOKEN } }), /active identity session/);
+});
+
+test('credential policy rejects invalid timeout configuration', () => {
+  assert.throws(() => createIdentityCredentialPolicy({
+    compromisedPasswordChecker: { isCompromised() {} },
+    compromisedCheckTimeoutMs: 1
+  }), /timeout/);
+});
+
+test('credential policy enforces a real timeout even when checker ignores AbortSignal', async () => {
+  const policy = createIdentityCredentialPolicy({
+    compromisedPasswordChecker: { isCompromised() { return new Promise(() => {}); } },
+    compromisedCheckTimeoutMs: 100
+  });
+  const result = await policy.evaluate('a sufficiently long unique passphrase');
+  assert.equal(result.accepted, false);
+  assert.deepEqual(result.issues, ['COMPROMISED_CHECK_TIMEOUT']);
+});
+
+test('credential policy passes AbortSignal to the local checker', async () => {
+  let receivedSignal;
+  const policy = createIdentityCredentialPolicy({
+    compromisedPasswordChecker: { async isCompromised(_password, options) {
+      receivedSignal = options.signal;
+      return false;
+    } }
+  });
+  await policy.evaluate('a sufficiently long unique passphrase');
+  assert.equal(receivedSignal instanceof AbortSignal, true);
+  assert.equal(receivedSignal.aborted, false);
+});
+
+test('security event guard supports every identity lifecycle rate-limit action', async () => {
+  const seen = [];
+  const events = createIdentitySecurityEvents({
+    rateLimiter: { async consume(input) { seen.push(input.action); return { allowed: true, retryAfterSeconds: 0 }; } },
+    auditLog: { async record() {} }, issuer: ISSUER
+  });
+  for (const action of [
+    'register', 'login', 'verify_email', 'password_reset_request',
+    'password_reset_complete', 'password_change', 'account_deactivate'
+  ]) {
+    await events.guardAttempt({ action, key: 'opaque-request-key' });
+  }
+  assert.equal(seen.length, 7);
+});
