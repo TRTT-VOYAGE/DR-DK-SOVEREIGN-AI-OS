@@ -68,6 +68,7 @@ function normalizeEvent(input, key, now) {
   const subject = requiredText(input.subject, 'Subject', 512);
   const accountId = input.accountId == null ? null : requiredText(input.accountId, 'Account id', 128);
   const requestId = input.requestId == null ? null : requiredText(input.requestId, 'Request id', 128);
+  if (requestId !== null && !/^[A-Za-z0-9._:-]{1,128}$/.test(requestId)) throw new TypeError('Request id is invalid.');
   const ip = input.ip == null ? null : requiredText(input.ip, 'IP address', 128);
   const userAgent = input.userAgent == null ? null : requiredText(input.userAgent, 'User agent', 1024);
   const occurredAt = input.occurredAt === undefined ? now : safeEpoch(input.occurredAt);
