@@ -27,15 +27,15 @@ The workflows are nested in this source folder here. They will **not** run while
 ## What the starter actually does
 
 - The setup workflow validates local files and writes a setup report inside its own repository.
-- The daily workflow validates supplied evidence metadata, runs regression tests and creates a dated Markdown draft with six editorial streams plus one daily free-tool brief.
-- It does **not** fetch or independently verify current news, publish to Blogger, deploy SaaS, or access other repositories.
+- The daily workflow collects current-repository commit metadata plus metadata from owner-authorized RSS/Atom feeds, validates evidence metadata, runs regression tests and creates a dated Markdown draft with six editorial streams plus one daily free-tool brief.
+- It fetches RSS/Atom metadata only from feeds explicitly configured with owner-confirmed permission. The default feed registry is empty. It does **not** independently verify news claims, publish to Blogger, deploy SaaS, or access other repositories.
 - Edit the `products` array in `main.js` to change visible cards, and keep the machine-readable `site-config.json` manifest in sync. Add only destinations you own and have verified.
 
 ## Evidence intake
 
 Add optional source records to `editorial/evidence/daily.json`. Each item must include a title, absolute HTTPS source URL, source type, publication date, checked date, claim list and a submitter verification label. A two-source-correlated label requires at least one corroborating HTTPS URL.
 
-The generator validates metadata only; it does not open URLs or prove claims. A valid record is **not** a fact-check. Every item remains **WAITING FOR OWNER**. If the manifest is empty, the draft says **NO VERIFIED EVIDENCE PROVIDED** rather than inventing a news story. Invalid records fail generation.
+The generator validates metadata only; it does not open story URLs or prove claims. The RSS collector reads only owner-authorized feeds listed in `editorial/sources/feeds.json`; public accessibility is not a licence. A valid record is **not** a fact-check. Every item remains **WAITING FOR OWNER**. If the manifest is empty, the draft says **NO VERIFIED EVIDENCE PROVIDED** rather than inventing a news story. Invalid records fail generation.
 
 ## Nine product areas
 
@@ -48,6 +48,9 @@ The catalogue includes Sovereign AI OS, Command Center, Learning Journey, Ideas 
 - `.github/workflows/auto-setup.yml`: safe fork setup after copied to the repository root.
 - `.github/workflows/daily-editorial-draft.yml`: scheduled evidence-aware draft generator and regression tests.
 - `scripts/create_daily_draft.py`: validates evidence metadata and creates six-stream draft plus one tool brief.
+- `scripts/collect_news_feeds.py`: collects RSS/Atom metadata from owner-authorized feeds only.
+- `editorial/sources/feeds.json`: owner-managed feed registry; empty by default.
+- `tests/test_collect_news_feeds.py`: offline RSS/Atom collector regression tests.
 - `editorial/evidence/daily.json`: optional source-evidence intake manifest.
 - `editorial/WORKFLOW.md`: evidence contract, editorial rules and approval path.
 
