@@ -3637,3 +3637,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Counter adjustment:** Total Tiger **290 → 291 (+1)** because one substantive AI-builder product MVP was merged, five CI validation workflows passed, and main-branch read-back passed. This is one verified contribution, not a count of all features or products.
 - **Next product layers:** Stable vendor-neutral trace schema and SDK/API ingestion; baseline-vs-current regression evaluations; policy checks; then authenticated team workspaces and hosted multi-tenant operations with tenant isolation, retention controls, abuse limits and security testing. Build each layer only with working tests and evidence.
 - **Marker:** t300-agent-trace-lab-merged-verified-tiger-291-20261204
+
+
+### T-2 — Owner's 500-idea SaaS command center — 2026-12-04
+
+- **Owner instruction:** Build SaaS products from the owner's original 500-idea list; the owner explicitly asked that their ideas not be forgotten and allowed replacing the list only if needed.
+- **Preservation decision:** Do not delete, overwrite, reorder or silently replace `TRTT-VOYAGE/DR-DK-SAAS-NEW/500-TOOLS-LIST.md`. It remains the immutable source-of-truth input for T-2; all product decisions must retain source idea IDs.
+- **Implementation repository:** `TRTT-VOYAGE/DR-DK-SAAS-NEW`.
+- **Implementation PR:** https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/12 — OPEN; not merged.
+- **Feature branch:** `t2/500-tools-saas-command-center`.
+- **Delivered on branch:** `saas/500-tools-command-center.html` (browser-local searchable catalogue, ten-category filter, weighted opportunity scorecard, device-local shortlist, CSV export); `saas/idea-catalog.mjs` (source parser and 500-ID validator); `tests/idea-catalog.test.mjs`; `T2-SAAS-PORTFOLIO.md`; README entry; Actions workflow updates.
+- **Validation state at log time:** GitHub Actions checks queued/in progress; final conclusions NOT YET VERIFIED. Branch read-back confirmed the original list remains byte-identical by blob SHA `4d7e8acf8236dffc66797c2cae020cb04deaaf65`; parser, page and roadmap were fetched back from the feature branch.
+- **Product boundary:** This is a browser-local planning MVP, not hosted SaaS. No authentication, cloud database/sync, AI provider API, billing, team collaboration or production deployment is implemented or claimed.
+- **Portfolio hypotheses:** AI Builder Workbench; Freelancer Business Desk; Travel Operations Planner; Creator Growth Studio; Personal Utility Vault. These are roadmap candidates requiring customer and market validation, not claims of demand.
+- **Counter:** Do not increment Total Tiger for an open PR or planning artifact. Adjust only after substantive merge, passing checks and main-branch read-back under existing evidence rules.
+- **Marker:** `t2-owner-500-tools-saas-command-center-pr12-20261204`
