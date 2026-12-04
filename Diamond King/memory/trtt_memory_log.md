@@ -3721,3 +3721,20 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Blog theme PR #179 remains OPEN and unmerged, +142/-74 across 7 files; all source validation/build/regression/CodeQL checks PASS, deploy skipped. Deletions are menu/theme configuration replacements only. Hold until the owner-specified blueprint → repository-copy/provenance → OS-AI handoff sequence is complete.
 - Total Tiger remains 291; +20 not earned until nine product repos are verified and documentation completion is proven.
 - Marker: t4-crossrepo-wiki-osai-links-20261204
+
+
+### Founder profile portfolio redesign — 2026-12-04
+
+- **Owner direction:** Redesign the public GitHub founder profile in the style of the information architecture at https://msitarzewski.com/ — a polished personal portfolio with About, Experience, Selected Work, Skills, broader impact/working philosophy and Contact sections.
+- **Reference use:** Used the reference as structural inspiration only; profile copy and project descriptions are original to TRTT Voyage / DR-DK and grounded in the existing ABU-TAHER README/CV and supplied repository links.
+- **Repository:** TRTT-VOYAGE/ABU-TAHER.
+- **Merged PR:** https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/24 — MERGED.
+- **Merge commit:** 8cdca16f6cc789a1fcd3a3b56be8e69f4f3db8d5.
+- **Changed path:** README.md only; profile now presents founder introduction, experience timeline, selected project cards, working principles, skills, public contact links and evidence/status caveats.
+- **Included project links:** TRTT-VOYAGE-ALL-LIVE; DR-DK-SOVEREIGN-AI-OS; Command Center; DR-DK-SAAS-NEW; DK-IDEAS-GODOWN; Private Vault; Learning Journey; ABU-TAHER. Duplicate URLs in the owner’s supplied list were represented once.
+- **Preservation and privacy:** No repository, Wiki page, CV, source code, permission, visibility, secret, setting or deployment was deleted/changed. No Godown or Vault records were copied into the public profile. Godown remains a private ideas warehouse; Vault repository metadata was previously found PUBLIC despite its name, and no visibility change was made.
+- **Superseded PR:** Earlier ABU-TAHER PR #17 was closed as superseded by #24; it was not merged. Separate open Wiki documentation PRs #20 and #21 were left untouched.
+- **Verification:** New README was read back from the feature branch before PR creation and fetched again from main after merge. PR #24 diff was README.md only (169 additions, 80 deletions); mergeability became true on re-fetch; no status checks were returned/configured for the commit. Documentation-only; application tests NOT TESTED / not applicable.
+- **External publishing/deployment:** NOT PERFORMED. The profile change affects the GitHub README only; no custom website was created or deployed.
+- **Total Tiger:** No counter increment; this is a portfolio/documentation improvement, not a new product implementation.
+- **Marker:** founder-profile-msitarzewski-inspired-readme-merged-20261204
