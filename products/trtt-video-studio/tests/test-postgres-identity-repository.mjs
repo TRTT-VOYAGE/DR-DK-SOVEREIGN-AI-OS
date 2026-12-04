@@ -13,6 +13,7 @@ function poolFixture({ accountRows = [], challengeRows = [], rowCount = 1 } = {}
       if (sql.includes('SELECT') && sql.includes('video_studio_accounts')) {
         return { rows: accountRows, rowCount: accountRows.length };
       }
+      if (sql.includes('last_login_at')) return { rows: [{ id: 'account-1' }], rowCount: 1 };
       if (sql.includes('UPDATE video_studio_accounts') && sql.includes('RETURNING')) {
         return { rows: accountRows, rowCount };
       }
