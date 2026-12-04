@@ -1,14 +1,22 @@
 # T-1 — DR-DK Fork Template & Editorial Workflow
 
 - Trigger program target: 250 total Tigers; this request is T-1.
-- User requested a real forkable template named DR-DK-FORK-TEMPLATE and a Blogger editorial workflow named DR-DK OS Workflow.
+- User requested a forkable template named DR-DK-FORK-TEMPLATE and a Blogger editorial workflow named DR-DK OS Workflow.
 - Template added under `templates/DR-DK-FORK-TEMPLATE/` in this OS-AI repository because the connected GitHub toolset does not expose a create-repository action. A standalone repository has NOT been created.
-- Template includes README, responsive black/gold menu, local catalogue search, bilingual UI toggle, nine product-area cards, JSON config, fork setup validation workflow, daily editorial draft workflow, Python draft generator and editorial rules.
+- Template includes README, responsive black/gold menu, local catalogue search, bilingual UI toggle, nine product-area cards, JSON config, fork setup validation workflow, daily editorial draft workflow, Python draft generator, template CI source and editorial rules.
 - README labels “one fork -> nine SaaS” explicitly as a roadmap goal, not a live capability.
-- Six daily editorial streams: curated general news, travel news, GitHub news, travel diary, Diamond King AI/build journal, and one free tool.
+- Six daily editorial streams: (1) curated general news, (2) travel news, (3) GitHub news, (4) travel diary, (5) Diamond King AI/build journal, and (6) Diamond Raja owner diary.
+- A separate seventh daily output is one free-tool brief. The free tool is NOT one of the six editorial streams.
 - Daily workflow creates a dated Markdown draft only. It does not fetch or fabricate current news, use an AI model, publish to Blogger, deploy SaaS, or access other repositories.
 - Fork setup is repository-scoped. GitHub may disable Actions on forks; a user must enable Actions and run the workflow where required. A fork alone grants no external repository permissions.
+- Template workflows are nested in this OS-AI repository and therefore are not active workflows here. To activate them, copy the folder contents to the root of a new standalone repository so the workflow files are at that repository's root `.github/workflows/` path.
 - Affiliate policy: use owner-provided Travelpayouts/Amazon URLs only where relevant, preserve tracking URLs, disclose affiliate relationships and verify destinations before publication. No new affiliate URL invented.
-- Nine card states are honest: three verified public repo links and TRTT Voyage website; private/unconfirmed/planned destinations are not linked.
-- GitHub Actions validation workflow added; pending execution after PR creation.
+- Nine card states are labelled honestly: public repo/website destinations are linked; private/unconfirmed/planned destinations are not linked.
 - No Blogger theme publication, Blogger credential, external deployment, SSO or cross-repository automation was changed.
+- T-1 PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/285
+- T-1 branch: `feature/t1-fork-template-editorial-workflow-20261204`; verified HEAD during T-2: `f3ca73f900004f9c4f2c5c068a55372b0f1e8db4`.
+- T-2 verification: PR is OPEN / NOT MERGED, 11 template files in diff, no recorded PR reviews, GitHub reports mergeable=true / clean, but compare is 17 commits ahead and 3 behind main (diverged). Branch protection read returned 403, so protection requirements are not verified.
+- Current-head existing workflows: Auto-Pilot PASS; drdk-control-plane-validation and dk-os-ai-execution-worker reported FAILURE. Their causes are not verified; they are existing OS-AI workflows, not the template-specific CI.
+- Template-specific CI is stored nested and has not run in OS-AI. Its dual-root path logic is for the future standalone copy.
+- Local tests previously recorded on the PR: Python draft generation PASS, Python compile PASS, JavaScript syntax PASS, JSON parse and nine-card count PASS. Current GitHub template CI status remains NOT RUN.
+- No merge, production publish, Blogger publication, repository creation, deployment, secret change or private Vault access was performed.
