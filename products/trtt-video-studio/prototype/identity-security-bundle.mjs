@@ -33,6 +33,7 @@ function sameKey(left, right) {
 export function createVideoStudioIdentitySecurityBundle({
   pool,
   accounts,
+  authenticate,
   identityIssuer,
   rateLimitKey,
   auditFingerprintKey,
@@ -46,6 +47,7 @@ export function createVideoStudioIdentitySecurityBundle({
   if (!accounts || typeof accounts.findAccountById !== 'function') {
     throw new TypeError('The account repository must implement findAccountById().');
   }
+  if (typeof authenticate !== 'function') throw new TypeError('An opaque-session authenticate(token) adapter is required.');
   if (typeof identityIssuer !== 'string' || !identityIssuer.startsWith('https://') || identityIssuer.length > 512) {
     throw new TypeError('A pinned HTTPS identity issuer is required.');
   }
@@ -79,12 +81,7 @@ export function createVideoStudioIdentitySecurityBundle({
     requireCompromisedCheck
   });
   const principalResolver = createIdentityPrincipalResolver({
-    authenticate: async token => {
-      if (typeof accounts.authenticateSession !== 'function') {
-        throw new TypeError('Account/session composition must supply authenticateSession(token).');
-      }
-      return accounts.authenticateSession(token);
-    },
+    authenticate,
     accounts,
     identityIssuer
   });
