@@ -3587,3 +3587,53 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **No false live claims:** No product was marked LIVE VERIFIED. No Blogger publishing, theme replacement, Vercel/Cloudflare production deployment, DNS change or external release was performed. The SaaS repository's 29 standalone tool pages remain catalogue/source pages until each is tested and its production URL is verified.
 - **Next steps:** Continue repository intake in bounded batches; verify parent/source and license text; deduplicate against the existing 938-path Godown tree; run focused security/dependency/privacy reviews; create OS-AI candidate decisions; audit the 29-page tools catalogue and news workflows; validate the theme on a separate Blogger staging blog before any production import.
 - **Marker:** `t3-ideas-godown-osai-showroom-theme-progress-20261204`.
+
+
+## 2026-12-04 — Owner correction: nine self-created repositories and T-1 Tiger counter
+
+- **Owner correction:** ABU TAHER states that the nine repositories supplied in the current trigger are the owner's own created repositories. Treat this exact owner-supplied list as the authoritative working scope; do not substitute the broader 100/194/236-repository inventories or ask the owner to repeat the list.
+- **Exact URLs supplied in this trigger (nine entries, preserving order):**
+  1. https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE
+  2. https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+  3. https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-
+  4. https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-
+  5. https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN
+  6. https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW
+  7. https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW (repeated URL in the owner's supplied list; preserve as supplied and do not invent a missing ninth repository)
+  8. https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT
+  9. https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP
+- **List integrity:** Nine entries were supplied; there are eight unique URLs because DR-DK-SAAS-NEW appears twice. The ninth distinct repository is NOT VERIFIED; do not guess it or silently substitute another repository.
+- **Counter correction:** Owner sets the current baseline to **T-1 Total Tiger = 290**. This supersedes prior counter values for subsequent trigger accounting.
+- **Per-trigger accounting rule:** Record each substantive trigger in the append-only memory log. Decrease the Tiger total by 1 when the trigger is not continued/completed as instructed; increase it when verified substantive work adds value. Every increment/decrement must include a concise reason and evidence/reference. Never inflate the counter for empty commits, duplicate work, unsupported claims or unverified activity.
+- **Communication rule:** Use the owner's supplied nine-entry list as the working scope without repeatedly asking for it. If an exact ninth unique repository is required, ask only for that missing URL; otherwise proceed with the eight unique supplied URLs while retaining the nine-entry source list.
+- **Status:** Memory entry prepared on a feature branch; main-branch persistence awaits PR review/merge. No repository README/backlink changes are included in this memory-only change.
+- **Marker:** owner-nine-repository-list-t1-total-tiger-290-20261204
+
+
+## 2026-12-04 — T-300 strategic pivot: SaaS for AI builders
+
+- **Owner direction:** ABU TAHER states that future TRTT SaaS products should not be conventional, interchangeable tools. The strategic customer is the person/team building AI tools, agents and AI-powered SaaS; the aim is to build products that those builders themselves rely on as AI adoption grows.
+- **Trigger:** T-300. Treat this as the trigger identifier, not as evidence that 300 products or 300 completed contributions exist.
+- **Product thesis:** “Tools for the people who build AI tools.” Prioritize difficult, recurring infrastructure problems around agent reliability, evaluation, observability, governance, privacy, security, cost control, testing and deployment. Avoid generic chatbot wrappers and superficial demo-only tools.
+- **First flagship selected by DIAMOND KING:** Agent Trace Lab — a privacy-first developer workbench to inspect, normalize, redact, compare and evaluate AI-agent execution traces. Initial MVP should accept local JSON/JSONL trace files, surface tool/model events and failures, summarize latency/token/cost fields when present, support explicit secret redaction, and export a cleaned trace/report. Do not claim live integrations, autonomous replay, production SaaS hosting, SOC2/security certification or support for every vendor format unless implemented and tested.
+- **Build sequence:** Ship a useful local-first MVP in TRTT-VOYAGE/DR-DK-SAAS-NEW; then add stable trace schemas, SDK/API ingestion, regression evaluations, team workspaces, policy gates and hosted multi-tenant operations only after each layer has working tests and security review. Keep each product independently deployable and independently governed.
+- **Existing assets to reuse carefully:** DR-DK-SAAS-NEW already contains a 29-page browser-tool catalogue and 11 MVP workspaces per prior inventory; DK-IDEAS-GODOWN is the private candidate warehouse; DR-DK-SOVEREIGN-AI-OS is the governance, provenance, approval and evidence hub; TRTT-VOYAGE-ALL-LIVE is the blog/theme/showroom surface. These counts are historical inventory claims, not proof that all pages are production SaaS.
+- **Hard quality gates:** Real working functionality before README/profile decoration; preserve third-party licence/provenance; do not modify fork/upstream sources as if they were owned; no fabricated metrics or production claims; mobile-friendly UX; test parsing, malformed input, redaction and export; document what remains untested.
+- **Workflow:** Work on a feature branch, test and read back changed files, then open a PR. No direct main push. No deployment, secrets/settings change, paid service or public launch is implied by this trigger.
+- **Counter:** The previously recorded Total Tiger baseline remains 290 at planning time. Do not change it for strategy text alone; adjust only after a substantive implementation is committed/read back and supported by test evidence, with the exact delta and reason recorded.
+- **Marker:** t300-ai-builder-saas-strategy-agent-trace-lab-20261204
+
+
+### T-300 implementation and verification addendum — 2026-12-04
+
+- **First AI-builder product:** Agent Trace Lab was implemented in TRTT-VOYAGE/DR-DK-SAAS-NEW as a local-first browser MVP.
+- **Implementation PR:** https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/11 — MERGED.
+- **Merge commit:** 6984df858388918723f6babf75ec90c92fe90bb9.
+- **Files delivered:** agent-trace-lab.html; agent-trace-lab.mjs; tests/agent-trace-lab.test.mjs; .github/workflows/agent-trace-lab-tests.yml; updated index.html; updated TOOLS-CATALOG.md; updated README.md and the 29-to-30 catalogue validators.
+- **Feature evidence:** local JSON/JSONL parsing; common event/tool/model/status/latency/token/reported-cost normalization; failure/run summaries; event search; heuristic sensitive-key/Bearer/API-token redaction for exports (enabled by default); cleaned JSONL and summary JSON downloads; demo trace. No trace upload or provider API call is implemented.
+- **Latest CI evidence on merged PR head f488022c51b6e2df52f8966470d8bd725fdb37de:** Agent Trace Lab unit tests PASS (7/7); all-catalogue JavaScript syntax validation PASS (30 pages); Tools Static Risk Inventory PASS; Tools Showroom Validation PASS; Repository Documentation Validation PASS.
+- **Main read-back:** PASS for the product page, ES module, launcher card/count, catalogue entry and seven-test suite after merge.
+- **Limitations:** Browser-only local MVP; no hosted multi-tenant SaaS, team accounts, SDK/API ingestion, autonomous agent replay, live provider integration, complete secret/PII guarantee, independent security audit or production deployment is claimed. Redaction is heuristic; inspect exported files before sharing.
+- **Counter adjustment:** Total Tiger **290 → 291 (+1)** because one substantive AI-builder product MVP was merged, five CI validation workflows passed, and main-branch read-back passed. This is one verified contribution, not a count of all features or products.
+- **Next product layers:** Stable vendor-neutral trace schema and SDK/API ingestion; baseline-vs-current regression evaluations; policy checks; then authenticated team workspaces and hosted multi-tenant operations with tenant isolation, retention controls, abuse limits and security testing. Build each layer only with working tests and evidence.
+- **Marker:** t300-agent-trace-lab-merged-verified-tiger-291-20261204
