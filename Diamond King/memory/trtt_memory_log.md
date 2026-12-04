@@ -3759,3 +3759,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Status:** ABU-TAHER founder portfolio — MERGED / main read-back PASS. Account-level profile README — NOT CREATED / NOT YET MERGED. The available GitHub connector exposes no create-repository action, so do not claim this second part is complete and do not create an alternate repository or rename an existing repo without owner approval and a supported GitHub action.
 - Keep the one-page portfolio as the source for any later account-level profile README; adapt it to GitHub profile README constraints and link the existing ABU-TAHER repo. No duplicate project content should be copied from private Godown/Vault records.
 - Marker: t5-founder-command-profile-github-account-profile-gap-20261205
+
+
+### T-5 live Founder Profile header rendering fix — 2026-12-05
+
+- Owner supplied a mobile screenshot of https://trtt-voyage.github.io/ABU-TAHER/ showing the opening header literally displaying Markdown markers (#, ###, **, [text](url)); About section was already rendering normally.
+- Root cause confirmed from README structure: Markdown syntax was placed inside a raw HTML `<div align="center">` block. Markdown parsers do not process Markdown syntax inside that raw HTML block, so the header text and link syntax appeared literally.
+- **Fix:** In `TRTT-VOYAGE/ABU-TAHER`, replace the opening Markdown-within-HTML block with semantic HTML headings, paragraphs, strong text and explicit anchor elements. Preserve centered layout, the same header copy, destination URLs and section anchors. Leave About and all following portfolio sections unchanged.
+- **PR #25:** https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/25 — MERGED. Squash merge commit: `6563bca875fa7878c188461d930c0ef800f811a4`. Changed README.md only (+13/-10); no deletions of files or other paths.
+- **Verification:** PR fetched after merge reports `merged=true`; README.md fetched from `main` confirms semantic HTML header and real anchor tags; About text read-back PASS. No CI status checks or pull_request workflow runs were returned. Documentation-only; application tests NOT TESTED / not applicable.
+- **Live Pages verification:** NOT TESTED. The published URL could not be fetched by the available browser verifier, so do not claim the Pages deployment/cache has refreshed. Owner should reload the live URL after GitHub Pages finishes publishing; if the old header persists, investigate Pages build/source settings before changing any additional files.
+- **T-5 status:** Founder portfolio content PR #24 and rendered-header fix PR #25 are both MERGED. Repository README main read-back PASS. The live rendered page still needs owner-side visual confirmation. This does not create or complete the separate account-level `TRTT-VOYAGE/TRTT-VOYAGE` special profile README.
+- Marker: t5-founder-profile-header-markdown-render-fix-merged-20261205
