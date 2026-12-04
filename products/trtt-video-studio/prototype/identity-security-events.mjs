@@ -32,32 +32,41 @@ export function createIdentitySecurityEvents({ rateLimiter, auditLog, issuer } =
     throw new TypeError('Security event issuer must be a configured HTTPS issuer.');
   }
 
-  async function guardAttempt(input = {}) {
+  async function consume(input = {}) {
     if (!ACTIONS.has(input.action)) throw new TypeError('Unsupported identity security action.');
     const requestId = safeRequestId(input.requestId);
     const decision = await rateLimiter.consume(input);
     if (!decision || typeof decision.allowed !== 'boolean') throw new Error('Rate limiter returned an invalid decision.');
-    if (decision.allowed) return decision;
-    await auditLog.record({
-      eventType: 'rate_limit_triggered',
-      outcome: 'denied',
-      issuer,
-      subject: typeof input.accountId === 'string' ? input.accountId : 'anonymous',
-      accountId: typeof input.accountId === 'string' ? input.accountId : null,
-      requestId,
-      ip: input.ip ?? null,
-      userAgent: input.userAgent ?? null,
-      metadata: {
-        reasonCode: 'RATE_LIMITED',
-        policyId: input.action.toUpperCase()
-      }
-    });
-    const error = new Error('Too many requests. Please try again later.');
-    error.name = 'IdentityRateLimitError';
-    error.code = 'RATE_LIMITED';
-    error.status = 429;
-    error.retryAfterSeconds = decision.retryAfterSeconds;
-    throw error;
+    if (!decision.allowed) {
+      await auditLog.record({
+        eventType: 'rate_limit_triggered',
+        outcome: 'denied',
+        issuer,
+        subject: typeof input.accountId === 'string' ? input.accountId : 'anonymous',
+        accountId: typeof input.accountId === 'string' ? input.accountId : null,
+        requestId,
+        ip: input.ip ?? null,
+        userAgent: input.userAgent ?? null,
+        metadata: {
+          reasonCode: 'RATE_LIMITED',
+          policyId: input.action.toUpperCase()
+        }
+      });
+    }
+    return decision;
+  }
+
+  async function guardAttempt(input = {}) {
+    const decision = await consume(input);
+    if (!decision.allowed) {
+      const error = new Error('Too many requests. Please try again later.');
+      error.name = 'IdentityRateLimitError';
+      error.code = 'RATE_LIMITED';
+      error.status = 429;
+      error.retryAfterSeconds = decision.retryAfterSeconds;
+      throw error;
+    }
+    return decision;
   }
 
   async function recordLogin({ success, accountId, requestId, ip, userAgent, failureCode } = {}) {
@@ -105,5 +114,5 @@ export function createIdentitySecurityEvents({ rateLimiter, auditLog, issuer } =
     });
   }
 
-  return Object.freeze({ guardAttempt, recordLogin, recordPasswordChange, recordSessionRevocation });
+  return Object.freeze({ consume, guardAttempt, recordLogin, recordPasswordChange, recordSessionRevocation });
 }
