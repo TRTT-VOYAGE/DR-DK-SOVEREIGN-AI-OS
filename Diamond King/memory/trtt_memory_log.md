@@ -3625,3 +3625,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Root GitHub Actions validation run `47415764250` completed SUCCESS; all 14 steps passed, including both Python regression suites and seven-section draft generation.
 - Trigger panel run `47415764258` passed contract validation; action execution steps were skipped for this pull-request event.
 - PR #285 remains OPEN / NOT MERGED; compare is 44 commits ahead and 3 behind main; no reviews recorded and branch protection remains NOT VERIFIED. No merge or bypass.
+
+
+## 2026-12-04 — T-7 general and travel RSS evidence intake
+- Added a standard-library RSS 2.0 / Atom metadata collector for general-news and travel-news feeds, gated by owner-confirmed terms/permission in an empty-by-default registry.
+- Records publisher, category, story URL, published date, checked date and feed summary as `rss_feed_metadata`; this is feed metadata, not independent fact-checking.
+- Added limits (10 feeds, 12 entries/feed, 2 MB/feed response), deduplication and preservation of owner-supplied evidence; added offline RSS/Atom tests.
+- Wired collector into daily workflow, template CI and OS-AI root validation. No public feed pre-enabled, no article reuse permission assumed, no Blogger publication or deployment.
+- T-7 work is in PR #285; validation run #54 is pending at checkpoint.
