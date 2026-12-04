@@ -8,7 +8,7 @@ The portfolio is a target architecture. Verify mappings and operational status b
 4. DK-IDEAS-GODOWN — TRTT-VOYAGE/DK-IDEAS-GODOWN (private; verify access).
 5. Private Vault — TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT (security/visibility review required).
 6. Video Studio — NOT VERIFIED.
-7. DR-DK-NEWS-BLOG — NOT VERIFIED.
+7. DR-DK-NEWS-BLOG — a blog/publishing capability is present in TRTT-VOYAGE-ALL-LIVE; a separate repository with this exact name is NOT VERIFIED.
 8. DK-SHOP — NOT VERIFIED.
 9. DK-CHAT-AI — NOT VERIFIED.
 
