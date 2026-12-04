@@ -106,5 +106,15 @@ export function createOpaqueSessionService({
     return Object.freeze({ token: replacement, session: publicSession(result.session) });
   }
 
-  return Object.freeze({ create, authenticate, revoke, rotate });
+  async function revokeAllForSubject({ issuer, subject, revokedAt = nowSeconds() } = {}) {
+    issuer = requiredText(issuer, 'Issuer', 512);
+    subject = requiredText(subject, 'Subject', 512);
+    safeEpoch(revokedAt, 'Revocation time');
+    if (typeof repository.revokeAllSessionsForSubject !== 'function') {
+      throw new TypeError('Session repository does not support subject-wide revocation.');
+    }
+    return repository.revokeAllSessionsForSubject({ issuer, subject, revokedAt });
+  }
+
+  return Object.freeze({ create, authenticate, revoke, rotate, revokeAllForSubject });
 }

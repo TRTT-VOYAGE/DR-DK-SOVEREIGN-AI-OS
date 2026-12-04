@@ -79,7 +79,12 @@ function normalizeOrigin(value) {
 function statusFor(error) {
   if (Number.isInteger(error?.status)) return error.status;
   if (error?.code === 'UNAUTHENTICATED') return 401;
-  if (error?.name === 'AuthorizationError') return 403;
+  if (error?.name === 'AuthorizationError' || error?.code === 'UPLOAD_OWNER_REQUIRED') return 403;
+  if (error?.name === 'ProjectConflictError' || error?.code === 'UPLOAD_NOT_ACTIVE' ||
+      error?.code === 'UPLOAD_EXPIRED' || error?.code === 'MEDIA_INTEGRITY_MISMATCH' ||
+      error?.code === 'ASSET_DELETE_PENDING') return 409;
+  if (error?.code === 'UPLOAD_NOT_FOUND' || error?.code === 'ASSET_NOT_FOUND') return 404;
+  if (error?.name === 'TypeError' || error?.name === 'RangeError') return 400;
   if (error?.name === 'ProjectConflictError') return 409;
   return 500;
 }
@@ -100,10 +105,19 @@ function requireProjectService(service) {
   }
 }
 
+function requireMediaService(service) {
+  const methods = ['beginUpload', 'createPartUrls', 'completeUpload', 'abortUpload',
+    'listAssets', 'createDownloadUrl', 'deleteAsset'];
+  if (!service || methods.some(method => typeof service[method] !== 'function')) {
+    throw new TypeError('A tenant-scoped media-ingest service implementing all media methods is required.');
+  }
+}
+
 export function createVideoStudioApiServer({
   authenticate,
   membershipRepository,
   projects,
+  media,
   readiness = async () => ({ ready: true }),
   logger = { info() {}, error() {} },
   allowedOrigins = [],
@@ -113,6 +127,7 @@ export function createVideoStudioApiServer({
   if (typeof authenticate !== 'function') throw new TypeError('A cryptographic authentication adapter is required.');
   if (!membershipRepository || typeof membershipRepository.getMembership !== 'function') throw new TypeError('A trusted membership repository is required.');
   requireProjectService(projects);
+  if (media !== undefined) requireMediaService(media);
   if (typeof readiness !== 'function') throw new TypeError('Readiness must be a function.');
   if (!logger || typeof logger.info !== 'function' || typeof logger.error !== 'function') throw new TypeError('A structured logger is required.');
   if (!Number.isSafeInteger(maxBodyBytes) || maxBodyBytes < 1024 || maxBodyBytes > 10 * 1024 * 1024) throw new RangeError('maxBodyBytes must be between 1 KiB and 10 MiB.');
@@ -140,11 +155,84 @@ export function createVideoStudioApiServer({
     }
     const collection = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects$/);
     const item = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)$/);
-    if (!collection && !item) throw httpError(404, 'NOT_FOUND', 'Route not found.');
+    const mediaCollection = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)\/media\/(uploads|assets)$/);
+    const mediaParts = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)\/media\/uploads\/([^/]+)\/parts$/);
+    const mediaComplete = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)\/media\/uploads\/([^/]+)\/complete$/);
+    const mediaUpload = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)\/media\/uploads\/([^/]+)$/);
+    const mediaDownload = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)\/media\/assets\/([^/]+)\/download$/);
+    const mediaAsset = url.pathname.match(/^\/v1\/tenants\/([^/]+)\/projects\/([^/]+)\/media\/assets\/([^/]+)$/);
+    const mediaMatch = mediaCollection ?? mediaParts ?? mediaComplete ?? mediaUpload ?? mediaDownload ?? mediaAsset;
+    if (!collection && !item && !mediaMatch) throw httpError(404, 'NOT_FOUND', 'Route not found.');
     let tenantId;
-    try { tenantId = safeId(decodeURIComponent((collection ?? item)[1]), 'Tenant id'); }
+    try { tenantId = safeId(decodeURIComponent((collection ?? item ?? mediaMatch)[1]), 'Tenant id'); }
     catch (error) { if (error.status) throw error; throw httpError(400, 'INVALID_IDENTIFIER', 'Tenant id is invalid.'); }
     const principal = await principalFor(req, tenantId);
+
+    if (mediaMatch) {
+      if (!media) throw httpError(503, 'MEDIA_UNAVAILABLE', 'Media service is not configured.');
+      let projectId;
+      try { projectId = safeId(decodeURIComponent(mediaMatch[2]), 'Project id'); }
+      catch (error) { if (error.status) throw error; throw httpError(400, 'INVALID_IDENTIFIER', 'Project id is invalid.'); }
+      const project = await projects.getForTenant({ tenantId, projectId, principal });
+      if (!project) throw httpError(404, 'NOT_FOUND', 'Project not found.');
+      if (project.tenantId !== tenantId || project.id !== projectId) throw new Error('Project service violated tenant-scoped lookup contract.');
+
+      if (mediaCollection && mediaCollection[3] === 'uploads' && req.method === 'POST') {
+        authorizeTenantAction({ principal, resource: project, action: 'media:write' });
+        const body = await readJson(req, maxBodyBytes);
+        if (!Object.keys(body).every(key => ['fileName','contentType','size','checksum'].includes(key))) throw httpError(400, 'INVALID_MEDIA_UPLOAD', 'Only fileName, contentType, size and checksum are accepted.');
+        const created = await media.beginUpload({ principal, projectId, ...body });
+        if (!created || created.tenantId !== tenantId || created.projectId !== projectId || typeof created.id !== 'string') throw new Error('Media service returned an invalid upload session.');
+        return json(res, 201, { data: created, requestId: rid }, { location: '/v1/tenants/' + tenantId + '/projects/' + projectId + '/media/uploads/' + created.id });
+      }
+      if (mediaCollection && mediaCollection[3] === 'assets' && req.method === 'GET') {
+        authorizeTenantAction({ principal, resource: project, action: 'media:read' });
+        const limitValue = url.searchParams.get('limit');
+        const limit = limitValue === null ? 50 : (/^\d+$/.test(limitValue) ? Number(limitValue) : NaN);
+        if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100) throw httpError(400, 'INVALID_MEDIA_PAGE', 'Media page limit must be between 1 and 100.');
+        const records = await media.listAssets({ principal, projectId, limit, before: url.searchParams.get('before') ?? undefined });
+        if (!Array.isArray(records) || records.some(record => record?.tenantId !== tenantId || record?.projectId !== projectId)) throw new Error('Media service returned an invalid tenant-scoped asset list.');
+        return json(res, 200, { data: records, requestId: rid });
+      }
+      if (mediaParts && req.method === 'POST') {
+        authorizeTenantAction({ principal, resource: project, action: 'media:write' });
+        const body = await readJson(req, maxBodyBytes);
+        if (Object.keys(body).length !== 1 || !Array.isArray(body.partNumbers)) throw httpError(400, 'INVALID_MEDIA_PARTS', 'partNumbers is required.');
+        const uploadId = safeId(decodeURIComponent(mediaParts[3]), 'Upload id');
+        const urls = await media.createPartUrls({ principal, uploadId, partNumbers: body.partNumbers });
+        return json(res, 200, { data: urls, requestId: rid });
+      }
+      if (mediaComplete && req.method === 'POST') {
+        authorizeTenantAction({ principal, resource: project, action: 'media:write' });
+        const body = await readJson(req, maxBodyBytes);
+        if (Object.keys(body).length !== 1 || !Array.isArray(body.parts)) throw httpError(400, 'INVALID_MEDIA_PARTS', 'parts is required.');
+        const uploadId = safeId(decodeURIComponent(mediaComplete[3]), 'Upload id');
+        const asset = await media.completeUpload({ principal, uploadId, parts: body.parts });
+        return json(res, 200, { data: asset, requestId: rid });
+      }
+      if (mediaUpload && req.method === 'DELETE') {
+        authorizeTenantAction({ principal, resource: project, action: 'media:write' });
+        const uploadId = safeId(decodeURIComponent(mediaUpload[3]), 'Upload id');
+        const aborted = await media.abortUpload({ principal, uploadId });
+        return json(res, 200, { data: { id: uploadId, aborted: aborted === true }, requestId: rid });
+      }
+      if (mediaDownload && req.method === 'GET') {
+        authorizeTenantAction({ principal, resource: project, action: 'media:read' });
+        const assetId = safeId(decodeURIComponent(mediaDownload[3]), 'Asset id');
+        const ttlValue = url.searchParams.get('expiresInSeconds');
+        const expiresInSeconds = ttlValue === null ? 300 : (/^\d+$/.test(ttlValue) ? Number(ttlValue) : NaN);
+        if (!Number.isSafeInteger(expiresInSeconds)) throw httpError(400, 'INVALID_MEDIA_URL_TTL', 'expiresInSeconds must be an integer.');
+        const downloadUrl = await media.createDownloadUrl({ principal, assetId, expiresInSeconds });
+        return json(res, 200, { data: { url: downloadUrl }, requestId: rid });
+      }
+      if (mediaAsset && req.method === 'DELETE') {
+        authorizeTenantAction({ principal, resource: project, action: 'media:delete' });
+        const assetId = safeId(decodeURIComponent(mediaAsset[3]), 'Asset id');
+        const deleted = await media.deleteAsset({ principal, assetId });
+        return json(res, 200, { data: { id: assetId, deleted: deleted === true }, requestId: rid });
+      }
+      throw httpError(405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
+    }
 
     if (collection && req.method === 'GET') {
       authorizeTenantAction({ principal, resource: { id: tenantId, tenantId }, action: 'project:read' });
@@ -181,7 +269,7 @@ export function createVideoStudioApiServer({
       if (!Object.keys(body).every(key => ['name', 'document', 'expectedRevision'].includes(key))) throw httpError(400, 'INVALID_PROJECT_PATCH', 'Only name, document and expectedRevision may be updated.');
       if (body.name !== undefined && (typeof body.name !== 'string' || !body.name.trim() || body.name.length > 160)) throw httpError(400, 'INVALID_PROJECT_NAME', 'Project name must contain 1–160 characters.');
       if (body.document !== undefined && (!body.document || typeof body.document !== 'object' || Array.isArray(body.document))) throw httpError(400, 'INVALID_PROJECT_DOCUMENT', 'Project document must be a JSON object.');
-      if (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 1) throw httpError(428, 'REVISION_REQUIRED', 'A positive expectedRevision is required for project updates.');
+      if (body.expectedRevision !== undefined && (!Number.isSafeInteger(body.expectedRevision) || body.expectedRevision < 0)) throw httpError(400, 'INVALID_REVISION', 'expectedRevision must be a non-negative safe integer.');
       const updated = await projects.updateForTenant({ tenantId, projectId, patch: body, principal });
       if (!updated || updated.tenantId !== tenantId || updated.id !== projectId) throw new Error('Project service returned an invalid tenant-scoped record.');
       return json(res, 200, { data: updated, requestId: rid });

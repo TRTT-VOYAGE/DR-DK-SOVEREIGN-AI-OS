@@ -410,6 +410,7 @@ export function createMediaIngestService({
     if (!deleting) return false;
     try {
       await storage.deleteObject({ key: row.objectKey });
+      await quota.release({ tenantId: current.tenantId, reservationId: id, bytes: row.size });
       await repository.finishAssetDelete({ tenantId: current.tenantId, id, deletedAt: now() });
       return true;
     } catch (error) {

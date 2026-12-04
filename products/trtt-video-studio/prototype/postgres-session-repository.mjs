@@ -91,6 +91,18 @@ export function createPostgresSessionRepository({ pool } = {}) {
       return result.rowCount === 1;
     },
 
+    async revokeAllSessionsForSubject({ issuer, subject, revokedAt }) {
+      const result = await pool.query(
+        `UPDATE video_studio_sessions
+         SET revoked_at = to_timestamp($3)
+         WHERE issuer = $1 AND subject = $2 AND revoked_at IS NULL
+           AND expires_at > to_timestamp($3)
+         RETURNING id`,
+        [issuer, subject, revokedAt]
+      );
+      return result.rowCount;
+    },
+
     async consumeAndRotateSession({ oldTokenHash, newTokenHash, now, expiresAt }) {
       return transaction(pool, async client => {
         const consumed = await client.query(

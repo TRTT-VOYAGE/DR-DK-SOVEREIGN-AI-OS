@@ -265,6 +265,7 @@ test("media deletion requires owner/admin permission and records durable delete 
     principal: principal("owner"), assetId: upload.id
   }), true);
   assert.equal(f.assets.get(upload.id).status, "deleted");
+  assert.equal(f.reservations.get(upload.id).state, "released");
 });
 
 test("provider delete failure leaves asset unavailable for an operational retry", async () => {
