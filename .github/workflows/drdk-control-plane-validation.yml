@@ -11,6 +11,9 @@ on:
       - "tests/test_t32_workflow_contracts.py"
       - "registry/t32-control-plane-pilot.json"
       - "examples/control-plane-dry-run.json"
+      - "registry/t33-nine-saas-portfolio.json"
+      - "docs/T33-NINE-REPOSITORY-SAAS-PORTFOLIO-2026-12-05.md"
+      - "tests/test_t33_nine_saas_portfolio.py"
       - ".github/workflows/drdk-control-plane-validation.yml"
   push:
     branches: ["feature/**"]
@@ -41,6 +44,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p "test_control_plane.py" -v
           python -m unittest discover -s tests -p "test_t32_workflow_contracts.py" -v
+          python -m unittest discover -s tests -p "test_t33_nine_saas_portfolio.py" -v
       - name: Run isolated read-only task intake
         run: PYTHONPATH=. python scripts/control_plane_cli.py --registry registry/t32-control-plane-pilot.json --envelope examples/control-plane-dry-run.json --ledger artifacts/control-plane-audit.jsonl
       - name: Verify ledger contains no secret-value fields
