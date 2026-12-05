@@ -7,6 +7,7 @@ on:
       - "scripts/validate_godown_promotion.py"
       - "tests/test_godown_promotion.py"
       - ".github/workflows/godown-promotion-guard.yml"
+      - "Diamond King/memory/trtt_memory_log.md"
   push:
     branches: [main]
     paths:
@@ -14,6 +15,7 @@ on:
       - "scripts/validate_godown_promotion.py"
       - "tests/test_godown_promotion.py"
       - ".github/workflows/godown-promotion-guard.yml"
+      - "Diamond King/memory/trtt_memory_log.md"
 
 permissions:
   contents: read
@@ -31,4 +33,4 @@ jobs:
       - name: Validate intake policy
         run: python scripts/validate_godown_promotion.py
       - name: Run promotion-gate unit tests
-        run: python -m unittest tests.test_godown_promotion -v
+        run: python -m unittest discover -s tests -p 'test_godown_promotion.py' -v
