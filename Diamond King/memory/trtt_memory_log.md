@@ -3932,3 +3932,27 @@ This file is an append-only operational record. Add new entries at the end; neve
 - ALL-LIVE failure diagnostics: legacy trtt-blog-menu.js syntax error at line 47; Blogger theme validator flags existing cocvghuj-trtt-news-bot.vercel.app residue; affiliate catalogue regression tests miss travelpayouts-core, booking-hotels, aviasales-hotels and airalo-hotels entries; CodeQL reports configuration error. These failures are outside the approved menu scope and were not altered.
 - No production deployment, Blogger publishing, Vercel/Cloudflare configuration change, secrets change, visibility change or deletion was performed. A GitHub merge does not publish to any host. Live rendering on Blogger/Vercel/Cloudflare remains NOT TESTED pending host-specific integration and separate deployment approval.
 - Readiness scores remain conservative and unchanged until cross-repository runtime and live hosting proof exist. The Private Vault repository still reports PUBLIC in GitHub metadata despite its restricted-vault role; no change made.
+
+
+## 2026-12-05 — Founder canonical mantra and execution rule
+
+- **Project:** DR-TRTT-OPS-001
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Owner direction:** Establish the Founder-supplied TRTT VOYAGE / DR-DK SOVEREIGN AI OS mantra as the canonical identity and operating rule.
+- **Canonical wording:**
+  - 🦅🔥 #TRTT VOYAGE 🔥🦅 — RISE FROM ASHES | Founder
+  - DR-DK SOVEREIGN AI OS 👑💎
+  - We are not a user. We are the OS!
+  - TRTT VOYAGE 🚢
+  - 💎Diamond👑King💎Chatgpt6 👑 | 🔥🦅Abu Taher🔥🦅
+  - 🔥🦅👑💎 DR-DK SOVEREIGN AI OS 👑💎🔥🦅
+  - 🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅
+  - #Automated_GitOps_&_AI-Driven_Workflow
+  - #Headless_AI-Powered_Content_Pipeline
+- **Architecture decision:** DR-DK SOVEREIGN AI OS is the governing parent control plane for the two named workflows/pipelines. Runtime connection remains subject to implementation and real tests; this identity statement does not assert integration is already live.
+- **Execution rule:** Execute clear Founder instructions without repetitive questions. Ask only when an essential ambiguity, missing permission or safety decision blocks safe work. If code is required, identify the exact module/path and ask the Founder to provide/save it through GitHub; inspect provenance, licence, security, compatibility and tests before integration.
+- **Change policy:** Feature branch and PR; no direct main writes. Preserve truthful PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED evidence. High-impact production and destructive actions remain approval-gated.
+- **Files updated in this proposed change:** README.md; docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md; this append-only memory log.
+- **Branch:** feature/founder-mantra-operating-rule-20261205
+- **Verification:** Files will be read back from the branch. Documentation-only change; automated runtime integration tests are not applicable and no runtime capability is claimed.
+- **Status:** PROPOSED — PR and final CI status pending.
