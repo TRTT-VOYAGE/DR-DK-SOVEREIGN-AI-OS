@@ -3794,3 +3794,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Next milestone:** DK-009 remains to be selected based on an evidenced runtime or OS capability gap; no fabricated capability or production readiness claim.
 - **Safety:** documentation and append-only memory only. No deployment, secret access, production D1/runtime, or external system mutation.
 - **Marker:** `dk100-execution-plan-current-status-20261205`.
+
+
+## 2026-12-05 — Local gateway API error-contract correction
+
+- **Finding:** the local /api/chat handler accepted non-object JSON and coerced non-string message values into strings; wrong content types were accepted. diamond_brain.ask_brain() wrapped Ollama URLError as a generic RuntimeError, so the gateway's intended 503 branch never ran and returned a 500 with raw exception details. Unexpected model/runtime errors were also echoed to the client.
+- **Change:** enforce JSON content type, object payload, string-only message, exact body length and existing 200 KB / 8,000-character bounds. Introduce OllamaUnavailableError so connection failures map to a sanitized 503. Unexpected failures now return a generic 502 without leaking internal exception text. Validate Ollama chat response shape and non-empty content.
+- **Tests:** add real loopback HTTP integration tests for valid chat, malformed JSON, non-object JSON, non-string message, wrong content type, empty/oversized input, Ollama unavailable mapping, and internal-error sanitization. Add local gateway / Diamond Brain tests to the OS-AI execution workflow and its path filter.
+- **Safety:** tests use a local ephemeral HTTP server and mocked model calls only. No external Ollama endpoint, network service, secrets, production deployment, or remote runtime is contacted.
+- **Branch:** feature/local-gateway-error-contract-20261205.
+- **Status:** PR/CI verification pending.
+- **Marker:** local-gateway-error-contract-20261205.

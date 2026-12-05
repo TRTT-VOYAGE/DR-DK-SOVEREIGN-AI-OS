@@ -5,6 +5,10 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError
 from native_core import validate_message
 
+class OllamaUnavailableError(RuntimeError):
+    """Raised when the configured local Ollama service cannot be reached."""
+
+
 SYSTEM_PROMPT = (
     "You are Diamond Brain, the local assistant for DR-DK SOVEREIGN AI OS. "
     "Answer clearly. Use Bengali when the user writes Bengali. Do not claim "
@@ -32,7 +36,15 @@ def _ask_with_ollama_http(message, model, ollama_url):
         headers={"Content-Type":"application/json"}, method="POST")
     with urlopen(request, timeout=120) as response:
         result = json.loads(response.read().decode("utf-8"))
-    return result.get("message",{}).get("content","No response from Ollama.")
+    if not isinstance(result, dict):
+        raise RuntimeError("Ollama returned an invalid chat response.")
+    message = result.get("message")
+    if not isinstance(message, dict):
+        raise RuntimeError("Ollama returned an invalid chat response.")
+    content = message.get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise RuntimeError("Ollama returned an empty chat response.")
+    return content
 
 def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434"):
     text = (message or "").strip()
@@ -41,8 +53,9 @@ def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434"):
         answer = _ask_with_langchain(text, model, ollama_url)
         return answer if answer is not None else _ask_with_ollama_http(text, model, ollama_url)
     except URLError as exc:
-        raise RuntimeError("Cannot connect to Ollama at " + ollama_url +
-            ". Start Ollama and download the model first.") from exc
+        raise OllamaUnavailableError(
+            "Local Ollama service is unavailable. Verify the service and configured model."
+        ) from exc
 
 if __name__ == "__main__":
     print("Diamond Brain local console. Type exit to stop.")
