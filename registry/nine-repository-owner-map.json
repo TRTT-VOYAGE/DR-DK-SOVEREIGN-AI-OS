@@ -27,11 +27,11 @@
       "archived": false,
       "role": "TRTT Voyage website, Blogger/content source and digital tools",
       "readiness_percent": 45,
-      "latest_evidence": "Main commit 3c7a24b6b3bd8e428fc4b9fbc321594911e4e285 verified. ALL-LIVE PR #8 and PR #9 are both CLOSED without merge; neither proves a merged Blogger publisher.",
-      "tests_and_integrations": "Existing website/content/tool workflows remain. Blogger API draft create/read-back and tested OS control-plane connection remain NOT TESTED.",
+      "latest_evidence": "Main commit 3c7a24b6b3bd8e428fc4b9fbc321594911e4e285 verified. Two separate draft-capable paths exist: trtt_787950_master.py via trtt-787950-bot.yml, and central opted-in HTML intake via trtt-central-draft-ingest.yml. PR #8 and #9 are both CLOSED without merge.",
+      "tests_and_integrations": "Code uses Blogger OAuth env secrets, inserts with isDraft=True and reads back status=DRAFT in both paths. Tests inspected use mocked Blogger services; no run for either workflow appeared in the latest 100 Actions records retrieved. Real Blogger draft create/read-back remains NOT TESTED.",
       "blockers": [
-        "PR #8 and PR #9 are closed without merge; no Blogger publisher integration is proven",
-        "Live Blogger API draft create/read-back not proven",
+        "Owner must designate one canonical Blogger draft workflow; two distinct draft-capable paths exist",
+        "Real Blogger OAuth connection and draft create/read-back have not been independently verified",
         "Cross-repository OS control-plane connection not proven"
       ],
       "latest_main_commit": "3c7a24b6b3bd8e428fc4b9fbc321594911e4e285"
