@@ -4037,3 +4037,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 - Added the central OS-AI handbook page docs/handbook/nine-repository-index.md with all nine exact repository names, immutable IDs, verified visibility and repository-specific handbook links.
 - OS-AI PR #352 MERGED at 2491562e590fb12f15dfcaa0f56e6a17100f3dcd. Documentation Build PASS on exact head c8f0beaf25be0bac79206bf65afbbb34690d035a; GitHub read-back from main confirmed all nine repository names and MkDocs navigation. No deployment workflow was configured or run for this change.
+
+
+## 2026-12-05 — Central Wiki index link correction
+
+- OS-AI PR #354 MERGED at 24cd995580892bfb816f794d8109bc68d3f167ee. Corrected the central index's ALL-LIVE handbook link to the open feature-branch preview, labelled as an open PR preview rather than main content.
+- Documentation Build PASS on exact PR head b6a293cbd200061301e6fc138cc9763bc5da777f; main read-back PASS.
+- ALL-LIVE PR #190 remains open/unmerged due to existing failing CodeQL, asset/syntax, repository CI and Pages safe-build checks; its MkDocs Documentation Build passes.
+- No deployment, publishing, repository settings, secrets or production configuration changed.
