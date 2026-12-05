@@ -3956,3 +3956,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** feature/founder-mantra-operating-rule-20261205
 - **Verification:** Files will be read back from the branch. Documentation-only change; automated runtime integration tests are not applicable and no runtime capability is claimed.
 - **Status:** PROPOSED — PR and final CI status pending.
+
+
+## 2026-12-05 — Founder instruction: keep the nine repositories strictly separate
+
+- **Owner direction:** Treat the nine designated repositories as nine independent identities. Never confuse repository names, files, branches, PRs, decisions, tests, permissions, visibility, readiness or runtime status.
+- **Live identity verification:** All nine exact `TRTT-VOYAGE/<name>` identities and immutable repository IDs were re-resolved from GitHub. All report default branch `main` and `archived=false`.
+- **Canonical registry:** Updated `registry/nine-repository-owner-map.json` with current visibility, latest main commit, README blob SHA, distinct role and current open/recent PR evidence for each repository.
+- **Separation contract:** Added `docs/NINE-REPOSITORY-IDENTITY-AND-SEPARATION-CONTRACT.md`. Identity key is exact owner/name plus immutable repository ID. One task targets one repository by default; cross-repository writes require an explicit per-repository manifest, branch, PR, checks and read-back.
+- **Security finding:** DR-DK OS-AI and DR-DK-SAAS-NEW are PRIVATE; the previous owner map incorrectly recorded both as PUBLIC and is corrected. Private Vault remains PUBLIC despite restricted-vault wording. No visibility change made; owner/security review required.
+- **Current PR separation:** ALL-LIVE #186/#185; OS-AI #340/#339/#337; Command Center #360/#359/#358; DK-IDEAS-GODOWN #30. Other five repositories returned no open PRs at verification time. Each PR remains attached only to its own repository.
+- **Readiness:** Existing per-repository scores 45/50/35/20/40/20/25/15/15 and overall 29.4% are unchanged. Documentation/registry changes do not add runtime readiness.
+- **Verification:** Live GitHub identity/README/PR/commit lookups PASS for nine repositories. Automated validator/CI and post-change GitHub read-back are pending PR creation and workflow completion. Cross-repository runtime NOT TESTED.
+- **Branch:** `feature/nine-repository-identity-lock-20261205`.
+- **Safety:** No direct main write, merge, deletion, secret access/export, visibility change, publishing, deployment or production-setting change performed.
