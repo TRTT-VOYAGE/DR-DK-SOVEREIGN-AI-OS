@@ -33,6 +33,11 @@ on:
       - "Diamond King/trttmagic.html"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
+      - "main.py"
+      - "diamond_brain.py"
+      - "native_core.py"
+      - "tests/test_main_*.py"
+      - "tests/test_diamond_brain.py"
       - "apps/dk-command-dashboard/**"
       - "tests/test_kings_trigger_*.mjs"
       - "schemas/kings-trigger-task-state.schema.json"
@@ -121,6 +126,8 @@ jobs:
           tests/test_kings_trigger_ui.mjs
       - name: Syntax-check Memory OS and Command Dashboard modules
         run: node --check agent-bridge/memory-journal.mjs && node --check apps/dk-command-dashboard/dashboard-data.mjs && node --check apps/dk-command-dashboard/dashboard.mjs
+      - name: Test local gateway and Diamond Brain contracts
+        run: python -m unittest tests.test_main_health tests.test_diamond_brain tests.test_main_api -v
       - name: Validate durable task-state schema and example
         run: python scripts/validate_kings_trigger_state.py
       - name: Run durable task-state unit tests
