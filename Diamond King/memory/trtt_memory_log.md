@@ -3668,3 +3668,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No trigger 270 was fabricated or dispatched. No repository code, workflows, secrets, settings, visibility, permissions, production services or deployments were changed.
 - Next safe implementation step: reconcile the owner's complete numbered trigger inventory against the existing 100-trigger canonical catalogue before extending its schema or UI. Do not claim 270 triggers exist until source records are located and reconciled.
 - Marker: `t13-accountability-t270-audit-20261205`
+
+
+### T-31 — Full TRTT-VOYAGE owner repository discovery baseline — 2026-12-05
+
+- Live GitHub owner search returned 237 unique repositories across three pages (100 + 100 + 37).
+- Cross-checks: 226 TRTT-owned forks using `fork:only`; 11 first-party candidates using `fork:false`. Non-fork does not prove original authorship.
+- Machine-readable snapshot: `inventory/t31-github-owner-inventory-2026-12-05.json`.
+- Every entry remains `DISCOVERED_NOT_ENROLLED`, runtime disabled, inspect/dry-run only.
+- Parent metadata, upstream relationships, licence compatibility, authorship, source-code review, branch/CI audit, security review and commercial-use rights remain NOT VERIFIED.
+- Five additional org-member repositories under `Trttvoyage` were excluded from the 237-owner-repository count.
+- Existing Command Center architecture includes GitOps/content-pipeline blueprints and a dry-run dispatcher. OS-AI includes inventory, trigger queue/router and a bounded worker. Documentation or queued tasks do not prove cross-repository AI execution.
+- Current Actions: execution-worker run 47491633040 FAILURE; control-plane validation run 47491632130 FAILURE; auto-pilot run 47491634065 SUCCESS. Failure causes not established.
+- No repositories enrolled, modified, deployed, published or merged by this discovery snapshot.
+- Next: inspect fork parent metadata; classify roles; diagnose failing workflows; test one opt-in repository pilot before any fan-out.
+- Marker: `t31-github-ecosystem-inventory-20261205`
