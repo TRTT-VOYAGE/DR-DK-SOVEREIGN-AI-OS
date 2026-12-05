@@ -3853,3 +3853,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - These four GitHub README reciprocal links are already present; no edits were necessary in those repositories.
 - This is not a full audit of all 237 repositories and does not verify live Blogger/Vercel/Cloudflare page navigation or runtime rendering.
 - Marker: `t10-four-repository-readme-reciprocal-link-audit-20261205`
+
+
+#### T-10 post-merge registry status correction — 2026-12-05
+
+- T-10 registry-to-hub integration PR #307 merged successfully as `4fca331fd3dbfe44ec70a3f22763d239f551a0d1`.
+- Main read-back confirmed the six-test integration file, updated validation workflow, hub README and reciprocal README audit evidence.
+- Four workflows passed on the tested implementation head: Hub Validation `47457907235`, Clickable 100-Trigger Control Panel `47457907428`, Local Brain Starter CI `47457907073`, Sovereign Command Router `47457907095`.
+- This follow-up corrects the registry status from `implemented_on_feature_branch_pending_merge` to `implemented_in_main`; it does not change application code.
+- Marker: `t10-registry-status-merged-main-20261205`

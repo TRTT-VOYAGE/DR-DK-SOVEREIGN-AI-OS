@@ -95,6 +95,6 @@
     "cloudflare_adapter": "not_implemented",
     "reciprocal_link_audit": "not_run",
     "production_deployment": "not_authorized_or_performed",
-    "registry_to_hub_validation": "implemented_on_feature_branch_pending_merge"
+    "registry_to_hub_validation": "implemented_in_main"
   }
 }
