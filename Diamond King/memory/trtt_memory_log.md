@@ -4225,3 +4225,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** All 30 remain `HOLD` / `NOT_TRANSFERRED`; 0 approvals, 0 transfer payloads; code copying and automatic transfer remain disabled. No source repository was modified. Proprietary, missing-license, AGPL, Sustainable Use/Enterprise, GPL, stale-fork and duplicate candidates have explicit stop conditions.
 - **Tests:** Validator and unit tests added; local execution NOT TESTED. GitHub Actions will run when a PR is requested/opened. No PR was created, per Owner instruction.
 - **Next step:** Owner may request PR creation from this prepared branch. Do not open it before that request.
+
+
+### Verification addendum — Godown 30-resource promotion blueprint
+
+- **Branch comparison:** 7 commits ahead of main, 0 behind; six changed files; no PR created.
+- **Manifest read-back:** 30 unique candidate records, three complete batches of 10; 5 first-party and 25 forks; every record remains HOLD / NOT_TRANSFERRED with owner_approval=false.
+- **Policy checks:** 0 approved, 0 transferred, empty transfer_payloads; code copying and automatic transfer disabled; per-resource Owner approval required.
+- **Known hard stops recorded:** two missing-root-license candidates, one proprietary Private Vault candidate, n8n commercial/Sustainable Use terms; three exact duplicate Godown module paths are marked no-duplicate-reference.
+- **Workflow:** both pull_request and main push path filters include the new plan, validator, tests and blueprint; workflow invokes the plan validator and discovers both promotion test files.
+- **Read-back:** manifest, blueprint, validator, tests, workflow and this append-only memory log were fetched from the prepared branch.
+- **Verification boundary:** structural manifest checks performed during read-back PASS. Python validator/unit tests and GitHub Actions execution are NOT TESTED because no PR was opened and no branch dispatch was available.
+- **PR status:** deliberately NOT CREATED, exactly as Owner requested. Branch is ready for PR creation when Owner explicitly asks.
