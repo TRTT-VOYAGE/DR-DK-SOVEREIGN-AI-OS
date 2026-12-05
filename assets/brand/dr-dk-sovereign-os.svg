@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">DR-DK SOVEREIGN AI OS — TRTT Voyage</title><desc id="desc">Original DR-DK visual identity for DR-DK SOVEREIGN AI OS. GOVERNANCE · ORCHESTRATION · GITOPS · EVIDENCE.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11152D"/><stop offset="1" stop-color="#25213E"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6A542"/><stop offset="1" stop-color="#67E8F9"/></linearGradient></defs>
+<rect width="1200" height="320" rx="28" fill="url(#bg)"/><circle cx="70" cy="40" r="180" fill="#D6A542" opacity=".06"/><circle cx="1120" cy="290" r="220" fill="#67E8F9" opacity=".05"/>
+<path d="M64 70 H600" stroke="url(#line)" stroke-width="4" stroke-linecap="round"/>
+<text x="70" y="132" fill="#FFFFFF" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="1">DR-DK SOVEREIGN AI OS</text>
+<text x="72" y="174" fill="#D6A542" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">GOVERNANCE · ORCHESTRATION · GITOPS · EVIDENCE</text>
+<text x="72" y="258" fill="#FFFFFF" opacity=".72" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" letter-spacing="3">TRTT VOYAGE · DR-DK SOVEREIGN AI OS</text>
+<path d="M70 282 H570" stroke="#FFFFFF" stroke-width="1" opacity=".22"/>
+<circle cx="850" cy="150" r="105" fill="none" stroke="#D6A542" stroke-width="3"/><circle cx="850" cy="150" r="72" fill="none" stroke="#67E8F9" stroke-width="2"/><path d="M850 65 L935 150 L850 235 L765 150 Z" fill="#11152D" stroke="#D6A542" stroke-width="5"/><path d="M850 95 L905 150 L850 205 L795 150 Z" fill="#D6A542" opacity=".22"/><g fill="#D6A542"><circle cx="850" cy="45" r="9"/><circle cx="955" cy="150" r="9"/><circle cx="850" cy="255" r="9"/><circle cx="745" cy="150" r="9"/><circle cx="775" cy="75" r="7"/><circle cx="925" cy="225" r="7"/></g><g stroke="#FFFFFF" stroke-width="2" opacity=".55"><path d="M850 45 V95 M955 150 H905 M850 255 V205 M745 150 H795"/></g><text x="850" y="158" fill="#FFFFFF" font-size="22" text-anchor="middle" font-weight="800">OS</text>
+</svg>
