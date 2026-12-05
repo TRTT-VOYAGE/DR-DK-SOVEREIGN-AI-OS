@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from unittest.mock import patch
+from pathlib import Path
 
 from main import DRDKHandler
 from diamond_brain import OllamaUnavailableError
@@ -36,11 +37,25 @@ class LocalGatewayAPITests(unittest.TestCase):
             return response.status, json.loads(response.read().decode("utf-8"))
 
     def test_public_ui_files_are_served(self):
-        for path, expected in (("/", "text/html"), ("/styles.css", "text/css"), ("/app.jsx", "text/babel")):
+        for path, expected in (("/", "text/html"), ("/styles.css", "text/css"),
+                               ("/app.js", "application/javascript")):
             with self.subTest(path=path):
                 with urlopen(self.base_url + path, timeout=3) as response:
                     self.assertEqual(response.status, 200)
                     self.assertIn(expected, response.headers.get("Content-Type", ""))
+
+    def test_html_uses_local_dependency_free_browser_bundle(self):
+        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        self.assertIn('src="./app.js"', html)
+        self.assertNotIn("unpkg.com", html)
+        self.assertNotIn("babel/standalone", html)
+        self.assertNotIn("text/babel", html)
+
+    def test_browser_bundle_uses_safe_dom_and_validated_links(self):
+        source = (Path(__file__).resolve().parents[1] / "app.js").read_text(encoding="utf-8")
+        self.assertIn("textContent", source)
+        self.assertNotIn("innerHTML", source)
+        self.assertIn('new URL(href,location.href)', source)
 
     def test_public_workspace_registry_is_served_as_json(self):
         with urlopen(self.base_url + "/platform/navigation/saas-workspaces.json", timeout=3) as response:
@@ -51,12 +66,10 @@ class LocalGatewayAPITests(unittest.TestCase):
         self.assertEqual(registry["workspaces"][0]["id"], "os")
 
     def test_repository_files_and_private_paths_are_not_served(self):
-        forbidden = (
-            "/main.py", "/diamond_brain.py", "/native_core.py",
-            "/tests/test_main_api.py", "/config/dk-100-trigger-registry.json",
-            "/Diamond%20King/memory/trtt_memory_log.md",
-            "/wrangler.ingress.toml", "/.git/config",
-        )
+        forbidden = ("/main.py", "/diamond_brain.py", "/native_core.py",
+                     "/tests/test_main_api.py", "/config/dk-100-trigger-registry.json",
+                     "/Diamond%20King/memory/trtt_memory_log.md",
+                     "/wrangler.ingress.toml", "/.git/config", "/app.jsx")
         for path in forbidden:
             with self.subTest(path=path):
                 with self.assertRaises(HTTPError) as raised:
@@ -64,7 +77,7 @@ class LocalGatewayAPITests(unittest.TestCase):
                 self.assertEqual(raised.exception.code, 404)
 
     def test_head_requests_obey_the_same_static_allowlist(self):
-        allowed = Request(self.base_url + "/styles.css", method="HEAD")
+        allowed = Request(self.base_url + "/app.js", method="HEAD")
         with urlopen(allowed, timeout=3) as response:
             self.assertEqual(response.status, 200)
             self.assertEqual(response.read(), b"")
