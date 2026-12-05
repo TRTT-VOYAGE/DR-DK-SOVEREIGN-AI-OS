@@ -4,7 +4,7 @@
   "owner": "TRTT-VOYAGE",
   "verified_at": "2026-12-05",
   "purpose": "Canonical live-verified owner map for the nine repositories designated for DR-DK OS-AI reporting. This map records repository identity and a conservative readiness baseline; it does not claim that cross-repository runtime integration is complete.",
-  "source": "Live GitHub repository metadata, main-branch commits, PR #335 merge state and current Actions runs verified on 2026-12-05.",
+  "source": "Live GitHub repository metadata and main-branch commits for all nine designated repositories verified 2026-12-05T12:14Z; OS-AI PR #336 and Blogger PR #334 merge states verified.",
   "readiness_rubric": {
     "role_and_governance_contract": 10,
     "executable_capability": 25,
@@ -47,14 +47,14 @@
       "archived": false,
       "role": "Governance, policy, orchestration, product and content pipelines",
       "readiness_percent": 50,
-      "latest_evidence": "PR #335 merged at 2026-12-05T11:44:49Z as 85dc66f12ffdd93a3997fdfd348d5d987dcfea9c; it reconciles the nine-repository map, readiness report and append-only memory.",
-      "tests_and_integrations": "On merged main commit 85dc66f12ffdd93a3997fdfd348d5d987dcfea9c, Diamond King Hub Validation run 47516031443, DR-DK Auto-Pilot run 47516031424 and 100 Trigger Execution Worker run 47516031450 completed SUCCESS. Live Blogger draft creation/read-back, hosted runtime and cross-repository write orchestration remain NOT TESTED.",
+      "latest_evidence": "PR #334 merged at 2026-12-05T11:15:34Z as 1a8fd45d293b83cbaae36b313d3e45a478972197. PR #335 and #336 are reflected in the current main history; latest main commit is b12533caddc447dd95670db3d4901e8664d11416.",
+      "tests_and_integrations": "Blogger draft-handoff exporter: 8 dedicated tests PASS; full Python suite 167 tests PASS; sample package export safety assertions PASS. Latest DR-DK Auto-Pilot run 47518494294 on b12533c completed SUCCESS. Live Blogger draft creation/read-back, hosted runtime and cross-repository write orchestration remain NOT TESTED.",
       "blockers": [
         "Hosted runtime end-to-end operation not proven",
         "Cross-repository write orchestration not proven",
         "Blogger API draft creation and read-back not implemented or tested; handoff exporter is local/offline only"
       ],
-      "latest_main_commit": "85dc66f12ffdd93a3997fdfd348d5d987dcfea9c"
+      "latest_main_commit": "b12533caddc447dd95670db3d4901e8664d11416"
     },
     {
       "number": 3,
