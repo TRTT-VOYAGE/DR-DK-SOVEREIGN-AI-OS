@@ -3790,3 +3790,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - This workflow is not a registry-specific JSON/schema test. Registry validation remains the direct JSON parse plus feature-branch read-back recorded above; no registry-specific CI status check was returned.
 - PR #301 remains OPEN / NOT MERGED. No approving review was returned. Do not mark the entire PR gate green solely from the trigger-panel workflow.
 - Marker: `t10-navigation-registry-workflow-followup-20261205`
+
+
+### T-7 fleet inventory fork classification addendum — 2026-12-05
+
+- Re-ran GitHub repository search with explicit fork qualifiers across pages 1–3, owner scope TRTT-VOYAGE.
+- `user:TRTT-VOYAGE`: 237 repository results in the current snapshot.
+- `fork:only user:TRTT-VOYAGE`: 226 results.
+- `fork:false user:TRTT-VOYAGE`: 11 results.
+- The 226 + 11 split reconciles to 237 for this search snapshot. Search-result objects did not expose a direct `fork` boolean, so the classification is based on the explicit GitHub search qualifiers; this is not an upstream/licence/provenance audit.
+- The 11 non-fork results are: `TRTT-VOYAGE-ALL-BACK-UP`, `DR-DK-SOVEREIGN-AI-OS`, `TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, `TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE`, `DR-DK-SAAS-NEW`, `TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-`, `TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`, `Private-Algorithm-Free-Utility-Hub`, `ABU-TAHER`, `DK-IDEAS-GODOWN`, `TRTT-VOYAGE-ALL-LIVE`.
+- Preliminary role labels from repository names and prior verified project context only: two backup repositories; OS-AI governance; Command Center; SaaS catalogue; Learning Journey; Private Vault; Utility Hub; founder profile; private Ideas Godown; ALL-LIVE blog/source. These are working labels, not full code/ownership/licence audits.
+- Existing 237-result visibility/default-branch snapshot remains a separate metadata snapshot. No repository visibility, content, settings, permissions, secrets, branch or deployment was changed.
+- The earlier T-7 PR #300 is now one commit behind current main after T-10 merge. This refreshed audit checkpoint is based on current main; do not merge both audit memory PRs.
+- Marker: `t7-fleet-fork-classification-20261205`
