@@ -4166,3 +4166,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Local execution:** NOT TESTED. CI is the test evidence.
 - **PR:** #363 remains OPEN and unmerged. The creation response initially reported mergeable=false while checks were running; the connector does not expose a fresh mergeability field in its PR search response, so final mergeability is NOT VERIFIED. Owner review/merge remains pending.
 - **No production action:** no source code transfer, deployment, publication, secret/settings change or main-branch write occurred.
+
+
+## 2026-12-05 — Headless content draft-PR handoff implementation
+
+- **Owner direction:** Build the OS-AI workflow and prepare it for Owner review/merge; Owner will merge the PR.
+- **Target:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, base `main`; feature branch only.
+- **Baseline:** Main commit `116eeec61a65f5d222b6decebd0ea2974b3b5615`. Existing content workflow generated review artifacts but did not open a review PR; the sovereign router remains read-only.
+- **Contribution:** Added `.github/workflows/headless-content-review-pr.yml`, `tests/test_headless_content_pr_workflow.py`, and `docs/HEADLESS-CONTENT-DRAFT-PR-HANDOFF.md`.
+- **Workflow design:** Manual dispatch from main only; build job is contents-read-only and uploads a seven-day artifact; separate PR job has scoped contents/pull-request write permissions and uses the repository GITHUB_TOKEN to create/update a Draft PR on `automation/headless-content-review`.
+- **Safety:** No pull_request/push trigger; no direct git push; no merge; no Blogger publication, production deployment, external distribution, secret-value access or production-setting change. Human fact-check and owner review remain required.
+- **Godown boundary:** No Godown resource was copied or transferred. All 30 registered Godown candidates remain HOLD / NOT_APPROVED / NOT_TRANSFERRED pending individual license, provenance, security review and owner approval.
+- **Commits:** Workflow `ef28ecfc682aad1f68fe6e6849d2cade6f50f9a9`; tests `fc91dac17f3267d2f96f526c5e94d8ff75e4e5cf`; documentation `7b0ac1d0864e2251237dc7510d77bde2a3f244fe`.
+- **Verification at append time:** Branch files created; unit tests, workflow run, artifact creation, Draft PR creation and final read-back are pending.
+- **Status:** IMPLEMENTATION PROPOSED; PR and checks pending. Owner review/merge required.
