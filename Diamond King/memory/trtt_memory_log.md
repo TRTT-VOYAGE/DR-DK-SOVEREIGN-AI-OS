@@ -3841,3 +3841,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - GitHub branch-protection read returned 403 (integration lacks access); repository rulesets endpoint returned an empty list. Required branch-protection settings therefore remain NOT VERIFIED. Do not bypass or assume a protection gate.
 - A follow-up commit updates the registry implementation status to `implemented_on_feature_branch_pending_merge`; the new head will receive a fresh workflow run.
 - Marker: `t10-registry-ci-evidence-followup-20261205`
+
+
+#### T-10 reciprocal README link audit — 2026-12-05
+
+- Read-only inspection confirmed the exact central OS-AI hub URL `https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is already present in four public repository READMEs:
+  - `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-` — README line 361.
+  - `TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-` — README line 223.
+  - `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE` — README line 159.
+  - `TRTT-VOYAGE/ABU-TAHER` — README line 72.
+- These four GitHub README reciprocal links are already present; no edits were necessary in those repositories.
+- This is not a full audit of all 237 repositories and does not verify live Blogger/Vercel/Cloudflare page navigation or runtime rendering.
+- Marker: `t10-four-repository-readme-reciprocal-link-audit-20261205`
