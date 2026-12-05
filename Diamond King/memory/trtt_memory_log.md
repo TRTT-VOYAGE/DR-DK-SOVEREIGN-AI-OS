@@ -3760,3 +3760,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Checks:** branch read-back PASS; local link audit PASS; CI/workflow runs NOT FOUND / NOT TESTED for these documentation-only heads. PR mergeability was rechecked as true after GitHub recalculation.
 - **State:** both PRs OPEN and unmerged; Owner review required. No `main` push, merge, production deployment, or external publishing performed.
 - **Marker:** `wiki-start-here-refresh-20261205`
+
+
+## 2026-12-05 — OS-AI control-plane branch policy correction
+
+- **Trigger:** Owner requested the next real OS-AI implementation slice: make the governed control plane behave correctly for feature-branch / pull-request work.
+- **Finding:** `ControlPlanePolicy.evaluate()` treated `base_branch=main|master|develop` as a forbidden direct-write target even when the envelope separately specified a `feature/*` write branch. In a PR contract, `base_branch` is the review target; it is not the write destination. The old rule rejected the normal safe PR flow.
+- **Change:** Allow protected branches as PR base targets. For `feature_branch` and `draft_pr` approval levels, require a distinct safe `feature/*` ref; reject protected refs, equality with the base branch, empty/dot/path-traversal segments, `.lock` segments, and malformed endings. Keep merge/publish/deploy denied pending separate Owner authorization.
+- **Contract:** Updated the JSON Schema so write-capable proposals require `feature_branch` matching the feature namespace.
+- **Tests:** Replaced the incorrect main-base rejection assertion with positive main-as-PR-base coverage and negative protected/equal/path-traversal branch tests.
+- **Safety:** Policy evaluation only; no repository write, merge, publishing, deployment, secret access, or runtime activation is added by this change.
+- **Branch:** `feature/osai-control-plane-branch-policy-20261205`.
+- **Status:** PR/CI verification pending.
+- **Marker:** `osai-control-plane-branch-policy-20261205`.

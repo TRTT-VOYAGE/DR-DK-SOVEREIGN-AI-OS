@@ -65,16 +65,38 @@ class ControlPlanePolicy:
         if approval in {"merge", "publish", "deploy"}:
             reasons.append("Protected approval_level requires explicit separate Owner authorization")
 
+        # base_branch is the PR target, not the branch receiving writes.
+        # It is valid (and expected) for a reviewed PR to target main/master/develop.
+        # Any write-capable proposal must instead name a distinct feature/* branch.
         base_branch = envelope.get("base_branch")
-        if base_branch:
-            normalized = base_branch.lower()
-            if normalized in {"main", "master", "develop"}:
-                reasons.append("The base branch is a default/protected-class branch; direct writes are forbidden")
-
         feature_branch = envelope.get("feature_branch")
+        protected_branches = {"main", "master", "develop"}
+
         if approval in {"feature_branch", "draft_pr"}:
-            if not feature_branch or not feature_branch.startswith("feature/"):
+            if not isinstance(feature_branch, str) or not feature_branch.startswith("feature/"):
                 reasons.append("Feature-branch writes require a feature/* branch")
+            else:
+                parts = feature_branch.split("/")
+                invalid_ref = (
+                    feature_branch.lower() in protected_branches
+                    or feature_branch == base_branch
+                    or any(part in {"", ".", ".."} for part in parts)
+                    or any(part.endswith(".lock") for part in parts)
+                    or feature_branch.endswith(("/", "."))
+                    or ".." in feature_branch
+                )
+                if invalid_ref:
+                    reasons.append("Feature branch must be a safe, distinct feature/* ref; protected or path-like refs are forbidden")
+        elif feature_branch:
+            parts = feature_branch.split("/")
+            if (
+                not feature_branch.startswith("feature/")
+                or any(part in {"", ".", ".."} for part in parts)
+                or any(part.endswith(".lock") for part in parts)
+                or feature_branch.endswith(("/", "."))
+                or ".." in feature_branch
+            ):
+                reasons.append("Optional feature_branch must be a safe feature/* ref")
 
         target = envelope.get("target_repository")
         records = self.registry.get("repository_records", [])
