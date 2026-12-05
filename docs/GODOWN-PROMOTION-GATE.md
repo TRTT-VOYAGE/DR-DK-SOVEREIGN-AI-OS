@@ -37,7 +37,7 @@ Run:
 
 ```bash
 python scripts/validate_godown_promotion.py
-python -m unittest tests.test_godown_promotion -v
+python -m unittest discover -s tests -p 'test_godown_promotion.py' -v
 ```
 
 GitHub Actions runs these checks on relevant pull requests and pushes to `main`.
