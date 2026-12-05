@@ -3782,3 +3782,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No production pages, Blogger theme, DNS, settings, secrets, private repositories or visibility were changed.
 - Supersession: earlier T-10 PR #278 is stale relative to current main (2 commits ahead / 20 behind at inspection). This refreshed branch is intended to replace that divergent proposal after PR verification; do not merge both.
 - Marker: `t10-navigation-registry-refresh-20261205`
+
+
+#### T-10 workflow follow-up — 2026-12-05
+
+- GitHub Actions run 47452659982 (DR-DK Clickable 100-Trigger Control Panel) completed SUCCESS on PR #301 head.
+- This workflow is not a registry-specific JSON/schema test. Registry validation remains the direct JSON parse plus feature-branch read-back recorded above; no registry-specific CI status check was returned.
+- PR #301 remains OPEN / NOT MERGED. No approving review was returned. Do not mark the entire PR gate green solely from the trigger-panel workflow.
+- Marker: `t10-navigation-registry-workflow-followup-20261205`
