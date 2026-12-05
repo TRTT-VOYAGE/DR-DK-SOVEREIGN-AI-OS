@@ -30,17 +30,9 @@ def probe_ollama() -> dict:
         if not isinstance(payload, dict) or not isinstance(payload.get("models"), list):
             return {"status": "invalid_response", "reachable": True, "model_available": False}
         expected = _canonical_model_name(MODEL)
-        installed = {
-            item.get("name")
-            for item in payload["models"]
-            if isinstance(item, dict) and isinstance(item.get("name"), str)
-        }
+        installed = {item.get("name") for item in payload["models"] if isinstance(item, dict) and isinstance(item.get("name"), str)}
         available = expected in installed
-        return {
-            "status": "ready" if available else "model_missing",
-            "reachable": True,
-            "model_available": available,
-        }
+        return {"status": "ready" if available else "model_missing", "reachable": True, "model_available": available}
     except (URLError, TimeoutError, OSError):
         return {"status": "unreachable", "reachable": False, "model_available": False}
     except (json.JSONDecodeError, UnicodeDecodeError, AttributeError, TypeError, ValueError):
@@ -49,14 +41,9 @@ def probe_ollama() -> dict:
 
 def health_payload() -> dict:
     ollama = probe_ollama()
-    return {
-        "system": "DR-DK SOVEREIGN AI OS",
-        "gateway": "online",
-        "readiness": "ready" if ollama["status"] == "ready" else "not_ready",
-        "model": MODEL,
-        "ollama": ollama,
-        "native_core": native_core_status(),
-    }
+    return {"system": "DR-DK SOVEREIGN AI OS", "gateway": "online",
+            "readiness": "ready" if ollama["status"] == "ready" else "not_ready",
+            "model": MODEL, "ollama": ollama, "native_core": native_core_status()}
 
 
 class DRDKHandler(SimpleHTTPRequestHandler):
@@ -80,13 +67,12 @@ class DRDKHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def _serve_public_file(self, route, include_body=True):
-        # The repository root contains project memory, source, tests and config.
-        # Only files required by the browser UI are exposed to HTTP clients.
+        # Expose only browser assets and the public workspace registry.
         public_files = {
             "/": ("index.html", "text/html; charset=utf-8"),
             "/index.html": ("index.html", "text/html; charset=utf-8"),
             "/styles.css": ("styles.css", "text/css; charset=utf-8"),
-            "/app.jsx": ("app.jsx", "text/babel; charset=utf-8"),
+            "/app.js": ("app.js", "application/javascript; charset=utf-8"),
             "/platform/navigation/saas-workspaces.json": ("platform/navigation/saas-workspaces.json", "application/json; charset=utf-8"),
         }
         entry = public_files.get(route)
@@ -111,16 +97,12 @@ class DRDKHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         route = urlsplit(self.path).path
         if route == "/api/health":
-            # HTTP 200 means the diagnostic endpoint is alive; readiness is explicit
-            # in the payload and requires both Ollama and the configured model.
             self.send_json(200, health_payload())
             return
         self._serve_public_file(route)
 
     def do_HEAD(self):
-        # HEAD must obey the same allowlist as GET.
-        route = urlsplit(self.path).path
-        self._serve_public_file(route, include_body=False)
+        self._serve_public_file(urlsplit(self.path).path, include_body=False)
 
     def do_POST(self):
         if urlsplit(self.path).path != "/api/chat":
