@@ -3820,3 +3820,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No visibility change, content change, permission change, secret rotation, repository setting change or public/private migration was performed. Owner decision required before any visibility action.
 - No repository content, settings, permissions, secrets, branches or deployments were changed.
 - Marker: `t7-fleet-classification-private-vault-confirmation-r2-20261205`
+
+
+### T-10 registry-to-hub validation integration — 2026-12-05
+
+- The owned-properties registry is already merged on main (T-10 PR #301). This change adds a validation gate linking it to the existing Diamond King Hub catalogue.
+- Added six automated checks: registry schema/unique IDs; HTTPS and unique URLs; every public hub card URL must be registered; Private Godown/Vault cards must remain unlinked; private IDs must not enter the public registry; unverified social/Blogger/Vercel/Cloudflare URLs must remain empty.
+- Extended the Diamond King Hub validation workflow to run the registry integration tests and trigger when registry/test files change.
+- Updated the hub README to document the registry-backed consistency gate and its limits.
+- Updated registry implementation status: central registry merged; hub local navigation exists; registry-to-hub validation is implemented in this proposal; cross-platform adapters and reciprocal-link audit remain NOT IMPLEMENTED / NOT RUN.
+- No production page, Blogger theme, Vercel deployment, Cloudflare route/DNS, secrets, repository visibility or permissions changed.
+- Marker: `t10-registry-to-hub-validation-20261205`
