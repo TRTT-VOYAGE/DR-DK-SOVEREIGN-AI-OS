@@ -3820,3 +3820,36 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No visibility change, content change, permission change, secret rotation, repository setting change or public/private migration was performed. Owner decision required before any visibility action.
 - No repository content, settings, permissions, secrets, branches or deployments were changed.
 - Marker: `t7-fleet-classification-private-vault-confirmation-r2-20261205`
+
+
+### T-10 registry-to-hub validation integration — 2026-12-05
+
+- The owned-properties registry is already merged on main (T-10 PR #301). This change adds a validation gate linking it to the existing Diamond King Hub catalogue.
+- Added six automated checks: registry schema/unique IDs; HTTPS and unique URLs; every public hub card URL must be registered; Private Godown/Vault cards must remain unlinked; private IDs must not enter the public registry; unverified social/Blogger/Vercel/Cloudflare URLs must remain empty.
+- Extended the Diamond King Hub validation workflow to run the registry integration tests and trigger when registry/test files change.
+- Updated the hub README to document the registry-backed consistency gate and its limits.
+- Updated registry implementation status: central registry merged; hub local navigation exists; registry-to-hub validation is implemented in this proposal; cross-platform adapters and reciprocal-link audit remain NOT IMPLEMENTED / NOT RUN.
+- No production page, Blogger theme, Vercel deployment, Cloudflare route/DNS, secrets, repository visibility or permissions changed.
+- Marker: `t10-registry-to-hub-validation-20261205`
+
+
+#### T-10 CI evidence follow-up — 2026-12-05
+
+- On prior PR head `169c0f92c702b805171909bad69127d8ecb4124b`, all four observed pull-request workflow runs completed SUCCESS: Diamond King Hub Validation `47457787561`, DR-DK Clickable 100-Trigger Control Panel `47457787532`, DR-DK Sovereign Command Router `47457787531`, and Local Brain Starter CI `47457787577`.
+- The Hub Validation job explicitly passed both existing catalogue tests and the new registry-to-hub integration test step, plus JavaScript syntax validation.
+- The feature branch compared 6 commits ahead / 0 behind main and PR #307 was OPEN / mergeable=true at inspection. No PR review submissions were returned.
+- GitHub branch-protection read returned 403 (integration lacks access); repository rulesets endpoint returned an empty list. Required branch-protection settings therefore remain NOT VERIFIED. Do not bypass or assume a protection gate.
+- A follow-up commit updates the registry implementation status to `implemented_on_feature_branch_pending_merge`; the new head will receive a fresh workflow run.
+- Marker: `t10-registry-ci-evidence-followup-20261205`
+
+
+#### T-10 reciprocal README link audit — 2026-12-05
+
+- Read-only inspection confirmed the exact central OS-AI hub URL `https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is already present in four public repository READMEs:
+  - `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-` — README line 361.
+  - `TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-` — README line 223.
+  - `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE` — README line 159.
+  - `TRTT-VOYAGE/ABU-TAHER` — README line 72.
+- These four GitHub README reciprocal links are already present; no edits were necessary in those repositories.
+- This is not a full audit of all 237 repositories and does not verify live Blogger/Vercel/Cloudflare page navigation or runtime rendering.
+- Marker: `t10-four-repository-readme-reciprocal-link-audit-20261205`
