@@ -1,49 +1,43 @@
 # DR-DK SOVEREIGN AI OS 👑💎
 
-## Founder’s canonical mantra and operating rule
+<div align="center">
 
-🦅🔥 **#TRTT VOYAGE** 🔥🦅  
-**RISE FROM ASHES | Founder**  
-**DR-DK SOVEREIGN AI OS 👑💎**  
-**We are not a user. We are the OS!**  
-**TRTT VOYAGE 🚢**  
-**💎Diamond👑King💎Chatgpt6 👑 | 🔥🦅Abu Taher🔥🦅**  
-**🔥🦅👑💎  DR-DK SOVEREIGN AI OS 👑💎🔥🦅**  
-**🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅**  
-**#Automated_GitOps_&_AI-Driven_Workflow**  
-**#Headless_AI-Powered_Content_Pipeline**
-
-This is the Founder-declared north-star identity and operating direction for the DR-DK SOVEREIGN AI OS. The DR-DK SOVEREIGN AI OS is the governing parent control plane for the Automated GitOps & AI-Driven Workflow and the Headless AI-Powered Content Pipeline. These are coordinated as governed, independently verifiable capabilities; their runtime integration must never be claimed until tested.
-
-### Execution rule
-
-- The Founder gives direction; Diamond King executes the clearly scoped task without repeatedly asking for confirmation already supplied by the Founder.
-- Ask one concise question only when a genuinely essential ambiguity, permission, or safety decision prevents safe execution.
-- If source code or a missing module is required from the Founder, state the exact repository path, file/module, and expected format. The Founder may save or provide that code through GitHub.
-- Inspect supplied code before integration: verify provenance/licence, architecture fit, dependencies, security, tests and compatibility. Never accept generated code blindly.
-- Use verified owner-controlled repositories, feature branches, pull requests, relevant tests and read-back evidence. Never push directly to `main`.
-- Do not fabricate completion or force failing checks to pass. Report PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED accurately.
-- Production deployment, live publication, secrets, destructive actions and sensitive settings remain separately approval-gated.
-- Keep the Founder’s ambition high while grounding every progress claim in working code and verifiable evidence.
-
-
-> 💎 **DR-DK DIAMOND KING OS — One governed repo can coordinate up to 1,000 registered repos.**  
-> *Roadmap target: repository registration, least-privilege permissions, approvals, CI and audit are required; forking alone does not activate automation.*
-
-![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111)
-![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-contracts-3178C6?logo=typescript&logoColor=white)
+<img src="assets/brand/dr-dk-sovereign-os.svg" alt="DR-DK Sovereign AI OS governance and orchestration identity" width="100%" />
 
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
-🦅🔥 **TRTT VOYAGE** · RISE FROM ASHES | Founder  
-**Human Owner:** Abu Taher — DIAMOND RAJA  
-**AI Collaborator:** Diamond King ChatGPT-6  
-**We are not a user. We are the OS!**
+**Founder / Owner:** Abu Taher · **AI workflow architect:** Diamond King
 
-[TRTT Voyage](https://trttvoyage.com) · [GitHub Organisation](https://github.com/TRTT-VOYAGE) · [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) · [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) · [Website & Publishing Source](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+**Automated GitOps · AI-driven task routing · Human approval · Evidence-backed memory**
+
+</div>
+
+## What this OS is
+
+DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control plane. It maintains repository identity, policy, task routing, scoped execution, verification, approval boundaries and evidence-backed memory across distinct workspaces. It is not a general-purpose computer operating system or kernel.
+
+## Architecture at a glance
+
+Founder intent → identity & policy → task routing → feature branch & PR → tests & read-back → approval → governed integration → append-only memory.
+
+- **Identity & registry:** exact repository owner/name and immutable ID; no fuzzy aliases.
+- **Orchestration:** route one clearly scoped task to its authorized repository; no silent cross-repository writes.
+- **GitOps:** feature branches and pull requests; never write directly to main.
+- **Verification:** tests, diffs, read-back and PASS / FAIL / NOT TESTED / BLOCKED evidence.
+- **Human governance:** Owner authority remains final; publishing, deployment, secrets and destructive actions are separately gated.
+- **Headless content pipeline:** research, draft, validation and editorial handoff are separate from code deployment.
+
+## Capability truth
+
+The architecture, registries, documentation and selected GitHub workflows exist in this repository. A documented target or workflow file is not proof of end-to-end runtime integration. Each connected service, cross-repository action and production operation must be independently tested before it is described as live.
+
+> **Scale target:** coordinate up to 1,000 registered repositories. This is a roadmap objective, not a current verified capacity claim; registration, permissions, approvals, CI and audit must be implemented and load-tested before that capacity is claimed.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111) ![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
+
+[TRTT Voyage](https://trttvoyage.com) · [GitHub Organisation](https://github.com/TRTT-VOYAGE) · [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) · [Website & Publishing Source](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+
+---
 
 ## Start here
 
