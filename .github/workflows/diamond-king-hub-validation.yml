@@ -5,6 +5,7 @@ on:
     paths:
       - "apps/diamond-king-hub/**"
       - "assets/diamond-king-hub.*"
+      - "trtt-owned-navigation.js"
       - ".github/workflows/diamond-king-hub-validation.yml"
   push:
     branches: [main]
@@ -30,3 +31,5 @@ jobs:
         run: python -m unittest apps/diamond-king-hub/test_navigation.py
       - name: Check JavaScript syntax
         run: node --check assets/diamond-king-hub.js
+      - name: Check owned-network navigation syntax
+        run: node --check trtt-owned-navigation.js
