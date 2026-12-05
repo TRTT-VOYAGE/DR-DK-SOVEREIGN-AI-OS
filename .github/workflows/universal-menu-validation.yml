@@ -1,0 +1,23 @@
+name: Universal menu contract validation
+on:
+  pull_request:
+    paths:
+      - "navigation/**"
+      - "tests/test_universal_menu_contract.py"
+      - ".github/workflows/universal-menu-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate menu catalogue and adapter
+        run: |
+          python -m unittest tests/test_universal_menu_contract.py -v
+          node --check navigation/dr-dk-universal-menu.js
