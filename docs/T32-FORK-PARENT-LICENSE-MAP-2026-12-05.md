@@ -8,6 +8,7 @@
 
 - **PASS:** 226 unique fork records are indexed in `inventory/t32-fork-parent-license-map-2026-12-05.json`.
 - **NOT FETCHED:** parent repository identity, fork-level licence metadata, and parent licence metadata for all 226 records.
+- **Workflow repair evidence:** execution-worker workflow PASS on T-32 head 9468dd0f; control-plane tests PASS (5 existing + 5 T-32 contracts). The dry-run CLI initially failed because script execution did not include repository root on PYTHONPATH; a follow-up correction is being validated.
 - **NOT ASSESSED:** authorship, source provenance, licence compatibility, commercial-use rights, and security.
 - **NOT AUTHORIZED:** upstream code inspection or modification, repository enrollment, or runtime activation.
 
