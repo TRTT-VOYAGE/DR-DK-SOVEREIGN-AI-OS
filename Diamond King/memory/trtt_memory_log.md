@@ -3745,3 +3745,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Implementation boundary remains unchanged:** PR-first workflow and offline governance tests are implemented. The workflow is nested under the template directory and is not an active root workflow in the OS-AI repository. Standalone schedule activation and live daily execution remain NOT TESTED / NOT ACTIVE. Human fact-check remains required. Blogger publication, production deployment and external distribution were NOT PERFORMED.
 - **Reconciliation branch:** `feature/t2r-merged-status-reconciliation-20261205`; changes are submitted for Owner review by PR, with no direct main push and no agent merge.
 - **Marker:** `t2r-merged-status-reconciliation-20261205`
+
+
+## WIKI-REFRESH-20261205 — additive Wiki navigation audit
+
+- **Owner request:** inspect the existing Wiki documentation and make navigation clearer without deleting existing material.
+- **Scope:** version-controlled `wiki/` folders in OS-AI and ABU-TAHER only; no native GitHub Wiki tab edits, external publishing, deployment, or repository-setting changes.
+- **OS-AI Wiki PR:** [#317](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/317), branch `feature/wiki-start-here-refresh-20261205`; adds `wiki/Start-Here.md` and an additive Home navigation section. At PR creation: 2 files, 94 additions, 0 deletions.
+- **ABU-TAHER Wiki PR:** [#27](https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/27), branch `feature/wiki-start-here-refresh-20261205`; adds `wiki/Start-Here.md` and additive founder-profile navigation. At PR creation: 2 files, 70 additions, 0 deletions.
+- **Preservation verification:** existing Home content on both target branches was checked against the current `main` content and preserved as an exact prefix. No existing Wiki page was deleted or renamed. PR file lists showed 0 deletions.
+- **Navigation verification:** OS-AI relative Markdown links resolved against its `wiki/` directory (30 links, no missing local targets). ABU-TAHER local links resolved; one external central-Wiki URL is intentional.
+- **Audit findings:** ABU-TAHER's current `wiki/Home.md` on `main` contains the generic OS-AI knowledge-home text; that existing text was preserved and founder-profile links were appended. Its `T0-250-Program.md` filename remains for link compatibility while the page content states T-0 / 300. No `Pulse` page was found in either version-controlled `wiki/` folder; no replacement page was fabricated.
+- **Native Wiki boundary:** both repositories report GitHub Wiki enabled, but the separate native Wiki page content could not be independently inspected with the available GitHub connector. No native Wiki content was edited.
+- **Checks:** branch read-back PASS; local link audit PASS; CI/workflow runs NOT FOUND / NOT TESTED for these documentation-only heads. PR mergeability was rechecked as true after GitHub recalculation.
+- **State:** both PRs OPEN and unmerged; Owner review required. No `main` push, merge, production deployment, or external publishing performed.
+- **Marker:** `wiki-start-here-refresh-20261205`
