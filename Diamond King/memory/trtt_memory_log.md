@@ -3835,3 +3835,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Runtime boundary:** CI verifies the handler contract and repository read-back only. A running local installation or deployed service using the updated code remains NOT TESTED.
 - **Correction:** the earlier PR/CI-pending record is historical; this additive record confirms merged/verified state.
 - **Marker:** `local-gateway-static-file-allowlist-20261205`.
+
+
+## 2026-12-05 — Public workspace registry allowlist completion
+
+- **Finding:** the dashboard loads `platform/navigation/saas-workspaces.json` as its canonical nine-workspace source. The first security allowlist correctly blocked unapproved paths but omitted this one intended public JSON asset, causing the UI to fall back to embedded cards.
+- **Correction:** add exactly this single JSON file to the allowlist as `application/json`; do not open the wider `platform/` directory.
+- **Test:** loopback test fetches the JSON, parses it and asserts nine workspace entries. Existing private-path tests remain unchanged.
+- **Safety:** fixed repository path only; no dynamic filesystem path, external service, production runtime or secret access.
+- **Branch:** feature/allow-public-workspace-registry-rebased-20261205.
+- **Status:** PR/CI verification pending.
+- **Marker:** `public-workspace-registry-allowlist-20261205`.
