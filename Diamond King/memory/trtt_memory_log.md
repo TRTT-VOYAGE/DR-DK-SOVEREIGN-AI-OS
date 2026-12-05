@@ -3785,3 +3785,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** `feature/dk008-callback-integrity-audit-20261205`.
 - **Status:** PR/CI verification pending.
 - **Marker:** `dk008-callback-integrity-audit-20261205`.
+
+
+## 2026-12-05 — DK-100 execution-plan status reconciliation
+
+- **Finding:** execution plan remained stale after DK-008 merged: it reported 7 active triggers, 008–100 planned, DK-008 as the next milestone, and DK-007 still awaiting owner merge.
+- **Correction:** current main baseline is 8 implemented/active triggers (DK-001–DK-008), with 92 planned/fail-closed (DK-009–DK-100). DK-006, DK-007 and DK-008 are merged. DK-008 CI run 47505300638 and receipt artifact 15926605481 are recorded with their test-only/production-not-contacted limitation.
+- **Next milestone:** DK-009 remains to be selected based on an evidenced runtime or OS capability gap; no fabricated capability or production readiness claim.
+- **Safety:** documentation and append-only memory only. No deployment, secret access, production D1/runtime, or external system mutation.
+- **Marker:** `dk100-execution-plan-current-status-20261205`.
