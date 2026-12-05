@@ -4,7 +4,7 @@
   "owner": "TRTT-VOYAGE",
   "verified_at": "2026-12-05",
   "purpose": "Canonical live-verified owner map for the nine repositories designated for DR-DK OS-AI reporting. This map records repository identity and a conservative readiness baseline; it does not claim that cross-repository runtime integration is complete.",
-  "source": "Live GitHub repository search and README/PR/commit evidence re-queried for all nine exact repository IDs on 2026-12-05. Each repository identity is keyed by owner/full_name plus immutable repository_id; branch, visibility, archive state, README blob SHA and latest main commit recorded.",
+  "source": "Live GitHub repository search and README/PR/commit evidence re-queried for all nine exact repository IDs on 2026-12-05; OS-AI PR #342 merge and post-merge workflow runs also verified.",
   "readiness_rubric": {
     "role_and_governance_contract": 10,
     "executable_capability": 25,
@@ -54,21 +54,20 @@
       "archived": false,
       "role": "Parent control plane: governance, policy, canonical registry, task routing contracts and OS memory",
       "readiness_percent": 50,
-      "latest_evidence": "Main commit 9041699845fef51b50a549fb35c8a4592f90c550 verified after PR #341 merge; current open PRs #337, #339 and #340 remain separate and unmerged.",
-      "tests_and_integrations": "PR #341 three workflows PASS and main read-back PASS; hosted runtime and cross-repository execution remain NOT TESTED.",
+      "latest_evidence": "PR #342 merged as 18b0334e4ea644856dc10857b1d9cf4c592737c7. The nine-repository identity lock, separation contract, refreshed readiness evidence and append-only Founder instruction are on main. Three PR workflows and three post-merge push workflows completed SUCCESS.",
+      "tests_and_integrations": "PR #342: DR-DK Nine-Repository Owner Map Validation, Diamond King Hub Validation and Clickable 100-Trigger Control Panel all SUCCESS; post-merge Auto-Pilot, 100 Trigger Execution Worker and Diamond King Hub Validation all SUCCESS. Cross-repository runtime execution remains NOT TESTED.",
       "blockers": [
         "Hosted runtime end-to-end operation not proven",
         "Cross-repository write orchestration not proven",
         "Blogger API draft creation and read-back not implemented or tested; handoff exporter is local/offline only"
       ],
-      "latest_main_commit": "9041699845fef51b50a549fb35c8a4592f90c550",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commit/9041699845fef51b50a549fb35c8a4592f90c550",
+      "latest_main_commit": "18b0334e4ea644856dc10857b1d9cf4c592737c7",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commit/18b0334e4ea644856dc10857b1d9cf4c592737c7",
       "readme_blob_sha": "f4dff59791a03f286bf2b9fd52e7ed97bcc09e10",
       "current_open_or_recent_pr_evidence": [
-        "#341 merged — founder mantra and execution rule",
+        "#342 merged — nine-repository identity lock and separation boundaries",
         "#340 open — Blogger draft path repair evidence",
-        "#339 open — affiliate catalogue regression evidence",
-        "#337 open — older nine-repository reconciliation"
+        "#339 open — affiliate catalogue regression evidence"
       ],
       "last_identity_verified": "2026-12-05"
     },
