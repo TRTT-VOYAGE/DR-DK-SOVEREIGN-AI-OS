@@ -3805,3 +3805,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** feature/local-gateway-error-contract-20261205.
 - **Status:** PR/CI verification pending.
 - **Marker:** local-gateway-error-contract-20261205.
+
+
+## 2026-12-05 — Local gateway repository file-exposure hardening
+
+- **Finding:** DRDKHandler inherited SimpleHTTPRequestHandler.do_GET and served from the repository root. The root contains private project memory, source files, tests, configuration and deployment manifests. These were not required by the browser UI but were reachable as static paths. Inherited do_HEAD had the same exposure.
+- **Fix:** replace unrestricted static serving with an explicit allowlist for only /, /index.html, /styles.css and /app.jsx. All other paths, including source, tests, registry/configuration, memory, Wrangler manifests and .git, return 404. Apply the same restriction to HEAD. Parse URL paths separately so query strings do not break API route matching. Add nosniff, frame, referrer and permissions headers.
+- **Tests:** loopback HTTP tests verify allowed UI files, blocked repository/private paths, HEAD parity, and query-string API routing.
+- **Safety:** ephemeral loopback HTTP server only; no external endpoint, production deployment, secret or remote service contacted.
+- **Branch:** feature/local-gateway-static-file-allowlist-20261205.
+- **Status:** PR/CI verification pending.
+- **Marker:** local-gateway-static-file-allowlist-20261205.
