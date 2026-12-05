@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "content_id": "pipeline-proof-sample",
+  "title": "Sample editorial package",
+  "slug": "sample-editorial-package",
+  "language": "en",
+  "audience": "TRTT Voyage readers",
+  "destination": "blogger_draft",
+  "summary": "Synthetic fixture for draft packaging tests.",
+  "body_markdown": "This sample demonstrates a review-only content package. It makes no external product or news claims.",
+  "sources": [],
+  "claims": [],
+  "human_review_required": true,
+  "publication_status": "draft"
+}
