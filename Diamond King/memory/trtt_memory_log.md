@@ -3708,3 +3708,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Root cause is confirmed by the job log: executing `python scripts/control_plane_cli.py` places `scripts/` rather than the repository root at the front of the import path.
 - T-32 follow-up changes the workflow command to `PYTHONPATH=. python scripts/control_plane_cli.py ...` and adds a regression assertion. Re-run evidence pending.
 - No merge or deployment has been performed.
+
+
+## T-33 — Nine-repository SaaS portfolio architecture — 2026-12-05
+
+- **Owner trigger:** T-33 authorization to make the GitHub ecosystem into distinct, original SaaS products.
+- **Scope:** portfolio discovery and product-definition baseline only; no mass repo writes, live publishing, production deployment, visibility change, or customer data handling.
+- **Live metadata check:** eight of the nine owner-provided aliases resolve to repositories and report `fork=false`; the ninth alias `TRTT-VOYAGE-DOAMOND-KING--CHAT-GPT6` returns 404 in exact lookup and no alternate spelling was confirmed. Do not silently substitute another repository.
+- **Resolved roles:** website/publishing; OS-AI control plane; owner Command Center; concept-stage Human-AI Project Journal; browser-local tools collection; founder profile; private Ideas Godown; Private Vault.
+- **SaaS reality:** these are not nine finished SaaS products. The tools repo contains a browser-local MVP; Learning Journey roadmap says Stage 0 concept documentation; OS-AI T-32 proves bounded local worker and read-only dry-run only. Other product ideas require validation and implementation.
+- **Originality:** all eight resolved GitHub repositories report `fork=false`, but that does not prove every file is original. Six root LICENSE files declare an MIT grant scoped to first-party work; third-party assets and code retain their own terms. Godown and Private Vault have no root LICENSE file in the live root listing.
+- **Critical privacy mismatch:** Private Vault ID `1471738231` reports PUBLIC while its README describes a private workspace. No visibility change attempted; Owner decision required.
+- **Godown:** `TRTT-VOYAGE/DK-IDEAS-GODOWN` is confirmed PRIVATE; its README explicitly preserves third-party provenance and requires review before reuse.
+- **Deliverables on this branch:** `registry/t33-nine-saas-portfolio.json`, `docs/T33-NINE-REPOSITORY-SAAS-PORTFOLIO-2026-12-05.md`, `tests/test_t33_nine_saas_portfolio.py`; control-plane workflow updated to run the T-33 portfolio contract tests.
+- **Build order proposal:** Tools & Workflow Studio; Diamond Journey Project Journal; Governed GitOps Control Plane; Creator & Publishing Operations; Project Command & Evidence Workspace; Ideas & Provenance Workspace; Personal Continuity Vault; Evidence-Backed Portfolio Builder (hypothesis); ninth repo only after identity recovery.
+- **Status:** PORTFOLIO BASELINE DRAFTED; T-33 tests and PR checks pending; no SaaS product launch claimed.
