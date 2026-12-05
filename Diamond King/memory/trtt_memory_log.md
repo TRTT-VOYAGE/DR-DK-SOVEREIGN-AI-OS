@@ -3816,3 +3816,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** feature/local-gateway-static-file-allowlist-20261205.
 - **Status:** PR/CI verification pending.
 - **Marker:** local-gateway-static-file-allowlist-20261205.
+
+
+## 2026-12-05 — Local gateway static-file allowlist merged and verified
+
+- **PR:** [#323](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/323) merged; merge commit `9a82385f92ecd65485590daf93cbeeaa35286c0e`.
+- **CI:** all 7 GitHub checks completed SUCCESS. Python test job ran 142 tests; static-file allowlist, private-path denial, HEAD parity and API query-string tests passed.
+- **Main read-back:** `main.py` SHA `cc6134dc90972aac2c48a48deef42657e6c3f1e7`; `tests/test_main_api.py` SHA `f8f755eb4cc288c28d87b857f83a828d711422ee`. Allowlist and regression tests confirmed on main.
+- **Result:** only `/`, `/index.html`, `/styles.css`, `/app.jsx` are web-served. Source, tests, project memory, configuration, Wrangler manifests, `.git` and all other paths return 404; HEAD follows the same allowlist.
+- **Runtime boundary:** this proves the handler contract in CI and repository read-back. It does not prove a running local installation or deployed service is protected until the updated code is installed there.
+- **Correction:** the preceding entry's “PR/CI verification pending” status is historical; this additive record confirms merged/verified state.
+- **Marker:** `local-gateway-static-file-allowlist-20261205`.
