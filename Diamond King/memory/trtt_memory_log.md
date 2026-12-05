@@ -4045,3 +4045,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Documentation Build PASS on exact PR head b6a293cbd200061301e6fc138cc9763bc5da777f; main read-back PASS.
 - ALL-LIVE PR #190 remains open/unmerged due to existing failing CodeQL, asset/syntax, repository CI and Pages safe-build checks; its MkDocs Documentation Build passes.
 - No deployment, publishing, repository settings, secrets or production configuration changed.
+
+
+## 2026-12-05 — Final nine-repository Wiki merge check
+
+- Live-verified all nine registered repositories: exact IDs and visibility match registry; all owner TRTT-VOYAGE, unarchived, default branch main, admin/maintain/push permission present.
+- Wiki handbook PRs merged: OS-AI #351 (c6509ad11266d688ba6f560cacbb83e850f7040d); Command Center #364 (3cb9e872e76e85011a806f4e371e562aef9f809f); Learning Journey #35 (cd4317df10295d230838b249ca84a41f1846837e); SaaS #21 (9d5fbfc291c17635a1aad2659258139142fecf07); ABU-TAHER #31 (b33ddd3583e8958965e9520754ba9ecd78071668); Ideas Godown #34 (98d50cca9be0a08775e5d8e1072f7d8ce54f0b15); Private Vault #19 (3eee53d368a3177b80e41620e5e8cfdad670b3b6); ALL-BACK-UP #3 (782802053c845409d5952e7d62522ef9624f8d41).
+- ALL-LIVE #190 remains OPEN / NOT MERGED at head 887513ce4fcdb1d4331e14584025f55ab2894606. Documentation Build PASS. PR Asset & Syntax Validation FAIL due to legacy hostname cocvghuj-trtt-news-bot.vercel.app; Repository CI FAIL (affiliate catalogue expected IDs travelpayouts-core, booking-hotels, aviasales-hotels, airalo-hotels missing, plus another failing test); Pages safe build FAIL due to trtt-blog-menu.js:47 SyntaxError: Unexpected token 'function' (deploy job skipped); CodeQL JS/TS and Python configuration errors; owner-only validation SKIPPED. Despite mergeable=true metadata, no merge/bypass performed.
+- Learning Journey #35 merge triggered existing static.yml push-to-main Pages deployment; run 47552545477 PASS and published repository root to https://trtt-voyage.github.io/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/. No manual deployment, rollback or workflow edit performed.
+- Documentation-only work does not change readiness: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, SaaS 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 30.0% (270/900).
