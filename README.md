@@ -65,7 +65,186 @@ The OS coordinates independent repositories; it does not flatten them into one c
 - **NOT VERIFIED** — evidence is insufficient.
 - **BLOCKED** — a required permission, dependency or owner decision is missing.
 
-A README link, trigger click, queued task, workflow dispatch or preview is not proof of a live product or completed work. Report the actual stage and evidence.
+A queued task, trigger selection, workflow dispatch or successful routing receipt must not be described as completed domain work unless the worker's actual output is independently verified. A README link is documentation, not a runtime health check.
+
+## Repository change and release policy
+
+- Inspect the target repository and exact files before making changes.
+- Keep changes limited to the approved task and use a feature branch plus a pull request.
+- Do not push directly to `main`.
+- The assistant may merge narrowly scoped PRs under the Owner's standing delegation after verifying target, diff, required checks and mergeability. Stop for failed checks, conflicts, branch protections, unclear scope or high-impact production changes.
+- Do not deploy, publish, alter DNS, rotate secrets, or change production configuration as part of a documentation task.
+- Preserve source ownership, license notices, repository provenance and private/public boundaries.
+- Record what was actually changed, tested, read back and left unverified.
+
+This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
+
+- [T-4 Godown → OS-AI Idea Promotion Pipeline](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md)
+- [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
+- [Autonomous Product Factory Architecture](docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md)
+- [Six-Trigger Delivery Roadmap](docs/DR-DK-SIX-TRIGGER-ROADMAP.md)
+- [100-Trigger Architecture Blueprint](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md)
+- [Governance and Core Contracts v1](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md)
+- [Engine Connection Matrix](docs/ENGINE-CONNECTION-MATRIX.md)
+- [Engine Integration Map](registry/engine-map.json)
+- [Repository Provenance Snapshot](registry/repository-provenance.json)
+- [Repository Discovery Registry](registry/repositories.json)
+- [Audited Repository Scope — TRTT Voyage / DR-DK](docs/AUDITED-REPOSITORY-SCOPE.md)
+- [👑💎 Diamond King ChatGPT-6 — Command Center](Diamond%20King/diamond-king-chatgpt6.html)
+- [Manual Repository Inventory Trigger](.github/workflows/diamond-repository-inventory.yml)
+- [👑💎 TRTT Sovereign Trigger Console](.github/workflows/trtt-sovereign-trigger.yml)
+- [Owner-Directed Worker Execution Rules](docs/OWNER-DIRECTED-WORKER-EXECUTION-RULES.md)
+- [Owner-Only Trigger Operating Mode](docs/TRTT-OWNER-ONLY-TRIGGER-OPERATING-MODE.md)
+- [KING's Trigger System Design v1](docs/KINGS-TRIGGER-SYSTEM-DESIGN-V1.md)
+- [KING's Trigger Agent Bridge — Phase 4 Proof v1](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
+
+**Current state:** architecture and discovery registry only. Runtime integrations remain disabled until individually reviewed and tested.
+
+
+---
+
+## Unified Local Diamond Brain Starter
+
+Project: DR-TRTT-OPS-001  
+Founder: Diamond Raja (Abu Taher)  
+Chief AI Architect: Diamond King  
+Brand: TRTT-VOYAGE
+
+### Included files
+- main.py — Python standard-library local web gateway and Ollama API proxy.
+- diamond_brain.py — local model adapter; uses LangChain Ollama when optionally installed, otherwise direct Ollama HTTP.
+- native_core.py and `core/native/c/` — optional C11 native input-validation module with a Python safety fallback.
+- index.html — no-build browser entry point.
+- app.jsx — React chat interface.
+
+### GitHub Pages demo and API boundary
+
+The GitHub Pages deployment is a static browser demo. It intentionally does not call `/api/health` or `/api/chat` on `github.io`, because Pages cannot execute the Python gateway or host Ollama. The interface now reports this limitation directly instead of parsing a Pages HTML 404 document as JSON.
+
+For a separately hosted API, define `window.DRDK_API_BASE` before loading `app.jsx`, for example with a deployment-specific configuration script that sets the base URL to the HTTPS API origin. The API host must implement the `GET /api/health` and `POST /api/chat` JSON contract. Do not put credentials in this browser configuration. The UI validates the response content type and JSON shape before displaying an answer.
+
+The local `GET /api/health` endpoint now distinguishes gateway liveness from AI readiness. It probes Ollama's `/api/tags` endpoint and reports `readiness: ready` only when the configured model is installed; an unreachable Ollama service, missing model, or invalid response is reported as `not_ready`. The browser status reflects that readiness instead of treating any HTTP 200 response as a working AI.
+
+### Mobile / install-free boundary
+GitHub Pages can display the static interface without installing software on the phone. GitHub Pages does not execute Python or host the Llama model. Actual local inference requires Ollama, the Llama 3 model, and the Python gateway running on the same computer/device.
+
+### Run locally (computer with Python 3)
+1. Install and start Ollama.
+2. Run: ollama run llama3
+3. Run from this repository folder: python main.py
+4. Open http://127.0.0.1:8000 on that same computer.
+
+The baseline direct Ollama HTTP fallback uses Python's standard library. Optional LangChain integration can be enabled with: python -m pip install langchain-ollama
+
+### C native core
+The Brain includes an optional C11 native validation library at `core/native/c/`. It validates bounded UTF-8 chat input through a versioned C ABI before the Python adapter calls Ollama. The Python standard-library fallback remains active when the shared library is not built or configured. See [Core Engine](core/README.md) and [C Native Core Architecture](docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md).
+
+Build and test the C module with CMake:
+
+```sh
+cmake -S core/native/c -B core/native/c/build -DBUILD_TESTING=ON
+cmake --build core/native/c/build --config Release
+ctest --test-dir core/native/c/build --output-on-failure
+```
+
+To activate the compiled library in the Python Brain, set `DRDK_C_CORE_LIBRARY` to the built shared-library path before starting `python main.py`. The `/api/health` response reports whether C or the Python fallback is active.
+
+### Integration model
+React is the browser UI; VS Code is an optional editor; Ollama is the local model runtime; LangChain is an optional orchestration adapter; this repository remains the federated control plane. Upstream repositories are not copied or physically merged because each has independent source history, build systems, licenses, and release processes.
+
+The three named TRTT modules DR-DK-DIAMOND-BRAIN, DR-DK-CRYSTAL, and DR-DK-NEURAL-CORE were not found under the supplied TRTT-VOYAGE owner during initial metadata lookup; exact paths remain NOT VERIFIED.
+
+### Safety and verification
+The gateway binds to 127.0.0.1 only. No secrets, remote repository writes, cross-repository dispatch, publishing, Telegram send, or production deployment are implemented. The files are a source scaffold; CI, browser runtime, Android physical testing, GitHub Pages deployment, and actual Ollama inference remain NOT TESTED.
+
+
+## Project identity — DR–DK SOVEREIGN AI OS
+
+**TRTT VOYAGE 🚢 · Diamond King 👑 | Abu Taher**  
+**DR–DK SOVEREIGN AI OS 👑💎**  
+**“We are not a user. We are the OS!”**
+
+This is our north-star identity: one governed AI control plane coordinating specialized engines and independent project repositories. It is an architectural ambition, not a claim of fully autonomous runtime. Human authority, repository boundaries, security gates and evidence-based verification remain in force.
+
+See [Identity and Operating Principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md).
+
+
+## DR-DK Project Spawner
+
+The first governed spawned product is a local-first project starter generator. It creates a project brief, a safe-default capability contract and an acceptance checklist without network calls, accounts, API keys or external dependencies. It does not create repositories, enroll engines or deploy products.
+
+- [Open Project Spawner MVP](apps/project-spawner/index.html)
+- [Project Spawner MVP specification](docs/PROJECT-SPAWNER-MVP.md)
+- [Project capability contract schema](schemas/project-capability-contract.schema.json)
+
+
+## TRTT World Racing — OS-AI product workspace
+
+The first Racing SaaS build is staged inside the OS-AI product factory before promotion to its dedicated repository. The workspace includes the browser racing game/PWA, account API, cloud-save routes, community leaderboard, PostgreSQL schema, local Node host, and automated API tests. It remains a staging workspace; the dedicated Racing repository is the canonical product source after owner-reviewed promotion.
+
+- [Open Racing workspace](products/trtt-world-racing/README.md)
+- [Racing application](products/trtt-world-racing/index.html)
+- [Database schema](products/trtt-world-racing/database/schema.sql)
+
+## KING's Trigger — durable task state v1
+
+- [Durable task-state contract](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)
+
+
+## KING's Trigger — Counting Console v1
+
+- [Open the mobile-first Trigger Console](apps/kings-trigger-console/index.html)
+- [Console operating notes and runtime boundary](apps/kings-trigger-console/README.md)
+- [Phase 2 implementation contract](docs/KINGS-TRIGGER-COUNTING-UI-V1.md)
+
+
+## KING's Trigger — GitHub durable queue integration v1
+
+- [Phase 3 queue and durable task-state contract](docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md)
+- [Counting Trigger Console](apps/kings-trigger-console/index.html) — prepares manual `QUEUE_TASK` inputs; GitHub Actions creates the durable issue record.
+
+
+## KING's Trigger — Phase 4 GitHub task-store adapter
+
+- [GitHub Issue-backed task-store adapter](agent-bridge/github-issue-task-store.mjs) — reads the exact durable queue issue from the allowlisted repository and binds it to the event's task ID.
+- [Phase 4 Agent Bridge proof and integration contract](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
+
+
+## KING's Trigger — durable event store v1
+
+- [Append-only file-backed event store](agent-bridge/file-event-store.mjs) — persistent-volume, single-host adapter for event claim/completion/failure and restart-safe duplicate suppression.
+- [Phase 4 Agent Bridge proof and operating limits](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
+
+
+## KING's Trigger — Agent Bridge composition
+
+- [Configured server composition root](agent-bridge/create-server.mjs) wires the allowlisted GitHub Issue task store and persistent file event store into the authenticated HTTP receiver. GitHub transport, secret and runtime are injected by the host.
+- [Phase 4 Agent Bridge proof and deployment gates](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
+
+
+- Read-only GitHub REST task Issue adapter: [agent-bridge/github-rest-client.mjs](agent-bridge/github-rest-client.mjs). It uses an injected short-lived installation token and is restricted to the canonical OS repository. No token is stored in source.
+
+
+## KING's Trigger — authenticated staging GitHub probe
+
+- [Read-only staging probe](scripts/probe_github_staging.mjs) verifies one open durable task Issue using a runtime-injected, read-only GitHub App installation token. It is not run in CI and never writes to GitHub.
+- [Staging probe setup and security boundary](docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md#authenticated-staging-read-probe).
+
+
+- **Manual authenticated staging probe:** [KING Trigger — Authenticated Staging Read Probe](.github/workflows/kings-trigger-staging-read-probe.yml). Requires owner-configured `TRTT_GITHUB_APP_PRIVATE_KEY` Actions secret; the workflow mints and revokes a one-repository, Issues-read-only installation token. Existing open Issue number required; manual dispatch only.
+
+
+## Owner-facing response and execution rule — 2026-12-02
+
+- Address Abu Taher only when needed; do not add unsolicited commentary, explanations, suggestions, greetings, summaries, or extra work.
+- For a clear task: inspect the actual state, identify the root problem, fix the problem within the exact authorized scope, run the available relevant checks, read back the changed files, and verify the result.
+- Do not stop at describing a fix when an authorized safe fix can be executed. Do not repeat the same point or ask the owner to restate known instructions.
+- Merge only when the owner has explicitly authorized that merge and GitHub confirms the current PR head is mergeable and all required protections/reviews/checks are satisfied. Never bypass a protection or fabricate a passing result.
+- Reply briefly with the outcome and essential evidence only. Use the exact closing phrase “Boss, problem fixed.” only when the fix is verified; otherwise state the actual blocker/status in one concise sentence.
+- This communication rule never overrides security, owner approval, repository boundaries, or truthful status reporting.
+
+
+## 👑💎 Clickable 100-Trigger Control Panel
 
 ## Platform boundaries
 
