@@ -4120,3 +4120,21 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Memory PR #361 head `ae5837457aa685e4cf8b198d90ddd9c0246ad082` read-back confirms exactly one modified file, `Diamond King/memory/trtt_memory_log.md`, with 21 additions and zero deletions.
 - PR #361's three OS workflows completed SUCCESS: Clickable 100-Trigger Control Panel run 47560151657, Diamond King Hub Validation run 47560151575, and DR-DK Auto-Pilot run 47560133475. Exact-head check runs `Validate and route selected trigger`, `validate`, and `check` all PASS.
 - PR #361 remains OPEN; no merge.
+
+
+## 2026-12-05 — ERP and CRM MVP implementation evidence
+
+- **Target repository:** `TRTT-VOYAGE/DR-DK-SAAS-NEW` (repo ID `1475402329`), owner and admin/push permission re-verified from live GitHub metadata; default branch `main`.
+- **Owner direction:** begin the real ERP and CRM work; keep README and live presentation redesign for a later phase.
+- **Existing baseline:** `ERP-CRM.md` records ERP and CRM as separate products. Existing `invoice.html` remains a limited Smart Invoice page, not a complete ERP/CRM or hosted SaaS.
+- **Contribution:** PR #23 adds separate `saas_mvp/trtt_crm.html` and `saas_mvp/trtt_erp.html`, `tests/test_erp_crm_mvp.py`, and `.github/workflows/erp-crm-mvp-validation.yml`; expands repository Python validation to run all `test_*.py`; appends implementation status to `ERP-CRM.md`.
+- **CRM scope implemented:** browser-local contact/company records with email deduplication; lead/opportunity stages; follow-up tasks; search; JSON import/export; CSV contact export; bounded local audit events; safe DOM text rendering.
+- **ERP scope implemented:** browser-local SKU/product master; opening stock; receipt, issue and signed adjustment events; sales and purchase operational registers; derived stock balance; negative-stock guard; JSON import/export; append-only local movement ledger.
+- **Separation:** CRM and ERP have separate browser storage keys, models and workflows. No direct product integration is claimed.
+- **Exact latest PR head:** `2ba9d2f6a04f4f9f4765104f4341a6c598d64d10`. PR #23 OPEN and mergeable; no merge. URL: https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/23.
+- **CI evidence:** ERP/CRM MVP validation run 47561510513 — test step PASS (job completion reported all steps completed successfully); Repository Documentation and Python Test Validation run 47561510505 — PASS. Earlier exact app-code head 34e8e2d37c564150ee8df18bd662209ab53bb344 also passed both workflows (runs 47561429904 and 47561429869).
+- **Read-back:** all four app/test files and `ERP-CRM.md` read back from the PR branch; the latest patch contains six changed files, 277 additions and 4 deletions.
+- **Limitations:** browser interaction, accessibility, cross-device persistence, hosted authentication, tenant isolation, hosted database, cloud backup, billing, accounting ledger, tax compliance, external messaging, and production integrations are NOT TESTED or NOT IMPLEMENTED. These are local-only MVPs; do not use for sensitive customer data, production inventory or statutory accounting.
+- **Readiness:** retain the existing nine-repository readiness scores and 29.4% overall baseline. DR-DK-SAAS-NEW remains 40% until browser-level behavior and secure hosted runtime are proven; this contribution is not cross-repository integration evidence.
+- **Safety:** no direct main write, merge, production deployment, publishing, secrets/settings change, Wiki edit, or destructive operation. README/live redesign deferred as requested.
+- **Next executable task:** add browser-level functional tests and harden validation/import integrity; then design hosted identity, tenant isolation and persistence before any multi-user SaaS claim.
