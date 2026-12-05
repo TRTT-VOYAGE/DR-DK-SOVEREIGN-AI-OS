@@ -60,3 +60,12 @@ A deterministic CI audit exercises the persistent single-host file event journal
 ## DK-007 — CI verification
 
 Execution Worker run `47074813065` passed on the PR branch. DK-007 audit test: 1/1 passed; existing D1 event-store and event-dispatch contract tests: 16/16 passed; trigger registry tests: 5/5 passed. Receipt artifact `dk-trigger-007-event-idempotency-31` (ID `15703202333`) uploaded. Governance, Auto-Pilot and all required PR checks passed. No production ingress, D1, runtime, executor, GitHub App or LLM was contacted. Main remains at 6/100 until owner review and merge.
+
+
+## DK-008 — Callback Integrity Audit
+
+DK-008 is implemented as a deterministic CI audit of the existing ingress Worker and private-runtime callback handlers. The suite uses in-process handlers, fake event stores and synthetic credentials only. It verifies authentication fail-closed behavior; exact payload fields; event, task and attempt identity; active-attempt matching; duplicate terminal delivery; conflicting outcomes; and exact forwarding from the private runtime to ingress. The worker emits a non-secret receipt with production ingress, runtime, D1 and executor contact flags all false. This proves callback contract behavior in CI only; it does not activate or verify deployed Cloudflare Workers, production secrets, D1 or live callback availability.
+
+### DK-008 — CI verification status
+
+The callback audit is wired to the execution workflow for explicit Trigger 008 dispatch and feature-branch validation. The trigger registry now identifies DK-008 as implemented in deterministic CI mode. Final PASS status is pending the workflow run on this implementation PR.
