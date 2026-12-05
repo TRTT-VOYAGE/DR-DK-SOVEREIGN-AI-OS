@@ -1,0 +1,36 @@
+name: T-2 Headless Editorial Workflow Validation
+
+on:
+  pull_request:
+    paths:
+      - "templates/DR-DK-FORK-TEMPLATE/**"
+      - "docs/T2-GITOPS-HEADLESS-EDITORIAL-IMPLEMENTATION-2026-12-05.md"
+      - ".github/workflows/t2-editorial-workflow-validation.yml"
+  push:
+    branches:
+      - "feature/**"
+    paths:
+      - "templates/DR-DK-FORK-TEMPLATE/**"
+      - "docs/T2-GITOPS-HEADLESS-EDITORIAL-IMPLEMENTATION-2026-12-05.md"
+      - ".github/workflows/t2-editorial-workflow-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-editorial-template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: templates/DR-DK-FORK-TEMPLATE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile editorial scripts
+        run: python -m py_compile scripts/create_daily_draft.py scripts/collect_github_evidence.py scripts/collect_news_feeds.py
+      - name: Run offline editorial and workflow governance tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v

@@ -6,15 +6,19 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: dr-dk-daily-editorial
   cancel-in-progress: false
 
 jobs:
-  create-draft:
+  build-draft:
+    name: Collect evidence and build a reviewable draft
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,14 +36,47 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Generate evidence-aware daily draft
         run: python scripts/create_daily_draft.py
-      - name: Commit daily draft
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add editorial/drafts editorial/evidence/daily.json
-          if git diff --cached --quiet; then
-            echo "Draft already exists; nothing to commit."
-            exit 0
-          fi
-          git commit -m "content: create evidence-aware daily editorial draft"
-          git push
+      - name: Upload review package for the PR job
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-editorial-package
+          path: editorial/
+          if-no-files-found: error
+          retention-days: 7
+
+  open-draft-pr:
+    name: Open or update the draft PR
+    needs: build-draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download generated editorial package
+        uses: actions/download-artifact@v4
+        with:
+          name: daily-editorial-package
+          path: editorial/
+      - name: Set deterministic UTC date
+        id: date
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Create or update a draft PR (never write to the default branch)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/editorial-draft-${{ steps.date.outputs.date }}
+          commit-message: "content: create evidence-aware daily editorial draft"
+          title: "Editorial draft — ${{ steps.date.outputs.date }}"
+          body: |
+            ## Automated editorial review package
+
+            - Evidence metadata and regression tests ran in the read-only build job.
+            - The generated Markdown remains a draft and requires owner fact-checking.
+            - No Blogger publication, deployment, merge or default-branch write is performed.
+          draft: true
+          delete-branch: false
+          add-paths: |
+            editorial/drafts/*.md
+            editorial/evidence/daily.json

@@ -40,8 +40,10 @@ class T32WorkflowContracts(unittest.TestCase):
         rows = mapping["repositories"]
         self.assertEqual(len(rows), 226)
         self.assertEqual(len({row["repository"] for row in rows}), 226)
-        self.assertTrue(all(row["metadata_status"] == "PARENT_AND_LICENSE_METADATA_NOT_FETCHED" for row in rows))
-        self.assertEqual(mapping["counts"]["metadata_pending"], 226)
+        self.assertTrue(all(row["metadata_status"] in {"FETCHED", "FETCH_FAILED", "PARENT_AND_LICENSE_METADATA_NOT_FETCHED"} for row in rows))
+        pending = sum(row["metadata_status"] != "FETCHED" for row in rows)
+        self.assertEqual(mapping["counts"]["metadata_pending"], pending)
+        self.assertEqual(mapping["counts"]["metadata_fetched"], 226 - pending)
 
 
 if __name__ == "__main__":
