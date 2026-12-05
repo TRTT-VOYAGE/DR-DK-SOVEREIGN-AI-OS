@@ -3771,3 +3771,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Live Pages verification:** NOT TESTED. The published URL could not be fetched by the available browser verifier, so do not claim the Pages deployment/cache has refreshed. Owner should reload the live URL after GitHub Pages finishes publishing; if the old header persists, investigate Pages build/source settings before changing any additional files.
 - **T-5 status:** Founder portfolio content PR #24 and rendered-header fix PR #25 are both MERGED. Repository README main read-back PASS. The live rendered page still needs owner-side visual confirmation. This does not create or complete the separate account-level `TRTT-VOYAGE/TRTT-VOYAGE` special profile README.
 - Marker: t5-founder-profile-header-markdown-render-fix-merged-20261205
+
+
+### T-10 navigation registry refresh — 2026-12-05
+
+- Rebuilt the T-10 registry on a fresh feature branch from current `main` because the earlier T-10 branch had diverged (2 commits ahead / 20 behind) and was not safe to merge as-is.
+- Added the exact owner-supplied Buy Me a Coffee profile URL `https://buymeacoffee.com/engrtaher20` to verified destinations. Its URL is owner-supplied; live status is NOT TESTED.
+- Preserved the confirmed public GitHub destinations and canonical TRTT Voyage website URL. Blogger, social, Vercel and Cloudflare URLs remain null/empty rather than guessed.
+- Registry JSON parsed successfully before commit. Shared navigation components, platform adapters, reciprocal-link audit and production deployment remain NOT IMPLEMENTED / NOT TESTED / NOT AUTHORIZED.
+- No production pages, Blogger theme, DNS, settings, secrets, private repositories or visibility were changed.
+- Supersession: earlier T-10 PR #278 is stale relative to current main (2 commits ahead / 20 behind at inspection). This refreshed branch is intended to replace that divergent proposal after PR verification; do not merge both.
+- Marker: `t10-navigation-registry-refresh-20261205`
