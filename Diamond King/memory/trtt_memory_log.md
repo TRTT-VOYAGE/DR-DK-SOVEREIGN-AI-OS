@@ -3683,3 +3683,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No repositories enrolled, modified, deployed, published or merged by this discovery snapshot.
 - Next: inspect fork parent metadata; classify roles; diagnose failing workflows; test one opt-in repository pilot before any fan-out.
 - Marker: `t31-github-ecosystem-inventory-20261205`
+
+
+## T-32 — GitHub OS-AI workflow repair and ecosystem mapping baseline — 2026-12-05
+
+- **Owner trigger:** T-32 “go for build”; scoped to the GitHub ecosystem and OS-AI GitOps/content-pipeline foundation.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`
+- **Branch:** `feature/t32-fork-map-workflow-repair-20261205`
+- **Verified T-31 baseline:** 237 owner-repository snapshot; 226 entries marked forks; 11 first-party candidates. This is a snapshot, not proof of complete account/org coverage.
+- **Fork map:** Added `inventory/t32-fork-parent-license-map-2026-12-05.json` with 226 unique fork rows. Parent and licence metadata are explicitly marked NOT FETCHED for all 226; authorship and commercial-use rights remain NOT ASSESSED. The file is a work queue/index, not a completed upstream audit.
+- **Core repository aliases:** Added `registry/t32-core-repository-aliases.json`. Eight current mappings are carried forward from prior lookups and marked not rechecked in T-32. The ninth alias `TRTT-VOYAGE-DOAMOND-KING--CHAT-GPT6` returned no match in current owner-scoped search and remains UNRESOLVED; no substitute repository is assumed.
+- **Execution worker defect:** Main workflow file contained literal backslash-n text embedded in its path list. T-32 branch normalizes these into real YAML list lines and adds a workflow-contract test.
+- **Control-plane defect:** Main workflow's inline Python script was not declared as an indented YAML block scalar. The read-only example also targeted protected base branch `main`, and its legacy registry did not provide a dedicated isolated self-test allowlist. T-32 branch changes the script to `run: |`, uses `registry/t32-control-plane-pilot.json`, and sets the example base to a feature branch.
+- **Safety:** Pilot registry has runtime disabled; all global safety gates false; only inspect/dry_run allowed. No repository write, cross-repository enrollment, upstream source inspection, secret access, publication, deployment, visibility change, or destructive operation performed.
+- **Tests:** Added `tests/test_t32_workflow_contracts.py` for workflow text, fail-closed pilot registry, feature-branch dry-run fixture, and 226-row discovery map. GitHub Actions results are pending.
+- **Trace:** OS-AI repository has no top-level `Diamond King/trttmagic.html` on main; canonical trace remains in Command Center.
+- **Status:** IN PROGRESS — branch changes require Actions validation, read-back, PR review, and verified merge before any PASS claim.
