@@ -121,6 +121,14 @@
       "url": "https://cocvghuj-trtt-news-bot.vercel.app/",
       "verification": "listed as Vercel project domain in ALL-LIVE README; public alias not independently confirmed",
       "status": "owner_documented_public_availability_not_verified"
+    },
+    {
+      "id": "abu-taher-profile",
+      "label": "Abu Taher Founder Profile",
+      "kind": "github-repository",
+      "url": "https://github.com/TRTT-VOYAGE/ABU-TAHER",
+      "verification": "public repository metadata and existing owner portfolio README",
+      "status": "verified_public_repository"
     }
   ],
   "pending_owner_urls": {
@@ -138,7 +146,7 @@
   },
   "implementation_status": {
     "central_registry": "updated_on_feature_branch_with_owner_documented_social_and_vercel_destinations",
-    "shared_navigation_component": "implemented_in_os_ai_and_mirrored_to_public_first_party_repositories_on_feature_branches",
+    "shared_navigation_component": "implemented_in_os_ai_and_mirrored_to_six_public_first_party_repositories_on_feature_branches",
     "github_readme_adapters": "prepared_on_public_first_party_repository_branches",
     "github_pages_adapter": "implemented_in_os_ai_command_center_learning_journey_tools_and_all_live_build_pipeline_source",
     "blogger_theme_adapter": "draft_snippet_prepared_in_all_live_repository_not_installed",
