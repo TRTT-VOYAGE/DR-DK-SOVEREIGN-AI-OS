@@ -4180,3 +4180,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Commits:** Workflow `ef28ecfc682aad1f68fe6e6849d2cade6f50f9a9`; tests `fc91dac17f3267d2f96f526c5e94d8ff75e4e5cf`; documentation `7b0ac1d0864e2251237dc7510d77bde2a3f244fe`.
 - **Verification at append time:** Branch files created; unit tests, workflow run, artifact creation, Draft PR creation and final read-back are pending.
 - **Status:** IMPLEMENTATION PROPOSED; PR and checks pending. Owner review/merge required.
+
+
+### Verification addendum — Headless content draft-PR handoff PR #364
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/364 — OPEN; Owner review/merge required.
+- **Initial PR head:** `972a1a68df25f5adfae5f9f703270c79d9b77d0d`; first CI exposed one overly broad negative assertion in the new guard test. The assertion matched the explanatory phrase “production deployment” rather than an executable deployment command.
+- **Correction:** narrowed the test to reject actual deployment action/command patterns while allowing truthful documentation of the no-deployment boundary.
+- **Corrected head:** `447e0c117e56662e551603c3e3313a46fb19771f`.
+- **Read-back:** the workflow, existing CI workflow update, new test, documentation and append-only memory log were fetched from the feature branch; all five files returned content.
+- **GitHub Actions after correction:** runs 47575613277 (Headless Content Package), 47575613278 (Godown Promotion Gate), 47575613248 (Local Brain Starter CI), 47575613288 (Sovereign Command Router), 47575613310 (Hub Validation), 47575613250 (Documentation Build), and 47575613327 (Trigger Control Panel) were observed. At this addendum time, Headless Content Package, Local Brain Starter CI, Sovereign Command Router, Hub Validation and Documentation Build were still in progress; Godown Promotion Gate and Trigger Control Panel had completed SUCCESS. Final exact-head conclusions remain pending.
+- **Scope:** no Godown code or resource transferred; 30 remain HOLD. No merge, publication, deployment, secret or production-setting change.
