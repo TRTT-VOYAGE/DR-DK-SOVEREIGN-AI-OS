@@ -3708,3 +3708,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Root cause is confirmed by the job log: executing `python scripts/control_plane_cli.py` places `scripts/` rather than the repository root at the front of the import path.
 - T-32 follow-up changes the workflow command to `PYTHONPATH=. python scripts/control_plane_cli.py ...` and adds a regression assertion. Re-run evidence pending.
 - No merge or deployment has been performed.
+
+
+## 2026-12-05 — T-2 GitOps and headless editorial workflow hardening
+
+- **Trigger:** Owner reactivated the DR-DK GitOps and Headless AI-Powered Content Pipeline scope.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/t2-headless-editorial-pr-first-20261205
+- **Baseline:** The fork-template daily editorial workflow previously used a single contents-write job and direct git commit/push. The template is nested under templates/ and is not an active repository-root workflow in this OS-AI repository.
+- **Implementation:** Split workflow into a contents-read evidence/draft job and a separate contents-write + pull-requests-write job. The latter uses peter-evans/create-pull-request@v7 to propose a draft PR on a date-scoped automation branch. Removed direct git commit/push. Added offline governance regression tests and updated template README guidance.
+- **Files:** templates/DR-DK-FORK-TEMPLATE/.github/workflows/daily-editorial-draft.yml; templates/DR-DK-FORK-TEMPLATE/tests/test_editorial_workflow_governance.py; templates/DR-DK-FORK-TEMPLATE/README.md; docs/T2-GITOPS-HEADLESS-EDITORIAL-IMPLEMENTATION-2026-12-05.md; this append-only memory log.
+- **Safety:** No default-branch write, merge, live Blogger publication, deployment, cross-repository access, secrets/settings change or external distribution performed.
+- **Verification:** Automated local/CI test results and branch read-back are to be recorded in the PR verification report. The nested template workflow is NOT ACTIVE until copied into a standalone repository root.
+- **Status:** IMPLEMENTATION IN PROGRESS; owner review required; no merge.
