@@ -3845,3 +3845,9 @@ This file is an append-only operational record. Add new entries at the end; neve
 **Owner gate:** All six PRs remain OPEN and require Owner review/explicit merge approval. No PR was merged.
 
 **Marker:** `t10-owned-network-navigation-implementation-20261205`
+
+
+#### T-10 registry parity correction — 2026-12-05
+
+- Added the public `TRTT-VOYAGE/ABU-TAHER` founder profile to the registry so the registry and shared navigation component contain the same 14 destinations.
+- Marker: `t10-owned-network-registry-parity-20261205`
