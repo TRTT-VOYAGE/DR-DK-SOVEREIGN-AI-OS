@@ -1,60 +1,68 @@
-# DR-DK SOVEREIGN AI — GOVERNED WORKFLOW & CONTROL PLANE
-👑 DIAMOND KING FOUNDING AI ARCHITECT DR–DK SOVEREIGN AI OS  Recognized for AI Architecture, Autonomous Development, Research, Testing and Execution.  Founded by Diamond King • Human Founder: Abu Taher — Diamond Raja ONE VISION. ONE SYSTEM. ONE JOURNEY.
+# DR-DK SOVEREIGN AI OS 👑💎
 
+> 💎 **DR-DK DIAMOND KING OS — One governed repo can coordinate up to 1,000 registered repos.**  
+> *Roadmap target: repository registration, least-privilege permissions, approvals, CI and audit are required; forking alone does not activate automation.*
 
-## Sovereign AI Workflow & Governance System
+![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111)
+![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-roadmap-3178C6?logo=typescript&logoColor=white)
 
-🦅🔥 **#TRTT VOYAGE 🔥🦅**  
-**RISE FROM ASHES | Founder**  
-**DR-DK SOVEREIGN AI OS 👑💎**  
-**We are not a user. We are the OS!**  
-**TRTT VOYAGE 🚢**  
-**Diamond King 👑 | Abu Taher**  
-`#Automated_GitOps_&_AI-Driven_Workflow`  
-`#Headless_AI-Powered_Content_Pipeline`
+**The governed control plane for the TRTT Voyage digital ecosystem.**
 
+🦅🔥 **TRTT VOYAGE** · RISE FROM ASHES | Founder  
+**Human Owner:** Abu Taher — DIAMOND RAJA  
+**AI Collaborator:** Diamond King ChatGPT-6  
+**We are not a user. We are the OS!**
 
+[TRTT Voyage](https://trttvoyage.com) · [GitHub Organisation](https://github.com/TRTT-VOYAGE) · [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) · [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) · [Website & Publishing Source](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
 
-> **Architecture clarification:** DR-DK is currently a GitHub-centred, human-governed AI workflow and governance system (control plane), built from repository documentation, GitHub Actions, HTML/JavaScript interfaces and Python/JavaScript tools. It is **not** a Windows/Linux-style general-purpose operating system, kernel, or standalone OS. The “SOVEREIGN AI OS” wording is the project brand and long-term vision; current capabilities must be described as workflow orchestration, policy, task routing and verification only where implemented and tested.
+## Start here
 
-## Role in the TRTT Voyage ecosystem
+DR-DK SOVEREIGN AI OS coordinates work across independent TRTT repositories through documented rules, scoped workflows, provenance checks and evidence-based verification. Each repository remains its own source of truth.
 
-DR-DK SOVEREIGN AI OS is the governed orchestration and policy layer for the TRTT Voyage project ecosystem. It coordinates independent repositories through reviewed registry entries and scoped workflows. It does not grant itself authority to publish, deploy, change DNS, access private data, or modify another repository outside the Owner's authorized scope. Scoped PR merges may proceed under the Owner's standing delegation only when required checks and repository protections allow them.
+| Area | Open |
+|---|---|
+| **Governance** | [Operating principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
+| **Repository map** | [Audited scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository registry](registry/repositories.json) · [Provenance registry](registry/repository-provenance.json) |
+| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) |
+| **Triggers** | [Trigger Console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) |
+| **Products** | [TRTT World Racing workspace](products/trtt-world-racing/README.md) · [Video Studio workspace](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
+| **Navigation** | [Flat navigation contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md) |
 
-| Ecosystem component | Responsibility | Governance boundary |
-|---|---|---|
-| TRTT Voyage | Public brand, website and publishing ecosystem | Public content and production changes require their own review |
-| DR-DK SOVEREIGN AI OS | Central workflow contracts, repository registry, trigger definitions and verification guidance | Human-governed; scoped actions and evidence required |
-| Diamond King Command Center | Owner-facing control desk and append-only project memory | Works alongside OS-AI; repository history and private data remain separate |
-| Learning Journey | Public learning and project-history documentation | Records progress; does not certify untested capabilities |
-| TRTT Free Tools | Public-facing utility collection | Each tool's availability and status must be verified separately |
-| Founder profile | Public professional identity and portfolio | Claims must remain accurate and evidence-backed |
+## One simple Diamond King menu
 
-Private vaults and private idea repositories are intentionally not enumerated as public ecosystem destinations here.
+The OS hub now presents **Home · Blog · News · Video · Godown · Vault · AI Chat**, with a separate header search shortcut, a large central search field, a Bangla/English switch and a login status link.
 
+The home page shows nine visual destination cards: SOVEREIGN AI OS, Command Center, Learning Journey, IDEAS GODOWN, Private Vault, Video Studio, News Blog, DK Shop and TRTT Voyage. Cards show honest availability labels; private destinations are not exposed as public repository links, and unverified app URLs are not guessed.
 
-## Cross-platform resilience and release architecture
+Use flat links, not nested dropdowns or mega-menus. On mobile, the same navigation appears in a simple drawer. The local search filters the nine-card catalogue; it is not yet a global search service across all SaaS products.
 
-The OS-AI governance model is designed to preserve recoverability across platforms while keeping credentials and deployment permissions isolated per project.
+See the [Diamond King Hub](apps/diamond-king-hub/) and [Unified Hub Navigation Contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md).
 
-- **GitHub:** reviewed source of truth for the connected TRTT repositories, PRs and workflow evidence.
-- **GitLab:** planned secondary mirror and recovery platform. A repository is marked backed up only after its remote, visibility, commit parity and repeatable synchronization are verified.
-- **Cloudflare:** DNS, edge routing and caching for domains where the relevant zone and service are verified. No DNS or production routing changes are implied by this README.
-- **Vercel:** build previews and project-specific deployments. Verify the linked project, production domain, live alias and latest deployment before describing a product as live.
-- **Blogger:** publishing and theme operations require a dated backup, staging import, functional/accessibility checks and separate production authorization.
+## What this repository is
 
-Keep tokens in approved secret stores, never in source files, README text, logs or public repository history. GitHub-to-GitLab backup, Cloudflare routing and Vercel deployment are separate integration workflows; do not assume one repository or credential can safely control every service.
+This is a GitHub-centred, human-governed workflow and policy control plane built from repository documentation, registries, GitHub workflows, interfaces and software workspaces. “SOVEREIGN AI OS” is the project identity and long-term vision; this repository is **not** a general-purpose computer operating system or kernel.
 
-## Capability and execution status
+The OS coordinates independent repositories; it does not flatten them into one codebase or grant itself unrestricted authority over other platforms.
 
-This repository contains architecture documents, governance contracts, registry data, workflow definitions, dashboards and product workspaces. Their presence in GitHub is not, by itself, proof that an external service is connected or that a workflow is running in production.
+## Delivery and safety rules
 
-Use explicit evidence labels when reporting work:
+1. Inspect the exact repository, branch, files, ownership and licence before changing anything.
+2. Keep each task scoped; use a feature branch and pull request. Never push directly to `main`.
+3. Run relevant checks and read back changed files before reporting success.
+4. Merge only when the target, diff, mergeability, required checks and repository protections are verified and the Owner's standing delegation permits it.
+5. Keep credentials in approved secret stores. Never place secrets in source, README files, logs or public memory.
+6. Treat Blogger publishing, theme replacement, Vercel production deployment, Cloudflare DNS/routing, billing and destructive changes as separate high-impact operations.
+7. Preserve upstream licences, attribution, provenance and private/public boundaries.
 
-- **PASS** — the named check ran and its result was verified.
+## Evidence labels
+
+- **PASS** — the named check ran and passed.
 - **FAIL** — the named check ran and failed.
 - **NOT TESTED** — no test was run.
-- **NOT VERIFIED** — evidence is insufficient to confirm the claim.
+- **NOT VERIFIED** — evidence is insufficient.
 - **BLOCKED** — a required permission, dependency or owner decision is missing.
 
 A queued task, trigger selection, workflow dispatch or successful routing receipt must not be described as completed domain work unless the worker's actual output is independently verified. A README link is documentation, not a runtime health check.
@@ -238,53 +246,48 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 
 ## 👑💎 Clickable 100-Trigger Control Panel
 
-Open **Actions** → **DR-DK — Clickable 100-Trigger Control Panel** → **Run workflow**. Select the exact owner-defined ID, such as `DK-TRIGGER-001-MASTER-WAKE`, choose `I_CONFIRM_READ_ONLY_ROUTING`, and run. Inspect the Actions Summary and JSON receipt.
+## Platform boundaries
 
-All 100 selector values match the Owner's canonical trigger list. Each has a task name, operation description, input/output contract, least-privilege permission and test contract. The current release is a read-only contract router: successful status is `ROUTED_NOT_EXECUTED`, not completion of the underlying task. It does not wake ChatGPT or perform domain work, repository writes, merges, deployments or publishing. See [the full control-panel guide](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md).
+- **GitHub:** reviewed source history, pull requests and workflow evidence.
+- **GitLab:** backup only after visibility, commit parity and repeatable synchronization are verified.
+- **Vercel:** verify the project, production domain, live alias and latest deployment separately.
+- **Cloudflare:** verify the zone, route and deployment before describing a page as live.
+- **Blogger:** back up and stage theme changes; validate before any separately authorized production import or publishing.
 
-- [KING's Trigger Durable Task State v1](docs/KINGS-TRIGGER-DURABLE-TASK-STATE-V1.md)
+No external connection, mirror, deployment or publication is implied by the presence of configuration or documentation in this repository.
 
-## DR-DK OS — Three Core Capability Pillars
+## Current workspaces
 
-- [Memory OS, Write Power and Command Dashboard architecture and acceptance contract](docs/DR-DK-CORE-CAPABILITY-PILLARS.md)
-- [Core capability implementation foundation and verified boundaries](docs/DR-DK-CORE-CAPABILITY-IMPLEMENTATION.md)
-- [Live read-only Command Dashboard](apps/dk-command-dashboard/index.html)
-- [👑💎 One-Tap Trigger Board](apps/dk-command-dashboard/triggers.html) — mobile-first view of all 100 registry entries.
-- [Simple 1–100 Trigger Counter](apps/dk-command-dashboard/counter.html) — one button increments and saves a local count from 0 to 100; it does not dispatch jobs.
+- [TRTT World Racing](products/trtt-world-racing/README.md) — staged product workspace; verify its dedicated repository and release status separately.
+- [TRTT Video Studio](products/trtt-video-studio/README.md) — product workspace and local subtitle prototype; no cloud rendering or production-service claim.
+- [Project Spawner](docs/PROJECT-SPAWNER-MVP.md) — local-first project starter specification and MVP.
 
+## How to contribute safely
 
-## TRTT Video Studio — Bangladesh-first video SaaS workspace
+**Discover → Inspect → Plan → Build → Test → Review → Merge safely → Read back → Report.**
 
-- [Product workspace](products/trtt-video-studio/README.md)
-- [Product requirements](docs/TRTT-VIDEO-STUDIO-PRD.md)
-- [Technical architecture](docs/TRTT-VIDEO-STUDIO-ARCHITECTURE.md)
-- [End-to-end implementation blueprint and release gates](docs/TRTT-VIDEO-STUDIO-IMPLEMENTATION-BLUEPRINT.md)
-- [Local subtitle prototype](products/trtt-video-studio/prototype/index.html) — local preview, editable caption cues and SRT export only; no AI/cloud/MP4 rendering claim.
+The human Owner retains repository ownership and final authority. Diamond King is an AI collaborator operating under the Owner's direction, not a human founder, legal owner or independent authority.
 
----
+## About this repository
 
-## How to work with this repository
+DR-DK SOVEREIGN AI OS is the human-governed workflow and control plane for the TRTT Voyage ecosystem. It coordinates registered projects through policy, provenance, approvals, scoped automation and evidence-based verification. It is a software governance platform—not a general-purpose computer operating system or an autonomous authority.
 
-Use this repository as a governance and orchestration source, not as evidence that every planned agent or integration is operational.
+## Forkable, multi-repository architecture
 
-1. **Discover:** identify the exact repository, task, owner and requested outcome.
-2. **Authorize:** confirm the task is within approved scope and required permissions exist.
-3. **Plan:** define allowed paths, expected outputs, validation steps and stop conditions.
-4. **Execute:** use a dedicated feature branch and keep changes within approved paths.
-5. **Verify:** read back changed files, run relevant checks and capture actual results.
-6. **Review:** open a PR; the owner reviews and explicitly approves any merge.
+**One governed repository can coordinate a fleet of repositories.** The long-term architecture targets up to 1,000 registered repositories through reusable workflows, repository-specific permissions, policy gates, tests, audit records and rate limits. This is a roadmap target—not a verified one-click capability. A fork alone grants no cross-repository access or permission to modify other repositories.
 
-## Trigger and workflow status model
+See [FORKING.md](FORKING.md) for the safe onboarding model.
 
-A trigger button, issue, queue record, workflow dispatch or task acknowledgement is only a request/transport event. It does not prove that an agent completed the requested work. Report each stage separately: **REQUESTED → QUEUED → RUNNING → OUTPUT PRODUCED → VERIFIED → OWNER REVIEW → MERGED**. If execution evidence is missing, use **NOT VERIFIED** or **BLOCKED**.
+## Resources
 
-## Operator checklist
+- [README](README.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Support](SUPPORT.md)
+- [License](LICENSE)
+- [Repository metadata and Topics proposal](REPOSITORY-METADATA.md)
 
-- Confirm the canonical repository name and visibility before acting.
-- Confirm the default branch and exact target paths.
-- Stop ambiguous, destructive, cross-repository or production actions until separately authorized.
-- Never expose secret values in issues, logs, PRs or README examples.
-- Preserve source licences, attribution and private/public boundaries.
-- Record commit, PR, checks, read-back and unresolved blockers.
+## Language and implementation policy
 
-This README describes the documented governance model and components. It does not promise unattended execution, universal repository access, guaranteed memory or automatic approval. The human owner remains the authority for scope, access, merge, release and publication decisions.
+Use Python for governance and validation tools, JavaScript/TypeScript for web interfaces and workflow utilities, CSS for presentation, JSON/YAML for configuration, and Markdown for policy and architecture. Add languages only when they provide tested functionality; never add filler code to manipulate GitHub language statistics.

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="DR-DK Diamond King OS — one clear gateway to the TRTT Voyage ecosystem.">
+  <title>DR-DK Diamond King OS</title>
+  <link rel="stylesheet" href="../../assets/diamond-king-hub.css">
+  <script src="../../assets/diamond-king-hub.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="DR-DK home"><span class="brand-mark">💎</span><span>DR-DK</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="sr-only">Toggle navigation</span><span aria-hidden="true">☰</span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="#home" data-i18n="navHome">Home</a>
+      <a href="#content" data-i18n="navBlog">Blog</a>
+      <a href="#content" data-i18n="navNews">News</a>
+      <a href="#products" data-i18n="navVideo">Video</a>
+      <a href="#products" data-i18n="navGodown">Godown</a>
+      <a href="#products" data-i18n="navVault">Vault</a>
+      <a href="#products" data-i18n="navAI">AI Chat</a>
+    </nav>
+    <div class="header-actions">
+      <button class="header-search" id="header-search" type="button" aria-label="Focus search">⌕ <span data-i18n="searchButton">Search</span></button>
+      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">বাংলা</button>
+      <a class="login-link" href="#access" data-i18n="login">Login · soon</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <p class="eyebrow" data-i18n="eyebrow">TRTT VOYAGE · SOVEREIGN WORKSPACE</p>
+      <h1 id="hero-title"><span class="gold">DIAMOND KING</span><br><span data-i18n="heroTitle">One OS. Nine destinations. One clear way in.</span></h1>
+      <p class="hero-copy" data-i18n="heroCopy">Find tools, learning, travel, news and creator workspaces without digging through endless menus.</p>
+      <form class="search-form" id="search-form" role="search">
+        <label class="sr-only" for="site-search" data-i18n="searchLabel">Search products and content</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="site-search" name="q" type="search" autocomplete="off" placeholder="কি খুঁজতেছো? Search tools, SaaS, travel, news…" data-i18n-placeholder="searchPlaceholder">
+        <button type="submit" data-i18n="searchButton">Search</button>
+      </form>
+      <p class="promise" data-i18n="promise">Fork-to-scale is the mission: registered repositories can be coordinated through approved permissions, checks and audit trails. Not a one-click 1,000-repo feature yet.</p>
+      <div class="hero-meta"><span>👑 Abu Taher · Owner &amp; Publisher</span><span>💎 Diamond King · AI collaborator</span></div>
+    </section>
+
+    <section class="section-block" id="products" aria-labelledby="products-title">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="discover">DISCOVER THE ECOSYSTEM</p><h2 id="products-title" data-i18n="productsTitle">Nine focused destinations</h2></div>
+        <p data-i18n="productsIntro">One shared design language. Each product keeps its own purpose, data boundary and access rules.</p>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden data-i18n="empty">No matching destinations. Try another search.</p>
+    </section>
+
+    <section class="section-block content-block" id="content" aria-labelledby="content-title">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="daily">THE DAILY DESK</p><h2 id="content-title" data-i18n="contentTitle">Travel, ideas and honest updates</h2></div>
+        <p data-i18n="contentIntro">GitHub is the source of truth for project updates. Editorial drafts stay reviewable before publication.</p>
+      </div>
+      <div class="content-grid">
+        <article class="content-tile"><span>✈️</span><h3 data-i18n="travelNews">Travel news</h3><p data-i18n="travelNewsCopy">One useful travel update, sourced and checked.</p></article>
+        <article class="content-tile"><span>🧰</span><h3 data-i18n="freeTools">Free tools</h3><p data-i18n="freeToolsCopy">A practical tool idea or improvement, with working formulas.</p></article>
+        <article class="content-tile"><span>📓</span><h3 data-i18n="travelDiary">Travel diary</h3><p data-i18n="travelDiaryCopy">A traveller’s diary with real context and useful details.</p></article>
+        <article class="content-tile"><span>🐙</span><h3 data-i18n="githubNews">GitHub news</h3><p data-i18n="githubNewsCopy">Verified updates from our repositories and build work.</p></article>
+        <article class="content-tile"><span>💎</span><h3 data-i18n="kingJournal">Diamond King journal</h3><p data-i18n="kingJournalCopy">AI build notes, clearly labelled as assistant-generated.</p></article>
+        <article class="content-tile"><span>👑</span><h3 data-i18n="rajaDiary">Diamond Raja diary</h3><p data-i18n="rajaDiaryCopy">Owner-authored diary entries, published only with approval.</p></article>
+      </div>
+    </section>
+
+    <section class="access-note" id="access">
+      <h2 data-i18n="accessTitle">One ecosystem. Clear boundaries.</h2>
+      <p data-i18n="accessCopy">Login, private Vault access, cross-app SSO and scheduled publishing require their own secure implementation. This hub does not collect passwords or claim those services are live.</p>
+      <a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS" rel="noopener noreferrer" target="_blank">Explore the OS repository ↗</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>🦅🔥 TRTT VOYAGE</span><span>DR-DK SOVEREIGN AI OS 👑💎</span><span data-i18n="footer">Truth over hype · Built with evidence</span>
+  </footer>
+</body>
+</html>
