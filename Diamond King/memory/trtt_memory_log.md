@@ -4153,3 +4153,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Validation:** GitHub Actions run 47573315116 was observed in progress on the initial PR head; final test result and final-head checks pending. Unit tests are configured through unittest discovery.
 - **Read-back:** the five implementation files were fetched from the feature branch. Final read-back after the memory append and exact-head CI verification remain pending.
 - **Boundary:** This PR implements the promotion gate only; it does not approve any resource for reuse or transfer.
+
+
+### Verification addendum — Godown promotion gate PR #363
+
+- **Exact pre-addendum PR head:** `635898e7032f0a9a464a7b6665e267aaddc48511`.
+- **GitHub Actions — promotion gate:** run `47573380813`, job `validate-promotion-gate`, completed SUCCESS. Both `Validate intake policy` and `Run promotion-gate unit tests` completed SUCCESS.
+- **GitHub Actions — documentation:** run `47573380864`, job `Build MkDocs handbook`, completed SUCCESS.
+- **GitHub Actions — router:** run `47573380830`, job `Test and validate governed route`, completed SUCCESS; the optional route-validation step was SKIPPED, not counted as a route test.
+- **Read-back:** all six changed files fetched from the PR branch; all six expected contents were present. File list: registry manifest, validator, unit tests, workflow, promotion-gate documentation, and this append-only memory log.
+- **Safety invariant:** manifest records 30 candidates, 0 approved, 0 transferred; every candidate remains HOLD / NOT_APPROVED / NOT_TRANSFERRED.
+- **Local execution:** NOT TESTED. CI is the test evidence.
+- **PR:** #363 remains OPEN and unmerged. The creation response initially reported mergeable=false while checks were running; the connector does not expose a fresh mergeability field in its PR search response, so final mergeability is NOT VERIFIED. Owner review/merge remains pending.
+- **No production action:** no source code transfer, deployment, publication, secret/settings change or main-branch write occurred.
