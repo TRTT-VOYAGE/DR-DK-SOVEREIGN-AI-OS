@@ -3773,3 +3773,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** `feature/osai-control-plane-branch-policy-20261205`.
 - **Status:** PR/CI verification pending.
 - **Marker:** `osai-control-plane-branch-policy-20261205`.
+
+
+## 2026-12-05 — DK-008 Callback Integrity Audit integration
+
+- **Trigger:** DK-008 — Callback Integrity Audit.
+- **Finding:** Callback authentication and terminal callback validation code plus a dedicated 14-case contract suite already existed, but DK-008 remained marked planned in the 100-trigger registry and the execution workflow did not run its dedicated audit.
+- **Implementation:** Registered DK-008 as implemented in deterministic CI mode; active trigger IDs are 1–8. Wired the existing callback audit test into feature-branch validation and explicit workflow_dispatch for trigger 8. Added a trigger-specific non-secret receipt that records all production contact flags as false.
+- **Coverage:** authentication missing/malformed/wrong secret; payload shape and safe result codes; event/task/attempt identity; superseded attempts; duplicate terminal outcomes; conflicting outcomes; malformed routes/payloads; private-runtime callback authentication and exact forwarding.
+- **Safety:** fake event stores and synthetic test credentials only. No production ingress, runtime, D1, executor, Cloudflare deployment, GitHub App operation, or LLM contacted. No secret values stored in the receipt.
+- **Branch:** `feature/dk008-callback-integrity-audit-20261205`.
+- **Status:** PR/CI verification pending.
+- **Marker:** `dk008-callback-integrity-audit-20261205`.
