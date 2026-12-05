@@ -4024,3 +4024,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - NOT MERGED: ALL-LIVE #190 remains open. Its Documentation Build PASS, but CodeQL, PR Asset & Syntax Validation, TRTT Repository CI and GitHub Pages safe build FAIL; owner-only validation SKIPPED. No merge performed.
 - Private Vault legacy Wiki Home received a dated correction: current GitHub metadata reports private; previous public-visibility notice was stale.
 - No Pages deployment, production publishing, secrets, repository settings, visibility changes or application runtime changes. No files or repositories deleted. Readiness score unchanged because this is documentation-only work.
+
+
+## 2026-12-05 — Deployment evidence correction
+
+- Correction: after Learning Journey PR #35 merged at cd4317df10295d230838b249ca84a41f1846837e, its existing .github/workflows/static.yml push-to-main workflow automatically deployed GitHub Pages. Run 47552545477 PASS; deploy job 145775300739; artifact 15945978092; URL https://trtt-voyage.github.io/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/.
+- The earlier Wiki rollout entry's "No Pages deployment" statement is incomplete/incorrect for this repository. No manual deployment action was called; the merge push triggered the existing workflow, which uploads the repository root and runs actions/deploy-pages@v5.
+- No rollback or workflow/settings change performed. Any rollback or deployment workflow modification requires separate Owner authorization. Future merges must inspect push-to-main deployment workflows first.
+
+
+## 2026-12-05 — Central nine-repository Wiki index
+
+- Added the central OS-AI handbook page docs/handbook/nine-repository-index.md with all nine exact repository names, immutable IDs, verified visibility and repository-specific handbook links.
+- OS-AI PR #352 MERGED at 2491562e590fb12f15dfcaa0f56e6a17100f3dcd. Documentation Build PASS on exact head c8f0beaf25be0bac79206bf65afbbb34690d035a; GitHub read-back from main confirmed all nine repository names and MkDocs navigation. No deployment workflow was configured or run for this change.
