@@ -3995,3 +3995,32 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **ALL-LIVE CI:** T4 Blog Wiki Validation PASS; CodeQL was IN_PROGRESS at last check; owner-only protected validation SKIPPED. PR Asset & Syntax Validation FAIL because repository-wide validation still finds legacy Vercel host references in tracked files outside the README. TRTT Repository CI FAIL: existing affiliate catalog tests report 25 vs 21 entries and four missing catalogue IDs. GitHub Pages safe build FAIL because the existing Node test suite hits `SyntaxError: Unexpected token 'function'` in `trtt-blog-menu.js`. These failures are not caused by the SVG files; no unrelated application code was changed.
 - **SVG validation boundary:** GitHub read-back and README reference checks PASS. A standalone XML parser run against all eight SVG files was NOT TESTED; no claim of full SVG validation is made.
 - **Safety:** no direct main writes, merges, deployments, publishing, secrets, repository settings, visibility or production configuration changes. Cross-repository autonomous runtime remains NOT TESTED.
+
+
+# 2026-12-05 — Eight-workspace SVG PR verification and merge outcome
+
+- Scope: verify eight documentation/identity PRs created for eight distinct workspaces; no ninth backup repository changes.
+- Verified all nine designated repositories live under owner TRTT-VOYAGE; exact repository IDs and main branches matched the OS registry. All are unarchived; visibility unchanged.
+- MERGED after exact-head Actions verification (all relevant workflows passed):
+  - DR-DK-SOVEREIGN-AI-OS PR #349 — merge commit 5c6d2a30042db38dd80366ab1b8c188beb662a6c
+  - Command Center PR #363 — merge commit fb9f8f4163929e33732463e8049d5ec17eac941c
+  - Learning Journey PR #34 — merge commit a95e9cd00900f92c4980cd9491d73f5c3835afc6
+  - DR-DK-SAAS-NEW PR #20 — merge commit 7918f51ff554f1f2b34c642d0bcb3501b87272fb
+  - Private Vault PR #18 — merge commit 734d2ad9b53b23b6b7526d411da0618f9029405e
+- Post-merge read-back: each PR is closed/merged; README and its unique SVG were fetched from main; README references the SVG. PASS.
+- NOT MERGED:
+  - ALL-LIVE PR #189: CI failures in CodeQL, PR Asset & Syntax Validation, TRTT Repository CI, and GitHub Pages safe build. T4 Blog Wiki Validation passed; owner-only check skipped. Remains open.
+  - ABU-TAHER PR #30 and DK-IDEAS-GODOWN PR #33: no workflow runs and no commit statuses for the exact heads; CI NOT TESTED. Remain open.
+- No deployment, publishing, secrets, repository settings, visibility, or production configuration changed. No files/repositories deleted.
+- Validation boundary: SVG structural checks passed; full XML parser validation was not run.
+- Readiness rubric unchanged; documentation-only merges do not increase OS-AI runtime/integration readiness.
+
+
+## 2026-12-05 — Nine-repository Wiki handbook rollout
+
+- Added repository-specific Markdown handbooks, MkDocs configuration and strict GitHub Actions documentation build workflow across all nine designated repositories. Existing docs and legacy Wiki pages were preserved; MkDocs build scope is docs/handbook/.
+- MkDocs strict Documentation Build PASS on all nine exact PR heads. Command Center CodeQL PASS; Private Vault Security Baseline PASS. Read-back PASS for all seven handbook pages, config and workflow; eight merged repositories also read back from main.
+- MERGED: OS-AI PR #351 (c6509ad11266d688ba6f560cacbb83e850f7040d); Command Center #364 (3cb9e872e76e85011a806f4e371e562aef9f809f); Learning Journey #35 (cd4317df10295d230838b249ca84a41f1846837e); SaaS #21 (9d5fbfc291c17635a1aad2659258139142fecf07); ABU-TAHER #31 (b33ddd3583e8958965e9520754ba9ecd78071668); Ideas Godown #34 (98d50cca9be0a08775e5d8e1072f7d8ce54f0b15); Private Vault #19 (3eee53d368a3177b80e41620e5e8cfdad670b3b6); ALL-BACK-UP #3 (782802053c845409d5952e7d62522ef9624f8d41).
+- NOT MERGED: ALL-LIVE #190 remains open. Its Documentation Build PASS, but CodeQL, PR Asset & Syntax Validation, TRTT Repository CI and GitHub Pages safe build FAIL; owner-only validation SKIPPED. No merge performed.
+- Private Vault legacy Wiki Home received a dated correction: current GitHub metadata reports private; previous public-visibility notice was stale.
+- No Pages deployment, production publishing, secrets, repository settings, visibility changes or application runtime changes. No files or repositories deleted. Readiness score unchanged because this is documentation-only work.
