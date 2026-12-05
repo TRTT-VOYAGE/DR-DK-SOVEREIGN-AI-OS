@@ -3906,3 +3906,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Files updated in this branch:** canonical owner map, nine-repository readiness baseline, this append-only memory log.
 - **Safety:** feature branch only; no direct main write, merge, delete, publish, deployment, secrets/settings change or production operation.
 - **Marker:** `pr335-merged-nine-repository-live-state-refresh-20261205`.
+
+
+## 2026-12-05 — ALL-LIVE Blogger implementation and single-writer audit
+
+- **Main code read-back:** `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE` main `trtt_787950_master.py` SHA `b5b5c167ca9b2ccb224595843ce6cc33d62e1af7`; `scripts/ingest_trtt_public_repo_drafts.py` SHA `c382506fba6961b28760ff00f254885568ab992a`; `scripts/create_blogger_html_draft.py` SHA `dd6c42812815d626a6fba3eaabcd24d3c1ca8f45`.
+- **Path A:** `.github/workflows/trtt-787950-bot.yml` invokes the daily single-route engine. The engine reads four Blogger OAuth environment variables, inserts with `isDraft=True`, reads the resource back, and requires `status=DRAFT` before appending history.
+- **Path B:** `.github/workflows/trtt-central-draft-ingest.yml` invokes an allowlisted explicit-opt-in HTML intake. It calls `scripts/create_blogger_html_draft.py`, which inserts with `isDraft=True` and verifies read-back status `DRAFT`.
+- **Tests:** `tests/test_draft_engine.py` uses FakeService and synthetic credential strings; `tests/test_central_repo_ingest.py` covers source path/marker/pinned-blob logic. These are mocked/unit tests, not live Blogger tests.
+- **Workflow evidence:** neither `trtt-787950-bot.yml` nor `trtt-central-draft-ingest.yml` appeared in the latest 100 Actions run records retrieved during this audit. This does not prove no historical run; current live service execution remains NOT TESTED.
+- **Governance finding:** two separate draft-capable Blogger workflows exist. Owner must designate the canonical writer and confirm blog/source boundaries before unified OS-AI integration. No third writer or real Blogger request was added.
+- **PR state:** ALL-LIVE PR #8 and #9 are both CLOSED without merge; code paths described above were read from current main, independently of those PRs.
+- **Readiness:** ALL-LIVE remains 45%; no readiness points added because live OAuth and real draft create/read-back remain unverified. Nine-repository overall remains 29.4%.
+- **Files updated in this OS-AI branch:** Blogger draft handoff contract, nine-repository owner map, readiness baseline, append-only memory.
+- **Marker:** `all-live-blogger-two-path-single-writer-audit-20261205`.
