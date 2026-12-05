@@ -29,19 +29,21 @@
 - The PR job has only the repository contents and pull-request permissions needed to propose the draft.
 - The workflow is not live in this OS-AI repository while nested in the template directory.
 
-## Verification plan and evidence
+## Verification evidence
 
-- Run the new offline governance test with Python unittest.
-- Run the existing template Python test suite and compile the template scripts.
-- Read back all changed files from the feature branch.
-- Check the branch diff and PR metadata.
-- GitHub Actions CI status is reported separately from local/connector test execution.
+- **Task PR:** [#314](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/314), OPEN, not merged; GitHub reported mergeable after the initial calculation.
+- **Head commit checked:** `b07dadd6319293c074056640c3e872d3174217bf`.
+- **Task-specific CI:** [Run #5](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47500167798) — SUCCESS. The job completed checkout, Python setup, editorial script compilation, and the complete offline editorial/workflow governance test command successfully.
+- **Related PR checks:** Fork Template Validation run [#67](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47500167769), Diamond King Hub Validation run [#48](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47500167773), and Trigger Control Panel run [#395](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47500167747) — all SUCCESS.
+- **Read-back:** Workflow, test, README, report and append-only memory were fetched from the feature branch. PR diff reports six changed files.
+- **Central trace PR:** [Command Center #344](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/344), OPEN; owner review required.
 
 ## Status
 
-**IMPLEMENTATION:** PR-first workflow and guard tests added.  
+**IMPLEMENTATION:** PASS — PR-first workflow and guard tests added.  
+**TASK-SPECIFIC CI:** PASS — Run #5 successful.  
 **LIVE TEMPLATE SCHEDULE:** NOT ACTIVE from this nested directory.  
-**LIVE GITHUB ACTIONS RUN:** NOT TESTED until the change is merged and copied into a standalone template repository.  
+**LIVE DAILY WORKFLOW EXECUTION:** NOT TESTED; the nested template workflow itself has not been dispatched as a standalone repository-root workflow.  
 **CONTENT FACT-CHECK:** HUMAN REVIEW REQUIRED.  
 **PUBLICATION / DEPLOYMENT:** NOT PERFORMED.  
 **PR MERGE:** OWNER ONLY.
