@@ -28,14 +28,16 @@ A missing or unverified capability scores zero for that component. Overall nine-
 
 **Preliminary overall readiness: 29.4%** (265/900 points, unweighted mean rounded to one decimal). This is a conservative readiness score, not a claim that 29.4% of a finished product is deployed. The two highest-weight gaps are tested cross-repository integration and live operational proof.
 
-## 2026-12-05 contribution evidence
+## 2026-12-05 contribution evidence — live status reconciliation
 
-- OS-AI PR [#332](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/332), branch `feature/headless-content-package-pipeline-v1-20261205`.
-- Workflow [run #47510795206](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47510795206): **SUCCESS**. Job steps for checkout, Python setup, tests, draft package build and artifact upload all completed successfully.
-- Artifact: `drdk-headless-content-47510795206`, 1,468 bytes, expires 2026-12-12.
-- PR remains open for owner review; not merged.
-- Scope boundary: package builder produces a Markdown draft plus evidence and SHA-256 manifests. It does not call an AI model, Blogger, external network, or publish/deploy. Blogger connection remains NOT TESTED / NOT IMPLEMENTED in this slice.
-- The private-vault repository visibility discrepancy above is BLOCKED for owner/security review; no visibility or content changes made.
+- OS-AI PR [#332](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/332) merged as `98df950eb9b9615e9252cd0c94b87fe60de76677`; headless content package workflow and unit/CI runs succeeded.
+- OS-AI PR [#333](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/333) merged as `c1e935760c7030ef74a96b712387a4b4a62da682`; canonical nine-repository owner map and validator added.
+- OS-AI PR [#334](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/334) merged at 2026-12-05T11:15:34Z as `1a8fd45d293b83cbaae36b313d3e45a478972197`; adds the offline, draft-only Blogger handoff exporter, eight unit tests, workflow and documentation.
+- PR #334 dedicated validation [run #47513343637](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513343637) and full Python test [run #47513343628](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513343628) completed SUCCESS. Post-merge runs [#47513545023](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513545023), [#47513545009](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513545009), and [#47513544324](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513544324) completed SUCCESS.
+- Blogger handoff contract: eight dedicated tests PASS; full Python suite reported 167 tests PASS; sample package/export safety assertions PASS. This is a portable local request only; it does not call Blogger or create/read back a real draft. `live_blogger_status=NOT_TESTED`.
+- ALL-LIVE PR [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/8) is CLOSED without merge. PR [#9](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/9) remains OPEN and not mergeable. Both point to head `a5d8cc130eb9f2b114fb5d1fd7d7b5ac62d76fcc`, but their base SHAs differ; neither is proof of a merged Blogger publisher.
+- The nine-repository readiness rubric is unchanged; overall remains **29.4%**. PR #334 adds a tested offline handoff but does not establish cross-repository runtime integration or live Blogger operation.
+- The Private Vault repository remains public according to GitHub API despite its restricted-vault role. This is flagged for owner/security review; no visibility or content changes were made.
 
 ## Update rule
 
