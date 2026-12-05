@@ -4138,3 +4138,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Readiness:** retain the existing nine-repository readiness scores and 29.4% overall baseline. DR-DK-SAAS-NEW remains 40% until browser-level behavior and secure hosted runtime are proven; this contribution is not cross-repository integration evidence.
 - **Safety:** no direct main write, merge, production deployment, publishing, secrets/settings change, Wiki edit, or destructive operation. README/live redesign deferred as requested.
 - **Next executable task:** add browser-level functional tests and harden validation/import integrity; then design hosted identity, tenant isolation and persistence before any multi-user SaaS claim.
+
+
+## 2026-12-05 — Godown promotion gate PR handoff
+
+- **Owner direction:** Prepare a GitHub-rules-compliant path for bringing selected Godown resources into DR-DK OS-AI; Owner will review and merge.
+- **Target:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, private repository, default branch `main`; no direct main write.
+- **Source:** `TRTT-VOYAGE/DK-IDEAS-GODOWN`, main commit `2fbab54d1c32673c68c2014b641aac180011d508`; source registry blob `207483dcb1773c83c6c5b7d688c36083834d373b`.
+- **Contribution:** Added `registry/godown-promotion-intake.json` (30 candidate references), `scripts/validate_godown_promotion.py`, `tests/test_godown_promotion.py`, `.github/workflows/godown-promotion-guard.yml`, and `docs/GODOWN-PROMOTION-GATE.md`.
+- **Safety state:** all 30 candidates remain `HOLD`; reuse approvals 0; transfers 0; code copying and automatic transfer disabled. No source code was copied or executed. No secrets, production settings, publishing or deployment touched.
+- **Branch:** `feat/godown-promotion-gate-20261205`.
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/363 — open; Owner review/merge required.
+- **Commit before this memory append:** `0aacb3c17e54bc42b11a68f2065aabbf262f5b2f` (documentation command alignment); workflow update commit `1a8091ee0bc194ba730d54f89accb83795488f65`.
+- **Validation:** GitHub Actions run 47573315116 was observed in progress on the initial PR head; final test result and final-head checks pending. Unit tests are configured through unittest discovery.
+- **Read-back:** the five implementation files were fetched from the feature branch. Final read-back after the memory append and exact-head CI verification remain pending.
+- **Boundary:** This PR implements the promotion gate only; it does not approve any resource for reuse or transfer.
