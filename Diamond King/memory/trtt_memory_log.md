@@ -4092,3 +4092,24 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Readiness unchanged under the existing evidence rubric: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, DR-DK-SAAS-NEW 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 270/900 = 30.0%.
 - Documentation/README work and unmerged SVG PRs do not increase runtime or integration readiness.
 - Next: inspect the three SVG PR diffs and their latest checks; fix ALL-LIVE's pre-existing CI failures only as a separate scoped task. Then design a DR-DK-native specialist registry and a small end-to-end agent workflow with measurable tests before expanding the roster.
+
+
+## 2026-12-05 — ALL-LIVE affiliate catalogue and CI regression repair
+
+- **Repository identity:** GitHub metadata verified the canonical public website repository as `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`, immutable repository ID `1397728099`, default branch `main`, owner `TRTT-VOYAGE`. This is the current canonical name for the previously used ALL-LIVE alias.
+- **Scope:** continued the existing affiliate catalogue regression branch and PR #185; no duplicate PR was created.
+- **Files changed on PR #185 branch `fix/affiliate-catalog-25-entry-regression-2026-12-05`:**
+  - `trtt-blog-menu.js` — repaired malformed menu implementation; validates menu labels/URLs and limits configured links to the canonical origin; preserves Blogger navigation if configuration loading fails.
+  - `tests/test-trtt-blog-menu.js` — aligned test fixture with canonical TRTT site origin.
+  - `blog-control.json` and `TRTT-Voyage-Generation-2-ULTIMATE.xml` — changed the Tools link from the retired Vercel route to the repository's canonical `/super-app.html` path.
+  - `scripts/validate_blogger_theme.py` — aligned the theme validator with the canonical Tools route.
+  - `.github/workflows/codeql-analysis.yml` — removed the duplicate advanced CodeQL workflow that conflicted with the repository's GitHub default CodeQL setup; default CodeQL analysis remains active.
+  - Existing PR branch changes retain all 25 affiliate catalogue services and the four direct partner modules in `super-app.html`; regression tests expect 25 catalogue services.
+- **Commit evidence:** final PR head `78957fa3f42bdaf7641dad6a37f08b3ce391d347`. PR #185 remains OPEN and mergeable; no merge performed. PR URL: https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/185.
+- **Verification on exact final head:** TRTT Repository CI PASS; PR Asset & Syntax Validation PASS; Blogger Theme Source Validation PASS; T4 Blog Source Validation PASS; GitHub Pages Safe Build PASS; default CodeQL (JavaScript/TypeScript, Python and Actions analyses) PASS. The Pages deploy job was correctly SKIPPED for a pull request; no deployment was performed.
+- **Residual:** one legacy workflow run named `.github/workflows/trtt-news-draft.yml` remains recorded as FAILURE with no jobs returned by the GitHub jobs endpoint. The current branch copy of that workflow is an explicit `workflow_dispatch`-only disabled notice explaining that the old shared two-blog payload is retired. Treat the historical failed run as a residual record, not as a passing run. Re-check after owner review if GitHub produces a new dispatch run.
+- **Other PR state at audit:** website README/SVG PR #189 OPEN; ABU-TAHER PR #30 OPEN; DK-IDEAS-GODOWN PR #33 OPEN; ALL-BACK-UP PR #4 OPEN; OS-AI memory/audit PR #358 is already MERGED. The backup SVG and README are read back on PR #4 head; its CI and browser render remain NOT TESTED. Do not duplicate or merge these PRs without review/authorization.
+- **Nine-repository ownership:** all nine designated repositories re-resolved by exact GitHub API metadata under `TRTT-VOYAGE`, default branch `main`, `archived=false`, admin/maintain/push permissions present. Exact IDs, visibility and roles remain recorded in `registry/nine-repository-owner-map.json`.
+- **Readiness:** preserve the existing fixed 10/25/20/25/20 rubric and baseline scores (45, 50, 35, 20, 40, 20, 25, 15, 15; arithmetic mean 29.4%). The CI repair improves verified build/test reliability for the website but does not prove live Blogger API draft/read-back, hosted runtime, or cross-repository OS execution; therefore no OS-AI readiness points are added.
+- **Safety:** no direct main write, PR merge, production deployment, publishing, Wiki change, secret/settings/visibility change, destructive operation, or third-party code import. Wiki remains postponed by Owner direction.
+- **Next executable task:** after Owner review of PR #185, verify the website's real Blogger draft path and read-back using the authorized runtime/credentials without exposing secrets; separately audit the open README/SVG PR checks and the backup SVG XML/render validation.
