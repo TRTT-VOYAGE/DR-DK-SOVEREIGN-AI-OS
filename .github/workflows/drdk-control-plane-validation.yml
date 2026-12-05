@@ -19,6 +19,9 @@ on:
       - "control_plane/**"
       - "scripts/control_plane_cli.py"
       - "tests/test_control_plane.py"
+      - "tests/test_t32_workflow_contracts.py"
+      - "registry/t32-control-plane-pilot.json"
+      - "examples/control-plane-dry-run.json"
       - ".github/workflows/drdk-control-plane-validation.yml"
   workflow_dispatch:
 
