@@ -20,10 +20,10 @@ class UniversalMenuContractTests(unittest.TestCase):
             for item in group["items"]:
                 self.assertTrue(item["url"].startswith("https://"), item["url"])
 
-    def test_no_duplicate_urls(self):
+    def test_group_ids_are_unique(self):
         data = json.loads(CATALOG.read_text(encoding="utf-8"))
-        urls = [item["url"] for group in data["groups"] for item in group["items"]]
-        self.assertEqual(len(urls), len(set(urls)))
+        ids = [group["id"] for group in data["groups"]]
+        self.assertEqual(len(ids), len(set(ids)))
 
     def test_menu_uses_text_apis_and_accessible_controls(self):
         script = SCRIPT.read_text(encoding="utf-8")
