@@ -4237,3 +4237,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** manifest, blueprint, validator, tests, workflow and this append-only memory log were fetched from the prepared branch.
 - **Verification boundary:** structural manifest checks performed during read-back PASS. Python validator/unit tests and GitHub Actions execution are NOT TESTED because no PR was opened and no branch dispatch was available.
 - **PR status:** deliberately NOT CREATED, exactly as Owner requested. Branch is ready for PR creation when Owner explicitly asks.
+
+
+### First-party integration evidence dossiers — 2026-12-05
+
+- **Branch:** `docs/first-party-integration-dossiers-20261205`.
+- **Dossier:** `docs/first-party-integration-dossiers/2026-12-05.md`.
+- **Commit:** `faef3505a541c56872f5ae6177631ede0d35157f`.
+- **Scope:** Read-only inspection of five verified TRTT-VOYAGE first-party repositories; no source repository changed.
+- **Identity pins:** OS-AI `0b3ef9e6285f1c8880d48d64fe4d1ba7c0d37cf6`; Command Center `3cb9e872e76e85011a806f4e371e562aef9f809f`; Private Vault `3eee53d368a3177b80e41620e5e8cfdad670b3b6`; Publishing Website `188945383889746e201c0a86662997f37f98ca2e`; DR-DK-SAAS-NEW `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`.
+- **Key findings:** OS-AI is self-reference/no-transfer; Command Center, Publishing and SaaS have plausible narrow adapter/contract paths but remain HOLD; Private Vault is explicitly proprietary and blocked for copying, reference metadata only.
+- **Additional evidence:** Command Center repository map contains a stale legacy Private Vault path (`Cocvghuj/trtt-diamond-king-private-vault`); the current verified repository is `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`. No source correction was made.
+- **Verification:** owner/name/visibility/default branch and main SHA pins PASS; README/root LICENSE/selected docs reviewed; full dependency/SBOM, security/privacy, full provenance and runtime integration NOT TESTED; no transfer approval recorded.
+- **Safety:** No code copied, no secrets accessed, no publishing/deployment/settings changed, and no source repository modified.
+- **Next:** Open a review PR for this dossier; then, if accepted, build a metadata-only OS-AI contract with synthetic test payloads. Treat the stale Command Center reference as a separate scoped PR.
