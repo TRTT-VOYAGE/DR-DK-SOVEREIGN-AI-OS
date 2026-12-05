@@ -3831,3 +3831,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated registry implementation status: central registry merged; hub local navigation exists; registry-to-hub validation is implemented in this proposal; cross-platform adapters and reciprocal-link audit remain NOT IMPLEMENTED / NOT RUN.
 - No production page, Blogger theme, Vercel deployment, Cloudflare route/DNS, secrets, repository visibility or permissions changed.
 - Marker: `t10-registry-to-hub-validation-20261205`
+
+
+#### T-10 CI evidence follow-up — 2026-12-05
+
+- On prior PR head `169c0f92c702b805171909bad69127d8ecb4124b`, all four observed pull-request workflow runs completed SUCCESS: Diamond King Hub Validation `47457787561`, DR-DK Clickable 100-Trigger Control Panel `47457787532`, DR-DK Sovereign Command Router `47457787531`, and Local Brain Starter CI `47457787577`.
+- The Hub Validation job explicitly passed both existing catalogue tests and the new registry-to-hub integration test step, plus JavaScript syntax validation.
+- The feature branch compared 6 commits ahead / 0 behind main and PR #307 was OPEN / mergeable=true at inspection. No PR review submissions were returned.
+- GitHub branch-protection read returned 403 (integration lacks access); repository rulesets endpoint returned an empty list. Required branch-protection settings therefore remain NOT VERIFIED. Do not bypass or assume a protection gate.
+- A follow-up commit updates the registry implementation status to `implemented_on_feature_branch_pending_merge`; the new head will receive a fresh workflow run.
+- Marker: `t10-registry-ci-evidence-followup-20261205`
