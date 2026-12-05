@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "trigger": "T-1 FINAL",
+  "trigger": "T-1 final prompt",
   "trigger_count": 250,
   "owner": "Abu Taher",
   "ai_collaborator": "Diamond King ChatGPT-6",
@@ -140,5 +140,36 @@
       "reason": "Exact repository identity returned HTTP 404; not guessed or modified."
     }
   ],
-  "last_updated": "2026-12-04"
+  "last_updated": "2026-12-04",
+  "menu": {
+    "status": "central_registry_and_os_shell_in_feature_branch_pending_review",
+    "style": "dark_black_gold",
+    "primary_links": [
+      "Home",
+      "Blog",
+      "News",
+      "Video",
+      "Godown",
+      "Vault",
+      "AI Chat"
+    ],
+    "features": [
+      "prominent_search",
+      "nine_workspace_cards",
+      "Bangla_English",
+      "mobile_drawer",
+      "dark_theme",
+      "keyboard_accessibility"
+    ],
+    "source": "apps/diamond-king-hub/DIAMOND-KING-MENU-SPEC.md",
+    "registry": "platform/navigation/saas-workspaces.json"
+  },
+  "daily_editorial_queue": [
+    "travel_news_draft",
+    "free_tool_page_or_update",
+    "public_project_diary",
+    "verified_github_project_news",
+    "trtt_product_news",
+    "private_owner_only_personal_diary"
+  ]
 }
