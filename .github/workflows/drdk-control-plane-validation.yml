@@ -42,7 +42,7 @@ jobs:
           python -m unittest discover -s tests -p "test_control_plane.py" -v
           python -m unittest discover -s tests -p "test_t32_workflow_contracts.py" -v
       - name: Run isolated read-only task intake
-        run: python scripts/control_plane_cli.py --registry registry/t32-control-plane-pilot.json --envelope examples/control-plane-dry-run.json --ledger artifacts/control-plane-audit.jsonl
+        run: PYTHONPATH=. python scripts/control_plane_cli.py --registry registry/t32-control-plane-pilot.json --envelope examples/control-plane-dry-run.json --ledger artifacts/control-plane-audit.jsonl
       - name: Verify ledger contains no secret-value fields
         run: |
           python - <<'PY'
