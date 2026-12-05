@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "projectCode": "DR-TRTT-OPS-001",
+  "hub": {
+    "systemId": "command-center",
+    "name": "Diamond King Command Center",
+    "repository": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+    "url": "https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+    "role": "canonical-coordination-memory-and-governance"
+  },
+  "aiCollaborator": {
+    "name": "Diamond King",
+    "platform": "ChatGPT",
+    "mode": "authorized-tool-assisted",
+    "automaticChatMemorySync": false
+  },
+  "bridgeMode": "one-way-github-to-gitlab-branch-mirror",
+  "automaticCrossRepositorySync": false,
+  "repositories": [
+    {
+      "systemId": "command-center",
+      "repository": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "url": "https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "role": "coordination-memory-decisions-system-registry",
+      "sourceOfTruth": [
+        "project-memory",
+        "cross-project-decisions",
+        "governance"
+      ]
+    },
+    {
+      "systemId": "learning-journey",
+      "repository": "TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey",
+      "url": "https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey",
+      "role": "learning-universe-idea-universe-curated-journal",
+      "sourceOfTruth": [
+        "learning-chapters",
+        "learning-path",
+        "curated-idea-and-learning-artifacts"
+      ]
+    },
+    {
+      "systemId": "travelpayout",
+      "repository": "TRTT-VOYAGE/Travelpayout",
+      "url": "https://github.com/TRTT-VOYAGE/Travelpayout",
+      "role": "travel-partner-catalog-outbound-referral-hub",
+      "sourceOfTruth": [
+        "partner-catalog",
+        "affiliate-link-placement",
+        "referral-ui-and-tests"
+      ]
+    },
+    {
+      "systemId": "amazon-picks",
+      "repository": "TRTT-VOYAGE/AMAZON",
+      "url": "https://github.com/TRTT-VOYAGE/AMAZON",
+      "role": "owner-approved-amazon-picks-catalog-and-referral-ui",
+      "sourceOfTruth": [
+        "six-item-approved-product-allowlist",
+        "amazon-picks-ui",
+        "affiliate-disclosure-and-catalog-tests"
+      ]
+    },
+    {
+      "systemId": "blog-publishing",
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG",
+      "url": "https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG",
+      "role": "TRTT-Voyage-Blogger-theme-static-pages-editorial-standards-and-draft-only-publishing",
+      "sourceOfTruth": [
+        "Blogger-theme-candidate",
+        "Blogger-static-page-sources",
+        "editorial-and-affiliate-policy",
+        "Blogger-draft-validation-and-release-gates"
+      ],
+      "gitlabMirror": {
+        "project": "trttnews24bd-group/Cocvghuj-trtt-news-bot",
+        "projectId": 88270725,
+        "url": "https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot",
+        "path": "integrations/trttvoyag-blog/",
+        "branch": "feature/trtt-blog-github-gitlab-bridge-20261128",
+        "mergeRequest": "https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/merge_requests/31",
+        "status": "manual-snapshot-mr-open-automatic-sync-blocked-missing-gitlab-token-ci-quota-blocked",
+        "syncWorkflow": "TRTT-VOYAGE/TRTTVOYAG-BLOG/.github/workflows/sync-gitlab-mirror.yml",
+        "requiredSecret": "GITLAB_TOKEN",
+        "secretPresence": "not-verified",
+        "direction": "github-to-gitlab-only",
+        "latestMirrorCommit": "3abcc39642e0f3d48c7d11df5c7a207a6100f68a",
+        "sourceCommit": "2b321fe5bae2e194616f18abbfcabddd7d537a51",
+        "sourcePR": "https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG/pull/3",
+        "automaticSync": "blocked-token-empty"
+      }
+    }
+  ],
+  "sharedRecordFields": [
+    "project_code",
+    "system_id",
+    "record_type",
+    "record_id",
+    "title",
+    "owner",
+    "status",
+    "source_repo",
+    "source_path",
+    "source_commit",
+    "evidence_urls",
+    "updated_at",
+    "visibility"
+  ],
+  "security": {
+    "copyRawPrivateChats": false,
+    "copySecrets": false,
+    "copySensitivePersonalData": false,
+    "ownerApprovalRequiredForMergeAndProduction": true
+  },
+  "status": "five-repository-source-bridge-plus-gitlab-blog-mirror-snapshot-open"
+}
