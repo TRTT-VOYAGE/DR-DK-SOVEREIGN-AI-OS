@@ -3783,3 +3783,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Repository scope note:** `TRTT-WORLD-RACING` exact repository lookup returned 404 in this audit pass; do not assume it exists under that exact name or create a substitute. Reconcile against current repository inventory before any work.
 - **T-7 audit status:** IN PROGRESS / NOT COMPLETE. Initial inventory and critical-risk triage only. No repositories modified, no PRs merged, no visibility/settings/permission changes, and no claim that all 237 repositories are healthy. Next stages: classify the full inventory; prioritize first-party active repos; inspect README/LICENSE/provenance, workflows/tests, default-branch health, open PRs, and privacy/security risks; propose minimal branch+PR remediations only where evidence supports them.
 - Marker: t7-github-fleet-audit-baseline-20261205
+
+
+### T-7 inventory read-back addendum — 2026-12-05
+
+- Fresh GitHub repository search for `user:TRTT-VOYAGE` across pages 1–3 returned **237 repositories** (100 + 100 + 37). Search metadata distribution: **234 public / 3 private**; **0 archived**; **2 zero-size** by GitHub repository size metadata.
+- Default branch distribution in this search snapshot: `13.x`: 1, `20.0`: 1, `2nd-ed`: 1, `5.x`: 1, `canary`: 2, `dev`: 5, `develop`: 3, `gh-pages`: 1, `main`: 115, `master`: 105, `mermaid-v13`: 1, `trunk`: 1.
+- Important connector pagination limitation: the connected repository-list endpoint returned only the first 100 entries and returned zero for subsequent offsets; the 237 total above is instead supported by three explicit repository-search pages. Do not treat the first-page-only list as a complete inventory.
+- Read-back of `TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/README.md` on its default branch confirms it describes itself as a private continuity/protection workspace and explicitly instructs that private records remain private. Repository metadata independently confirms its current visibility is **PUBLIC**. This is a confirmed configuration/documentation mismatch and a priority owner decision. **No visibility change was made.** Secret/private-content exposure scan: **NOT TESTED**; this README check is not a full content or Git-history scan.
+- PR #300 audit checkpoint currently compares cleanly to main (1 commit ahead, 0 behind) and changes only this append-only memory log. No PR reviews are recorded. The connector returned an unrelated successful workflow run but no commit status records; do not treat that run as a T-7 audit test.
+- Scope remains audit-only: no repository files, settings, visibility, permissions, secrets or production deployments changed. Full per-repository provenance, licensing, workflow, branch, PR and security review remains **IN PROGRESS / NOT COMPLETE**.
+- Marker: t7-github-fleet-inventory-readback-addendum-20261205
