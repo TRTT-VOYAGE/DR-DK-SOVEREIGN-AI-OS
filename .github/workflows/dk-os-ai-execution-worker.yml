@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (1 through 7 are active; planned IDs fail closed)"
+        description: "Implemented trigger ID (1 through 8 are active; planned IDs fail closed)"
         required: true
         default: "1"
         type: string
@@ -21,6 +21,7 @@ on:
       - "tests/test_dk_agent_executor_health_probe.mjs"
       - "tests/test_dk_end_to_end_readiness_gate.mjs"
       - "tests/test_dk_event_idempotency_audit.mjs"
+      - "tests/test_dk_callback_integrity_audit.mjs"
       - "tests/test_dk_private_runtime_health_probe.mjs"
       - "tests/test_dk_d1_readiness_probe.mjs"
       - "tests/test_dk_private_runtime_health_probe.mjs"
@@ -101,6 +102,9 @@ jobs:
       - name: Execute Trigger 007 event idempotency audit
         if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '7') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
         run: node scripts/dk_event_idempotency_audit.mjs
+      - name: Run Trigger 008 callback integrity audit
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '8') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        run: node --test tests/test_dk_callback_integrity_audit.mjs
       - name: Run Agent Bridge, Worker, Runtime, Executor and Trigger contract tests
         run: >-
           node --test
@@ -134,6 +138,21 @@ jobs:
         with:
           name: dk-trigger-001-receipt-${{ github.run_number }}
           path: artifacts/dk-trigger-001-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Write truthful Trigger 008 callback integrity receipt
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '8') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        env:
+          DK_TRIGGER_ID: "8"
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: node scripts/dk_os_ai_trigger.mjs
+      - name: Upload Trigger 008 callback integrity receipt
+        if: (github.event_name == 'workflow_dispatch' && inputs.trigger_id == '8') || (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feature/'))
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-trigger-008-callback-integrity-${{ github.run_number }}
+          path: artifacts/dk-trigger-008-callback-integrity-receipt.json
           if-no-files-found: error
           retention-days: 90
       - name: Upload Trigger 003 D1 readiness receipt
