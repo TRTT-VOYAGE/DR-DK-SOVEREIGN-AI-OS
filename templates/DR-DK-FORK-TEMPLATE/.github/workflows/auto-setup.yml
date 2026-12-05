@@ -1,0 +1,65 @@
+name: DR-DK Fork Setup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site-config.json"
+      - "README.md"
+      - "index.html"
+      - "main.js"
+      - "style.css"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dr-dk-fork-setup
+  cancel-in-progress: false
+
+jobs:
+  validate-and-personalize:
+    if: github.event.repository.fork == true || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate site configuration
+        run: python -m json.tool site-config.json > /dev/null
+      - name: Verify required starter files
+        run: |
+          test -f README.md
+          test -f index.html
+          test -f main.js
+          test -f style.css
+          test -f site-config.json
+      - name: Record local fork setup
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from datetime import datetime, timezone
+          p = Path("FORK-SETUP-STATUS.md")
+          stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          p.write_text(
+              "# Fork setup status\n\n"
+              f"- Validated at: {stamp}\n"
+              "- Result: local starter files and JSON configuration passed validation.\n"
+              "- Scope: this repository only. No external repositories or SaaS were accessed.\n"
+              "- Next: edit site-config.json with destinations you own and have verified.\n",
+              encoding="utf-8"
+          )
+          PY
+      - name: Commit setup report
+        run: |
+          if git diff --quiet; then
+            echo "No setup report changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add FORK-SETUP-STATUS.md
+          git commit -m "chore: record fork setup validation"
+          git push
