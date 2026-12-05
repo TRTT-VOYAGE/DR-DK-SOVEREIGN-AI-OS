@@ -1,87 +1,41 @@
-const { useEffect, useState } = React;
-
+const { useEffect, useMemo, useState } = React;
 const API_BASE = (window.DRDK_API_BASE || "").replace(/\/$/, "");
 const IS_GITHUB_PAGES = window.location.hostname.endsWith(".github.io");
-
-async function requestJson(path, options) {
-  const response = await fetch(API_BASE + path, options);
-  const contentType = response.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().includes("application/json")) {
-    throw new Error("Gateway endpoint returned a web page instead of JSON. GitHub Pages serves static files only; configure the Python gateway/API host and set DRDK_API_BASE.");
-  }
-  let data;
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error("Gateway returned invalid JSON. Check the API host and gateway logs.");
-  }
-  if (!response.ok) throw new Error(data.error || "Gateway request failed (" + response.status + ").");
-  return data;
-}
-
-function App() {
-  const [message,setMessage] = useState("");
-  const [history,setHistory] = useState([{role:"assistant",text:"স্বাগতম। আমি DR-DK Diamond Brain interface. Local Ollama gateway চালু থাকলে আমি Llama 3-এর সঙ্গে কথা বলতে পারব।"}]);
-  const [status,setStatus] = useState(IS_GITHUB_PAGES ? "Static browser demo · Local Ollama gateway not connected" : "Checking gateway…");
-  const [busy,setBusy] = useState(false);
-
-  useEffect(() => {
-    if (IS_GITHUB_PAGES) return;
-    requestJson("/api/health")
-      .then(data => {
-        if (data.readiness === "ready") {
-          setStatus("AI ready · " + (data.model || "configured model"));
-        } else {
-          setStatus("Gateway online · AI not ready · " + (data.ollama?.status || "readiness unknown"));
-        }
-      })
-      .catch(error => setStatus("Gateway unavailable · " + error.message));
-  }, []);
-
-  async function sendMessage(event) {
-    event.preventDefault();
-    const text=message.trim();
-    if(!text || busy) return;
-    setMessage("");
-    setHistory(items=>[...items,{role:"user",text}]);
-    setBusy(true);
-    try {
-      if (IS_GITHUB_PAGES) {
-        throw new Error("এই GitHub Pages ঠিকানাটি শুধু static dashboard দেখায়। AI উত্তর পেতে কম্পিউটারে Python gateway + Ollama চালু করুন, অথবা API host configure করুন।");
-      }
-      const data = await requestJson("/api/chat", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({message:text})
-      });
-      if (typeof data.answer !== "string" || !data.answer.trim()) {
-        throw new Error("Gateway JSON response-এ answer পাওয়া যায়নি।");
-      }
-      setHistory(items=>[...items,{role:"assistant",text:data.answer}]);
-    } catch(error) {
-      setHistory(items=>[...items,{role:"assistant",text:"Diamond Brain এখন উত্তর দিতে পারছে না। " + error.message}]);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return <main className="shell">
-    <header><div className="eyebrow">TRTT-VOYAGE · DIAMOND KING</div><h1>DR-DK SOVEREIGN AI OS</h1>
-      <p>One control plane · One local brain · Federated repositories</p><span className="status">{status}</span></header>
-    <section className="panel"><h2>Diamond Brain</h2>
-      <div className="messages" aria-live="polite">{history.map((item,index)=>
-        <article key={index} className={"bubble "+item.role}><b>{item.role==="user"?"আপনি":"Diamond Brain"}</b><p>{item.text}</p></article>)}</div>
-      <form onSubmit={sendMessage}><textarea value={message} onChange={e=>setMessage(e.target.value)}
-        placeholder="বাংলায় প্রশ্ন লিখুন…" rows="3" maxLength="8000"/>
-        <button disabled={busy || !message.trim()}>{busy?"ভাবছে…":"Send"}</button></form>
-    </section>
-    <section className="panel"><h2>Integrated components</h2><ul>
-      <li>React — browser interface</li><li>VS Code — optional development editor</li>
-      <li>LangChain — optional orchestration adapter in diamond_brain.py</li>
-      <li>Ollama + Llama 3 — optional local model runtime</li>
-      <li>DR-DK OS — central control plane; target repositories remain separate</li>
-    </ul><p className="notice">GitHub Pages can display this interface without installing software on your phone. GitHub Pages does not run the Python gateway or Ollama. Run both on a computer, or configure a separate API host.</p></section>
-    <footer>TRTT Voyage · Explore Beyond. Discover Everything.</footer>
-  </main>;
+const fallbackProducts = [
+{id:"os",en:"SOVEREIGN AI OS",bn:"সার্বভৌম AI OS",desc:"Governance and orchestration parent",descBn:"গভর্ন্যান্স ও অর্কেস্ট্রেশনের মূল কেন্দ্র",href:"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",icon:"👑",status:"Verified repository"},
+{id:"command",en:"Command Center",bn:"কমান্ড সেন্টার",desc:"Owner-facing control room",descBn:"মালিকের কন্ট্রোল রুম",href:"https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",icon:"🎛️",status:"Verified repository"},
+{id:"learning",en:"Learning Journey",bn:"লার্নিং জার্নি",desc:"Learning, tutorials and project history",descBn:"শেখা, টিউটোরিয়াল ও প্রজেক্টের ইতিহাস",href:"https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",icon:"📚",status:"Verified repository"},
+{id:"godown",en:"IDEAS GODOWN",bn:"আইডিয়ার গোডাউন",desc:"Private idea intake and curation",descBn:"ব্যক্তিগত আইডিয়া সংগ্রহ ও বাছাই",href:"https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN",icon:"🧠",status:"Private · sign-in required"},
+{id:"vault",en:"Private Vault",bn:"প্রাইভেট ভল্ট",desc:"Access-controlled storage",descBn:"অনুমতিনির্ভর নিরাপদ স্টোরেজ",href:null,icon:"🔐",status:"Protected · route not published"},
+{id:"video",en:"Video Studio",bn:"ভিডিও স্টুডিও",desc:"Video creation workspace",descBn:"ভিডিও তৈরির ওয়ার্কস্পেস",href:"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/tree/main/products/trtt-video-studio",icon:"🎬",status:"Workspace source"},
+{id:"news",en:"NEWS BLOG",bn:"নিউজ ব্লগ",desc:"Editorial and publishing workspace",descBn:"সংবাদ, লেখা ও প্রকাশনার ওয়ার্কস্পেস",href:"https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",icon:"📰",status:"Verified source repository"},
+{id:"shop",en:"DK SHOP",bn:"ডিকে শপ",desc:"Commerce workspace",descBn:"ই-কমার্স ও মার্কেটপ্লেস",href:null,icon:"🛍️",status:"Route pending verification"},
+{id:"voyage",en:"VOYAGE",bn:"ভয়েজ",desc:"Travel discovery and publishing",descBn:"ভ্রমণ আবিষ্কার ও প্রকাশনা",href:"https://trttvoyage.com",icon:"🌍",status:"Website"}
+];
+const labels={bn:{home:"হোম",blog:"ব্লগ",news:"সংবাদ",video:"ভিডিও",godown:"গোডাউন",vault:"ভল্ট",chat:"AI চ্যাট",search:"কি খুঁজতেছো?",hero:"একটি governed OS। নয়টি connected SaaS।",sub:"একবার সার্চ করো—ঠিক ওয়ার্কস্পেস খুঁজে নাও।",all:"সব ওয়ার্কস্পেস",open:"গন্তব্য খোলো",private:"সুরক্ষিত গন্তব্য",pending:"রুট যাচাই হয়নি",language:"English",login:"আইডেন্টিটি অ্যাক্সেস — পরিকল্পনায়",daily:"প্রতিদিনের এডিটোরিয়াল পাইপলাইন",chatHint:"বাংলা বা ইংরেজিতে প্রশ্ন করো…"},en:{home:"Home",blog:"Blog",news:"News",video:"Video",godown:"Godown",vault:"Vault",chat:"AI Chat",search:"What are you looking for?",hero:"One governed OS. Nine connected SaaS.",sub:"Search once. Find the right workspace without digging through menus.",all:"All workspaces",open:"Open destination",private:"Protected destination",pending:"Route not verified",language:"বাংলা",login:"Identity access — planned",daily:"Daily editorial pipeline",chatHint:"Ask in Bangla or English…"}};
+async function requestJson(path,options){const response=await fetch(API_BASE+path,options);const type=response.headers.get("content-type")||"";if(!type.toLowerCase().includes("application/json"))throw new Error("Gateway returned a web page instead of JSON. Configure the Python API host and DRDK_API_BASE.");let data;try{data=await response.json()}catch{throw new Error("Gateway returned invalid JSON.")}if(!response.ok)throw new Error(data.error||"Gateway request failed ("+response.status+").");return data}
+function App(){
+ const [products,setProducts]=useState(fallbackProducts);const [message,setMessage]=useState("");const [history,setHistory]=useState([{role:"assistant",text:"স্বাগতম। Local Ollama gateway চালু থাকলে Diamond Brain উত্তর দিতে পারবে।"}]);
+ const [status,setStatus]=useState(IS_GITHUB_PAGES?"Static interface · AI gateway not connected":"Checking gateway…");const [busy,setBusy]=useState(false);
+ const [query,setQuery]=useState("");const [lang,setLang]=useState("bn");const [menuOpen,setMenuOpen]=useState(false);const t=labels[lang];
+ const visible=useMemo(()=>products.filter(p=>(p.en+" "+p.bn+" "+p.desc+" "+(p.descBn||"")).toLowerCase().includes(query.trim().toLowerCase())),[query]);
+ useEffect(()=>{fetch("./platform/navigation/saas-workspaces.json").then(r=>{if(!r.ok)throw new Error("registry unavailable");return r.json()}).then(d=>{if(Array.isArray(d.workspaces)&&d.workspaces.length===9)setProducts(d.workspaces)}).catch(()=>{})},[]);
+ useEffect(()=>{if(IS_GITHUB_PAGES)return;requestJson("/api/health").then(d=>setStatus(d.readiness==="ready"?"AI ready · "+(d.model||"configured model"):"Gateway online · AI not ready")).catch(e=>setStatus("Gateway unavailable · "+e.message))},[]);
+ useEffect(()=>{const f=e=>{if(e.key==="Escape")setMenuOpen(false)};window.addEventListener("keydown",f);return()=>window.removeEventListener("keydown",f)},[]);
+ async function sendMessage(e){e.preventDefault();const text=message.trim();if(!text||busy)return;setMessage("");setHistory(a=>[...a,{role:"user",text}]);setBusy(true);try{if(IS_GITHUB_PAGES)throw new Error("GitHub Pages is static. Configure a Python gateway and Ollama for AI replies.");const d=await requestJson("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})});if(typeof d.answer!=="string"||!d.answer.trim())throw new Error("No answer field in gateway response.");setHistory(a=>[...a,{role:"assistant",text:d.answer}])}catch(e){setHistory(a=>[...a,{role:"assistant",text:"Diamond Brain unavailable. "+e.message}])}finally{setBusy(false)}}
+ return <main className="shell" id="home">
+ <nav className="dk-nav" aria-label="Primary navigation"><a className="brand" href="#home">💎 DR-DK</a>
+ <button className="nav-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-links" onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?"✕":"☰"}<span className="sr-only">Menu</span></button>
+ <div id="primary-links" className={"nav-links "+(menuOpen?"is-open":"")}><a href="#home">{t.home}</a><a href="#daily">{t.blog}</a><a href="#news">{t.news}</a><a href="#video">{t.video}</a><a href="#godown">{t.godown}</a><a href="#vault">{t.vault}</a><a href="#diamond-brain">{t.chat}</a></div>
+ <button className="language-toggle" type="button" onClick={()=>setLang(v=>v==="bn"?"en":"bn")}>{t.language}</button><span className="login-note">{t.login}</span></nav>
+ <header className="hero"><div className="eyebrow">🦅🔥 TRTT VOYAGE · DIAMOND KING 👑💎</div><h1>DR-DK SOVEREIGN AI OS</h1><p className="hero-title">{t.hero}</p><p>{t.sub}</p>
+ <div className="search-wrap"><span aria-hidden="true">⌕</span><input aria-label={t.search} value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search}/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Clear search">×</button>}</div>
+ <p className="roadmap-note">1,000-repository coordination is a roadmap target. Forking alone grants no cross-repository access.</p></header>
+ <section className="workspace-section"><div className="section-heading"><div><span className="eyebrow">DISCOVER</span><h2>{t.all}</h2></div><span className="result-count">{visible.length} / 9</span></div>
+ <div className="product-grid">{visible.map(p=><article className="product-card" id={p.id} key={p.id}><div className="card-art" aria-hidden="true"><span>{p.icon}</span><i></i></div><div className="card-copy"><h3>{lang==="bn"?p.bn:p.en}</h3><p>{lang==="bn"?(p.descBn||p.desc):p.desc}</p><small>{lang==="bn"?(p.statusBn||p.status):p.status}</small>{p.href?<a className="card-link" href={p.href} target="_blank" rel="noopener noreferrer">{t.open} ↗</a>:<span className="card-pending">{p.id==="vault"?t.private:t.pending}</span>}</div></article>)}</div>
+ {visible.length===0&&<p className="empty-state">No matching workspace. Try another search.</p>}</section>
+ <section className="panel daily-panel" id="daily"><span className="eyebrow">GITHUB-SOURCED · REVIEW BEFORE PUBLISH</span><h2>{t.daily}</h2><div className="daily-grid">{(lang==="bn"?["ভ্রমণ সংবাদ ড্রাফট","ফ্রি-টুল পেজ/আপডেট","পাবলিক প্রজেক্ট ডায়েরি","যাচাইকৃত GitHub/প্রজেক্ট সংবাদ","ডায়মন্ড কিং AI সহযোগীর সংবাদ","ব্যক্তিগত ডায়েরি — শুধু মালিক"]:["Travel news draft","Free-tool page/update","Public project diary","Verified GitHub/project news","Diamond King AI collaborator update","Private personal diary — owner-only"]).map((v,i)=><div className="daily-item" key={i}><b>{String(i+1).padStart(2,"0")}</b><span>{v}</span></div>)}</div><p className="notice">Draft pipeline target only. External publishing requires verified sources, editorial review and an authorized publishing connection.</p></section>
+ <section className="panel" id="diamond-brain"><h2>💎 Diamond Brain</h2><span className="status">{status}</span><div className="messages" aria-live="polite">{history.map((v,i)=><article key={i} className={"bubble "+v.role}><b>{v.role==="user"?"আপনি":"Diamond Brain"}</b><p>{v.text}</p></article>)}</div><form onSubmit={sendMessage}><textarea value={message} onChange={e=>setMessage(e.target.value)} placeholder={t.chatHint} rows="3" maxLength="8000"/><button disabled={busy||!message.trim()}>{busy?"ভাবছে…":"Send"}</button></form></section>
+ <footer>🦅🔥 TRTT VOYAGE · RISE FROM ASHES | Founder · DR-DK SOVEREIGN AI OS 👑💎<br/>Abu Taher — Owner & Publisher · Diamond King — AI Collaborator</footer></main>
 }
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);

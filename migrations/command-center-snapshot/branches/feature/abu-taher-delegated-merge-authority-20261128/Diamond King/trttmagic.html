@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11152D">
+<meta name="description" content="A free, private trip packing checklist by TRTT Voyage. Build, track and export your packing list in your browser.">
+<title>TRTT Voyage — Smart Trip Packing Planner</title>
+<style>
+:root{--pink:#E98BAF;--piyaji:#B77991;--gold:#D6A542;--midnight:#11152D;--white:#fff;--ink:#202238;--muted:#686b7d;--line:#eee5e9}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,var(--midnight),#292344);color:white;padding:30px 18px 26px;text-align:center;border-bottom:5px solid var(--gold)}
+.brand{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:5px 13px;color:var(--pink);font-size:.76rem;letter-spacing:.2em;font-weight:800}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.08;margin:16px auto 10px;max-width:760px}.sub{color:#f8eaf0;max-width:650px;margin:auto}
+main{max-width:980px;margin:24px auto;padding:0 14px}.panel{border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 8px 28px #11152d0b}
+h2{margin:0 0 12px;color:var(--midnight);font-size:1.2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label.field{display:block;font-size:.88rem;font-weight:700;color:var(--midnight)}input,select{width:100%;margin-top:5px;padding:11px;border:1px solid #d9d3dc;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:999px;padding:10px 16px;font-weight:750;cursor:pointer;background:var(--midnight);color:white}.btn.alt{background:var(--pink);color:var(--midnight)}.btn.gold{background:var(--gold);color:var(--midnight)}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.progress{height:10px;background:#f2eaf0;border-radius:20px;overflow:hidden;margin:8px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--piyaji),var(--gold));transition:width .2s}
+.item{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input{width:19px;height:19px;margin:3px 0 0;accent-color:var(--piyaji)}.item span{flex:1}.item small{display:block;color:var(--muted)}.category{margin-top:14px}.category h3{font-size:1rem;color:var(--piyaji);margin:0 0 5px}
+.muted{color:var(--muted);font-size:.9rem}.stat{font-weight:800;color:var(--midnight)}footer{text-align:center;padding:26px 15px;color:var(--muted);font-size:.86rem}
+@media(min-width:700px){main{padding:0 22px}.panel{padding:22px}}
+@media print{header{background:white;color:black;border:0}.brand,.actions,.setup{display:none!important}.panel{box-shadow:none;break-inside:avoid}body{font-size:12pt}}
+</style></head>
+<body>
+<header><span class="brand">TRTTVOYAGE</span><h1>Smart Trip Packing Planner</h1><p class="sub">Pack with clarity. Travel lighter. A free checklist that stays in your browser.</p></header>
+<main>
+<section class="panel setup"><h2>Your trip</h2><div class="grid">
+<label class="field">Destination<input id="destination" placeholder="e.g. Sardinia"></label>
+<label class="field">Trip length (days)<input id="days" type="number" min="1" max="365" value="5"></label>
+<label class="field">Trip type<select id="kind"><option value="general">General travel</option><option value="beach">Beach</option><option value="city">City break</option><option value="outdoor">Outdoor / hiking</option><option value="business">Business</option></select></label>
+<label class="field">Weather<select id="weather"><option value="mild">Mild / mixed</option><option value="hot">Hot</option><option value="cold">Cold</option><option value="wet">Rainy</option></select></label>
+</div><div class="actions"><button class="btn alt" id="build">Build my checklist</button><button class="btn" id="reset">Reset checks</button></div></section>
+<section class="panel"><h2 id="listTitle">Your packing list</h2><div class="stat" id="count">0 of 0 packed</div><div class="progress" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div><div id="list" aria-live="polite"></div>
+<div class="actions"><button class="btn gold" id="export">Export list (.txt)</button><button class="btn" id="print">Print checklist</button></div>
+<p class="muted">Tip: Review weather, airline baggage rules, medication requirements and destination entry rules before departure.</p></section>
+<section class="panel"><h2>Privacy note</h2><p class="muted">This tool works locally in your browser. Your trip details and checklist are not sent to TRTT Voyage or a server. Exported files are created only when you press Export.</p></section>
+<section class="panel" id="diamond-agent-command-center" aria-labelledby="agent-title">
+<h2 id="agent-title">TRTT AI Agent — GitOps Command Center</h2>
+<p><strong>DR-TRTT-OPS-001</strong> · Automated GitOps &amp; AI-Driven Blogging Workflow</p>
+<p class="muted">Target architecture: ChatGPT-assisted planning and build → GitHub feature branch and PR → verified GitLab mirror → Blogger DRAFT → owner live approval → verified Telegram distribution.</p>
+<p class="muted"><strong>Verified milestone:</strong> Central Hub PR #132 merged on 2026-11-26. Merge commit: <code>1e37be234efe7199a307b67a5efd1660a4ec1422</code>.</p>
+<p class="muted"><strong>Current gate:</strong> Blogger DRAFT creation, OAuth access, and post ID remain NOT VERIFIED until an actual scheduled workflow run is inspected. No live publication or Telegram send is authorized by this status panel.</p>
+<p><a href="../docs/AI-AGENT-GITOPS-ARCHITECTURE-001.md">Read the AI Agent GitOps architecture</a></p>
+<p class="muted">Memory trace: <code>Diamond King/memory/trtt_memory_log.md</code> · TRTT MAGIC · 787950</p>\n<p><a href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/11">Review AI Agent GitOps PR #11</a></p>
+</section>
+
+<section id="global-travel-discovery" style="margin:24px 0;padding:20px;border:1px solid #E98BAF;border-radius:16px;background:#fff;color:#11152D">
+<h2>TRTT Voyage — Global Travel Discovery Explorer</h2>
+<p>Explore a curated set of destinations across five world regions, filter by travel style, and export a private shortlist. This is an inspiration tool, not live travel, visa, safety, price, or availability advice.</p>
+<p><a href="../tools/trtt-global-travel-discovery.html">Open the Global Travel Discovery Explorer</a></p>
+<p style="font-size:.85rem;color:#686b7d">Free, browser-only tool · No account, analytics, external API, or server storage · Source links lead to official tourism portals.</p>
+</section>
+
+
+<section id="global-travel-discovery-release" style="margin:24px 0;padding:18px;border:1px solid #D6A542;border-radius:14px;background:#fff;color:#11152D">
+<h2>Global Travel Discovery Explorer — Release Record</h2>
+<p>GitHub PR #13 was merged into <code>main</code> on 2026-11-26. The tool and its command-center link are present on the merged branch.</p>
+<p><a href="../tools/trtt-global-travel-discovery.html">Open Global Travel Discovery Explorer</a> · <a href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/13">View merged PR #13</a></p>
+<p style="font-size:.85rem;color:#686b7d">Browser runtime testing and production deployment remain unverified/not performed.</p>
+</section>
+
+
+<section id="global-travel-discovery-backup-verification" style="margin:24px 0;padding:18px;border:1px solid #67E8F9;border-radius:14px;background:#fff;color:#11152D">
+<h2>Global Travel Discovery — Backup Verification</h2>
+<p>GitHub PR #13 is merged. The four release artifacts are mirrored to the private GitLab backup branch <code>backup/github-pr-13-global-travel-discovery-20261126</code>.</p>
+<p><a href="https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/tree/backup/github-pr-13-global-travel-discovery-20261126">Open GitLab backup branch</a> · <a href="https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/commit/eb38da30d796ed082a36e12fcf7f95a49507d031">View mirror commit</a></p>
+<p style="font-size:.85rem;color:#686b7d">Four files read back; GitLab blob IDs match GitHub source blob SHAs. GitLab main unchanged.</p>
+</section>
+
+</main><footer>Designed with ♥ by TRTT Voyage · Explore Beyond. Discover Everything.</footer>
+<script>
+const base={
+"Essentials":[["Passport / ID","Check validity and entry requirements"],["Tickets and booking details","Keep accessible offline"],["Wallet and payment cards","Carry a backup payment method"],["Travel insurance details","Know emergency contact information"],["Phone and charger","Add destination plug adapter if needed"],["Prescription medicines","Keep in original packaging where practical"],["Glasses / contact lenses","Include supplies"]],
+"Clothing":[["Tops", "Plan roughly one per day, then adjust"],["Bottoms","Choose versatile combinations"],["Underwear and socks","Pack a spare set"],["Sleepwear",""],["Comfortable walking shoes",""],["Light extra layer",""],["Swimwear",""],["Formal / work outfit",""]],
+"Toiletries":[["Toothbrush and toothpaste",""],["Deodorant",""],["Skincare and sunscreen",""],["Hairbrush / grooming items",""],["Hand sanitiser and tissues",""],["Personal hygiene items",""]],
+"Useful extras":[["Reusable water bottle",""],["Day bag",""],["Sunglasses",""],["Reusable shopping bag",""],["Snacks",""],["Book / entertainment",""],["Laundry bag",""],["Small first-aid kit",""]]
+};
+const extras={beach:[["Beach towel",""],["Beach bag",""],["Waterproof phone pouch",""]],city:[["Transit / city pass","Check whether advance booking helps"],["Compact umbrella",""]],outdoor:[["Hiking shoes",""],["Rain shell",""],["Navigation / offline map",""],["Headlamp",""]],business:[["Laptop and charger",""],["Work documents",""],["Business cards",""]]};
+let entries=[];
+const $=id=>document.getElementById(id);
+function makeList(){const type=$("kind").value,weather=$("weather").value,days=Math.max(1,Math.min(365,Number($("days").value)||1));let groups=JSON.parse(JSON.stringify(base));groups["Clothing"][0][1]="Suggested starting point: "+Math.min(days,7)+" tops; adjust for laundry and climate.";
+if(type==="beach"||type==="general")groups["Clothing"].splice(6,0,["Swimwear",""]);if(type==="business")groups["Clothing"].push(extras.business[0]);
+if(weather==="cold")groups["Clothing"].push(["Warm coat",""],["Warm layers",""],["Hat and gloves",""]);if(weather==="wet")groups["Clothing"].push(["Waterproof jacket",""],["Water-resistant shoes",""]);if(weather==="hot")groups["Clothing"].push(["Breathable light clothing",""],["Sun hat",""]);
+if(extras[type])groups["Useful extras"].push(...extras[type]);
+entries=[];Object.entries(groups).forEach(([category,items])=>items.forEach(([name,note])=>entries.push({category,name,note,checked:false})));
+render();$("listTitle").textContent="Packing for "+($("destination").value.trim()||"your trip");
+}
+function render(){const root=$("list");root.innerHTML="";const categories=[...new Set(entries.map(x=>x.category))];categories.forEach(cat=>{const section=document.createElement("section");section.className="category";const h=document.createElement("h3");h.textContent=cat;section.append(h);entries.forEach((entry,i)=>{if(entry.category!==cat)return;const row=document.createElement("label");row.className="item";const cb=document.createElement("input");cb.type="checkbox";cb.checked=entry.checked;cb.addEventListener("change",()=>{entry.checked=cb.checked;update()});const text=document.createElement("span");text.textContent=entry.name;if(entry.note){const small=document.createElement("small");small.textContent=entry.note;text.append(small)}row.append(cb,text);section.append(row)});root.append(section)});update()}
+function update(){const done=entries.filter(x=>x.checked).length,total=entries.length,pct=total?Math.round(done/total*100):0;$("count").textContent=done+" of "+total+" packed ("+pct+"%)";$("bar").style.width=pct+"%";$("progress").setAttribute("aria-valuenow",pct)}
+function exportList(){const title="TRTT Voyage Packing List — "+($("destination").value.trim()||"Trip");const text=[title,"Trip length: "+$("days").value+" days","",...entries.map(x=>(x.checked?"[x] ":"[ ] ")+x.category+" — "+x.name+(x.note?" ("+x.note+")":"")),"","Review official travel, health and airline guidance before departure."].join("\n");const blob=new Blob([text],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="trtt-packing-list.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("build").addEventListener("click",makeList);$("reset").addEventListener("click",()=>{entries.forEach(x=>x.checked=false);render()});$("export").addEventListener("click",exportList);$("print").addEventListener("click",()=>window.print());makeList();
+</script>
+<section id="trigger-3-blog-draft-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+  <p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · TRIGGER 3</p>
+  <h2 style="color:#fff">Blogger Draft Prepared — 2026-11-26</h2>
+  <p>English Blogger-ready HTML draft: <code>blogger-drafts/2026-11-26-trtt-global-travel-discovery-shortlist.html</code></p>
+  <p>GitHub branch: <code>feature/trtt-global-travel-discovery-blog-draft-v1</code>. Actual Blogger draft Post ID: NOT TESTED (no Blogger integration available in this session). Live publishing: NOT PERFORMED.</p>
+  <p>Pre-publication TODO: attach a verified, permitted hero image; then create and verify the Blogger draft after the owner-approved GitHub merge.</p>
+  <p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6">GitHub project repository</a></p>
+</section>
+
+<section id="trigger-3-gitlab-mirror-verification" style="margin:24px auto;max-width:1080px;padding:18px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<h2 style="color:#fff">Trigger 3 — GitLab Backup Verification</h2>
+<p>GitLab project <code>trttnews24bd-group/Cocvghuj-trtt-news-bot</code>, backup branch <code>backup/github-pr-15-global-travel-blog-draft-20261126</code>.</p>
+<p>Mirror commit: <code>a53ac7f605f145656e619d468295ab7051384012</code>. Three files were read back and their blob IDs matched GitHub exactly. GitLab <code>main</code> was not modified.</p>
+<p>Blogger Post ID: NOT TESTED. No Blogger draft creation or live publishing was performed.</p>
+</section>
+
+<section id="trigger-3-gitlab-final-readback" style="margin:24px auto;max-width:1080px;padding:18px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<h2 style="color:#fff">Trigger 3 — Final GitLab Read-back</h2>
+<p>Final mirror commit: <code>b54f7c50dd05c4ff91e0bb7da4faa5fc070d7369</code>.</p>
+<p>Final blob match: Blogger draft <code>839fbb6543f0e3e8ccbfb7b73c5a8f4fa8120ce3</code>; memory <code>74919e1ea4a4a87094841d153be1e89cc800f24b</code>; command center <code>190e4e8c9b835f006a03a4ef084c4f8aba4622d7</code>. GitLab main unchanged.</p>
+</section>
+
+<section id="trigger-4-telegram-live-gate-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · TRIGGER 4</p>
+<h2 style="color:#fff">Telegram Distribution — Awaiting Live Approval</h2>
+<p>GitHub PR #15 merged: <code>2a3140f9206a559a78bcd6aff918634ee278da8c</code>.</p>
+<p>Telegram status: BLOCKED / NOT TESTED. No explicit Owner <code>LIVE DONE</code> confirmation or confirmed live Blogger URL was supplied. No Telegram message sent.</p>
+<p>Prerequisite: Owner publishes the approved Blogger post and supplies the confirmed live URL plus explicit <code>LIVE DONE</code> instruction.</p>
+</section>
+
+<section id="ai-agent-capability-clarification-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · PROJECT INTERACTION</p>
+<h2 style="color:#fff">AI Agent Capability Clarification — 2026-11-26</h2>
+<p>Owner asked whether Diamond King is a genuine AI agent. Response: GPT-6 can perform bounded agentic work through available tools and permissions; it is not unrestricted and must not claim unverified account actions.</p>
+<p>Protected actions remain gated: GitHub merge, Blogger live publish, production deployment, and DNS/security changes require Owner approval. Blogger/Telegram execution is claimed only after confirmation.</p>
+<p>Memory trace: append-only entry recorded for this interaction. Verification: repository and current main files inspected; feature-branch commit/PR to follow. GitLab mirror, Blogger and Telegram actions: NOT TESTED for this clarification.</p>
+</section>
+
+<section id="owner-feedback-blogger-triggers-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · OWNER FEEDBACK</p>
+<h2 style="color:#fff">Blogger Execution &amp; Repeated Trigger Feedback — 2026-11-26</h2>
+<p>Decision: distinguish GitHub repository access from Blogger account/API access. Never call repository HTML a Blogger draft. Reuse known project context, inspect available tools/files before asking, avoid repeated trigger requests for safe authorized work, and ask only one question for a genuine unresolved blocker.</p>
+<p>Verification: GitHub main files and open PRs inspected; feature branch created. Blogger draft creation, GitLab mirror and Telegram delivery: NOT TESTED.</p>
+</section>
+
+<section id="diamond-horizon-refresh-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · DIAMOND HORIZON</p>
+<h2 style="color:#fff">TRTT Voyage Visual Refresh — PR #135</h2>
+<p>Prepared on feature branch <code>feature/trtt-diamond-horizon-blog-refresh-20261126</code> in the Blogger source repository. The consolidated change refreshes the VoyageHub and Blogger CSS palette, updates the homepage hero identity, preserves all existing menu destinations, and adds an implementation record.</p>
+<p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/Cocvghuj-trtt-news-bot/pull/135">Review consolidated GitHub PR #135</a></p>
+<p>GitLab backup branch <code>backup/github-pr-135-diamond-horizon-20261126</code>; five files read back with exact content match. No merge, deployment, Blogger publishing, Theme XML edit, or Layout gadget change performed. Full npm tests, browser/device rendering and live Blogger verification remain NOT TESTED.</p>
+</section>
+
+
+<section id="owner-merge-mobile-blogger-audit-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · OWNER CONFIRMATION</p>
+<h2 style="color:#fff">PR #135 / Memory PR #21 — Consolidated Blogger &amp; Mobile Audit</h2>
+<p>Owner reports both PRs merged and requests one consolidated follow-through while recovering. GitHub main homepage content was read back and its blob matches the Diamond Horizon feature branch. Main Blogger menu configuration retains ten existing destinations.</p>
+<p>Memory PR #21 merge is not yet independently verified because its expected appended entry is not visible in the current main memory log readback. Blogger Theme XML/Layout gadget, Blogger account-side live styling, production deployment, and real mobile-device rendering are not claimed as completed.</p>
+<p>Policy: preserve existing posts/pages/links; no live publish, production deploy, DNS/security change, or Telegram distribution without the required evidence and approval. Avoid repeated phone checks.</p>
+</section>
+
+
+<section id="consolidated-follow-through-verification-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · VERIFIED FOLLOW-THROUGH</p>
+<h2 style="color:#fff">Diamond Horizon — Deployment &amp; Mobile Repair PR #136</h2>
+<p>PR #135 and Memory PR #21 merge state verified from GitHub main. Vercel production deployment for the PR #135 commit failed with invalid_function_runtime caused by the obsolete @vercel/python runtime string.</p>
+<p>GitHub PR #136 is open and contains responsive CSS hardening plus the Vercel config correction. Static JSON/CSS/layout checks passed; actual mobile browser rendering and live Blogger appearance remain NOT TESTED. No Vercel preview exists for PR #136 yet.</p>
+<p>GitLab backup branch <code>backup/github-pr-136-diamond-horizon-mobile-20261126</code>, commit <code>89054defe22e78bda87051132c89c538afe1af7c</code>; all four changed files read back with exact content match.</p>
+<p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/Cocvghuj-trtt-news-bot/pull/136">Review mobile and Vercel repair PR #136</a> · <a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/22">Review append-only memory PR #22</a></p>
+</section>
+
+
+<section id="preview-ready-production-stale-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · VERCEL PREVIEW VERIFIED</p>
+<h2 style="color:#fff">PR #136 Preview Build — READY</h2>
+<p>Preview deployment <code>dpl_76QgZpFTz8u8jwuGn7mDzq8nwHXH</code> reached READY from PR #136 commit <code>46beff954d87d93cab7de7a4266a5c26a9972029</code>. Homepage, hub CSS, and Blogger CSS returned HTTP 200; approved palette and responsive breakpoints were present.</p>
+<p>Production alias still serves the older palette because the PR #135 production deployment failed with <code>invalid_function_runtime</code>. Blogger live styling is not yet verified; a Blogger Layout HTML/JavaScript gadget is required and account access is unavailable here. Physical-device/mobile viewport screenshots were not run.</p>
+<p><a style="color:#67E8F9" href="https://cocvghuj-trtt-news-ik8ghzruo-trtt6.vercel.app/">Open PR #136 preview</a> · <a style="color:#67E8F9" href="https://github.com/Cocvghuj/Cocvghuj-trtt-news-bot/pull/136">GitHub PR #136</a></p>
+</section>
+
+
+<section id="blogger-live-asset-audit-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · BLOGGER LIVE AUDIT</p>
+<h2 style="color:#fff">Production READY — Gadget Asset Mismatch Found</h2>
+<p>PR #136 and Memory PR #22 are merged. Vercel production deployment <code>dpl_BktA1Nqb84Kyzj1xVND3ntmrz9AF</code> is READY at main commit <code>a66e2005d5af4575b9d22e6eb75bc28ce49578d8</code>.</p>
+<p>The production <code>trtt-theme.css</code> asset returns HTTP 200 and includes the Diamond Horizon mobile rules. However, the documented <code>trtt-blog-menu.js</code> endpoint returns 404. The public Blogger homepage is reachable and has an existing 8-link menu plus theme bridge markers, but its public HTML does not expose the documented CSS/JS gadget references. Exact Layout gadget contents remain NOT VERIFIED.</p>
+<p>No Blogger page, gadget, Theme XML, post, setting, DNS or account data was changed. News remains draft-only and requires source verification before any draft is accepted for review or publication. No phone action is requested from the owner.</p>
+<p><a style="color:#67E8F9" href="https://www.trttvoyage.com/">Open live TRTT Voyage</a> · <a style="color:#67E8F9" href="https://github.com/Cocvghuj/Cocvghuj-trtt-news-bot/pull/136">Merged mobile/Vercel repair PR #136</a></p>
+</section>
+
+
+
+<section id="owner-interaction-preference-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · OWNER WORKFLOW PREFERENCE</p>
+<h2 style="color:#fff">Low-Interaction Execution — Active Chat Sessions</h2>
+<p>Owner requests that the agent carry out safe project work directly after each trigger and minimize repeated phone checks, manual copy/paste, and unnecessary questions. The agent must be transparent that it cannot run or send messages in the background between conversations.</p>
+<p>Approval gates remain unchanged: no PR merge, Blogger live publish, Telegram delivery, production deployment, DNS/security/account change without the required explicit Owner approval. Evidence and honest PASS / FAIL / NOT TESTED / NOT VERIFIED statuses remain mandatory.</p>
+<p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/23">Previously merged memory PR #23</a></p>
+</section>
+
+
+
+<section id="owner-interaction-mirror-verification-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · MEMORY MIRROR VERIFIED</p>
+<h2>Owner Interaction Preference — PR #24</h2>
+<p>GitHub feature branch <code>feature/owner-interaction-memory-20261126</code> contains the append-only owner preference, matching command-center trace, and reusable Diamond Trigger update. PR #24 is OPEN / NOT MERGED.</p>
+<p>GitLab backup branch <code>backup/github-memory-pr24-owner-interaction-20261126</code> is verified at commit <code>d611d120194107e12fa850357b2ff49f214c5a40</code>. All three files were read back and exact content matched GitHub.</p>
+<p>GitHub main and GitLab main unchanged. Blogger and Telegram: NOT TESTED. No live publish, delivery, production, DNS, security, or account change performed.</p>
+<p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/24">Review memory PR #24</a> · <a style="color:#67E8F9" href="https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/tree/backup/github-memory-pr24-owner-interaction-20261126">Open GitLab backup</a></p>
+</section>
+
+
+
+<section id="next-trigger-post-merge-verification-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · NEXT OWNER TRIGGER</p>
+<h2>Post-Merge Production Verification — PR #137</h2>
+<p>PR #137 has been confirmed merged. The recommended next stage is a read-only check of the resulting production deployment and Blogger asset integration. No deployment or live Blogger changes are authorized by this audit.</p>
+<p><code>👑💎 TRIGGER: POST-MERGE PRODUCTION VERIFICATION — PR #137. Check the production deployment, verify trtt-blog-menu.js, blog-control.json, trtt-theme.css and the live Blogger page; report exact HTTP/build evidence and blockers. Read-only only: no deployment, Blogger edits, publishing, Telegram, DNS or security changes.</code></p>
+<p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/Cocvghuj-trtt-news-bot/pull/137">Merged PR #137 evidence</a></p>
+</section>
+
+
+
+<section id="owner-pr-review-checklist-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · AUTONOMOUS CYCLE</p>
+<h2 style="color:#fff">Owner PR Review Checklist — Built</h2>
+<p>Selected the highest-priority command-center improvement: a reusable, phone-friendly checklist to help the Owner review GitHub PR scope, changed files, privacy, verification evidence and approval gates before merging.</p>
+<p>Added <code>templates/OWNER-PR-REVIEW-CHECKLIST.md</code> and the Blogger-ready draft <code>blogger-drafts/2026-11-26-evidence-first-pr-review-checklist.html</code>. The draft is stored in GitHub only; no Blogger upload or live publication occurred.</p>
+<p>Branch: <code>feature/owner-pr-review-checklist-20261126</code>. GitHub PR #29 is OPEN / NOT MERGED. GitLab mirror and final remote read-back remain separate verification steps.</p>
+<p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/29">Review PR #29</a> · <a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/blob/feature/owner-pr-review-checklist-20261126/templates/OWNER-PR-REVIEW-CHECKLIST.md">Open Owner PR checklist</a> · <a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/blob/feature/owner-pr-review-checklist-20261126/blogger-drafts/2026-11-26-evidence-first-pr-review-checklist.html">Open Blogger HTML draft</a></p>
+<p>Owner approval remains required for PR merge and any Blogger upload/live publication. Telegram and production actions were not performed.</p>
+</section>
+
+
+
+<section id="owner-pr-review-checklist-verification-2026-11-26" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · VERIFICATION ADDENDUM</p>
+<h2>Owner PR Review Checklist — Read-back Complete</h2>
+<p>GitHub remote read-back and static checks passed for all four changed files. GitHub compare reports 4 commits ahead of main, 0 behind, 4 changed files, 159 additions and 0 deletions.</p>
+<p>GitLab backup branch <code>backup/github-pr29-owner-pr-review-checklist-20261126</code> is at commit <code>4609d81050dca72d951efd85de4d5c5be5fe3858</code>; all four mirrored files were read back successfully. Full Git history parity was not tested.</p>
+<p>GitHub PR #29 remains OPEN / NOT MERGED; connector currently reports <code>mergeable=false</code>, so Owner should inspect its current GitHub status before deciding. Blogger HTML remains a repository draft only; Blogger upload/Post ID and live publication are NOT VERIFIED.</p>
+<p><a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/29">Review PR #29</a> · <a style="color:#67E8F9" href="https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/tree/backup/github-pr29-owner-pr-review-checklist-20261126">Open GitLab backup</a></p>
+</section>
+
+<section id="final-night-handoff-20261127" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · OWNER MORNING HANDOFF</p>
+<h2 style="color:#fff">Clean Operating Guide — Morning Review</h2>
+<p>Root <code>AGENTS.md</code> has been prepared on a fresh feature branch based on the current inspected <code>main</code>. The earlier PR #28 remains open and unchanged; its branch is 3 commits ahead and 2 behind main. This is divergence evidence, not proof of a specific conflict.</p>
+<p>New review PR: <a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/31">PR #31 — Clean mainline-based operating guide</a>. Review and merge only one copy. If #31 is merged, close superseded PR #28 manually. No merge, Blogger publish, deployment, Telegram send, DNS/security or account change was performed.</p>
+<p>Memory trace: <code>Diamond King/memory/trtt_memory_log.md</code> · TRTT MAGIC — 787950.</p>
+</section>
+<section id="memory-2026-11-27-trtt-voyage-repo-identity-refresh"><h2>2026-11-27 — TRTT Voyage repository identity refresh</h2><p><strong>Project:</strong> DR-TRTT-OPS-001. Owner requested English-language TRTT Voyage branding across personal repositories, READMEs, About/Contact/Disclaimer pages, public links, Blogger theme, website, tools, Vercel and Cloudflare.</p><p><strong>GitHub inventory:</strong> 49 personal repositories returned; 8 public owner-maintained repositories and 40 public third-party forks were identified, with private repositories excluded from public documentation. Seven Trttvoyage organization repositories were found.</p><p><strong>Files and PRs:</strong> Main TRTT app documentation/pages refreshed on PR #140; command center PR #33; MUSE gift PR #3; MUSE diary PR #1; writing studio PR #3; TRTT MAGIC PR #1; legacy fix README PR #1. All are OPEN / NOT MERGED. The legacy source folder path remains only for compatibility; visible pages now say TRTT Voyage. FlightScoutPro is kept separate.</p><p><strong>Vercel:</strong> Main app latest deployment READY but project live flag false; MUSE gift and diary projects have SSO protection enabled for non-custom domains; trttvoyage.com was not found in the connected Vercel team.</p><p><strong>Verification:</strong> Seven owner-maintained READMEs and fifteen main-repository files read back. English, TRTT brand, owner identity, and disclaimer checks passed; private email/phone patterns and old Blogger URL were absent from TRTT pages. All seven PRs rechecked mergeable=true.</p><p><strong>Not verified:</strong> Live URL resolution, Blogger custom-domain state, SSO public access, GitHub About metadata, Cloudflare settings, full fork audit, complete test/build suite, live Blogger updates or theme installation.</p><p><strong>Safety:</strong> No PR merge, Blogger live publish, Telegram send, production deployment, DNS/security change, or secret operation performed.</p></section>
+<section id="memory-2026-11-27-trtt-voyage-diamond-horizon-theme"><h2>2026-11-27 — TRTT Voyage Diamond Horizon Blogger theme candidate</h2><p>Added a separate TRTT-Voyage-Generation-2-ULTIMATE.xml candidate, a Python XML/safety validator, review documentation, and a PR workflow step. The candidate uses the approved palette, hero text, six menu items, footer policy links, and keeps Blog1 share buttons disabled. The existing live theme remains untouched.</p><p>PR #141 is OPEN / mergeable=true / not merged. GitHub Actions XML validation, TRTT tests, and production build checks all PASS.</p><p>Blogger preview/import, live links, custom-domain routing, and public access to the Vercel Tools route remain NOT TESTED. No Blogger install, production deploy, DNS/security change, or secret operation performed.</p></section>
+<section id="memory-2026-11-27-trtt-voyage-live-link-audit"><h2>2026-11-27 — TRTT Voyage live link and Blogger audit</h2><p>Verified trttvoyage.com resolves to www.trttvoyage.com and serves the live Blogger site. GitHub profile/organization, WhatsApp, Telegram, Facebook, CodePen, Buy Me a Coffee, and Vercel /super-app links all returned content. WhatsApp title remains “This Moment”; Telegram username retains legacy trttnews24bd; Buy Me a Coffee description is Italian. Suggested English copy is in the social-channel rebrand guide; no account changes were made.</p><p>About, Privacy, Disclaimer live pages still contain old TRTT News 24 BD copy; Contact route returns 404. New English source pages are in PR #140. Theme PR #141 uses verified category routes, hides personal Diary/My dairy cards and legacy PageList/Profile widgets, and has XML validator, tests, and build PASS.</p><p>Cloudflare connector/account unavailable; DNS and security remain NOT TESTED. No live Blogger update/theme install, social change, deployment, DNS/security change, Telegram send, or secret operation.</p></section>
+
+<section id="amazon-affiliate-links-2026-11-27" data-project="DR-TRTT-OPS-001"><h2>TRTT Voyage — New Amazon Affiliate Links (27 November 2026)</h2><p>Owner-supplied links, recorded without changing prior records. Product titles are supplied labels; destination and affiliate attribution are not independently verified.</p><ul><li><strong>Unknown books</strong> — <a href="https://amzn.to/4f0psll" rel="sponsored nofollow noopener">View on Amazon</a> <code>https://amzn.to/4f0psll</code></li><li><strong>Hot Wheels Sprint Circuit</strong> — <a href="https://amzn.to/3XPGTiC" rel="sponsored nofollow noopener">View on Amazon</a> <code>https://amzn.to/3XPGTiC</code></li><li><strong>Jellycat Bagel Gift</strong> — <a href="https://amzn.to/4AOBrei" rel="sponsored nofollow noopener">View on Amazon</a> <code>https://amzn.to/4AOBrei</code></li><li><strong>Christmas Puzzle 100 Pieces</strong> — <a href="https://amzn.to/48LAF5K" rel="sponsored nofollow noopener">View on Amazon</a> <code>https://amzn.to/48LAF5K</code></li><li><strong>Exploding Kittens Drawing Game</strong> — <a href="https://amzn.to/4tmjVeR" rel="sponsored nofollow noopener">View on Amazon</a> <code>https://amzn.to/4tmjVeR</code></li><li><strong>Customers are the Answer to Everything</strong> — <a href="https://amzn.to/4j6yfVj" rel="sponsored nofollow noopener">View on Amazon</a> <code>https://amzn.to/4j6yfVj</code></li></ul><p>Verification: link format recorded; redirect destination, marketplace, tracking tag, stock and commission status NOT VERIFIED.</p></section>
+
+<section id="chrome-only-no-app-cost-2026-11-27"><h2>Chrome Browser Only / No App Cost — 2026-11-27</h2><p>Owner requested GitHub review through Chrome and explicitly said not to put or deploy this work in the TRTT app because available funds are exhausted. Decision: Chrome/GitHub web review only; no app feature work, deployment, paid service, or trial.</p><p><a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> is OPEN and Ready for review (draft=false), but GitHub reports mergeable=false. Comparing main with feature/blogger-amazon-six-item-menu-20261127: diverged, 12 commits ahead and 1 behind; merge base 1cd01fea3ff889982862c821c1d9ac37e1ab8e8c; current main SHA 94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9. Exact file conflict remains NOT VERIFIED. Two Netlify deploy-preview statuses SUCCESS; runtime tests NOT TESTED. No app files changed, no merge, no deployment, no Blogger publish, no Telegram send. Chrome opening on Owner device NOT VERIFIED.</p></section>
+
+<section id="travelpayouts-first-amazon-second-original-saas-sequence-20261127"><h2>2026-11-27 — SaaS build order clarified</h2><p>Owner's requested sequence: (1) Travelpayouts-only first, built for TRTT's own workflow without cloning Travelpayouts' native dashboard, links, campaigns or reports; (2) Amazon as a separate module; (3) then the original TRTT-owned SaaS platform. Build one phase at a time. No app repository changes, new repository, PR, deployment, Blogger publication or Telegram delivery in this turn. Product sequence captured; implementation/build/runtime NOT TESTED. Project: DR-TRTT-OPS-001.</p></section>
+
+<section id="github-topics-owner-question-20261127"><h2>2026-11-27 — GitHub Topics request</h2><p>Owner asked whether DIAMOND KING can add Topics to the new TRTT Voyage Affiliate Compass repository. Proposed topics: trtt-voyage, affiliate-marketing, travel-tech, travelpayouts-integration, saas, analytics. Repository creation remains Owner's next step. Available GitHub connector actions were inspected; no repository-topics update action is exposed in this session, so no settings were changed. Topics application NOT TESTED. Project DR-TRTT-OPS-001.</p></section>
+</body></html>
+
+<section id="pr-mergeability-triage-20261127" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #D6A542;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif">
+<p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · AUTONOMOUS CYCLE</p>
+<h2 style="color:#FFD700">GitHub PR Mergeability Triage Guide — 2026-11-27</h2>
+<p>GitHub audit confirmed PR #29 MERGED and its review checklist is available on main. PR #28 remains OPEN / NOT MERGED with <code>mergeable=false</code>; that value alone does not establish a specific conflict cause. Root <code>AGENTS.md</code> remains on the unmerged PR branch, not main.</p>
+<p>Selected one improvement: add <code>templates/PR-MERGEABILITY-TRIAGE.md</code> and the English Blogger-ready article <code>blogger-drafts/2026-11-27-github-pr-mergeability-guide.html</code>. The guide separates conflicts, failing checks, review requirements, policy blockers and unknown mergeability; it forbids automatic force-push or bypasses.</p>
+<p>Feature branch: <code>feature/pr-mergeability-triage-20261127</code>. GitHub PR and GitLab mirror verification are pending at this trace stage. Blogger account upload/Post ID: NOT VERIFIED. No merge, live publication, Telegram, production, DNS or security action performed.</p>
+</section>
+
+
+<section id="pr30-final-verification-20261127" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif"><p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · FINAL VERIFICATION</p><h2>PR #30 — GitHub PASS / GitLab Mirror PASS</h2><p>GitHub PR #30: <a style="color:#67E8F9" href="https://github.com/Cocvghuj/trttvoyage-diamond-king-chatgpt-6/pull/30">OPEN / NOT MERGED</a>. Feature branch <code>feature/pr-mergeability-triage-20261127</code>.</p><p>GitLab backup: <a style="color:#67E8F9" href="https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/tree/backup/github-pr30-pr-mergeability-triage-20261127">backup/github-pr30-pr-mergeability-triage-20261127</a>. Full snapshot resync commit <code>1f2af07bf4a137b5e56903747463b9513d9272be</code>; final exact-content read-back PASS for all four changed files. Full repository history parity NOT TESTED.</p><p>Blogger HTML is repository-only; Blogger Post ID/DRAFT status NOT VERIFIED. No live publish, Telegram, production, DNS or security change.</p></section>
+
+<section id="memory-gemini-prompt-review-2026-11-27"><h2>Gemini Prompt Review — 2026-11-27</h2><p><strong>Project:</strong> DR-TRTT-OPS-001</p><ul><li><strong>Blogger HTML/CSS:</strong> KEEP as a task-specific design brief, subordinate to the existing TRTT Diamond Horizon theme specification.</li><li><strong>SaaS / “Smoke in the Valley” launch post:</strong> HOLD as a content concept until the personal and business facts are supplied or verified; no invented autobiography.</li><li><strong>SEO / Answer Engine rules:</strong> KEEP as revised editorial guidance for useful structure, answer-first sections, FAQs and appropriate structured data. No promise of Google rankings or AI answer inclusion.</li></ul><p><strong>Verification:</strong> Existing feature branch and target files were read before append. This trace is additive; no merge, Blogger publishing, GitLab mirror, production change or Telegram send.</p></section>
+<section id="memory-launch-post-review-2026-11-27"><h2>Gemini Launch Post Review — 2026-11-27</h2><p><strong>Decision:</strong> HOLD as a draft concept, not approved public copy.</p><ul><li>Reframe “stopped posting news” as expanding TRTT Voyage into practical tools and transparent build logs, preserving the current News, Travel, AI and Tools scope.</li><li>Verify or qualify “zero-cost”, “no API bills”, “20-hour sessions” and “98% autonomous”; do not present unsupported metrics or guarantees.</li><li>Describe Diamond King accurately as an AI assistant, not a human partner or an agent with unsupported autonomy.</li><li>Use personal “building for my family” detail only if the Owner wants it public.</li></ul><p><strong>Next:</strong> Await Owner confirmation before producing final English launch copy. No Blogger draft or publication performed.</p><p><strong>Verification:</strong> Existing branch and files were read before append; read-back verification follows. No merge, mirror, deployment or Telegram action.</p></section>
+<section id="memory-gemini-design-vision-review-2026-11-27"><h2>Gemini Design Vision Review — 2026-11-27</h2><p><strong>Decision:</strong> KEEP as a design/product-positioning brief with safeguards.</p><ul><li>Preserve News, Travel, AI and Tools; add SaaS/build logs without announcing News closure unless Owner changes strategy.</li><li>Use answer-first, question-led, fast, mobile-first layouts; no Google ranking/indexing guarantees.</li><li>Only show real, verified GitHub status, versions, commits and repository links. Never fake PASSING or ZERO-COST badges.</li><li>Terminal commands shown as examples must be labelled illustrative unless actually executed.</li><li>Qualify free-tier claims; verify the 20-hour personal claim before publication.</li><li>John Wick/Tesla are high-level metaphors only; no copied protected assets or implied endorsement.</li></ul><p><strong>Recommended positioning:</strong> TRTT Voyage is expanding from news and travel coverage into practical tools, SaaS experiments and transparent engineering logs, using a GitHub-first workflow and Termux-assisted development.</p><p><strong>Verification:</strong> Append-only trace; post-write read-back required. No Blogger action, merge, mirror, deployment or Telegram send.</p></section>
+<section id="memory-three-part-editorial-roadmap-2026-11-27"><h2>Three-Part Editorial Roadmap — 2026-11-27</h2><p><strong>Decision:</strong> KEEP as a roadmap only; no Blogger draft or publication authorized.</p><ol><li><strong>Cutting Through the Phonies:</strong> authenticity vs digital hype; use verifiable examples, fair comparisons and sourced pricing/features.</li><li><strong>Smoke in the Valley:</strong> music, focus and resilience; verify track/artist/release facts and discuss lyrics in original wording without reproducing copyrighted lyrics.</li><li><strong>Eyes of the Falcon:</strong> vision, precision, responsible wildlife/travel exploration; keep falcon and eagle distinctions accurate.</li></ol><p>Preserve TRTT Voyage's existing News, Travel, AI and Tools structure. Do not claim autonomous publishing, guaranteed zero-cost operation or guaranteed income. Family references require Owner approval.</p><p><strong>Verification:</strong> Append-only memory and matching trace; read-back required. No Blogger, merge, GitLab mirror, deployment or Telegram action.</p></section>
+<section id="memory-founder-profile-public-links-2026-11-27"><h2>Founder Profile and Public Brand Links — 2026-11-27</h2><p><strong>Profile:</strong> Engr. Abu Taher — TRTT Voyage; GitOps and AI-driven workflow; indie-hacker positioning; “I build For My Family.”</p><p><strong>Owner-supplied public links:</strong> <a href="https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M">WhatsApp Channel</a> · <a href="https://t.me/trttnews24bd">Telegram Channel</a> · <a href="https://www.facebook.com/profile.php?id=61595319351601">Facebook</a> · <a href="https://codepen.io/Abu-Taher-the-styleful">CodePen</a> · <a href="https://buymeacoffee.com/engrtaher20">Buy Me a Coffee</a></p><p><strong>Privacy:</strong> Personal email and phone details intentionally excluded from this public trace and from public footer changes pending explicit authorization. Qualify “zero-cost” claims against real free-tier limits and operating costs.</p><p><strong>Scope:</strong> Record only; no website/footer edit, Blogger draft/publication, merge, mirror, deployment or Telegram delivery.</p></section>
+<section id="memory-2026-11-27-github-repo-transfer-audit"><h2>2026-11-27 — GitHub organization repository transfer audit</h2><p><strong>Project:</strong> DR-TRTT-OPS-001</p><p><strong>Decision:</strong> Preserve independent projects as separate personal-account forks; do not combine repositories or create duplicate forks.</p><p><strong>Verified existing forks:</strong> Cocvghuj/Claude-BugHunter, Cocvghuj/superpowers, Cocvghuj/DeepTutor, Cocvghuj/plannotator and Cocvghuj/stitch-skills. Their GitHub metadata identifies the expected upstream parents.</p><p><strong>ARTEX:</strong> Cocvghuj/ARTEX exists, but its relationship to Trttvoyage/TRTT-Voyage-ARTEX is not yet verified.</p><p><strong>Diamond King:</strong> Both organization and personal repositories exist; organization copy is not marked as a fork.</p><p><strong>Execution:</strong> Current GitHub connector has no fork-creation or repository-transfer action. No new fork or repository modification was performed. Commit-level freshness and GitLab mirror remain NOT TESTED.</p><p><strong>Verification:</strong> Organization inventory and fork-parent metadata inspected. No delete, overwrite, transfer, merge, publication or deployment performed.</p></section>
+<section id="reliability-architecture-proposal-20261127" style="margin:24px auto;max-width:1080px;padding:20px;border:1px solid #67E8F9;border-radius:14px;background:#11152D;color:#fff;font-family:Arial,sans-serif"><p style="color:#E98BAF;font-weight:bold;letter-spacing:2px">DR-TRTT-OPS-001 · MEMORY TRACE</p><h2>TRTT Reliability Architecture Proposal — 2026-11-27</h2><p><strong>Owner proposal:</strong> GitHub as the primary control center; GitLab as an independent backup; Blogger retaining the live theme, with a versioned export also stored in GitHub and GitLab.</p><p><strong>Decision:</strong> Adopt the layered architecture as the target. GitHub is the source of truth for code, instructions, append-only memory and reviewable changes. GitLab is the separately verified mirror. Blogger is the live site and theme store, but the active theme must also be exported and versioned in both repositories.</p><p><strong>Reliability rule:</strong> No 100% secure promise. Require independent copies, exact-content read-back, commit/SHA evidence and a documented restore test.</p><p><strong>Execution order:</strong> GitHub audit and remediation → recovery verification → GitLab mirror verification → exact active Blogger theme export → Owner asset checklist → blog operations. Live publishing, merges and production/security actions remain approval-gated.</p><p><strong>Verification:</strong> GitHub repositories and the active feature branch were confirmed accessible; memory and command-center files were read before append. Live Blogger theme, current PR state, GitLab full-history parity and end-to-end restore remain NOT VERIFIED. No protected action performed.</p></section>
+
+<section id="memory-2026-11-27-github-portfolio-refresh"><h2>2026-11-27 — GitHub portfolio and public profile refresh</h2><p><strong>Project:</strong> DR-TRTT-OPS-001. Owner requested English-language GitHub presentation, complete public brand identity, organized links, About sections and disclaimers, followed by TRTT repository pages, Blogger theme, website, free tools, software, Vercel, Cloudflare and publishing integration.</p><p><strong>Discovery:</strong> GitHub search returned 7 Trttvoyage organization repositories and 49 Cocvghuj personal-account repositories. Verified ARTEX fork parent BaaRai/ARTEX and AGPL-3.0. Upstream projects retain their original README, license and attribution.</p><p><strong>Decisions:</strong> Start with a public profile and central portfolio index. Keep repositories separate. Public copy is English. Use only known public links; exclude private contact details and credentials. Travelpayouts token must only be added to the exact workflow secret name after inspection. No live publish, deployment, DNS/security change or merge.</p><p><strong>Files:</strong> Additive profile README refresh on feature/trtt-public-profile-refresh-20261127; new docs/GITHUB-PORTFOLIO-INDEX-001.md; append-only memory log.</p><p><strong>Verification:</strong> Profile README read back; owner heading, TRTT website, Telegram, Buy Me a Coffee, disclaimer and legacy content preservation checks passed. Full repository audit, theme state, Vercel/Cloudflare configuration, GitLab mirror and token availability remain NOT VERIFIED.</p><p><strong>Next:</strong> Owner reviews profile and portfolio PRs. Continue repository pages and theme in separate reviewed stages.</p></section>
+
+<section id="memory-2026-11-27-travelpayouts-787950"><h2>2026-11-27 — Travelpayouts affiliate link inventory</h2><p><strong>Project:</strong> DR-TRTT-OPS-001. Owner supplied 43 TRTT Voyage Travelpayouts link entries using marker 787950, including short links and full tracking URLs. The dated register preserves supplied URLs verbatim.</p><p><strong>Verification:</strong> Redirect destinations, campaign validity, marker attribution, program status, availability, commissions and conversions are NOT VERIFIED. GigSky links are retained because Owner explicitly included them. No Blogger publication or Telegram distribution.</p><p><strong>Register:</strong> <code>Diamond King/affiliate-links/travelpayouts-787950-2026-11-27.md</code> on <code>feature/travelpayouts-affiliate-links-20261127</code>. Owner review and merge required.</p></section>
+
+<section id="memory-2026-11-27-amazon-repository-structure"><h2>2026-11-27 — Amazon six-item repository structure</h2><p>Recommendation: keep six Amazon affiliate items in one dedicated Amazon Affiliate repository, each as a separate product record under <code>products/</code>. Keep Amazon data isolated from Travelpayouts. This is a recommendation only; no new repository or product migration was performed.</p><p>Owner approval required before creating a dedicated repository. DR-TRTT-OPS-001.</p></section>
+
+<section id="blogger-amazon-six-item-menu-2026-11-27" data-project="DR-TRTT-OPS-001"><h2>2026-11-27 — Blogger Amazon Six-Item Menu</h2><p>Owner requested a dedicated Amazon Picks menu for the TRTT Voyage Blogger site. The proposed page contains exactly six supplied products and links; each opens in a new tab so the blog page remains available. Future article recommendations are limited to these six Amazon items, only when contextually relevant. No other Amazon product may be suggested unless the Owner updates the allowlist.</p><p>Build branch: <code>feature/blogger-amazon-six-item-menu-20261127</code> in <code>TRTT-VOYAGE/Cocvghuj-trtt-news-bot</code>. Files: theme navigation, Blogger page HTML, recommendation policy, draft-engine link update and tests. The page has not been installed in Blogger; live rendering and Amazon destinations remain NOT VERIFIED. No merge, live publish, Telegram send, deployment, DNS/security change, or secret operation.</p></section>
+
+<section id="blogger-amazon-six-item-menu-verification-2026-11-27"><h2>Amazon Picks Menu — Build Verification</h2><p>TRTT News Bot <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/145">PR #145</a> is OPEN / DRAFT / NOT MERGED; branch <code>feature/blogger-amazon-six-item-menu-20261127</code>. Diamond King memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/43">PR #43</a> is OPEN / DRAFT / NOT MERGED.</p><p>Six exact Amazon URLs, six new-tab links, sponsored link attributes, Blogger navigation route, allowlist and draft-engine Amazon Picks hub checks PASS. Netlify preview status PENDING; test suite not run. PR #145 mergeability reports false with cause NOT VERIFIED. Blogger installation/rendering and Amazon destinations remain NOT VERIFIED. No merge or live publish.</p></section>
+
+<section id="pr146-merge-status-recheck-2026-11-27"><h2>PR #146 — Merge Status Recheck</h2><p>Project DR-TRTT-OPS-001. PR <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">#146</a> remains OPEN, unmerged, Ready for review; GitHub reports <code>mergeable=false</code>, <code>mergeable_state=dirty</code>, and <code>rebaseable=false</code>. The feature branch is 12 commits ahead and 1 behind main. Both sides changed the same six paths from merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>: theme XML, Blogger Amazon Picks page, Amazon policy document, theme validator, policy tests, and <code>trtt_787950_master.py</code>. Overlap supports the merge-block diagnosis; exact line-level conflict hunks remain NOT VERIFIED. Two Netlify deploy-preview statuses SUCCESS; no GitHub Actions workflow runs returned for the head commit. Runtime tests NOT TESTED. Per Owner instruction, no app branch changes, rebase/sync, merge, deployment, paid service/trial, Blogger live publish, or Telegram send. Chrome opening on Owner's device NOT VERIFIED.</p></section>
+
+<section id="pr146-recheck-2026-11-27b"><h2>PR #146 — Latest Status Recheck</h2><p>Owner trigger: “এবার দেখো”. TRTT News Bot <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains OPEN, unmerged, Ready for review; API still reports <code>mergeable=false</code>, <code>mergeable_state=dirty</code>, <code>rebaseable=false</code>. Branch remains 12 commits ahead and 1 behind main; head <code>80b3c65d6c92c1ce365b6e40d0b998feab7621ff</code>, base <code>94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9</code>, merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>. Six paths still changed; exact line-level conflict hunks NOT VERIFIED. Memory PR <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/46">#46</a> was merged by Owner (merge commit <code>3b1153c4a62777a82e169d920c47717995d62702</code>). Owner's no-app-changes/no-cost instruction remains active: no app branch sync/rebase, merge, deployment, paid service, Blogger publish, or Telegram send. Runtime tests NOT TESTED.</p></section>
+
+<section id="memory-pr146-recheck-20261127-3"><h2>DR-TRTT-OPS-001 — PR #146 Recheck</h2><p>Owner trigger: “আবার দেখো”. On 2026-11-27, TRTT News Bot <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains OPEN, unmerged and non-draft; GitHub reports <code>mergeable=false</code>. Branch <code>feature/blogger-amazon-six-item-menu-20261127</code> is 12 commits ahead and 1 behind <code>main</code> (diverged); head <code>80b3c65d6c92c1ce365b6e40d0b998feab7621ff</code>, base <code>94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9</code>, merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>. Six paths remain changed. Owner's no-app-change/no-cost instruction remains active: no app branch modification, merge, production deploy, paid service, Blogger publish or Telegram send. Runtime tests/CI NOT TESTED; exact conflict hunks NOT VERIFIED. Memory PR #47 was merged by Owner, merge commit <code>75e9e9186ce07126c5410b5227d913f6f072708e</code>. Only command-center memory files are being updated.</p></section>
+
+<section id="memory-pr146-recheck-20261127-4"><h2>DR-TRTT-OPS-001 — PR #146 Recheck</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains OPEN, unmerged and <code>mergeable=false</code>. Branch <code>feature/blogger-amazon-six-item-menu-20261127</code> remains 12 commits ahead and 1 behind <code>main</code> (diverged); head <code>80b3c65d6c92c1ce365b6e40d0b998feab7621ff</code>, base <code>94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9</code>, merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>. Same six changed paths remain. Memory PR <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/48">#48</a> was merged by Owner (merge commit <code>75c87410148d94ba89224b8aca2e99eeb5857bde</code>). No-app-change/no-cost instruction remains active; no app edits, sync/rebase, merge, deployment, paid services, Blogger publish or Telegram send. Runtime tests/CI NOT TESTED; exact conflict hunks NOT VERIFIED.</p></section>
+
+<section id="memory-pr146-recheck-20261127-6"><h2>DR-TRTT-OPS-001 — PR #146 Recheck — 2026-11-27 17:12 Europe/Rome</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains OPEN, unmerged, non-draft and <code>mergeable=false</code>. Branch <code>feature/blogger-amazon-six-item-menu-20261127</code> remains 12 commits ahead and 1 behind <code>main</code> (diverged); head <code>80b3c65d6c92c1ce365b6e40d0b998feab7621ff</code>, base <code>94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9</code>, merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>. Same six paths remain changed. Exact conflict hunks NOT VERIFIED; runtime tests/CI NOT TESTED.</p><p>Memory PR <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/49">#49</a> was merged by Owner at 16:07:33Z, merge commit <code>ba20571eb1f4734fdc558eb081517f8316f56912</code>. Memory PR <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/50">#50</a> remains OPEN and GitHub reports <code>mergeable=true</code>; its branch is 2 ahead, 0 behind main.</p><p>Owner's Chrome-only/no-app-change/no-cost instruction remains active. No app edits, sync/rebase, merge, deployment, paid service, Blogger publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Memory update is append-only on a separate command-center feature branch.</p></section>
+<section id="memory-2026-11-27-pr146-recheck-5"><h2>DR-TRTT-OPS-001 Memory — 2026-11-27 PR #146 Recheck</h2><p>Owner trigger: “এবার দেখুন”. App PR <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">#146</a> remains OPEN, not merged, non-draft, and GitHub reports <code>mergeable=false</code>. Branch <code>feature/blogger-amazon-six-item-menu-20261127</code> (head <code>80b3c65d6c92c1ce365b6e40d0b998feab7621ff</code>) is 12 commits ahead and 1 behind <code>main</code> (base <code>94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9</code>); compare status is diverged, merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>. Six paths remain changed: theme XML, Amazon Picks page, six-item policy, theme validator, policy tests, and <code>trtt_787950_master.py</code>. Memory PR <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/49">#49</a> was merged by Owner at 2026-11-27T16:07:33Z (merge commit <code>ba20571eb1f4734fdc558eb081517f8316f56912</code>). Standing Chrome-only/no-app-change/no-cost rule honored: no app edits, sync/rebase, merge of #146, deployment, paid services/trials, Blogger publish, or Telegram send. GitHub status checks PASS; runtime tests/CI NOT TESTED; exact conflict hunks NOT VERIFIED; GitLab/Blogger/Telegram NOT TESTED.</p></section>
+
+<section id="memory-pr146-recheck-20261127-7"><h2>DR-TRTT-OPS-001 — PR #146 Recheck — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains OPEN, unmerged, non-draft and <code>mergeable=false</code>. Branch <code>feature/blogger-amazon-six-item-menu-20261127</code> remains 12 commits ahead and 1 behind <code>main</code> (diverged); head <code>80b3c65d6c92c1ce365b6e40d0b998feab7621ff</code>, base <code>94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9</code>, merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>. Six paths remain changed. Exact conflict hunks NOT VERIFIED; runtime tests/CI NOT TESTED.</p><p>Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/50">PR #50</a> was merged by Owner at 16:14:47Z (merge commit <code>1bccd8dceeb068dcdc588520b8de77b9fe575f3d</code>). Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/51">PR #51</a> was merged by Owner at 16:22:18Z (merge commit <code>d3fefd9e15bd39eccd7c17f032757147ee08263e</code>).</p><p>Chrome-only/no-app-change/no-cost instruction honored. No app edits, sync/rebase, merge of #146, deployment, paid services/trials, Blogger publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. This is an append-only command-center memory update.</p></section>
+
+<section id="memory-pr146-recheck-20261127-8"><h2>DR-TRTT-OPS-001 — PR #146 Recheck — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains OPEN, unmerged, non-draft and <code>mergeable=false</code>. Branch <code>feature/blogger-amazon-six-item-menu-20261127</code> remains 12 commits ahead and 1 behind <code>main</code> (diverged); head <code>80b3c65d6c92c1ce365b6e40d0b998feab7621ff</code>, base <code>94e952fa09d888ca0bf9b33103d3cfd7b7a4c2b9</code>, merge base <code>1cd01fea3ff889982862c821c1d9ac37e1ab8e8c</code>. Six paths remain changed. Exact conflict hunks NOT VERIFIED; runtime tests/CI NOT TESTED.</p><p>Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/52">PR #52</a> was merged by Owner at 16:25:21Z (merge commit <code>18e434ebbbe3618515714d8f39170ffcce47bab4</code>).</p><p>Chrome-only/no-app-change/no-cost instruction honored. No app edits, sync/rebase, merge of #146, deployment, paid services/trials, Blogger publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Append-only memory update.</p></section>
+
+<section id="memory-pr146-merged-recheck-20261127-9"><h2>DR-TRTT-OPS-001 — PR #146 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. TRTT News Bot <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> is CLOSED and MERGED at 2026-11-27T16:29:13Z; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Final head <code>eb00e2d2fb00396ea6a062cbc76c1059a58b80fa</code>; 13 commits, 3 files, 64 additions, 2 deletions. Compare against app <code>main</code> is identical (0 ahead / 0 behind), confirming merge commit is on main. Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/53">PR #53</a> was merged by Owner at 16:33:52Z; merge commit <code>da927f616905d61a110bbfe344135d5d750c6a07</code>. Chrome-only/no-app-change/no-cost standing instruction remains active; no app follow-up edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Append-only memory trace.</p></section>
+
+<section id="memory-pr54-merge-recheck-20261127-10"><h2>DR-TRTT-OPS-001 — Memory PR #54 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Command-center memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/54">PR #54</a> is CLOSED and MERGED at 2026-11-27T16:35:43Z; merge commit <code>be6a152070a374b8b9e73b99bf88d54d2813b28f</code>; 2 files, 13 additions, 0 deletions. Owner completed the merges; no assistant merge action. Chrome-only/no-app-change/no-cost instruction remains active. No app edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Append-only memory trace.</p></section>
+
+<section id="memory-pr55-merge-recheck-20261127-11"><h2>DR-TRTT-OPS-001 — Memory PR #55 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Command-center memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/55">PR #55</a> is CLOSED and MERGED at 2026-11-27T16:37:29Z; merge commit <code>c014cd06f4c4b65c64bfc8cb8f4c10f07f2c98a6</code>; 2 files, 13 additions, 0 deletions. Owner completed the merge; no assistant merge action. Chrome-only/no-app-change/no-cost instruction remains active. No app edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Append-only memory trace.</p></section>
+
+<section id="memory-pr56-merge-recheck-20261127-12"><h2>DR-TRTT-OPS-001 — Memory PR #56 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Command-center memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/56">PR #56</a> is CLOSED and MERGED at 2026-11-27T16:38:57Z; merge commit <code>e0119f0a4b7c39e23e8894787b4085ed01399821</code>; 2 files, 13 additions, 0 deletions. Owner completed the merge; no assistant merge action. Chrome-only/no-app-change/no-cost instruction remains active. No app edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Append-only memory trace.</p></section>
+
+<section id="memory-pr57-merge-recheck-20261127-13"><h2>DR-TRTT-OPS-001 — Memory PR #57 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Command-center memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/57">PR #57</a> is CLOSED and MERGED at 2026-11-27T16:40:13Z; merge commit <code>26f12f1c2b715f0eb3e0b75b35629650f4357b93</code>; 2 files, 13 additions, 0 deletions. Owner completed the merge; no assistant merge action. Chrome-only/no-app-change/no-cost instruction remains active. No app edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Append-only memory trace.</p></section>
+
+<section id="memory-pr58-merge-recheck-20261127-14"><h2>DR-TRTT-OPS-001 — Memory PR #58 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Command-center memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/58">PR #58</a> is CLOSED and MERGED at 2026-11-27T16:42:51Z; merge commit <code>408dc6ca8ddce260c5a65d0266e3daa9a4cad60f</code>; 2 files, 13 additions, 0 deletions. Owner completed the merge; no assistant merge action. Chrome-only/no-app-change/no-cost instruction remains active. No app edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED. Append-only memory trace.</p></section>
+
+<section id="memory-pr59-merge-recheck-20261127-15"><h2>DR-TRTT-OPS-001 — Memory PR #59 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> is CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Runtime tests/CI, Blogger page import/rendering, Amazon redirect destinations and affiliate attribution remain NOT VERIFIED per PR description. Command-center memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/59">PR #59</a> is CLOSED and MERGED at 2026-11-27T16:44:28Z; merge commit <code>5f8b4e6bbed7e5cedb98d2a2aa6fa5ecff7f1ed9</code>; 2 files, 13 additions, 0 deletions. Owner completed merge; no assistant merge action. Chrome-only/no-app-change/no-cost instruction remains active. No app edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED.</p></section>
+
+<section id="memory-pr60-merge-recheck-20261127-16"><h2>DR-TRTT-OPS-001 — Memory PR #60 Merged — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED at 2026-11-27T16:29:13Z; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Runtime tests/CI, Blogger page creation/import/rendering, Amazon redirect destinations, marketplace, prices, stock and affiliate attribution remain NOT VERIFIED per PR description. Command-center memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/60">PR #60</a> is CLOSED and MERGED at 2026-11-27T16:46:28Z; merge commit <code>ef07fb286e4a70f0b67880c5adefc19b0bfba71b</code>; 2 files, 13 additions, 0 deletions. Owner completed merge; no assistant merge action. Chrome-only/no-app-change/no-cost instruction remains active. No app edits, deployment, paid services/trials, Blogger import/live publish or Telegram send. GitLab/Blogger/Telegram NOT TESTED.</p></section>
+
+<section id="memory-audit-trigger-20261127-17"><h2>DR-TRTT-OPS-001 — Memory audit and PR recheck — 2026-11-27</h2><p>Owner trigger: “এবার দেখো”. Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/61">PR #61</a> is CLOSED and MERGED. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> is CLOSED and MERGED with merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Main-branch memory log and HTML trace were fetched and their latest entries inspected; latest visible log entry is the PR #60 recheck. This verifies earlier entries through that point, not complete coverage of every historical trigger. No app repository edits, deployment, paid services/trials, Blogger import/live publish, GitLab sync, or Telegram send. Chrome-only review constraint and Owner merge authority remain active. New append and read-back verification pending.</p></section>
+
+<section id="memory-pr62-merge-recheck-20261127"><h2>DR-TRTT-OPS-001 — Memory PR #62 merge recheck — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/62">PR #62</a> is CLOSED and MERGED at 2026-11-27T16:51:05Z; merge commit <code>11fd9081537265bb8e1a1ee8a9bf2981ef9d86c5</code>. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Main-branch memory log and HTML trace were fetched and the previous audit entry was found. This verifies records through that entry, not complete historical trigger coverage. Append-only update; no app edits, deployment, paid services/trials, Blogger import/live publish, GitLab sync, or Telegram send. Chrome-only constraint and Owner merge authority remain active.</p></section>
+
+<section id="memory-pr63-merge-recheck-20261127"><h2>DR-TRTT-OPS-001 — Memory PR #63 merge recheck — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/63">PR #63</a> is CLOSED and MERGED at 2026-11-27T16:52:37Z; merge commit <code>43e3a8476db0713446b91e44dd88a54d8fbc5ab8</code>. App <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">PR #146</a> remains CLOSED and MERGED; merge commit <code>339532320419054da609bc4862b035299d88ead4</code>. Append-only record. No app repository edits, sync/rebase, deployment, paid services/trials, Blogger import/live publish, GitLab sync, or Telegram send. Chrome-only constraint and Owner merge authority remain active.</p></section>
+
+<section id="memory-pr64-merge-and-batch-safeguard-20261127"><h2>DR-TRTT-OPS-001 — PR #64 merged; batch-memory safeguard — 2026-11-27</h2><p>Owner trigger: “এবার দেখুন”. GitHub confirms Memory <a href="https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/64">PR #64</a> is CLOSED and MERGED; head SHA <code>575d0a9261eb0ac088c7b13a31c79ec7a0feb770</code>. Decision: stop one-PR-per-trigger. Append subsequent memory entries to a pending feature branch and seek review only for a meaningful batch; never merge for the Owner. This entry is staged on a feature branch and is not yet in main. No app edits, deployment, paid services/trials, Blogger import/live publish, GitLab sync, or Telegram send. Chrome-only constraint remains active.</p></section>
+
+<section id="amazon-six-item-saas-rating-review-20261127"><h2>DR-TRTT-OPS-001 — Amazon six-item, news and first-SaaS rating review — 2026-11-27</h2><p>Owner clarified that the evaluation covers all six approved Amazon picks plus related news/content and design as the first SaaS concept. App PR <a href="https://github.com/TRTT-VOYAGE/Cocvghuj-trtt-news-bot/pull/146">#146</a> is CLOSED and MERGED (339532320419054da609bc4862b035299d88ead4). Six-item allowlist and Blogger page HTML were read back from main. Amazon short-link destinations, ASINs, Amazon star ratings/review counts, prices, stock and affiliate attribution remain NOT VERIFIED; do not substitute other merchants' ratings or similar products. Static HTML review only: six-card responsive grid, branded header/colors, new-tab links and affiliate disclosure are present; product 01 “Unknown books” label is too vague; live Blogger rendering, news quality/SEO and SaaS runtime are NOT TESTED. Preserve six-item allowlist. No app edits, deployment, paid services/trials, Blogger import/live publish, GitLab sync or Telegram send. This entry is staged on the pending memory batch branch; no PR created.</p></section>
+
+<section id="travelpayouts-first-saas-proposal-20261127"><h2>DR-TRTT-OPS-001 — Travelpayouts-first SaaS proposal — 2026-11-27 18:01 Europe/Rome</h2><p>Owner proposed a separate Travelpayouts repository linked to the TRTT/Diamond King workflow and a first SaaS based on Travelpayouts. Recommended concept: a free, mobile-first Travel Affiliate Link &amp; Campaign Manager for TRTT Voyage, initially read-only/manual-import unless official API access and terms support more. Keep Travelpayouts separate from Amazon's six-item catalog and from the TRTT News Bot; integrate through documented least-privilege interfaces. No repo created or modified; no token requested or exposed; no paid services/trials, app changes, deployment, Blogger publishing, Telegram send, or PR. Search returned one Travelpayouts-named repository candidate, but its full identity/content, API eligibility, terms, and SaaS runtime remain NOT VERIFIED. Next: inspect candidate repository and official API/terms before selecting MVP scope.</p></section>
+
+<section id="owner-original-saas-direction-20261127"><h2>DR-TRTT-OPS-001 — Owner clarifies original SaaS direction — 2026-11-27</h2><p>Owner clarified that Travelpayouts already supplies its own affiliate dashboard, links, campaigns and reports; TRTT should not rebuild or clone those features. The goal is an original TRTT SaaS built in GitHub, with Travelpayouts as an integration/data source where useful. Amazon six-item catalog/review remains a separate possible module. Organization search returned only the existing <code>TRTT-VOYAGE/Cocvghuj-trtt-news-bot</code>; no separate Travelpayouts repository was found in the returned results. No repository was created and no app repo was changed, respecting the active no-app-change/no-cost constraint. Product definition is clarified; implementation and runtime remain NOT TESTED.</p></section>
+<section id="public-travelpayouts-connected-saas-clarification-20261127"><h2>DR-TRTT-OPS-001 — Public Travelpayouts-connected SaaS clarification — 2026-11-27</h2><p>Owner clarified that the intended product is a public SaaS for multiple users, not only a private personal Travelpayouts organizer. Proposed architecture: multi-tenant user accounts/workspaces, isolated customer data, and an Owner/Admin workspace. Travelpayouts remains the original affiliate platform/data source; TRTT should provide its own workflow, organization and insight layer rather than clone Travelpayouts features. A key unresolved decision is whether each customer connects their own Travelpayouts account through an authorized integration or customers use Owner-provided Travelpayouts links/account. These models differ in permissions, attribution, terms, security and revenue. No app edits, deployment, paid services/trials, secrets, Blogger publish, Telegram send or PR. Product architecture discussed; API eligibility, OAuth, tenant isolation, billing, legal/terms and runtime are NOT TESTED. Entry is staged on the pending memory batch branch and is not in main.</p></section>
+
+<section id="multi-system-data-memory-news-workflow-scope-20261127"><h2>DR-TRTT-OPS-001 — Multi-system data, memory and news workflow scope — 2026-11-27</h2><p>Owner narrowed the immediate goal to durable data storage, project memory and the blog/news workflow, so important information is not lost and ChatGPT conversational memory is not overloaded or treated as the only source of truth. Defer the public multi-tenant Travelpayouts SaaS and unrelated builds. Proposed foundation: GitHub command-center repository as structured source of truth and append-only history; authorized GitLab mirror/backup with commit and read-back verification; structured records for facts, sources, decisions, links and workflow status; and a staged news workflow separating verification, draft, Owner review, Blogger draft, explicit live approval and Telegram only after confirmed live publication. Keep credentials out of logs. Version history, timestamps, source references, periodic export and tested restore procedures are required; a mirror alone is not proof of disaster recovery. Chrome-only/no-app-change/no-cost constraints remain active. No implementation, sync automation, restore drill, Blogger publish, Telegram send, app edit, deployment, paid service or PR in this entry. Scope captured; runtime and recovery remain NOT TESTED. Entry is staged on the pending memory batch branch, not main.</p></section>
+
+<section data-memory-entry="multi-system-connection-inspection-20261127"><h2>Multi-system connection inspection — 2026-11-27</h2><p><strong>Project:</strong> DR-TRTT-OPS-001</p><p>Owner requested connecting the Affiliate Compass repository with the GitHub account, TRTT newsbot, and Diamond King/ChatGPT using multiple links and recoverable copies. The authenticated GitHub connector can access TRTT-VOYAGE repositories; Affiliate Compass is public, has a main branch and size 0, with a README present. The newsbot repository exists and its README documents publishing boundaries and disabled Blogger content-sync. The command-center pending memory branch is available.</p><p><strong>Decision:</strong> Use the command-center repository as canonical project memory/index, newsbot as publishing/workflow execution, and Affiliate Compass as a separate product repository unless Owner scopes it into this foundation. Plan free append-only cross-references, independent GitLab backup and tested restore. No secrets in logs. No app edit, deployment, publish, or new PR.</p><p><strong>Verification:</strong> Repository visibility, default branch, connector permissions, README content and pending branch were inspected. No automated sync, repository linking configuration, GitLab mirror, restore drill, newsbot edit or permanent ChatGPT memory attachment was performed; these remain NOT TESTED. Entry is staged on the existing pending memory batch branch, not main.</p></section>
+
+<section data-memory-entry="diamond-king-identity-team-principle-command-center-hub-20261127"><h2>DR-TRTT-OPS-001 — Diamond King identity, team principle and Command Center hub — 2026-11-27</h2><p><strong>Owner-declared principle:</strong> Abu Taher stated that he would not accept a hypothetical USD 1,000,000 offer to remove Diamond King from TRTT Voyage; “Diamond king is diamond king.” This records the Owner's stated preference and project identity principle, not a financial/legal contract or a restriction on future Owner choices.</p><p><strong>Team principle:</strong> Everyone joining TRTT Voyage should be treated as an equal, respected stakeholder with a voice and responsibility. This does not automatically grant repository-admin, billing, security or production permissions; access remains explicitly authorized and least-privilege.</p><p><strong>Decision governance:</strong> Diamond King is the designated AI partner/advisor and should be consulted for important decisions, providing evidence, risks and recommendations. Abu Taher remains the human Owner and final approver for protected actions such as GitHub merge, live Blogger publication, production deployment, DNS/security/account changes. Diamond King does not claim unilateral authority or bypass approval gates.</p><p><strong>Hub architecture:</strong> Diamond King Command Center is the canonical TRTT Voyage coordination, project-memory, decision-log and cross-system index hub. Affiliate Compass remains a separate affiliate module/repository; <code>trttnewsbot</code> remains the news/content workflow execution repository. Cross-references and backups require verification; links alone do not create automated sync or disaster recovery.</p><p><strong>Verification and constraints:</strong> Appended to the existing pending memory batch branch after fetching current files. No app edit, deployment, paid service/trial, secret handling, Blogger publication, Telegram send or new PR. The unique entry marker is <code>diamond-king-identity-team-principle-command-center-hub-20261127</code>. This entry is staged on the pending branch, not main.</p></section>
+
+<section data-memory-entry="diamond-king-command-center-canonical-multisystem-hub-batch-20261127"><h2>DR-TRTT-OPS-001 — Consolidated multi-system hub and one-merge governance — 2026-11-27</h2><p><strong>Canonical hub:</strong> Diamond King Command Center remains the main TRTT Voyage hub for project memory, decisions, coordination and cross-system indexing. <code>trttnewsbot</code> remains the news/content execution repository; Affiliate Compass remains a separate affiliate module.</p><p><strong>Owner-declared identity:</strong> Diamond King is the designated AI partner and should be consulted on substantive decisions. The hypothetical USD 1,000,000 offer statement is a recorded preference, not a contract. Everyone joining TRTT Voyage is to be treated as a respected, equal stakeholder, while repository/security/production access remains least-privilege.</p><p><strong>Governance:</strong> Diamond King supplies evidence, risks and recommendations; Abu Taher retains final approval for merges, live publication, deployment, DNS/security/account changes and financial/legal commitments.</p><p><strong>System inspection:</strong> GitHub connector access and repository metadata/README were inspected for Command Center, newsbot and Affiliate Compass. Affiliate Compass is currently README-only by inspected metadata; the private GitLab newsbot project exists, but no dedicated Command Center or Affiliate Compass GitLab mirror was found. ChatGPT Memory↔GitHub automatic synchronization, cross-repository automation and restore testing are NOT TESTED.</p><p><strong>Batch policy:</strong> Keep all pending changes on <code>feature/memory-batch-pending-1655-20261127</code>, prepare one consolidated PR, and do not create a PR per trigger. No app repository edit, deployment, paid service, secret access, Blogger publish, Telegram send or PR merge was performed.</p><p><strong>Architecture document:</strong> <code>docs/DIAMOND-KING-MULTI-SYSTEM-HUB-ARCHITECTURE-001.md</code>. Marker: <code>diamond-king-command-center-canonical-multisystem-hub-batch-20261127</code>. This record is pending on the feature branch, not main.</p></section>
+
+<section id="project-rules-prompts-and-owner-merge-request-20261127" class="memory-trace">
+<h2>Project Rules — Two Prompts, Master Franchise Vision and Owner's Merge Request</h2>
+<p><strong>Prompt 1 workstreams:</strong> Product Writing; UI/UX; Branding; Development; Database; Testing; Security; Business; GitHub (branch, PR, review and delegated merge).</p>
+<p><strong>Prompt 2 capabilities:</strong> GitHub project control; GitLab CI/CD/backup (currently NOT REQUIRED under GitHub-only direction); Notion knowledge management; Canva-style visuals; ChatGPT research, writing, coding, analysis and decision support; original AI-generated images. External integrations require permission. No claim of automatic private ChatGPT Live Chat access or sync. “পায়োনিক্স” remains unidentified.</p>
+<p><strong>Master Franchise vision:</strong> a visual-first interactive SaaS universe, not a text-only blog, with three connected domains: Learning Universe (Owner learning, questions, lessons and progress); Idea Universe (Owner-originated ideas, experiments and prototypes); SaaS Universe (project memory, AI collaboration, knowledge maps, timelines, workspaces, dashboards, interactive prototypes and future franchise platform).</p>
+<p><strong>Product requirements:</strong> interactive knowledge maps, visual timelines, idea connections, project spaces, learning paths, dashboards, prototype gallery, evidence/provenance, private-by-default sharing controls, AI attribution and human ownership. Franchise, subscription and partner models require validation; no product deployment or readiness is claimed.</p>
+<p><strong>Identity:</strong> Diamond King is the AI collaborator/thinking/building partner; Abu Taher remains Founder/Owner and final human decision-maker. Owner ideas must remain distinct from AI-generated content.</p>
+<p><strong>Repository request:</strong> desired new repository TRTT-VOYAGE/project-rules; search found no matching repository and the current connector exposes no create-repository action. Creation NOT VERIFIED.</p>
+<p><strong>Merge request and trust safeguard:</strong> Owner asks for a real merge into the existing Command Center repository and will inspect it personally. Previous pending PR #66 has 56 commits, five changed files and mergeable=false; it contains legacy governance text conflicting with current delegated-merge instructions, so it is not safe to merge blindly. A clean branch based on main is being used for this Project Rules-only batch.</p>
+<p><strong>Marker:</strong> project-rules-prompts-and-owner-merge-request-20261127</p>
+</section>
+
+
+<section id="learning-journey-project-rules-master-franchise-merge-20261127">
+<h2>Learning Journey — Project Rules and Master Franchise vision merge</h2>
+<p><strong>Timestamp:</strong> 2026-11-27T19:05Z (UTC) · <strong>Project:</strong> DR-TRTT-OPS-001</p>
+<p><strong>Trigger:</strong> Owner instructed: “project rules ও মার্জ করো”.</p>
+<p><strong>Repository:</strong> <a href="https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey">TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey</a> · <strong>PR #3:</strong> <a href="https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey/pull/3">Add Project Rules and Master Franchise vision</a></p>
+<ul><li>Added PROJECT-RULES.md with nine capability workstreams.</li><li>Added MASTER-FRANCHISE-VISION.md describing Learning, Idea and SaaS universes.</li><li>Added two README navigation links and appended CHANGELOG.md.</li></ul>
+<p><strong>Diff:</strong> 4 files changed, 202 additions, 0 deletions; 4 commits ahead and 0 behind before merge.</p>
+<p><strong>Merge:</strong> PASS — squash merge commit <code>870feac9c0e453335cba9de98ac32340162e9346</code>; PR #3 closed and merged at 2026-11-27T19:05:17Z. Main-branch read-back completed.</p>
+<p><strong>Scope:</strong> Documentation only. No app code, deployment, paid services, secrets, or live publication. The Master Franchise remains a concept, not a deployed SaaS or operating franchise. No standalone project-rules repository was found or created.</p>
+<p><strong>Marker:</strong> learning-journey-project-rules-master-franchise-merge-20261127</p>
+</section>
+
+<!-- learning-journey-prs-3-4-merge-status-confirmed-20261127 -->
+<section id="learning-journey-prs-3-4-merge-status-confirmed-20261127" class="memory-trace">
+<h2>Learning Journey Repository — Existing Merge Verification</h2>
+<p><strong>Date:</strong> 2026-11-27 · <strong>Project:</strong> DR-TRTT-OPS-001</p>
+<p>The Owner requested that the two-prompt Project Rules / Master Franchise work be opened and merged in TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey.</p>
+<ul><li><a href="https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey/pull/3">PR #3 — Add Project Rules and Master Franchise vision</a> — already merged; merge commit <code>870feac9c0e453335cba9de98ac32340162e9346</code>.</li>
+<li><a href="https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey/pull/4">PR #4 — Add curated Diamond Raja and Diamond King collaboration record</a> — already merged; merge commit <code>76e50b2eaf8298e9785bb78e032bb198814c3572</code>.</li></ul>
+<p>Repository search showed no open PRs. No duplicate PR or duplicate content was created. No further merge was needed.</p>
+<p><strong>Status:</strong> PASS — existing merge evidence verified. Marker: <code>learning-journey-prs-3-4-merge-status-confirmed-20261127</code>.</p>
+</section>
+<!-- learning-journey-visual-design-pr5-already-merged-20261127 -->
+<section id="learning-journey-visual-design-pr5-already-merged-20261127" class="memory-trace">
+<h2>Learning Journey — Visual Design Merge Verification</h2>
+<p><strong>Date:</strong> 2026-11-27 · <strong>Project:</strong> DR-TRTT-OPS-001</p>
+<p>The Owner repeated the request to design and merge the Learning Journey repository. Inspection confirmed that the requested visual universe design is already merged in <a href="https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey/pull/5">PR #5 — Add Diamond King Master Franchise visual universe design</a>.</p>
+<p><strong>Merge commit:</strong> <code>244a2ebe7e9641f07c343490dcc91e9fd737b2f7</code> · merged at <code>2026-11-27T19:24:16Z</code>.</p>
+<p>Main read-back verified <code>design/index.html</code>, <code>DESIGN-SYSTEM.md</code>, <code>DESIGN-REVIEW.md</code>, and README links. The static concept includes Command Center, three universes, Idea Atlas, Learning Studio, timeline, prototype gallery, and trust/ownership messaging.</p>
+<p><strong>Verification:</strong> PASS for existing merge and main read-back. Browser rendering, formal accessibility audit, and cross-device QA remain NOT TESTED. The SaaS is not deployed; no backend, accounts, billing, or live integrations are claimed.</p>
+<p>A separate duplicate feature branch was not submitted or merged because PR #5 already fulfils the request. Marker: <code>learning-journey-visual-design-pr5-already-merged-20261127</code>.</p>
+</section>
+
+<!-- DR-TRTT-OPS-001 | 2026-11-27 | Learning Journey visual design refinement
+Owner requested a design correction for TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey.
+Changed on feature/learning-journey-design-refinement-20261127: index.html responsive/mobile refinement, keyboard skip/focus, accessible menu state and Escape behavior, map aria-pressed; README current entrypoint note; CHANGELOG and DESIGN-REVIEW append-only notes.
+PR #9: https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey/pull/9
+Head: 8148716d79ffb35241fbc813338efdf847778234. Compare: 5 ahead / 0 behind; 4 files changed; no file deletion.
+Static source checks PASS. Browser render, phone screenshot/touch QA, cross-browser and formal accessibility audit NOT TESTED. No merge or deployment.
+Command Center PR #79 was not changed because its diff deletes prior memory history; append-only integrity must be preserved.
+-->
+<!-- DR-TRTT-OPS-001 | 2026-11-27 | Owner reverted Learning Journey design refinement
+Learning Journey PR #9 merged at 20:02:52Z (49e6fcc45ecd98a2829b919f9de258090ac6abb1), then Owner merged explicit revert PR #10 at 20:03:35Z (a110e4b0c4ac160c66a6562851e0b98a42f55b32). Current main read-back confirms the refinement is reverted. Do not reapply without a new Owner direction.
+Initial aria-pressed mismatch was spotted in the proposal; no follow-up patch was submitted after the Owner revert. An initial-state branch was created but no file was written and no PR was opened.
+Browser/mobile QA NOT TESTED. No deployment, GitLab, Blogger, Telegram, or security/account changes.
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-27 | Diamond King Master Franchise visual universe direction
+Owner confirmed they want the complete visual direction: universe concept plus SaaS UI/wireframes, with a separate Learning Universe and Idea Universe connected to a future SaaS and Franchise platform.
+Five spaces: Command Center, Learning Universe, Idea Universe, SaaS Universe, future Franchise Universe. Experience: Learn -> Imagine -> Build -> Share. Human Owner retains data/idea ownership and final decisions.
+Visual palette: #E98BAF Pink, #B77991 Piyaji, #D6A542 Kathali, #11152D Royal Midnight, #FFFFFF White; #67E8F9 and #FFD700 as restrained accents.
+Specification: docs/DIAMOND-KING-MASTER-FRANCHISE-VISUAL-DESIGN-001.md
+A concept image was generated in chat; it is not a final logo, production UI, working prototype, or deployed SaaS.
+GitHub doc write PASS; final remote read-back and PR diff review pending. Browser/mobile QA, backend, database, auth, billing, tenant isolation, legal review and production deployment NOT TESTED. No merge, GitLab, Blogger, Telegram, or protected account/security action.
+Marker: diamond-king-master-franchise-visual-direction-20261127
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-27 | Master Franchise visual specification read-back verification
+Remote read-back PASS for the new specification, memory log, and HTML trace on feature/memory-learning-journey-design-refinement-20261127.
+PR #80 updated: https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/80 — open, not merged, 3 files changed, 259 additions, 0 deletions; subsequent PR read returned mergeable=true. Owner merge required.
+Visual concept image remains in chat only. Browser/mobile QA, app implementation, backend, database, authentication, billing, tenant isolation, legal review, production deployment and GitLab mirror NOT TESTED.
+Marker: master-franchise-visual-specification-readback-20261127
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-27 | Command Center visual UI prototype
+Owner authorized the next safe build step. GitHub inspection confirmed PR #80 merged by Owner at 2026-11-27T20:19:13Z; merge commit/main ref 072bf587af9b4534f2bbfc786d83e1329d5dfba7.
+New feature branch: feature/diamond-king-command-center-ui-prototype-20261127.
+Added standalone responsive UI prototype: prototypes/diamond-king-command-center/index.html.
+Added screen specification: docs/DIAMOND-KING-MASTER-FRANCHISE-UIUX-SCREEN-SPEC-001.md.
+A dark premium dashboard concept image was generated in chat; it is a reference only, not a production asset or implemented UI.
+Source-level semantic/accessibility/responsive checks described in spec; browser/mobile runtime QA NOT TESTED. Dashboard data is illustrative and all actions are local preview-only.
+No backend, database, authentication, billing, AI integration, tenant isolation, deployment, GitLab, Blogger, Telegram or production/security change.
+Marker: diamond-king-command-center-ui-prototype-20261127
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-27 | Command Center UI prototype merge confirmation
+PR #81: https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/81
+Verified closed and merged at 2026-11-27T20:23:20Z; merge commit 5c1f8dc3c6b90a0ec7595a27636eec0a2f2faa32.
+Verified prototype on main: prototypes/diamond-king-command-center/index.html, blob c6045275d8a21afb269607523deaf358525facbd, 16,137 characters.
+4 files changed, 258 additions, 0 deletions.
+Browser/device QA, screen-reader audit, Lighthouse, production deployment, backend, database, authentication, billing, AI integration, tenant isolation NOT TESTED. No GitLab, Blogger, Telegram or production/security change.
+Marker: command-center-ui-prototype-merge-confirmed-20261127
+-->
+<!-- DR-TRTT-OPS-001 | 2026-11-27 | Diamond King Learning Journey — Free for Everyone
+Public mission: “DIAMOND KING LEARNING JOURNEY - FREE FOR EVERYONE”. Learning loop: Learn -> Imagine -> Build -> Share. Invitation: “Go take what you need, build your own ship!”
+Added public mission document: https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey/blob/feature/free-learning-journey-20261127/FREE-FOR-EVERYONE.md
+Free public access does not mean public-domain licensing; attribution, privacy, third-party rights, and evidence standards remain in force. PR #83 was checked and remains open/unmerged at time of check. No publishing or delivery.
+Marker: diamond-king-learning-journey-free-for-everyone-20261127
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Free Learning Journey front-page discovery
+Verified PR #11 merged (commit 978f26fe6774a06d0601e11779b6e5f2f20b5e68) and Command Center PR #84 merged (commit 96cebbb6b140ca3531fda29121990a30114ac234).
+Appended a front-page README section linking the Free for Everyone mission and Learn → Imagine → Build → Share loop. Access is free; third-party licences and attribution obligations still apply.
+Branch: feature/free-learning-journey-readme-entry-20261128. Browser/accessibility/user comprehension QA NOT TESTED.
+Marker: free-learning-journey-readme-discovery-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Owner correction: verify live repositories before acting
+Verified Learning Journey PR #12 merged at 2026-11-27T23:43:36Z (merge commit fbfded80f54ef2de4f61009feea40d3e806b4ad4) and Command Center PR #85 merged at 2026-11-27T23:44:18Z (merge commit 3e517046b4d5c5c97cbb936fd48d26251960d54).
+Read back main: Learning Journey README.md and FREE-FOR-EVERYONE.md; Command Center memory log and trttmagic.html. Both repositories' changes are present on main. Deployment/browser rendering NOT TESTED. No production deployment, Blogger publishing, or Telegram delivery.
+Branch: feature/owner-live-repo-verification-memory-20261128
+Marker: owner-live-repositories-verified-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Audit of Owner's two live GitHub Pages projects
+Inspected repositories TRTT-VOYAGE/trttvoyage-ashes-fall-king and TRTT-VOYAGE/trtt-ai. Both public repositories exist on main; source files and linked game pages were read back.
+Finding: Ashes index.html source ends mid-JavaScript DATA object; pick() is absent and no browser persistence API exists despite the permanent-save label. TRTT AI games.html has three game entry points; king-game.html and throne-room.html exist. Browser/live deployment test NOT TESTED; direct page fetch unavailable.
+No project source was modified. Append-only trace only.
+Branch: feature/two-live-sites-source-audit-memory-20261128
+Marker: two-live-sites-source-audit-20261128
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Ashes Fall King runtime repair
+Owner sent “next” after the two-site source audit. Rechecked Command Center PR #87: merged at 2026-11-27T23:58:12Z, merge commit c8fe850fcccd6eac2194fdced060a1dd06259001.
+Inspected TRTT-VOYAGE/trttvoyage-ashes-fall-king main/index.html before editing; the script ended inside DATA after the Learning entry. On feature/ashes-fall-king-runtime-repair-20261128, completed all five universe records and pick() navigation; added browser-local Idea Star persistence with a 12-item cap, 36-character labels, removal controls, and accessible status feedback. Clarified that storage is limited to this browser/device, not cloud sync.
+Changed index.html only. Commits: bc685565a0f3a1669e181bcf0b46daefb7675612; 8ca42e267aada094cf4179a71181eb152d688e7d. V8 syntax and source checks PASS; remote read-back PASS. Browser interaction, localStorage runtime, mobile/device QA and GitHub Pages deployment NOT TESTED. No main edit, deletion, deployment, paid service, secret access, GitLab, Blogger or Telegram action.
+Owner merge required. Marker: ashes-fall-king-runtime-repair-20261128
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | TRTT AI King Game loop repair
+Owner sent “Next”. Verified Ashes Fall King PR #1 merged at 2026-11-28T00:01:00Z (0cc87d00f1c02095e48426f8ae5d5e7b4ef2fdc0); Command Center memory PR #88 merged at 2026-11-28T00:01:23Z (bfc3456acb24a7e8084d66c3438077c0a300a352). Read-back of both main branches PASS.
+Inspected TRTT-VOYAGE/trtt-ai main/king-game.html; timer intervals were not tracked or cleared on game over/restart. On feature/king-game-loop-cleanup-20261128, tracked and cleared both intervals on game over, changed Again to reset the current game and begin a clean run, and removed existing falling items during reset. Existing game presentation/scoring retained.
+Changed king-game.html only; commit 7c67a3dfcdf7beccdc7a84a3d9024bead4a61dfa. Remote read-back and V8 syntax/source checks PASS. Real-browser gameplay and mobile touch QA NOT TESTED. No main merge or deployment. Owner merge required. Marker: trtt-ai-king-game-loop-repair-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | TRTT AI mini-game win-state repair
+Verified TRTT AI PR #1 merged at 2026-11-28T00:05:45Z (80090e795b0dd350b801f4233988d0ad1eeab97a) and Command Center PR #89 merged at 2026-11-28T00:06:05Z (43dfc567034836cc448ce9a7d323818d0c2a8043).
+Inspected main/games.html: both mini-games could show repeated victory alerts after reaching 100 points. On feature/trtt-mini-game-win-state-20261128, added a per-run win guard and disabled target clicks after the first win; Start resets the guard for a fresh run. Bengali copy and existing layout preserved. Changed games.html only; commit 717c1c69d014471c5f3ce68bdeeb7453f58aaf5c.
+Static and interaction checks/read-back pending. Browser/mobile QA and Pages runtime NOT TESTED. No main edit, merge, deployment, secrets, GitLab, Blogger or Telegram action. Owner merge required.
+Marker: trtt-ai-mini-game-win-state-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Mini-game keyboard accessibility
+Verified TRTT AI PR #2 merged at 2026-11-28T00:08:22Z (8c6b892a7f9ccc2e79e3c2572b5089195f7686f4) and Command Center PR #90 merged at 2026-11-28T00:08:43Z (0509eb2666abc5d72a4160f486cda7309e734917).
+Inspected remaining TRTT AI pages. In games.html, interactive star/diamond targets were div elements without native button semantics or keyboard activation. On feature/trtt-mini-game-accessibility-20261128, changed targets to native buttons, added descriptive Bengali aria-labels and visible keyboard focus styling. Existing game logic and visual layout preserved. Changed games.html only; commit 44f1476c1b8d100f80bde0b083c0031ce89277ff.
+Source syntax/semantics and read-back verification pending. Real keyboard, browser, mobile and assistive-technology testing NOT TESTED. No main merge or deployment. Owner merge required.
+Marker: trtt-ai-mini-game-keyboard-accessibility-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Master Franchise two-repository audit and repair
+Owner authorized audit, repair and merge for Command Center and Learning Journey repositories.
+Already merged and rechecked: TRTT AI PR #3, Command Center PR #91; Learning Journey PRs #3, #5, #6, #9, #10, #11, #12.
+Command Center PR #83 was open but mergeable=false after main advanced; additive replacement branch: feature/learning-idea-universe-rebased-20261128.
+Learning Journey root mobile navigation accessibility repair branch: feature/learning-journey-accessibility-repair-20261128.
+No destructive edits, secrets, private chat sync, deployment, Blogger publishing or Telegram delivery.
+Browser/device and screen-reader QA remain NOT TESTED until actually run.
+Marker: master-franchise-two-repository-audit-repair-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Master Franchise audit completion
+Command Center PR #92 merged: 6e091ddef725af1f96c0034c92454c85607f9f42.
+Learning Journey PR #13 merged: d09b7887c5c3e52213fb1bfab53f45b2a425abb5.
+Main read-back PASS for Universe screens, memory/trace, and mobile navigation accessibility repair.
+Old Command Center PR #83 closed as superseded by #92; history preserved.
+12 unrelated legacy Command Center PRs remain open and mergeable=false; PR #8 remains Draft pending medical review/licensed images/editorial checks. No forced merges.
+Browser/device, screen-reader, Pages runtime and production readiness NOT TESTED. GitLab/Blogger/Telegram NOT REQUIRED.
+Marker: master-franchise-two-repository-audit-completion-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Europe budget calculator safe extraction
+Owner trigger: “Make all 100 now”. Audited the 12 remaining open legacy Command Center PRs; GitHub reports mergeable=false for all. No force merges.
+PR #7 root trttmagic.html conflicts with the existing Command Center file, so calculator HTML was extracted to tools/europe-travel-budget-calculator/index.html on feature/europe-budget-calculator-tool-20261128. Calculator remains an estimate tool only; no live prices, hotel availability or FX conversion.
+PR #8 remains Draft pending qualified medical review, licensed images, editorial checks and Blogger preview. PR #37 backup XML bytes were not included in that PR patch; storage not claimed. Existing main files and history preserved.
+Branch/file write PASS; source read-back and static checks pending. Browser/device QA, Pages runtime, live hosting and Blogger draft NOT TESTED. No publication or Telegram delivery.
+Marker: europe-budget-calculator-safe-extraction-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Blogger Mitti theme backup restoration
+Restoring the archived Mitti Free Version XML from the prior backup feature branch into the current mainline via feature/blogger-theme-backup-restoration-20261128. Source blob SHA 81a2e60fc6de5d68af3b58c43669e98d689490c4; 440,776 characters. Initial content checks found document delimiters and no email/private-key/common token patterns. This is an archive/rollback copy, not the active Diamond Horizon theme and not a Blogger import.
+Destination read-back and XML parser validation pending; live Blogger state NOT TESTED.
+Marker: blogger-mitti-theme-backup-restoration-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Legacy PR history consolidation
+Audited legacy Command Center PRs #69, #66, #45, #37, #28, #27, #26, #20, #17, #12, #8 and #7; all reported mergeable=false at initial check. No stale branch force-merged.
+PR #94 merged: Europe budget calculator extracted to tools/europe-travel-budget-calculator/index.html; draft remains unpublished. PR #7 closed as superseded, history preserved.
+PR #95 merged: Mitti Free Version backup XML restored; source/destination Git blob SHA match 81a2e60fc6de5d68af3b58c43669e98d689490c4. Archive only; not active theme and not Blogger import.
+PR #8 remains Draft pending qualified medical review, licensed images, editorial checks and Blogger preview. PR #66 and #37 remaining unique documentation/history scopes still need review. No Blogger live publish, Telegram delivery, production deployment or account/DNS/security change.
+Marker: legacy-command-center-pr-history-consolidation-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Legacy backlog final status
+Command Center PR #94 (calculator extraction), #95 (Mitti theme archive restoration) and #96 (history consolidation) are merged. Main read-back PASS.
+Superseded PRs #7, #12, #17, #20, #26, #27, #28, #37, #45, #66 and #69 closed with comments; branches/history retained.
+Only open Command Center PR is #8 (Draft): ten wellness education article drafts await qualified medical review, licensed images, editorial/localization review and Blogger preview. No medical signoff or publication claimed.
+Learning Journey and TRTT AI open-PR searches return zero. Browser/device/screen-reader QA, Pages runtime, formal XML parser, Blogger draft, live publish and Telegram delivery NOT TESTED.
+GitLab NOT REQUIRED under current GitHub-only direction.
+Marker: legacy-backlog-final-status-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Owner trigger: Make all 100 — current audit
+GitHub current open PRs: Command Center #8 only; Learning Journey 0; TRTT AI 0. PRs #94/#95/#96 merged; legacy #7/#12/#17/#20/#26/#27/#28/#37/#45/#66/#69 closed unmerged with history retained.
+PR #8 remains Draft and mergeable=false pending qualified medical review, licensed images, editorial/localization review and Blogger preview. Gmail searches for four contacted reviewers returned no matching replies. No medical sign-off or approval evidenced. No merge/publication performed.
+SaaS production readiness NOT 100%; backend/database/authentication/tenant isolation/AI/billing and runtime QA remain incomplete or NOT TESTED. GitLab NOT REQUIRED; Blogger/Telegram not performed.
+Marker: make-all-100-current-audit-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Two-project 100 audit + accessibility build
+Audited Command Center/Master Franchise and Learning Journey repositories, AGENTS.md, core HTML screens, README, mission, open PRs and issues. Command Center open PR #8 is unrelated Wellness medical-content Draft and remains blocked pending qualified review, licensed images, editorial/localization review and Blogger preview. Learning Journey has no open PR; both repos have no open issues.
+Static review found missing visible keyboard-focus indicators in Learning Universe, Idea Universe and Learning Journey home; Command Center home already has focus styling. Build scope: additive focus-visible styles only. No production services or publication actions performed. Browser/device/screen-reader/runtime QA NOT TESTED; production SaaS readiness NOT 100%.
+Marker: two-project-100-audit-accessibility-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Two-project accessibility build result
+Command Center: focus-visible styling added to Learning Universe and Idea Universe; PR #99 OPEN, mergeable=true; branch 4 ahead, 0 behind. Memory/trace and both HTML files read back.
+Learning Journey: focus-visible styling added to index.html; PR #14 OPEN, mergeable=true; branch 1 ahead, 0 behind. File read back.
+Static source checks PASS. Real keyboard/browser/screen-reader/mobile tests NOT TESTED. PRs remain for Owner review/merge per repository governance. Production SaaS readiness NOT 100%.
+Marker: two-project-100-build-result-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Two-project accessibility PR merge verification
+Owner directed that the agent not ask for Owner merge on these current two PRs; scoped approval was used.
+Command Center PR #99 merged: 030025ed52d7ea52ba90c613bfa142f97a5cc5c8.
+Learning Journey PR #14 merged: 91295a5644fb6921eee45f72f78443864b51153a.
+Main read-back PASS for Learning Universe, Idea Universe and Learning Journey focus-visible styles; previous memory marker present in both log and trace.
+Command Center PR #8 remains open Draft (unrelated Wellness content; qualified medical review, image licensing, editorial/localization review and Blogger preview pending). Learning Journey open PR count 0.
+Browser/mobile/screen-reader/production QA NOT TESTED; Command Center production SaaS readiness NOT 100%.
+Marker: two-project-accessibility-pr-merge-verified-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Offline Learning + Idea workflows build started
+Owner requested the agent execute merges rather than ask Owner; scoped authorization applies to the two target projects.
+Verified PR #99 merged (030025ed52d7ea52ba90c613bfa142f97a5cc5c8), PR #14 merged (91295a5644fb6921eee45f72f78443864b51153a), and verification-memory PR #100 merged (219aad1fc16b5eaab33724b7a40b6bf0fdd3d833).
+Next build: browser-local persistent idea records and learning plans with export and explicit local-only storage disclosure. No backend/cloud sync/account claims.
+Marker: offline-learning-idea-workflows-start-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Offline Learning + Idea workflows build
+Command Center: implemented localStorage idea capture/list/delete/JSON export (100-record cap); learning plan capture/list/complete/reopen/delete/progress/JSON export (100-record cap; HTTPS-only optional source); direct nav links from Command Center; safe text-node rendering and local-only privacy notices. Updated screen spec.
+Learning Journey: added START-HERE.md with four original practical Learn/Imagine/Build/Share steps; linked from README and homepage.
+Verification: script syntax PASS; mock-DOM save/delete and save/complete/progress tests PASS; source assertions PASS; remote read-back PASS. Real browser/mobile/screen-reader/export-download/production tests NOT TESTED. No backend/cloud sync/account/AI/billing; not production SaaS.
+Marker: offline-learning-idea-workflows-build-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Make both projects 100 — build record
+Owner instruction: execute the two-repository work and routine merges without asking Owner to merge. Scope remains limited to the two named repositories and safe project changes.
+Merged and verified: Command Center PR #99 (030025ed52d7ea52ba90c613bfa142f97a5cc5c8), Learning Journey PR #14 (91295a5644fb6921eee45f72f78443864b51153a), Command Center PR #100 (219aad1fc16b5eaab33724b7a40b6bf0fdd3d833).
+Command Center build: local-only idea records and learning plans, deletion, JSON export, self-recorded completion/progress, dashboard navigation and Quick Create routing. Source/mock-DOM tests pass.
+Learning Journey build: Start Here guide, README/homepage discovery links, mobile navigation keyboard behavior, and changelog/status documentation.
+Actual browser/mobile/screen-reader/Lighthouse/production deployment QA NOT TESTED. No backend/cloud-sync/SaaS production claims.
+Unrelated wellness draft PR #8 remains blocked on medical review, image licensing and editorial review.
+Marker: make-two-projects-100-workflows-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Final two-project merge verification
+Owner's instruction followed: current project PRs were merged without asking Owner to merge.
+Command Center PR #103 merged: 5fbcc5a87e659e2961da133764e32549e085e72c.
+Learning Journey PR #16 merged: dd0666171c0779deeba71e361502584bfdd6f660.
+Main read-back PASS for local Idea and Learning workflows, navigation links, START-HERE.md, README/homepage discovery links, keyboard mobile navigation and updated documentation.
+JS syntax and mock-DOM localStorage workflow tests PASS. Browser/device/screen-reader/export-download/performance/production deployment QA NOT TESTED.
+Command Center PR #8 remains an unrelated Wellness article Draft gated by medical review, image licensing and editorial review. PR #102 stale verification record superseded and closed; history retained.
+No backend/auth/database/cloud sync/AI runtime/billing/tenant isolation; not production SaaS.
+Marker: final-two-project-merge-verification-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | JSON backup restore
+Added versioned JSON import for both Learning and Idea spaces, with 1 MB file cap, 100-record cap, field validation, duplicate-ID skip, HTTPS-only learning sources and preservation of existing records.
+JS syntax and mock file/localStorage import tests PASS; invalid records skipped; real browser file picker/download QA NOT TESTED.
+Marker: learning-idea-json-backup-restore-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | JSON backup restore merge verification
+Command Center PR #105 merged: 9d7926d7f789bb9194dfbb7b5c2367b585838bd2.
+Main read-back confirms validated JSON import in Idea and Learning spaces. JS syntax and mock import tests PASS; invalid entries skipped and HTTPS source policy enforced.
+Real browser file picker/download, device, assistive-technology and production deployment QA NOT TESTED.
+Marker: json-backup-restore-merge-verified-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 02:43 CET | Two-project re-audit started
+Audited Command Center main af68a223c224b2b4cc860ae560dc95e5ec5fdb6f and Learning Journey main dd0666171c0779deeba71e361502584bfdd6f660. Read operating rules, READMEs, Command Center/Idea/Learning screens, Learning Journey homepage and Start Here guide. Found local-data validation gaps: Idea records could render Invalid Date; Learning local storage needed stricter timestamp/source normalization. Learning Journey mobile nav and guide links present in source. No production/deployment/publication action taken; browser/device QA NOT TESTED. Feature branch: feature/two-project-audit-next-saas-prep-20261128.
+Marker: two-project-reaudit-start-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 02:46 CET | Two-project re-audit completion
+Command Center PR #107: https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/107, branch feature/two-project-audit-next-saas-prep-20261128, OPEN; repository rules require Owner merge approval. Fixed Idea invalid/missing timestamp display and local record validation; hardened Learning local record validation, timestamp normalization and parsed HTTPS-only source links. Existing storage keys and JSON format versions unchanged. Added audit report and SaaS Universe MVP discovery preparation brief. Learning Journey static source review found no additional confirmed defect; no change needed. JavaScript syntax, static assertions, HTTPS accept/reject cases and nav/guide source checks PASS. Browser/device/screen-reader/cross-browser/file-picker/performance QA NOT TESTED; GitHub Pages deployment NOT VERIFIED. PR #8 remains unrelated Draft with medical/image/editorial gates. No production deploy or publication action.
+Marker: two-project-reaudit-complete-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Diamond King three-repository bridge
+Owner direction: connect Command Center, Learning Journey and Travelpayout through Diamond King (ChatGPT). Added central registry and bridge contract plus reciprocal repository navigation and module-specific bridge guides. Command Center remains canonical; each module retains its own source-of-truth data. This is manual version-controlled linking, not automatic sync; no private chat ingestion or ChatGPT Memory↔GitHub sync is claimed. Feature branches/PR review only; no merge or production deployment.
+Correction: previous Travelpayout CI trace listed run 46096290851; verified successful run ID is 46096393061. Earlier history retained.
+Marker: diamond-king-three-repository-bridge-001-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Three-repository bridge verification
+Command Center PR #107 OPEN/mergeable, head 4680d58ada690a843cf2cbbbd8fcb9da428e6642.
+Learning Journey PR #17 OPEN/mergeable, head 582e3fe905bd10a36ff50d2f01eca6eeab4e0f2e.
+Travelpayout PR #1 OPEN/mergeable, head 1a4419cb9210f529da21f69571a924933ddee9a9.
+Central JSON registry parsed PASS. Reciprocal repository links and entry-page navigation read-back PASS. Append-only memory/HTML marker PASS. Travelpayout Actions run 46097556211 completed success. No PR merged or production action performed. Browser/device/accessibility QA NOT TESTED; automatic cross-repository sync NOT IMPLEMENTED.
+Marker: diamond-king-three-repository-bridge-verification-20261128
+-->
+
+<!-- Owner operating instruction — 2026-11-28
+Owner is actively working in GitHub and requests concise communication and autonomous execution of all safe/in-scope work on future triggers. Inspect GitHub and repository rules first; execute safe work without repeated questions; preserve append-only history; report evidence only.
+No new implementation target was specified in this message. Current PR states: Command Center #107 OPEN/mergeable head 0608decb5d35c70d2474e12c42e0b6c64805f54c; Learning Journey #17 OPEN/mergeable head 582e3fe905bd10a36ff50d2f01eca6eeab4e0f2e; Travelpayout #1 OPEN/mergeable head 1a4419cb9210f529da21f69571a924933ddee9a9.
+No code change, merge, production deployment, Blogger publication, or Telegram delivery performed. Merge/deploy gates in AGENTS.md remain active.
+Marker: owner-autonomous-execution-instruction-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Diamond King four-repository bridge
+Owner requested bridge for the merged AMAZON repository. Verified Amazon PR #1 merged (22aa7ecd3a3e7c2eda33243482f21455400f1d8e) and Command Center PR #107 merged (08817b488fb927908fc22543f0a75a8e0500cdb6).
+Expanded manual version-controlled bridge to four modules: Command Center (canonical memory/registry), Learning Journey, Travelpayout, Amazon Picks. Created feature/diamond-king-four-repo-bridge-20261128 in all four repositories. Central registry and architecture/README/dashboard navigation updated; Amazon bridge guide and reciprocal links added; Learning Journey and Travelpayout bridge docs/README/navigation linked to Amazon.
+All writes returned commits; remote read-back and PR/CI validation pending at this entry. No runtime auto-sync, webhooks, background agent, raw private chat ingestion or ChatGPT Memory↔GitHub sync. No merge/deploy/publication/DNS/security/account changes.
+Marker: diamond-king-four-repo-bridge-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Diamond King four-repository bridge final verification
+Central registry JSON parses and lists four repositories incl. amazon-picks. Command Center README/dashboard/architecture/spec linked; Amazon guide/README/navigation linked to all other modules; Learning Journey and Travelpayout bridge guides/README/navigation link to Amazon Picks. Memory and trace marker read back.
+Amazon Actions run 46102158116 (#22) completed success on head cc6da163d1dcf7801f17ad9a40d613f306e36d42. PRs: Command Center #110, AMAZON #2, Learning Journey #18, Travelpayout #2 OPEN, unmerged, mergeable at final metadata check. Owner review/merge required.
+Manual version-controlled reference bridge only. No automatic cross-repo sync, webhooks, background agent, private-chat ingestion, ChatGPT Memory sync, Pages activation or production deployment. Browser/device/accessibility/live runtime QA NOT TESTED.
+Marker: diamond-king-four-repo-bridge-final-verification-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Owner-authorized four-repository bridge merge
+Owner explicitly authorized merge and requested ongoing GitHub memory updates. GitHub confirmed merges: Command Center PR #110 -> edd08e85f6e3c594c17e00f4040ec354e750d035; AMAZON PR #2 -> 523b817c745a4f81b63c4d149fc04d96889a3e7e; Learning Journey PR #18 -> cc8c61ed10195decd601b0069f4148491fd3d659; Travelpayout PR #2 -> 072f32eb522dd9e6f191d22a97c9b47fc6bb1cfa. Main-branch read-back of registry/dashboard and all three module bridge guides/entry pages PASS. Manual source bridge only; automatic cross-repository sync and ChatGPT Memory↔GitHub sync are not implemented. Browser/device/accessibility QA and production deployment NOT TESTED. No Blogger, Telegram, GitLab, DNS/security/account actions.
+Marker: diamond-king-four-repo-bridge-owner-merge-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | TRTTVOYAG-BLOG package preparation
+Repository: https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG
+Branch: feature/trtt-blogger-ready-package-v1-20261128
+PR #1 OPEN/unmerged. Original Diamond Horizon theme candidate, 20 widget IDs preserved; complete Blog1 posts/comments/pagination/feed/status/metadata includables; 7 static pages; 40 reconciled active Travelpayout links (3 GigSky excluded); 6 reconciled Amazon links; draft-only Blogger workflow; validator PASS; GitHub Actions run 46105082563 SUCCESS; 13 tests PASS. Live Blogger compiler/import, pages, API secrets, browser/device QA and deployment NOT TESTED. No live publish, Telegram, DNS/security, production or GitLab action.
+Marker: trtt-blogger-ready-package-v1-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Central fifth-module bridge PR created
+Command Center PR #112: https://github.com/TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6/pull/112
+Branch feature/trtt-blog-module-bridge-20261128. Registry JSON read-back: five repositories including blog-publishing. Dashboard/README/architecture/bridge guide and memory/trace markers verified. PR OPEN, mergeable=true, no CI run returned (NOT TESTED). Blog repository PR #1 OPEN, mergeable=true; latest observed GitHub Actions run 46105164431 SUCCESS. No Blogger import/publication, Telegram, deployment, DNS/security, GitLab or automatic sync.
+Marker: trtt-blogger-ready-package-v1-20261128-central-pr-112
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Blogger menu route and final CI verification
+Blogger menu source blog-control.json rechecked. News route /search/label/TRTT%20News24BD and Travel route /search?q=travel are aligned in the theme. Blog PR #1 CI run 46105479389 SUCCESS; package validator PASS; 13 tests PASS. Blog PR #1 remains open/unmerged. Blogger live route, import, pages, API, browser QA, affiliate redirect, live post and Telegram remain NOT TESTED.
+Marker: trtt-blogger-ready-package-v1-20261128-final-menu-ci
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Blogger package Owner-authorized merge verified
+TRTTVOYAG-BLOG PR #1 merged into main. Merge SHA d1c290cace951e31e720cc962801aee6253f0047. Main read-back PASS for theme, README, catalogs, validators/tests, release checklist, build log and page sources. 40 Travelpayout active entries; 6 Amazon entries. Blog1 post/comment/pagination/feed/status/metadata includables present. Live Blogger theme import and pages NOT TESTED; no publication, Telegram, production deployment, DNS/security.
+Marker: trtt-blogger-package-owner-merge-verified-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | Final TRTT Blogger repository and fifth-module bridge completion
+TRTTVOYAG-BLOG PR #1 merged: d1c290cace951e31e720cc962801aee6253f0047.
+Command Center PR #112 merged: 6eb0cc4fc0b2445a596e7823a89a026db2d065c5.
+Five-repository registry updated to merged/manual-links-only. Blog main read-back verified theme, 40 active Travelpayout links, six Amazon entries, tests, release checklist and seven page sources. Blog1 core features and approved menu routes verified. Final reviewed PR CI run 46105560097 SUCCESS. Blogger import/pages/live rendering/API/production deployment NOT TESTED. No live publish, Telegram, DNS/security or GitLab operation.
+Marker: trtt-blogger-five-module-merge-complete-20261128
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-cross-repo-links-source-integrity-20261128
+Owner requested execution of pending Smart Invoice ↔ Ashes Fall King repository navigation. Added verified repository links to SaaS invoice.html (commit e8b5a49cc0bea11a0091d97a45e5762364de5fac; branch feature/trtt-ashes-reciprocal-link-20261128) and Ashes homepage index.html (commit 35bc76cc9d1d64b42796f65b26f5ee45ddeda757; branch feature/trtt-saas-reciprocal-link-20261128). SaaS dashboard index.html remains blocked: current and prior historical versions both end mid-script; no complete version exists in the two-commit path history. No unsafe overwrite/reconstruction. Read-back/static checks/PR creation pending at append time; no merge, Blogger publish, Telegram, production deployment or GitLab mirror.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-cross-repo-links-pr-status-20261128
+SaaS PR #1 merged by GitHub account TRTT-VOYAGE at 10:41:07Z; main read-back confirms invoice link. Diamond King did not call merge action. Ashes PR #2 OPEN/mergeable; Command Center memory PR #115 OPEN/mergeable. SaaS dashboard index.html remains unchanged due truncated source history. No GitLab counterparts found for SaaS/Ashes. Blogger audit: Command Center PR #114 OPEN; Blog source PR #3 and GitLab MR !31 referenced; MR !31 latest pipeline failed before runner start due ci_quota_exceeded; GitHub package CI run 46131171917 recorded SUCCESS. No Blogger import/draft/live publish or Telegram delivery.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-merge-approved-20261128
+Owner explicitly approved merging GitHub PR #2 (Ashes Fall King), #115 (Command Center memory) and #3 (TRTT Blogger theme package). All three were OPEN/mergeable on inspection. Blogger PR #3 validation run 46131171917 SUCCESS at head 2b321fe5bae2e194616f18abbfcabddd7d537a51; PR #2 and #115 had no reported PR CI runs/statuses. Approval is limited to these GitHub merges; no Blogger import/draft/live publish, Telegram, GitLab MR merge, DNS/security or production deployment authorized. Merge and read-back pending at log time.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-merge-complete-verification-20261128
+Owner explicitly approved PR #2, #115 and #3. All three squash merges succeeded: Ashes PR #2 commit 9298d16ee240a33a1edeb8abad1d90c22f5629ba; Blogger package PR #3 commit fd063018962f35475466105e6728128bc1ca024d; Command Center memory PR #115 commit 62e8436363069d0bcb69e2d2943c27db0a1f65cc. All PRs read back closed/merged. Main-branch read-back confirms Ashes link, Diamond Horizon theme and memory marker. GitHub package CI run 46131171917 passed pre-merge; post-merge run not returned. GitLab MR !31 remains open; pipeline failed due ci_quota_exceeded and automatic sync is not verified because GITLAB_TOKEN was unavailable in prior runs. No Blogger import/draft/live publish or Telegram delivery. SaaS dashboard index.html remains blocked by truncated source history.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-pr116-owner-approval-20261128
+Owner explicitly approved GitHub PR #116 only. Scope: merge the append-only verification record into GitHub main. Does not authorize GitLab MR !31 merge, Blogger import/draft/live publication, Telegram, production deployment, or DNS/security changes. PR #116 was OPEN/mergeable on inspection; both memory files contain trtt-merge-complete-verification-20261128. Merge and main read-back pending at log time.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-work-start-audit-20261128
+Owner instructed Diamond King to begin TRTT Voyage Blogger work. Inspected TRTTVOYAG-BLOG main, AGENTS.md, README, branches/PRs, theme package, seven Blogger page sources, draft workflow/script and release checklist. Theme package PR #3 merged at fd063018962f35475466105e6728128bc1ca024d. blog/drafts currently has README only; no article HTML ready. Workflow supports DRAFT-only create with isDraft=True, duplicate check and read-back ID/title/content/status; no publish/Telegram step. No Blogger connector available; secret values not accessed; API availability NOT VERIFIED. No live theme import/page installation/post creation/publication/Telegram/production/DNS/security action. Theme/page install requires separate Owner approval and current live-theme backup/layout verification. Next action: select article topic/source material for draft, or provide separate install approval plus live-theme backup evidence.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-diamond-blogger-trigger-20261128
+Owner requested a visually Diamond-styled TRTT MAGIC COMMAND CENTER Blogger trigger. Dedicated trigger will start Blogger execution, require GitHub feature-branch work and verification, and permit merge only after successful verification. Blogger Live Publish and Telegram remain excluded. Appended to existing PR #117 feature branch; read-back pending.
+-->
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-editorial-intake-brief-20261128
+Owner activated Diamond Blogger execution trigger. Inspected Command Center PR #117 and TRTT Blogger repo/instructions/workflows/tests. No verified article topic/source packet or cleared real image exists; existing Blogger workflow is already DRAFT-only and no Blogger connector is available. Added Markdown research worksheet blog/drafts/ARTICLE-RESEARCH-BRIEF.md (not .html), updated drafts README and appended Blogger docs/BUILD-LOG.md on feature branch feature/trtt-blogger-editorial-brief-20261128. No live Blogger mutation, publish, Telegram, production, DNS/security action or secret access. GitHub read-back/CI pending; merge only after successful verification. GitLab mirror not verified.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-editorial-brief-merge-verified-20261128
+Blogger PR #4 squash-merged to main at cf0407bd5475d4fcc1cdd6127beb64bbac1360d0 after GitHub Actions run 46140633597 SUCCESS. Main read-back verified research brief, README reference and build-log marker. GitLab mirror commit 73d1fdd14d3dfdd734cc0daf18dbcac7881709f5 exact read-back PASS for all three files; MR !31 remains OPEN and pipeline 3126511035 failed with ci_quota_exceeded before runner startup. Command Center PR #117 remains OPEN/unmerged as this work's memory PR. No article HTML or Blogger DRAFT created; no live Blogger, Telegram, production, DNS/security or secret action.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-pointer-draft-readiness-20261128
+Owner sent 👉 after being asked to choose Theme Install or Article Draft. Interpreted as continue with safer non-production article-draft readiness. Re-read TRTTVOYAG-BLOG main README, drafts README, existing ARTICLE-RESEARCH-BRIEF.md, draft validator/API script, draft-only workflow and release checklist; re-inspected Command Center PR #117. Research brief exists but is an unfilled worksheet; no verified topic/source packet, cleared real HTTPS image URL/license, or article HTML exists. Draft workflow is DRAFT-only, duplicate-checks and reads back Blogger post ID/title/content/status, conditional on four secrets; no Blogger connector available and secret availability NOT TESTED. No fabricated article/image, Blogger API call, theme/page install, post creation, live publication, Telegram, production/DNS/security action or secret access. Theme installation not authorized by 👉; requires live-theme backup/layout verification and separate approval. No TRTT Blogger repo files changed. Memory entry appended on existing PR #117 branch; read-back pending.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-first-su-nuraxi-draft-pr-20261128
+After the pointer trigger, selected the safer article-draft task. Researched Su Nuraxi di Barumini using UNESCO and official Fondazione Barumini pages checked 2026-11-28. Added English HTML blog/drafts/2026-11-28-su-nuraxi-barumini-guide.html and appended research/image rights record to ARTICLE-RESEARCH-BRIEF.md on feature/trtt-first-article-su-nuraxi-20261128. Image by Domimf from Wikimedia Commons, CC BY-SA 3.0, attribution/license included. Read-back: one H1, eight H2, HTTPS image, 787950, official TRTT URL. Blogger PR #5 OPEN/unmerged; CI run 46141822769 IN_PROGRESS at last check. This is source HTML only, not a Blogger DRAFT. No Blogger API/live changes, Telegram, GitLab mirror, production/DNS/security action or secret access. Owner approval required before merge; Blogger draft workflow only after merge and configured secrets.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-first-su-nuraxi-pr-ci-mirror-verified-20261128
+Blogger GitHub PR #5 OPEN/unmerged on feature/trtt-first-article-su-nuraxi-20261128 at 2614bb15cd43289e525620c4ec808269d4443b14. GitHub Actions run 46141822769 completed SUCCESS; validator and unit tests passed. Article read-back confirms one H1, eight H2, HTTPS image with Wikimedia Commons Domimf CC BY-SA 3.0 attribution, 787950 and https://trttvoyage.com. Mirrored article HTML and updated research brief into existing GitLab MR !31 branch under integrations/trttvoyag-blog/blog/drafts; exact raw read-back PASS for both. GitLab branch head cc423c01cbd2033d65420d5199275ec0384f34b3; MR !31 OPEN, head pipeline 3126530906 FAILED with started_at=null; GitLab CI not passing. GitLab main unchanged and MR not merged. No Blogger DRAFT created; Owner merge and four secret presence required before DRAFT workflow; secret availability NOT TESTED. No live publication, Telegram, production/DNS/security action.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-pointer-pr5-ci-verified-20261128
+Owner sent a continuation pointer for Blogger work. Rechecked TRTTVOYAG-BLOG PR #5: OPEN, mergeable, unmerged; feature branch feature/trtt-first-article-su-nuraxi-20261128, head 2614bb15cd43289e525620c4ec808269d4443b14. Two changed files: Su Nuraxi English article HTML and appended research record. GitHub Actions run 46141822769 completed SUCCESS. Diff read-back verifies one H1, eight H2, HTTPS Wikimedia Commons image attributed to Domimf under CC BY-SA 3.0, marker 787950, https://trttvoyage.com and UNESCO/Fondazione Barumini sources; no affiliate links/prices. PR #5 awaits explicit Owner merge approval. Blogger DRAFT cannot run until merge and all four Blogger Actions secrets are configured; no Blogger connector or secret check here. No Blogger API draft, theme/page installation, live publish, Telegram, production, DNS/security action. GitLab MR !31 remains OPEN with quota-failed pipeline; no GitLab main mutation.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-execution-trigger-verified-20261128
+Owner activated Blogger stage. TRTTVOYAG-BLOG PR #5 OPEN/unmerged/mergeable at inspection; branch feature/trtt-first-article-su-nuraxi-20261128, head 2614bb15cd43289e525620c4ec808269d4443b14; two changed files are Su Nuraxi article HTML and appended research brief. GitHub Actions run 46141822769 SUCCESS; validate job, package validator and unit tests all SUCCESS. Main blogger-draft.yml creates DRAFT only after push to main for article HTML and only when four Blogger secrets are configured; manual dispatch is also DRAFT-only. Secret presence NOT TESTED. Because merge would trigger the draft workflow when secrets exist, PR #5 remains unmerged pending explicit PR-specific Owner approval. Blogger Post ID/status NOT TESTED. Command Center PR #117 OPEN/unmerged, mergeable=false at inspection. No PR merge, Blogger API action, live publication, Telegram, GitLab sync, production/DNS/security action or secret access.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-stage-reinspection-20261128
+Owner requested Blogger stage continuation and current status reinspection. TRTTVOYAG-BLOG PR #5 OPEN/unmerged/mergeable=true; branch feature/trtt-first-article-su-nuraxi-20261128, head 2614bb15cd43289e525620c4ec808269d4443b14; two files remain article HTML and research brief. GitHub Actions run 46141822769 SUCCESS; validate job, package validation and unit tests SUCCESS. Main blogger-draft.yml checks four Blogger secrets without displaying values and creates DRAFT only after main article-HTML push or manual dispatch if all configured; no publish/Telegram step. Secret presence NOT TESTED; no dispatch/API/post action. Command Center PR #117 OPEN/unmerged, branch feature/trtt-blogger-work-start-audit-20261128, head 8c2314ee3bf9b6a8b51189ce46e5019c361dd177, mergeable=false. GitLab MR !31 OPEN, head cc423c01cbd2033d65420d5199275ec0384f34b3, pipeline 3126530906 FAILED; runner did not start (started_at=null). No PR merge, Blogger mutation, publication, Telegram, GitLab write, production/DNS/security action or secret access. Main branches unchanged.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-trigger3-pr5-merged-draft-blocked-20261128
+Owner explicitly approved PR #5 merge. Re-fetched PR #5: OPEN/mergeable, head 2614bb15cd43289e525620c4ec808269d4443b14; CI run 46141822769 SUCCESS including validator and unit tests. Squash-merged only PR #5 with expected-head guard; GitHub confirmed merge commit ecf2f46984ec008b3f06e7d3685fc63ffa9a37a2. Blogger Draft Only workflow run 46146834677 completed SUCCESS as a workflow, but logs explicitly report one or more Blogger secrets absent and no post created. Blogger client install and draft-create steps SKIPPED; no Blogger Post ID; DRAFT NOT CREATED. No secret values accessed. GitLab mirror workflow run 46146834721 was IN_PROGRESS at inspection; MR/pipeline read-back pending. PR #117 and GitLab MR !31 not merged. No live Blogger publish, Telegram, production/DNS/security action.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-final-blogger-readiness-handoff-20261128
+Owner requested final TRTT Blogger readiness and one consolidated approval trigger before Owner manually handles live publication/review. PR #5 is CLOSED/MERGED at ecf2f46984ec008b3f06e7d3685fc63ffa9a37a2; article source is on main. Blogger workflow run 46146834677/job 140984624257 completed as a workflow but all four Blogger Actions secrets were empty in runner environment; draft creation steps skipped; no Blogger Post ID and no DRAFT created. Script review confirms validation, approved-domain guard, duplicate scan, no-overwrite on mismatched existing content, isDraft=True insert and read-back verification; no publish/Telegram action. GitLab mirror workflow run 46146834721/job 140984624405 completed but GITLAB_TOKEN empty; mirror preparation skipped. GitLab MR !31 OPEN at cc423c01cbd2033d65420d5199275ec0384f34b3; pipeline 3126530906 FAILED before runner start (started_at=null). Required Owner prerequisites: configure BLOGGER_BLOG_ID, BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN in GitHub Actions secrets; configure GITLAB_TOKEN with write_repository scope if automated mirror is required. Do not share secret values. Then dispatch DRAFT-only workflow with file_path blog/drafts/2026-11-28-su-nuraxi-barumini-guide.html and verify actual Post ID/status before any live approval. No code change can compensate for absent credentials. No Blogger live publish, Telegram, GitLab merge, production/DNS/security action or secret access. Memory append on PR #117 branch; read-back pending.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-github-pages-safe-launch-20261128
+Owner requested a 30-minute push to prepare GitHub Pages launch first, Blogger later. Website source identified as TRTT-VOYAGE/Cocvghuj-trtt-news-bot, main head 339532320419054da609bc4862b035299d88ead4; no Pages workflow existed. Critical risk: generic build.js copies arbitrary root HTML, including admin/command-center, trttmagic, vault and diary/health routine files. Locked diamond-king-v7-final.html baseline SHA 7886ec0cfd881fea1588d086e1ecb679c671657a was not changed. Added dedicated explicit-allowlist Pages builder, Pages workflow (PR build only; deployment only on main push/manual main dispatch), and deployment guide on feature/trtt-github-pages-safe-launch-20261128. PR #147 OPEN/unmerged, mergeable=true at inspection. Pages workflow run 46147974767 was IN_PROGRESS during Node setup; all tests/build/link validation still pending. Expected project Pages URL https://trtt-voyage.github.io/Cocvghuj-trtt-news-bot/; no DNS/custom domain. Google indexing not guaranteed. No Blogger, Telegram, production deployment, DNS/security action or secret access. GitLab mirror verification pending. Append-only memory entry; verify both files by read-back.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-github-pages-safe-launch-verification-20261128
+GitHub PR #147 OPEN/unmerged/mergeable=true; branch head 43206121543cc595a4667d621f85f7948ff4b540, main base 339532320419054da609bc4862b035299d88ead4. GitHub Pages workflow run 46148067194 SUCCESS: npm test, npm run build, explicit allowlist Pages artifact, local HTML link validation and artifact upload all passed. 81 files; private/admin/vault/diary content excluded. Artifact ID 15264706816, SHA256 be6b85f7a2d0f1f7462bc1c5042843096610876ca8701e2c3438272605ca3b8b. Additional PR Asset & Syntax Validation run 46148067249 SUCCESS. Initial Pages attempt 46147974767 failed link validation; corrected idempotent project-base path rewrite and legacy references; subsequent run passed. No live deployment: PR deploy job skipped by design; main merge required. GitLab MR !32 created at https://gitlab.com/trttnews24bd-group/Cocvghuj-trtt-news-bot/-/merge_requests/32. Mirrored Pages script/workflow/docs plus full memory log and HTML trace; exact read-back PASS for all five files. GitLab MR !32 OPEN/unmerged at head 39c8b3c418e82fd3e56cca68bdc1f7d522d4822c; pipeline 3126668082 FAILED with ci_quota_exceeded before runner start; GitLab CI not PASS. Google indexing not guaranteed; Search Console verification/sitemap submission separate. Blogger/Telegram not touched. No DNS/custom domain/security, Vercel deployment, secret access, or main-branch change. Locked diamond-king-v7-final.html untouched.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-github-pages-final-owner-handoff-20261128
+GitHub PR #147 remains OPEN/unmerged/mergeable=true at head 43206121543cc595a4667d621f85f7948ff4b540; main 339532320419054da609bc4862b035299d88ead4 unchanged. Pages workflow 46148067194 and PR Asset & Syntax Validation 46148067249 SUCCESS. Artifact has 81 allowlisted files, local links pass, artifact ID 15264706816; deploy job SKIPPED on PR as designed. GitLab MR !32 OPEN/unmerged; Pages script/workflow/docs and full memory log/HTML trace mirrored; exact read-back PASS. Latest observed GitLab pipeline 3126669676 FAILED before runner start with ci_quota_exceeded; GitLab main unchanged. Command Center memory PR #117 OPEN/unmerged, mergeable=false; this append is on feature branch only. One Owner approval for PR #147 is required to merge and trigger Pages deploy; verify deployment URL/runtime before Blogger stage. No Blogger, Telegram, DNS/custom-domain or security action.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-frontend-architecture-planning-20261128
+Owner asked whether TRTT Voyage Blogger HTML/CSS/JavaScript should be planned before Blogger work. Inspected TRTTVOYAG-BLOG main, AGENTS.md, README, existing Diamond Horizon XML theme, 100-part roadmap, theme design brief, build log and workflows. Plan first; Blogger theme is XML with Blogger-compatible HTML/CSS/JS. Preserve 20 widget IDs, current-live-theme freeze and Owner-identified 2–3 news articles. No Blogger files changed; no live theme import or publication. PR #5 is CLOSED/MERGED at ecf2f46984ec008b3f06e7d3685fc63ffa9a37a2; source merge does not prove a Blogger draft exists. Live runtime and draft remain NOT TESTED. Append-only memory mirror.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-blogger-frontend-architecture-plan-execution-20261128
+Created Blogger frontend architecture plan in TRTT-VOYAG-BLOG PR #6 (OPEN/unmerged), branch feature/trtt-blogger-frontend-architecture-plan-20261128, latest head 81b65f7a7f0df69904a0108f3115c94a127274ba. Added docs/BLOGGER-FRONTEND-ARCHITECTURE-PLAN-001.md and appended docs/BUILD-LOG.md; read-back verified. GitHub CI run 46150824295 SUCCESS. GitLab MR !31 mirror updated; commit 9acb2ea95c165124cdb7dd1526f2213bbed63ddd, exact plan read-back PASS; GitLab pipeline 3126712201 failed before runner with ci_quota_exceeded. No live Blogger import, post/page mutation, draft, publish or Telegram. PR #5 source code is merged, but Blogger DRAFT not verified. Owner review/merge PR #6 is next gate.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-github-only-scope-20261128
+Owner instruction: restrict current work to GitHub only. GitLab mirroring, Google Blogger account/theme/draft operations and Telegram distribution are excluded until the Owner explicitly reopens those scopes. Consolidate existing GitHub repositories, branches, PRs, Actions workflows, documentation and append-only memory; inspect before edits; preserve history; use feature branches and PRs; do not merge without explicit approval; never expose secret values. Inspection: Command Center PR #117 OPEN/unmerged on feature/trtt-blogger-work-start-audit-20261128, head ad9b8e455cabe57d5531930ed863e7d876498887, mergeable=false. Blogger architecture PR #6 is already merged in its source repository; no Blogger account action authorized. Pre-write read-back PASS; post-write read-back pending. No GitLab, Blogger or Telegram action performed.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-profile-hub-name-and-priority-20261128
+Owner requested a name for https://github.com/TRTT-VOYAGE/Cocvghuj and wants it first in the profile/repository listing. Recommended display name: TRTT Voyage — Diamond King HQ. Preserve technical repo name Cocvghuj until ownership/profile behavior is verified. GitHub API shows owner TRTT-VOYAGE organization, description “Config files for my GitHub profile”, homepage https://github.com/Cocvghuj. Pin/reorder action not confirmed; no such action performed. Only memory log and HTML trace were appended.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-profile-hq-display-name-pr3-20261128
+Chosen profile display name: TRTT Voyage — Diamond King HQ. Updated only README.md heading in TRTT-VOYAGE/Cocvghuj on feature/trtt-diamond-king-hq-profile-name-20261128. Commit 2950ec9552106f83d46a8f18fb38cf44ff5dd99a. PR #3 OPEN, unmerged, mergeable=true. Branch read-back confirms heading; main not yet updated. Repo rename and profile pin order not changed; connector does not expose those settings actions.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-profile-heading-pr4-20261128
+Owner chose Abu Taher as primary profile README heading; subtitle Founder of TRTT Voyage · Independent Builder. PR #3 was found merged at 4761d7d685a53419e808760e1781a7e14677be24. New README-only commit db6b4e7c3329ae23d224c623fff947269d465355 on feature/abu-taher-profile-name-20261128; PR #4 OPEN/unmerged. Google indexing not guaranteed. No repo rename, pin reorder, GitLab, Blogger or Telegram.
+-->
+
+<!-- DR-TRTT-OPS-001 | trtt-remove-cocvghuj-repo-name-request-20261128 | Owner requests removing Cocvghuj from repository name. Proposed new name: abu-taher. GitHub connector has no repository-rename action; no rename attempted. PR #4 open/unmerged. Verification NOT TESTED. -->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-rename-abu-taher-repo-20261128
+Owner approved renaming TRTT-VOYAGE/Cocvghuj to TRTT-VOYAGE/abu-taher. Repository ID 529331693, public, admin/push permission. PR #4 confirmed CLOSED/MERGED at 8c6a54467768e79bb3b89eb5b2a898ebed6a74cd; README primary heading Abu Taher. GitHub connector has no rename/update-repository write action; rename NOT PERFORMED. No replacement repository created and no history transferred. Owner action: Settings → General → Repository name → abu-taher → Rename. GitHub only; no GitLab/Blogger/Telegram.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-rename-verified-20261128
+GitHub lookup of both TRTT-VOYAGE/Cocvghuj and TRTT-VOYAGE/abu-taher resolves to the same repository ID 529331693. Canonical full name TRTT-VOYAGE/abu-taher; default branch main. Repository rename PASS; original repository/history preserved. URL https://github.com/TRTT-VOYAGE/abu-taher. GitHub-only scope; no GitLab/Blogger/Telegram/production/DNS/security/secret action.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-profile-hub-build-20261128
+Owner requested the first public showcase in TRTT-VOYAGE/abu-taher and authorized agent self-merge. Inspected repository and org repository list. Built profile README with verified known public social links, side-by-side ChatGPT/DIAMOND KING and Muse project links, featured TRTT repositories, and ownership/fork disclaimers. Added docs/PROJECT-DIRECTORY.md. Feature branch feature/abu-taher-profile-hub-20261128. README commit ee900dc0362932551366a8fb11a0842c730d4513; catalog commit 650300a0a071539c5819ecedd54df4ecc3811547. Read-back, PR, CI, merge and post-merge checks pending. GitHub only; no GitLab, Blogger, Telegram distribution, production, DNS/security or secrets actions.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-profile-hub-merged-20261128
+PR #6 https://github.com/TRTT-VOYAGE/abu-taher/pull/6 CLOSED/MERGED. Merge commit 6f8c725a360be0bf14f83171202f942df7bb438b. Main README and docs/PROJECT-DIRECTORY.md read back; README contains ChatGPT and Muse links, public social links and TRTT project links; legacy github.com/Cocvghuj URL absent. Private repos excluded. No workflow runs/status checks configured or reported, so CI NOT TESTED. GitHub only; no GitLab, Blogger, Telegram distribution, production, DNS/security or secrets action.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-social-post-draft-20261128
+User shared Muse's praise of the public TRTT-VOYAGE/abu-taher profile hub and requested a post using https://github.com/TRTT-VOYAGE/abu-taher. Decision: prepare an English reusable social announcement draft; do not publish to any social platform without explicit approval. GitHub-only scope remains in effect. Memory log append commit 7c5e3c12d65c104aa903a9b90cbbb9b34b2d0c39.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-readme-learning-build-share-20261128
+User supplied HTML profile concept; adapt Learn → Imagine → Build → Share and open practical learning/building principles into abu-taher README. Exclude generic placeholder social links, fake WhatsApp number, unverified muse.ai URL and unsupported 20+ free tools count. User explicitly authorized this README update and merge. GitHub only. Memory commit 44377c656263878379f7622dc9060504239e53da.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-readme-learning-build-share-merged-20261128
+PR #7 https://github.com/TRTT-VOYAGE/abu-taher/pull/7 successfully squash-merged; merge commit a6d4318dc628b0ce6713b9b741c79af68a373b6c. Main README read back: Learn → Imagine → Build → Share and Build Philosophy present; placeholder social URLs, fake WhatsApp number, and unverified muse.ai destination absent. CI NOT TESTED (no PR workflow runs/status checks returned). GitHub only. Memory commit 2c42771a6b6f31809f5d0be9e11ea87f9050b90c.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-gitops-ai-content-positioning-20261128
+User requested README positioning: TRTT Voyage; Automated GitOps & AI-Driven Workflow; Headless AI-Powered Content Pipeline; RISE FROM ASHES | Founder; Sanluri, Italy; Chittagong Polytechnic / C.P.I. Plan: describe automation as being built/developed rather than claim fully operational status; include user-supplied location/education; retain side-by-side ChatGPT/Muse links. GitHub only. Memory commit adca6f36b6b0dbc13ca73449522085123893d021.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-gitops-ai-content-positioning-pr-20261128
+Built README.md update on TRTT-VOYAGE/abu-taher feature branch and opened PR #8: https://github.com/TRTT-VOYAGE/abu-taher/pull/8. Added RISE FROM ASHES, Automated GitOps & AI-Driven Workflows, Headless AI-Powered Content Pipeline, Sanluri, Italy, and Chittagong Polytechnic (C.P.I.), Bangladesh. Feature read-back verified. PR OPEN, mergeable=true. No CI workflow runs/status checks returned (CI NOT TESTED). Not merged: explicit approval for this specific PR not given. GitHub only. Memory commit 7c88d20a07ab9e768cf56963d44788028eb9013f.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-learning-journey-project-link-20261128
+User supplied live URL https://trtt-voyage.github.io/trttvoyage-ashes-fall-king/index.html and source repo https://github.com/TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey. Added both as one Featured TRTT Projects entry in abu-taher README on feature/abu-taher-learning-journey-project-link-20261128. Project README describes a public Learn → Imagine → Build → Share learning journey; no SaaS/backend claim added. GitHub only. Live page fetch unavailable: rendering NOT VERIFIED. PR/CI pending. Memory-log append commit 35878b478e4a5d02e9945f7f68e8a26dc0f7e26d.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-learning-journey-pr9-state-20261128
+Created abu-taher PR #9 https://github.com/TRTT-VOYAGE/abu-taher/pull/9; one README project row added with both supplied URLs. PR OPEN, latest fetch mergeable=true; head 843755770a94baab290f03ff7ac3b98da55bd3f9. No workflow runs or commit statuses: CI NOT TESTED. Live URL rendering NOT VERIFIED. Not merged; awaiting explicit owner approval. GitHub only.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-master-franchise-saas-architecture-blueprint-20261128
+Owner requested implementation of the Diamond King Master Franchise three-universe vision in the Learning Journey repository. Inspected existing README, Master Franchise Vision, Product Overview, SaaS Roadmap, Design System/Review, Changelog, homepage, and static visual prototype; found concept-stage documentation and no implemented backend/auth/database/multi-user/billing. Decision: first create a proposed SaaS architecture blueprint covering Learning/Idea/SaaS universes, tenant boundaries, domain entities, roles, AI gateway/privacy controls, API boundaries, visual UX, security gates, free-first delivery, staged exit criteria, and single-user MVP. Franchise/partner model remains subject to legal/commercial validation. On feature/master-franchise-saas-architecture-v1-20261128 added MASTER-FRANCHISE-ARCHITECTURE.md and updated README.md and CHANGELOG.md. Commits: 5a4e506c9b29ad4d909353749c1f6896c3ec185b, b614eaa2f4cd2831cad5f850b7acea36197623de, 83fed7413d7c5743a26b56fb316b922cebd3685a. Post-write read-back, static validation, PR, CI, browser/device QA, deployment pending. No merge or production action.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-profile-master-franchise-universe-20261128
+Owner requested a redesign of the Abu Taher GitHub profile to reflect the Diamond King Master Franchise three-universe concept. Inspected main README and PR #9; PR #9 was already merged at c1d93b0c52ab587ef883f0923dd0bb06e22eeeaf. Kept Abu Taher as human founder/owner and reshaped README into Learning, Idea and SaaS universe navigation, Mermaid concept map, Master Franchise vision with explicit concept-stage limits, architecture proposal link, featured projects, existing verified social links, governance and transparency. Only README.md changed on feature/abu-taher-master-franchise-profile-universe-20261128; commit 192a6558912ba723444cc6bbc355ac0d24dd73d2. Post-write read-back, Mermaid render, accessibility/mobile QA, CI pending. No merge or deploy. 
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-abu-taher-product-delivery-capabilities-20261128
+Owner supplied nine product-development capability areas for the Abu Taher profile: Product Writing (complete English documentation), UI/UX (flows, wireframes, specifications), Branding (logo concepts, approved colours, visual identity), Development (code and revisions), Database (schema and architecture), Testing (test cases, bug analysis, verification), Security (threat models, privacy and permissions), Business (pricing research, SaaS model, launch plan), and GitHub (branches, PRs, reviews and delegated merge). Added these as scoped deliverables, not claims that all capabilities or products are live. Delegated merge is explicitly conditional on owner approval. Profile README-only change on feature/abu-taher-product-delivery-capabilities-20261128. Append-only memory branch feature/abu-taher-product-capabilities-memory-20261128. Pre-write inspection PASS; post-write read-back, PR and CI pending. GitHub-only; no GitLab/Blogger/Telegram/deployment/secrets.
+-->
+
+
+<!-- DR-TRTT-OPS-001 | 2026-11-28 | trtt-owner-delegated-routine-pr-merge-authority-20261128
+Owner explicitly delegated routine in-scope GitHub PR merge authority to the agent to reduce manual burden while unwell. Agent may create feature branches, PRs, review and merge low-risk documentation/design/code/test/planning changes when the diff is understood and applicable checks pass (or no checks exist and risk is low). After merge, read back target branch and report evidence. Pause for owner decision on failed checks, conflicts, destructive/unclear changes, secrets/credentials, account access, private data, security controls, DNS, billing/payment, legal commitments, production deployment, or live publishing/distribution. Do not repeatedly ask owner to merge routine PRs. Preserve append-only memory; never push directly to main. This trigger records delegation only; no product PR merged here. Source branch: feature/trtt-blogger-work-start-audit-20261128.
+-->
