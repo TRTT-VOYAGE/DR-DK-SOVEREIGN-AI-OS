@@ -3816,3 +3816,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** feature/local-gateway-static-file-allowlist-20261205.
 - **Status:** PR/CI verification pending.
 - **Marker:** local-gateway-static-file-allowlist-20261205.
+
+## 2026-12-05 — Native C ABI Python integration CI gap
+
+- **Finding:** the native platform workflow compiled and tested the C library on Linux/Windows and cross-built Android, but did not run Python `ctypes` integration against the compiled library. Its path filter also omitted `native_core.py`, `diamond_brain.py` and their integration tests, so bridge-only regressions could skip the native workflow.
+- **Change:** add those Python bridge/test paths to PR and main path filters, and add an Ubuntu job that builds the C shared library, explicitly sets `DRDK_C_CORE_LIBRARY` to the compiled artifact, and runs `tests.test_native_core` plus `tests.test_diamond_brain`. The native-core test requires the compiled C engine in this job rather than silently accepting the Python fallback.
+- **Safety:** GitHub-hosted CI only; no production runtime, model service, secrets, deployment or device access.
+- **Status:** PR/CI pending.
+- **Marker:** `native-ctypes-ci-integration-20261205`.
