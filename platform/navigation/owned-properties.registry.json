@@ -87,13 +87,14 @@
     "cloudflare_pages_or_custom_domains": []
   },
   "implementation_status": {
-    "central_registry": "proposed_in_this_pull_request",
-    "shared_navigation_component": "not_implemented",
+    "central_registry": "merged_in_main",
+    "shared_navigation_component": "diamond_king_hub_local_component_exists",
     "github_readme_adapters": "not_implemented",
     "blogger_theme_adapter": "not_implemented",
     "vercel_adapter": "not_implemented",
     "cloudflare_adapter": "not_implemented",
     "reciprocal_link_audit": "not_run",
-    "production_deployment": "not_authorized_or_performed"
+    "production_deployment": "not_authorized_or_performed",
+    "registry_to_hub_validation": "implemented_in_this_pull_request"
   }
 }
