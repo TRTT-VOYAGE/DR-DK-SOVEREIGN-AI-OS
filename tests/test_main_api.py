@@ -42,6 +42,14 @@ class LocalGatewayAPITests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     self.assertIn(expected, response.headers.get("Content-Type", ""))
 
+    def test_public_workspace_registry_is_served_as_json(self):
+        with urlopen(self.base_url + "/platform/navigation/saas-workspaces.json", timeout=3) as response:
+            self.assertEqual(response.status, 200)
+            self.assertIn("application/json", response.headers.get("Content-Type", ""))
+            registry = json.loads(response.read())
+        self.assertEqual(len(registry["workspaces"]), 9)
+        self.assertEqual(registry["workspaces"][0]["id"], "os")
+
     def test_repository_files_and_private_paths_are_not_served(self):
         forbidden = (
             "/main.py", "/diamond_brain.py", "/native_core.py",
