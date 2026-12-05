@@ -1,0 +1,43 @@
+name: DR-DK Blogger Draft Handoff Contract
+
+on:
+  pull_request:
+    paths:
+      - "scripts/export_blogger_draft_handoff.py"
+      - "tests/test_export_blogger_draft_handoff.py"
+      - "docs/BLOGGER-DRAFT-HANDOFF-CONTRACT-V1.md"
+      - ".github/workflows/blogger-draft-handoff-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-blogger-draft-handoff
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate syntax
+        run: python -m py_compile scripts/export_blogger_draft_handoff.py
+      - name: Run handoff safety tests
+        run: python -m unittest discover -s tests -p "test_export_blogger_draft_handoff.py" -v
+      - name: Build sample headless package
+        run: |
+          python scripts/headless_content_package.py --brief content/briefs/pipeline-proof-sample.json --output-root artifacts/headless-content
+          python scripts/export_blogger_draft_handoff.py --package-dir artifacts/headless-content/pipeline-proof-sample --output-root artifacts/blogger-handoff
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          request = json.loads(Path("artifacts/blogger-handoff/pipeline-proof-sample/blogger-draft-request.json").read_text())
+          assert request["isDraft"] is True
+          assert request["publication_status"] == "draft"
+          assert request["human_review_required"] is True
+          assert request["publication_performed"] is False
+          assert request["live_blogger_status"] == "NOT_TESTED"
+          print("PASS: sample package exported as a draft-only Blogger handoff request")
+          PY
