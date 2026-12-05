@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 7,
+  "implemented_trigger_count": 8,
   "active_trigger_ids": [
     1,
     2,
@@ -11,7 +11,8 @@
     4,
     5,
     6,
-    7
+    7,
+    8
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -145,11 +146,17 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Callback Integrity Audit",
-      "status": "planned",
-      "execution_mode": "not_implemented",
-      "owner_approval_required": true,
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
+      "owner_approval_required": false,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Run the existing ingress Worker callback tests using isolated fake event stores and synthetic callback secrets only",
+        "Reject missing, malformed and incorrect bearer credentials before any event-store mutation",
+        "Reject invalid event IDs, malformed JSON, unexpected fields, invalid result codes and task/attempt identity mismatches",
+        "Reject superseded attempts and conflicting terminal outcomes; acknowledge duplicate terminal outcomes without a second write",
+        "Verify private-runtime executor callbacks authenticate and forward only the exact validated terminal payload",
+        "Emit a non-secret deterministic CI receipt with production ingress, runtime, D1 and executor contact flags all false",
+        "Run the callback audit in GitHub Actions for explicit Trigger 008 dispatch and feature-branch validation"
       ]
     },
     {
