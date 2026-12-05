@@ -3790,3 +3790,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - This workflow is not a registry-specific JSON/schema test. Registry validation remains the direct JSON parse plus feature-branch read-back recorded above; no registry-specific CI status check was returned.
 - PR #301 remains OPEN / NOT MERGED. No approving review was returned. Do not mark the entire PR gate green solely from the trigger-panel workflow.
 - Marker: `t10-navigation-registry-workflow-followup-20261205`
+
+
+### T-11 navigation and memory PR status refresh — current-main follow-up — 2026-12-05
+
+- This addendum is based on current main after the T-10 registry PR #301 merged (commit `1897aee9ca30b91851d2cd86f6e251e5d8654b77`).
+- **TRTT-VOYAGE-ALL-LIVE PR #176** remains OPEN / NOT MERGED: https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/176.
+- Latest inspected PR #176 metadata: mergeable=true; compare 4 commits ahead / 3 behind; TRTT Repository CI, GitHub Pages safe build, and PR Asset & Syntax Validation succeeded; Netlify deploy-preview statuses succeeded. V106 owner-merge-only validation was skipped by design. The GitHub Advanced Security review is COMMENTED, not an approving human review.
+- No merge or production publish was performed. Reconcile branch history and confirm main-branch publishing effects before crossing the no-production-change boundary.
+- The prior T-11 memory PR #287 was closed as stale/diverged; PR #302 was also based on the previous main and became one commit behind after T-10 merge. This refreshed memory-only branch replaces PR #302; do not merge both.
+- Menu proposal remains 7 primary destinations; secondary travel destinations remain in existing page sections; Travel Tools URL and marker `787950` are preserved exactly.
+- Live mobile rendering and production Blogger theme are NOT TESTED / NOT CHANGED. No Blogger publication, Vercel deployment, Cloudflare/DNS, secrets, settings, visibility or permissions were changed.
+- Marker: `t11-navigation-status-refresh-r2-20261205`
