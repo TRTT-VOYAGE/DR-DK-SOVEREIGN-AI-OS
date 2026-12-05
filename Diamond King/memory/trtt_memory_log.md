@@ -4211,3 +4211,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Final branch read-back:** all five changed files fetched successfully; expected workflow, CI guard, documentation and memory evidence markers were present.
 - **Owner action:** review and merge PR #364 when satisfied. No agent merge was performed.
 - **Post-merge activation:** after merge, dispatch `.github/workflows/headless-content-review-pr.yml` from `main` to exercise the newly added artifact-to-Draft-PR workflow. That manual dispatch and its write-capable PR-creation job remain NOT TESTED until performed.
+
+
+## 2026-12-05 — Godown 30-resource promotion blueprint prepared
+
+- **Owner instruction:** Prepare the promotion blueprint for all 30 Godown candidates. Do not create a PR until the Owner explicitly requests it.
+- **Destination:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Source snapshot:** `TRTT-VOYAGE/DK-IDEAS-GODOWN` main `2fbab54d1c32673c68c2014b641aac180011d508`; selected registry blob `207483dcb1773c83c6c5b7d688c36083834d373b`; resource audit blob `93f13101e45e780851d5b6a4bb6b0932673c3054`.
+- **Branch:** `blueprint/godown-30-resource-promotion-20261205`, based on OS-AI main `10b87f6b6e0397364be57b24ef0141ec28a62001` (PR #364 merge commit).
+- **Files added:** `registry/godown-30-resource-promotion-plan.json`; `docs/GODOWN-30-RESOURCE-PROMOTION-BLUEPRINT.md`; `scripts/validate_godown_30_promotion_plan.py`; `tests/test_godown_30_promotion_plan.py`.
+- **Workflow updated:** `.github/workflows/godown-promotion-guard.yml` now includes the new manifest, validator, tests and blueprint paths, runs the plan validator, and discovers both promotion test files.
+- **Coverage:** 30/30 candidates classified in 3 batches of 10 with proposed treatment, priority, destination, risk notes, license/audit metadata and review gates.
+- **Safety:** All 30 remain `HOLD` / `NOT_TRANSFERRED`; 0 approvals, 0 transfer payloads; code copying and automatic transfer remain disabled. No source repository was modified. Proprietary, missing-license, AGPL, Sustainable Use/Enterprise, GPL, stale-fork and duplicate candidates have explicit stop conditions.
+- **Tests:** Validator and unit tests added; local execution NOT TESTED. GitHub Actions will run when a PR is requested/opened. No PR was created, per Owner instruction.
+- **Next step:** Owner may request PR creation from this prepared branch. Do not open it before that request.
