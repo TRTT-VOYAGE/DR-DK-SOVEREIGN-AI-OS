@@ -3771,3 +3771,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Live Pages verification:** NOT TESTED. The published URL could not be fetched by the available browser verifier, so do not claim the Pages deployment/cache has refreshed. Owner should reload the live URL after GitHub Pages finishes publishing; if the old header persists, investigate Pages build/source settings before changing any additional files.
 - **T-5 status:** Founder portfolio content PR #24 and rendered-header fix PR #25 are both MERGED. Repository README main read-back PASS. The live rendered page still needs owner-side visual confirmation. This does not create or complete the separate account-level `TRTT-VOYAGE/TRTT-VOYAGE` special profile README.
 - Marker: t5-founder-profile-header-markdown-render-fix-merged-20261205
+
+
+### T-11 navigation and memory PR status refresh — 2026-12-05
+
+- **TRTT-VOYAGE-ALL-LIVE PR #176** remains OPEN / NOT MERGED: https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/176.
+- Current PR metadata reports mergeable=true; compare is 4 commits ahead / 3 behind main. The latest inspected head has successful TRTT Repository CI, GitHub Pages safe build, and PR Asset & Syntax Validation; Netlify deploy-preview statuses are success. V106 owner-merge-only validation is skipped by design. A GitHub Advanced Security review is COMMENTED, not an approving human review.
+- No production merge or publish was performed. Keep this PR open until its branch is reconciled with current main and the effect of any main-branch GitHub Pages workflow is confirmed safe for the no-production-change boundary.
+- **OS-AI memory PR #287** is stale/diverged (2 ahead / 12 behind at inspection), with no review submissions and no status checks returned. This new memory-only branch is based on current main to avoid merging stale history; do not merge both memory PRs.
+- Menu scope remains a source proposal: 7 primary destinations, secondary destinations remain on existing page sections, Travel Tools destination/marker preserved. Live mobile rendering and production Blogger theme are NOT TESTED / NOT CHANGED.
+- No Blogger publication, Vercel deployment, Cloudflare/DNS, secrets, settings, visibility or permissions were changed.
+- Marker: `t11-navigation-status-refresh-20261205`
