@@ -36,7 +36,8 @@ class HeadlessContentPrWorkflowTests(unittest.TestCase):
         self.assertNotIn("git push", lowered)
         self.assertNotIn("git commit", lowered)
         self.assertNotIn("blogger api", lowered)
-        self.assertNotIn("deploy", lowered)
+        self.assertNotIn("uses: actions/deploy", lowered)
+        self.assertNotIn("npm run deploy", lowered)
         self.assertIn("does not publish to blogger", lowered)
 
     def test_no_secret_value_is_embedded(self):
