@@ -1,0 +1,80 @@
+name: "👑💎 DR-DK Headless Content — Draft PR Handoff"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-headless-content-pr-handoff
+  cancel-in-progress: false
+
+jobs:
+  build-review-package:
+    name: Build review-only editorial package
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate editorial package builder
+        run: python -m unittest tests.test_headless_content_package -v
+      - name: Build review-only packages
+        run: python scripts/headless_content_package.py --all --output-root artifacts/headless-content
+      - name: Upload generated review packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: drdk-headless-content-review-${{ github.run_id }}
+          path: artifacts/headless-content/
+          if-no-files-found: error
+          retention-days: 7
+
+  open-draft-review-pr:
+    name: Propose content package for owner review
+    if: github.ref == 'refs/heads/main'
+    needs: build-review-package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download generated review packages
+        uses: actions/download-artifact@v4
+        with:
+          name: drdk-headless-content-review-${{ github.run_id }}
+          path: content/review-packages
+      - name: Open or update a draft PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/headless-content-review
+          delete-branch: false
+          commit-message: "content: prepare headless editorial review package"
+          title: "content: prepare headless editorial review package"
+          body: |
+            ## Review package
+
+            This draft PR contains deterministic editorial packages built from the approved JSON briefs in `content/briefs/`.
+
+            - Draft-only output; human fact-check and owner review are required.
+            - Source-to-claim mappings and evidence manifests are retained.
+            - This workflow does not publish to Blogger or any external destination.
+            - No production deployment, merge, or external distribution is performed.
+
+            Review the generated article and evidence manifest under `content/review-packages/` before approving any later publication step.
+          draft: true
