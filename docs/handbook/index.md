@@ -6,6 +6,10 @@
 
 This is the curated handbook home for this repository. It documents the repository's role and verified operating guidance without claiming that untested integrations or production capabilities are live.
 
+## Central navigation
+
+- [Nine-repository Wiki index](nine-repository-index.md) — the directory for all nine independent repository handbooks.
+
 ## Handbook
 
 - [Architecture and boundaries](architecture.md)
@@ -21,7 +25,6 @@ This is the curated handbook home for this repository. It documents the reposito
 - [Nine-repository separation contract](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/docs/NINE-REPOSITORY-IDENTITY-AND-SEPARATION-CONTRACT.md)
 - [Security baseline](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/docs/SECURITY-BASELINE.md)
 - [License and provenance](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/docs/LICENSE-AND-PROVENANCE.md)
-
 
 ## Build and preview
 
