@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "project_code": "DR-TRTT-OPS-001",
+  "generated_on": "2026-12-05",
+  "purpose": "Evidence-led product portfolio plan for the nine owner-designated repository aliases. This is a planning and governance registry, not a claim that nine SaaS products are built or deployed.",
+  "source": "Live GitHub repository metadata, root file listings, README/product roadmap and LICENSE reads performed 2026-12-05; historical alias list recovered from prior owner-provided context.",
+  "portfolio_status": "DISCOVERY_AND_PRODUCT_DEFINITION",
+  "rules": {
+    "each_product_must_have_distinct_customer_problem": true,
+    "original_repository_does_not_prove_every_file_is_original": true,
+    "no_fork_or_imported_code_without_provenance_and_license_review": true,
+    "roadmap_is_not_implementation": true,
+    "no_live_publish_or_production_deploy_without_separate_approval": true,
+    "private_data_must_not_be_copied_into_public_products": true,
+    "runtime_enabled": false
+  },
+  "repositories": [
+    {
+      "number": 1,
+      "owner_alias": "TRTT-VOYAGE-ALL-LIVE",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+      "verified": true,
+      "repository_id": 1397728099,
+      "fork": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "existing_role": "TRTT Voyage website, publishing, travel content and digital tools",
+      "proposed_product": "TRTT Voyage Creator & Publishing Operations SaaS",
+      "product_problem": "Help small publishers manage sourced content, editorial review, reusable publishing workflows and multi-channel content operations.",
+      "current_evidence": "Large existing website/publishing repository with HTML, JS, Python, content, Blogger and workflow files; README distinguishes source preview from live production state.",
+      "current_stage": "EXISTING WEBSITE AND TOOLING; SAAS VALIDATION NOT DONE",
+      "license_evidence": "LICENSE file begins with MIT License; per-file provenance and third-party asset review remain required.",
+      "next_gates": [
+        "Inventory and isolate one publishing workflow",
+        "Review Blogger/Vercel integrations without publishing",
+        "Define tenant/data model and editorial permissions",
+        "Validate publisher problem with users",
+        "Build testable MVP and security controls"
+      ]
+    },
+    {
+      "number": 2,
+      "owner_alias": "DR-DK-SOVEREIGN-AI-OS",
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "verified": true,
+      "repository_id": 1475803227,
+      "fork": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "existing_role": "Governed AI/GitOps control plane and repository orchestration",
+      "proposed_product": "DR-DK Governed GitOps & AI Workflow Control Plane",
+      "product_problem": "Give small engineering teams a policy-gated way to route repository tasks, verify CI, record audit evidence and require owner approval.",
+      "current_evidence": "T-32 PR #311 merged; execution-worker and control-plane validation passed on PR head; read-only pilot only. Agent Bridge wake-up, cross-repository writes and autonomous publishing remain unproven.",
+      "current_stage": "CONTROL-PLANE PROTOTYPE; MULTI-TENANT SAAS NOT BUILT",
+      "license_evidence": "LICENSE file scopes MIT grant to original work authored by Abu Taher or contributors granting rights; third-party components excluded.",
+      "next_gates": [
+        "Diagnose and prove Agent Bridge handshake",
+        "Prove one opted-in repository task end-to-end",
+        "Add tenant isolation and permission model",
+        "Threat model GitHub App scopes and audit log",
+        "Validate customer demand"
+      ]
+    },
+    {
+      "number": 3,
+      "owner_alias": "TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "verified": true,
+      "repository_id": 1471727658,
+      "fork": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "existing_role": "Owner-facing command desk, project governance, memory and trace",
+      "proposed_product": "Diamond King Project Command & Evidence Workspace",
+      "product_problem": "Help solo founders and small teams coordinate tasks, approvals, project memories and verifiable delivery evidence.",
+      "current_evidence": "README and trttmagic.html exist; central append-only memory exists. Product customer workflow and multi-user SaaS runtime not verified.",
+      "current_stage": "INTERNAL OPERATIONS WORKSPACE; EXTERNAL SAAS NOT VALIDATED",
+      "license_evidence": "LICENSE file scopes MIT grant to original work authored by Abu Taher or contributors granting rights; third-party components excluded.",
+      "next_gates": [
+        "Separate internal owner-only controls from customer-facing features",
+        "Define project/task/approval data model",
+        "Add authentication and role-based access",
+        "Add export and audit integrity tests",
+        "Validate with external users"
+      ]
+    },
+    {
+      "number": 4,
+      "owner_alias": "TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "verified": true,
+      "repository_id": 1474749756,
+      "fork": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "existing_role": "Human-AI learning journal and project knowledge history",
+      "proposed_product": "Diamond Journey Evidence-Linked Project Journal",
+      "product_problem": "Preserve decisions, lessons, milestones and sources from AI-assisted work without dumping or automatically publishing private conversations.",
+      "current_evidence": "PRODUCT-OVERVIEW.md and SAAS-ROADMAP.md define concept, MVP and staged validation. Roadmap explicitly says Stage 0 concept documentation and no app/accounts/billing/deployment claimed.",
+      "current_stage": "CONCEPT DOCUMENTATION",
+      "license_evidence": "LICENSE file scopes MIT grant to original work authored by Abu Taher or contributors granting rights; third-party components excluded.",
+      "next_gates": [
+        "Owner review of product foundation",
+        "User interviews and problem validation",
+        "MVP spec and threat model",
+        "Single-user local prototype",
+        "Privacy/export tests"
+      ]
+    },
+    {
+      "number": 5,
+      "owner_alias": "TRTT-VOYAGE-FREE-TOOLS",
+      "repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "verified": true,
+      "repository_id": 1475402329,
+      "fork": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "existing_role": "Free tools catalogue, browser utilities and 500-tools discovery workspace",
+      "proposed_product": "TRTT Tools & Workflow Studio",
+      "product_problem": "Give freelancers, creators and travel users focused utilities that solve repeatable tasks with clear privacy boundaries.",
+      "current_evidence": "Multiple standalone HTML tools and TOOLS-CATALOG.md exist. T2-SAAS-PORTFOLIO.md describes 500 Tools Command Center as browser-local MVP with no accounts, cloud DB, payments or team collaboration.",
+      "current_stage": "BROWSER-LOCAL MVP / TOOL COLLECTION",
+      "license_evidence": "LICENSE file scopes MIT grant to original work authored by Abu Taher or contributors granting rights; third-party components excluded.",
+      "next_gates": [
+        "Select one narrow customer workflow",
+        "Test each tool's correctness and privacy",
+        "Consolidate only related tools",
+        "Add optional account/cloud sync after threat model",
+        "Validate willingness to pay"
+      ]
+    },
+    {
+      "number": 6,
+      "owner_alias": "ABU-TAHER",
+      "repository": "TRTT-VOYAGE/ABU-TAHER",
+      "verified": true,
+      "repository_id": 529331693,
+      "fork": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "existing_role": "Founder profile, CV and project portfolio",
+      "proposed_product": "Evidence-Backed Portfolio & Founder Profile Builder (hypothesis only)",
+      "product_problem": "Help independent professionals publish a verifiable portfolio and CV from structured projects, evidence and outcomes.",
+      "current_evidence": "README is a personal founder profile and portfolio; no product application or customer workflow identified.",
+      "current_stage": "PERSONAL PROFILE; SAAS HYPOTHESIS NOT VALIDATED",
+      "license_evidence": "LICENSE file scopes MIT grant to original documentation and work authored by Abu Taher or contributors granting rights; third-party assets excluded.",
+      "next_gates": [
+        "Do not turn personal profile into a SaaS without a distinct customer problem",
+        "If validated, create separate product boundaries and sample data",
+        "Never expose personal or private records",
+        "Build profile export and evidence verification prototype"
+      ]
+    },
+    {
+      "number": 7,
+      "owner_alias": "DK-IDEAS-GODOWN",
+      "repository": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+      "verified": true,
+      "repository_id": 1474891277,
+      "fork": false,
+      "visibility": "private",
+      "default_branch": "main",
+      "existing_role": "Private ideas warehouse, research references and preserved snapshots",
+      "proposed_product": "DR-DK Ideas & Provenance Workspace",
+      "product_problem": "Help teams capture ideas, sources, provenance and approval history before promoting concepts into products.",
+      "current_evidence": "README describes private intake/warehouse and explicit provenance gates; repository contains migration snapshots and preserved modules.",
+      "current_stage": "PRIVATE WAREHOUSE; SAAS NOT BUILT",
+      "license_evidence": "No root LICENSE file in the live root listing; imported snapshots may have separate upstream terms. Do not distribute or commercialize contents without per-module review.",
+      "next_gates": [
+        "Keep current warehouse private",
+        "Separate original product code from snapshots",
+        "Build clean-room product in a separate implementation boundary",
+        "Design encryption, tenant isolation and export",
+        "Review each imported module licence"
+      ]
+    },
+    {
+      "number": 8,
+      "owner_alias": "TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+      "verified": true,
+      "repository_id": 1471738231,
+      "fork": false,
+      "visibility": "public",
+      "default_branch": "main",
+      "existing_role": "Private continuity, protection and recovery workspace",
+      "proposed_product": "Diamond King Personal Continuity & Backup Vault",
+      "product_problem": "Help individuals keep encrypted, exportable project continuity records and recovery evidence under user-controlled access.",
+      "current_evidence": "README calls it a private workspace and protection rules require private-record handling; GitHub metadata currently reports PUBLIC. This visibility mismatch is unresolved and no change was made.",
+      "current_stage": "PROTECTION DOCUMENTATION; SAAS NOT BUILT; VISIBILITY MISMATCH",
+      "license_evidence": "No root LICENSE file in the live root listing.",
+      "next_gates": [
+        "Owner must decide visibility; do not change automatically",
+        "Security and data classification review",
+        "Design client-side encryption and recovery model",
+        "Independent restore and access-control tests",
+        "No customer data until threat model and safeguards pass"
+      ]
+    },
+    {
+      "number": 9,
+      "owner_alias": "TRTT-VOYAGE-DOAMOND-KING--CHAT-GPT6",
+      "repository": null,
+      "verified": false,
+      "repository_id": null,
+      "fork": null,
+      "visibility": null,
+      "default_branch": null,
+      "existing_role": "Owner-provided alias not resolved to a live repository",
+      "proposed_product": null,
+      "product_problem": null,
+      "current_evidence": "Exact owner-scoped repository lookup returned 404; alternate spelling search did not return a match. Historical provenance registry contains a similar but not matching alias; it is not sufficient to substitute.",
+      "current_stage": "UNRESOLVED — NO PRODUCT ASSIGNED",
+      "license_evidence": "NOT VERIFIED",
+      "next_gates": [
+        "Recover exact current repository URL or ID before assigning product identity"
+      ]
+    }
+  ],
+  "portfolio_decisions": [
+    "Do not call all nine SaaS products built. Current evidence ranges from existing web tooling to concept-only plans and protected workspaces.",
+    "The nine aliases represent a mixed portfolio: products, control-plane infrastructure, founder identity, private governance and memory repositories.",
+    "A repository marked fork=false is a first-party repository candidate, not proof that every file is original or commercially reusable.",
+    "The two private-workspace roles require privacy-first architecture; Private Vault is currently PUBLIC despite its README describing a private workspace.",
+    "The ninth alias remains unresolved; no substitute repository is silently selected.",
+    "No production deployments, live publishing, repository visibility changes, secrets access, or multi-repository writes are authorized by this portfolio plan."
+  ]
+}
