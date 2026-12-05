@@ -3804,3 +3804,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Existing 237-result visibility/default-branch snapshot remains a separate metadata snapshot. No repository visibility, content, settings, permissions, secrets, branch or deployment was changed.
 - The earlier T-7 PR #300 is now one commit behind current main after T-10 merge. This refreshed audit checkpoint is based on current main; do not merge both audit memory PRs.
 - Marker: `t7-fleet-fork-classification-20261205`
+
+
+#### T-7 Private Vault visibility confirmation — 2026-12-05
+
+- Re-read GitHub repository metadata for `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`: visibility is **PUBLIC**, default branch `main`, size 56 KB, archived=false.
+- Read the root README from main. It explicitly describes the repository as a private continuity/protection workspace and repeatedly instructs that private records remain private.
+- This confirms a PUBLIC metadata vs PRIVATE-purpose documentation mismatch. It does NOT prove that secret values or private records are currently present in the repository.
+- Sensitive-file, full tree, commit-history, secret scanning and content audit remain NOT TESTED. No further files were opened in this checkpoint.
+- No visibility change, content change, permission change, secret rotation, repository setting change or public/private migration was performed. Owner decision required before any visibility action.
+- Marker: `t7-private-vault-public-metadata-readme-confirmation-20261205`
