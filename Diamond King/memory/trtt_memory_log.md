@@ -4138,3 +4138,31 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Readiness:** retain the existing nine-repository readiness scores and 29.4% overall baseline. DR-DK-SAAS-NEW remains 40% until browser-level behavior and secure hosted runtime are proven; this contribution is not cross-repository integration evidence.
 - **Safety:** no direct main write, merge, production deployment, publishing, secrets/settings change, Wiki edit, or destructive operation. README/live redesign deferred as requested.
 - **Next executable task:** add browser-level functional tests and harden validation/import integrity; then design hosted identity, tenant isolation and persistence before any multi-user SaaS claim.
+
+
+## 2026-12-05 — Godown promotion gate PR handoff
+
+- **Owner direction:** Prepare a GitHub-rules-compliant path for bringing selected Godown resources into DR-DK OS-AI; Owner will review and merge.
+- **Target:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, private repository, default branch `main`; no direct main write.
+- **Source:** `TRTT-VOYAGE/DK-IDEAS-GODOWN`, main commit `2fbab54d1c32673c68c2014b641aac180011d508`; source registry blob `207483dcb1773c83c6c5b7d688c36083834d373b`.
+- **Contribution:** Added `registry/godown-promotion-intake.json` (30 candidate references), `scripts/validate_godown_promotion.py`, `tests/test_godown_promotion.py`, `.github/workflows/godown-promotion-guard.yml`, and `docs/GODOWN-PROMOTION-GATE.md`.
+- **Safety state:** all 30 candidates remain `HOLD`; reuse approvals 0; transfers 0; code copying and automatic transfer disabled. No source code was copied or executed. No secrets, production settings, publishing or deployment touched.
+- **Branch:** `feat/godown-promotion-gate-20261205`.
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/363 — open; Owner review/merge required.
+- **Commit before this memory append:** `0aacb3c17e54bc42b11a68f2065aabbf262f5b2f` (documentation command alignment); workflow update commit `1a8091ee0bc194ba730d54f89accb83795488f65`.
+- **Validation:** GitHub Actions run 47573315116 was observed in progress on the initial PR head; final test result and final-head checks pending. Unit tests are configured through unittest discovery.
+- **Read-back:** the five implementation files were fetched from the feature branch. Final read-back after the memory append and exact-head CI verification remain pending.
+- **Boundary:** This PR implements the promotion gate only; it does not approve any resource for reuse or transfer.
+
+
+### Verification addendum — Godown promotion gate PR #363
+
+- **Exact pre-addendum PR head:** `635898e7032f0a9a464a7b6665e267aaddc48511`.
+- **GitHub Actions — promotion gate:** run `47573380813`, job `validate-promotion-gate`, completed SUCCESS. Both `Validate intake policy` and `Run promotion-gate unit tests` completed SUCCESS.
+- **GitHub Actions — documentation:** run `47573380864`, job `Build MkDocs handbook`, completed SUCCESS.
+- **GitHub Actions — router:** run `47573380830`, job `Test and validate governed route`, completed SUCCESS; the optional route-validation step was SKIPPED, not counted as a route test.
+- **Read-back:** all six changed files fetched from the PR branch; all six expected contents were present. File list: registry manifest, validator, unit tests, workflow, promotion-gate documentation, and this append-only memory log.
+- **Safety invariant:** manifest records 30 candidates, 0 approved, 0 transferred; every candidate remains HOLD / NOT_APPROVED / NOT_TRANSFERRED.
+- **Local execution:** NOT TESTED. CI is the test evidence.
+- **PR:** #363 remains OPEN and unmerged. The creation response initially reported mergeable=false while checks were running; the connector does not expose a fresh mergeability field in its PR search response, so final mergeability is NOT VERIFIED. Owner review/merge remains pending.
+- **No production action:** no source code transfer, deployment, publication, secret/settings change or main-branch write occurred.

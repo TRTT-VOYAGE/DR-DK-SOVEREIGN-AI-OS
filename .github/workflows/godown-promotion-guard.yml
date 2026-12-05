@@ -1,0 +1,36 @@
+name: Godown Promotion Gate
+
+on:
+  pull_request:
+    paths:
+      - "registry/godown-promotion-intake.json"
+      - "scripts/validate_godown_promotion.py"
+      - "tests/test_godown_promotion.py"
+      - ".github/workflows/godown-promotion-guard.yml"
+      - "Diamond King/memory/trtt_memory_log.md"
+  push:
+    branches: [main]
+    paths:
+      - "registry/godown-promotion-intake.json"
+      - "scripts/validate_godown_promotion.py"
+      - "tests/test_godown_promotion.py"
+      - ".github/workflows/godown-promotion-guard.yml"
+      - "Diamond King/memory/trtt_memory_log.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-promotion-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate intake policy
+        run: python scripts/validate_godown_promotion.py
+      - name: Run promotion-gate unit tests
+        run: python -m unittest discover -s tests -p 'test_godown_promotion.py' -v
