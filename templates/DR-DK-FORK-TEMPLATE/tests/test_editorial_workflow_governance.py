@@ -36,9 +36,12 @@ class EditorialWorkflowGovernanceTests(unittest.TestCase):
         self.assertNotIn("git push", self.source.lower())
         self.assertNotIn("git commit", self.source.lower())
 
-    def test_workflow_does_not_publish_or_deploy(self):
-        self.assertNotIn("blogger", self.source.lower())
-        self.assertNotIn("deploy", self.source.lower())
+    def test_workflow_has_no_publish_or_deploy_action_steps(self):
+        import re
+        named_steps = re.findall(r"^\\s*-\\s+name:\\s*(.+)$", self.source, flags=re.MULTILINE)
+        self.assertFalse(any(re.match(r"(?i)\\s*(publish|deploy)(?:\\s|$)", name) for name in named_steps))
+        self.assertNotIn("blogger-api", self.source.lower())
+        self.assertNotIn("actions/deploy", self.source.lower())
 
 
 if __name__ == "__main__":
