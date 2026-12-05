@@ -4,7 +4,7 @@
   "owner": "TRTT-VOYAGE",
   "verified_at": "2026-12-05",
   "purpose": "Canonical live-verified owner map for the nine repositories designated for DR-DK OS-AI reporting. This map records repository identity and a conservative readiness baseline; it does not claim that cross-repository runtime integration is complete.",
-  "source": "Live GitHub repository metadata and main-branch commits fetched on 2026-12-05; PR #334 and ALL-LIVE PR #8/#9 states reconciled live on 2026-12-05.",
+  "source": "Live GitHub repository metadata, main-branch commits, PR #335 merge state and current Actions runs verified on 2026-12-05.",
   "readiness_rubric": {
     "role_and_governance_contract": 10,
     "executable_capability": 25,
@@ -27,11 +27,11 @@
       "archived": false,
       "role": "TRTT Voyage website, Blogger/content source and digital tools",
       "readiness_percent": 45,
-      "latest_evidence": "Main commit 3c7a24b6b3bd8e428fc4b9fbc321594911e4e285 verified. PR #8 is CLOSED without merge; PR #9 remains OPEN and not mergeable. Both reference head a5d8cc130eb9f2b114fb5d1fd7d7b5ac62d76fcc but have different base SHAs.",
-      "tests_and_integrations": "Existing website/content/tool workflows remain; PR #8/#9 do not prove a merged Blogger publisher. Live Blogger API create/read-back and tested OS control-plane connection remain NOT TESTED.",
+      "latest_evidence": "Main commit 3c7a24b6b3bd8e428fc4b9fbc321594911e4e285 verified. Two separate draft-capable paths exist: trtt_787950_master.py via trtt-787950-bot.yml, and central opted-in HTML intake via trtt-central-draft-ingest.yml. PR #8 and #9 are both CLOSED without merge.",
+      "tests_and_integrations": "Code uses Blogger OAuth env secrets, inserts with isDraft=True and reads back status=DRAFT in both paths. Tests inspected use mocked Blogger services; no run for either workflow appeared in the latest 100 Actions records retrieved. Real Blogger draft create/read-back remains NOT TESTED.",
       "blockers": [
-        "PR #9 remains open and not mergeable; PR #8 was closed without merge",
-        "Live Blogger API draft create/read-back not proven",
+        "Owner must designate one canonical Blogger draft workflow; two distinct draft-capable paths exist",
+        "Real Blogger OAuth connection and draft create/read-back have not been independently verified",
         "Cross-repository OS control-plane connection not proven"
       ],
       "latest_main_commit": "3c7a24b6b3bd8e428fc4b9fbc321594911e4e285"
@@ -47,14 +47,14 @@
       "archived": false,
       "role": "Governance, policy, orchestration, product and content pipelines",
       "readiness_percent": 50,
-      "latest_evidence": "PR #332 merged as 98df950eb9b9615e9252cd0c94b87fe60de76677; PR #333 merged as c1e935760c7030ef74a96b712387a4b4a62da682; PR #334 merged as 1a8fd45d293b83cbaae36b313d3e45a478972197 on 2026-12-05.",
-      "tests_and_integrations": "Headless content pipeline and Blogger draft-handoff contract CI succeeded; PR #334 dedicated run 47513343637 and full Python test run 47513343628 succeeded; post-merge workflows 47513545023, 47513545009 and 47513544324 succeeded. Real Blogger draft creation/read-back, hosted runtime and cross-repository write orchestration remain NOT TESTED.",
+      "latest_evidence": "PR #335 merged at 2026-12-05T11:44:49Z as 85dc66f12ffdd93a3997fdfd348d5d987dcfea9c; it reconciles the nine-repository map, readiness report and append-only memory.",
+      "tests_and_integrations": "On merged main commit 85dc66f12ffdd93a3997fdfd348d5d987dcfea9c, Diamond King Hub Validation run 47516031443, DR-DK Auto-Pilot run 47516031424 and 100 Trigger Execution Worker run 47516031450 completed SUCCESS. Live Blogger draft creation/read-back, hosted runtime and cross-repository write orchestration remain NOT TESTED.",
       "blockers": [
         "Hosted runtime end-to-end operation not proven",
         "Cross-repository write orchestration not proven",
         "Blogger API draft creation and read-back not implemented or tested; handoff exporter is local/offline only"
       ],
-      "latest_main_commit": "1a8fd45d293b83cbaae36b313d3e45a478972197"
+      "latest_main_commit": "85dc66f12ffdd93a3997fdfd348d5d987dcfea9c"
     },
     {
       "number": 3,

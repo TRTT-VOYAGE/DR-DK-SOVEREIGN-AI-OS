@@ -16,7 +16,7 @@ A missing or unverified capability scores zero for that component. Overall nine-
 
 | Repository | Role in the system | Score | Evidence / principal gap |
 |---|---|---:|---|
-| [TRTT-VOYAGE-ALL-LIVE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE) | Website, Blogger publishing/content source, digital tools | 45% | Large existing website/content/tool codebase and editorial workflows. Live Blogger API publishing and tested OS control-plane connection not established in this baseline. |
+| [TRTT-VOYAGE-ALL-LIVE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE) | Website, Blogger publishing/content source, digital tools | 45% | Main contains two Blogger draft-capable paths with `isDraft=true` and DRAFT read-back code; mocked tests exist. No recent workflow run or live Blogger request was verified; one canonical writer still needs Owner designation. |
 | [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Governance, policy, orchestration, product/content pipelines | 50% | Control-plane code, worker/bridge code, tests and GitHub Actions exist. New headless content package workflow CI passed. Hosted runtime, cross-repository write orchestration and production operation remain unproven. |
 | [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) | Owner control desk, append-only memory, trigger and evidence hub | 35% | Memory, scripts, workflows and dashboard sources exist. A verified live trigger-to-execution loop across all nine repositories is not established. |
 | [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) | Public learning journal, milestones and curated project narrative | 20% | Documentation and project records exist. No tested OS execution integration established. |
@@ -35,10 +35,30 @@ A missing or unverified capability scores zero for that component. Overall nine-
 - OS-AI PR [#334](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/334) merged at 2026-12-05T11:15:34Z as `1a8fd45d293b83cbaae36b313d3e45a478972197`; adds the offline, draft-only Blogger handoff exporter, eight unit tests, workflow and documentation.
 - PR #334 dedicated validation [run #47513343637](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513343637) and full Python test [run #47513343628](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513343628) completed SUCCESS. Post-merge runs [#47513545023](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513545023), [#47513545009](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513545009), and [#47513544324](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47513544324) completed SUCCESS.
 - Blogger handoff contract: eight dedicated tests PASS; full Python suite reported 167 tests PASS; sample package/export safety assertions PASS. This is a portable local request only; it does not call Blogger or create/read back a real draft. `live_blogger_status=NOT_TESTED`.
-- ALL-LIVE PR [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/8) is CLOSED without merge. PR [#9](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/9) remains OPEN and not mergeable. Both point to head `a5d8cc130eb9f2b114fb5d1fd7d7b5ac62d76fcc`, but their base SHAs differ; neither is proof of a merged Blogger publisher.
+- ALL-LIVE PR [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/8) is CLOSED without merge. PR [#9](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/9) is also CLOSED without merge. Both PRs remain unmerged; neither is proof of a merged Blogger publisher.
 - The nine-repository readiness rubric is unchanged; overall remains **29.4%**. PR #334 adds a tested offline handoff but does not establish cross-repository runtime integration or live Blogger operation.
 - The Private Vault repository remains public according to GitHub API despite its restricted-vault role. This is flagged for owner/security review; no visibility or content changes were made.
 
 ## Update rule
 
 At every work session, inspect all nine current repository states and update scores only where new evidence supports a change. Do not copy the previous score blindly. Record exact PR, commit, CI and integration proof. Never count plans, README badges or mocked tests as live operation.
+
+
+## 2026-12-05 — PR #335 merge and nine-repository state refresh
+
+- **Live repository verification:** all nine designated repositories resolve under owner `TRTT-VOYAGE`, default branch `main`, and `archived=false`. Current main commits were fetched from GitHub API and recorded in the canonical registry.
+- **OS-AI reconciliation:** PR [#335](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/335) is CLOSED and MERGED at 2026-12-05T11:44:49Z; main is now `85dc66f12ffdd93a3997fdfd348d5d987dcfea9c`. This merge updates the owner map, baseline report and append-only memory.
+- **Post-merge Actions:** [Diamond King Hub Validation #47516031443](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47516031443), [DR-DK Auto-Pilot #47516031424](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47516031424), and [100 Trigger Execution Worker #47516031450](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47516031450) completed SUCCESS on the merged main commit.
+- **ALL-LIVE correction:** PR [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/8) and PR [#9](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/9) are both CLOSED without merge. No Blogger publisher integration is proven by either PR. Live Blogger draft creation/read-back remains NOT TESTED.
+- **Security finding unchanged:** GitHub reports the Private Vault repository as PUBLIC despite its restricted-vault role. Owner/security decision is required; no visibility or content change was made.
+- **Readiness unchanged:** scores remain 45, 50, 35, 20, 40, 20, 25, 15, 15; unweighted overall 29.4%. This bookkeeping/status correction adds no runtime or cross-repository integration points.
+- **Safety:** registry/report/memory correction only on a feature branch; no direct main write, merge, delete, publish, deploy, secret or production-setting change.
+
+
+## ALL-LIVE Blogger implementation inspection — 2026-12-05
+
+- Main `trtt_787950_master.py` obtains OAuth configuration from `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, and `BLOGGER_REFRESH_TOKEN`; it calls Blogger posts.insert with `isDraft=True` and reads the post back to require `status=DRAFT`. Its scheduled/manual workflow is `.github/workflows/trtt-787950-bot.yml`.
+- Main `scripts/ingest_trtt_public_repo_drafts.py` scans only allowlisted public source repositories for explicit HTML draft markers or exact pinned blob SHAs; it invokes `scripts/create_blogger_html_draft.py`, which also inserts as draft and reads back DRAFT status. Its scheduled/manual workflow is `.github/workflows/trtt-central-draft-ingest.yml`.
+- Tests inspected use fake Blogger services/synthetic credentials; they do not prove a live Blogger connection. Neither workflow appeared in the latest 100 ALL-LIVE Actions run records retrieved in this audit. Live draft creation/read-back therefore remains NOT TESTED.
+- Two distinct Blogger draft-capable workflows create a single-writer governance decision. The Owner must designate the canonical path and confirm target blog boundaries before enabling or relying on either as the unified OS-AI writer. No third writer was added.
+- ALL-LIVE PR #8 and #9 are both CLOSED without merge; neither PR status changes the code already present on main.
