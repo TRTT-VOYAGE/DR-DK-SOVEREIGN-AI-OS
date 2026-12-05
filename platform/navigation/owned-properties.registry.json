@@ -23,7 +23,8 @@
       "kind": "website",
       "url": "https://trttvoyage.com",
       "verification": "owner-supplied canonical website",
-      "status": "known_url_live_status_not_checked"
+      "status": "known_url_live_status_not_checked",
+      "platform_context": "TRTT repository documents Blogger publishing and theme workflows; custom-domain provider/live Blogger theme installation not independently verified."
     },
     {
       "id": "trtt-voyage-github",
@@ -72,6 +73,54 @@
       "url": "https://buymeacoffee.com/engrtaher20",
       "verification": "owner-supplied exact profile URL in prior project context",
       "status": "owner_supplied_url_live_status_not_checked"
+    },
+    {
+      "id": "dr-dk-saas-new",
+      "label": "TRTT Voyage Free Tools & SaaS",
+      "kind": "github-repository",
+      "url": "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "verification": "public repository metadata and README",
+      "status": "verified_public_repository"
+    },
+    {
+      "id": "whatsapp-channel",
+      "label": "TRTT Voyage WhatsApp Channel",
+      "kind": "social-channel",
+      "url": "https://whatsapp.com/channel/0029Vb8co9VDeONEz0B5e51M",
+      "verification": "owner-published public profile link in TRTT repository README",
+      "status": "owner_documented_url_live_status_not_checked"
+    },
+    {
+      "id": "telegram-channel",
+      "label": "TRTT News 24 BD Telegram",
+      "kind": "social-channel",
+      "url": "https://t.me/trttnews24bd",
+      "verification": "owner-published public profile link in TRTT repository README",
+      "status": "owner_documented_url_live_status_not_checked"
+    },
+    {
+      "id": "facebook-page",
+      "label": "TRTT Voyage Facebook Page",
+      "kind": "social-page",
+      "url": "https://www.facebook.com/profile.php?id=61595319351601",
+      "verification": "owner-published public profile link in TRTT repository README",
+      "status": "owner_documented_url_live_status_not_checked"
+    },
+    {
+      "id": "codepen-profile",
+      "label": "Abu Taher CodePen",
+      "kind": "creator-profile",
+      "url": "https://codepen.io/Abu-Taher-the-styleful",
+      "verification": "owner-published public profile link in TRTT repository README",
+      "status": "owner_documented_url_live_status_not_checked"
+    },
+    {
+      "id": "vercel-project",
+      "label": "TRTT Voyage Vercel project URL",
+      "kind": "vercel-project-url",
+      "url": "https://cocvghuj-trtt-news-bot.vercel.app/",
+      "verification": "listed as Vercel project domain in ALL-LIVE README; public alias not independently confirmed",
+      "status": "owner_documented_public_availability_not_verified"
     }
   ],
   "pending_owner_urls": {
@@ -84,16 +133,18 @@
     "tiktok": null,
     "other_social_profiles": [],
     "vercel_production_pages": [],
-    "cloudflare_pages_or_custom_domains": []
+    "cloudflare_pages_or_custom_domains": [],
+    "cloudflare_public_worker_urls": []
   },
   "implementation_status": {
-    "central_registry": "proposed_in_this_pull_request",
-    "shared_navigation_component": "not_implemented",
-    "github_readme_adapters": "not_implemented",
-    "blogger_theme_adapter": "not_implemented",
-    "vercel_adapter": "not_implemented",
-    "cloudflare_adapter": "not_implemented",
-    "reciprocal_link_audit": "not_run",
+    "central_registry": "updated_on_feature_branch_with_owner_documented_social_and_vercel_destinations",
+    "shared_navigation_component": "implemented_in_os_ai_and_mirrored_to_public_first_party_repositories_on_feature_branches",
+    "github_readme_adapters": "prepared_on_public_first_party_repository_branches",
+    "github_pages_adapter": "implemented_in_os_ai_command_center_learning_journey_tools_and_all_live_build_pipeline_source",
+    "blogger_theme_adapter": "draft_snippet_prepared_in_all_live_repository_not_installed",
+    "vercel_adapter": "all_live_build_pipeline_source_updated_no_deployment_performed",
+    "cloudflare_adapter": "blocked_public_destination_url_not_supplied_or_verified",
+    "reciprocal_link_audit": "source_level_navigation_injection_prepared_live_reciprocal_link_audit_not_run",
     "production_deployment": "not_authorized_or_performed"
   }
 }
