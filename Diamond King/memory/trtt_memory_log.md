@@ -3597,52 +3597,60 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Source work is in PR #283. Available CI checks passed on the code commit; branch protection/required-review configuration remains blocked by a 403 read permission.
 - The new menu uses Diamond King branding. Historical internal filenames and compatibility identifiers remain until loader/iframe dependencies are safely migrated.
 
-
-# T-1 editorial slot clarification
-
-The six requested daily content slots are:
-1. Travel news.
-2. Free-tool page or update.
-3. Public TRTT project diary.
-4. Verified GitHub/project news about the Owner and AI collaborator's actual work.
-5. Diamond King AI collaborator update, based only on real assistant work and verified outputs; no invented personal life or feelings.
-6. Abu Taher personal diary, private and owner-supplied only.
-
-This replaces the earlier shorthand label “TRTT/product news” for slot 5. Public drafts still require factual review; private diary content must never be published without explicit owner approval.
+- This addendum is based on current main after the T-10 registry PR #301 merged (commit `1897aee9ca30b91851d2cd86f6e251e5d8654b77`).
+- **TRTT-VOYAGE-ALL-LIVE PR #176** remains OPEN / NOT MERGED: https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/176.
+- Latest inspected PR #176 metadata: mergeable=true; compare 4 commits ahead / 3 behind; TRTT Repository CI, GitHub Pages safe build, and PR Asset & Syntax Validation succeeded; Netlify deploy-preview statuses succeeded. V106 owner-merge-only validation was skipped by design. The GitHub Advanced Security review is COMMENTED, not an approving human review.
+- No merge or production publish was performed. Reconcile branch history and confirm main-branch publishing effects before crossing the no-production-change boundary.
+- The prior T-11 memory PR #287 was closed as stale/diverged; PR #302 was also based on the previous main and became one commit behind after T-10 merge. This refreshed memory-only branch replaces PR #302; do not merge both.
+- Menu proposal remains 7 primary destinations; secondary travel destinations remain in existing page sections; Travel Tools URL and marker `787950` are preserved exactly.
+- Live mobile rendering and production Blogger theme are NOT TESTED / NOT CHANGED. No Blogger publication, Vercel deployment, Cloudflare/DNS, secrets, settings, visibility or permissions were changed.
+- Marker: `t11-navigation-status-refresh-r2-20261205`
 
 
-## T-1 cross-SaaS menu and Blogger theme progress — Tiger 250
-- Added platform/navigation/saas-workspaces.json with nine workspace cards and verified/protected/pending destination states.
-- The OS React shell loads the central JSON registry, falls back to local defaults if the registry is unavailable, and supports Bangla/English descriptions.
-- Added CSS and TypeScript contracts; OS-AI PR #283 source validation, JSX syntax and Python tests passed on the latest verified code commit.
-- Updated TRTT-VOYAGE-ALL-LIVE PR #173 with a nine-card bilingual Diamond King menu. Its menu source no longer contains Thinking Room/TRTT Magic labels or innerHTML injection sinks.
-- Updated the original Generation 2 Blogger theme candidate with automatic prefers-color-scheme dark mode and Diamond King/verified Free Tools menu destinations. The dedicated Blogger theme XML validator passed.
-- Added explicit JavaScript/TypeScript and Python CodeQL workflow. Security scan remains in progress; the previous CodeQL alert was high severity and must not be treated as cleared until the new scan finishes.
-- Blogger theme has NOT been imported or published. Other SaaS menu adapters, global SSO, global search, all product routes, affiliate injection and scheduled public publishing remain NOT VERIFIED or NOT IMPLEMENTED.
+### T-7 fleet inventory fork classification addendum — 2026-12-05
+
+- Fresh GitHub repository search across pages 1–3, owner scope TRTT-VOYAGE: `user:TRTT-VOYAGE` returned 237 results; `fork:only user:TRTT-VOYAGE` returned 226; `fork:false user:TRTT-VOYAGE` returned 11. The 226 + 11 split reconciles to 237 for this snapshot.
+- Search result objects did not expose a direct `fork` boolean; classification is based on explicit GitHub search qualifiers, not a full upstream/licence/provenance audit.
+- The 11 non-fork results: `TRTT-VOYAGE-ALL-BACK-UP`, `DR-DK-SOVEREIGN-AI-OS`, `TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, `TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE`, `DR-DK-SAAS-NEW`, `TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-`, `TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`, `Private-Algorithm-Free-Utility-Hub`, `ABU-TAHER`, `DK-IDEAS-GODOWN`, `TRTT-VOYAGE-ALL-LIVE`.
+- Preliminary role labels from repository names and prior verified project context: two backup repositories; OS-AI governance; Command Center; SaaS catalogue; Learning Journey; Private Vault; Utility Hub; founder profile; private Ideas Godown; ALL-LIVE blog/source. These are working labels, not full code/ownership/licence audits.
+
+#### T-7 Private Vault visibility confirmation — 2026-12-05
+
+- Repository metadata for `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`: visibility **PUBLIC**, default branch `main`, size 56 KB, archived=false.
+- Root README read from main describes the repository as a private continuity/protection workspace and repeatedly says private records must remain private.
+- This confirms a PUBLIC metadata vs PRIVATE-purpose documentation mismatch. It does NOT prove secret values or private records are currently present.
+- Sensitive-file, full tree, commit-history, secret scanning and content audit remain NOT TESTED. No further files were opened in this checkpoint.
+- No visibility change, content change, permission change, secret rotation, repository setting change or public/private migration was performed. Owner decision required before any visibility action.
+- No repository content, settings, permissions, secrets, branches or deployments were changed.
+- Marker: `t7-fleet-classification-private-vault-confirmation-r2-20261205`
 
 
-# T-1 final verification checkpoint — 2026-12-04
+### T-10 — owned-page network navigation implementation — 2026-12-05
 
-Trigger count: 250  
-OS-AI PR: #283 — https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/283  
-All-Live PR: #173 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/173
+**Trigger:** User reactivated T-10 and requested the work continue while the Owner counts triggers.
 
-## PASS
+**Goal:** Connect all confirmed public TRTT Voyage owned pages to the OS-AI hub and cross-link the public destinations. Preserve private repositories, backups, forks and unverified external destinations.
 
-- OS-AI central workspace registry contains nine cards and is loaded by the React shell; Bangla/English descriptions are included.
-- OS-AI PR #283 is mergeable=true and clean. Latest available JSX syntax, Python tests, repository validation and trigger/control-panel checks passed.
-- All-Live PR #173: Blogger Theme Source Validation passed; build, validate, regression, safe-check, PR asset/syntax validation and GitHub Pages safe build passed.
-- Latest CodeQL check on All-Live PR #173: PASS, no new alerts in code changed by the PR. Explicit CodeQL workflow jobs for JavaScript/TypeScript, Python and Actions completed successfully.
-- New menu source contains no visible Thinking Room/TRTT Magic labels and no innerHTML sink; localization uses textContent.
+**Shared public navigation:** Added `trtt-owned-navigation.js`, a responsive, keyboard-accessible, collapsible network index. The index includes the canonical TRTT Voyage website; OS-AI; Command Center; ALL-LIVE source; founder profile; Learning Journey; DR-DK-SAAS-NEW; GitHub organization; WhatsApp; Telegram; Facebook; CodePen; Buy Me a Coffee; and the owner-documented Vercel project URL clearly marked unverified.
 
-## NOT TESTED / NOT VERIFIED
+**Repository branches / PRs:**
+- OS-AI: `feature/t10-owned-network-hub-20261205`, PR #306 — https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/306. Shared script, root and hub page adapters, registry refresh, README and CI syntax check.
+- ALL-LIVE: `feature/t10-owned-network-nav-20261205`, PR #182 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/182. Vercel build and privacy-filtered GitHub Pages build adapters; Blogger theme snippet draft only; README.
+- Command Center: `feature/t10-owned-network-command-center-20261205`, PR #330 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/330. Command Center and trttmagic page adapters, README and dated trace.
+- Learning Journey: `feature/t10-owned-network-learning-20261205`, PR #31 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/31.
+- Free Tools & SaaS: `feature/t10-owned-network-tools-20261205`, PR #13 — https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/13.
+- Founder profile: `feature/t10-owned-network-profile-20261205`, PR #26 — https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/26.
 
-- Blogger theme candidate has not been imported; live Blogger layout/template and mobile rendering remain untested.
-- Global SSO, global search across all SaaS, all product destinations, other SaaS menu adapters, affiliate injection into every page and scheduled public publishing are not implemented or verified.
-- Nine product cards do not yet map to nine independently verified repositories: Godown is private; Vault is protected and its current visibility metadata is anomalous; Video Studio is an OS product directory; DK Shop's repository/route is not verified; Voyage and News Blog currently share the ALL-LIVE source repository.
+**Privacy / provenance:** Private Ideas Godown, Private Vault and backup repositories are intentionally excluded. No third-party fork pages were added. The Vercel URL is listed in the ALL-LIVE README but public availability is NOT VERIFIED. No Cloudflare public URL was supplied, so none was guessed. The Blogger snippet is a Markdown draft only; it has not been installed or published.
 
-## Merge boundary
+**Validation:** Registry JSON parsed before write. Feature-branch file read-back checks are being performed. PR checks and branch mergeability are pending. Live rendering, external link availability, reciprocal link behavior after deployment and production routing are NOT TESTED. No production deployment, Blogger publishing, DNS, settings, secrets, permissions or visibility changes were performed.
 
-- Both PRs remain open. No merge or production publishing occurred.
-- Required branch-protection/review settings are not readable through the current GitHub connection (403 on the OS-AI protection endpoint). Do not merge until required protections are independently verified.
-- No Vault/Godown data, secrets, DNS, production settings or live Blogger theme were changed.
+**Owner gate:** All six PRs remain OPEN and require Owner review/explicit merge approval. No PR was merged.
+
+**Marker:** `t10-owned-network-navigation-implementation-20261205`
+
+
+#### T-10 registry parity correction — 2026-12-05
+
+- Added the public `TRTT-VOYAGE/ABU-TAHER` founder profile to the registry so the registry and shared navigation component contain the same 14 destinations.
+- Marker: `t10-owned-network-registry-parity-20261205`

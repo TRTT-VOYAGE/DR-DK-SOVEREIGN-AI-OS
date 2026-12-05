@@ -5,16 +5,18 @@ on:
     paths:
       - "apps/diamond-king-hub/**"
       - "assets/diamond-king-hub.*"
+      - "trtt-owned-navigation.js"
       - "platform/navigation/**"
-      - "tests/test_navigation_registry.py"
+      - "Diamond King/memory/trtt_memory_log.md"
       - ".github/workflows/diamond-king-hub-validation.yml"
   push:
     branches: [main]
     paths:
       - "apps/diamond-king-hub/**"
       - "assets/diamond-king-hub.*"
+      - "trtt-owned-navigation.js"
       - "platform/navigation/**"
-      - "tests/test_navigation_registry.py"
+      - "Diamond King/memory/trtt_memory_log.md"
 
 permissions:
   contents: read
@@ -36,3 +38,5 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_navigation_registry.py'
       - name: Check JavaScript syntax
         run: node --check assets/diamond-king-hub.js
+      - name: Check owned-network navigation syntax
+        run: node --check trtt-owned-navigation.js
