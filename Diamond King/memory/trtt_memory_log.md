@@ -3699,3 +3699,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Tests:** Added `tests/test_t32_workflow_contracts.py` for workflow text, fail-closed pilot registry, feature-branch dry-run fixture, and 226-row discovery map. GitHub Actions results are pending.
 - **Trace:** OS-AI repository has no top-level `Diamond King/trttmagic.html` on main; canonical trace remains in Command Center.
 - **Status:** IN PROGRESS — branch changes require Actions validation, read-back, PR review, and verified merge before any PASS claim.
+
+
+### T-32 verification addendum — control-plane import path — 2026-12-05
+
+- GitHub Actions run 47495787092 for the execution worker completed SUCCESS on head `9468dd0f2694401fbcb7833eb7c6b05d777227fb`.
+- Control-plane validation run 47495801749 executed the workflow and passed all 10 unit/contract tests, then failed at the CLI step with `ModuleNotFoundError: No module named 'control_plane'`.
+- Root cause is confirmed by the job log: executing `python scripts/control_plane_cli.py` places `scripts/` rather than the repository root at the front of the import path.
+- T-32 follow-up changes the workflow command to `PYTHONPATH=. python scripts/control_plane_cli.py ...` and adds a regression assertion. Re-run evidence pending.
+- No merge or deployment has been performed.
