@@ -6,7 +6,7 @@ This page is the central navigation directory for the nine independently governe
 
 | Repository handbook | Immutable ID | GitHub visibility checked 2026-12-05 | Role |
 |---|---:|---|---|
-| [TRTT-VOYAGE-ALL-LIVE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/blob/main/docs/handbook/index.md) | 1397728099 | public | Website, editorial, travel information, digital tools and publishing handoff |
+| [TRTT-VOYAGE-ALL-LIVE (open PR preview)](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/blob/docs/wiki-mkdocs-20261205/docs/handbook/index.md) | 1397728099 | public | Website, editorial, travel information, digital tools and publishing handoff |
 | [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/docs/handbook/index.md) | 1475803227 | private | Governance, registry, orchestration, GitOps and memory control plane |
 | [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/blob/main/docs/handbook/index.md) | 1471727658 | public | Operator command desk, trigger interface, navigation and evidence |
 | [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/blob/main/docs/handbook/index.md) | 1474749756 | public | Human–AI learning journal, milestones and project journey |
