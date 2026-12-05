@@ -3856,3 +3856,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Security boundary:** only `/platform/navigation/saas-workspaces.json` is added; no wider `platform/` directory access. Source, tests, memory, config, manifests and `.git` remain blocked.
 - **Correction:** the preceding “PR/CI pending” entry is historical; this additive record confirms merged/verified state.
 - **Marker:** `public-workspace-registry-allowlist-20261205`.
+
+
+## 2026-12-05 — Browser UI external-runtime removal merged and verified
+
+- **Implementation:** [OS-AI PR #330](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/330) merged; merge commit `d5180bdd567f424ef0a1174b041e4911b8c07790`.
+- **Change:** replaced CDN React 18 and Babel standalone loading with a self-contained vanilla browser client at `app.js`. Preserved bilingual workspace discovery, nine-workspace registry loading, filtering, navigation, gateway health status and local Ollama chat contract.
+- **Security:** UI uses DOM creation and `textContent`, validates HTTP(S) destination URLs, and removes `/app.jsx` from the exact static allowlist. Source, tests, memory and configuration remain unserved.
+- **CI:** Python gateway/unit suite SUCCESS; C native build and sanitizer tests SUCCESS; browser-client `node --check app.js` SUCCESS.
+- **Verification boundary:** GitHub CI and merged-source checks only. Browser interaction/E2E, owner's local installation, live Ollama inference and production deployment remain NOT TESTED.
+- **Marker:** `browser-ui-no-cdn-20261205`.
