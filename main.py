@@ -2,6 +2,7 @@
 """DR-DK SOVEREIGN AI OS local gateway; Python standard-library only."""
 from __future__ import annotations
 import json, os
+from urllib.parse import urlsplit
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from native_core import native_core_status
@@ -62,27 +63,66 @@ class DRDKHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def _security_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+
     def send_json(self, status, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self._security_headers()
         self.end_headers()
         self.wfile.write(body)
 
+    def _serve_public_file(self, route, include_body=True):
+        # The repository root contains project memory, source, tests and config.
+        # Only files required by the browser UI are exposed to HTTP clients.
+        public_files = {
+            "/": ("index.html", "text/html; charset=utf-8"),
+            "/index.html": ("index.html", "text/html; charset=utf-8"),
+            "/styles.css": ("styles.css", "text/css; charset=utf-8"),
+            "/app.jsx": ("app.jsx", "text/babel; charset=utf-8"),
+        }
+        entry = public_files.get(route)
+        if entry is None:
+            self.send_error(404, "Not found")
+            return
+        filename, content_type = entry
+        try:
+            body = (ROOT / filename).read_bytes()
+        except OSError:
+            self.send_error(404, "Not found")
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self._security_headers()
+        self.end_headers()
+        if include_body:
+            self.wfile.write(body)
+
     def do_GET(self):
-        if self.path == "/api/health":
+        route = urlsplit(self.path).path
+        if route == "/api/health":
             # HTTP 200 means the diagnostic endpoint is alive; readiness is explicit
             # in the payload and requires both Ollama and the configured model.
             self.send_json(200, health_payload())
             return
-        if self.path == "/":
-            self.path = "/index.html"
-        return super().do_GET()
+        self._serve_public_file(route)
+
+    def do_HEAD(self):
+        # HEAD must obey the same allowlist as GET.
+        route = urlsplit(self.path).path
+        self._serve_public_file(route, include_body=False)
 
     def do_POST(self):
-        if self.path != "/api/chat":
+        if urlsplit(self.path).path != "/api/chat":
             self.send_json(404, {"error": "Route not found"})
             return
         try:

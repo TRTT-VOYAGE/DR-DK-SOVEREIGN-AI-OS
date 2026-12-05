@@ -35,6 +35,42 @@ class LocalGatewayAPITests(unittest.TestCase):
         with response:
             return response.status, json.loads(response.read().decode("utf-8"))
 
+    def test_public_ui_files_are_served(self):
+        for path, expected in (("/", "text/html"), ("/styles.css", "text/css"), ("/app.jsx", "text/babel")):
+            with self.subTest(path=path):
+                with urlopen(self.base_url + path, timeout=3) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn(expected, response.headers.get("Content-Type", ""))
+
+    def test_repository_files_and_private_paths_are_not_served(self):
+        forbidden = (
+            "/main.py", "/diamond_brain.py", "/native_core.py",
+            "/tests/test_main_api.py", "/config/dk-100-trigger-registry.json",
+            "/Diamond%20King/memory/trtt_memory_log.md",
+            "/wrangler.ingress.toml", "/.git/config",
+        )
+        for path in forbidden:
+            with self.subTest(path=path):
+                with self.assertRaises(HTTPError) as raised:
+                    urlopen(self.base_url + path, timeout=3)
+                self.assertEqual(raised.exception.code, 404)
+
+    def test_head_requests_obey_the_same_static_allowlist(self):
+        allowed = Request(self.base_url + "/styles.css", method="HEAD")
+        with urlopen(allowed, timeout=3) as response:
+            self.assertEqual(response.status, 200)
+            self.assertEqual(response.read(), b"")
+        forbidden = Request(self.base_url + "/main.py", method="HEAD")
+        with self.assertRaises(HTTPError) as raised:
+            urlopen(forbidden, timeout=3)
+        self.assertEqual(raised.exception.code, 404)
+
+    def test_query_strings_do_not_break_api_route_matching(self):
+        with patch("main.health_payload", return_value={"gateway": "online"}):
+            with urlopen(self.base_url + "/api/health?probe=1", timeout=3) as response:
+                self.assertEqual(response.status, 200)
+                self.assertEqual(json.loads(response.read()), {"gateway": "online"})
+
     @patch("diamond_brain.ask_brain", return_value="হ্যালো")
     def test_valid_json_message_returns_local_model_answer(self, ask):
         status, body = self.post({"message": "হ্যালো"})
