@@ -19,7 +19,7 @@ To make it a working standalone starter:
 1. Create a new repository named `DR-DK-FORK-TEMPLATE` in GitHub.
 2. Copy the contents of this folder to the **root** of that new repository (including its root-level `.github/workflows/` directory).
 3. Enable GitHub Actions in the new repository.
-4. In Settings → Actions → General, confirm the workflow token has the minimum required **read and write permissions** for repository contents. Do not grant unrelated permissions.
+4. Keep the workflow token permissions at the minimum required level. The daily workflow uses `contents: read` for evidence collection/build and grants `contents: write` plus `pull-requests: write` only to the separate draft-PR job. Do not grant unrelated permissions.
 5. Run **DR-DK OS — Daily Editorial Draft** manually, or wait for its daily schedule.
 
 The workflows are nested in this source folder here. They will **not** run while they remain nested inside the OS-AI repository; GitHub only discovers workflows from the repository-root `.github/workflows/` directory.
@@ -76,7 +76,7 @@ Use the owner-provided Travelpayouts and Amazon links only where contextually re
 
 ## Security and permissions
 
-The workflows request only repository contents write permission to create files inside this repository. No cross-repository token, secrets, deployment credential or external write permission is requested. Forking alone never grants access to other repositories.
+The daily workflow separates read-only evidence collection from the narrowly scoped draft-PR job (`contents: write` and `pull-requests: write`). It proposes changes on a date-scoped feature branch; it does not push to the default branch, merge the PR, publish to Blogger or deploy. No PAT, cross-repository token, deployment credential or external write permission is requested. Forking alone never grants access to other repositories.
 
 ## Local preview
 

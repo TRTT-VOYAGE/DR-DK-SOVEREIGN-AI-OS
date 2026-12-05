@@ -3708,3 +3708,28 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Root cause is confirmed by the job log: executing `python scripts/control_plane_cli.py` places `scripts/` rather than the repository root at the front of the import path.
 - T-32 follow-up changes the workflow command to `PYTHONPATH=. python scripts/control_plane_cli.py ...` and adds a regression assertion. Re-run evidence pending.
 - No merge or deployment has been performed.
+
+
+## 2026-12-05 — T-2 GitOps and headless editorial workflow hardening
+
+- **Trigger:** Owner reactivated the DR-DK GitOps and Headless AI-Powered Content Pipeline scope.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/t2-headless-editorial-pr-first-20261205
+- **Baseline:** The fork-template daily editorial workflow previously used a single contents-write job and direct git commit/push. The template is nested under templates/ and is not an active repository-root workflow in this OS-AI repository.
+- **Implementation:** Split workflow into a contents-read evidence/draft job and a separate contents-write + pull-requests-write job. The latter uses peter-evans/create-pull-request@v7 to propose a draft PR on a date-scoped automation branch. Removed direct git commit/push. Added offline governance regression tests and updated template README guidance.
+- **Files:** templates/DR-DK-FORK-TEMPLATE/.github/workflows/daily-editorial-draft.yml; templates/DR-DK-FORK-TEMPLATE/tests/test_editorial_workflow_governance.py; templates/DR-DK-FORK-TEMPLATE/README.md; docs/T2-GITOPS-HEADLESS-EDITORIAL-IMPLEMENTATION-2026-12-05.md; this append-only memory log.
+- **Safety:** No default-branch write, merge, live Blogger publication, deployment, cross-repository access, secrets/settings change or external distribution performed.
+- **Verification:** Automated local/CI test results and branch read-back are to be recorded in the PR verification report. The nested template workflow is NOT ACTIVE until copied into a standalone repository root.
+- **Status:** IMPLEMENTATION IN PROGRESS; owner review required; no merge.
+
+
+## 2026-12-05 — T-2 verification addendum
+
+- **Implementation PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/314
+- **Head commit verified:** b07dadd6319293c074056640c3e872d3174217bf
+- **Task-specific CI:** Run #47500167798 (workflow run #5) completed SUCCESS. Checkout, Python setup, editorial script compilation and the offline editorial/workflow governance test command all completed successfully.
+- **Related checks:** Fork Template Validation #47500167769 SUCCESS; Diamond King Hub Validation #47500167773 SUCCESS; Trigger Control Panel #47500167747 SUCCESS.
+- **Read-back:** Workflow, governance test, README, implementation report and append-only memory fetched from the feature branch. PR diff lists six changed files.
+- **Central trace:** Command Center PR #344 created for append-only memory and HTML dashboard updates; OPEN, owner review required.
+- **Limit:** This proves CI validation of the source changes, not live execution of the nested daily workflow in a standalone template repository. No Blogger publishing, deployment or merge performed.
+- **Status:** CODE + TEST CI PASS; PR OPEN; LIVE TEMPLATE SCHEDULE NOT ACTIVE; OWNER REVIEW REQUIRED.
