@@ -4,7 +4,7 @@
   "owner": "TRTT-VOYAGE",
   "verified_at": "2026-12-05",
   "purpose": "Canonical live-verified owner map for the nine repositories designated for DR-DK OS-AI reporting. This map records repository identity and a conservative readiness baseline; it does not claim that cross-repository runtime integration is complete.",
-  "source": "GitHub repository metadata fetched live on 2026-12-05. Readiness values and roles are from docs/NINE-REPOSITORY-OS-AI-READINESS-BASELINE-2026-12-05.md.",
+  "source": "Live GitHub repository metadata and main-branch commits fetched on 2026-12-05; PR #334 and ALL-LIVE PR #8/#9 states reconciled live on 2026-12-05.",
   "readiness_rubric": {
     "role_and_governance_contract": 10,
     "executable_capability": 25,
@@ -27,12 +27,14 @@
       "archived": false,
       "role": "TRTT Voyage website, Blogger/content source and digital tools",
       "readiness_percent": 45,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; existing website/content/tooling evidence from baseline.",
-      "tests_and_integrations": "Repository-native code and workflows exist; live Blogger API publishing and tested OS control-plane connection are NOT TESTED.",
+      "latest_evidence": "Main commit 3c7a24b6b3bd8e428fc4b9fbc321594911e4e285 verified. PR #8 is CLOSED without merge; PR #9 remains OPEN and not mergeable. Both reference head a5d8cc130eb9f2b114fb5d1fd7d7b5ac62d76fcc but have different base SHAs.",
+      "tests_and_integrations": "Existing website/content/tool workflows remain; PR #8/#9 do not prove a merged Blogger publisher. Live Blogger API create/read-back and tested OS control-plane connection remain NOT TESTED.",
       "blockers": [
-        "Live Blogger API connection not proven",
+        "PR #9 remains open and not mergeable; PR #8 was closed without merge",
+        "Live Blogger API draft create/read-back not proven",
         "Cross-repository OS control-plane connection not proven"
-      ]
+      ],
+      "latest_main_commit": "3c7a24b6b3bd8e428fc4b9fbc321594911e4e285"
     },
     {
       "number": 2,
@@ -45,13 +47,14 @@
       "archived": false,
       "role": "Governance, policy, orchestration, product and content pipelines",
       "readiness_percent": 50,
-      "latest_evidence": "PR #332 merged as 98df950eb9b9615e9252cd0c94b87fe60de76677 on 2026-12-05; headless content package workflow and unit/CI runs succeeded.",
-      "tests_and_integrations": "PR-head Actions runs 47510964270, 47510964299, 47510964222, plus four other workflow runs returned success. Blogger, model and cross-repository write integration remain NOT TESTED.",
+      "latest_evidence": "PR #332 merged as 98df950eb9b9615e9252cd0c94b87fe60de76677; PR #333 merged as c1e935760c7030ef74a96b712387a4b4a62da682; PR #334 merged as 1a8fd45d293b83cbaae36b313d3e45a478972197 on 2026-12-05.",
+      "tests_and_integrations": "Headless content pipeline and Blogger draft-handoff contract CI succeeded; PR #334 dedicated run 47513343637 and full Python test run 47513343628 succeeded; post-merge workflows 47513545023, 47513545009 and 47513544324 succeeded. Real Blogger draft creation/read-back, hosted runtime and cross-repository write orchestration remain NOT TESTED.",
       "blockers": [
         "Hosted runtime end-to-end operation not proven",
         "Cross-repository write orchestration not proven",
-        "Blogger and AI-model integrations not implemented in the content-package slice"
-      ]
+        "Blogger API draft creation and read-back not implemented or tested; handoff exporter is local/offline only"
+      ],
+      "latest_main_commit": "1a8fd45d293b83cbaae36b313d3e45a478972197"
     },
     {
       "number": 3,
@@ -68,7 +71,8 @@
       "tests_and_integrations": "Repository-native assets exist; a live trigger-to-execution loop across all nine repositories is NOT TESTED.",
       "blockers": [
         "End-to-end trigger execution across all nine repos not proven"
-      ]
+      ],
+      "latest_main_commit": "3d2673537cff097d5609922d4129d9dd50419b1d"
     },
     {
       "number": 4,
@@ -85,7 +89,8 @@
       "tests_and_integrations": "Documentation exists; tested OS execution integration is NOT TESTED.",
       "blockers": [
         "No tested OS execution integration"
-      ]
+      ],
+      "latest_main_commit": "bba6be4dab6d198d01ac60ff83325a22e9cd01a3"
     },
     {
       "number": 5,
@@ -103,7 +108,8 @@
       "blockers": [
         "Unified OS build/release integration not proven",
         "Hosted multi-user runtime not proven"
-      ]
+      ],
+      "latest_main_commit": "02420169655fc32cc5cf2c0e5a881fe1a2980bf3"
     },
     {
       "number": 6,
@@ -120,7 +126,8 @@
       "tests_and_integrations": "Public profile content exists; evidence synchronization from OS is NOT TESTED.",
       "blockers": [
         "Evidence synchronization is not tested"
-      ]
+      ],
+      "latest_main_commit": "bfa010ef354181e4e83222a707259dbf0ca4e010"
     },
     {
       "number": 7,
@@ -138,7 +145,8 @@
       "blockers": [
         "Approved-idea routing not demonstrated",
         "Per-module provenance and license review remains required"
-      ]
+      ],
+      "latest_main_commit": "bc7b12b56553a97eaec0694574b468d9e85d76e9"
     },
     {
       "number": 8,
@@ -158,7 +166,8 @@
       ],
       "blockers": [
         "Owner/security review required to decide intended visibility; no automatic change permitted"
-      ]
+      ],
+      "latest_main_commit": "9acefa6f770973bc8744cd8fc6613323c62fa178"
     },
     {
       "number": 9,
@@ -175,7 +184,8 @@
       "tests_and_integrations": "Root README-only baseline; automated backup/restore verification is NOT TESTED.",
       "blockers": [
         "Automated backup and restore verification not established"
-      ]
+      ],
+      "latest_main_commit": "0721e1457d8454849ef797d743b4822662a3251d"
     }
   ]
 }
