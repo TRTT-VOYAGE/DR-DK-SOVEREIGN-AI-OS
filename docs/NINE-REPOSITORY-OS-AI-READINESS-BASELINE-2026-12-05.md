@@ -75,3 +75,13 @@ At every work session, inspect all nine current repository states and update sco
 - Readiness scores unchanged at 45/50/35/20/40/20/25/15/15; overall 29.4%. This registry/documentation work adds no executable, cross-repository runtime or live operational points.
 - Runtime cross-repository orchestration remains NOT TESTED. Private Vault visibility mismatch remains BLOCKED pending owner/security decision.
 - Changes are on feature branch `feature/nine-repository-identity-lock-20261205`; no main-branch write, merge, delete, secret operation, visibility change, publish or deploy performed.
+
+
+## 2026-12-05 — Identity-lock merge and post-merge verification
+
+- PR [#342](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/342) merged to main as `18b0334e4ea644856dc10857b1d9cf4c592737c7`.
+- PR checks PASS: DR-DK Nine-Repository Owner Map Validation, Diamond King Hub Validation, and Clickable 100-Trigger Control Panel.
+- Post-merge push checks PASS: DR-DK Auto-Pilot [run 47536822784](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822784), 100 Trigger Execution Worker [run 47536822823](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822823), and Diamond King Hub Validation [run 47536822775](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822775) all completed SUCCESS.
+- PR #337 was closed as superseded by #342; its historical discussion remains available. OS-AI currently has open PRs #340 and #339 only.
+- Main-branch read-back PASS for the canonical owner map, identity/separation contract, readiness baseline and append-only memory log. The owner map now points its OS-AI record to current main commit `18b0334e4ea644856dc10857b1d9cf4c592737c7`.
+- No readiness points added: overall remains 29.4%. Cross-repository runtime remains NOT TESTED. Private Vault visibility remains PUBLIC and owner/security review is still required.
