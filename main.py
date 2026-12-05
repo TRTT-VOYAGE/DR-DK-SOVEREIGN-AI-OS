@@ -5,6 +5,7 @@ import json, os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from native_core import native_core_status
+from diamond_brain import OllamaUnavailableError
 from urllib.error import URLError
 from urllib.request import urlopen
 
@@ -85,24 +86,39 @@ class DRDKHandler(SimpleHTTPRequestHandler):
             self.send_json(404, {"error": "Route not found"})
             return
         try:
+            content_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+            if content_type != "application/json":
+                self.send_json(415, {"error": "Content-Type must be application/json"})
+                return
             size = int(self.headers.get("Content-Length", "0"))
             if size < 1 or size > 200000:
                 self.send_json(400, {"error": "Request must be 1 byte to 200 KB"})
                 return
-            data = json.loads(self.rfile.read(size).decode("utf-8"))
-            message = str(data.get("message", "")).strip()
+            raw = self.rfile.read(size)
+            if len(raw) != size:
+                self.send_json(400, {"error": "Request body length does not match Content-Length"})
+                return
+            data = json.loads(raw.decode("utf-8"))
+            if not isinstance(data, dict):
+                self.send_json(400, {"error": "JSON request must be an object"})
+                return
+            message = data.get("message")
+            if not isinstance(message, str):
+                self.send_json(400, {"error": "Message must be a string"})
+                return
+            message = message.strip()
             if not message or len(message) > 8000:
                 self.send_json(400, {"error": "Message is required (maximum 8000 characters)"})
                 return
             from diamond_brain import ask_brain
             answer = ask_brain(message, model=MODEL, ollama_url=OLLAMA_URL)
             self.send_json(200, {"answer": answer, "model": MODEL, "source": "local_ollama"})
-        except (ValueError, json.JSONDecodeError):
+        except (ValueError, json.JSONDecodeError, UnicodeDecodeError):
             self.send_json(400, {"error": "Invalid JSON request"})
-        except URLError:
-            self.send_json(503, {"error": "Ollama is unreachable. Start Ollama and run: ollama run llama3"})
-        except Exception as exc:
-            self.send_json(500, {"error": f"Brain request failed: {type(exc).__name__}: {exc}"})
+        except OllamaUnavailableError:
+            self.send_json(503, {"error": "Local Ollama service is unavailable. Check that Ollama is running and the configured model is installed."})
+        except Exception:
+            self.send_json(502, {"error": "Brain request failed. Check the local gateway logs."})
 
 
 if __name__ == "__main__":
