@@ -1,5 +1,6 @@
 """Governance regression tests for the fork-template editorial workflow."""
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,9 +38,8 @@ class EditorialWorkflowGovernanceTests(unittest.TestCase):
         self.assertNotIn("git commit", self.source.lower())
 
     def test_workflow_has_no_publish_or_deploy_action_steps(self):
-        import re
-        named_steps = re.findall(r"^\\s*-\\s+name:\\s*(.+)$", self.source, flags=re.MULTILINE)
-        self.assertFalse(any(re.match(r"(?i)\\s*(publish|deploy)(?:\\s|$)", name) for name in named_steps))
+        named_steps = re.findall(r"^\s*-\s+name:\s*(.+)$", self.source, flags=re.MULTILINE)
+        self.assertFalse(any(re.match(r"(?i)\s*(publish|deploy)(?:\s|$)", name) for name in named_steps))
         self.assertNotIn("blogger-api", self.source.lower())
         self.assertNotIn("actions/deploy", self.source.lower())
 
