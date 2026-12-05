@@ -11,20 +11,26 @@ export function resolveTrigger(triggerId,registry){
  return trigger;
 }
 export function createReceipt({trigger,taskId,runId,runNumber,sha,ref,eventName,runUrl,timestamp}){
- if(!trigger||trigger.id!==1)throw new Error("only Trigger 001 has a verified receipt contract");
+ if(!trigger||![1,8].includes(trigger.id))throw new Error("only Trigger 001 and Trigger 008 have verified receipt contracts");
  if(typeof taskId!=="string"||!/^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$/.test(taskId))throw new Error("task_id is invalid");
- return {schema_version:"1.0",program:"DR-DK 100 Trigger OS-AI Build",repository:"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",trigger_id:1,trigger_key:trigger.key,task_id:taskId,execution_status:"completed",execution_mode:"deterministic_ci",model_runtime_invoked:false,task_summary:"Validated the existing DR-DK trigger, Agent Bridge, executor and durable task-state contracts.",evidence_commands:["node --test tests/test_dk_os_ai_trigger.mjs","node --test tests/test_kings_trigger_agent_bridge.mjs tests/test_kings_trigger_worker.mjs tests/test_kings_trigger_private_runtime.mjs tests/test_kings_trigger_agent_executor.mjs tests/test_kings_trigger_d1_event_store.mjs tests/test_kings_trigger_github_write_client.mjs tests/test_kings_trigger_event_dispatch.mjs tests/test_kings_trigger_comment.mjs tests/test_kings_trigger_queue.mjs tests/test_kings_trigger_ui.mjs","python scripts/validate_kings_trigger_state.py","python -m unittest tests.test_kings_trigger_state -v"],workflow:{run_id:String(runId||""),run_number:Number(runNumber||0),url:runUrl||""},source:{sha:sha||"",ref:ref||"",event_name:eventName||""},completed_at:timestamp||new Date().toISOString(),limitations:["GitHub-hosted contract tests do not prove Cloudflare deployment or health.","This trigger does not invoke an LLM, wake ChatGPT, or execute a product-building task."]};
+ const isCallbackAudit=trigger.id===8;
+ const common={schema_version:"1.0",program:"DR-DK 100 Trigger OS-AI Build",repository:"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",trigger_id:trigger.id,trigger_key:trigger.key,task_id:taskId,execution_status:"completed",execution_mode:"deterministic_ci",model_runtime_invoked:false,workflow:{run_id:String(runId||""),run_number:Number(runNumber||0),url:runUrl||""},source:{sha:sha||"",ref:ref||"",event_name:eventName||""},completed_at:timestamp||new Date().toISOString()};
+ if(isCallbackAudit)return {...common,task_summary:"Ran callback authentication, identity, terminal-state and exact-payload forwarding contracts with isolated fake stores and synthetic credentials.",evidence_commands:["node --test tests/test_dk_callback_integrity_audit.mjs"],production_contact_flags:{production_ingress_contacted:false,production_runtime_contacted:false,production_d1_contacted:false,production_executor_contacted:false},limitations:["The audit uses in-process handlers, fake stores and synthetic credentials only.","A passing CI audit does not prove deployed Cloudflare Workers, production secrets, D1, or live callback availability."]};
+ return {...common,task_summary:"Validated the existing DR-DK trigger, Agent Bridge, executor and durable task-state contracts.",evidence_commands:["node --test tests/test_dk_os_ai_trigger.mjs","node --test tests/test_kings_trigger_agent_bridge.mjs tests/test_kings_trigger_worker.mjs tests/test_kings_trigger_private_runtime.mjs tests/test_kings_trigger_agent_executor.mjs tests/test_kings_trigger_d1_event_store.mjs tests/test_kings_trigger_github_write_client.mjs tests/test_kings_trigger_event_dispatch.mjs tests/test_kings_trigger_comment.mjs tests/test_kings_trigger_queue.mjs tests/test_kings_trigger_ui.mjs","python scripts/validate_kings_trigger_state.py","python -m unittest tests.test_kings_trigger_state -v"],limitations:["GitHub-hosted contract tests do not prove Cloudflare deployment or health.","This trigger does not invoke an LLM, wake ChatGPT, or execute a product-building task."]};
 }
 async function main(){
  const trigger=resolveTrigger(process.env.DK_TRIGGER_ID||"1",await loadRegistry());
  const date=new Date().toISOString().slice(0,10).replaceAll("-","");
  const runNumber=process.env.GITHUB_RUN_NUMBER||"local";
- const taskId=process.env.DK_TASK_ID||`TRTT-${date}-DK001-R${runNumber}`;
+ const suffix=String(trigger.id).padStart(3,"0");
+ const taskId=process.env.DK_TASK_ID||`TRTT-${date}-DK${suffix}-R${runNumber}`;
  const runId=process.env.GITHUB_RUN_ID||"",repo=process.env.GITHUB_REPOSITORY||"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",server=process.env.GITHUB_SERVER_URL||"https://github.com";
  const receipt=createReceipt({trigger,taskId,runId,runNumber,sha:process.env.GITHUB_SHA,ref:process.env.GITHUB_REF_NAME,eventName:process.env.GITHUB_EVENT_NAME,runUrl:runId?`${server}/${repo}/actions/runs/${runId}`:"",timestamp:new Date().toISOString()});
- const output=resolve(process.env.DK_TRIGGER_RECEIPT_PATH||"artifacts/dk-trigger-001-receipt.json");
+ const defaultPath=isCallbackAudit(trigger)?"artifacts/dk-trigger-008-callback-integrity-receipt.json":"artifacts/dk-trigger-001-receipt.json";
+ const output=resolve(process.env.DK_TRIGGER_RECEIPT_PATH||defaultPath);
  await mkdir(dirname(output),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+"\n");
- if(process.env.GITHUB_STEP_SUMMARY)await writeFile(process.env.GITHUB_STEP_SUMMARY,`## 👑💎 Trigger 001 — completed\n\n- Task: ${taskId}\n- Mode: deterministic CI audit\n- Model runtime invoked: no\n- Receipt: ${output}\n`,{flag:"a"});
+ if(process.env.GITHUB_STEP_SUMMARY)await writeFile(process.env.GITHUB_STEP_SUMMARY,`## 👑💎 Trigger ${suffix} — completed\n\n- Task: ${taskId}\n- Mode: deterministic CI audit\n- Model runtime invoked: no\n- Receipt: ${output}\n`,{flag:"a"});
  process.stdout.write(JSON.stringify(receipt,null,2)+"\n");
 }
+function isCallbackAudit(trigger){return trigger?.id===8;}
 if(import.meta.url===`file://${process.argv[1]}`)main().catch(e=>{process.stderr.write(`DK Trigger failed closed: ${e.message}\n`);process.exitCode=1;});
