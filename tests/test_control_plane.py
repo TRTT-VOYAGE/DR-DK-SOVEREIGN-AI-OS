@@ -28,7 +28,7 @@ class ControlPlanePolicyTests(unittest.TestCase):
             "request_id": "DRDK-TEST-001",
             "actor": "owner-test",
             "target_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
-            "base_branch": "feature/drdk-phase2-control-plane",
+            "base_branch": "main",
             "feature_branch": "feature/drdk-phase2-control-plane",
             "task_type": "dry_run",
             "scope": ["control_plane/"],
@@ -43,12 +43,34 @@ class ControlPlanePolicyTests(unittest.TestCase):
         decision = ControlPlanePolicy(self.registry).evaluate(self.envelope)
         self.assertNotEqual(decision.decision, "REJECTED")
 
-    def test_direct_default_branch_write_rejected(self):
+    def test_main_is_valid_pull_request_base_for_feature_branch_work(self):
         envelope = dict(self.envelope)
-        envelope["base_branch"] = "main"
+        envelope["approval_level"] = "draft_pr"
+        envelope["feature_branch"] = "feature/osai-policy-fix"
+        decision = ControlPlanePolicy(self.registry).evaluate(envelope)
+        self.assertEqual(decision.decision, "AWAITING_STEP_APPROVAL")
+
+    def test_write_proposal_requires_distinct_feature_branch(self):
+        envelope = dict(self.envelope)
+        envelope["approval_level"] = "feature_branch"
+        envelope["feature_branch"] = "main"
         decision = ControlPlanePolicy(self.registry).evaluate(envelope)
         self.assertEqual(decision.decision, "REJECTED")
-        self.assertTrue(any("default/protected-class" in reason for reason in decision.reasons))
+        self.assertTrue(any("feature/*" in reason or "safe, distinct" in reason for reason in decision.reasons))
+
+    def test_feature_branch_cannot_equal_pr_base(self):
+        envelope = dict(self.envelope)
+        envelope["approval_level"] = "draft_pr"
+        envelope["feature_branch"] = "main"
+        decision = ControlPlanePolicy(self.registry).evaluate(envelope)
+        self.assertEqual(decision.decision, "REJECTED")
+
+    def test_feature_branch_rejects_path_traversal_segments(self):
+        envelope = dict(self.envelope)
+        envelope["approval_level"] = "feature_branch"
+        envelope["feature_branch"] = "feature/../main"
+        decision = ControlPlanePolicy(self.registry).evaluate(envelope)
+        self.assertEqual(decision.decision, "REJECTED")
 
     def test_unknown_repository_rejected(self):
         envelope = dict(self.envelope)
