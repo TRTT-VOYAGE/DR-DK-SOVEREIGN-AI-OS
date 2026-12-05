@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "project_code": "DR-TRTT-OPS-001",
+  "system": "DR-DK SOVEREIGN AI OS",
+  "generated_date": "2026-12-05",
+  "source_inventory": "inventory/t31-github-owner-inventory-2026-12-05.json",
+  "scope": "Metadata-only GET /repos/{owner}/{repo} for T-31 records marked fork=true. No upstream code, issues, workflows, secrets, or settings inspected.",
+  "counts": {
+    "expected_forks": 226,
+    "records": 0,
+    "metadata_fetched": 0,
+    "metadata_failed": 0,
+    "parent_identity_returned": 0,
+    "repository_license_spdx_present": 0,
+    "parent_license_spdx_present": 0
+  },
+  "limitations": [
+    "GitHub license metadata is not a legal opinion.",
+    "NOASSERTION or null does not establish that a repository is unlicensed or unusable; manual provenance/licence review is required.",
+    "Parent identity does not prove original authorship, permission, or commercial-use rights.",
+    "No fork source code was inspected or modified; all repositories remain discovery-only and runtime disabled."
+  ],
+  "repositories": []
+}
