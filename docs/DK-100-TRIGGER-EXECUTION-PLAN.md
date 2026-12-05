@@ -12,9 +12,9 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 ## Current registry
 Machine-readable source: `config/dk-100-trigger-registry.json`.
 - Registered: **100**
-- Implemented: **7** (DK-001 through DK-007)
-- Active: **001–007**
-- Planned and fail-closed: **008–100**
+- Implemented: **8** (DK-001 through DK-008)
+- Active: **001–008**
+- Planned and fail-closed: **009–100**
 
 Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
 
@@ -33,7 +33,7 @@ A dedicated deterministic probe queries only SQLite schema metadata through a D1
 A deterministic in-process contract probe exercises the private runtime /healthz handler using isolated fake service bindings. It verifies healthy readiness and fail-closed readiness when ingress binding or callback secret is missing, or when the Agent Executor is unavailable or throws. It preserves the distinction between liveness (alive) and readiness (ready / not_ready). Five scenario tests and the receipt passed in GitHub Actions run 47066816513. The receipt records production_runtime_contacted=false. This does not contact a deployed Cloudflare Worker or prove production availability.
 
 ## Next critical milestone
-DK-006 — End-to-End Readiness Gate and DK-007 — Event Idempotency Audit are implemented on the proposal branch; next planned milestone is DK-008 — Callback Integrity Audit.
+DK-006 — End-to-End Readiness Gate, DK-007 — Event Idempotency Audit, and DK-008 — Callback Integrity Audit are merged and active. Next planned milestone: DK-009 — select only after a concrete runtime or OS capability gap is evidenced.
 
 ## Deployment boundary
 This change does not deploy Cloudflare Workers, alter D1, access production secrets or write to another repository. Production deployment is a separate operation.
@@ -59,7 +59,7 @@ A deterministic CI audit exercises the persistent single-host file event journal
 
 ## DK-007 — CI verification
 
-Execution Worker run `47074813065` passed on the PR branch. DK-007 audit test: 1/1 passed; existing D1 event-store and event-dispatch contract tests: 16/16 passed; trigger registry tests: 5/5 passed. Receipt artifact `dk-trigger-007-event-idempotency-31` (ID `15703202333`) uploaded. Governance, Auto-Pilot and all required PR checks passed. No production ingress, D1, runtime, executor, GitHub App or LLM was contacted. Main remains at 6/100 until owner review and merge.
+Execution Worker run `47074813065` passed on the PR branch. DK-007 audit test: 1/1 passed; existing D1 event-store and event-dispatch contract tests: 16/16 passed; trigger registry tests: 5/5 passed. Receipt artifact `dk-trigger-007-event-idempotency-31` (ID `15703202333`) uploaded. Governance, Auto-Pilot and all required PR checks passed. No production ingress, D1, runtime, executor, GitHub App or LLM was contacted. This historical run preceded merge of DK-007; current main now has DK-001 through DK-008 active (8/100).
 
 
 ## DK-008 — Callback Integrity Audit
@@ -68,4 +68,4 @@ DK-008 is implemented as a deterministic CI audit of the existing ingress Worker
 
 ### DK-008 — CI verification status
 
-The callback audit is wired to the execution workflow for explicit Trigger 008 dispatch and feature-branch validation. The trigger registry now identifies DK-008 as implemented in deterministic CI mode. Final PASS status is pending the workflow run on this implementation PR.
+The callback audit is wired to the execution workflow for explicit Trigger 008 dispatch and feature-branch validation. The trigger registry identifies DK-008 as implemented in deterministic CI mode. Verification: execution workflow run [47505300638](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47505300638) completed SUCCESS; dedicated callback audit step passed and receipt artifact `dk-trigger-008-callback-integrity-1013` (ID `15926605481`) uploaded. The audit used fake stores and synthetic credentials only; production ingress/runtime/D1/executor were not contacted.
