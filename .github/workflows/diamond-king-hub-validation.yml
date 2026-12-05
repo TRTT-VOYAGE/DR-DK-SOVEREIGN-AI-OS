@@ -6,12 +6,17 @@ on:
       - "apps/diamond-king-hub/**"
       - "assets/diamond-king-hub.*"
       - "trtt-owned-navigation.js"
+      - "platform/navigation/**"
+      - "Diamond King/memory/trtt_memory_log.md"
       - ".github/workflows/diamond-king-hub-validation.yml"
   push:
     branches: [main]
     paths:
       - "apps/diamond-king-hub/**"
       - "assets/diamond-king-hub.*"
+      - "trtt-owned-navigation.js"
+      - "platform/navigation/**"
+      - "Diamond King/memory/trtt_memory_log.md"
 
 permissions:
   contents: read
