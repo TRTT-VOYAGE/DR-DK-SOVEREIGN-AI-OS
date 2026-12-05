@@ -4014,3 +4014,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No deployment, publishing, secrets, repository settings, visibility, or production configuration changed. No files/repositories deleted.
 - Validation boundary: SVG structural checks passed; full XML parser validation was not run.
 - Readiness rubric unchanged; documentation-only merges do not increase OS-AI runtime/integration readiness.
+
+
+## 2026-12-05 — Nine-repository Wiki handbook rollout
+
+- Added repository-specific Markdown handbooks, MkDocs configuration and strict GitHub Actions documentation build workflow across all nine designated repositories. Existing docs and legacy Wiki pages were preserved; MkDocs build scope is docs/handbook/.
+- MkDocs strict Documentation Build PASS on all nine exact PR heads. Command Center CodeQL PASS; Private Vault Security Baseline PASS. Read-back PASS for all seven handbook pages, config and workflow; eight merged repositories also read back from main.
+- MERGED: OS-AI PR #351 (c6509ad11266d688ba6f560cacbb83e850f7040d); Command Center #364 (3cb9e872e76e85011a806f4e371e562aef9f809f); Learning Journey #35 (cd4317df10295d230838b249ca84a41f1846837e); SaaS #21 (9d5fbfc291c17635a1aad2659258139142fecf07); ABU-TAHER #31 (b33ddd3583e8958965e9520754ba9ecd78071668); Ideas Godown #34 (98d50cca9be0a08775e5d8e1072f7d8ce54f0b15); Private Vault #19 (3eee53d368a3177b80e41620e5e8cfdad670b3b6); ALL-BACK-UP #3 (782802053c845409d5952e7d62522ef9624f8d41).
+- NOT MERGED: ALL-LIVE #190 remains open. Its Documentation Build PASS, but CodeQL, PR Asset & Syntax Validation, TRTT Repository CI and GitHub Pages safe build FAIL; owner-only validation SKIPPED. No merge performed.
+- Private Vault legacy Wiki Home received a dated correction: current GitHub metadata reports private; previous public-visibility notice was stale.
+- No Pages deployment, production publishing, secrets, repository settings, visibility changes or application runtime changes. No files or repositories deleted. Readiness score unchanged because this is documentation-only work.
