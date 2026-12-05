@@ -4166,3 +4166,48 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Local execution:** NOT TESTED. CI is the test evidence.
 - **PR:** #363 remains OPEN and unmerged. The creation response initially reported mergeable=false while checks were running; the connector does not expose a fresh mergeability field in its PR search response, so final mergeability is NOT VERIFIED. Owner review/merge remains pending.
 - **No production action:** no source code transfer, deployment, publication, secret/settings change or main-branch write occurred.
+
+
+## 2026-12-05 — Headless content draft-PR handoff implementation
+
+- **Owner direction:** Build the OS-AI workflow and prepare it for Owner review/merge; Owner will merge the PR.
+- **Target:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, base `main`; feature branch only.
+- **Baseline:** Main commit `116eeec61a65f5d222b6decebd0ea2974b3b5615`. Existing content workflow generated review artifacts but did not open a review PR; the sovereign router remains read-only.
+- **Contribution:** Added `.github/workflows/headless-content-review-pr.yml`, `tests/test_headless_content_pr_workflow.py`, and `docs/HEADLESS-CONTENT-DRAFT-PR-HANDOFF.md`.
+- **Workflow design:** Manual dispatch from main only; build job is contents-read-only and uploads a seven-day artifact; separate PR job has scoped contents/pull-request write permissions and uses the repository GITHUB_TOKEN to create/update a Draft PR on `automation/headless-content-review`.
+- **Safety:** No pull_request/push trigger; no direct git push; no merge; no Blogger publication, production deployment, external distribution, secret-value access or production-setting change. Human fact-check and owner review remain required.
+- **Godown boundary:** No Godown resource was copied or transferred. All 30 registered Godown candidates remain HOLD / NOT_APPROVED / NOT_TRANSFERRED pending individual license, provenance, security review and owner approval.
+- **Commits:** Workflow `ef28ecfc682aad1f68fe6e6849d2cade6f50f9a9`; tests `fc91dac17f3267d2f96f526c5e94d8ff75e4e5cf`; documentation `7b0ac1d0864e2251237dc7510d77bde2a3f244fe`.
+- **Verification at append time:** Branch files created; unit tests, workflow run, artifact creation, Draft PR creation and final read-back are pending.
+- **Status:** IMPLEMENTATION PROPOSED; PR and checks pending. Owner review/merge required.
+
+
+### Verification addendum — Headless content draft-PR handoff PR #364
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/364 — OPEN; Owner review/merge required.
+- **Initial PR head:** `972a1a68df25f5adfae5f9f703270c79d9b77d0d`; first CI exposed one overly broad negative assertion in the new guard test. The assertion matched the explanatory phrase “production deployment” rather than an executable deployment command.
+- **Correction:** narrowed the test to reject actual deployment action/command patterns while allowing truthful documentation of the no-deployment boundary.
+- **Corrected head:** `447e0c117e56662e551603c3e3313a46fb19771f`.
+- **Read-back:** the workflow, existing CI workflow update, new test, documentation and append-only memory log were fetched from the feature branch; all five files returned content.
+- **GitHub Actions after correction:** runs 47575613277 (Headless Content Package), 47575613278 (Godown Promotion Gate), 47575613248 (Local Brain Starter CI), 47575613288 (Sovereign Command Router), 47575613310 (Hub Validation), 47575613250 (Documentation Build), and 47575613327 (Trigger Control Panel) were observed. At this addendum time, Headless Content Package, Local Brain Starter CI, Sovereign Command Router, Hub Validation and Documentation Build were still in progress; Godown Promotion Gate and Trigger Control Panel had completed SUCCESS. Final exact-head conclusions remain pending.
+- **Scope:** no Godown code or resource transferred; 30 remain HOLD. No merge, publication, deployment, secret or production-setting change.
+
+
+### Final CI and artifact evidence — Headless Content PR #364
+
+- **Corrected implementation head tested:** `447e0c117e56662e551603c3e3313a46fb19771f`.
+- **Headless Content Package:** run [47575613277](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47575613277) — SUCCESS. The 12-test command passed; package build passed; artifact upload passed.
+- **Artifact:** `drdk-headless-content-47575613277`, artifact ID `15955878372`, 1,468 bytes, not expired at verification.
+- **Other exact-head workflows:** Godown Promotion Gate run 47575613278 — SUCCESS; Local Brain Starter CI run 47575613248 — SUCCESS; Sovereign Command Router run 47575613288 — SUCCESS; Hub Validation run 47575613310 — SUCCESS; Documentation Build run 47575613250 — SUCCESS; Trigger Control Panel run 47575613327 — SUCCESS.
+- **Important test boundary:** the newly added manual workflow `.github/workflows/headless-content-review-pr.yml` has not itself been manually dispatched. Its write-capable PR-creation job, generated Draft PR and runtime permissions are therefore NOT TESTED. The offline contract tests and existing package/artifact workflow passed.
+- **PR #364 latest head:** memory-only evidence append follows the tested code head; implementation files were not changed after the passing run. PR remains open for Owner review/merge.
+- **Godown transfer:** none. 30 candidates remain HOLD; no resource reuse is approved.
+
+
+### Owner handoff checkpoint — PR #364
+
+- **Latest PR head:** `4b8afb8ddf3015a9eba16c1b8353f67602ab8d5f`; PR #364 is OPEN and GitHub reports mergeable=true.
+- **Branch-to-main comparison:** 8 commits ahead, 0 behind; five changed files (four implementation/docs/test paths plus append-only memory).
+- **Final branch read-back:** all five changed files fetched successfully; expected workflow, CI guard, documentation and memory evidence markers were present.
+- **Owner action:** review and merge PR #364 when satisfied. No agent merge was performed.
+- **Post-merge activation:** after merge, dispatch `.github/workflows/headless-content-review-pr.yml` from `main` to exercise the newly added artifact-to-Draft-PR workflow. That manual dispatch and its write-capable PR-creation job remain NOT TESTED until performed.
