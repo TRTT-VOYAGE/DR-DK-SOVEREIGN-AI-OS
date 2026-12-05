@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - "registry/godown-promotion-intake.json"
+      - "registry/godown-30-resource-promotion-plan.json"
+      - "scripts/validate_godown_30_promotion_plan.py"
+      - "tests/test_godown_30_promotion_plan.py"
+      - "docs/GODOWN-30-RESOURCE-PROMOTION-BLUEPRINT.md"
       - "scripts/validate_godown_promotion.py"
       - "tests/test_godown_promotion.py"
       - ".github/workflows/godown-promotion-guard.yml"
@@ -32,5 +36,7 @@ jobs:
           python-version: "3.12"
       - name: Validate intake policy
         run: python scripts/validate_godown_promotion.py
+      - name: Validate 30-resource promotion blueprint
+        run: python scripts/validate_godown_30_promotion_plan.py
       - name: Run promotion-gate unit tests
-        run: python -m unittest discover -s tests -p 'test_godown_promotion.py' -v
+        run: python -m unittest discover -s tests -p 'test_godown_promotion*.py' -v
