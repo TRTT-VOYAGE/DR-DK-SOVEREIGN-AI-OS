@@ -42,3 +42,14 @@ A missing or unverified capability scores zero for that component. Overall nine-
 ## Update rule
 
 At every work session, inspect all nine current repository states and update scores only where new evidence supports a change. Do not copy the previous score blindly. Record exact PR, commit, CI and integration proof. Never count plans, README badges or mocked tests as live operation.
+
+
+## 2026-12-05 — PR #335 merge and nine-repository state refresh
+
+- **Live repository verification:** all nine designated repositories resolve under owner `TRTT-VOYAGE`, default branch `main`, and `archived=false`. Current main commits were fetched from GitHub API and recorded in the canonical registry.
+- **OS-AI reconciliation:** PR [#335](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/335) is CLOSED and MERGED at 2026-12-05T11:44:49Z; main is now `85dc66f12ffdd93a3997fdfd348d5d987dcfea9c`. This merge updates the owner map, baseline report and append-only memory.
+- **Post-merge Actions:** [Diamond King Hub Validation #47516031443](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47516031443), [DR-DK Auto-Pilot #47516031424](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47516031424), and [100 Trigger Execution Worker #47516031450](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47516031450) completed SUCCESS on the merged main commit.
+- **ALL-LIVE correction:** PR [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/8) and PR [#9](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/9) are both CLOSED without merge. No Blogger publisher integration is proven by either PR. Live Blogger draft creation/read-back remains NOT TESTED.
+- **Security finding unchanged:** GitHub reports the Private Vault repository as PUBLIC despite its restricted-vault role. Owner/security decision is required; no visibility or content change was made.
+- **Readiness unchanged:** scores remain 45, 50, 35, 20, 40, 20, 25, 15, 15; unweighted overall 29.4%. This bookkeeping/status correction adds no runtime or cross-repository integration points.
+- **Safety:** registry/report/memory correction only on a feature branch; no direct main write, merge, delete, publish, deploy, secret or production-setting change.
