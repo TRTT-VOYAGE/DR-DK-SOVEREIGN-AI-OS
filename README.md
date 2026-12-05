@@ -335,3 +335,14 @@ Use this network index to move between verified public TRTT Voyage destinations.
 - [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — listed in the repository README; public availability not independently verified.
 
 Cloudflare public destination URL is not listed yet. Blogger, Vercel and Cloudflare live integration/deployment status is not claimed by this source navigation block.
+
+
+## Security, licensing and contribution boundaries
+
+- This repository is the DR-DK OS-AI governance control plane; it does not grant itself access to other repositories or services.
+- Repository writes must use an exact owner/repository identity, a scoped feature branch and a pull request. Never write directly to `main`.
+- Keep credentials, private records and recovery material out of source, issues, workflow logs and public documentation. Use GitHub or service secret stores and least-privilege permissions.
+- Review workflow permissions, third-party Actions, dependencies, generated artifacts and external inputs before enabling or trusting them. Pin Actions to verified upstream commit SHAs where practical.
+- The root MIT license applies only to first-party software authored by Abu Taher or contributors who granted those rights. It does not relicense third-party code, media, fonts, datasets, trademarks, policies or private records.
+- Record imported components in [Third-Party Notices](THIRD-PARTY-NOTICES.md); see [Security Baseline](docs/SECURITY-BASELINE.md) and [License & Provenance](docs/LICENSE-AND-PROVENANCE.md).
+- Security controls and connected-service integrations are not considered active until their configuration and runtime behavior are independently verified.
