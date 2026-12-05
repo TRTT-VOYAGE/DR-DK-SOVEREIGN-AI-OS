@@ -16,7 +16,7 @@ A missing or unverified capability scores zero for that component. Overall nine-
 
 | Repository | Role in the system | Score | Evidence / principal gap |
 |---|---|---:|---|
-| [TRTT-VOYAGE-ALL-LIVE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE) | Website, Blogger publishing/content source, digital tools | 45% | Large existing website/content/tool codebase and editorial workflows. Live Blogger API publishing and tested OS control-plane connection not established in this baseline. |
+| [TRTT-VOYAGE-ALL-LIVE](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE) | Website, Blogger publishing/content source, digital tools | 45% | Main contains two Blogger draft-capable paths with `isDraft=true` and DRAFT read-back code; mocked tests exist. No recent workflow run or live Blogger request was verified; one canonical writer still needs Owner designation. |
 | [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Governance, policy, orchestration, product/content pipelines | 50% | Control-plane code, worker/bridge code, tests and GitHub Actions exist. New headless content package workflow CI passed. Hosted runtime, cross-repository write orchestration and production operation remain unproven. |
 | [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) | Owner control desk, append-only memory, trigger and evidence hub | 35% | Memory, scripts, workflows and dashboard sources exist. A verified live trigger-to-execution loop across all nine repositories is not established. |
 | [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) | Public learning journal, milestones and curated project narrative | 20% | Documentation and project records exist. No tested OS execution integration established. |
@@ -53,3 +53,12 @@ At every work session, inspect all nine current repository states and update sco
 - **Security finding unchanged:** GitHub reports the Private Vault repository as PUBLIC despite its restricted-vault role. Owner/security decision is required; no visibility or content change was made.
 - **Readiness unchanged:** scores remain 45, 50, 35, 20, 40, 20, 25, 15, 15; unweighted overall 29.4%. This bookkeeping/status correction adds no runtime or cross-repository integration points.
 - **Safety:** registry/report/memory correction only on a feature branch; no direct main write, merge, delete, publish, deploy, secret or production-setting change.
+
+
+## ALL-LIVE Blogger implementation inspection — 2026-12-05
+
+- Main `trtt_787950_master.py` obtains OAuth configuration from `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, and `BLOGGER_REFRESH_TOKEN`; it calls Blogger posts.insert with `isDraft=True` and reads the post back to require `status=DRAFT`. Its scheduled/manual workflow is `.github/workflows/trtt-787950-bot.yml`.
+- Main `scripts/ingest_trtt_public_repo_drafts.py` scans only allowlisted public source repositories for explicit HTML draft markers or exact pinned blob SHAs; it invokes `scripts/create_blogger_html_draft.py`, which also inserts as draft and reads back DRAFT status. Its scheduled/manual workflow is `.github/workflows/trtt-central-draft-ingest.yml`.
+- Tests inspected use fake Blogger services/synthetic credentials; they do not prove a live Blogger connection. Neither workflow appeared in the latest 100 ALL-LIVE Actions run records retrieved in this audit. Live draft creation/read-back therefore remains NOT TESTED.
+- Two distinct Blogger draft-capable workflows create a single-writer governance decision. The Owner must designate the canonical path and confirm target blog boundaries before enabling or relying on either as the unified OS-AI writer. No third writer was added.
+- ALL-LIVE PR #8 and #9 are both CLOSED without merge; neither PR status changes the code already present on main.
