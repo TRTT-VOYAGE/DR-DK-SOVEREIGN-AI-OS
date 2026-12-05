@@ -16,6 +16,7 @@ class T32WorkflowContracts(unittest.TestCase):
         self.assertIn("run: |", source)
         self.assertNotIn("run: python - <<'PY'", source)
         self.assertIn('registry/t32-control-plane-pilot.json', source)
+        self.assertIn('PYTHONPATH=. python scripts/control_plane_cli.py', source)
         self.assertIn('python -m unittest discover -s tests', source)
 
     def test_pilot_registry_is_fail_closed(self):
