@@ -3846,3 +3846,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Branch:** feature/allow-public-workspace-registry-rebased-20261205.
 - **Status:** PR/CI verification pending.
 - **Marker:** `public-workspace-registry-allowlist-20261205`.
+
+
+## 2026-12-05 — Public workspace registry allowlist merged and verified
+
+- **PR:** [#328](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/328) merged as `20e87e510a3aaa2d8533a94a2f6d41104585e840`.
+- **CI:** all 4 workflow runs completed SUCCESS: Diamond King Hub Validation, Clickable 100-Trigger Control Panel, Local Brain Starter CI, and DR-DK Sovereign Command Router.
+- **Main read-back:** `main.py` SHA `4b26a26987f30ce5a0d90e58284391e6bbabd36e` confirms exactly the fixed public JSON route; `tests/test_main_api.py` SHA `2c34d945a0b5c62378c4d6e253f81bb42115e455` confirms the JSON parse/nine-workspace test and private-path denial; registry SHA `a337a6fe5e7e0e8a63ffd34cc3621c6bcd899493` contains 9 workspaces.
+- **Security boundary:** only `/platform/navigation/saas-workspaces.json` is added; no wider `platform/` directory access. Source, tests, memory, config, manifests and `.git` remain blocked.
+- **Correction:** the preceding “PR/CI pending” entry is historical; this additive record confirms merged/verified state.
+- **Marker:** `public-workspace-registry-allowlist-20261205`.
