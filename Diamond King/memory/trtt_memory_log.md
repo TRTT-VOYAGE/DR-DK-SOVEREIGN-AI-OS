@@ -3802,3 +3802,21 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Menu proposal remains 7 primary destinations; secondary travel destinations remain in existing page sections; Travel Tools URL and marker `787950` are preserved exactly.
 - Live mobile rendering and production Blogger theme are NOT TESTED / NOT CHANGED. No Blogger publication, Vercel deployment, Cloudflare/DNS, secrets, settings, visibility or permissions were changed.
 - Marker: `t11-navigation-status-refresh-r2-20261205`
+
+
+### T-7 fleet inventory fork classification addendum — 2026-12-05
+
+- Fresh GitHub repository search across pages 1–3, owner scope TRTT-VOYAGE: `user:TRTT-VOYAGE` returned 237 results; `fork:only user:TRTT-VOYAGE` returned 226; `fork:false user:TRTT-VOYAGE` returned 11. The 226 + 11 split reconciles to 237 for this snapshot.
+- Search result objects did not expose a direct `fork` boolean; classification is based on explicit GitHub search qualifiers, not a full upstream/licence/provenance audit.
+- The 11 non-fork results: `TRTT-VOYAGE-ALL-BACK-UP`, `DR-DK-SOVEREIGN-AI-OS`, `TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, `TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE`, `DR-DK-SAAS-NEW`, `TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-`, `TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`, `Private-Algorithm-Free-Utility-Hub`, `ABU-TAHER`, `DK-IDEAS-GODOWN`, `TRTT-VOYAGE-ALL-LIVE`.
+- Preliminary role labels from repository names and prior verified project context: two backup repositories; OS-AI governance; Command Center; SaaS catalogue; Learning Journey; Private Vault; Utility Hub; founder profile; private Ideas Godown; ALL-LIVE blog/source. These are working labels, not full code/ownership/licence audits.
+
+#### T-7 Private Vault visibility confirmation — 2026-12-05
+
+- Repository metadata for `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`: visibility **PUBLIC**, default branch `main`, size 56 KB, archived=false.
+- Root README read from main describes the repository as a private continuity/protection workspace and repeatedly says private records must remain private.
+- This confirms a PUBLIC metadata vs PRIVATE-purpose documentation mismatch. It does NOT prove secret values or private records are currently present.
+- Sensitive-file, full tree, commit-history, secret scanning and content audit remain NOT TESTED. No further files were opened in this checkpoint.
+- No visibility change, content change, permission change, secret rotation, repository setting change or public/private migration was performed. Owner decision required before any visibility action.
+- No repository content, settings, permissions, secrets, branches or deployments were changed.
+- Marker: `t7-fleet-classification-private-vault-confirmation-r2-20261205`
