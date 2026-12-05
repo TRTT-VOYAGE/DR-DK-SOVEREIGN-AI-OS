@@ -21,3 +21,9 @@ Govern nine distinct SaaS products under one operating system while preserving i
 PASS, FAIL, NOT TESTED, NOT VERIFIED, BLOCKED, WAITING FOR OWNER. Repository activity is not product delivery; prioritize tested behavior and user value.
 
 - [T-4 GitHub-First Program and Recovered Trigger Record](T4-GitHub-First-Program.md)
+
+## 👑💎 Navigation refresh — 2026-12-05
+
+Start with the [Wiki Start Here guide](Start-Here.md) for the page map, operating principles, evidence labels, and clear separation between roadmap goals and verified capabilities.
+
+This version-controlled documentation lives in the repository's `wiki/` folder. It is separate from the GitHub-native Wiki tab; the native Wiki page content has not been independently audited in this pass.
