@@ -1,8 +1,8 @@
 site_name: "DR-DK-SOVEREIGN-AI-OS Documentation"
 site_description: "Repository-specific handbook and verified operating guidance."
 repo_url: "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
-edit_uri: "edit/main/docs/"
-docs_dir: docs
+edit_uri: "edit/main/docs/handbook/"
+docs_dir: docs/handbook
 site_dir: site
 strict: true
 theme:
@@ -10,9 +10,9 @@ theme:
 nav:
   - Home: index.md
   - Handbook:
-      - Architecture: handbook/architecture.md
-      - Getting started: handbook/getting-started.md
-      - Operations: handbook/operations.md
-      - Security and privacy: handbook/security.md
-      - Troubleshooting: handbook/troubleshooting.md
-      - Evidence and changes: handbook/evidence.md
+      - Architecture: architecture.md
+      - Getting started: getting-started.md
+      - Operations: operations.md
+      - Security and privacy: security.md
+      - Troubleshooting: troubleshooting.md
+      - Evidence and changes: evidence.md
