@@ -4,7 +4,7 @@
   "owner": "TRTT-VOYAGE",
   "verified_at": "2026-12-05",
   "purpose": "Canonical live-verified owner map for the nine repositories designated for DR-DK OS-AI reporting. This map records repository identity and a conservative readiness baseline; it does not claim that cross-repository runtime integration is complete.",
-  "source": "Live GitHub repository search and README/PR/commit evidence re-queried for all nine exact repository IDs on 2026-12-05; OS-AI PR #342 merge and post-merge workflow runs also verified.",
+  "source": "Live GitHub repository search and README/PR/commit evidence re-queried for all nine exact repository IDs on 2026-12-05; OS-AI PR #342 merge and post-merge workflow runs also verified. Private Vault visibility rechecked live after Owner change on 2026-12-05; repository ID 1471738231 now reports private.",
   "readiness_rubric": {
     "role_and_governance_contract": 10,
     "executable_capability": 25,
@@ -204,18 +204,14 @@
       "repository_id": 1471738231,
       "owner": "TRTT-VOYAGE",
       "default_branch": "main",
-      "visibility": "public",
+      "visibility": "private",
       "archived": false,
       "role": "Continuity and recovery vault for restricted operational material",
       "readiness_percent": 15,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; GitHub API reports visibility public, despite private-vault role/description.",
-      "tests_and_integrations": "Repository metadata verified; restricted vault content protection is BLOCKED by public visibility mismatch; no visibility change made.",
-      "security_flags": [
-        "VISIBILITY_MISMATCH_PUBLIC_REPOSITORY_DESCRIBED_AS_PRIVATE_VAULT"
-      ],
-      "blockers": [
-        "Owner/security review required to decide intended visibility; public exposure risk remains until owner changes it through GitHub settings"
-      ],
+      "latest_evidence": "Live GitHub repository search on 2026-12-05 confirms repository ID 1471738231 is now PRIVATE, default branch main, archived=false. The previous public-visibility mismatch is resolved.",
+      "tests_and_integrations": "Repository visibility and identity verified live after Owner changed visibility to PRIVATE. Backup/recovery behavior and access-control validation remain NOT TESTED.",
+      "security_flags": [],
+      "blockers": [],
       "latest_main_commit": "7c171bc867bd9b43b6449a0343f5cc6d008f173e",
       "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/commit/7c171bc867bd9b43b6449a0343f5cc6d008f173e",
       "readme_blob_sha": "9f9cfcb1a6880bd591bd8ae98ceb2c23899de61a",
