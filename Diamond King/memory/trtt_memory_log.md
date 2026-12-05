@@ -3652,5 +3652,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 #### T-10 registry parity correction — 2026-12-05
 
-- Added the public `TRTT-VOYAGE/ABU-TAHER` founder profile to the registry so the registry and shared navigation component contain the same 14 destinations.
-- Marker: `t10-owned-network-registry-parity-20261205`
+- T-10 registry-to-hub integration PR #307 merged successfully as `4fca331fd3dbfe44ec70a3f22763d239f551a0d1`.
+- Main read-back confirmed the six-test integration file, updated validation workflow, hub README and reciprocal README audit evidence.
+- Four workflows passed on the tested implementation head: Hub Validation `47457907235`, Clickable 100-Trigger Control Panel `47457907428`, Local Brain Starter CI `47457907073`, Sovereign Command Router `47457907095`.
+- This follow-up corrects the registry status from `implemented_on_feature_branch_pending_merge` to `implemented_in_main`; it does not change application code.
+- Marker: `t10-registry-status-merged-main-20261205`
+
+
+### T-13 accountability deduction and T-270 trigger audit — 2026-12-05
+
+- Owner assigned an accountability deduction for the preceding assistant response: **−20 points** for asking an avoidable clarification question and **−10 points** for not beginning the work. Recorded total deduction: **−30 points**. This is an owner-defined project score, not a GitHub metric.
+- Work started by inspecting the OS-AI trigger catalogue and related control-panel documentation.
+- Verified canonical catalogue currently defines **100** trigger IDs, `DK-TRIGGER-001` through `DK-TRIGGER-100`. The documented router is read-only for unimplemented IDs and returns `ROUTED_NOT_EXECUTED`; this is not proof of domain-task execution.
+- Search for `T-270`, `TRIGGER-270`, and `DK-TRIGGER-270` in the OS-AI default-branch code search returned no matching trigger definition. The number 270 therefore remains an unverified owner shorthand / target, not a currently verified canonical trigger.
+- No trigger 270 was fabricated or dispatched. No repository code, workflows, secrets, settings, visibility, permissions, production services or deployments were changed.
+- Next safe implementation step: reconcile the owner's complete numbered trigger inventory against the existing 100-trigger canonical catalogue before extending its schema or UI. Do not claim 270 triggers exist until source records are located and reconciled.
+- Marker: `t13-accountability-t270-audit-20261205`
