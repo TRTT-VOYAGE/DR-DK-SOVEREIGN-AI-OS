@@ -8,7 +8,7 @@ on:
       - "core/native/c/**"
       - "core/README.md"
       - "README.md"
-      - "app.jsx"
+      - "app.js"
       - "index.html"
       - "tests/**"
       - ".github/workflows/local-brain-ci.yml"
@@ -21,7 +21,7 @@ on:
       - "core/native/c/**"
       - "core/README.md"
       - "README.md"
-      - "app.jsx"
+      - "app.js"
       - "index.html"
       - "tests/**"
       - ".github/workflows/local-brain-ci.yml"
@@ -49,12 +49,12 @@ jobs:
         env:
           DRDK_C_CORE_LIBRARY: /tmp/drdk-native-core/libdrdk_native_core.so
         run: python -m unittest discover -s tests -v
-  jsx-syntax:
+  browser-client-syntax:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Validate React JSX syntax
-        run: npx --yes esbuild@0.24.2 app.jsx --loader:.jsx=jsx --outfile=/tmp/drdk-app-check.js
+      - name: Validate dependency-free browser JavaScript
+        run: node --check app.js
