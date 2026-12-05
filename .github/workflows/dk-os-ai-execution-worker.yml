@@ -16,14 +16,17 @@ on:
       - "scripts/dk_d1_readiness_probe.mjs"
       - "scripts/dk_private_runtime_health_probe.mjs"
       - "scripts/dk_agent_executor_health_probe.mjs"
-      - "scripts/dk_end_to_end_readiness_gate.mjs"\n      - "scripts/dk_event_idempotency_audit.mjs"
+      - "scripts/dk_end_to_end_readiness_gate.mjs"
+      - "scripts/dk_event_idempotency_audit.mjs"
       - "tests/test_dk_agent_executor_health_probe.mjs"
-      - "tests/test_dk_end_to_end_readiness_gate.mjs"\n      - "tests/test_dk_event_idempotency_audit.mjs"
+      - "tests/test_dk_end_to_end_readiness_gate.mjs"
+      - "tests/test_dk_event_idempotency_audit.mjs"
       - "tests/test_dk_private_runtime_health_probe.mjs"
       - "tests/test_dk_d1_readiness_probe.mjs"
       - "tests/test_dk_private_runtime_health_probe.mjs"
       - "tests/test_dk_ingress_health_probe.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
+      - "tests/test_t32_workflow_contracts.py"
       - "docs/DK-100-TRIGGER-EXECUTION-PLAN.md"
       - "Diamond King/memory/trtt_memory_log.md"
       - "Diamond King/trttmagic.html"
@@ -54,6 +57,8 @@ jobs:
           python-version: "3.12"
       - name: Validate 100-trigger registry and fail-closed routing
         run: node --test tests/test_dk_os_ai_trigger.mjs
+      - name: Validate T-32 workflow and repository-map contracts
+        run: python -m unittest discover -s tests -p "test_t32_workflow_contracts.py" -v
       - name: Validate requested trigger is implemented
         if: github.event_name == 'workflow_dispatch'
         env:
