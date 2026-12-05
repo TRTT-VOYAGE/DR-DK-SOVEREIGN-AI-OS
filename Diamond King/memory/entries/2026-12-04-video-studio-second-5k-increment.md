@@ -1,0 +1,27 @@
+# 2026-12-04 — Video Studio T14 second 5K increment checkpoint
+
+- Scope: Continue the existing TRTT Video Studio work on the existing feature branch and PR #262. No unrelated project was started.
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- Branch: feature/video-studio-t14-production-integration-20261204.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/262
+- User instruction: “Push another 5 k”.
+- Diff target: the prior PR diff was 5,210 additions. This increment expanded the PR beyond 10,000 additions in total, so the second tranche exceeded 5,000 additional additions before the README and memory checkpoint updates.
+- New media safety: media signature inspection, fail-closed malware scan and probe contracts, quarantine handling, asset-promotion security gate, immutable render-input snapshots, export-manifest validation, read-only artifact integrity auditing.
+- New render control plane: plan/resource admission, submission orchestration and compensation, worker supervisor, host-capacity governor, worker capability registry/router, queue health/SLO evaluator, guarded job transitions, cancellation coordinator and bounded retry classification.
+- New output integrity: canonical provenance manifests, optional KMS/HSM signing adapter, staged-output integrity verification and immutable output publication.
+- New integration contracts: timestamped HMAC webhook signatures, HTTPS host-allowlisted webhook delivery worker, tenant-scoped PostgreSQL webhook repository and migration 009.
+- New operations assets: strict runtime config parser, OpenAPI draft for implemented project/media routes, production operations runbook.
+- Test suites added for the new modules. A GitHub Actions run on the intermediate head reported failures that were inspected. Corrections were pushed for:
+  - default container-format allowlist in media security pipeline;
+  - worker-loop event-loop yielding to prevent tight-loop OOM;
+  - worker pool matching in capability registry;
+  - path-style secret-manager key references;
+  - strict IDs in provenance manifests;
+  - webhook PostgreSQL test harness transaction response indexing;
+  - retry-policy jitter expectations;
+  - retention missing-row fixture semantics.
+- Latest source/test correction commit at the time of this checkpoint: 4675fc7e7071deefe5f161fc2af01d52e48e0b8a.
+- README documentation commit: 8958c89add720b5953f1ecc624c5ce4e83b1a847.
+- CI status: **PENDING / NOT VERIFIED for the latest head**. Older intermediate CI runs include failures and cancelled runs. Do not claim all tests pass until the latest head has a successful GitHub Actions run.
+- Live PostgreSQL migration execution, KMS provisioning, object storage, scanner/probe deployment, webhook destinations, worker fleet, backup restoration, load tests and production deployment remain **NOT TESTED**.
+- Governance: PR remains draft/open; main branch untouched; no merge, deployment, paid service, secret provisioning or customer-media transfer.

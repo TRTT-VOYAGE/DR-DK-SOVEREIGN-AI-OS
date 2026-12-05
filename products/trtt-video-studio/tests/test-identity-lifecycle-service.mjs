@@ -87,7 +87,7 @@ function fixture(options = {}) {
   const sessionService = {
     async create(input) {
       calls.push(['session.create', input]);
-      const token = 'session-token-' + (++nextSession);
+      const token = Buffer.alloc(32, ++nextSession).toString('base64url');
       const session = { id: 'session-' + nextSession, subject: input.subject };
       sessions.set(token, session);
       return { token, session };
@@ -123,6 +123,7 @@ function fixture(options = {}) {
     sessions: sessionService,
     rateLimiter,
     mailer,
+    atomicLifecycle: options.atomicLifecycle,
     clock: () => now,
     random: size => Buffer.alloc(size, ++nextSession),
     issuer: 'https://identity.trttvoyage.com',
@@ -206,7 +207,7 @@ test('login requires active verified account and creates an opaque session', asy
   const f = fixture();
   await registerAndVerify(f);
   const result = await f.service.login({ email: 'CREATOR@example.com', password: 'correct horse battery' });
-  assert.match(result.token, /^session-token-/);
+  assert.match(result.token, /^[A-Za-z0-9_-]{43}$/);
   assert.equal(result.account.status, 'active');
   assert.equal(result.session.subject, result.account.id);
 });
@@ -317,4 +318,148 @@ test('public account snapshots never expose password hashes or private metadata'
   const f = fixture();
   const result = await f.service.register({ email: 'creator@example.com', password: 'correct horse battery' });
   assert.deepEqual(result, { accepted: true });
+});
+
+
+test('lifecycle delegates email verification to atomic repository when configured', async () => {
+  let f;
+  const atomicCalls = [];
+  const atomicLifecycle = {
+    async verifyEmailChallenge(input) {
+      atomicCalls.push(['verify', input]);
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
+    async completePasswordReset() { return { accountId: 'account-1' }; },
+    async changePasswordAndRevokeSessions() { return true; },
+    async deactivateAccountAndRevokeSessions() { return null; }
+  };
+  f = fixture({ atomicLifecycle });
+  await f.service.register({ email: 'atomic@example.com', password: 'correct horse battery' });
+  const mail = f.calls.find(call => call[0] === 'verificationMail')[1];
+  const result = await f.service.verifyEmail({ token: mail.token });
+  assert.equal(result.verified, true);
+  assert.equal(atomicCalls.length, 1);
+  assert.equal(atomicCalls[0][0], 'verify');
+  assert.equal(f.challenges.values().next().value.consumedAt, null);
+});
+
+test('lifecycle delegates password reset and session revocation atomically when configured', async () => {
+  let f;
+  const atomicCalls = [];
+  const atomicLifecycle = {
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
+    async completePasswordReset(input) {
+      atomicCalls.push(['reset', input]);
+      return { accountId: 'account-1' };
+    },
+    async changePasswordAndRevokeSessions() { return true; },
+    async deactivateAccountAndRevokeSessions() { return null; }
+  };
+  f = fixture({ atomicLifecycle });
+  const result = await f.service.resetPassword({
+    token: Buffer.alloc(32, 3).toString('base64url'),
+    newPassword: 'a different secure password'
+  });
+  assert.equal(result.changed, true);
+  assert.equal(atomicCalls.length, 1);
+  assert.equal(atomicCalls[0][0], 'reset');
+  assert.equal(atomicCalls[0][1].passwordHash, 'test-hash:a different secure password');
+  assert.equal(atomicCalls[0][1].issuer, 'https://identity.trttvoyage.com');
+  assert.equal(f.calls.some(call => call[0] === 'session.revokeAll'), false);
+});
+
+test('lifecycle uses atomic compare-and-swap password update when configured', async () => {
+  let f;
+  const atomicCalls = [];
+  const atomicLifecycle = {
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
+    async completePasswordReset() { return null; },
+    async changePasswordAndRevokeSessions(input) { atomicCalls.push(input); return true; },
+    async deactivateAccountAndRevokeSessions() { return null; }
+  };
+  f = fixture({ atomicLifecycle });
+  const account = await registerAndVerify(f);
+  const result = await f.service.changePassword({
+    accountId: account.id,
+    currentPassword: 'correct horse battery',
+    newPassword: 'a different secure password'
+  });
+  assert.equal(result.changed, true);
+  assert.equal(atomicCalls.length, 1);
+  assert.equal(atomicCalls[0].expectedPasswordHash, 'test-hash:correct horse battery');
+  assert.equal(atomicCalls[0].passwordHash, 'test-hash:a different secure password');
+  assert.equal(f.calls.some(call => call[0] === 'session.revokeAll'), false);
+});
+
+test('lifecycle uses atomic account deactivation and session revocation when configured', async () => {
+  let f;
+  const atomicCalls = [];
+  const atomicLifecycle = {
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
+    async completePasswordReset() { return null; },
+    async changePasswordAndRevokeSessions() { return true; },
+    async deactivateAccountAndRevokeSessions(input) {
+      atomicCalls.push(input);
+      const account = f.accounts.get(input.accountId);
+      account.status = 'deactivated';
+      account.updatedAt = input.changedAt;
+      return structuredClone(account);
+    }
+  };
+  f = fixture({ atomicLifecycle });
+  const account = await registerAndVerify(f);
+  const result = await f.service.deactivateAccount({
+    accountId: account.id,
+    currentPassword: 'correct horse battery'
+  });
+  assert.equal(result.deactivated, true);
+  assert.equal(result.account.status, 'deactivated');
+  assert.equal(atomicCalls.length, 1);
+  assert.equal(f.calls.some(call => call[0] === 'session.revokeAll'), false);
+});
+
+test('lifecycle fails closed when atomic repository rejects a password change race', async () => {
+  const atomicLifecycle = {
+    async verifyEmailChallenge() {
+      const account = [...f.accounts.values()][0];
+      account.status = 'active';
+      account.emailVerifiedAt = 1_800_000_000;
+      account.updatedAt = 1_800_000_000;
+      return structuredClone(account);
+    },
+    async completePasswordReset() { return null; },
+    async changePasswordAndRevokeSessions() {
+      throw Object.assign(new Error('Password changed concurrently; authenticate again.'), { code: 'PASSWORD_CHANGE_CONFLICT' });
+    },
+    async deactivateAccountAndRevokeSessions() { return null; }
+  };
+  const f = fixture({ atomicLifecycle });
+  const account = await registerAndVerify(f);
+  await assert.rejects(f.service.changePassword({
+    accountId: account.id,
+    currentPassword: 'correct horse battery',
+    newPassword: 'a different secure password'
+  }), error => error.code === 'PASSWORD_CHANGE_CONFLICT');
 });

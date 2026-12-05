@@ -201,6 +201,7 @@ export function createMediaIngestService({
   repository,
   storage,
   quota,
+  securityPipeline,
   idFactory,
   clock = () => Date.now(),
   partSize = 8 * 1024 * 1024,
@@ -209,6 +210,7 @@ export function createMediaIngestService({
   requireRepository(repository);
   requireStorage(storage);
   requireQuota(quota);
+  if (securityPipeline && typeof securityPipeline.inspect !== "function") throw new TypeError("Media security pipeline must implement inspect().");
   if (typeof idFactory !== "function") throw new TypeError("A cryptographically strong idFactory is required.");
   if (typeof clock !== "function") throw new TypeError("clock must be a function.");
   validPartSize(partSize);
@@ -332,6 +334,15 @@ export function createMediaIngestService({
       const storedChecksum = String(head?.checksum ?? result?.checksum ?? "").toLowerCase().replace(/^sha256:/, "");
       if (storedSize !== row.expectedBytes || storedChecksum !== row.checksum) {
         throw new MediaIngestError("Stored media does not match the declared size and SHA-256 checksum.", "MEDIA_INTEGRITY_MISMATCH");
+      }
+      if (securityPipeline) {
+        const inspection = await securityPipeline.inspect({
+          objectKey: row.objectKey, tenantId: row.tenantId, projectId: row.projectId,
+          contentType: row.contentType, size: row.expectedBytes, checksum: row.checksum, head
+        });
+        if (!inspection || inspection.accepted !== true || inspection.status !== "clean") {
+          throw new MediaIngestError("Media did not pass the required security inspection.", "MEDIA_SECURITY_REVIEW_REQUIRED");
+        }
       }
       const asset = {
         id: row.id, tenantId: row.tenantId, projectId: row.projectId, subject: row.subject,

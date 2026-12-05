@@ -444,3 +444,87 @@ New focused tests:
 The verified-principal resolver now marks its trusted output with verified: true, allowing server-side media services to distinguish a resolved principal from an unverified identity payload.
 
 **Evidence boundary:** repository tests use scripted fake PostgreSQL pools. They validate SQL shape, transaction ordering and tenant parameters but do not execute migration 004 against a live PostgreSQL server or prove real RLS behavior. The media-ingest tests use an in-memory repository and fake provider adapter. No S3/R2/GCS provider, credentials, multipart network transfer, malware scanner, encryption/key management, real quota ledger, retention policy, scheduled maintenance worker, or user media upload is connected. Production rollout remains blocked on a concrete private storage adapter, transactional quota implementation, live migration/RLS verification, provider failure drills and authenticated API route integration.
+
+
+## T14 identity transport and encrypted email delivery increment
+
+The feature branch adds two optional server-side modules:
+
+- `prototype/identity-http-server.mjs` exposes registration, login, email verification, password-reset request/completion, authenticated password change, account deactivation and logout routes. It applies strict JSON field allowlists, bounded request bodies, exact-origin CORS, no-store/security headers, sanitized failures and verified-session subject binding. Password change and deactivation never accept a browser-supplied account ID.
+- `prototype/identity-email-outbox.mjs` adapts the existing identity mailer port to an encrypted durable outbox and provides a bounded worker with lease-aware delivery, retry backoff and dead-letter handling.
+- `prototype/postgres-identity-outbox-repository.mjs` implements parameterized PostgreSQL queue operations using `FOR UPDATE SKIP LOCKED` and lease-token compare-and-set transitions.
+- Migration `007_video_studio_identity_email_outbox.sql` stores ciphertext envelopes, not raw verification/reset tokens.
+
+### Integration contract and limits
+
+The HTTP server is a separate injectable transport; it is not yet mounted into the existing project/media API server. Supply the exact configured `identityIssuer`, an opaque-session `authenticate(token)` adapter, the existing identity lifecycle service, and an exact HTTPS origin allowlist. Bearer tokens are returned only in a no-store login response. This increment does not implement browser cookies, CSRF tokens, MFA, OAuth/OIDC, password-hash cryptography, a KMS, an email provider, or deployment configuration.
+
+The outbox requires a KMS-backed authenticated-encryption adapter with key rotation and context binding. It must not be configured with a home-grown cipher or plaintext fallback. The delivery adapter should honor the supplied idempotency key because a provider may accept a message even if the worker loses its database lease before marking delivery. The SQL migration, concurrency behavior, KMS integration, provider delivery, and end-to-end account flows have not been tested against live infrastructure.
+
+**Verification status:** GitHub Actions run #281 on PR head `a5710101ab096a753cdd94a0865c0cdb94c9366a` completed successfully. The Video Studio local prototype suite reported **383 passed, 0 failed**. This is repository CI evidence only. Live database migration/concurrency, KMS, mail provider, browser security, abuse/load, and production deployment remain **NOT TESTED**.
+
+
+## T14 — identity security hardening and atomic lifecycle increment
+
+This increment adds a composable server-side identity security layer alongside the earlier HTTP transport and encrypted email outbox:
+
+- `prototype/identity-rate-limit.mjs` implements multi-dimensional rate-limit policies with HMAC pseudonyms. Its action names match the current lifecycle service (`register`, `login`, `verify_email`, `password_reset_request`, `password_reset_complete`, `password_change`, `account_deactivate`). Raw email, account, IP, device and request-key values are not sent to the repository.
+- `prototype/postgres-identity-rate-limit-repository.mjs` performs atomic PostgreSQL fixed-window counter updates and bounded cleanup. It relies on a dedicated HMAC key and the migration's indexed bucket table.
+- `prototype/identity-audit-log.mjs` records allowlisted pseudonymous identity events. Per-account streams use a SHA-256 hash chain; metadata keys and values are allowlisted to avoid storing passwords, tokens, emails or provider response bodies.
+- `prototype/postgres-identity-audit-repository.mjs` serializes per-stream appends with transaction-scoped advisory locks. Migration 008 installs a database trigger that rejects ordinary UPDATE/DELETE attempts on audit rows. This is tamper-evidence, not a digital signature or protection against a privileged database administrator.
+- `prototype/identity-audit-verifier.mjs` verifies contiguous pages, previous-hash links, event hashes and export manifests. `prototype/identity-audit-integrity-monitor.mjs` scans pages read-only and emits bounded alerts without attempting to repair or rewrite the chain.
+- `prototype/identity-principal.mjs` resolves a principal from a valid opaque bearer session, pins the HTTPS issuer, reloads the account's current state and requires an active, verified account by default.
+- `prototype/identity-credential-policy.mjs` applies a length-first password policy and an injected local/privacy-preserving compromised-password checker. It fails closed on checker errors/timeouts when required; do not connect a checker that transmits raw passwords to an external service.
+- `prototype/identity-session-manager.mjs` and `prototype/postgres-identity-session-inventory.mjs` provide owner-scoped active-session inventory and per-session, other-session or all-session revocation.
+- `prototype/postgres-identity-atomic-lifecycle.mjs` performs email verification, password reset, password change and account deactivation together with relevant session revocation in one PostgreSQL transaction. Password change uses an expected-hash compare-and-swap to detect concurrent changes. The lifecycle service accepts this adapter through its optional `atomicLifecycle` dependency; without it, the older adapter-based path remains available.
+- `prototype/identity-security-bundle.mjs` composes the PostgreSQL adapters, rate limiter, audit log, principal resolver, credential policy, session manager and atomic lifecycle adapter. It requires separate 256-bit rate-limit and audit pseudonymization keys.
+
+Migration `008_video_studio_identity_security.sql` creates the rate-limit buckets and hash-chained audit event tables. Apply migrations 006–008 in order through the deployment's reviewed migration process. No migration was executed against a live database in this work.
+
+### Verification evidence
+
+GitHub Actions Product Factory CI run **#332** on PR #262 head `249d74a443f91fd207e84af3e59d174c36ac1214` completed **SUCCESS**. The Video Studio local prototype step reported **541 tests, 541 passed, 0 failed**. The complete workflow, governance checks, Product Factory tests and Issue Radar tests also completed successfully.
+
+### Production boundary
+
+The successful CI run verifies repository tests and static contracts only. It does not prove live PostgreSQL migration execution, concurrent transactions under load, advisory-lock behavior in a real deployment, secret/KMS provisioning, HMAC key rotation, Argon2id implementation review, real compromised-password corpus quality, email-provider delivery, browser cookie/CSRF behavior, MFA/OIDC, abuse/load resistance, backup restoration or production deployment. These remain **NOT TESTED**. No secrets, paid services, user data or media were provisioned or transmitted.
+
+
+## T14 second 5K increment — media security and render operations
+
+The second T14 increment expands the same review PR with media-ingest security, render admission, worker operations, provenance, webhook delivery, retention and export validation contracts.
+
+### Media and project safety
+- `prototype/media-ingest-security-pipeline.mjs` checks the stored-object size and SHA-256, inspects container signatures, requires a clean malware verdict by default, bounds media-probe metadata, filters privacy-sensitive metadata and quarantines executable, unsupported or mismatched containers.
+- `prototype/media-ingest-service.mjs` can accept an injected security pipeline and refuses asset promotion unless the result is explicitly clean.
+- `prototype/render-input-snapshot.mjs` creates deterministic, revisioned snapshots from JSON timeline data and server-verified source checksums. It rejects remote media URLs, credential-bearing fields, prototype-pollution keys and oversized/deep structures.
+- `prototype/project-export-validator.mjs` validates portable export manifests, safe relative paths, file hashes, content types and total-size budgets.
+- `prototype/render-artifact-integrity-auditor.mjs` compares tenant-scoped artifact metadata, storage bytes and provenance manifests. It is read-only and records discrepancies through an append-only finding adapter.
+
+### Render control plane
+- `prototype/render-admission-policy.mjs` evaluates trusted plan entitlements, concurrency, duration, resolution, codec, source quota, bitrate and estimated output/storage budgets before reservation.
+- `prototype/render-submission-service.mjs` coordinates project authorization, admission reservation, idempotent queue insertion and compensation when enqueue fails.
+- `prototype/render-worker-supervisor.mjs` manages bounded worker concurrency, polling backoff, readiness, telemetry and graceful shutdown. Worker loops yield between completed iterations to avoid event-loop starvation.
+- `prototype/render-worker-capacity-governor.mjs` derives a conservative worker ceiling from injected CPU, memory and GPU telemetry and manages tenant-scoped capacity leases.
+- `prototype/render-engine-capability-registry.mjs` and `prototype/render-worker-router.mjs` route jobs only to live workers that advertise the required codec, container, dimensions, frame rate, memory and pool.
+- `prototype/render-queue-health-evaluator.mjs` evaluates queue depth, oldest age, failure ratio, worker health and expired leases against configured SLO thresholds.
+- `prototype/render-job-transition-guard.mjs` validates legal render-state transitions, actor permissions, optimistic versions, worker leases and success/failure invariants.
+- `prototype/render-cancellation-coordinator.mjs` coordinates cancellation intent, worker signaling, queue cancellation, staging cleanup and capacity release with explicit cleanup-pending results.
+- `prototype/render-retry-policy.mjs` retries only known transient infrastructure faults with bounded exponential delay and jitter; deterministic media, security and entitlement failures remain terminal.
+
+### Output integrity, webhooks and retention
+- `prototype/render-provenance-manifest.mjs` creates canonical content-addressed provenance manifests and supports optional signing through an injected KMS/HSM adapter.
+- `prototype/render-output-publisher.mjs` verifies staging bytes, copies to a derived immutable destination, re-verifies final bytes and commits publication with a compare-and-set repository adapter.
+- `prototype/render-webhook-signature.mjs` signs exact payload bytes with timestamped HMAC-SHA256 and constant-time verification.
+- `prototype/render-webhook-delivery-worker.mjs` provides bounded at-least-once delivery, an explicit HTTPS host allowlist, redirect rejection, retry/dead-letter behavior and stable event IDs.
+- `prototype/postgres-render-webhook-repository.mjs` persists webhook deliveries with tenant transaction context, idempotency, SKIP LOCKED claims and bounded leases.
+- Migration `009_video_studio_render_webhooks.sql` creates the tenant-isolated webhook outbox and claim/dead-letter indexes. It has not been applied to a live database.
+- `prototype/render-artifact-retention.mjs` implements legal-hold-aware, tenant-scoped two-phase artifact deletion.
+
+### Configuration and API contracts
+- `prototype/video-studio-runtime-config.mjs` validates HTTPS origins, PostgreSQL URLs, key references, CORS allowlists and bounded runtime settings without reading process.env or exposing secret values.
+- `docs/openapi-http-api-v1.yaml` describes the currently implemented project and media HTTP routes; the API host is a deployment placeholder.
+- `docs/production-operations-runbook.md` records deployment gates, rollback, incident playbooks, SLO signals, backup/restore expectations and release evidence requirements.
+
+### Verification boundary
+The second 5K increment is measured against the PR diff, not as a claim of production readiness. GitHub Actions Product Factory CI run **#357** on source/test head `351518ba563c2066e34b7a1ee6c2c2f7e6e40b41` completed **SUCCESS**: **784 tests passed, 0 failed**. The subsequent PR head change only adds append-only memory evidence. Live PostgreSQL execution, migration application, KMS provisioning, object storage, scanner/probe deployment, webhook destinations, worker fleet, backup restoration, load testing and production rollout remain **NOT TESTED**. No secrets, paid services or customer media were provisioned or transmitted.
