@@ -3,12 +3,20 @@ on:
   pull_request:
     paths:
       - "core/native/c/**"
+      - "native_core.py"
+      - "diamond_brain.py"
+      - "tests/test_native_core.py"
+      - "tests/test_diamond_brain.py"
       - ".github/workflows/native-core-platform-ci.yml"
       - "docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md"
   push:
     branches: [main]
     paths:
       - "core/native/c/**"
+      - "native_core.py"
+      - "diamond_brain.py"
+      - "tests/test_native_core.py"
+      - "tests/test_diamond_brain.py"
       - ".github/workflows/native-core-platform-ci.yml"
       - "docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md"
 permissions:
@@ -29,6 +37,19 @@ jobs:
         run: cmake --build build --config Release --parallel
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
+  python-ctypes-integration:
+    name: Python to compiled C ABI integration (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure native library
+        run: cmake -S core/native/c -B build -DBUILD_TESTING=ON
+      - name: Build native library
+        run: cmake --build build --config Release --parallel
+      - name: Run C ABI integration tests
+        env:
+          DRDK_C_CORE_LIBRARY: ${{ github.workspace }}/build/libdrdk_native_core.so
+        run: python -m unittest tests.test_native_core tests.test_diamond_brain -v
   android-ndk:
     name: Android NDK arm64-v8a cross-build
     runs-on: ubuntu-latest
