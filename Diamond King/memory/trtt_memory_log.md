@@ -3820,3 +3820,28 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No visibility change, content change, permission change, secret rotation, repository setting change or public/private migration was performed. Owner decision required before any visibility action.
 - No repository content, settings, permissions, secrets, branches or deployments were changed.
 - Marker: `t7-fleet-classification-private-vault-confirmation-r2-20261205`
+
+
+### T-10 — owned-page network navigation implementation — 2026-12-05
+
+**Trigger:** User reactivated T-10 and requested the work continue while the Owner counts triggers.
+
+**Goal:** Connect all confirmed public TRTT Voyage owned pages to the OS-AI hub and cross-link the public destinations. Preserve private repositories, backups, forks and unverified external destinations.
+
+**Shared public navigation:** Added `trtt-owned-navigation.js`, a responsive, keyboard-accessible, collapsible network index. The index includes the canonical TRTT Voyage website; OS-AI; Command Center; ALL-LIVE source; founder profile; Learning Journey; DR-DK-SAAS-NEW; GitHub organization; WhatsApp; Telegram; Facebook; CodePen; Buy Me a Coffee; and the owner-documented Vercel project URL clearly marked unverified.
+
+**Repository branches / PRs:**
+- OS-AI: `feature/t10-owned-network-hub-20261205`, PR #306 — https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/306. Shared script, root and hub page adapters, registry refresh, README and CI syntax check.
+- ALL-LIVE: `feature/t10-owned-network-nav-20261205`, PR #182 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/182. Vercel build and privacy-filtered GitHub Pages build adapters; Blogger theme snippet draft only; README.
+- Command Center: `feature/t10-owned-network-command-center-20261205`, PR #330 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/330. Command Center and trttmagic page adapters, README and dated trace.
+- Learning Journey: `feature/t10-owned-network-learning-20261205`, PR #31 — https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/31.
+- Free Tools & SaaS: `feature/t10-owned-network-tools-20261205`, PR #13 — https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/13.
+- Founder profile: `feature/t10-owned-network-profile-20261205`, PR #26 — https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/26.
+
+**Privacy / provenance:** Private Ideas Godown, Private Vault and backup repositories are intentionally excluded. No third-party fork pages were added. The Vercel URL is listed in the ALL-LIVE README but public availability is NOT VERIFIED. No Cloudflare public URL was supplied, so none was guessed. The Blogger snippet is a Markdown draft only; it has not been installed or published.
+
+**Validation:** Registry JSON parsed before write. Feature-branch file read-back checks are being performed. PR checks and branch mergeability are pending. Live rendering, external link availability, reciprocal link behavior after deployment and production routing are NOT TESTED. No production deployment, Blogger publishing, DNS, settings, secrets, permissions or visibility changes were performed.
+
+**Owner gate:** All six PRs remain OPEN and require Owner review/explicit merge approval. No PR was merged.
+
+**Marker:** `t10-owned-network-navigation-implementation-20261205`
