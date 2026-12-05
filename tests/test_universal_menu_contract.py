@@ -7,6 +7,7 @@ CATALOG = ROOT / "navigation" / "menu-catalog.json"
 SCRIPT = ROOT / "navigation" / "dr-dk-universal-menu.js"
 
 class UniversalMenuContractTests(unittest.TestCase):
+    """Guard the shared navigation catalogue and renderer contract."""
     def test_catalogue_has_six_required_groups(self):
         data = json.loads(CATALOG.read_text(encoding="utf-8"))
         self.assertEqual(
