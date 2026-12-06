@@ -32,6 +32,27 @@ Counts below are from all cursor pages returned by GitHub branch search, not jus
 
 No branch was deleted or rewritten during this audit.
 
+## Nine-repository OS-AI readiness snapshot
+
+The canonical OS-AI owner map currently records the following scores under its fixed rubric (role/governance 10%, executable capability 25%, automated verification 20%, cross-repository integration 25%, live operational proof 20%). These are **registry scores**, not newly recalculated Trigger 02 scores.
+
+| Repository | Role | Registry readiness |
+|---|---|---:|
+| [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Parent control plane | 50% |
+| [Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Public website and content handoff | 45% |
+| [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) | Operator interface and triggers | 35% |
+| [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) | Human–AI learning record | 20% |
+| [DR-DK-SAAS-NEW](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW) | Independent browser tools / SaaS portfolio | 40% |
+| [ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER) | Founder profile and portfolio | 20% |
+| [DK-IDEAS-GODOWN](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN) | Private ideas warehouse | 25% |
+| [Private Vault](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT) | Restricted continuity and recovery vault | 15% |
+| [ALL-BACK-UP](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP) | Backup copy, not canonical source of truth | 15% |
+
+- Nine-repository registry mean: **29.4%** (matches the registry's stored aggregate).
+- Seven-repository Trigger 02 scope mean (excluding DR-DK-SAAS-NEW and ALL-BACK-UP): **30.0%**.
+- The two additional registry repositories were metadata-verified during this session: both owner `TRTT-VOYAGE`, default branch `main`, private, not archived, and authenticated admin/push permission PASS. Their full branch/PR/Actions audit was outside the seven-repository Trigger 02 scope.
+- Registry freshness issue: its recorded `latest_main_commit` values are stale for four of the seven Trigger 02 repositories (OS-AI, Command Center, Learning Journey, Godown) compared with live main SHAs fetched in this audit. Publishing Website, ABU-TAHER, and Private Vault commit values matched. Refreshing this owner-map evidence is a separate follow-up; no main-branch change was made here.
+
 ## Open PR status against current main
 
 Ahead/behind values compare each PR head SHA to the current main SHA fetched during this Trigger. A diverged status means both main and the PR branch have commits not present in the other; it does **not** by itself prove a merge conflict.
