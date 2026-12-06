@@ -11,6 +11,10 @@ on:
       - "app.js"
       - "README.md"
       - "tests/test_os_ai_directory.py"
+      - "registry/godown-resource-capabilities.json"
+      - "scripts/godown_resource_router.py"
+      - "tests/test_godown_resource_router.py"
+      - "docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md"
       - "Diamond King/memory/trtt_memory_log.md"
       - ".github/workflows/diamond-king-hub-validation.yml"
   push:
@@ -24,6 +28,10 @@ on:
       - "app.js"
       - "README.md"
       - "tests/test_os_ai_directory.py"
+      - "registry/godown-resource-capabilities.json"
+      - "scripts/godown_resource_router.py"
+      - "tests/test_godown_resource_router.py"
+      - "docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md"
       - "Diamond King/memory/trtt_memory_log.md"
 
 permissions:
@@ -44,6 +52,8 @@ jobs:
         run: python -m unittest apps/diamond-king-hub/test_navigation.py
       - name: Validate OS-AI folder directory and 30-resource menu
         run: python -m unittest tests.test_os_ai_directory -v
+      - name: Validate 30-resource capability router
+        run: python -m unittest tests.test_godown_resource_router -v
       - name: Validate registry-to-hub navigation links
         run: python -m unittest discover -s tests -p 'test_navigation_registry.py'
       - name: Check JavaScript syntax
