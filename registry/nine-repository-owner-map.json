@@ -99,10 +99,7 @@
       "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/commit/b66e82c455f6c1f6e3b03f7ef86d5cf1d485dfc3",
       "readme_blob_sha": "2f950c63eedc3ed4a94a1acfe2c65466e4510076",
       "current_open_or_recent_pr_evidence": [
-        "#365 open — README identity",
-        "#360 open — upload-artifact dependency update",
-        "#359 open — checkout dependency update",
-        "#358 open — setup-python dependency update"
+        "#365 open — README identity"
       ],
       "last_identity_verified": "2026-12-06"
     },
@@ -202,8 +199,7 @@
       "current_open_or_recent_pr_evidence": [
         "#38 open — fail-closed resource intake",
         "#37 open — Phase 2B inventory for 30 resources",
-        "#33 open — original Ideas Godown SVG identity",
-        "#30 open — dependency updates"
+        "#33 open — original Ideas Godown SVG identity"
       ],
       "last_identity_verified": "2026-12-06"
     },
@@ -268,5 +264,16 @@
     "no_automatic_write_fanout": true,
     "readiness_is_per_repository": true
   },
-  "audit_note": "Current backlog snapshot after this audit PR and issue reconciliation: 25 open PRs across the nine designated repositories and 3 open Issues, all three in OS-AI. Fork Template verification issue #286 was closed as completed after PR #285 was confirmed merged. Readiness scores intentionally unchanged pending exact-head checks, review/mergeability reconciliation and live cross-repository runtime proof."
+  "audit_note": "Current backlog snapshot after this audit PR and issue reconciliation: 25 open PRs across the nine designated repositories and 3 open Issues, all three in OS-AI. Fork Template verification issue #286 was closed as completed after PR #285 was confirmed merged. Readiness scores intentionally unchanged pending exact-head checks, review/mergeability reconciliation and live cross-repository runtime proof.",
+  "open_backlog_snapshot": {
+    "verified_at": "2026-12-06",
+    "open_pull_requests": 21,
+    "open_issues": 3,
+    "issues": [
+      "DR-DK-SOVEREIGN-AI-OS#347",
+      "DR-DK-SOVEREIGN-AI-OS#268",
+      "DR-DK-SOVEREIGN-AI-OS#248"
+    ],
+    "note": "Counts come from per-repository GitHub open PR and open issue queries across all nine designated repositories; #286 is closed as completed."
+  }
 }
