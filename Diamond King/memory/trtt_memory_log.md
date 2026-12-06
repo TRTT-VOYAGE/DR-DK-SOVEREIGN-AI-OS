@@ -4485,3 +4485,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated every row's current open PR evidence and added the explicit backlog snapshot to the owner map. No PR was merged and no issue was closed in this correction step.
 - The 4 failed workflow jobs on PR #377's then-current head were requested for rerun. Rerun requests accepted; final job results are pending.
 - **Marker:** nine-repository-backlog-corrected-20261206
+
+
+## 2026-12-06 — Nine designated repositories: exact main-head read-back
+
+- Queried GitHub `branches/main` for all nine canonical repository names after immutable-ID ownership verification.
+- Recorded the exact main-head SHA and commit URL for each repository in `registry/nine-repository-owner-map.json`. These are main branch heads, not feature-branch or PR head SHAs.
+- No repository source branch was modified. No merge, issue closure, deployment, publishing, settings or secrets action occurred.
+- **Marker:** nine-repository-main-heads-verified-20261206
