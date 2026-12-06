@@ -47,7 +47,7 @@ def simulate_plan(
         return {
             "schema_version": "1.0",
             "status": "rejected",
-            "plan_id": validation.get("plan_id"),
+            "plan_id": None,  # Do not echo plan-controlled identifiers on rejection.
             "validation_passed": bool(validation["valid"]),
             "reason_codes": list(dict.fromkeys(errors)),
             "simulated_steps": [],
