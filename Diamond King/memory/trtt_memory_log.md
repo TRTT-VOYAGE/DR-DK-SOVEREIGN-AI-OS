@@ -4404,3 +4404,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** no resource code copied in this PR; no source repository changed; no bulk approval; no runtime activation, deploy or publish. Existing Step 4 stale metadata contract remains unchanged.
 - **Owner action:** review and merge this PR only if accepted. Merge of this worker does not approve any of the 30 resources.
 - **Marker:** godown-executable-resource-transfer-worker-20261206
+
+
+### Security hardening addendum — Godown promotion worker
+
+- Added live source identity checks before any file fetch: exact GitHub repository ID, canonical owner/name, default branch, archived status and fork status must match the candidate record.
+- GitHub API redirects are rejected; the worker does not follow redirects with the source authorization header.
+- The manifest must pin the Godown registry identity, source main commit and registry blob SHA; candidate repository IDs must be numeric and repositories must belong to TRTT-VOYAGE.
+- Added four tests for repository identity, repository ID mismatch, wrong default branch and archived-source denial.
+- Exact-head worker CI run [47631509792](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631509792) completed SUCCESS; Python compile, unit-test command and help command all PASS. The test module now contains 14 test cases.
+- Live source API transfer remains NOT TESTED; no credential or source file was fetched. The 30 candidate approvals remain HOLD.
+- **Marker:** godown-promotion-worker-source-identity-hardening-20261206
