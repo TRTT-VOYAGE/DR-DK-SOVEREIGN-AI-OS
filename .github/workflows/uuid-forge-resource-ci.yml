@@ -1,0 +1,28 @@
+name: UUID Forge Resource CI
+
+on:
+  pull_request:
+    paths:
+      - 'modules/tools/uuid-forge/**'
+      - 'tests/test_uuid_forge_resource.js'
+      - '.github/workflows/uuid-forge-resource-ci.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'modules/tools/uuid-forge/**'
+      - 'tests/test_uuid_forge_resource.js'
+      - '.github/workflows/uuid-forge-resource-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/test_uuid_forge_resource.js
