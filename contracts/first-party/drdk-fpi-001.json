@@ -1,0 +1,45 @@
+{
+  "contract_id": "DRDK-FPI-001",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "repository_id": 1475803227,
+  "visibility": "private",
+  "inspected_main_sha": "a5ac89728e6afdc35ec04977dbdcd13af717f765",
+  "integration_mode": "self_reference",
+  "data_boundary": "internal",
+  "rights_boundary": "Control-plane repository; retain canonical governance, registry and audit records here. No self-import or duplicate source of truth.",
+  "schema_version": "1.0",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "project_code": "DR-TRTT-OPS-001",
+  "default_branch": "main",
+  "source_access": "metadata_reference_only",
+  "enrollment_status": "not_enrolled",
+  "runtime_enabled": false,
+  "allowed_operations": [
+    "registry_reference"
+  ],
+  "denied_operations": [
+    "code_copy",
+    "source_sync",
+    "secret_read",
+    "private_data_transfer",
+    "publish",
+    "deploy",
+    "delete",
+    "force_push",
+    "write_dispatch",
+    "asset_copy",
+    "memory_export"
+  ],
+  "allowed_api_methods": [],
+  "allowed_endpoints": [],
+  "owner_approval_required_for": [
+    "source_code_copy",
+    "asset_copy",
+    "cross_repository_write",
+    "execution",
+    "publishing",
+    "deployment",
+    "secret_or_access_change"
+  ],
+  "evidence_status": "identity_and_selected_document_review_only"
+}

@@ -3934,6 +3934,32 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Readiness scores remain conservative and unchanged until cross-repository runtime and live hosting proof exist. The Private Vault repository still reports PUBLIC in GitHub metadata despite its restricted-vault role; no change made.
 
 
+## 2026-12-05 — Blogger Google Research draft path failure and repair
+
+- **Trigger:** Owner supplied GitHub Actions failure: `Draft file does not exist: blog/drafts/2026-12-05-google-commitment-tuning.html`.
+- **Root cause verified:** The Blogger workflow dispatch checks out the selected ref and the script accepts only `.html` files directly inside `blog/drafts/`. The Google Research article had previously been stored as a full editorial preview under `editorial-drafts/`; that location and page-shell markup were not accepted by the Blogger validator.
+- **Repository:** TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE.
+- **Repair branch:** `fix/blogger-google-news-draft-path-2026-12-05`.
+- **PR:** https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/186 (open; not merged at log time).
+- **Head commit:** `932a520cd732a2a15bb51a98e0af580b7afccb5c`.
+- **Files changed:** `blog/drafts/2026-12-05-google-commitment-tuning.html` (Blogger-compatible article fragment, required TRTT marker/link, image alt text and labels); `tests/test_blogger_html_draft.py` (regression test against the actual article path).
+- **Read-back:** PASS — both files fetched from the repair branch; article path, title, source links, image and test are present.
+- **Focused validation:** PASS — GitHub Actions workflow `TRTT Blogger HTML Draft Validation`, run 9; 9 Blogger HTML safety tests passed, including `test_google_commitment_tuning_news_draft_is_blogger_ready`; 4 central intake tests passed.
+- **Repository-wide checks:** FAIL — `TRTT Repository CI` ran 118 Python tests and failed 2 pre-existing affiliate catalogue assertions (25 entries vs old expected 21; four missing Super App IDs). GitHub Pages build stopped at existing Node syntax error in `trtt-blog-menu.js:47`. `PR Asset & Syntax Validation` failed on legacy `cocvghuj-trtt-news-bot.vercel.app` residue. These are not caused by the new Blogger article path.
+- **Blogger OAuth/API write and read-back:** NOT TESTED. The user must run the workflow with the repair branch selected and the required repository secrets configured.
+- **Blogger publication / production deployment:** NOT PERFORMED. Workflow remains draft-only.
+- **Nine-repository audit:** NOT RE-RUN in this task; prior readiness baseline remains 29.4% (265/900) and is not represented as a fresh audit.
+- **Status:** PATH REPAIR PROPOSED; focused validation PASS; repository-wide CI BLOCKED by existing unrelated failures; PR awaits owner review/merge before default-branch use.
+## 2026-12-05 — ALL-LIVE affiliate catalogue regression repair
+
+- Owner supplied a GitHub Actions regression failure for TRTT-VOYAGE/ALL-LIVE. Live `main` was verified at `07d2c18199f4e1e05679363bb8f1cc1aa525b283`; this commit includes the 5 Dec Google Research article PR #184 merge.
+- Root cause in repository source: `affiliate-services.json` contains 25 entries (20 `travelpayouts`, 4 `direct`, 1 `amazon-associates`), while `tests/test_affiliate_catalog.py` still asserted 21 and counted only Travelpayouts + Amazon. `super-app.html` also omitted the four direct IDs: `travelpayouts-core`, `booking-hotels`, `aviasales-hotels`, `airalo-hotels`.
+- Created ALL-LIVE PR #185: https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/185. It updates the test to assert the 20+4+1 network split and adds all four direct catalogue links to Super App, correcting its heading to 25.
+- Read-back/static cross-check: 25 catalogue entries; all 25 unique IDs are present exactly once in `super-app.html`; no missing, extra or duplicate IDs. GitHub Actions `TRTT Repository CI` ran the Python regression suite successfully; its later Answer Engine validation step failed on pre-existing `trtt-blog-menu.js:47` syntax error. `PR Asset & Syntax Validation` also failed on existing Blogger theme residue `cocvghuj-trtt-news-bot.vercel.app`. CodeQL and Pages checks were not yet verified at log time.
+- PR #185 remains OPEN and unmerged because repository-wide checks are not green. No legacy syntax/theme changes were included, no production deployment occurred, and no Blogger/affiliate destination live tests were performed.
+- Readiness unchanged: nine-repository baseline remains 29.4% (45/50/35/20/40/20/25/15/15). No score added for a static fix or a draft PR.
+- Marker: `all-live-affiliate-catalog-25-entry-regression-pr185-20261205`.
+
 ## 2026-12-05 — Founder canonical mantra and execution rule
 
 - **Project:** DR-TRTT-OPS-001
