@@ -4561,3 +4561,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** all 30 remain `HOLD`, `runtime_enabled=false`, `execution_allowed=false`, `source_code_transferred=false`; 3 existing duplicates are not re-imported. Source commit pins, per-fork tree review, licenses/NOTICE, SBOM/dependencies, security, privacy and runtime integration remain NOT TESTED. No credentials or external services used.
 - **Tests:** seven new tests authored and wired into Diamond King Hub Validation; exact-head CI pending PR creation.
 - **Marker:** godown-30-capability-router-20261206
+
+
+## 2026-12-06 — T-25 API contract and integration security blueprint
+
+- Added `docs/T-25-API-CONTRACT-INTEGRATION-SECURITY.md` on feature branch `docs/t25-api-contract-integration-security-20261206`.
+- Defined API trust boundaries, authentication/authorization separation, least-privilege scopes, request validation, rate limiting, idempotency, versioning, safe errors, webhook signature/replay protection, SSRF and outbound-egress controls, resilience, audit metadata, and security readiness gates.
+- Documentation-only proposal. No API endpoint, credential, webhook, runtime, external integration, production data path, or deployment was created or activated. No code was executed.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/385 — OPEN, UNMERGED; Owner review and merge required.
+- Initial document commit: `301acd9c47d2dc1faf2e59d5cc03036c9bed4c7a`; document read-back succeeded.
+- Initial exact-head GitHub Actions checks: `check` SUCCESS and `Build MkDocs handbook` SUCCESS; PR API reported mergeable=true and mergeable_state=clean before this memory-log append.
+- Independent security review, live endpoint inventory, implementation security tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
+- **Marker:** t25-api-contract-integration-security-pr385-20261206
