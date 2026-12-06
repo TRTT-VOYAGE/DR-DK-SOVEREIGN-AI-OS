@@ -4055,3 +4055,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Previous public visibility mismatch is resolved. Canonical registry updated to `private`; removed the resolved visibility blocker/security flag.
 - This was a read-only verification; no repository settings were changed by the assistant.
 - Backup/restore, access-control audit and sensitive-content exposure review remain NOT TESTED; do not infer those from the visibility flag alone.
+
+## 2026-12-06 — T-37 Code Provenance Tracker implementation
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** T-37 — Code Provenance Tracker.
+- **Decision:** Implement a deterministic, read-only report builder over the canonical repository provenance registry and T-32 fork parent/licence metadata map.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Branch:** feat/t37-code-provenance-tracker-20261206.
+- **Files added:** scripts/code_provenance_tracker.py; tests/test_code_provenance_tracker.py; schemas/code-provenance-report.schema.json; docs/CODE-PROVENANCE-TRACKER.md; .github/workflows/code-provenance-tracker.yml.
+- **Registry:** T-37 marked implemented with deterministic_ci execution mode; owner approval remains required. Runtime and repository enrollment remain disabled.
+- **Safety:** No network requests, token/secret access, source checkout or execution, source mutation, automatic rights approval or code promotion. Null/NOASSERTION remains UNKNOWN; upstream/licence conflicts are flagged; every report row remains NOT_APPROVED and HOLD.
+- **Verification:** Pending PR CI, report generation against checked-in metadata, feature-branch read-back and post-merge read-back.
+- **Status:** IMPLEMENTATION STAGED; CI and merge verification pending.
