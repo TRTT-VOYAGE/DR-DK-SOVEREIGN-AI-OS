@@ -4373,8 +4373,48 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 
 ### UUID Forge CI rerun — 2026-12-06
 
-- Corrected the multi-line batch assertions and reran the resource test on commit `ebfdc08b29f1bf34554f12d3bc2b9e1fead4af26`.
-- Exact GitHub Actions run [47638550903](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47638550903) completed SUCCESS: all 5 UUID Forge resource tests PASS.
-- Exact-head required checks at `ebfdc08b29f1bf34554f12d3bc2b9e1fead4af26`: 10/10 SUCCESS, including browser-client syntax, governed route validation, policy/negative tests, Python tests, resource test, promotion gate and repository validation.
-- PR #376 remains open and unmerged, stacked on PR #375; runtime activation remains NOT TESTED.
-- **Marker:** godown-first-party-uuid-forge-ci-pass-20261206
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, owner and repository identity verified; PR #379 had been merged before this branch was created.
+- **Branch:** `feat/godown-resource-capability-router-20261206`, based on current `main`.
+- **User intent:** make the 30 Godown repositories useful to OS-AI and show the programming-language evidence and what each resource is intended to do.
+- **Implemented:** `registry/godown-resource-capabilities.json` registers all 30 resources with capability tags, Bangla/English summaries, proposed OS-AI use, license/rights risk, duplicate status and explicit non-executable governance state. `scripts/godown_resource_router.py` ranks resource references for a task using deterministic keyword matching. `tests/test_godown_resource_router.py` adds seven policy and routing tests. `docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md` documents usage and boundaries. README and Diamond King Hub Validation workflow updated.
+- **Language evidence:** GitHub repository metadata primary language field was non-null for the five first-party resources: OS-AI HTML, Command Center HTML, Private Vault Python, Publishing Website HTML and DR-DK-SAAS-NEW HTML. The 25 fork repositories returned null for the primary-language metadata field in this audit; they are marked `NOT_VERIFIED`. No programming language was guessed. Source-tree inspection is required before adopting or claiming those stacks.
+- **Capability map:** governance/orchestration, command and approval UI, private vault reference, editorial publishing, SaaS module registry, Blogger templates, web crawling, recent research, browser automation, workflow automation, agent runtime, agentic development process, plugin ecosystem, diagrams, UI design skills, SRE/CI reliability, reverse proxy, security audit, restricted CLI, AI inference, media clipping, coding-agent interface, persistent memory, plan review, knowledge tutoring, design critique, event management, small-model research, bot runtime and social-content drafting.
+- **Actual use delivered:** the router returns ranked capability references from a task description. It is planning-only and cannot execute services, copy source code, access private data, publish, run a CLI or modify another repository.
+- **Safety:** all 30 remain `HOLD`, `runtime_enabled=false`, `execution_allowed=false`, `source_code_transferred=false`; 3 existing duplicates are not re-imported. Source commit pins, per-fork tree review, licenses/NOTICE, SBOM/dependencies, security, privacy and runtime integration remain NOT TESTED. No credentials or external services used.
+- **Tests:** seven new tests authored and wired into Diamond King Hub Validation; exact-head CI pending PR creation.
+- **Marker:** godown-30-capability-router-20261206
+
+
+## 2026-12-06 — Trigger 01: seven-repository GitHub baseline audit
+
+- **Scope:** owner-directed Trigger 01 of the 21-trigger readiness campaign. Read-only inventory of seven owner-designated repositories; no code, issue, PR, branch, workflow, deployment, or production setting was modified by the audit itself.
+- **Repository identity and access:** all seven exact repository records were fetched from GitHub API under owner namespace `TRTT-VOYAGE`. All report `fork=false`, `archived=false`, default branch `main`, and authenticated permission flags `admin=true`, `maintain=true`, `push=true`, `pull=true`, `triage=true`.
+  1. `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` — private; repo ID 1475803227.
+  2. `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` — public; repo ID 1397728099.
+  3. `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-` — public; repo ID 1471727658.
+  4. `TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-` — public; repo ID 1474749756.
+  5. `TRTT-VOYAGE/ABU-TAHER` — public; repo ID 529331693.
+  6. `TRTT-VOYAGE/DK-IDEAS-GODOWN` — private; repo ID 1474891277.
+  7. `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT` — private; repo ID 1471738231.
+- **Default branch / protection evidence:** GitHub branch listing showed `main` as the default branch and `protected=false` for the listed main branch entries. Direct branch-protection detail endpoint returned HTTP 403 `Resource not accessible by integration`; ruleset/required-review configuration therefore remains NOT VERIFIED. Do not interpret the 403 as proof that no additional rules exist.
+- **Open PR inventory at audit time:** OS-AI #375, #374, #372, #369 (draft), #360, #359, #345, #340, #339; Publishing Website #189, #186; Command Center #360, #359, #358; Learning Journey none; ABU-TAHER #30; Godown #33, #30; Private Vault none. Total: 17 open PRs, including one draft. PR mergeability and exact-head checks were not fully evaluated in Trigger 01.
+- **Open Issue inventory at audit time:** OS-AI #268 and #248; no open non-PR Issues returned for the other six repositories. Total: 2 open Issues. This is a point-in-time search result, not a claim that closed history is clean.
+- **GitHub Actions inventory:** workflow files found under `.github/workflows`: OS-AI 41; Publishing Website 45; Command Center 6; Learning Journey 4; ABU-TAHER 2; Godown 4; Private Vault 3. These are file counts only; workflow enabled state, recent run conclusions, and trigger safety were NOT TESTED in this trigger.
+- **Branch inventory:** branch collection was queried with a 100-item page limit. Multiple repositories have extensive historical/feature branch inventories; full pagination and branch-to-PR cleanup are deferred to later triggers. No branch was deleted or rewritten.
+- **Recent commit evidence:** OS-AI `66f16ed` (2026-12-06); Publishing Website `1889453` (2026-12-05); Command Center `2ae23dc` (2026-12-06); Learning Journey `72bda44` (2026-12-06); ABU-TAHER `b33ddd3` (2026-12-05); Godown `4bb7ee2` (2026-12-06); Private Vault `3eee53d` (2026-12-05).
+- **Identity distinction:** repository metadata confirms namespace/owner login `TRTT-VOYAGE` (hyphen). Owner-requested display/brand string `TRTTVOYAGE` (no hyphen) is recorded as requested identity, but the account/profile username change or ownership of that exact login was not verified by the available repository-scoped GitHub integration. No GitHub username change was attempted.
+- **Scope protection:** Private Godown and Private Vault contents were not opened or changed. No secrets were accessed. No production settings or deployments were changed.
+- **Trigger 01 result:** repository identity and admin access PASS for all seven; open PR/Issue and workflow-file inventory captured; branch-protection detail, full branch pagination, Actions run health, test baseline, and PR exact-head mergeability remain NOT VERIFIED / NOT TESTED.
+- **Next:** Trigger 02 will inventory all branches and map each open PR to its head/base branch, ahead/behind status, and mergeability without deleting branches.
+- **Marker:** trigger-01-seven-repo-github-baseline-20261206
+
+
+### Trigger 01 PR validation addendum — PR #382
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/382
+- **Initial PR head:** `0475b02847d043977424d7d9df9029f1aa406b9e`.
+- **Exact-head checks:** all six GitHub Actions check runs completed with `success`: `check`, `policy-and-negative-tests`, `validate-promotion-gate`, `validate`, `Validate and route selected trigger`, and `public-live-metadata-probe`.
+- **Mergeability:** GitHub pull request API reported `mergeable=true`, `mergeable_state=clean` for the initial PR head after checks completed.
+- **Read-back:** append-only log fetched from the feature branch; marker `trigger-01-seven-repo-github-baseline-20261206` and the audit entry were present.
+- **Owner action:** PR remains OPEN and UNMERGED for owner review. No merge or deployment performed.
+- **Marker:** trigger-01-pr382-exact-head-checks-pass-20261206
