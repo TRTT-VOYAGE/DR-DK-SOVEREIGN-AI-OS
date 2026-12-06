@@ -153,19 +153,23 @@ test("application title uses a safe default", () => {
 });
 `;
 }
+function htmlEscape(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
 function html(name) {
+  const safeName = htmlEscape(name);
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Application scaffold">
-  <title>${name}</title>
+  <title>${safeName}</title>
   <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body>
   <main>
-    <h1>${name}</h1>
+    <h1>${safeName}</h1>
     <p id="status">Application scaffold ready.</p>
   </main>
   <script type="module" src="/src/app.mjs"></script>
@@ -231,17 +235,18 @@ function buildFiles(spec, architecture, profile, license, slug) {
   const files = [
     { path: "README.md", content: readme(spec, profile, license, architecture) },
     { path: "package.json", content: packageJson(slug, spec.version, license) },
-    { path: ".gitignore", content: "node_modules/\n.env\n.env.*\n!.env.example\ndist/\ncoverage/\n" },
-    { path: "src/app.mjs", content: nodeApp(profile) },
-    { path: "tests/app.test.mjs", content: appTest(profile) },
-    { path: "docs/ARCHITECTURE.md", content: "# Architecture Inputs\n\nStyle: " + markdownEscape(architecture.architectureStyle) + "\n\n## Components\n\n" + architecture.components.map(x => "- **" + x.id + " — " + markdownEscape(x.name) + ":** " + markdownEscape(x.kind)).join("\n") + "\n\n## Security controls supplied\n\n" + architecture.securityControls.map(x => "- **" + x.id + ":** " + markdownEscape(x.control)).join("\n") + "\n\n## Deployment units supplied\n\n" + architecture.deploymentUnits.map(x => "- **" + x.id + ":** " + markdownEscape(x.name)).join("\n") + "\n\nThese are unverified design inputs, not security approval or deployment evidence.\n" },
+    { path: ".gitignore", content: "node_modules/\\n.env\\n.env.*\\n!.env.example\\ndist/\\ncoverage/\\n" },
+    { path: "docs/ARCHITECTURE.md", content: "# Architecture Inputs\\n\\nStyle: " + markdownEscape(architecture.architectureStyle) + "\\n\\n## Components\\n\\n" + architecture.components.map(x => "- **" + x.id + " — " + markdownEscape(x.name) + ":** " + markdownEscape(x.kind)).join("\\n") + "\\n\\n## Security controls supplied\\n\\n" + architecture.securityControls.map(x => "- **" + x.id + ":** " + markdownEscape(x.control)).join("\\n") + "\\n\\n## Deployment units supplied\\n\\n" + architecture.deploymentUnits.map(x => "- **" + x.id + ":** " + markdownEscape(x.name)).join("\\n") + "\\n\\nThese are unverified design inputs, not security approval or deployment evidence.\\n" },
     { path: ".github/workflows/ci.yml", content: ciWorkflow() }
   ];
   if (profile === "static-web") {
     files.push({ path: "index.html", content: html(spec.productName) });
-    files.push({ path: "src/styles.css", content: "body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; }\nmain { max-width: 48rem; margin: 0 auto; }\n" });
-    files.push({ path: "src/app.mjs", content: "const status = document.querySelector(\"#status\");\nif (status) status.textContent = \"Application scaffold ready.\";\n" });
+    files.push({ path: "src/styles.css", content: "body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; }\\nmain { max-width: 48rem; margin: 0 auto; }\\n" });
+    files.push({ path: "src/app.mjs", content: "export function getApplicationTitle(name) { return String(name || \\"Application\\").trim(); }\\nif (typeof document !== \\"undefined\\") { const status = document.querySelector(\\"#status\\"); if (status) status.textContent = \\"Application scaffold ready.\\"; }\\n" });
     files.push({ path: "tests/app.test.mjs", content: appTest("static-web") });
+  } else {
+    files.push({ path: "src/app.mjs", content: nodeApp(profile) });
+    files.push({ path: "tests/app.test.mjs", content: appTest(profile) });
   }
   return files;
 }
