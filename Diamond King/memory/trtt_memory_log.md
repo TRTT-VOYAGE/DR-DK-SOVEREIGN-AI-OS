@@ -4094,3 +4094,26 @@ T-40 PR #390 head 467883164dba57b0803a9828be688a00ca5859ba: T-40 Capability Evid
 <!-- t40-capability-evidence-ledger-final-merge-verification-20261206
 T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb03c. Final PR head: 07a578f76b3d2d01a24283b40ed409d9c185efa8. All 10 final-head workflow runs completed SUCCESS; T-40 run 47666795573 SUCCESS with 8/8 tests, compilation, real registry-ledger generation and contract validation. Generated report contains 143 registry declarations (13 engine, 30 Godown resource, 100 trigger), 0 declared runtime-enabled, 0 execution-allowed, 0 independently verified and 143 NOT_INDEPENDENTLY_VERIFIED. All nine changed paths fetched from main after merge; trigger registry and schema JSON parse; T-40 status=implemented, execution_mode=deterministic_ci, owner_approval_required=true; README, memory and dashboard entries present. Runtime remains disabled; no rights approval, production availability, service integration, or source-code execution claimed. No other repository or production service modified.
 -->
+
+
+## 2026-12-06 — T-41 Model Provider Adapter
+
+- Canonical trigger registry maps T-41 to `model-provider-adapter` in Phase 5 — AI Runtime.
+- Implementation branch: `feat/t41-model-provider-adapter-20261206`.
+- Added provider-neutral adapter contract with local Ollama implementation; Diamond Brain dispatch now uses the shared contract.
+- Safety: loopback-only endpoint, HTTP redirects refused, bounded timeouts and payloads, strict provider selection, no secrets, no cloud provider and no live inference in CI.
+- Tests use fake transport; actual local Ollama readiness, model licence/terms and inference behavior remain NOT TESTED.
+- Detailed record: `Diamond King/memory/entries/2026-12-06-t41-model-provider-adapter.md`.
+- The older 100-trigger prose architecture labels its item 41 as image provenance; canonical registry identifies T-41 as Model Provider Adapter. This conflict is explicitly documented for later roadmap reconciliation.
+- PR, CI and merge evidence pending.
+
+
+## 2026-12-06 — T-41 implementation and CI evidence
+
+- PR #392: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/392
+- Verified PR head for the first complete CI pass: `33679941aaad501f2156c53149376f00fea7e9a7`.
+- Local Brain Starter CI run `47668943820` SUCCESS: 293 Python tests PASS, C native-core sanitizer checks PASS, Python compilation PASS and browser JavaScript syntax PASS.
+- New tests: 13 provider adapter tests, 5 Brain dispatch tests and 6 provider-aware health tests.
+- All nine PR workflow runs for the exact head completed SUCCESS.
+- T-41 registry status changed to `implemented` / `deterministic_ci`; owner approval remains required. Runtime remains disabled; no live inference, cloud provider, credential, model download or external service was used.
+- Main read-back and final merge state are represented by GitHub PR #392 and its merge commit; source-level CI is not production/runtime proof.
