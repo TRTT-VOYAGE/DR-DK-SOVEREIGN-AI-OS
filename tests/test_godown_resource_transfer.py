@@ -1,5 +1,8 @@
 import base64, copy, unittest
-from scripts.promote_godown_resource import PromotionError, decode_github_file, safe_relative_path, validate_candidate
+from scripts.promote_godown_resource import (
+    PromotionError, decode_github_file, safe_relative_path, validate_candidate,
+    verify_source_identity,
+)
 
 class GodownResourceTransferTests(unittest.TestCase):
     def setUp(self):
@@ -9,7 +12,8 @@ class GodownResourceTransferTests(unittest.TestCase):
             "source_commit_pin_required":True,"source_blob_sha_pin_required":True,
             "explicit_file_allowlist_required":True,"preserve_license_and_notice":True,
             "text_files_only":True,"overwrite_existing_files":False},
-            "candidates":[{"repository_id":"123","repository":"TRTT-VOYAGE/example",
+            "source_registry":{"repository":"TRTT-VOYAGE/DK-IDEAS-GODOWN","main_commit":"d"*40,"registry_blob_sha":"e"*40},
+            "candidates":[{"repository_id":"123","repository":"TRTT-VOYAGE/example","source_class":"fork","source_branch":"main",
             "source_commit_sha":sha,"decision":"APPROVED","transfer_status":"NOT_TRANSFERRED",
             "reviews":{"license":"PASS","provenance":"PASS","dependencies":"PASS",
             "security_privacy":"PASS","duplicate_destination":"PASS"},
@@ -48,5 +52,21 @@ class GodownResourceTransferTests(unittest.TestCase):
     def test_binary_file_blocked(self):
         payload={"type":"file","encoding":"base64","sha":"b"*40,"content":base64.b64encode(b"\xff\xfe").decode()}
         with self.assertRaises(PromotionError): decode_github_file(payload,"b"*40)
+    def test_live_repository_identity_matches(self):
+        candidate=self.manifest["candidates"][0]
+        metadata={"id":123,"full_name":"TRTT-VOYAGE/example","default_branch":"main","archived":False,"fork":True}
+        verify_source_identity(candidate,metadata)
+    def test_repository_id_mismatch_blocked(self):
+        candidate=self.manifest["candidates"][0]
+        metadata={"id":999,"full_name":"TRTT-VOYAGE/example","default_branch":"main","archived":False,"fork":True}
+        with self.assertRaises(PromotionError): verify_source_identity(candidate,metadata)
+    def test_wrong_default_branch_blocked(self):
+        candidate=self.manifest["candidates"][0]
+        metadata={"id":123,"full_name":"TRTT-VOYAGE/example","default_branch":"develop","archived":False,"fork":True}
+        with self.assertRaises(PromotionError): verify_source_identity(candidate,metadata)
+    def test_archived_source_blocked(self):
+        candidate=self.manifest["candidates"][0]
+        metadata={"id":123,"full_name":"TRTT-VOYAGE/example","default_branch":"main","archived":True,"fork":True}
+        with self.assertRaises(PromotionError): verify_source_identity(candidate,metadata)
 
 if __name__=="__main__": unittest.main()
