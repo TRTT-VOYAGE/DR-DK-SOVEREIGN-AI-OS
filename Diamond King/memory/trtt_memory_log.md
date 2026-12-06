@@ -4377,3 +4377,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** DRDK-FPI-002 unchanged; `allowed_api_methods=[]`, `allowed_endpoints=[]`, `allowed_operations=[registry_reference]`, `enrollment_status=not_enrolled`, `runtime_enabled=false`. No new API call, token, private repository, source contents, write operation, enrollment, recurring runtime, deployment or publishing.
 - **Verification:** Step 3 live API evidence PASS. Step 4 offline reconciliation tests and Actions are NOT TESTED until the feature-branch PR run completes. PR creation and final read-back pending.
 - **Marker:** step-4-public-metadata-registry-reconciliation-20261206
+
+
+### Step 4 verification addendum — PR #371
+
+- **PR:** [#371](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/371), OPEN for Owner review; tested branch head `8a48a9c84173f19367f6031dd6ecf5ba542a00b4`.
+- **Diff:** 9 commits ahead of main, 0 behind; six changed files; 222 additions, 1 deletion. No main-branch change.
+- **Governance validation:** PASS — workflow run [47628026904](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47628026904); validator accepted five contracts plus the new observation; all 18 first-party contract/observation tests PASS. Full governance job completed SUCCESS.
+- **Step 3 recheck:** PASS — run [47628026802](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47628026802); policy/negative-tests and public-live-metadata-probe jobs both SUCCESS. Log output confirms unauthenticated GET-only probe, no token, public repository ID `1471727658`, `archived=false`, `private=false`, `visibility=public`, `main`, and SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Other exact-head PR workflows:** all 10 returned workflows completed SUCCESS, including Governance Contract Validation, Read-only Metadata API Proposal Validation, Documentation Build, Hub Validation, Sovereign Command Router, Engine Foundation Metadata Pilot, Core-03 Public Metadata Pilot, Godown Promotion Gate, Local Brain Starter CI and Trigger Control Panel.
+- **Reconciliation:** Step 3 probe PASS; registry status remains STALE because observed source SHA `61df64eeb9a44956389ddc7aacac6ca267694e73` differs from the immutable contract pin `3cb9e872e76e85011a806f4e371e562aef9f809f`. The contract was not modified.
+- **Safety:** no new API request outside the two approved public GET paths; no authentication, private access, endpoint grant, contract repin, runtime activation, enrollment, source transfer, write, deployment or publishing.
+- **Owner action:** review and merge PR #371 if accepted. No merge performed.
+- **Marker:** step-4-public-metadata-registry-reconciliation-verification-20261206
