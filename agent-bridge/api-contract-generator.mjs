@@ -99,7 +99,10 @@ function validateEndpoint(item, field) {
     const paramSchema = schema(parameter.schema, field + ".parameters[" + i + "].schema"); if (paramSchema.error) return paramSchema;
     parameters.push({ name: name.value, in: parameter.in, required: parameter.required, schema: paramSchema.value });
   }
-  const pathParams = [...path.value.matchAll(/\{([^}]+)\}/g)].map(x => x[1]);
+  const pathParams = [...path.value.matchAll(/\{([^{}\/]+)\}/g)].map(x => x[1]);
+  const openBraces = (path.value.match(/\{/g) || []).length;
+  const closeBraces = (path.value.match(/\}/g) || []).length;
+  if (openBraces !== pathParams.length || closeBraces !== pathParams.length || pathParams.some(name => !/^[A-Za-z][A-Za-z0-9_]*$/.test(name))) return { error: field + ".path contains an invalid placeholder" };
   if (new Set(pathParams).size !== pathParams.length || pathParams.some(name => !parameters.some(p => p.in === "path" && p.name === name))) return { error: field + ".path placeholders must each have a matching required path parameter" };
   if (parameters.some(p => p.in === "path" && !pathParams.includes(p.name))) return { error: field + " contains an unused path parameter" };
   let requestBody = null;
