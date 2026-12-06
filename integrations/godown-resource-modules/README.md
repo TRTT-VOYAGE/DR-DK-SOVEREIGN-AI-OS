@@ -1,19 +1,14 @@
 # Godown resource modules — metadata-only intake
 
-This directory contains one independently addressable module folder for each of the 30 repositories in the current Godown promotion blueprint. Every module folder is nested under a capability category and contains its own source link, proposed integration boundary, rights/security blockers and acceptance gates.
+One independently addressable module folder is provided for each of the 30 repositories in the current Godown promotion blueprint. Every module is nested under a capability category and records its source, proposed integration boundary, rights/security blockers and acceptance gates.
 
-## What this layout means
+- 30 repository folders across 10 categories.
+- Source repositories remain separate and unchanged; no code, workflows, assets, secrets, dependencies or data were copied or executed.
+- All candidates remain HOLD; owner approval=false; transfer=NOT_TRANSFERRED.
+- Central index: [module catalog](../../../registry/godown-resource-module-catalog.json).
+- Source decision blueprint: [30-resource promotion plan](../../../registry/godown-30-resource-promotion-plan.json).
 
-- **30 repository folders / 10 categories** are created as OS-AI reference and adapter-contract workspaces.
-- Each source repository remains separate and unchanged; this is not a monorepo import, fork transfer or Git-history migration.
-- No source code, workflow, asset, secret, dependency or data has been copied or executed.
-- Every candidate remains `HOLD`, owner approval `false`, transfer `NOT_TRANSFERRED`.
-- The registry is the index: [godown-resource-module-catalog.json](../../../registry/godown-resource-module-catalog.json).
-- The original decision blueprint remains authoritative for proposed priorities and legal/security blockers: [Godown 30-resource promotion plan](../../../registry/godown-30-resource-promotion-plan.json).
-
-## Category map
-
-| Category | Repositories |
+| Category | Count |
 |---|---:|
 | governance-and-first-party | 5 |
 | content-and-publishing | 2 |
@@ -27,15 +22,4 @@ This directory contains one independently addressable module folder for each of 
 | memory-and-privacy | 1 |
 | **Total** | **30** |
 
-## Promotion sequence
-
-1. Pin exact source repository ID, default branch and 40-character source commit SHA.
-2. Inspect upstream parent, fork divergence, full tree, submodules and Git LFS.
-3. Review actual LICENSE, NOTICE, copyright headers, bundled assets and dependency-level terms.
-4. Run dependency/SBOM, vulnerability, secret, malware and workflow security checks in an isolated environment.
-5. Review privacy, data handling, external actions, permissions and operational threat model.
-6. Check duplicate snapshots and select a narrow destination/interface.
-7. Record explicit Owner approval for this exact repository and scope.
-8. Implement only a bounded adapter or independently authored capability in the proper destination repository, with tests and a PR.
-
-A valid folder or green catalog validator is **not** license clearance, security approval, runtime integration or permission to copy code.
+Before implementation, pin the exact source SHA; inspect upstream divergence, full license/NOTICE/asset provenance, dependencies/SBOM, security/workflows/secrets, privacy, duplicates and destination. Obtain explicit per-resource Owner approval. A folder or passing catalog check is not legal clearance or permission to copy code.
