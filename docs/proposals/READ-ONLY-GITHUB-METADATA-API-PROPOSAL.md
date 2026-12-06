@@ -94,3 +94,7 @@ These checks validate the proposal and fail-closed boundaries using local JSON o
 ## Evidence boundary
 
 The repository identity was verified through the connected GitHub repository metadata. No API credentials were requested or used. No repository setting, installation, secret, production runtime, or existing contract was changed.
+
+## Step 3 — approved public-only live probe
+
+Owner approval for Step 3 is recorded in the PR discussion and append-only OS memory. The implementation and evidence plan are documented in [STEP-3-PUBLIC-METADATA-PROBE.md](STEP-3-PUBLIC-METADATA-PROBE.md). The probe remains limited to the exact public GET routes above; no token, private access, or persistent runtime is enabled.
