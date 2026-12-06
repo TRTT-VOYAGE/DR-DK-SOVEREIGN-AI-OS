@@ -132,7 +132,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: drdk-governance-contract-validation
+  group: drdk-governance-contract-validation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
