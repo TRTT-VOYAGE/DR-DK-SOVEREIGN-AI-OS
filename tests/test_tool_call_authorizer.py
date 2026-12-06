@@ -81,6 +81,10 @@ class ToolCallAuthorizerTests(unittest.TestCase):
         bad["approved"] = True
         self.assertIn("tool_call_shape_invalid", authorize_tool_call(bad, policy())["reason_codes"])
 
+    def test_non_string_tool_name_fails_closed(self):
+        result = authorize_tool_call(call(tool_name=[]), policy())
+        self.assertIn("tool_not_allowlisted", result["reason_codes"])
+
     def test_non_object_inputs_fail_closed(self):
         self.assertEqual(authorize_tool_call(None, policy())["policy_decision"], "deny")
         self.assertEqual(authorize_tool_call(call(), None)["policy_decision"], "deny")
