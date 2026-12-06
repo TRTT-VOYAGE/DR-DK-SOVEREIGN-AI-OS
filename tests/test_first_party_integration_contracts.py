@@ -104,5 +104,11 @@ class FirstPartyIntegrationContractTests(unittest.TestCase):
         self.assertTrue(any("unexpected field" in e for e in validate_observation(observation, self.contracts)))
 
 
+    def test_observation_rejects_archived_repository(self):
+        observation = load_observation()
+        observation["archived"] = True
+        self.assertTrue(any("archived repositories" in e for e in validate_observation(observation, self.contracts)))
+
+
 if __name__ == "__main__":
     unittest.main()
