@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from native_core import validate_message
 from model_provider import ProviderUnavailableError, create_model_provider
+from prompt_policy import require_allowed_prompt
 
 
 class OllamaUnavailableError(RuntimeError):
@@ -20,6 +21,7 @@ SYSTEM_PROMPT = (
 def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434"):
     text = (message or "").strip()
     validate_message(text)
+    require_allowed_prompt(text)
     provider = create_model_provider(base_url=ollama_url, model=model)
     try:
         return provider.chat([
