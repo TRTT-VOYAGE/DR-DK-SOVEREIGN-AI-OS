@@ -4661,3 +4661,13 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** 7 focused cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
 - **Live integration:** NOT TESTED. No server, schema registry or client SDK was contacted or generated.
 - **Marker:** `t67-api-contract-generator-20261206`
+
+
+## 2026-12-06 — T-67 dependency correction and CI rerun
+
+- **T-66 CI issue:** The earlier T-67 validation run inherited a T-66 README-template syntax error from the prior dependency head.
+- **Correction:** T-66 branch `feature/t066-application-scaffold-builder-20261206` now contains fix commit `592520a6879b45ae2f34a55f890c5ee605299fd6`, followed by append-only correction record `5d1816a60e2b680a2ec1dec348cbb6e9b899e4f7`.
+- **T-67 dependency:** PR #429 targets the live T-66 feature branch, so its refreshed merge preview must include the corrected dependency head. This entry is a new T-67 head commit to force a fresh exact-head PR validation.
+- **Prior evidence:** T-67 Governance Contract Validation failed because T-66 test module could not parse; T-67's own test/syntax steps were skipped. Read-only Metadata API Proposal Validation also failed independently with GitHub API rate limit HTTP 403, not a T-67 code assertion.
+- **Status:** T-67 is NOT PASS until fresh exact-head workflows complete. Retry the rate-limited metadata job separately if needed.
+- **Marker:** `t67-dependency-fix-and-ci-rerun-20261206`
