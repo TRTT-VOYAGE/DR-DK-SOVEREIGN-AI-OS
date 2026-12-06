@@ -151,8 +151,8 @@ def validate_observation(item: dict[str, Any], contracts: list[dict[str, Any]]) 
         errors.append("private repository observations are forbidden")
     if item["default_branch"] != "main" or item["branch"] != "main":
         errors.append("only the public main branch may be observed")
-    if type(item["archived"]) is not bool:
-        errors.append("archived must be a boolean")
+    if item["archived"] is not False:
+        errors.append("archived repositories are not eligible for this observation")
     if not isinstance(item["observed_main_sha"], str) or not re.fullmatch(r"[0-9a-f]{40}", item["observed_main_sha"]):
         errors.append("observed_main_sha must be a full lowercase Git SHA")
     if item["observed_main_sha"] != OBSERVED_MAIN_SHA:
