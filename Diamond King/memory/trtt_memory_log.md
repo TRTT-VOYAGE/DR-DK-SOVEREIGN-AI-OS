@@ -4284,3 +4284,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Main-branch read-back PASS for private runtime handler, private-runtime tests, DK-008 callback audit fixture, registry, T-48 contract documentation, dashboard and append-only memory.
 - T-48 registry status: `implemented` / `deterministic_ci`; owner approval remains required. T-48 was not added to `active_trigger_ids`; this implementation does not activate runtime execution.
 - Tests use synthetic credentials and in-process fake bindings only. Production Worker deployment, production secrets, live executor/ingress availability, D1 durability and production callback readiness remain NOT TESTED. Runtime activation remains DISABLED.
+
+
+## 2026-12-06 — T-51 Issue Triage implementation
+
+- **Canonical trigger:** T-51 / `issue-triage`, Phase 6 — Engineering Automation; owner approval received.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** `feat/t51-issue-triage-20261206`
+- **Base:** main at `d2f374fa041504f49776a692bdd21f016c252ad2`
+- **Implementation:** Extended the existing offline-first TRTT Issue Radar with deterministic P0–P3 and Untriaged suggestions, category/reason explanations, priority filtering and priority-first sorting.
+- **Files:** `products/trtt-issue-radar/issue-radar.mjs`, `app.mjs`, `index.html`, `README.md`, `tests/test_issue_radar.mjs`, `docs/T-51-ISSUE-TRIAGE.md`, and this append-only memory log.
+- **Safety:** Every suggestion requires maintainer review. No network/API/token use, no GitHub issue or PR mutation, no assignment/label/closure/comment action, no automatic execution.
+- **Tests:** 11 deterministic Node tests authored; CI execution and exact-head result pending.
+- **Live GitHub integration:** NOT IMPLEMENTED / NOT TESTED. The tool only processes local exports.
+- **Registry activation:** Pending CI evidence; do not add T-51 to the active trigger list.
+- **PR / final head:** Pending.
+- **Status:** IMPLEMENTATION PREPARED; CI AND READ-BACK VERIFICATION PENDING.
