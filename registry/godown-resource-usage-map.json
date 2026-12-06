@@ -50,7 +50,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata"
+      "language_evidence": "GitHub repository metadata",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 2,
@@ -79,7 +80,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata"
+      "language_evidence": "GitHub repository metadata",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 3,
@@ -140,7 +142,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata"
+      "language_evidence": "GitHub repository metadata",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 5,
@@ -170,7 +173,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata"
+      "language_evidence": "GitHub repository metadata",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 6,
@@ -263,7 +267,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 9,
@@ -291,7 +296,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 10,
@@ -349,7 +355,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 12,
@@ -380,7 +387,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 13,
@@ -438,7 +446,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 15,
@@ -467,7 +476,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 16,
@@ -498,7 +508,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 17,
@@ -529,7 +540,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 18,
@@ -559,7 +571,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 19,
@@ -587,7 +600,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 20,
@@ -616,7 +630,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 21,
@@ -647,7 +662,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 22,
@@ -675,7 +691,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 23,
@@ -705,7 +722,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 24,
@@ -735,7 +753,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 25,
@@ -765,7 +784,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 26,
@@ -794,7 +814,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 27,
@@ -853,7 +874,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 29,
@@ -882,7 +904,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     },
     {
       "n": 30,
@@ -912,7 +935,8 @@
       "owner_approval": false,
       "transfer_status": "NOT_TRANSFERRED",
       "routing_status": "REFERENCE_ROUTABLE",
-      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required"
+      "language_evidence": "GitHub repository metadata did not return a primary language; source-tree audit still required",
+      "rights_gate": "PARTIAL_METADATA_ONLY"
     }
   ]
 }
