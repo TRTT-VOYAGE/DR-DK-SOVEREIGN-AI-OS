@@ -4284,3 +4284,46 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Main-branch read-back PASS for private runtime handler, private-runtime tests, DK-008 callback audit fixture, registry, T-48 contract documentation, dashboard and append-only memory.
 - T-48 registry status: `implemented` / `deterministic_ci`; owner approval remains required. T-48 was not added to `active_trigger_ids`; this implementation does not activate runtime execution.
 - Tests use synthetic credentials and in-process fake bindings only. Production Worker deployment, production secrets, live executor/ingress availability, D1 durability and production callback readiness remain NOT TESTED. Runtime activation remains DISABLED.
+
+
+## 2026-12-06 — T-51 Issue Triage implementation
+
+- **Canonical trigger:** T-51 / `issue-triage`, Phase 6 — Engineering Automation; owner approval received.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** `feat/t51-issue-triage-20261206`
+- **Base:** main at `d2f374fa041504f49776a692bdd21f016c252ad2`
+- **Implementation:** Extended the existing offline-first TRTT Issue Radar with deterministic P0–P3 and Untriaged suggestions, category/reason explanations, priority filtering and priority-first sorting.
+- **Files:** `products/trtt-issue-radar/issue-radar.mjs`, `app.mjs`, `index.html`, `README.md`, `tests/test_issue_radar.mjs`, `docs/T-51-ISSUE-TRIAGE.md`, and this append-only memory log.
+- **Safety:** Every suggestion requires maintainer review. No network/API/token use, no GitHub issue or PR mutation, no assignment/label/closure/comment action, no automatic execution.
+- **Tests:** 11 deterministic Node tests authored; CI execution and exact-head result pending.
+- **Live GitHub integration:** NOT IMPLEMENTED / NOT TESTED. The tool only processes local exports.
+- **Registry activation:** Pending CI evidence; do not add T-51 to the active trigger list.
+- **PR / final head:** Pending.
+- **Status:** IMPLEMENTATION PREPARED; CI AND READ-BACK VERIFICATION PENDING.
+
+## 2026-12-06 — T-51 deterministic issue triage
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** T-51 approved — Issue Triage (Phase 6: Engineering Automation).
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base:** main at `d2f374fa041504f49776a692bdd21f016c252ad2`
+- **Branch:** `feat/t51-issue-triage-20261206`
+- **Implementation:** Extended the offline-first TRTT Issue Radar with deterministic P0/P1/P2/P3/Untriaged suggestions, human-readable rationale, priority sorting/filtering, untriaged count, and explicit pull-request exclusion.
+- **Governance:** Every suggestion requires maintainer review. No GitHub API call, token, automatic label write, issue edit, comment, assignment, or closure is performed.
+- **Files:** `products/trtt-issue-radar/issue-radar.mjs`, related Issue Radar UI/test/documentation files, `config/dk-100-trigger-registry.json`, and `docs/T-51-DETERMINISTIC-ISSUE-TRIAGE.md`.
+- **Registry:** T-51 marked implemented in this feature branch with deterministic CI mode and owner approval retained; registry implemented count updated from 12 to 13.
+- **Tests:** Existing Product Factory CI invokes `node --test tests/test_issue_radar.mjs`; final Actions result pending PR validation.
+- **Live GitHub issue mutation / automated labeling:** NOT TESTED and explicitly out of scope.
+- **Merge / deployment / branch deletion:** NOT EXECUTED.
+- **Status:** IMPLEMENTATION BRANCH PREPARED; owner review required after PR and CI verification.
+
+### T-51 verification addendum — 2026-12-06
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/410
+- **Verified code/evidence head:** `49817efad97cf7841b708704d80ab17e39cb2572`
+- **GitHub Actions:** 12/12 check-runs completed SUCCESS at this exact head; zero failures and zero pending checks.
+- **Focused Issue Radar tests:** `node --test tests/test_issue_radar.mjs` — 11/11 PASS, 0 failures.
+- **Product Factory CI:** PASS; full Node test command reported 784/784 passing tests.
+- **Read-back:** PR file inventory confirms nine changed files, including Issue Radar module/UI/tests/docs, registry and append-only memory log.
+- **PR state:** OPEN, unmerged; GitHub reports mergeable=true. Owner review/merge remains required.
+- **Operational boundary:** offline export-only triage; live GitHub issue reads/writes, automatic labeling, and production operation NOT TESTED / NOT IMPLEMENTED.
