@@ -4263,3 +4263,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Tests:** standard-library validator and 10 unit tests added; local execution NOT TESTED. Await PR Actions.
 - **Safety:** no source repository changed; no secret values, private contents, personal data or recovery records accessed or copied; no deployment/publishing/settings changes.
 - **Next:** review PR and Actions; only after approval design a separately scoped synthetic-payload adapter. Re-pin source SHAs before any future implementation.
+
+
+## 2026-12-06 — Read-only GitHub metadata API proposal (DRDK-API-001)
+
+- **Branch:** `proposal/read-only-github-metadata-api-20261206`, created from OS-AI main `3711cc077ecd496effe55dbf19d43f63b82ac2fa`.
+- **Purpose:** propose a narrowly scoped next stage after Command Center PR #366 merged. This is a proposal only, not a live integration.
+- **Pilot scope:** public Command Center repository `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, repository ID `1471727658`; exact GET routes are repository metadata and `main` branch metadata only.
+- **Permissions:** Phase 1 uses unauthenticated public metadata reads and requires no token or GitHub App. Private repositories are out of scope. Any later private-metadata phase requires separate written owner approval and a GitHub App restricted to the explicit repository allowlist with Metadata read-only permission.
+- **Policy:** status remains `pending_owner_review`; `runtime_enabled=false`; `enrollment_status=not_enrolled`. Existing contract DRDK-FPI-002 is not modified or enrolled. Non-GET methods, unknown routes, content, source, assets, issues, PRs, Actions, secrets, dispatch, publishing, deployment and deletion are denied.
+- **Files added:** `proposals/read-only-github-metadata-api.json`; `scripts/validate_read_only_metadata_api_proposal.py`; `tests/test_read_only_metadata_api_proposal.py`; `docs/proposals/READ-ONLY-GITHUB-METADATA-API-PROPOSAL.md`; `.github/workflows/read-only-metadata-api-proposal.yml`.
+- **Read-back:** all five files fetched from the feature branch; non-empty content and expected policy markers verified — PASS.
+- **Tests:** validator and eight boundary tests added; local execution NOT TESTED. GitHub Actions pending PR creation. No live GitHub API request was made, so real-service integration remains NOT TESTED.
+- **Safety:** no credentials, secrets, private repository content, GitHub App installation, repository settings, runtime, deployment or publishing were touched.
+- **Next:** open a review PR; inspect exact-head Actions and read back all changed files. Do not activate API access or extend scope before Owner approval.
+- **Marker:** read-only-github-metadata-api-proposal-20261206
