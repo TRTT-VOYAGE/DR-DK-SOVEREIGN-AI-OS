@@ -31,7 +31,7 @@ class ReadOnlyMetadataApiProposalTests(unittest.TestCase):
         item = copy.deepcopy(self.proposal)
         item["allowed_endpoints"].append("GET /repos/TRTT-VOYAGE/example/contents")
         self.assertIn(
-            "endpoint allowlist must contain only the two exact pilot GET routes",
+            "endpoint allowlist must contain only the two exact public pilot GET routes",
             validate(item),
         )
 
@@ -44,6 +44,11 @@ class ReadOnlyMetadataApiProposalTests(unittest.TestCase):
         item = copy.deepcopy(self.proposal)
         item["private_repository_extension"]["separate_approval_required"] = False
         self.assertIn("private repository access requires separate approval", validate(item))
+
+    def test_private_scope_cannot_add_branch_endpoint_or_contents_permission(self):
+        item = copy.deepcopy(self.proposal)
+        item["private_repository_extension"]["permitted_endpoint_if_separately_approved"] += "/branches/main"
+        self.assertIn("future private scope must be limited to repository metadata endpoint", validate(item))
 
     def test_unknown_fields_fail_closed(self):
         item = copy.deepcopy(self.proposal)
