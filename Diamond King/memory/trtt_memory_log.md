@@ -4646,3 +4646,12 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** 7 focused cases authored, including all three profiles, invalid inputs, path uniqueness, HTML escaping and no-write safety. Local execution not claimed; exact-head GitHub Actions evidence pending.
 - **Live integration:** NOT TESTED. Generated scaffold files were not written into a product repository.
 - **Marker:** `t66-application-scaffold-builder-20261206`
+
+
+## 2026-12-06 — T-66 CI failure correction
+
+- **Initial failing run:** Governance Contract Validation run `47706467900` reported a JavaScript syntax error in the scaffold builder's README template because inline command backticks were not escaped inside the source template literal.
+- **Correction:** Removed nested Markdown backtick delimiters around the three README commands. The generated README still lists install, test and syntax-check commands as plain text.
+- **Commit:** `592520a6879b45ae2f34a55f890c5ee605299fd6`.
+- **Prior evidence:** The initial T-66 test step failed before tests could load; T-66 syntax-check was skipped. T-66 is NOT PASS until the corrected exact head is re-run successfully.
+- **Marker:** `t66-nested-template-literal-ci-fix-20261206`
