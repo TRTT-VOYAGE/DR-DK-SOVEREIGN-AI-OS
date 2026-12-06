@@ -51,11 +51,23 @@ def validate_usage_map(usage: dict[str, Any], catalog: dict[str, Any]) -> list[s
     if set(resource_repos) != set(candidate_repos):
         errors.append("usage map repository identities do not match the module catalog")
 
+    catalog_by_repo = {
+        item.get("repository"): item
+        for item in candidates
+        if isinstance(item, dict)
+    }
     for item in resources:
         if not isinstance(item, dict):
             errors.append("each resource must be an object")
             continue
         repo = item.get("repo", "<unknown>")
+        source = catalog_by_repo.get(repo, {})
+        if item.get("path") != source.get("module_path"):
+            errors.append(f"{repo}: usage map module path does not match the governed catalog")
+        if item.get("category") != source.get("category"):
+            errors.append(f"{repo}: usage map category does not match the governed catalog")
+        if item.get("rights_gate") != source.get("rights_gate"):
+            errors.append(f"{repo}: rights gate does not match the governed catalog")
         if not re.fullmatch(r"[0-9a-f]{40}", str(item.get("sha", ""))):
             errors.append(f"{repo}: source SHA must be pinned to 40 hexadecimal characters")
         if item.get("execution_status") != "HOLD":
