@@ -26,6 +26,22 @@ class GodownResourceTransferTests(unittest.TestCase):
             "destination_path":"promoted/godown/example/src/adapter.py"}]}]}
     def test_approved_candidate_passes(self):
         self.assertEqual(validate_candidate(self.manifest,"123")["repository"],"TRTT-VOYAGE/example")
+    def test_agent_skill_destination_root_allowed(self):
+        d=copy.deepcopy(self.manifest); c=d["candidates"][0]
+        c["destination_root"]=".agents/skills/example-skill/"
+        c["files"][0]["destination_path"]=".agents/skills/example-skill/LICENSE"
+        c["files"][1]["destination_path"]=".agents/skills/example-skill/src/adapter.py"
+        self.assertEqual(validate_candidate(d,"123")["destination_root"],".agents/skills/example-skill/")
+    def test_unapproved_destination_root_blocked(self):
+        d=copy.deepcopy(self.manifest); c=d["candidates"][0]
+        c["destination_root"]=".github/workflows/"
+        c["files"][0]["destination_path"]=".github/workflows/LICENSE"
+        with self.assertRaises(PromotionError): validate_candidate(d,"123")
+    def test_nested_agent_skill_root_blocked(self):
+        d=copy.deepcopy(self.manifest); c=d["candidates"][0]
+        c["destination_root"]=".agents/skills/example/nested/"
+        c["files"][0]["destination_path"]=".agents/skills/example/nested/LICENSE"
+        with self.assertRaises(PromotionError): validate_candidate(d,"123")
     def test_unapproved_candidate_blocked(self):
         d=copy.deepcopy(self.manifest); d["candidates"][0]["owner_approval"]["approved"]=False
         with self.assertRaises(PromotionError): validate_candidate(d,"123")
