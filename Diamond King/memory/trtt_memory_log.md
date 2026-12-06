@@ -4411,3 +4411,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Other Actions:** T-40 evidence ledger, Godown Promotion Gate, Sovereign Command Router, Local Brain Starter CI, clickable trigger panel, read-only metadata proposal validation, Documentation Build, Diamond King Hub Validation, and Auto-Pilot all SUCCESS.
 - **Dependency blocker:** T-55 PR #414 remains OPEN / UNMERGED and is 6 commits behind current `main`; it is not currently mergeable. T-56 remains a dependent PR and must not be merged to `main` until T-55 is owner-resolved and T-56 is retargeted/revalidated.
 - **Live service boundary:** Real GitHub App authentication and live feature-branch creation NOT TESTED. All T-56 behavior tests use an injected fake fetch implementation.
+
+
+## 2026-12-06 — T-57 Scoped File Writer
+
+- **Canonical trigger:** T-57 / `scoped-file-writer`, Phase 6 — Engineering Automation.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t057-scoped-file-writer-20261206`, created from the verified T-56 head `9182c2cad70f96306d3e8c15f718376bc1965e39`; this is a stacked change on T-56 PR #416, not a main-branch write.
+- **Implementation:** Hardened `agent-bridge/github-app-write-client.mjs` scoped writes. New files require a confirmed HTTP 404; existing files require an explicit 40-character `expectedSha` matching the live blob SHA. Missing/stale/malformed SHA, non-file targets and lookup errors fail closed before PUT.
+- **Path/content controls:** Exact `writeScope` membership; safe feature branch only; reject absolute/traversal/backslash/control-character paths, Git metadata, GitHub workflow/configuration, environment/secret/credential/private-key paths; enforce a 1,000,000-byte UTF-8 limit and printable bounded commit messages.
+- **Tests:** Added mocked regression coverage for new-file creation, no-SHA overwrite denial, matching-SHA update, stale-SHA denial, lookup failure, traversal/credential path denial and UTF-8 byte limit. Updated registry consistency assertion.
+- **Registry:** T-57 marked `implemented` / `deterministic_ci`; implementation count updated from 21 to 22. `active_trigger_ids` unchanged; owner approval remains required. This does not activate runtime execution.
+- **Authorization boundary:** The caller-supplied `writeScope` must be derived by the orchestrator from a validated task/owner-approval record. The GitHub client enforces exact path membership but does not independently authenticate human approval.
+- **Operational boundary:** Tests use mocked fetch. Live GitHub App authentication and real-service file write are NOT TESTED. No merge, branch deletion, deployment, publication, secret mutation or production-setting change performed.
+- **Status at entry:** Implementation files committed to feature branch; exact-head Actions and read-back verification pending.
+- **Marker:** `t57-scoped-file-writer-20261206`
