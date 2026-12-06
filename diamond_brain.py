@@ -4,10 +4,11 @@ from __future__ import annotations
 from native_core import validate_message
 from model_provider import ProviderUnavailableError, create_model_provider
 from prompt_policy import require_allowed_prompt
+from runtime_fallback import RuntimeFallbackController
 
 
 class OllamaUnavailableError(RuntimeError):
-    """Raised when the configured local Ollama service cannot be reached."""
+    """Raised when the configured local Ollama service and fallbacks are unavailable."""
 
 
 SYSTEM_PROMPT = (
@@ -18,19 +19,28 @@ SYSTEM_PROMPT = (
 )
 
 
-def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434"):
+def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434",
+              fallback_models=()):
     text = (message or "").strip()
     validate_message(text)
     require_allowed_prompt(text)
-    provider = create_model_provider(base_url=ollama_url, model=model)
+    primary_provider = create_model_provider(base_url=ollama_url, model=model)
+    controller = RuntimeFallbackController(
+        primary_provider,
+        primary_model=model,
+        fallback_models=fallback_models,
+        provider_factory=lambda fallback_model: create_model_provider(
+            base_url=ollama_url, model=fallback_model
+        ),
+    )
     try:
-        return provider.chat([
+        return controller.chat([
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": text},
         ])
     except ProviderUnavailableError as exc:
         raise OllamaUnavailableError(
-            "Local Ollama service is unavailable. Verify the service and configured model."
+            "Configured local Ollama model attempts are unavailable. Verify the service and installed models."
         ) from exc
 
 
