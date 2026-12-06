@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 13,
+  "implemented_trigger_count": 14,
   "active_trigger_ids": [
     1,
     2,
@@ -822,11 +822,14 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Regression Test Runner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Bounded deterministic Python unittest runner implemented",
+        "No arbitrary command or shell execution; repository-contained test directory only",
+        "Timeout, non-zero exit and machine-readable result handled",
+        "Security review, automated tests and exact-head CI evidence required before activation"
       ]
     },
     {
