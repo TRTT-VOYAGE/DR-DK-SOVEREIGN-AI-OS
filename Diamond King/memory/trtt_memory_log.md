@@ -4426,3 +4426,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
 - No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
 - **Marker:** godown-transfer-receipt-lifecycle-20261206
+
+
+### Godown resource transfer — verification-before-completion skill (2026-12-06)
+
+- Selected one standalone, text-only skill from the 30-resource Godown intake: `TRTT-VOYAGE/superpowers`, source commit `22f0b463e7a5e579904dd6211a520321035526f7`, file `skills/verification-before-completion/SKILL.md`.
+- Source file blob SHA: `7d45333cc4a49c57a80df6c1fe2fa777a207afbc`; source project is an MIT-licensed fork identical to upstream at the recorded Godown audit. Original MIT LICENSE and copyright notice are preserved under `third_party/superpowers/`.
+- Imported the skill verbatim under `modules/skills/verification-before-completion/SKILL.md`; added provenance and a DR-DK integration note. The note explicitly marks runtime activation NOT ACTIVATED.
+- No source repository was modified. No package runtime, executable code, external dependencies, secrets, telemetry, or personal data were imported.
+- Transfer is proposed on a feature branch/PR; it is not counted as TRANSFERRED into main until Owner merges the PR.
+- Validation: source blob identity and text integrity checked; destination path absence checked; repository CI/runtime activation NOT TESTED in this session.
+- **Marker:** godown-superpowers-verification-skill-transfer-20261206
