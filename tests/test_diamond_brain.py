@@ -3,6 +3,7 @@ from unittest.mock import Mock, patch
 
 from diamond_brain import SYSTEM_PROMPT, ask_brain
 from model_provider import ProviderUnavailableError
+from model_usage_meter import ModelUsageMeter
 
 
 class DiamondBrainTests(unittest.TestCase):
@@ -16,6 +17,14 @@ class DiamondBrainTests(unittest.TestCase):
         messages = provider.chat.call_args.args[0]
         self.assertEqual(messages[0], {"role": "system", "content": SYSTEM_PROMPT})
         self.assertEqual(messages[1], {"role": "user", "content": "হ্যালো"})
+
+    @patch("diamond_brain.create_model_provider")
+    def test_optional_usage_meter_is_passed_only_when_supplied(self, factory):
+        meter = ModelUsageMeter()
+        factory.return_value.chat.return_value = "ok"
+        self.assertEqual(ask_brain("hello", usage_meter=meter), "ok")
+        factory.assert_called_once_with(base_url="http://127.0.0.1:11434",
+                                        model="llama3", usage_meter=meter)
 
     def test_empty_prompt_is_rejected_before_provider_creation(self):
         with patch("diamond_brain.create_model_provider") as factory:
