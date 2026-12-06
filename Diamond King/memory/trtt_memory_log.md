@@ -4340,12 +4340,41 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Marker:** godown-transfer-receipt-lifecycle-20261206
 
 
-### Godown resource transfer — verification-before-completion skill (2026-12-06)
+### Godown first-party resource transfer — repository docs validator (2026-12-06)
 
-- Selected one standalone, text-only skill from the 30-resource Godown intake: `TRTT-VOYAGE/superpowers`, source commit `22f0b463e7a5e579904dd6211a520321035526f7`, file `skills/verification-before-completion/SKILL.md`.
-- Source file blob SHA: `7d45333cc4a49c57a80df6c1fe2fa777a207afbc`; source project is an MIT-licensed fork identical to upstream at the recorded Godown audit. Original MIT LICENSE and copyright notice are preserved under `third_party/superpowers/`.
-- Imported the skill verbatim under `modules/skills/verification-before-completion/SKILL.md`; added provenance and a DR-DK integration note. The note explicitly marks runtime activation NOT ACTIVATED.
-- No source repository was modified. No package runtime, executable code, external dependencies, secrets, telemetry, or personal data were imported.
-- Transfer is proposed on a feature branch/PR; it is not counted as TRANSFERRED into main until Owner merges the PR.
-- Validation: source blob identity and text integrity checked; destination path absence checked; repository CI/runtime activation NOT TESTED in this session.
-- **Marker:** godown-superpowers-verification-skill-transfer-20261206
+- Selected a self-contained first-party utility from `TRTT-VOYAGE/DR-DK-SAAS-NEW`: `scripts/validate_repo_docs.py`.
+- Source main commit: `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`; source script blob: `50cb21656b40e5605e3230a4ee794d879a11402a`; source regression-test blob: `bed2cc56e4d609787c90e16572243211e874e9fd`.
+- The source repository's scoped first-party MIT license and copyright/scope statement were preserved with the import. The utility uses only Python standard-library modules, performs no network calls, and does not execute target repository files.
+- Added destination module, adapted colocated regression tests, README/usage notes, license and provenance under `modules/tools/repo-docs-validator/`.
+- Added path-scoped CI workflow `.github/workflows/repo-docs-validator-ci.yml`. Exact-head run [47636892552](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47636892552) completed SUCCESS: Python 3.12 setup, `py_compile`, and the unit-test discovery command all PASS. The separate repository check run [47636888578](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47636888578) completed SUCCESS.
+- All five resource files were read back from the feature branch. The imported validator blob SHA matches the source blob SHA exactly. Destination PR #375 is open for Owner review: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/375.
+- No source repository was modified. Runtime integration/automatic invocation and use against production repositories remain NOT TESTED. The resource is not counted as transferred to OS-AI main until Owner merges the PR.
+- **Marker:** godown-first-party-repo-docs-validator-transfer-20261206
+
+
+### Godown first-party resource review — UUID v4 Identifier Forge (2026-12-06)
+
+- Reviewed first-party source `TRTT-VOYAGE/DR-DK-SAAS-NEW/uuid-forge.html` at source main `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`; source blob `221d1e5152c4461863733573b312b5de531c4991`; introduction commit `cfd8ed88195a8de10f84d92cad238b31133ca1c0`, authored by Taher Md. Abu.
+- Verified scoped first-party MIT license, one-file standalone implementation, no external dependencies, no network or persistent storage, and no active duplicate in OS-AI modules.
+- Prepared an OS-AI import with UUID-v4/credential safety wording, secure-context guard, clipboard failure handling, and temporary object URL cleanup. Added a Node test harness and path-scoped CI.
+- Source repository remains unchanged. Import PR is stacked on the docs-validator PR and requires that base PR to merge first; it is not counted as transferred to main until Owner merge.
+- Runtime activation remains NOT TESTED.
+- **Marker:** godown-first-party-uuid-forge-20261206
+
+
+### UUID Forge CI correction — 2026-12-06
+
+- First exact-head CI run [47638445233](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47638445233) reported 4/5 tests PASS and 1 FAIL.
+- Failure was in the test harness: the format assertions applied a single-line regular expression to the complete multi-line batch output. The generated UUID values themselves were valid; the assertion did not split the batch into lines.
+- Updated the test to validate each output line independently and clarified the UI label from “Token Format Mode” to “Identifier Format Mode”.
+- Rerun required; no passing claim until the new exact-head CI completes.
+- **Marker:** godown-first-party-uuid-forge-ci-correction-20261206
+
+
+### UUID Forge CI rerun — 2026-12-06
+
+- Corrected the multi-line batch assertions and reran the resource test on commit `ebfdc08b29f1bf34554f12d3bc2b9e1fead4af26`.
+- Exact GitHub Actions run [47638550903](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47638550903) completed SUCCESS: all 5 UUID Forge resource tests PASS.
+- Exact-head required checks at `ebfdc08b29f1bf34554f12d3bc2b9e1fead4af26`: 10/10 SUCCESS, including browser-client syntax, governed route validation, policy/negative tests, Python tests, resource test, promotion gate and repository validation.
+- PR #376 remains open and unmerged, stacked on PR #375; runtime activation remains NOT TESTED.
+- **Marker:** godown-first-party-uuid-forge-ci-pass-20261206
