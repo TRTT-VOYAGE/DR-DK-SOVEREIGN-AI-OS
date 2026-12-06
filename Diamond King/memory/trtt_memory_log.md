@@ -4415,3 +4415,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Exact-head worker CI run [47631509792](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631509792) completed SUCCESS; Python compile, unit-test command and help command all PASS. The test module now contains 14 test cases.
 - Live source API transfer remains NOT TESTED; no credential or source file was fetched. The 30 candidate approvals remain HOLD.
 - **Marker:** godown-promotion-worker-source-identity-hardening-20261206
+
+
+### Transfer receipt lifecycle — 2026-12-06
+
+- Added \`scripts/record_godown_transfer.py\` and \`tests/test_godown_transfer_receipts.py\`.
+- The promotion workflow now commits the approved source files first, captures that exact file-transfer commit SHA, then records \`transfer_status=TRANSFERRED\`, \`transfer_commit\`, and the exact \`transfer_paths\` in the same PR's approval manifest.
+- The manifest receipt exists only on the proposed feature branch until Owner merges the promotion PR; an unmerged PR therefore does not change the main-branch transfer status.
+- Receipt writer re-runs the complete promotion approval validator and verifies every destination file exists before recording a transfer. Added six receipt lifecycle tests, including HOLD denial, missing source files, duplicate IDs and missing review evidence.
+- Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
+- No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
+- **Marker:** godown-transfer-receipt-lifecycle-20261206
