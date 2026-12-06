@@ -98,7 +98,6 @@ export function validateReproduction(spec) {
     if (typeof check.path !== "string") fail("Every check needs a JSON Pointer path");
     parsePointer(check.path);
     if (!["exists", "equals", "not_equals", "includes", "truthy", "falsy", "type"].includes(check.operator)) fail("Unsupported check operator: " + String(check.operator));
-    if (check.operator === "includes" && typeof check.value !== "string" && !Array.isArray(check.value)) fail("includes requires a string or array value");
     if (check.operator === "type" && !["missing", "null", "array", "object", "string", "number", "boolean"].includes(check.value)) fail("type requires a supported JSON type");
   }
   return spec;
