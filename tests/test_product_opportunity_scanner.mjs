@@ -63,7 +63,8 @@ test("requires substantive rationales and rejects oversized evidence lists", () 
   const weak = structuredClone(valid);
   weak.dimensions.painSeverity.rationale = "good";
   assert.equal(scoreProductOpportunity(weak).status, "NOT TESTED");
-  assert.equal(scoreProductOpportunity({ ...valid, evidence: Array(41).fill(evidence[0]) }).status, "NOT TESTED");
+  const tooMany = Array.from({ length: 41 }, (_, index) => ({ ...evidence[0], id: "evidence-" + index }));
+  assert.equal(scoreProductOpportunity({ ...valid, evidence: tooMany }).status, "NOT TESTED");
 });
 
 test("does not claim market validation or fetch external sources", () => {
