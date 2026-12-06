@@ -36,6 +36,8 @@ on:
       - "docs/T-66-APPLICATION-SCAFFOLD-BUILDER.md"
       - "tests/test_api_contract_generator.mjs"
       - "docs/T-67-API-CONTRACT-GENERATOR.md"
+      - "tests/test_database_migration_planner.mjs"
+      - "docs/T-68-DATABASE-MIGRATION-PLANNER.md"
       - "tests/test_kings_trigger_d1_event_store.mjs"
       - "tests/test_kings_trigger_github_write_client.mjs"
       - "tests/test_kings_trigger_worker.mjs"
@@ -105,6 +107,8 @@ on:
       - "docs/T-66-APPLICATION-SCAFFOLD-BUILDER.md"
       - "tests/test_api_contract_generator.mjs"
       - "docs/T-67-API-CONTRACT-GENERATOR.md"
+      - "tests/test_database_migration_planner.mjs"
+      - "docs/T-68-DATABASE-MIGRATION-PLANNER.md"
       - "tests/test_dk_callback_integrity_audit.mjs"
       - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
       - "tests/test_kings_trigger_worker.mjs"
@@ -196,6 +200,10 @@ jobs:
         run: node --test tests/test_api_contract_generator.mjs
       - name: Syntax-check T-67 API contract generator
         run: node --check agent-bridge/api-contract-generator.mjs
+      - name: Run T-68 database migration planner tests
+        run: node --test tests/test_database_migration_planner.mjs
+      - name: Syntax-check T-68 database migration planner
+        run: node --check agent-bridge/database-migration-planner.mjs
       - name: Run KING trigger UI contract tests
         run: node --test tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
