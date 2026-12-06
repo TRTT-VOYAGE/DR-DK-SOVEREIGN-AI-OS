@@ -1,0 +1,51 @@
+name: Godown Approved Resource Promotion
+on:
+  workflow_dispatch:
+    inputs:
+      resource_id:
+        description: "Exact repository ID from the transfer approvals manifest"
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  promote-one-resource:
+    runs-on: ubuntu-latest
+    environment: godown-promotion-approval
+    steps:
+      - name: Checkout OS-AI
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and fetch explicitly approved files
+        env:
+          GODOWN_READ_TOKEN: \${{ secrets.GODOWN_READ_TOKEN }}
+        run: python scripts/promote_godown_resource.py --resource-id "\${{ inputs.resource_id }}"
+      - name: Create isolated branch and commit
+        id: commit
+        env:
+          RESOURCE_ID: \${{ inputs.resource_id }}
+          RUN_ID: \${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="promotion/godown-\${RESOURCE_ID}-\${RUN_ID}"
+          git checkout -b "$BRANCH"
+          git add promoted/godown
+          git diff --cached --quiet && { echo "No new files to promote"; exit 1; }
+          git commit -m "feat: promote approved Godown resource \${RESOURCE_ID}"
+          git push origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+      - name: Open review PR
+        env:
+          GH_TOKEN: \${{ github.token }}
+          RESOURCE_ID: \${{ inputs.resource_id }}
+          BRANCH: \${{ steps.commit.outputs.branch }}
+        run: |
+          gh pr create --base main --head "$BRANCH" \
+            --title "feat: promote approved Godown resource \${RESOURCE_ID}" \
+            --body "Pinned source commit/blob SHAs, explicit file allowlist, five PASS reviews and Owner approval were validated before copying. Review provenance and exact files before merge."
