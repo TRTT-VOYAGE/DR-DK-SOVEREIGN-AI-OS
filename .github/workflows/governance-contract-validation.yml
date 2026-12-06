@@ -48,6 +48,12 @@ on:
       - "tests/test_first_party_integration_contracts.py"
       - "docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md"
       - "registry/metadata-observations/**"
+      - "integrations/godown-resource-modules/**"
+      - "registry/godown-resource-module-catalog.json"
+      - "registry/godown-30-resource-promotion-plan.json"
+      - "scripts/validate_godown_resource_module_layout.py"
+      - "tests/test_godown_resource_module_layout.py"
+      - "docs/GODOWN-30-RESOURCE-MODULE-LAYOUT.md"
       - ".github/workflows/governance-contract-validation.yml"
   pull_request:
     paths:
@@ -118,6 +124,12 @@ jobs:
         run: python scripts/validate_first_party_integration_contracts.py
       - name: Run first-party contract and metadata observation tests
         run: python -m unittest tests.test_first_party_integration_contracts -v
+      - name: Compile Godown module layout validator
+        run: python -m py_compile scripts/validate_godown_resource_module_layout.py
+      - name: Validate Godown 30-resource module catalog
+        run: python scripts/validate_godown_resource_module_layout.py
+      - name: Run Godown module layout policy tests
+        run: python -m unittest tests.test_godown_resource_module_layout -v
       - name: Compile validator
         run: python -m py_compile scripts/validate_governance_contracts.py
       - name: Validate schemas and examples

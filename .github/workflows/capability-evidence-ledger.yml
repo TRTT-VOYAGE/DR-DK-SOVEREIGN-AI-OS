@@ -1,0 +1,43 @@
+name: T-40 Capability Evidence Ledger Validation
+
+on:
+  pull_request:
+    paths:
+      - "registry/engine-map.json"
+      - "registry/godown-resource-capabilities.json"
+      - "config/dk-100-trigger-registry.json"
+      - "scripts/capability_evidence_ledger.py"
+      - "tests/test_capability_evidence_ledger.py"
+      - "schemas/capability-evidence-ledger.schema.json"
+      - "docs/CAPABILITY-EVIDENCE-LEDGER.md"
+      - ".github/workflows/capability-evidence-ledger.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t40-capability-evidence-ledger
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Test read-only capability evidence ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile ledger
+        run: python -m py_compile scripts/capability_evidence_ledger.py
+      - name: Run T-40 unit tests
+        run: python -m unittest tests.test_capability_evidence_ledger -v
+      - name: Build ledger from checked-in registries (no network)
+        run: python scripts/capability_evidence_ledger.py --output "$RUNNER_TEMP/capability-evidence-ledger.json"
+      - name: Verify generated ledger contract
+        run: |
+          python -c "import json, os; from pathlib import Path; from scripts.capability_evidence_ledger import validate_ledger; p=Path(os.environ['RUNNER_TEMP'])/'capability-evidence-ledger.json'; d=json.loads(p.read_text()); e=validate_ledger(d); print(json.dumps(d['counts'], sort_keys=True)); raise SystemExit(1 if e else 0)"

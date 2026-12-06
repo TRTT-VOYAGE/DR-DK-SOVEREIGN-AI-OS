@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PATH = ROOT / "registry" / "nine-repository-owner-map.json"
 EXPECTED = {
-    "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+    "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
     "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
     "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
     "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",

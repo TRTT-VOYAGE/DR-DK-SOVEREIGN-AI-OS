@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 8,
+  "implemented_trigger_count": 14,
   "active_trigger_ids": [
     1,
     2,
@@ -12,7 +12,11 @@
     5,
     6,
     7,
-    8
+    8,
+    37,
+    40,
+    41,
+    42
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -529,11 +533,15 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Code Provenance Tracker",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build a deterministic report from repository-provenance.json and the T-32 fork parent/licence metadata map",
+        "Detect duplicate repository identities and flag upstream/licence metadata conflicts",
+        "Treat null and NOASSERTION licence values as UNKNOWN; never infer authorship or legal/commercial rights",
+        "Keep every record NOT_APPROVED and HOLD; no source code fetch, execution, network call or automatic promotion",
+        "Pass automated unit tests and the read-only GitHub Actions validation workflow"
       ]
     },
     {
@@ -568,11 +576,16 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Capability Evidence Ledger",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build a deterministic, read-only ledger from the engine map, Godown resource registry and trigger registry",
+        "Preserve source registry references and distinguish declarations from independently verified live capability",
+        "Keep registry-only records NOT_INDEPENDENTLY_VERIFIED and execution_allowed=false",
+        "Reject malformed records, duplicate capability identities and planning-only resources marked executable",
+        "Run unit tests and generate/validate the ledger in GitHub Actions with contents: read",
+        "Record actual CI evidence; do not claim production runtime, service availability, rights approval or capability promotion"
       ]
     },
     {
@@ -581,11 +594,17 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Model Provider Adapter",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Define a provider-neutral chat interface with typed configuration and safe error taxonomy",
+        "Implement the local Ollama adapter for chat and installed-model discovery without a provider-specific SDK bypass",
+        "Restrict the endpoint to loopback HTTP; reject remote hosts, credentials, URL paths, query strings, fragments and redirects",
+        "Bound model timeout, request size and response size; validate provider request and response contracts",
+        "Route Diamond Brain chat and gateway readiness through the provider adapter",
+        "Add automated fake-transport tests and compile the adapter in read-only Local Brain CI",
+        "Document that cloud providers, secrets, live inference, model licensing and production activation remain disabled or NOT TESTED"
       ]
     },
     {
@@ -594,11 +613,16 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Prompt Policy Gateway",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Evaluate prompt type, emptiness, maximum length and disallowed control characters before provider construction",
+        "Flag documented instruction-override, system/developer prompt extraction and credential-exposure patterns with stable reason codes",
+        "Never echo rejected prompt content in errors or logs",
+        "Ensure rejected prompts do not instantiate or contact the model provider",
+        "Run deterministic unit tests and Local Brain Starter CI with contents: read; no live inference or external service calls",
+        "Document false-positive/false-negative limitations; production effectiveness and runtime activation remain NOT TESTED"
       ]
     },
     {
@@ -611,7 +635,14 @@
       "execution_mode": "not_implemented",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Define a versioned context envelope with stable item identity, source type/reference, capture time, trust class, priority and content",
+        "Build context deterministically from explicitly supplied records only; no automatic private conversation, connector, filesystem or network retrieval",
+        "Enforce item-count, per-item and aggregate UTF-8 byte budgets with stable omission reason codes and no silent truncation",
+        "Reject duplicate IDs, unknown source/trust classes, malformed metadata, control characters and secret-shaped values without echoing rejected content",
+        "Preserve provenance and mark repository/reference text as untrusted data; never promote embedded instructions to system/developer messages",
+        "Prove deterministic output, fail-closed validation and zero network/filesystem/model calls in unit tests",
+        "Integrate with Diamond Brain only after T-42 policy gate is merged and tests verify final assembled payload is checked before provider creation",
+        "Keep runtime disabled; private ChatGPT conversation retrieval, background sync, live inference and production activation remain NOT TESTED"
       ]
     },
     {
@@ -620,11 +651,19 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Plan Generator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Implement a deterministic local plan generator for one explicit task, exact target repository/base ref and declared scope",
+        "Validate the exact request shape, repository identifier, safe relative paths, duplicate entries, control characters and risk tier; reject unknown fields",
+        "Generate stable plan IDs, ordered steps, unique step IDs, acyclic dependencies, expected evidence, blockers and assumptions",
+        "Preserve objective, target and allowed paths; apply only the fixed safety denylist as additional scope narrowing",
+        "Emit status proposed and execution_enabled false for every generated plan",
+        "Require explicit owner approval gates for medium/high risk and a security/privacy gate for high risk",
+        "Tests prove deterministic serialization and no network, filesystem, GitHub, connector, model-provider or executor calls",
+        "Any future model-assisted path must pass T-42 Prompt Policy Gateway before provider creation; T-43 context must be explicitly supplied and validated",
+        "Diamond Brain/trigger integration, activation, executor operations, GitHub writes, merge, deployment and live inference remain separate and not enabled"
       ]
     },
     {
@@ -633,11 +672,20 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Plan Validator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate T-44 plan-envelope structure and reject unknown/missing fields or malformed values",
+        "Verify stable unique step IDs, valid dependencies, topological order and acyclic dependency graph",
+        "Enforce fixed exclusions for delete, merge, publish, deploy, secret access and cross-repository writes",
+        "Bind a supplied original request to the plan's task ID, objective, exact target, allowed paths, constraints and risk tier; reject scope widening or weakened exclusions",
+        "Require implementation approval gates for medium/high risk and security/privacy review for high risk",
+        "Require status proposed and execution_enabled false; even valid reports must set execution_permitted false",
+        "Return stable reason codes only; never echo rejected plan content",
+        "Automated tests validate actual T-44 generated plans and adversarial mutations; prove pure-local validation with no I/O/provider/executor calls",
+        "Any future model-assisted path remains subject to T-42 before provider creation and T-43 explicit validated context",
+        "Diamond Brain/trigger integration, authorization, executor operations, repository writes, merge, deployment and live inference remain separate and disabled"
       ]
     },
     {
@@ -646,11 +694,16 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Tool-Call Authorizer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Implement a pure-local, fail-closed tool-call policy preflight with a fixed allowlist of four read-only GitHub tool labels; unknown and mutating tools are denied",
+        "Bind each call to one exact repository and explicitly supplied allowed relative path prefixes; reject traversal, absolute paths, cross-repository calls, malformed fields and non-low risk",
+        "Return stable reason codes only and distinguish policy eligibility from verified authorization",
+        "Every report must set authorization_verified=false, owner_approval_verified=false, tool_invocation_permitted=false and execution_permitted=false",
+        "Run adversarial unit tests and Python compilation in Local Brain Starter CI",
+        "Do not add tool invocation, identity verification, owner-approval verification, credential access, network access, executor integration or production activation"
       ]
     },
     {
@@ -659,11 +712,17 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Bounded Agent Executor",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Implement a deterministic, local-only bounded plan simulation consumer that validates supplied T-44 plans using T-45",
+        "Reject invalid plans, exact-request mismatches, unresolved blockers, malformed step budgets and plans exceeding a 1-50 step budget",
+        "Emit deterministic simulated-step traces only; never mark a step executed or completed",
+        "Every report must set side_effects_performed=false, tool_calls_performed=0 and execution_permitted=false",
+        "No callbacks, user-supplied handlers, plugins, shell, provider, connector, filesystem, network, GitHub, secret or executor integrations",
+        "Add adversarial unit tests, JSON report schema, contract documentation and Local Brain Starter CI compilation/test coverage",
+        "Real execution remains disabled and requires separate security review, authorization/approval design and release evidence"
       ]
     },
     {
@@ -672,11 +731,19 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Runtime Callback Handler",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Implement the private-runtime asynchronous executor callback route for complete/fail outcomes with a fixed route and strict event ID validation",
+        "Authenticate callbacks with the dedicated executor callback secret using a minimum 64-hex-character format and constant-time comparison; keep it separate from the runtime-to-ingress callback secret",
+        "Require JSON, enforce a 16 KiB callback body limit, and accept exact outcome-specific payload fields only",
+        "Validate task ID, positive safe-integer attempt number and bounded result/error code; reject unknown fields and malformed values without echoing payload content",
+        "Forward only the validated terminal payload to the ingress Service Binding and verify the ingress receipt matches event ID, attempt number and expected terminal outcome or duplicate_ignored",
+        "Fail closed for missing bindings/secrets, invalid credentials/payloads, malformed or oversized bodies, non-success ingress responses and mismatched receipts",
+        "Add adversarial private-runtime contract tests for completion, failure, authentication, payload, size, routing, ingress failure and receipt binding",
+        "Run the private-runtime contract suite and Worker syntax checks in GitHub Actions using synthetic credentials and in-process fixtures only",
+        "Do not claim production deployment, live executor/ingress availability, production secret configuration, D1 durability or production callback readiness; runtime activation remains separately gated"
       ]
     },
     {
@@ -711,11 +778,16 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Issue Triage",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Classify exported GitHub issues with deterministic, documented priority rules and explicit rationale",
+        "Keep unknown/ambiguous issues Untriaged and make maintainer review mandatory",
+        "Exclude pull requests from issue priority classification",
+        "Never write labels, close issues, edit issue bodies, or call GitHub APIs from the offline triage tool",
+        "Test P0/P1/P2/P3/Untriaged, priority ordering/filtering, pull-request exclusion and safe external links",
+        "Run the Issue Radar suite in GitHub Actions; live repository mutation and automated labeling remain disabled"
       ]
     },
     {
@@ -750,11 +822,14 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Regression Test Runner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Bounded deterministic Python unittest runner implemented",
+        "No arbitrary command or shell execution; repository-contained test directory only",
+        "Timeout, non-zero exit and machine-readable result handled",
+        "Security review, automated tests and exact-head CI evidence required before activation"
       ]
     },
     {
