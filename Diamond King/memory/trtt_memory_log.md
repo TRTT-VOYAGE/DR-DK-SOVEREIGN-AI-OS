@@ -4517,3 +4517,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - All 30 module README files were read back and matched their catalog identities. Catalog contains 30 candidates across 10 categories; 5 first-party and 25 fork candidates. All remain HOLD, owner approval=false and NOT_TRANSFERRED.
 - External source legal/security/dependency review and real runtime integrations remain NOT TESTED. No upstream code or assets were copied or executed.
 - **Marker:** godown-30-resource-module-pr378-exact-head-ci-pass-20261206
+
+
+
+## 2026-12-06 — Searchable OS-AI folder and resource menu
+
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` (GitHub repository ID `1475803227`, verified owner `TRTT-VOYAGE`).
+- **Branch:** `feat/os-ai-folder-directory-menu-20261206`, based on main after owner-merged PR #378 (main head at branch creation: `af55a3e4ee4434de9226770a28dab3e275741a60`).
+- **Clarified requirement:** one OS-AI folder directory/menu, containing navigation for all existing OS-AI folders and all 30 resource modules; no 30 new repositories.
+- **Files added:** `navigation/os-ai-directory.json` (34 top-level folders grouped into 8 categories); `navigation/os-ai-directory.html` (searchable responsive directory with dynamic 30-module catalog rendering); `tests/test_os_ai_directory.py` (five structural/governance tests).
+- **Files updated:** `app.js` adds a Folders link to the live navigation; `README.md` documents the directory; `.github/workflows/diamond-king-hub-validation.yml` runs the new test on matching PR/push paths.
+- **Preservation boundary:** existing source paths were not moved or renamed because imports, workflows, scripts and deployment paths may depend on them. The category menu groups all 34 root folders without breaking those paths. The 30 modules remain in `integrations/godown-resource-modules/<category>/<repo-slug>/README.md`.
+- **Governance:** module catalog remains 30/30 HOLD, owner_approval=false and NOT_TRANSFERRED. No source code/assets/workflows/secrets/data copied or executed; no upstream repository modified.
+- **Verification before CI:** live root tree inventory returned 34 top-level directories; directory JSON groups exactly 34 unique names; test asserts complete coverage, eight categories, 30 unique module IDs, README/menu links and HOLD/NOT_TRANSFERRED boundary. GitHub Actions exact-head result pending.
+- **Runtime/UI:** GitHub-hosted static directory and links are authored; browser rendering/accessibility/mobile behavior not yet tested in a live browser — NOT TESTED.
+- **Marker:** os-ai-folder-directory-menu-20261206
