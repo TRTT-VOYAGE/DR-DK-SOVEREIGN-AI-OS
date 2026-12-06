@@ -141,7 +141,7 @@ def validate_plan(plan: Any, expected_request: dict[str, Any] | None = None) -> 
                 if not isinstance(deps, list):
                     continue
                 for dep in deps:
-                    if dep not in index:
+                    if not isinstance(dep, str) or dep not in index:
                         _add(errors, "dependency_unknown")
                     elif dep == sid:
                         _add(errors, "dependency_self_reference")
@@ -204,8 +204,14 @@ def validate_plan(plan: Any, expected_request: dict[str, Any] | None = None) -> 
                 if scope.get("constraints") != expected_scope.get("constraints"):
                     _add(errors, "constraints_changed")
                 requested_exclusions = expected_scope.get("excluded_actions")
-                if isinstance(requested_exclusions, list) and not set(requested_exclusions).issubset(set(scope.get("excluded_actions", []))):
-                    _add(errors, "exclusions_weakened")
+                actual_exclusions = scope.get("excluded_actions")
+                if isinstance(requested_exclusions, list) and isinstance(actual_exclusions, list):
+                    if not all(isinstance(item, str) for item in requested_exclusions + actual_exclusions):
+                        _add(errors, "exclusions_invalid")
+                    elif not set(requested_exclusions).issubset(set(actual_exclusions)):
+                        _add(errors, "exclusions_weakened")
+                else:
+                    _add(errors, "expected_exclusions_invalid")
             if plan.get("risk_tier") != expected_request.get("risk_tier"):
                 _add(errors, "risk_tier_mismatch")
 
