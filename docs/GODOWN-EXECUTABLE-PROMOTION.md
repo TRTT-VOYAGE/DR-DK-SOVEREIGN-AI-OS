@@ -12,7 +12,7 @@ This is a real file-transfer worker, not a dashboard or simulated adapter. It do
 
 A candidate must have decision APPROVED and transfer_status NOT_TRANSFERRED; an exact source commit SHA; exact blob SHA for every file; PASS for license, provenance, dependencies, security/privacy and duplicate/destination reviews; explicit approval by ABU TAHER linked to an approval PR and timestamp; and a file allowlist including LICENSE/COPYING plus any required NOTICE. Destination paths are confined to promoted/godown/<repo-name>/.
 
-The worker blocks path traversal, symlinks, directories, binary/non-UTF-8 files, oversized files, duplicate destinations, secret-like filenames, .git, .github, node_modules and overwrites. Per-run limits: 50 files, 1 MB/file, 5 MB total.
+Before fetching files, the worker verifies the live GitHub repository ID, canonical owner/name, default branch, archived state and fork status against the registered candidate. API redirects are rejected. The worker blocks path traversal, symlinks, directories, binary/non-UTF-8 files, oversized files, duplicate destinations, secret-like filenames, .git, .github, node_modules and overwrites. Per-run limits: 50 files, 1 MB/file, 5 MB total.
 
 ## Required repository configuration
 
