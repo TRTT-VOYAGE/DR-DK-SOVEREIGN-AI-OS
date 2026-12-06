@@ -731,11 +731,19 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Runtime Callback Handler",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Implement the private-runtime asynchronous executor callback route for complete/fail outcomes with a fixed route and strict event ID validation",
+        "Authenticate callbacks with the dedicated executor callback secret using a minimum 64-hex-character format and constant-time comparison; keep it separate from the runtime-to-ingress callback secret",
+        "Require JSON, enforce a 16 KiB callback body limit, and accept exact outcome-specific payload fields only",
+        "Validate task ID, positive safe-integer attempt number and bounded result/error code; reject unknown fields and malformed values without echoing payload content",
+        "Forward only the validated terminal payload to the ingress Service Binding and verify the ingress receipt matches event ID, attempt number and expected terminal outcome or duplicate_ignored",
+        "Fail closed for missing bindings/secrets, invalid credentials/payloads, malformed or oversized bodies, non-success ingress responses and mismatched receipts",
+        "Add adversarial private-runtime contract tests for completion, failure, authentication, payload, size, routing, ingress failure and receipt binding",
+        "Run the private-runtime contract suite and Worker syntax checks in GitHub Actions using synthetic credentials and in-process fixtures only",
+        "Do not claim production deployment, live executor/ingress availability, production secret configuration, D1 durability or production callback readiness; runtime activation remains separately gated"
       ]
     },
     {

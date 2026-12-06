@@ -4254,3 +4254,20 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Every report enforces `side_effects_performed=false`, `tool_calls_performed=0` and `execution_permitted=false`. No real plan steps or tools were executed.
 - Main-branch read-back and final dashboard/memory evidence update are recorded in the follow-up evidence PR.
 - Registry T-47: `implemented` / `deterministic_ci`; owner approval remains required. Real execution, trigger activation and production runtime remain disabled.
+
+
+## 2026-12-06 — T-48 Runtime Callback Handler implementation
+
+- Hardened the private-runtime asynchronous executor callback route for complete/fail outcomes.
+- Added a dedicated executor-callback credential boundary: minimum 64 hexadecimal characters, constant-time comparison, and no credential echo.
+- Added a 16 KiB callback body limit, JSON-only parsing, exact outcome-specific payload fields, task ID validation, positive safe-integer attempt validation and bounded result/error code validation.
+- The private runtime forwards only the validated terminal payload to ingress using the separate runtime-to-ingress callback secret.
+- Ingress is authoritative: the private runtime now verifies the JSON receipt's event ID, attempt number and terminal outcome (or idempotent duplicate) before acknowledging the executor callback. Missing, malformed, non-success or mismatched receipts fail closed.
+- Added adversarial tests for completion/failure, exact payload forwarding, wrong/missing credentials, missing configured secret, malformed/extra fields, invalid identities/codes, content type, malformed JSON, body-size limit, invalid route, ingress failure and receipt mismatch.
+- Added `docs/RUNTIME-CALLBACK-HANDLER.md` and updated registry T-48 to `implemented` / `deterministic_ci`; owner approval remains required for future runtime activation.
+- All verification is intended to run in GitHub Actions with synthetic credentials and in-process fixtures. No production Worker, secret, ingress, executor, D1 database, network service or deployment is contacted or changed.
+- Production callback availability, live secret configuration, D1 durability and runtime activation remain NOT TESTED / DISABLED. CI implementation evidence and merge status are pending.
+
+- Initial trigger-worker CI exposed a stale registry-baseline assertion in `tests/test_dk_os_ai_trigger.mjs`: it still expected the pre-expansion eight-entry active set despite the canonical registry declaring 12 active IDs and additional deterministic-CI implementations. Updated the assertion to match the current canonical active set and the implemented/planned declarations; this does not add T-48 to the executable active-trigger set.
+
+- Governance CI then exposed an older DK-008 integration fixture returning only `status` without the newly required ingress `event_id` and `attempt_number` receipt fields. Updated that isolated fixture to emit the exact receipt shape returned by the ingress Worker; no production handler or secret was weakened.
