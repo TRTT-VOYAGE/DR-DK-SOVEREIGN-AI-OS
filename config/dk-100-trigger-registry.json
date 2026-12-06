@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 10,
+  "implemented_trigger_count": 11,
   "active_trigger_ids": [
     1,
     2,
@@ -14,7 +14,8 @@
     7,
     8,
     37,
-    40
+    40,
+    41
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -592,8 +593,8 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Model Provider Adapter",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
         "Define a provider-neutral chat interface with typed configuration and safe error taxonomy",
