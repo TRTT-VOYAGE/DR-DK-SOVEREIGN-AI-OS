@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 12,
+  "implemented_trigger_count": 13,
   "active_trigger_ids": [
     1,
     2,
@@ -752,11 +752,16 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Model Usage Meter",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Aggregate provider-reported input/output token counts and optional duration without retaining prompts, completions, user identifiers or credentials",
+        "Use a bounded, thread-safe in-memory meter with safe-integer validation and overflow protection",
+        "Integrate through explicit optional dependency injection; default provider and Brain behavior remains unchanged",
+        "Do not infer prices, currency, billing charges or estimated costs without an Owner-approved sourced pricing configuration",
+        "Run meter, provider integration and Brain injection tests in GitHub Actions using fake transports only",
+        "Keep runtime activation disabled and do not add trigger 49 to active_trigger_ids; live Ollama and production collection remain unverified"
       ]
     },
     {
