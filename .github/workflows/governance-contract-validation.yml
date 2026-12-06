@@ -83,6 +83,8 @@ on:
       - "tests/test_kings_trigger_queue.mjs"
       - "docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
       - "agent-bridge/**"
+      - "tests/test_saas_readiness_scorer.mjs"
+      - "docs/T-62-SAAS-READINESS-SCORER.md"
       - "tests/test_dk_callback_integrity_audit.mjs"
       - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
       - "tests/test_kings_trigger_worker.mjs"
