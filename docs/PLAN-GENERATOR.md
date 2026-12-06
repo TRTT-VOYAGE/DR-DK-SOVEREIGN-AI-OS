@@ -3,7 +3,7 @@
 **Programme:** DR-TRTT-OPS-001  
 **Component:** DR-DK SOVEREIGN AI OS / AI Runtime  
 **Registry key:** `plan-generator`  
-**Status:** DESIGN BLUEPRINT — runtime implementation not started; execution disabled.
+**Status:** DETERMINISTIC LOCAL LIBRARY IMPLEMENTED — engine integration not started; execution disabled.
 
 ## Purpose
 
@@ -13,8 +13,8 @@ Define a deterministic, reviewable planning stage that turns an explicitly suppl
 
 - Accept only an explicit, validated task envelope supplied by the caller.
 - Produce a versioned plan with ordered steps, dependencies, expected evidence, risk notes, unresolved questions and approval gates.
-- Preserve exact target repository and requested scope; do not infer repository aliases, permissions or additional targets.
-- Use deterministic rules and templates for the first implementation. No model/provider call is required to produce a safe baseline plan.
+- Preserve the exact target repository, base ref, objective and allowed paths; do not infer repository aliases, permissions or additional targets. The generator adds a fixed denylist of destructive/privileged actions as a safety-only narrowing.
+- Implemented `plan_generator.py` as a deterministic, pure-local Python library. No model/provider call is used to produce a baseline plan.
 - If an optional model-assisted planner is proposed later, treat its output as untrusted draft data and pass it through schema validation, scope validation and T-42 Prompt Policy Gateway before any downstream provider request.
 - Emit a proposal only. No shell commands, code writes, branch creation, PR creation, merge, publishing, deployment or cross-repository fan-out.
 
@@ -66,6 +66,16 @@ No plan field grants permission. A generated step is a proposal, not an instruct
 9. T-42 remains mandatory for any later model-assisted planning path, and must run before provider creation.
 10. Runtime activation, execution, repository writes, PR operations, merge, deployment and live model inference remain disabled/not tested until separately implemented and authorized.
 
+## Implemented local library
+
+- `generate_plan(request)` validates an exact request shape and emits a proposal-only plan.
+- `serialize_plan(request)` emits canonical JSON; equivalent validated input produces byte-identical output.
+- Input validation rejects malformed repository identifiers, path traversal, duplicate paths/actions/constraints, unknown fields, control characters and invalid risk tiers.
+- Stable steps are generated with dependencies and expected evidence. Missing allowed paths become an explicit blocker.
+- Required exclusions (delete, merge, publish, deploy, secret access and cross-repository writes) are always present in the output.
+- Medium/high risk adds an implementation approval gate; high risk adds a security/privacy review gate.
+- The module imports only Python standard-library utilities and performs no I/O or external calls.
+
 ## Dependencies and release gate
 
 - T-42 Prompt Policy Gateway is merged on main (PR #393; merge `080b82c67375f2dcde1527e019218bf30f4f543b`).
@@ -75,8 +85,9 @@ No plan field grants permission. A generated step is a proposal, not an instruct
 
 ## Truth labels
 
-- T-44 purpose, boundary and proposed schema: documented in this blueprint.
-- Plan Generator runtime: NOT IMPLEMENTED.
+- T-44 contract and versioned request/output schemas: documented and tested.
+- Deterministic local plan-generation library: IMPLEMENTED.
+- Diamond Brain/OS trigger integration: NOT IMPLEMENTED; trigger activation remains disabled.
 - Context retrieval: NOT IMPLEMENTED.
 - Model-assisted planning: NOT IMPLEMENTED.
 - Executor integration / GitHub writes: NOT IMPLEMENTED.
