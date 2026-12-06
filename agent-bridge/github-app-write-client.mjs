@@ -102,6 +102,35 @@ function featureBranch(branch) {
     branch.split("/").every(part => part && part !== "." && part !== "..");
 }
 
+export function buildFeatureBranchName({triggerId, summary, date}) {
+  if (!Number.isInteger(triggerId) || triggerId < 1 || triggerId > 100) {
+    throw new Error("triggerId must be an integer from 1 through 100");
+  }
+  if (typeof summary !== "string" || summary.trim().length < 3 || summary.trim().length > 120) {
+    throw new Error("summary must contain 3–120 characters");
+  }
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error("date must use YYYY-MM-DD format");
+  }
+  const parsed = new Date(date + "T00:00:00.000Z");
+  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error("date must be a real calendar date");
+  }
+  const slug = summary.trim().normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40)
+    .replace(/-+$/g, "") || "task";
+  const branch = "feature/t" + String(triggerId).padStart(3, "0") + "-" +
+    slug + "-" + date.replace(/-/g, "");
+  if (!featureBranch(branch) || branch.length > 100) {
+    throw new Error("generated feature branch name is invalid");
+  }
+  return branch;
+}
+
 export function createGitHubAppWriteClient({
   appId, installationId, privateKey, fetchImpl = globalThis.fetch,
   clock = () => Date.now()
@@ -197,6 +226,37 @@ export function createGitHubAppWriteClient({
         headers:{"content-type":"application/json"},
         body:JSON.stringify({ref:"refs/heads/" + branch,sha:ref.object.sha})
       });
+    },
+
+    async createFeatureBranchFromRequest({triggerId, summary, date}) {
+      const branch = buildFeatureBranchName({triggerId,summary,date});
+      try {
+        const existing = await api("/repos/" + OWNER + "/" + REPO + "/branches/" +
+          encodeURIComponent(branch), {method:"GET"});
+        if (existing) throw new Error("feature branch already exists: " + branch);
+      } catch (error) {
+        if (error.statusCode !== 404) {
+          if (error.message && error.message.startsWith("feature branch already exists:")) throw error;
+          throw new Error("feature branch existence check failed; no branch was created");
+        }
+      }
+      const ref = await api("/repos/" + OWNER + "/" + REPO + "/git/ref/heads/main", {method:"GET"});
+      if (!ref || !ref.object || typeof ref.object.sha !== "string") {
+        throw new Error("main branch SHA could not be resolved; no branch was created");
+      }
+      const created = await api("/repos/" + OWNER + "/" + REPO + "/git/refs", {
+        method:"POST",
+        headers:{"content-type":"application/json"},
+        body:JSON.stringify({ref:"refs/heads/" + branch,sha:ref.object.sha})
+      });
+      return {
+        branch,
+        base:"main",
+        base_sha:ref.object.sha,
+        created:true,
+        commit_sha:created && created.object && typeof created.object.sha === "string"
+          ? created.object.sha : ref.object.sha
+      };
     },
 
     async writeScopedFile({branch,path,content,message,writeScope}) {
