@@ -79,3 +79,24 @@ test("keeps all generated files in memory and grants no operational authority", 
   assert.equal(result.securityApproved, false);
   assert.equal(result.deploymentAuthorized, false);
 });
+
+test("emits real newline-delimited text files for every scaffold profile", () => {
+  for (const profile of ["node-api", "worker-api", "static-web"]) {
+    const result = buildApplicationScaffold({ ...valid, profile });
+    assert.equal(result.status, "PASS");
+    const gitignore = result.files.find(x => x.path === ".gitignore").content;
+    const architectureDoc = result.files.find(x => x.path === "docs/ARCHITECTURE.md").content;
+    assert.ok(gitignore.includes("\n"));
+    assert.equal(gitignore.includes("\\n"), false);
+    assert.ok(architectureDoc.includes("\n\n## Components"));
+    assert.equal(architectureDoc.includes("\\n"), false);
+    if (profile === "static-web") {
+      const css = result.files.find(x => x.path === "src/styles.css").content;
+      const app = result.files.find(x => x.path === "src/app.mjs").content;
+      assert.ok(css.includes("\n"));
+      assert.ok(app.includes("\n"));
+      assert.equal(css.includes("\\n"), false);
+      assert.equal(app.includes("\\n"), false);
+    }
+  }
+});
