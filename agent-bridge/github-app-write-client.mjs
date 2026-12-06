@@ -81,14 +81,19 @@ async function appJwt({appId, privateKey, now = Date.now()}) {
 
 function safePath(path, writeScope) {
   if (typeof path !== "string" || path.length < 1 || path.length > 240 ||
-      path.startsWith("/") || path.includes("\\") ||
+      path.startsWith("/") || path.includes("\\") || /[\u0000-\u001f\u007f]/.test(path) ||
       path.split("/").some(part => !part || part === "." || part === "..")) {
     throw new Error("file path is invalid");
   }
+  const lower = path.toLowerCase();
   if (path === ".github" || path.startsWith(".github/") ||
+      path === ".git" || path.startsWith(".git/") ||
       /^wrangler(?:\.|$)/i.test(path) ||
       /(^|\/)(?:\.env(?:\.|$)|secrets?)(?:\/|$)/i.test(path) ||
-      /(?:private.?key|credential|token)/i.test(path)) {
+      /(?:private.?key|credential|token)/i.test(path) ||
+      /(^|\/)(?:\.ssh|\.npmrc|\.pypirc|auth\.json|credentials?\.json)(?:\/|$)/i.test(path) ||
+      /(^|\/)(?:id_rsa|id_ed25519)(?:\.|$)/i.test(path) ||
+      /\.(?:pem|key|p12|pfx|keystore)$/i.test(lower)) {
     throw new Error("sensitive repository paths are not writable through this adapter");
   }
   if (!Array.isArray(writeScope) || !writeScope.includes(path)) {
@@ -100,6 +105,35 @@ function featureBranch(branch) {
   return typeof branch === "string" &&
     /^feature\/[A-Za-z0-9._/-]+$/.test(branch) &&
     branch.split("/").every(part => part && part !== "." && part !== "..");
+}
+
+export function buildFeatureBranchName({triggerId, summary, date}) {
+  if (!Number.isInteger(triggerId) || triggerId < 1 || triggerId > 100) {
+    throw new Error("triggerId must be an integer from 1 through 100");
+  }
+  if (typeof summary !== "string" || summary.trim().length < 3 || summary.trim().length > 120) {
+    throw new Error("summary must contain 3–120 characters");
+  }
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error("date must use YYYY-MM-DD format");
+  }
+  const parsed = new Date(date + "T00:00:00.000Z");
+  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error("date must be a real calendar date");
+  }
+  const slug = summary.trim().normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40)
+    .replace(/-+$/g, "") || "task";
+  const branch = "feature/t" + String(triggerId).padStart(3, "0") + "-" +
+    slug + "-" + date.replace(/-/g, "");
+  if (!featureBranch(branch) || branch.length > 100) {
+    throw new Error("generated feature branch name is invalid");
+  }
+  return branch;
 }
 
 export function createGitHubAppWriteClient({
@@ -199,35 +233,118 @@ export function createGitHubAppWriteClient({
       });
     },
 
-    async writeScopedFile({branch,path,content,message,writeScope}) {
+    async createFeatureBranchFromRequest({triggerId, summary, date}) {
+      const branch = buildFeatureBranchName({triggerId,summary,date});
+      try {
+        const existing = await api("/repos/" + OWNER + "/" + REPO + "/branches/" +
+          encodeURIComponent(branch), {method:"GET"});
+        if (existing) throw new Error("feature branch already exists: " + branch);
+      } catch (error) {
+        if (error.statusCode !== 404) {
+          if (error.message && error.message.startsWith("feature branch already exists:")) throw error;
+          throw new Error("feature branch existence check failed; no branch was created");
+        }
+      }
+      const ref = await api("/repos/" + OWNER + "/" + REPO + "/git/ref/heads/main", {method:"GET"});
+      if (!ref || !ref.object || typeof ref.object.sha !== "string") {
+        throw new Error("main branch SHA could not be resolved; no branch was created");
+      }
+      const created = await api("/repos/" + OWNER + "/" + REPO + "/git/refs", {
+        method:"POST",
+        headers:{"content-type":"application/json"},
+        body:JSON.stringify({ref:"refs/heads/" + branch,sha:ref.object.sha})
+      });
+      return {
+        branch,
+        base:"main",
+        base_sha:ref.object.sha,
+        created:true,
+        commit_sha:created && created.object && typeof created.object.sha === "string"
+          ? created.object.sha : ref.object.sha
+      };
+    },
+
+    async writeScopedFile({branch,path,content,message,writeScope,expectedSha}) {
       if (!featureBranch(branch)) throw new Error("writes are restricted to feature/* branches");
       safePath(path,writeScope);
-      if (typeof content !== "string" || content.length > 1_000_000) throw new Error("file content must be text no larger than 1 MB");
-      if (typeof message !== "string" || !message.trim() || message.length > 160) throw new Error("commit message must contain 1–160 characters");
-      const existing = await api("/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(branch), {method:"GET"})
+      if (typeof content !== "string") throw new Error("file content must be UTF-8 text");
+      const bytes = new TextEncoder().encode(content);
+      if (bytes.length > 1_000_000) throw new Error("file content must be no larger than 1 MB when UTF-8 encoded");
+      if (typeof message !== "string" || !message.trim() || message.length > 160 ||
+          /[\u0000-\u001f\u007f]/.test(message)) {
+        throw new Error("commit message must contain 1–160 printable characters");
+      }
+      if (expectedSha !== undefined && expectedSha !== null &&
+          (typeof expectedSha !== "string" || !/^[a-f0-9]{40}$/i.test(expectedSha))) {
+        throw new Error("expectedSha must be a 40-character Git blob SHA");
+      }
+      const pathUrl = path.split("/").map(encodeURIComponent).join("/");
+      const existing = await api("/repos/" + OWNER + "/" + REPO + "/contents/" + pathUrl +
+        "?ref=" + encodeURIComponent(branch), {method:"GET"})
         .catch(error => error.statusCode === 404 ? null : Promise.reject(error));
       const body = {
         message:message.trim(),
-        content:base64(new TextEncoder().encode(content)),
+        content:base64(bytes),
         branch
       };
-      if (existing && typeof existing.sha === "string") body.sha = existing.sha;
-      return api("/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/"), {
+      if (existing !== null) {
+        if (!existing || existing.type !== "file" || typeof existing.sha !== "string") {
+          throw new Error("target path is not a regular GitHub file; write refused");
+        }
+        if (!expectedSha) {
+          throw new Error("existing file update requires expectedSha; overwrite refused");
+        }
+        if (existing.sha !== expectedSha) {
+          throw new Error("existing file SHA does not match expectedSha; write refused");
+        }
+        body.sha = expectedSha;
+      } else if (expectedSha) {
+        throw new Error("expectedSha was supplied but target file does not exist; write refused");
+      }
+      return api("/repos/" + OWNER + "/" + REPO + "/contents/" + pathUrl, {
         method:"PUT",
         headers:{"content-type":"application/json"},
         body:JSON.stringify(body)
       });
     },
 
-    async createPullRequest({branch,title,body}) {
-      if (!featureBranch(branch)) throw new Error("pull requests may only use feature/* branches");
-      if (typeof title !== "string" || !title.trim() || title.length > 256) throw new Error("pull request title is invalid");
-      if (typeof body !== "string" || body.length > 20_000) throw new Error("pull request body is invalid");
-      return api("/repos/" + OWNER + "/" + REPO + "/pulls", {
+    async createPullRequest({branch,title,body,base="main",draft=false}) {
+      if (!featureBranch(branch)) throw new Error("pull requests may only use feature/* head branches");
+      const safeBase = typeof base === "string" &&
+        (base === "main" || /^feature\/[A-Za-z0-9._/-]+$/.test(base)) &&
+        base.split("/").every(part => part && part !== "." && part !== "..");
+      if (!safeBase) throw new Error("pull request base must be main or a safe feature/* branch");
+      if (branch === base) throw new Error("pull request head and base branches must differ");
+      if (typeof title !== "string" || !title.trim() || title.trim().length > 120 ||
+          /[\u0000-\u001f\u007f]/.test(title)) {
+        throw new Error("pull request title must contain 1–120 printable characters");
+      }
+      if (typeof body !== "string" || !body.trim() || body.length > 20_000 ||
+          /[\u0000\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(body)) {
+        throw new Error("pull request body must contain 1–20,000 characters without invalid control characters");
+      }
+      if (typeof draft !== "boolean") throw new Error("draft must be a boolean");
+      const query = "?state=all&head=" + encodeURIComponent(OWNER + ":" + branch) +
+        "&base=" + encodeURIComponent(base) + "&per_page=100";
+      const existing = await api("/repos/" + OWNER + "/" + REPO + "/pulls" + query, {method:"GET"});
+      if (!Array.isArray(existing)) throw new Error("pull request lookup returned an invalid response; creation refused");
+      if (existing.length > 0) {
+        const match = existing.find(item => item.head?.ref === branch && item.base?.ref === base);
+        if (!match) throw new Error("pull request lookup returned an ambiguous result; creation refused");
+        if (match.state !== "open") {
+          throw new Error("a closed pull request already exists for this head/base pair; duplicate creation refused");
+        }
+        return {...match,reused:true};
+      }
+      const created = await api("/repos/" + OWNER + "/" + REPO + "/pulls", {
         method:"POST",
         headers:{"content-type":"application/json"},
-        body:JSON.stringify({title:title.trim(),body,head:branch,base:"main",maintainer_can_modify:false})
+        body:JSON.stringify({
+          title:title.trim(),body,head:branch,base,draft,
+          maintainer_can_modify:false
+        })
       });
+      return {...created,reused:false};
     }
   });
 }

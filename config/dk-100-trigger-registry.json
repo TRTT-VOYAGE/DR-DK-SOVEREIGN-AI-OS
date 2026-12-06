@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 15,
+  "implemented_trigger_count": 32,
   "active_trigger_ids": [
     1,
     2,
@@ -871,11 +871,15 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Feature Branch Builder",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Builds deterministic feature branch names from a trigger ID, bounded summary and valid ISO calendar date",
+        "Rejects invalid trigger IDs, malformed dates, empty or oversized summaries and unsafe generated refs",
+        "Checks for an existing branch and refuses overwrite; fails closed when existence cannot be verified",
+        "Creates the branch only from the current main SHA using the repository-scoped GitHub App write client",
+        "Runs focused mocked API tests; live GitHub App authentication and real-service branch creation remain separately unverified"
       ]
     },
     {
@@ -884,11 +888,18 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Scoped File Writer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Write UTF-8 text only to an exact path included in the caller-supplied task write_scope",
+        "Restrict writes to safe feature/* branches; never write to main or protected runtime/configuration paths",
+        "Reject absolute paths, traversal segments, backslashes, control characters, Git metadata, workflow/configuration and credential-like paths",
+        "Enforce a 1 MB UTF-8 byte limit and printable bounded commit messages",
+        "Create a file only after a confirmed 404; update an existing file only when its live blob SHA exactly matches required expectedSha",
+        "Fail closed on lookup errors, non-file targets, missing/stale/malformed expected SHA and invalid scope",
+        "Use the repository-scoped short-lived GitHub App client; do not merge, delete branches, deploy, publish or mutate secrets",
+        "Run mocked API regression tests in CI; live GitHub App file-write execution remains NOT TESTED"
       ]
     },
     {
@@ -897,11 +908,18 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Pull Request Composer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Accept only a safe feature/* head branch and a distinct main or safe feature/* base branch",
+        "Validate a printable 1–120 character title, a bounded 1–20,000 character body and a boolean draft flag",
+        "Query all pull requests for the exact owner:head and base pair before creation; reuse an existing open PR rather than create a duplicate",
+        "Fail closed when duplicate lookup is unavailable, ambiguous, or an exact matching closed PR already exists",
+        "Create a PR only after a successful lookup confirms no existing PR; never enable maintainer modification",
+        "Support stacked PRs targeting a feature branch so dependent trigger work can preserve its dependency chain",
+        "Use the repository-scoped short-lived GitHub App client with pull_requests permission; expose no merge, close, branch-delete, deploy or publish operation",
+        "Run mocked API regression tests in CI; live GitHub App PR creation remains NOT TESTED"
       ]
     },
     {
@@ -910,11 +928,16 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Pull Request Verifier",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Evaluate pull-request repository, head and base against explicit expected identity",
+        "Require an open, unmerged, non-draft PR with GitHub mergeable=true; unknown mergeability blocks",
+        "Require every configured check name to be present and completed with success, neutral or skipped conclusion; pending/missing checks block and failures fail",
+        "Fail when any review requests changes; require the configured number of distinct human approvals",
+        "Return PASS, FAIL, BLOCKED or NOT TESTED with structured evidence and no side effects",
+        "Run deterministic unit tests; live GitHub check-run/review retrieval is NOT TESTED and merge remains outside this module"
       ]
     },
     {
@@ -923,11 +946,16 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Merge Eligibility Gate",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Require open, explicitly unmerged, non-draft PR with GitHub mergeable=true",
+        "Require PR head SHA, current head SHA and tested head SHA to match exactly",
+        "Require enabled branch protection, required status checks and reviews, with admin bypass disabled",
+        "Require all configured checks completed successfully, no changes-requested review, configured distinct approvals and zero unresolved review threads",
+        "Require explicit owner merge authorization; return PASS/FAIL/BLOCKED/NOT TESTED without performing a merge",
+        "Run deterministic tests; live branch-protection/check/review evidence retrieval remains NOT TESTED"
       ]
     },
     {
@@ -936,11 +964,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "Product Opportunity Scanner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate the product brief and six explicit 1–5 opportunity dimensions with bounded, substantive rationales",
+        "Calculate a deterministic 0–100 weighted score using documented weights for pain severity, frequency, willingness to pay, audience reachability, competitive gap and build feasibility",
+        "Require unique, typed, dated evidence records and valid evidence references; reject malformed records and non-HTTPS source URLs",
+        "Report evidence coverage separately from score and hold ideas with fewer than four evidence-backed dimensions",
+        "Return triage labels only; always state that user-supplied evidence is not independently verified and market validation is not established",
+        "Run deterministic unit tests; do not perform web research, network calls, AI invocation, repository writes, product approval or deployment"
       ]
     },
     {
@@ -949,11 +982,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "SaaS Readiness Scorer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate an eight-dimension SaaS readiness dossier with explicit PASS, FAIL, BLOCKED or NOT_TESTED states and substantive rationales",
+        "Calculate a deterministic 0-100 readiness score using documented weights for product definition, core functionality, automated testing, security/privacy, deployment/operations, observability/support, documentation/accessibility and recovery/data portability",
+        "Require unique, typed, dated evidence records and valid evidence references; reject malformed records and non-HTTPS source URLs",
+        "Require all five hard gates for the production-readiness-review stage; report blockers and evidence coverage separately",
+        "Always return launchAuthorized=false and deploymentAuthorized=false and disclose that caller-supplied evidence is not independently verified",
+        "Run deterministic unit tests; do not perform network research, inspect external artifacts, authorize launch, deploy or mutate product repositories"
       ]
     },
     {
@@ -962,11 +1000,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "Product Specification Builder",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build a structured draft specification and Markdown document using only explicitly supplied product inputs",
+        "Validate product definition, platforms, target users, MVP goals, in-scope/out-of-scope boundaries, user stories and acceptance criteria",
+        "Validate functional and non-functional requirements, priorities, success metrics, constraints, assumptions, dependencies, risks and open questions",
+        "Reject malformed dates and versions, invalid enums, malformed records and duplicate requirement identifiers",
+        "Escape caller-supplied Markdown control characters and disclose when no risks were supplied without asserting there are no risks",
+        "Never invent missing requirements, perform external research, authorize launch or deployment, or mutate product repositories"
       ]
     },
     {
@@ -975,11 +1018,17 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "Architecture Generator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Generate a structured architecture draft and Mermaid component-interaction diagram using only caller-supplied design decisions",
+        "Validate architecture style, system context, components, trust zones, component connections and data-flow metadata",
+        "Validate data-store classification, ownership, retention, encryption-at-rest, backup and residency fields",
+        "Require explicit security controls, deployment units, rollback strategy and measurable quality attributes",
+        "Reject duplicate IDs and references to unknown components across connections, data stores, security controls and deployment units",
+        "Render safe diagram labels and Markdown without interpreting caller input as Mermaid syntax",
+        "Never infer missing architecture decisions, claim security approval, or authorize deployment"
       ]
     },
     {
@@ -988,11 +1037,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "Starter Template Selector",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Rank caller-supplied starter templates against explicit runtime, deployment, capability, data-sensitivity and feature constraints",
+        "Use a deterministic weighted fit score and separate eligibility hard gates",
+        "Block candidates with unsupported license metadata, commercial-use or modification restrictions, incompatible attribution requirements, unverified provenance, failing/missing tests, missing security review or stale maintenance",
+        "Reject malformed catalog entries, duplicate IDs, invalid URLs/enums and unsupported project constraints",
+        "Keep source/license/provenance evidence caller-supplied and explicitly not independently verified",
+        "Never clone, fork, modify, adopt, publish or deploy a selected template"
       ]
     },
     {
@@ -1001,11 +1055,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "Application Scaffold Builder",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build deterministic Node API, Worker API and static web application scaffold file manifests from validated product specification and architecture inputs",
+        "Generate README, package metadata, ignore rules, source entrypoint, test suite, architecture input record and CI workflow",
+        "Validate semantic version, functional requirement identifiers, architecture components, security controls, deployment units, profile, package manager, license metadata and safe package slug",
+        "Escape caller-supplied project names in HTML and Markdown and reject duplicate generated paths",
+        "Keep all file contents in-memory and explicitly report that no filesystem or repository mutation occurred",
+        "Never implement unapproved product features, add third-party dependencies, provision infrastructure or authorize deployment"
       ]
     },
     {
@@ -1014,11 +1073,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "API Contract Generator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Generate an OpenAPI 3.1 document and Markdown operation reference from caller-supplied API metadata",
+        "Validate API identity/version, HTTPS or localhost servers, HTTP methods, paths, unique operation IDs, tags, authentication modes and parameters",
+        "Require every path placeholder to have a matching required path parameter and every operation to declare a 2xx response",
+        "Validate request and response schemas, content types, status codes and duplicate method/path pairs",
+        "Represent bearer and API-key authentication explicitly and support explicitly unauthenticated operations",
+        "Never contact API servers, generate credentials or claim implementation conformance, security approval or deployment"
       ]
     },
     {

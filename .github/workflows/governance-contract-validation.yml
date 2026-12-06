@@ -24,6 +24,18 @@ on:
       - "scripts/probe_github_staging.mjs"
       - ".github/workflows/kings-trigger-staging-read-probe.yml"
       - "tests/test_kings_trigger_agent_bridge.mjs"
+      - "tests/test_saas_readiness_scorer.mjs"
+      - "docs/T-62-SAAS-READINESS-SCORER.md"
+      - "tests/test_product_specification_builder.mjs"
+      - "docs/T-63-PRODUCT-SPECIFICATION-BUILDER.md"
+      - "tests/test_architecture_generator.mjs"
+      - "docs/T-64-ARCHITECTURE-GENERATOR.md"
+      - "tests/test_starter_template_selector.mjs"
+      - "docs/T-65-STARTER-TEMPLATE-SELECTOR.md"
+      - "tests/test_application_scaffold_builder.mjs"
+      - "docs/T-66-APPLICATION-SCAFFOLD-BUILDER.md"
+      - "tests/test_api_contract_generator.mjs"
+      - "docs/T-67-API-CONTRACT-GENERATOR.md"
       - "tests/test_kings_trigger_d1_event_store.mjs"
       - "tests/test_kings_trigger_github_write_client.mjs"
       - "tests/test_kings_trigger_worker.mjs"
@@ -81,6 +93,18 @@ on:
       - "tests/test_kings_trigger_queue.mjs"
       - "docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
       - "agent-bridge/**"
+      - "tests/test_saas_readiness_scorer.mjs"
+      - "docs/T-62-SAAS-READINESS-SCORER.md"
+      - "tests/test_product_specification_builder.mjs"
+      - "docs/T-63-PRODUCT-SPECIFICATION-BUILDER.md"
+      - "tests/test_architecture_generator.mjs"
+      - "docs/T-64-ARCHITECTURE-GENERATOR.md"
+      - "tests/test_starter_template_selector.mjs"
+      - "docs/T-65-STARTER-TEMPLATE-SELECTOR.md"
+      - "tests/test_application_scaffold_builder.mjs"
+      - "docs/T-66-APPLICATION-SCAFFOLD-BUILDER.md"
+      - "tests/test_api_contract_generator.mjs"
+      - "docs/T-67-API-CONTRACT-GENERATOR.md"
       - "tests/test_dk_callback_integrity_audit.mjs"
       - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
       - "tests/test_kings_trigger_worker.mjs"
@@ -148,6 +172,30 @@ jobs:
           node-version: "20"
       - name: Run DK-100 trigger registry contract tests
         run: node --test tests/test_dk_os_ai_trigger.mjs
+      - name: Run T-62 SaaS readiness scorer tests
+        run: node --test tests/test_saas_readiness_scorer.mjs
+      - name: Syntax-check T-62 SaaS readiness scorer
+        run: node --check agent-bridge/saas-readiness-scorer.mjs
+      - name: Run T-63 product specification builder tests
+        run: node --test tests/test_product_specification_builder.mjs
+      - name: Syntax-check T-63 product specification builder
+        run: node --check agent-bridge/product-specification-builder.mjs
+      - name: Run T-64 architecture generator tests
+        run: node --test tests/test_architecture_generator.mjs
+      - name: Syntax-check T-64 architecture generator
+        run: node --check agent-bridge/architecture-generator.mjs
+      - name: Run T-65 starter template selector tests
+        run: node --test tests/test_starter_template_selector.mjs
+      - name: Syntax-check T-65 starter template selector
+        run: node --check agent-bridge/starter-template-selector.mjs
+      - name: Run T-66 application scaffold builder tests
+        run: node --test tests/test_application_scaffold_builder.mjs
+      - name: Syntax-check T-66 application scaffold builder
+        run: node --check agent-bridge/application-scaffold-builder.mjs
+      - name: Run T-67 API contract generator tests
+        run: node --test tests/test_api_contract_generator.mjs
+      - name: Syntax-check T-67 API contract generator
+        run: node --check agent-bridge/api-contract-generator.mjs
       - name: Run KING trigger UI contract tests
         run: node --test tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
