@@ -4743,3 +4743,16 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Boundary:** These checks validate deterministic planning and repository CI only. No live PostgreSQL server, schema, data, backup, SQL execution, transaction or deployment was tested.
 - **Marker:** `t68-main-integration-ci-10of10-20261207`
 - **Exact-head caveat:** This evidence append changes the branch head; final PR-head CI must complete before calling the updated head verified.
+
+
+## 2026-12-07 — T-1–T-68 reconciliation audit
+
+- **Canonical registry:** `config/dk-100-trigger-registry.json`; 68 IDs checked. Before PR #443 main showed 35 implemented / 33 planned. PR branch now reconciles to 36 implemented / 32 planned, with T-68 implemented in the branch only; no planned ID was represented as done.
+- **Evidence report:** `docs/T-1-68-RECONCILIATION-AUDIT.md`, appended in the same main-targeted PR #443.
+- **Historical integrity:** PR #436 was merged into a feature branch, not main; PR #288's historical merge did not guarantee T-17 artifacts remain on main; T-420/220 historical counter conflict retained without rewriting.
+- **Nine repositories:** all nine live repository identities fetched on 2026-12-07; owner `TRTT-VOYAGE`, default branch `main`, unarchived. Live visibility differs from owner-map text for OS (public) and SaaS NEW (public). No settings changed.
+- **Readiness:** existing nine-repository scores retained at 29.4% overall. No unsupported score increase.
+- **Cross-repository operation:** NOT TESTED. Merging one PR cannot make all triggers live across nine independent repositories; identity policy explicitly disallows automatic write fan-out.
+- **T-68 evidence:** earlier exact head `7fa996b8148ed052d1c2f1b9ab3ad096e728ec43` passed Governance Contract Validation and focused planner tests 10/10; final CI must be repeated after this report/memory commit.
+- **Safety:** no merge, main push, deployment, secrets/settings change or database contact.
+- **Marker:** `t001-068-reconciliation-audit-20261207`
