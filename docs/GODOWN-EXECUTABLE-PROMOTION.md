@@ -29,6 +29,7 @@ All 30 entries are HOLD / NOT_TRANSFERRED, with no source commit pins, no file a
 
 Run:
 python -m unittest discover -s tests -p 'test_godown_resource_transfer.py' -v
+python -m unittest discover -s tests -p 'test_godown_transfer_receipts.py' -v
 python scripts/promote_godown_resource.py --help
 
 GitHub Actions runs worker and receipt tests on PRs touching the worker, receipt writer, manifest, workflow or documentation. Live source API access and an actual transfer remain NOT TESTED until a specific candidate is cleared and the required secret/environment configuration exists.
