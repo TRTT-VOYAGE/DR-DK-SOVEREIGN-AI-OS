@@ -4466,3 +4466,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **PR state:** #418 OPEN and UNMERGED; stacked on T-57 PR #417. No merge or other protected operation performed.
 - **Live integration:** real GitHub App PR creation remains NOT TESTED; all tests use mocked fetch.
 - **Marker:** `t58-pull-request-composer-exact-head-ci-pass-20261206`
+
+
+
+## 2026-12-06 — T-59 Pull Request Verifier
+
+- **Canonical trigger:** T-59 / `pull-request-verifier`, Phase 6 — Engineering Automation.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t059-pull-request-verifier-20261206`, created from T-58 PR #418 head `025dba4f273ea367d0eb499614abd296befb126c`; stacked after T-58.
+- **Implementation:** Added a deterministic, read-only evaluator for pull-request identity, open/merged/draft state, GitHub mergeability, named required checks and distinct human approvals.
+- **Outcomes:** PASS only with all configured evidence; FAIL for identity/state/check/review violations; BLOCKED for pending/missing evidence or insufficient approvals; NOT TESTED for absent/malformed evidence.
+- **Safety:** No GitHub network calls or mutation are performed by the evaluator. It does not create/update/review/merge/close PRs, delete branches, deploy or publish. PASS is not merge authorization.
+- **Tests:** Added `tests/test_pull_request_verifier.mjs`; registry consistency test updated. Test execution and Actions evidence pending.
+- **Registry:** T-59 marked implemented / deterministic_ci; implementation count 24; active trigger IDs unchanged.
+- **User direction:** At completion of T-80, provide an evidence-backed inventory of all recoverable owner prompts, GitHub memory entries and plans, plus a prompt-upgrade comparison showing source, date, current version, changes and unresolved gaps. Do not invent missing prompts or claim private vault coverage without authorized read access. This is a milestone deliverable, not a claim that the inventory is already complete.
+- **Live integration:** Live GitHub check-run/review retrieval is NOT TESTED; evaluator uses supplied evidence only.
+- **Marker:** `t59-pull-request-verifier-20261206`
