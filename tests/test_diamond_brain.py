@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from diamond_brain import SYSTEM_PROMPT, ask_brain
 from model_provider import ProviderUnavailableError
@@ -27,8 +27,8 @@ class DiamondBrainTests(unittest.TestCase):
         factory.side_effect = [primary, fallback]
         self.assertEqual(ask_brain("hello", fallback_models=("mistral",)), "backup answer")
         self.assertEqual(factory.call_args_list, [
-            unittest.mock.call(base_url="http://127.0.0.1:11434", model="llama3"),
-            unittest.mock.call(base_url="http://127.0.0.1:11434", model="mistral"),
+            call(base_url="http://127.0.0.1:11434", model="llama3"),
+            call(base_url="http://127.0.0.1:11434", model="mistral"),
         ])
 
     @patch("diamond_brain.create_model_provider")
@@ -36,10 +36,9 @@ class DiamondBrainTests(unittest.TestCase):
         primary = Mock()
         primary.chat.side_effect = ProviderUnavailableError("offline")
         factory.return_value = primary
-        with self.assertRaises(Exception) as caught:
-            ask_brain("hello")
         from diamond_brain import OllamaUnavailableError
-        self.assertIsInstance(caught.exception, OllamaUnavailableError)
+        with self.assertRaises(OllamaUnavailableError):
+            ask_brain("hello")
         factory.assert_called_once_with(base_url="http://127.0.0.1:11434", model="llama3")
 
     def test_empty_prompt_is_rejected_before_provider_creation(self):
