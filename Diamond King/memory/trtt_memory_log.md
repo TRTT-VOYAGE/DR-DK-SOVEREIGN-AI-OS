@@ -4387,3 +4387,13 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Live integration:** GitHub App authentication and real-service branch creation NOT TESTED. Tests use an injected fake fetch implementation only.
 - **Safety:** No branch was created in another repository, no branch overwrite/deletion/force update, no PR merge, deployment, publication, secret mutation, or production setting change.
 - **Review:** T-56 PR is intended to target the T-55 feature branch as a dependent PR; after PR #414 is merged by the Owner, T-56 base can be retargeted to `main`. Owner review/merge remains required.
+
+
+### T-56 registry-contract correction — 2026-12-06
+
+- Exact-head Actions exposed a pre-existing registry/test inconsistency: `implemented_trigger_count` was being compared to the 12-entry `active_trigger_ids` list, although the registry already contained additional implemented-but-not-active triggers.
+- Corrected the contract to distinguish all implemented trigger records from the smaller active execution set. The test now verifies the implementation count against the actual `status === "implemented"` records and confirms every active ID is implemented.
+- Corrected `implemented_trigger_count` to **21**, matching implemented trigger IDs `1–8, 37, 40–42, 44–48, 51, 54, 55, 56`. The active set remains 12 IDs; no trigger was activated by this correction.
+- The previous T-56 entry's “15 to 16” count is superseded by this reconciled count. The T-55 branch's previous count was also inconsistent with its implemented status records.
+- This is a registry/test consistency repair discovered by T-56 CI, not a claim that 21 triggers are live operational integrations.
+- Re-run all exact-head Actions after this correction; results pending.
