@@ -29,6 +29,12 @@ on:
       - "app.js"
       - "README.md"
       - "tests/test_os_ai_directory.py"
+      - "navigation/godown-resource-usage.html"
+      - "registry/godown-resource-usage-map.json"
+      - "scripts/godown_resource_router.py"
+      - "tests/test_godown_resource_router.py"
+      - "docs/GODOWN-30-RESOURCE-USAGE-BN.md"
+      - "integrations/godown-resource-modules/README.md"
       - "Diamond King/memory/trtt_memory_log.md"
 
 permissions:
