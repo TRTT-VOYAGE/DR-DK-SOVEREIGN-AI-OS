@@ -4331,6 +4331,28 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 
 ## 2026-12-06 — T-54 regression test runner
 
+- **PR:** [#371](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/371), OPEN for Owner review; tested branch head `8a48a9c84173f19367f6031dd6ecf5ba542a00b4`.
+- **Diff:** 9 commits ahead of main, 0 behind; six changed files; 222 additions, 1 deletion. No main-branch change.
+- **Governance validation:** PASS — workflow run [47628026904](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47628026904); validator accepted five contracts plus the new observation; all 18 first-party contract/observation tests PASS. Full governance job completed SUCCESS.
+- **Step 3 recheck:** PASS — run [47628026802](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47628026802); policy/negative-tests and public-live-metadata-probe jobs both SUCCESS. Log output confirms unauthenticated GET-only probe, no token, public repository ID `1471727658`, `archived=false`, `private=false`, `visibility=public`, `main`, and SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Other exact-head PR workflows:** all 10 returned workflows completed SUCCESS, including Governance Contract Validation, Read-only Metadata API Proposal Validation, Documentation Build, Hub Validation, Sovereign Command Router, Engine Foundation Metadata Pilot, Core-03 Public Metadata Pilot, Godown Promotion Gate, Local Brain Starter CI and Trigger Control Panel.
+- **Reconciliation:** Step 3 probe PASS; registry status remains STALE because observed source SHA `61df64eeb9a44956389ddc7aacac6ca267694e73` differs from the immutable contract pin `3cb9e872e76e85011a806f4e371e562aef9f809f`. The contract was not modified.
+- **Safety:** no new API request outside the two approved public GET paths; no authentication, private access, endpoint grant, contract repin, runtime activation, enrollment, source transfer, write, deployment or publishing.
+- **Owner action:** review and merge PR #371 if accepted. No merge performed.
+- **Marker:** step-4-public-metadata-registry-reconciliation-verification-20261206
+
+
+### Step 4 merge verification — 2026-12-06
+
+- **Owner action confirmed:** PR [#371](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/371) merged at `2026-12-06T08:36:46Z`; merge commit `24123e6797177b4516c9fc332d5c0b0113457e69` is verified as OS-AI `main`.
+- **Main read-back:** observation JSON, validator, tests, governance workflow, Step 4 documentation, and this append-only memory log were fetched from `main`. Their current blob SHAs were recorded during verification. The DRDK-FPI-002 contract blob remains exactly `00cd67a5b2250b0d7fc5f5d49d565aac74c926f0` (unchanged).
+- **Post-merge Actions:** all 8 returned push workflows completed SUCCESS: Auto-Pilot, Godown Promotion Gate, Documentation Build, Hub Validation, Read-only Metadata API Proposal Validation, Trigger Execution Worker, Governance Contract Validation, and Local Brain Starter CI.
+- **Governance test log:** 18 first-party contract/observation tests PASS; 19 governance tests PASS; 12 trigger schema tests PASS. Five metadata-only contracts validated.
+- **Live probe recheck:** unauthenticated public metadata probe PASS; repository ID `1471727658`, public, not archived, default branch `main`, source SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`; runtime disabled.
+- **Registry state:** remains `STALE`, not MATCH. Contract-pinned source SHA is `3cb9e872e76e85011a806f4e371e562aef9f809f`; observed source SHA is `61df64eeb9a44956389ddc7aacac6ca267694e73`. No re-pin or permission expansion.
+- **Scope:** merge changed OS-AI only. No Command Center source changes, private repository access, new endpoint, credential, enrollment, recurring runtime, publishing or deployment.
+- **Follow-up:** this merge-verification record is submitted separately as an append-only memory-only PR; no direct main write.
+- **Marker:** step-4-merge-verification-20261206
 - **Project:** DR-TRTT-OPS-001
 - **Trigger:** T-54 — Regression Test Runner (Phase 6: Engineering Automation), resolved from the canonical trigger registry.
 - **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
