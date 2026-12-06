@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 11,
+  "implemented_trigger_count": 12,
   "active_trigger_ids": [
     1,
     2,
@@ -15,7 +15,8 @@
     8,
     37,
     40,
-    41
+    41,
+    42
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -612,11 +613,16 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Prompt Policy Gateway",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Evaluate prompt type, emptiness, maximum length and disallowed control characters before provider construction",
+        "Flag documented instruction-override, system/developer prompt extraction and credential-exposure patterns with stable reason codes",
+        "Never echo rejected prompt content in errors or logs",
+        "Ensure rejected prompts do not instantiate or contact the model provider",
+        "Run deterministic unit tests and Local Brain Starter CI with contents: read; no live inference or external service calls",
+        "Document false-positive/false-negative limitations; production effectiveness and runtime activation remain NOT TESTED"
       ]
     },
     {
