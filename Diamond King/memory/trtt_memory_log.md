@@ -4176,3 +4176,16 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Registry:** T-44 status `implemented`, execution mode `deterministic_ci`, owner approval required. It is not in the active trigger list; OS trigger/engine integration remains disabled.
 - **Safety:** generated plans always have `status=proposed` and `execution_enabled=false`. No provider, network, filesystem, GitHub, connector or executor calls; no production activation or live inference.
 - **Prior T-44 blueprint PR #396 remains merged separately at `1edc9c251670c53f1dbcf90d86196b97126c2f0d`.
+
+
+## 2026-12-06 — T-45 Plan Validator implementation
+
+- Canonical registry: T-45 / `plan-validator`, Phase 5 — AI Runtime.
+- Added pure-local `plan_validator.py` and `validate_plan(plan, expected_request=None)`.
+- Added versioned validation-report schema, contract documentation and adversarial tests against actual T-44 generated plans.
+- Checks exact object shapes, identifiers, safe paths, required exclusions, step IDs, dependencies, topological order, cycles, evidence, risk gates, status and execution-disabled invariant.
+- Optional original-request binding verifies task ID, objective, exact target, allowed paths, constraints, risk tier and non-weakening of requested exclusions.
+- Output contains stable reason codes only and always sets `execution_permitted=false`, even when `valid=true`.
+- Updated Local Brain Starter CI path filters and Python compilation.
+- No filesystem/network/GitHub/connector/model-provider/context-retrieval/executor calls; no trigger activation, Diamond Brain integration, authorization or production execution.
+- Registry implementation status is proposed for this follow-on PR after CI evidence; owner approval remains required.
