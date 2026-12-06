@@ -4305,3 +4305,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** latest PR head `019f43d9efa3e5ec9176cf827b3a8ff7c8e40923`; proposal-validation and eight related Actions were still in progress at last inspection. Final outcomes pending.
 - **Safety:** no API request, token, GitHub App, private repository access, source-content read, write API call, runtime activation or enrollment was performed.
 - **Decision gate:** Step 1 and Step 2 are proposal-only. Step 3 requires explicit Owner approval.
+
+
+
+## 2026-12-06 — Step 3 approved public GitHub metadata probe
+
+- **Owner approval:** User explicitly approved Step 3 after PR #368 was merged. Approval is limited to the public-only DRDK-API-001 scope.
+- **Base:** OS-AI main commit `0231e0ae33896eec004ed3c0c8418265614f7ab5` (merge commit for PR #368).
+- **Feature branch:** `feat/read-only-metadata-api-live-probe-20261206`.
+- **Implementation:** added `scripts/read_only_github_metadata_probe.py`; exact fixed API host and two exact GET routes; no Authorization header, token, GitHub App or credentials; fixed repository ID/canonical name/public visibility; main branch only; bounded timeout/response size; redirects rejected; response fields reduced to contract allowlist.
+- **Negative tests:** added `tests/test_read_only_github_metadata_probe.py` with synthetic cases for method denial, unknown/contents paths, repository ID mismatch, canonical name mismatch, private repository rejection, non-main branch rejection, Authorization header rejection, redirect rejection, response-field reduction and exact two-GET request behavior.
+- **CI:** updated `.github/workflows/read-only-metadata-api-proposal.yml`; `contents: read` workflow permission only; negative tests must pass before live public probe. No secrets are referenced.
+- **Documentation:** added `docs/proposals/STEP-3-PUBLIC-METADATA-PROBE.md`.
+- **Safety boundary:** no private repository endpoint, contents endpoint, non-GET API method, token, GitHub App, persistent runtime, schedule, webhook, deploy or publish.
+- **Validation status:** awaiting exact-head GitHub Actions. Live service status remains NOT TESTED until the unauthenticated workflow probe completes successfully.
+- **PR:** pending creation; do not merge automatically.
