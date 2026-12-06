@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 9,
+  "implemented_trigger_count": 10,
   "active_trigger_ids": [
     1,
     2,
@@ -13,7 +13,8 @@
     6,
     7,
     8,
-    37
+    37,
+    40
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -573,11 +574,16 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Capability Evidence Ledger",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build a deterministic, read-only ledger from the engine map, Godown resource registry and trigger registry",
+        "Preserve source registry references and distinguish declarations from independently verified live capability",
+        "Keep registry-only records NOT_INDEPENDENTLY_VERIFIED and execution_allowed=false",
+        "Reject malformed records, duplicate capability identities and planning-only resources marked executable",
+        "Run unit tests and generate/validate the ledger in GitHub Actions with contents: read",
+        "Record actual CI evidence; do not claim production runtime, service availability, rights approval or capability promotion"
       ]
     },
     {
