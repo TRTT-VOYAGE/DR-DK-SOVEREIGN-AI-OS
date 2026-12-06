@@ -109,7 +109,7 @@ test("composes a validated pull request to main after duplicate lookup",async()=
   const result=await client.createPullRequest({branch:"feature/test",title:"Review scoped change",body:"Evidence"});
   assert.equal(result.number,999);
   assert.equal(result.reused,false);
-  assert.match(calls[1].url,/\\/pulls\\?state=all/);
+  assert.equal(calls[1].url.includes("/pulls?state=all"),true);
   assert.equal(calls.at(-1).url,"https://api.github.com/repos/"+repository+"/pulls");
   assert.deepEqual(JSON.parse(calls.at(-1).options.body),{
     title:"Review scoped change",body:"Evidence",head:"feature/test",base:"main",draft:false,maintainer_can_modify:false
