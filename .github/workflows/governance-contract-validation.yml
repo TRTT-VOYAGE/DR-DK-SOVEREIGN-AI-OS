@@ -87,6 +87,8 @@ on:
       - "agent-bridge/**"
       - "tests/test_saas_readiness_scorer.mjs"
       - "docs/T-62-SAAS-READINESS-SCORER.md"
+      - "tests/test_product_specification_builder.mjs"
+      - "docs/T-63-PRODUCT-SPECIFICATION-BUILDER.md"
       - "tests/test_dk_callback_integrity_audit.mjs"
       - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
       - "tests/test_kings_trigger_worker.mjs"
