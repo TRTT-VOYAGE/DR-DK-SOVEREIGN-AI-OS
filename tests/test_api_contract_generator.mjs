@@ -90,3 +90,41 @@ test("does not claim the contract or API implementation was independently verifi
   assert.equal(result.deploymentAuthorized, false);
   assert.match(result.markdown, /does not prove that a server implements/);
 });
+
+test("rejects malformed, credentialed and non-local insecure server URLs", () => {
+  for (const url of ["https://", "https://user:pass@api.example.test/v1", "https://api.example.test/v1#fragment", "http://example.test"]) {
+    assert.equal(generateApiContract({ ...valid, servers: [{ url, description: "Invalid server URL fixture" }] }).status, "NOT TESTED");
+  }
+  assert.equal(generateApiContract({ ...valid, servers: [{ url: "http://localhost:3000/v1", description: "Local development server" }] }).status, "PASS");
+});
+
+test("rejects duplicate parameters and invalid request or response media types", () => {
+  const duplicate = structuredClone(valid);
+  duplicate.endpoints[0].parameters.push({ name: "workspaceId", in: "path", required: true, schema: { type: "string" } });
+  assert.equal(generateApiContract(duplicate).status, "NOT TESTED");
+  const badRequestType = structuredClone(valid);
+  badRequestType.endpoints[1].requestBody.contentType = "not-a-media-type";
+  assert.equal(generateApiContract(badRequestType).status, "NOT TESTED");
+  const badResponseType = structuredClone(valid);
+  badResponseType.endpoints[0].responses[0].contentType = "application json";
+  assert.equal(generateApiContract(badResponseType).status, "NOT TESTED");
+});
+
+test("rejects malformed path placeholders and avoids API-key scheme-name collisions", () => {
+  const malformed = structuredClone(valid);
+  malformed.endpoints[0].path = "/workspaces/{workspaceId";
+  assert.equal(generateApiContract(malformed).status, "NOT TESTED");
+  const collision = structuredClone(valid);
+  collision.endpoints.push({
+    id: "EP3", path: "/members", method: "get",
+    summary: "List members", description: "Returns a list of members in the workspace.",
+    operationId: "listMembers", tags: ["members"],
+    auth: { type: "apiKey", in: "header", name: "XRequestKey" },
+    parameters: [],
+    responses: [{ status: "200", description: "Members returned" }]
+  });
+  const result = generateApiContract(collision);
+  assert.equal(result.status, "PASS");
+  assert.ok(result.openapi.components.securitySchemes.apiKey_EP2);
+  assert.ok(result.openapi.components.securitySchemes.apiKey_EP3);
+});
