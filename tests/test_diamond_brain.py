@@ -3,7 +3,6 @@ from unittest.mock import Mock, call, patch
 
 from diamond_brain import SYSTEM_PROMPT, ask_brain
 from model_provider import ProviderUnavailableError
-from runtime_fallback import RuntimeFallbackExhaustedError
 
 
 class DiamondBrainTests(unittest.TestCase):
