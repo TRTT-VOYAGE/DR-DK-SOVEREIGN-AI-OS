@@ -211,7 +211,9 @@
       "latest_evidence": "Live GitHub repository search on 2026-12-05 confirms repository ID 1471738231 is now PRIVATE, default branch main, archived=false. The previous public-visibility mismatch is resolved.",
       "tests_and_integrations": "Repository visibility and identity verified live after Owner changed visibility to PRIVATE. Backup/recovery behavior and access-control validation remain NOT TESTED.",
       "security_flags": [],
-      "blockers": [],
+      "blockers": [
+        "Private Vault contents were not opened during this visibility-only audit; runtime integration and backup/restore evidence remain unverified, and any content access requires separate owner authorization."
+      ],
       "latest_main_commit": "7c171bc867bd9b43b6449a0343f5cc6d008f173e",
       "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/commit/7c171bc867bd9b43b6449a0343f5cc6d008f173e",
       "readme_blob_sha": "9f9cfcb1a6880bd591bd8ae98ceb2c23899de61a",
