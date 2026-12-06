@@ -4339,3 +4339,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Diagnostic correction:** updated the probe to report the specific allowlisted path and classify rate-limit responses without printing raw response bodies or runner IP addresses.
 - **Current status:** real-service unauthenticated access is BLOCKED/FAIL pending a diagnostic rerun. No fallback to a token, GitHub App, private permission, alternate endpoint, or different repository is allowed.
 - **Next:** rerun the exact approved probe after the safe diagnostic change; if HTTP 403 persists, record the API provider/rate-limit restriction as the blocker. Keep the live probe status FAIL until a real unauthenticated 200 response validates both endpoints.
+
+
+
+### Step 3 final verification — PR #370
+
+- **Exact tested PR head:** `5be23e82c8b50087e69f33f3316a38c918780615`.
+- **Workflow:** Read-only Metadata API Proposal Validation, run [47624365169](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47624365169) — overall PASS.
+- **Policy and negative tests:** PASS. Proposal policy validator, 9 proposal-boundary tests and 11 metadata-probe negative tests all completed successfully.
+- **Unauthenticated public live probe:** PASS. Exactly two GET calls succeeded without Authorization header. Verified repository ID `1471727658`, canonical name `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, `private=false`, `visibility=public`, default branch `main`, and branch SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Initial live 403:** transient unauthenticated API denial during first attempt; later exact-scope retry succeeded. No token fallback was used.
+- **Workflow token distinction:** GitHub Actions automatically supplies a masked read-only GITHUB_TOKEN for checkout of this private OS-AI repository. It is not passed to the probe process and is not used for either GitHub REST API request. Probe API requests remain unauthenticated.
+- **Current PR:** #370 OPEN; Owner review/merge pending. No merge performed.
+- **Persistent runtime:** NOT ENABLED. No private repository access, write API, extra endpoint, secret, GitHub App, deployment or publishing.
