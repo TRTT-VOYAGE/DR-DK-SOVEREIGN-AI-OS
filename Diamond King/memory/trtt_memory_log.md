@@ -4068,3 +4068,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** No network requests, token/secret access, source checkout or execution, source mutation, automatic rights approval or code promotion. Null/NOASSERTION remains UNKNOWN; upstream/licence conflicts are flagged; every report row remains NOT_APPROVED and HOLD.
 - **Verification:** Pending PR CI, report generation against checked-in metadata, feature-branch read-back and post-merge read-back.
 - **Status:** IMPLEMENTATION STAGED; CI and merge verification pending.
+
+## 2026-12-06 — T-37 post-merge verification
+
+- **PR:** [#388](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/388) merged to main as `76022d1c19095e7f3516ea30b469c6bf2ad24bb6`.
+- **CI PASS:** T-37 workflow run `47664435418`; nine unit tests passed, tracker compiled, and report generation plus fail-closed report validation succeeded.
+- **Operational report:** 234 unique repository records; 226 forks; 8 first-party candidates; 78 records with unknown repository licence metadata; zero upstream identity conflicts; zero rights approvals; zero promotions.
+- **PR workflow suite:** all 11 workflow runs attached to the final PR head completed SUCCESS. The read-only metadata API workflow initially encountered an HTTP 403 rate limit; the failed job was rerun and the run then completed SUCCESS.
+- **Main read-back PASS:** all nine changed paths fetched from main, including tracker, tests, schema, documentation, both validation workflows, trigger registry, memory log and HTML dashboard.
+- **Registry:** T-37 is recorded as implemented with deterministic CI; owner approval remains required for candidate-level rights decisions. Runtime, repository enrollment and code promotion remain disabled.
+- **No source repository or upstream project was modified.** No source code was fetched or executed by the tracker; no secret values were accessed.
+- **Status:** T-37 IMPLEMENTATION MERGED AND VERIFIED.
