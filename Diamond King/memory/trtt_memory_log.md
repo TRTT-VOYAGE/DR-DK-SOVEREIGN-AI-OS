@@ -4482,3 +4482,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **User direction:** At completion of T-80, provide an evidence-backed inventory of all recoverable owner prompts, GitHub memory entries and plans, plus a prompt-upgrade comparison showing source, date, current version, changes and unresolved gaps. Do not invent missing prompts or claim private vault coverage without authorized read access. This is a milestone deliverable, not a claim that the inventory is already complete.
 - **Live integration:** Live GitHub check-run/review retrieval is NOT TESTED; evaluator uses supplied evidence only.
 - **Marker:** `t59-pull-request-verifier-20261206`
+
+
+
+## 2026-12-06 — T-60 Merge Eligibility Gate
+
+- **Canonical trigger:** T-60 / `merge-eligibility-gate`, Phase 6 — Engineering Automation.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t060-merge-eligibility-gate-20261206`, created from T-59 PR #419 head `0d64b7c3f641217b035baa0ec4aa6bfe5c36492c`; stacked after T-59.
+- **Implementation:** Added a deterministic read-only merge-eligibility assessment requiring open/unmerged/non-draft state, GitHub mergeable=true, exact current/tested PR head SHA, enabled branch protection with status checks and PR reviews and no admin bypass, all named checks successful, distinct approvals, no changes-requested review, zero unresolved review threads and explicit owner authorization.
+- **Outcomes:** PASS / FAIL / BLOCKED / NOT TESTED. PASS is assessment only and never performs a merge.
+- **Safety:** No GitHub network calls or mutation; no merge, close, retarget, branch deletion, deploy or publish capability.
+- **Tests:** Added `tests/test_merge_eligibility_gate.mjs`; registry consistency test updated. Test execution and Actions evidence pending.
+- **Registry:** T-60 marked implemented / deterministic_ci; implementation count 25; active trigger IDs unchanged.
+- **Live integration:** Live branch-protection, check-run, review and review-thread retrieval remains NOT TESTED.
+- **Marker:** `t60-merge-eligibility-gate-20261206`
