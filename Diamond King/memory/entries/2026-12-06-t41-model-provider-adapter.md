@@ -14,7 +14,7 @@
 
 - Exact PR head at this CI run: `33679941aaad501f2156c53149376f00fea7e9a7`.
 - Local Brain Starter CI run [47668943820](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47668943820): SUCCESS.
-- Full Python suite: 293 tests PASS. New adapter coverage: 13 provider tests, 5 Diamond Brain dispatch tests and 6 provider-aware health tests.
+- Full Python suite: 293 tests PASS. New adapter coverage: 15 provider tests, 5 Diamond Brain dispatch tests and 6 provider-aware health tests.
 - C native-core sanitizer checks PASS; Python compilation PASS; browser JavaScript syntax PASS.
 - All nine PR workflow runs for that exact head completed SUCCESS.
 - The adapter has no live inference evidence: tests use fake transports. Local Ollama availability, installed model/licence, quality, latency and device behavior remain NOT TESTED.
