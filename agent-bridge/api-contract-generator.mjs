@@ -5,7 +5,7 @@ const AUTH_TYPES = new Set(["none", "bearer", "apiKey"]);
 const ID = /^[A-Z][A-Z0-9_-]{1,19}$/;
 const OPERATION_ID = /^[a-z][A-Za-z0-9]{1,59}$/;
 const HTTP_STATUS = /^[1-5][0-9][0-9]$/;
-
+const MEDIA_TYPE = /^[A-Za-z0-9.+*-]+\/[A-Za-z0-9.+*-]+$/;
 function failed(message) {
   return { status: "NOT TESTED", openapi: null, json: null, markdown: null, reasons: [message], contractInvented: false, apiVerified: false };
 }
@@ -17,6 +17,11 @@ function text(value, field, min = 2, max = 300) {
 }
 function id(value, field) {
   return typeof value === "string" && ID.test(value) ? { value } : { error: field + " must be an uppercase identifier" };
+}
+function mediaType(value, field) {
+  const parsed = text(value, field, 3, 100);
+  if (parsed.error) return parsed;
+  return MEDIA_TYPE.test(parsed.value) ? parsed : { error: field + " must be a valid media type" };
 }
 function stringList(value, field, min, max) {
   if (!Array.isArray(value) || value.length < min || value.length > max) return { error: field + " has an invalid number of entries" };
@@ -76,22 +81,29 @@ function validateEndpoint(item, field) {
     authValue = { type: "apiKey", in: auth.in, name: name.value };
   }
   const parameters = [];
+  const parameterKeys = new Set();
   if (item.parameters != null && !Array.isArray(item.parameters)) return { error: field + ".parameters must be an array" };
   for (const [i, parameter] of (item.parameters || []).entries()) {
     if (!parameter || typeof parameter !== "object") return { error: field + ".parameters[" + i + "] must be an object" };
     const name = text(parameter.name, field + ".parameters[" + i + "].name", 1, 80); if (name.error) return name;
     if (!PARAM_LOCATIONS.has(parameter.in)) return { error: field + ".parameters[" + i + "].in is unsupported" };
+    const parameterKey = parameter.in + ":" + name.value.toLowerCase();
+    if (parameterKeys.has(parameterKey)) return { error: field + ".parameters contains a duplicate name/location pair" };
+    parameterKeys.add(parameterKey);
     if (typeof parameter.required !== "boolean" || (parameter.in === "path" && !parameter.required)) return { error: field + ".parameters[" + i + "].required is invalid" };
     const paramSchema = schema(parameter.schema, field + ".parameters[" + i + "].schema"); if (paramSchema.error) return paramSchema;
     parameters.push({ name: name.value, in: parameter.in, required: parameter.required, schema: paramSchema.value });
   }
-  const pathParams = [...path.value.matchAll(/\{([^}]+)\}/g)].map(x => x[1]);
+  const pathParams = [...path.value.matchAll(/\{([^{}\/]+)\}/g)].map(x => x[1]);
+  const openBraces = (path.value.match(/\{/g) || []).length;
+  const closeBraces = (path.value.match(/\}/g) || []).length;
+  if (openBraces !== pathParams.length || closeBraces !== pathParams.length || pathParams.some(name => !/^[A-Za-z][A-Za-z0-9_]*$/.test(name))) return { error: field + ".path contains an invalid placeholder" };
   if (new Set(pathParams).size !== pathParams.length || pathParams.some(name => !parameters.some(p => p.in === "path" && p.name === name))) return { error: field + ".path placeholders must each have a matching required path parameter" };
   if (parameters.some(p => p.in === "path" && !pathParams.includes(p.name))) return { error: field + " contains an unused path parameter" };
   let requestBody = null;
   if (item.requestBody != null) {
     const bodySchema = schema(item.requestBody.schema, field + ".requestBody.schema"); if (bodySchema.error) return bodySchema;
-    const contentType = text(item.requestBody.contentType, field + ".requestBody.contentType", 3, 100); if (contentType.error) return contentType;
+    const contentType = mediaType(item.requestBody.contentType, field + ".requestBody.contentType"); if (contentType.error) return contentType;
     if (typeof item.requestBody.required !== "boolean") return { error: field + ".requestBody.required must be a boolean" };
     requestBody = { required: item.requestBody.required, contentType: contentType.value, schema: bodySchema.value };
   }
@@ -106,7 +118,7 @@ function validateEndpoint(item, field) {
     let contentType = null;
     if (response.schema != null) {
       const parsed = schema(response.schema, field + ".responses[" + i + "].schema"); if (parsed.error) return parsed;
-      const ct = text(response.contentType, field + ".responses[" + i + "].contentType", 3, 100); if (ct.error) return ct;
+      const ct = mediaType(response.contentType, field + ".responses[" + i + "].contentType"); if (ct.error) return ct;
       responseSchema = parsed.value;
       contentType = ct.value;
     }
@@ -128,7 +140,7 @@ function buildOpenApi(input) {
       securitySchemes.bearerAuth = { type: "http", scheme: "bearer" };
       operation.security = [{ bearerAuth: [] }];
     } else if (endpoint.auth.type === "apiKey") {
-      const key = "apiKey" + endpoint.auth.name.replace(/[^A-Za-z0-9]/g, "");
+      const key = "apiKey_" + endpoint.id;
       securitySchemes[key] = { type: "apiKey", in: endpoint.auth.in, name: endpoint.auth.name };
       operation.security = [{ [key]: [] }];
     } else operation.security = [];
@@ -159,7 +171,11 @@ export function generateApiContract(input = {}) {
   for (const [i, server] of input.servers.entries()) {
     if (!server || typeof server !== "object") return failed("servers[" + i + "] must be an object");
     const url = text(server.url, "servers[" + i + "].url", 8, 300); if (url.error) return failed(url.error);
-    if (!/^https:\/\//i.test(url.value) && !/^http:\/\/localhost(?::\d+)?(?:\/|$)/i.test(url.value)) return failed("server URLs must use HTTPS or localhost HTTP");
+    let parsedServer;
+    try { parsedServer = new URL(url.value); } catch { return failed("server URL must be a valid absolute URL"); }
+    const secureRemote = parsedServer.protocol === "https:";
+    const localHttp = parsedServer.protocol === "http:" && parsedServer.hostname === "localhost";
+    if ((!secureRemote && !localHttp) || parsedServer.username || parsedServer.password || parsedServer.hash) return failed("server URLs must use HTTPS or localhost HTTP without embedded credentials or fragments");
     const serverDescription = text(server.description, "servers[" + i + "].description", 3, 120); if (serverDescription.error) return failed(serverDescription.error);
     servers.push({ url: url.value, description: serverDescription.value });
   }

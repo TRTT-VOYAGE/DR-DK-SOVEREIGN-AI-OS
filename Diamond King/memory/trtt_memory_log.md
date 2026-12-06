@@ -4681,3 +4681,37 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Readiness:** Existing per-repository baseline scores remain 45%, 50%, 35%, 20%, 40%, 20%, 25%, 15%, 15%; unweighted mean 29.4%. This identity-only refresh and T-66 deterministic scaffold correction do not establish cross-repository runtime or live operational proof, so no readiness score was increased.
 - **Exact-head caveat:** This follow-up memory append creates a new PR head. Re-run exact-head CI before finalizing the updated PR head.
 - **Marker:** \`t66-exact-head-actions-441-and-nine-repo-identity-refresh-20261206\`
+
+
+## 2026-12-06 — T-67 API Contract Generator hardening and CI coverage repair
+
+- **Canonical trigger:** T-67 / `api-contract-generator`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Prior state:** T-67 implementation was already on `main` through merged PR #435, but the live Governance Contract Validation workflow did not include T-67's focused test or syntax-check steps. The latest successful main governance run therefore did not directly verify T-67.
+- **Branch:** `feature/t067-api-contract-generator-hardening-20261206`, created from the live `main` head before changes.
+- **Implementation hardening:** Server URLs now require a parseable absolute URL, HTTPS for remote hosts or HTTP localhost only, and reject embedded credentials/fragments. Request/response content types are checked for media-type syntax. Duplicate parameter name/location pairs and malformed path placeholders are rejected. API-key security scheme names use unique endpoint IDs to avoid sanitized-name collisions.
+- **Regression coverage:** Added tests for malformed/credentialed/insecure server URLs, localhost acceptance, duplicate parameters, malformed request/response media types, malformed path placeholders and API-key scheme-name collisions.
+- **CI repair:** Added T-67 test and syntax-check steps to Governance Contract Validation and added T-67 test/docs paths to both push and pull-request path filters.
+- **Documentation:** Updated T-67 contract and local verification commands.
+- **Files:** `agent-bridge/api-contract-generator.mjs`, `tests/test_api_contract_generator.mjs`, `.github/workflows/governance-contract-validation.yml`, `docs/T-67-API-CONTRACT-GENERATOR.md`, and this append-only memory log.
+- **Verification before CI:** Branch read-back and exact-head GitHub Actions verification pending; no local test execution claimed.
+- **Safety boundary:** Generator remains deterministic and metadata-only. No API server contacted, credentials generated, SDK/server implementation created, or deployment/publishing performed. No production service was touched.
+- **Marker:** `t67-api-contract-generator-hardening-20261206`
+
+
+## 2026-12-06 — T-67 CI correction and focused verification
+
+- **Initial validation failure:** Governance run [#47712546081](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47712546081) reached the newly added T-67 test step but failed to parse the media-type regular expression. The syntax-check step was consequently skipped. This was an implementation defect in the hardening patch, not an external service failure.
+- **Correction:** Simplified the media-type token validator to a valid, deliberately narrow type/subtype pattern and read the updated source back from the feature branch.
+- **Exact-head verification:** Governance Contract Validation run [#47712608284](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47712608284) completed SUCCESS on commit `9b36a7ee64c24e7c1a6aa9a4d32150879be6616b`. T-67 focused suite: **10/10 PASS**, 0 failed, 0 skipped. T-67 module syntax check: **PASS**. Full governance job: SUCCESS.
+- **Read-back:** Implementation, test file, governance workflow, T-67 documentation and this memory log were fetched from the feature branch. Final exact-head validation must be repeated after this memory append creates a new commit.
+- **PR:** [#442](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/442) OPEN / UNMERGED; mergeability and review status remain subject to GitHub's live PR state. No merge or deployment performed.
+- **Marker:** `t67-api-contract-generator-10of10-ci-correction-20261206`
+
+
+## 2026-12-06 — T-67 memory-triggered validation and concurrency isolation
+
+- **Workflow coverage:** Added the append-only OS memory log to Governance Contract Validation push and pull-request path filters so evidence-log updates are included in automated governance validation.
+- **Concurrency correction:** The first memory-only push run [#47712693863](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47712693863) was cancelled before a job was created. Scoped the workflow concurrency group by Git ref to prevent unrelated branches from sharing one global concurrency slot.
+- **Status:** The T-67 focused test and syntax steps had already passed 10/10 and PASS respectively on exact implementation head `9b36a7ee64c24e7c1a6aa9a4d32150879be6616b`. This latest append requires the new branch-head workflow to complete before the final head can be called verified.
+- **Marker:** `t67-governance-memory-path-and-ref-concurrency-20261206`
