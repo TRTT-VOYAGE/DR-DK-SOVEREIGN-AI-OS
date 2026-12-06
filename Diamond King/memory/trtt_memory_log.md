@@ -4546,3 +4546,33 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Remaining verification:** browser rendering, screen-reader/accessibility and real mobile viewport interaction NOT TESTED. Resource source-code transfer, legal/security/dependency review and runtime integration remain outside this PR and NOT TESTED. All 30 remain HOLD / NOT_TRANSFERRED.
 - **Owner action:** review and merge PR #379 if accepted. No merge or deployment performed.
 - **Marker:** os-ai-folder-directory-pr379-exact-head-ci-pass-20261206
+
+
+
+## 2026-12-06 — 30 Godown resource capability router and Bangla usage map
+
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, owner `TRTT-VOYAGE`, repository ID `1475803227`.
+- **Branch:** `feat/godown-30-resource-router-20261206`, created from verified main after PR #379 merged. Main base at branch creation: `79ed35934ca3842f911e90cd6d95dc8bbe5366af`.
+- **30-source pinning:** exact default-branch source commit SHAs recorded for all 30 catalog resources in `registry/godown-resource-usage-map.json`. Five first-party source repos are distinguished from 25 external/fork resource candidates in the pre-existing catalog. The SHA pins are snapshots for audit, not a claim that source code was reviewed or transferred.
+- **Actual OS-AI use added:** machine-readable Bangla capability descriptions, 30 task-routing keyword sets, per-resource category/usage/license/language evidence, source URL and module README link. A new standard-library Python router selects resource references from Bangla/English task queries.
+- **Runtime UI:** `navigation/godown-resource-usage.html` presents searchable Bangla cards for all 30 resources. `navigation/os-ai-directory.html` links to it.
+- **Docs/entrypoints:** `docs/GODOWN-30-RESOURCE-USAGE-BN.md`; `scripts/godown_resource_router.py`; `tests/test_godown_resource_router.py`; README and module index links; Diamond King Hub Validation workflow now runs router tests and a Bangla smoke route.
+- **Language evidence:** GitHub repository metadata returned HTML for OS-AI, Command Center, Publishing Website and DR-DK-SAAS-NEW, and Python for Private Vault. It returned no primary language for the other 25 in the metadata read; those are explicitly marked `যাচাই হয়নি` rather than inferred. Full source-tree language audit remains NOT TESTED.
+- **Rights gates:** missing-license resources (Premium Blogger Templates, plugins), proprietary Private Vault, n8n fair-code commercial terms, and specialist AGPL/GPL review resources remain blocked from code reuse/runtime. All other modules also require source/security/dependency/privacy review and per-resource Owner approval.
+- **Safety:** source code/assets/dependencies/workflows were not copied or executed; no external service was called; no credentials accessed; no upstream repository modified; no publish/deploy action performed. All 30 remain `HOLD`, `owner_approval=false`, `NOT_TRANSFERRED`, `execution_allowed=false`.
+- **Validation design:** map validator cross-checks all 30 repo identities, module paths, categories and rights gates against the governed module catalog; checks 40-character source SHA pins and fail-closed runtime policy. CI result pending PR creation.
+- **Marker:** godown-30-resource-router-bangla-map-20261206
+
+
+
+### Exact-head verification addendum — PR #381
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/381 — OPEN, not merged; GitHub reports mergeable=true and mergeable_state=clean.
+- **Exact head:** `f9d9e4bf2e8b7938817c6e0f00281d49ba50cdf0`; base main `79ed35934ca3842f911e90cd6d95dc8bbe5366af`; 13 commits ahead, 0 behind at verification.
+- **Hub Validation:** [run 47646755076](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47646755076) SUCCESS. New 30-resource router suite: 9/9 PASS; OS-AI folder-directory suite: 5/5 PASS; Bangla smoke query `ওয়েব রিসার্চ ও সাম্প্রতিক খবর` PASS; navigation registry suite 6/6 PASS; folder/menu and JavaScript syntax checks PASS.
+- **Smoke route output:** Firecrawl returned as `REFERENCE_ONLY_BLOCKED`; Last30Days skill returned as `REFERENCE_ONLY_REVIEW_REQUIRED`; both explicitly `execution_allowed=false`, `execution_status=HOLD`.
+- **Other exact-head check runs:** Command Router tests, existing governed router/adapter tests, 100-trigger control panel validation, public metadata probe, policy/negative tests, promotion gate validation, browser client syntax, Python tests and handbook build all SUCCESS where run; optional metadata jobs SKIPPED by their own conditions.
+- **Read-back:** all 10 changed files fetched from branch and confirmed present: usage map, Python router, tests, Bangla docs, Bangla dashboard, folder directory, README, module index, validation workflow and this append-only memory log.
+- **PR diff:** 10 files, 1,339 additions, 1 deletion. No source repositories or production environment changed.
+- **Remaining:** live browser/mobile/accessibility QA NOT TESTED; source-tree language audit for 25 repos NOT TESTED; full license/provenance/SBOM/security/privacy review NOT TESTED; no upstream runtime integration claimed. All 30 stay HOLD / NOT_TRANSFERRED.
+- **Marker:** godown-30-resource-router-pr381-exact-head-ci-pass-20261206

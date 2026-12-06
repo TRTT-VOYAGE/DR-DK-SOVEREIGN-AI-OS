@@ -11,6 +11,11 @@ on:
       - "app.js"
       - "README.md"
       - "tests/test_os_ai_directory.py"
+      - "navigation/godown-resource-usage.html"
+      - "registry/godown-resource-usage-map.json"
+      - "scripts/godown_resource_router.py"
+      - "tests/test_godown_resource_router.py"
+      - "docs/GODOWN-30-RESOURCE-USAGE-BN.md"
       - "Diamond King/memory/trtt_memory_log.md"
       - ".github/workflows/diamond-king-hub-validation.yml"
   push:
@@ -24,6 +29,12 @@ on:
       - "app.js"
       - "README.md"
       - "tests/test_os_ai_directory.py"
+      - "navigation/godown-resource-usage.html"
+      - "registry/godown-resource-usage-map.json"
+      - "scripts/godown_resource_router.py"
+      - "tests/test_godown_resource_router.py"
+      - "docs/GODOWN-30-RESOURCE-USAGE-BN.md"
+      - "integrations/godown-resource-modules/README.md"
       - "Diamond King/memory/trtt_memory_log.md"
 
 permissions:
@@ -44,6 +55,10 @@ jobs:
         run: python -m unittest apps/diamond-king-hub/test_navigation.py
       - name: Validate OS-AI folder directory and 30-resource menu
         run: python -m unittest tests.test_os_ai_directory -v
+      - name: Validate 30-resource task router and governance gates
+        run: python -m unittest tests.test_godown_resource_router -v
+      - name: Smoke-test Bangla resource routes
+        run: python scripts/godown_resource_router.py --query "ওয়েব রিসার্চ ও সাম্প্রতিক খবর" --json
       - name: Validate registry-to-hub navigation links
         run: python -m unittest discover -s tests -p 'test_navigation_registry.py'
       - name: Check JavaScript syntax
