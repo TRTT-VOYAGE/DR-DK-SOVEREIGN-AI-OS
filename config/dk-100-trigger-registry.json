@@ -596,7 +596,13 @@
       "execution_mode": "not_implemented",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Define a provider-neutral chat interface with typed configuration and safe error taxonomy",
+        "Implement the local Ollama adapter for chat and installed-model discovery without a provider-specific SDK bypass",
+        "Restrict the endpoint to loopback HTTP; reject remote hosts, credentials, URL paths, query strings, fragments and redirects",
+        "Bound model timeout, request size and response size; validate provider request and response contracts",
+        "Route Diamond Brain chat and gateway readiness through the provider adapter",
+        "Add automated fake-transport tests and compile the adapter in read-only Local Brain CI",
+        "Document that cloud providers, secrets, live inference, model licensing and production activation remain disabled or NOT TESTED"
       ]
     },
     {
