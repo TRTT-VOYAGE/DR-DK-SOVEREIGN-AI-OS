@@ -102,7 +102,7 @@ class ReadOnlyMetadataProbeTests(unittest.TestCase):
 
         def fake_open(request, timeout):
             calls.append((request.get_method(), request.full_url, timeout, dict(request.header_items())))
-            payload = repository_payload() if request.full_url.endswith(REPOSITORY) else branch_payload()
+            payload = repository_payload() if request.full_url.endswith(REPOSITORY_PATH) else branch_payload()
             return Response(payload, request.full_url)
 
         snapshot = run_probe(opener=fake_open)
@@ -113,7 +113,7 @@ class ReadOnlyMetadataProbeTests(unittest.TestCase):
 
     def test_live_probe_rejects_wrong_branch_payload(self):
         def fake_open(request, timeout):
-            payload = repository_payload() if request.full_url.endswith(REPOSITORY) else {
+            payload = repository_payload() if request.full_url.endswith(REPOSITORY_PATH) else {
                 "name": "develop", "commit": {"sha": "b" * 40}
             }
             return Response(payload, request.full_url)
