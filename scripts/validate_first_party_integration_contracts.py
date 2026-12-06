@@ -111,7 +111,7 @@ OBSERVED_PATHS = [
 def _git_blob_sha(path: Path) -> str:
     """Return the Git blob SHA for the exact contract bytes."""
     content = path.read_bytes()
-    header = f"blob {len(content)}\\0".encode("utf-8")
+    header = f"blob {len(content)}\0".encode("utf-8")
     return hashlib.sha1(header + content).hexdigest()
 
 
