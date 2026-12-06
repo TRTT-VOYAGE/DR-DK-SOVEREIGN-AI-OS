@@ -6,9 +6,9 @@
 
 ## Objective
 
-Replace the current synthetic-only metadata prototype with a separately approved, narrowly scoped live metadata read pilot. This proposal is deliberately limited to the public Command Center repository. It does not change the existing first-party contract, grant access, or activate a runtime.
+Define a narrowly scoped public GitHub metadata-read pilot. This proposal is limited to one verified public repository. It does not change the existing first-party contract, grant private access, or activate a runtime.
 
-## Phase 1 — public pilot only
+## Step 1 — approved endpoint allowlist (public pilot only)
 
 Verified target:
 
@@ -17,14 +17,12 @@ Verified target:
 - Visibility: public
 - Default branch: `main`
 
-The proposed pilot uses unauthenticated public GitHub REST API requests. No PAT, GitHub App, installation token, secret, or credential is needed.
+The Phase 1 pilot uses unauthenticated public GitHub REST API requests. No PAT, GitHub App, installation token, secret, or credential is needed.
 
-Exact allowlist:
-
-| Method | Endpoint | Purpose |
+| Method | Exact endpoint | Allowed purpose |
 |---|---|---|
-| GET | `/repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-` | Verify repository identity and public metadata |
-| GET | `/repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/branches/main` | Read the main branch commit SHA |
+| GET | `/repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-` | Verify repository identity and allowlisted repository metadata |
+| GET | `/repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/branches/main` | Read only the public main-branch name and commit SHA |
 
 Only these response fields may be retained:
 
@@ -33,16 +31,39 @@ Only these response fields may be retained:
 
 The client must verify both repository ID and canonical owner/name before accepting a response. It must reject redirects to a different host, unknown paths, extra methods, non-main branches, and unexpected repository identities. Use the GitHub REST API version header and bounded timeouts. Do not persist full response bodies.
 
-## Explicitly out of scope
+**Important permission distinction:** GitHub documents the repository endpoint as requiring `Metadata: read` for private resources, while the branch endpoint requires `Contents: read` for private resources. Both endpoints can be called without authentication for public resources. Therefore this proposal uses the branch endpoint only against the verified public repository without authentication. It does not grant or request `Contents: read`.
 
+## Step 2 — minimum permission contract
+
+### Phase 1: public pilot
+
+- Authentication: none.
+- GitHub App: none.
+- PAT/token: none.
+- Permission grant: none.
+- Repository allowlist: exactly the public Command Center repository ID `1471727658`.
+- Methods: `GET` only.
+- Endpoints: exactly the two routes in Step 1.
+- Runtime: disabled pending Owner approval and a separately authorized Step 3.
+- Enrollment: `not_enrolled`.
+
+### Any future private metadata phase
+
+This is **not authorized by this proposal**. If separately proposed and approved:
+
+- GitHub App installation must be restricted to individually approved repository IDs.
+- Minimum permission for the repository-metadata endpoint only: GitHub App repository permission `Metadata: read`.
+- The branch endpoint is excluded because GitHub requires `Contents: read` for that endpoint on private repositories; this proposal does not request or grant it.
+- Installation tokens, if ever approved, must remain server-side only and must never appear in source, browser code, logs, artifacts, or chat.
+- Private Vault remains excluded unless separately authorized in writing after security review.
+
+## Explicitly denied
+
+- Any private repository access under this proposal.
 - Repository contents, source code, assets, Git trees/blobs, issues, pull requests, releases, Actions/workflows, secrets, or user data.
-- Any POST, PUT, PATCH, DELETE, dispatch, write, publish, deploy, delete, or force-push operation.
-- Any private repository, including OS-AI, SaaS, Godown, Private Vault, and backup repositories.
+- Any `POST`, `PUT`, `PATCH`, `DELETE`, dispatch, write, publish, deploy, deletion, or force-push operation.
 - Any automatic cross-repository task execution.
-
-## Possible later private-metadata phase
-
-A later phase may be proposed separately. It would require a GitHub App installation explicitly restricted to individually approved repository IDs and only the GitHub App `Metadata: read-only` repository permission. Installation tokens must be minted and held server-side only; never in source, browser code, logs, artifacts, or chat. Private Vault is excluded unless separately authorized in writing after a security review.
+- Any endpoint, repository, branch, response field, permission, or authentication mode not explicitly allowlisted.
 
 ## Approval gates
 
@@ -55,6 +76,10 @@ Owner review is required before:
 
 Until then, the current offline adapter remains the only active implementation and all runtime/enrollment flags remain disabled.
 
+## Negative-test requirements for the next step
+
+Before any live probe, tests must demonstrate rejection of non-GET methods, unknown paths, non-allowlisted repositories, mismatched repository IDs/canonical names, non-main branches, private-repository targets, redirects to non-GitHub hosts, unexpected response fields, and any request containing an authorization credential in this public-only phase. Tests must use synthetic fixtures and must not send a write request.
+
 ## Validation
 
 Run:
@@ -64,8 +89,8 @@ python scripts/validate_read_only_metadata_api_proposal.py
 python -m unittest tests.test_read_only_metadata_api_proposal -v
 ```
 
-These checks validate the proposal and its fail-closed boundaries using local JSON only. They do **not** make a live GitHub API request and do not prove an integration works.
+These checks validate the proposal and fail-closed boundaries using local JSON only. They do **not** make a live GitHub API request and do not prove an integration works.
 
 ## Evidence boundary
 
-The repository identity was verified through the connected GitHub repository metadata and the current main SHA was re-read. No API credentials were requested or used. No repository setting, installation, secret, production runtime, or existing contract was changed.
+The repository identity was verified through the connected GitHub repository metadata. No API credentials were requested or used. No repository setting, installation, secret, production runtime, or existing contract was changed.
