@@ -4,7 +4,7 @@
 
 ## What this does
 
-A manual GitHub Actions workflow can transfer one resource per run. It reads only the transfer approvals manifest, validates the exact repository ID, source commit, per-file blob SHAs, explicit file allowlist, five review gates and an Owner approval receipt, then fetches the listed files and opens a feature-branch PR.
+A manual GitHub Actions workflow can transfer one resource per run. It reads only the transfer approvals manifest, validates the exact repository ID, source commit, per-file blob SHAs, explicit file allowlist, five review gates and an Owner approval receipt, then fetches the listed files. It commits the files first, writes a receipt containing that transfer commit SHA and exact destination paths into the same PR, then opens the feature-branch PR. The manifest on main changes to TRANSFERRED only if the Owner merges that PR.
 
 This is a real file-transfer worker, not a dashboard or simulated adapter. It does not clone, build, install, execute or mirror source repositories.
 
@@ -31,4 +31,4 @@ Run:
 python -m unittest discover -s tests -p 'test_godown_resource_transfer.py' -v
 python scripts/promote_godown_resource.py --help
 
-GitHub Actions runs these checks on PRs touching the worker, manifest, workflow or documentation. Live source API access and an actual transfer remain NOT TESTED until a specific candidate is cleared and the required secret/environment configuration exists.
+GitHub Actions runs worker and receipt tests on PRs touching the worker, receipt writer, manifest, workflow or documentation. Live source API access and an actual transfer remain NOT TESTED until a specific candidate is cleared and the required secret/environment configuration exists.
