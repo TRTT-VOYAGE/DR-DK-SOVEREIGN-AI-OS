@@ -1834,5 +1834,16 @@ Owner rule: Instructions and rules supplied once are standing rules and must be 
 <section id="core-capability-foundation-2026-12-03"><h2>2026-12-03 — Memory OS, Write Power and Command Dashboard foundation</h2><ul><li>Added an adapter-based append-only memory journal contract with stable task/event identity, idempotency, payload validation and read-back integrity checks. Production D1 persistence remains NOT VERIFIED.</li><li>Write Power reuses the scoped GitHub App write adapter: allowlisted paths, feature branches, read-back and PR creation; merge/delete are not exposed. Fixture tests only; no production token used.</li><li>Added a mobile-first read-only Command Dashboard using public GitHub sources for registry, open PRs, Actions runs and the memory-file last commit.</li><li>Durable task/event feed is explicitly NOT CONNECTED; unavailable sources and freshness are visible. No fabricated running/completed status.</li><li>Branch: <code>feature/core-capability-foundation-20261203</code>. No main write, merge, deployment, secret access or external repository mutation.</li></ul></section>
 
 <section id="core-capability-foundation-ci-2026-12-03"><h2>2026-12-03 — Core capability foundation CI verification</h2><ul><li>PR #246 remains OPEN and unmerged.</li><li>Execution worker run <a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47076824959">47076824959</a>: SUCCESS; 115 tests passed, 0 failed; new core-capability suite passed 5/5.</li><li>Governance run 47076825030 and Auto-Pilot run 47076825093: SUCCESS.</li><li>Write Power tests used fixtures only; no production App credential. Memory journal persistence uses CI fixture only; production D1 remains NOT VERIFIED.</li><li>Dashboard task feed remains NOT CONNECTED; no task lifecycle status is inferred.</li><li>No main write, merge, deployment, secret access or external repository mutation.</li></ul></section>
+
+<section id="t37-final-merge-verification-2026-12-06">
+  <h2>2026-12-06 — T-37 merged and verified</h2>
+  <ul>
+    <li>PR #388 merged to main as <code>76022d1c19095e7f3516ea30b469c6bf2ad24bb6</code>.</li>
+    <li>T-37 workflow run <code>47664435418</code> SUCCESS: nine unit tests passed; tracker compilation, metadata report generation and report contract validation passed.</li>
+    <li>Report output: 234 unique records; 226 forks; 8 first-party candidates; 78 unknown repository licence metadata values; 0 upstream conflicts; 0 rights approvals; 0 promotions.</li>
+    <li>All 11 PR workflow runs completed SUCCESS; the transient read-only metadata API rate-limit failure passed after its failed job was rerun.</li>
+    <li>All nine changed paths read back from main: PASS. Runtime remains disabled; candidate rights and code promotion remain HOLD.</li>
+  </ul>
+</section>
 </body>
 </html>
