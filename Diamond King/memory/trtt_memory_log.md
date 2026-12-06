@@ -4242,3 +4242,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Added adversarial tests, report schema and contract documentation; updated Local Brain Starter CI compile and path filters.
 - No callbacks, user-supplied handlers, shell, provider, connector, filesystem, network, GitHub, secrets, real executor, trigger activation or production integration.
 - Registry T-47 is marked `implemented` / `deterministic_ci`; owner approval remains required. Real execution remains disabled pending separate security review and release evidence.
+
+
+## 2026-12-06 — T-47 final merge and verification
+
+- PR #404 MERGED to main. Merge commit: `93e8b0c442a01fa8c57589ecf1fe299c7d70b984`.
+- All eight PR workflows completed SUCCESS after a privacy correction: Local Brain Starter CI, Documentation Build, DR-DK Sovereign Command Router, T-40 Capability Evidence Ledger Validation, Godown Promotion Gate, Diamond King Hub Validation, Clickable Trigger Control Panel and Read-only Metadata API Proposal Validation.
+- Local Brain Starter CI passed Python compilation, all 360 discovered unit tests and browser-client syntax; native C sanitizer passed.
+- Initial CI identified rejected-plan identifier echo. The simulation report now redacts `plan_id` on rejection; the regression test passed in the successful rerun.
+- T-47 is a deterministic simulation-only consumer of T-44 plans validated through T-45. It enforces a 1–50 integer step budget and rejects unresolved blockers.
+- Every report enforces `side_effects_performed=false`, `tool_calls_performed=0` and `execution_permitted=false`. No real plan steps or tools were executed.
+- Main-branch read-back and final dashboard/memory evidence update are recorded in the follow-up evidence PR.
+- Registry T-47: `implemented` / `deterministic_ci`; owner approval remains required. Real execution, trigger activation and production runtime remain disabled.
