@@ -65,6 +65,11 @@ class PlanValidatorTests(unittest.TestCase):
         bad["steps"][1]["depends_on"] = ["S03"]
         self.assertIn("dependency_order_invalid", validate_plan(bad)["errors"])
 
+    def test_rejects_non_string_dependency_without_crashing(self):
+        bad = copy.deepcopy(self.plan)
+        bad["steps"][0]["depends_on"] = [["S02"]]
+        self.assertIn("dependencies_invalid", validate_plan(bad)["errors"])
+
     def test_rejects_duplicate_step_ids(self):
         bad = copy.deepcopy(self.plan)
         bad["steps"][1]["step_id"] = bad["steps"][0]["step_id"]
