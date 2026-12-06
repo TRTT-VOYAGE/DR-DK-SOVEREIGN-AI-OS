@@ -28,6 +28,8 @@ function harness(overrides={}) {
     if(url.endsWith("/git/ref/heads/main")) return Response.json({object:{sha:"a".repeat(40)}});
     if(url.endsWith("/git/refs")) return Response.json({ref:"refs/heads/feature/test",object:{sha:"b".repeat(40)}});
     if(url.includes("/contents/") && options.method==="GET") {
+      if(overrides.contentLookupStatus) return new Response(JSON.stringify({message:"lookup failed"}),{status:overrides.contentLookupStatus});
+      if(overrides.existingFile) return Response.json({type:"file",sha:overrides.existingFileSha||"d".repeat(40)});
       return new Response(JSON.stringify({message:"Not Found"}),{status:404});
     }
     if(url.includes("/contents/") && options.method==="PUT") return Response.json({content:{path:"agent-bridge/sample.txt",sha:"c".repeat(40)}});
@@ -188,4 +190,81 @@ test("readScopedFile requires exact read scope and decodes UTF-8 content", async
   assert.equal(result.content,"hello");
   assert.equal(result.sha,"a".repeat(40));
   await assert.rejects(()=>client.readScopedFile({path:"docs/private.md",readScope:["README.md"],ref:"main"}),/outside the task write_scope/);
+});
+
+
+test("creates a new scoped file only after a confirmed 404 lookup", async () => {
+  const {client,calls}=harness();
+  await client.writeScopedFile({
+    branch:"feature/t057-test",path:"docs/new-note.md",content:"hello",
+    message:"Add scoped note",writeScope:["docs/new-note.md"]
+  });
+  const lookup=calls.find(call=>call.url.includes("/contents/docs/new-note.md?ref="));
+  const put=calls.at(-1);
+  assert.equal(lookup.options.method,"GET");
+  assert.equal(put.options.method,"PUT");
+  assert.equal(Object.hasOwn(JSON.parse(put.options.body),"sha"),false);
+});
+
+test("refuses to overwrite an existing file without its exact expected blob SHA", async () => {
+  const {client,calls}=harness({existingFile:true});
+  await assert.rejects(client.writeScopedFile({
+    branch:"feature/t057-test",path:"docs/existing.md",content:"replacement",
+    message:"Replace note",writeScope:["docs/existing.md"]
+  }),/expectedSha; overwrite refused/);
+  assert.equal(calls.some(call=>call.options.method==="PUT"),false);
+});
+
+test("updates an existing file only when expectedSha matches the live blob SHA", async () => {
+  const sha="d".repeat(40);
+  const {client,calls}=harness({existingFile:true,existingFileSha:sha});
+  await client.writeScopedFile({
+    branch:"feature/t057-test",path:"docs/existing.md",content:"replacement",
+    message:"Replace note",writeScope:["docs/existing.md"],expectedSha:sha
+  });
+  const put=calls.at(-1);
+  assert.equal(put.options.method,"PUT");
+  assert.equal(JSON.parse(put.options.body).sha,sha);
+});
+
+test("refuses stale expectedSha and never sends a PUT", async () => {
+  const {client,calls}=harness({existingFile:true,existingFileSha:"d".repeat(40)});
+  await assert.rejects(client.writeScopedFile({
+    branch:"feature/t057-test",path:"docs/existing.md",content:"replacement",
+    message:"Replace note",writeScope:["docs/existing.md"],expectedSha:"e".repeat(40)
+  }),/does not match expectedSha/);
+  assert.equal(calls.some(call=>call.options.method==="PUT"),false);
+});
+
+test("fails closed when the target-file lookup is unavailable", async () => {
+  const {client,calls}=harness({contentLookupStatus:503});
+  await assert.rejects(client.writeScopedFile({
+    branch:"feature/t057-test",path:"docs/new-note.md",content:"hello",
+    message:"Add scoped note",writeScope:["docs/new-note.md"]
+  }),/status 503/);
+  assert.equal(calls.some(call=>call.options.method==="PUT"),false);
+});
+
+test("rejects traversal, control characters and credential-like file paths", async () => {
+  const {client,calls}=harness();
+  for (const path of [
+    "../README.md","docs/../../README.md","docs\\\\secret.md",
+    "docs/\\u0000bad.md",".git/config",".ssh/id_ed25519",
+    "certs/private.pem","settings/auth.json",".npmrc"
+  ]) {
+    await assert.rejects(client.writeScopedFile({
+      branch:"feature/t057-test",path,content:"x",message:"Reject unsafe path",
+      writeScope:[path]
+    }));
+  }
+  assert.equal(calls.length,0);
+});
+
+test("enforces the one-megabyte UTF-8 byte limit rather than JavaScript character count", async () => {
+  const {client,calls}=harness();
+  await assert.rejects(client.writeScopedFile({
+    branch:"feature/t057-test",path:"docs/large.md",content:"💎".repeat(250001),
+    message:"Reject oversized file",writeScope:["docs/large.md"]
+  }),/UTF-8 encoded/);
+  assert.equal(calls.length,0);
 });

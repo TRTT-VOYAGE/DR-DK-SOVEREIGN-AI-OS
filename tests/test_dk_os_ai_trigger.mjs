@@ -43,7 +43,7 @@ test("registry active set and implementation declarations remain internally cons
  const planned=r.triggers.filter(x=>x.status==="planned");
  assert.equal(r.implemented_trigger_count,implemented.length);
  assert.deepEqual(r.active_trigger_ids,[1,2,3,4,5,6,7,8,37,40,41,42]);
- assert.deepEqual(implemented,[1,2,3,4,5,6,7,8,37,40,41,42,44,45,46,47,48,51,54,55,56]);
+ assert.deepEqual(implemented,[1,2,3,4,5,6,7,8,37,40,41,42,44,45,46,47,48,51,54,55,56,57]);
  assert.ok(r.active_trigger_ids.every(id=>implemented.includes(id)));
  assert.equal(planned.length,r.total_triggers-implemented.length);
 });
