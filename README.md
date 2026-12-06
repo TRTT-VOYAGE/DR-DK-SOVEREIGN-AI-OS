@@ -382,3 +382,8 @@ Cloudflare public destination URL is not listed yet. Blogger, Vercel and Cloudfl
 - The root MIT license applies only to first-party software authored by Abu Taher or contributors who granted those rights. It does not relicense third-party code, media, fonts, datasets, trademarks, policies or private records.
 - Record imported components in [Third-Party Notices](THIRD-PARTY-NOTICES.md); see [Security Baseline](docs/SECURITY-BASELINE.md) and [License & Provenance](docs/LICENSE-AND-PROVENANCE.md).
 - Security controls and connected-service integrations are not considered active until their configuration and runtime behavior are independently verified.
+
+
+## T-42 — Prompt Policy Gateway
+
+Diamond Brain now runs a deterministic local prompt preflight before provider construction. It rejects malformed/oversized inputs and selected instruction-override, prompt-extraction and credential-exposure patterns. This is a narrow defense-in-depth check, not a complete prompt-injection solution or a guarantee of model behavior. See [Prompt Policy Gateway](docs/PROMPT-POLICY-GATEWAY.md). Tests use local fixtures only; live inference and production effectiveness remain NOT TESTED.
