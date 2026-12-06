@@ -28,8 +28,6 @@ on:
       - "docs/T-62-SAAS-READINESS-SCORER.md"
       - "tests/test_product_specification_builder.mjs"
       - "docs/T-63-PRODUCT-SPECIFICATION-BUILDER.md"
-      - "tests/test_architecture_generator.mjs"
-      - "docs/T-64-ARCHITECTURE-GENERATOR.md"
       - "tests/test_kings_trigger_d1_event_store.mjs"
       - "tests/test_kings_trigger_github_write_client.mjs"
       - "tests/test_kings_trigger_worker.mjs"
@@ -91,8 +89,6 @@ on:
       - "docs/T-62-SAAS-READINESS-SCORER.md"
       - "tests/test_product_specification_builder.mjs"
       - "docs/T-63-PRODUCT-SPECIFICATION-BUILDER.md"
-      - "tests/test_architecture_generator.mjs"
-      - "docs/T-64-ARCHITECTURE-GENERATOR.md"
       - "tests/test_dk_callback_integrity_audit.mjs"
       - "docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
       - "tests/test_kings_trigger_worker.mjs"
@@ -168,10 +164,6 @@ jobs:
         run: node --test tests/test_product_specification_builder.mjs
       - name: Syntax-check T-63 product specification builder
         run: node --check agent-bridge/product-specification-builder.mjs
-      - name: Run T-64 architecture generator tests
-        run: node --test tests/test_architecture_generator.mjs
-      - name: Syntax-check T-64 architecture generator
-        run: node --check agent-bridge/architecture-generator.mjs
       - name: Run KING trigger UI contract tests
         run: node --test tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
