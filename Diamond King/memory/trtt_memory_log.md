@@ -4300,3 +4300,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Registry activation:** Pending CI evidence; do not add T-51 to the active trigger list.
 - **PR / final head:** Pending.
 - **Status:** IMPLEMENTATION PREPARED; CI AND READ-BACK VERIFICATION PENDING.
+
+## 2026-12-06 — T-51 deterministic issue triage
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** T-51 approved — Issue Triage (Phase 6: Engineering Automation).
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base:** main at `d2f374fa041504f49776a692bdd21f016c252ad2`
+- **Branch:** `feat/t51-issue-triage-20261206`
+- **Implementation:** Extended the offline-first TRTT Issue Radar with deterministic P0/P1/P2/P3/Untriaged suggestions, human-readable rationale, priority sorting/filtering, untriaged count, and explicit pull-request exclusion.
+- **Governance:** Every suggestion requires maintainer review. No GitHub API call, token, automatic label write, issue edit, comment, assignment, or closure is performed.
+- **Files:** `products/trtt-issue-radar/issue-radar.mjs`, related Issue Radar UI/test/documentation files, `config/dk-100-trigger-registry.json`, and `docs/T-51-DETERMINISTIC-ISSUE-TRIAGE.md`.
+- **Registry:** T-51 marked implemented in this feature branch with deterministic CI mode and owner approval retained; registry implemented count updated from 12 to 13.
+- **Tests:** Existing Product Factory CI invokes `node --test tests/test_issue_radar.mjs`; final Actions result pending PR validation.
+- **Live GitHub issue mutation / automated labeling:** NOT TESTED and explicitly out of scope.
+- **Merge / deployment / branch deletion:** NOT EXECUTED.
+- **Status:** IMPLEMENTATION BRANCH PREPARED; owner review required after PR and CI verification.
