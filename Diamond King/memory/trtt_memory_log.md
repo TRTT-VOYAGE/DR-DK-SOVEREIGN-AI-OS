@@ -4079,3 +4079,8 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Registry:** T-37 is recorded as implemented with deterministic CI; owner approval remains required for candidate-level rights decisions. Runtime, repository enrollment and code promotion remain disabled.
 - **No source repository or upstream project was modified.** No source code was fetched or executed by the tracker; no secret values were accessed.
 - **Status:** T-37 IMPLEMENTATION MERGED AND VERIFIED.
+
+
+<!-- t40-capability-evidence-ledger-implementation-20261206
+T-40 Capability Evidence Ledger implementation on feat/t40-capability-evidence-ledger-20261206. Added scripts/capability_evidence_ledger.py, tests/test_capability_evidence_ledger.py, schemas/capability-evidence-ledger.schema.json, docs/CAPABILITY-EVIDENCE-LEDGER.md and .github/workflows/capability-evidence-ledger.yml. Ledger normalizes engine-map, Godown 30 resource registry and trigger registry declarations; registry-only evidence remains NOT_INDEPENDENTLY_VERIFIED, execution_allowed=false, no automatic rights/promotion approval, and runtime disabled. T-40 registry acceptance updated to require deterministic report, fail-closed validation and CI evidence. PR and CI evidence pending at append time; no production services, secrets, source execution, or downstream repositories touched.
+-->
