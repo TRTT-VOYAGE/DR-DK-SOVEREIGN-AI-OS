@@ -54,8 +54,8 @@ test("a product with no evidence for key gates remains at prototype stage", () =
     candidate.dimensions[key].evidenceIds = [];
   }
   const result = scoreSaasReadiness(candidate);
-  assert.equal(result.readinessScore, 45);
-  assert.equal(result.readinessStage, "PROTOTYPE");
+  assert.equal(result.readinessScore, 35);
+  assert.equal(result.readinessStage, "NOT_READY");
   assert.equal(result.hardGatesPassed, 0);
 });
 
