@@ -92,7 +92,7 @@ class TestGeneratorTests(unittest.TestCase):
         source = generate_test_module(spec)
         ast.parse(source)
         self.assertIn(repr(payload), source)
-        self.assertNotIn("os").system", source)
+        self.assertNotIn("os.system(", source)
 
 
 if __name__ == "__main__":
