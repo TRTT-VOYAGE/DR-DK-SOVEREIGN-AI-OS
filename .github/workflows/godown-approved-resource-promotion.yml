@@ -35,7 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="promotion/godown-${RESOURCE_ID}-${RUN_ID}"
           git checkout -b "$BRANCH"
-          git add promoted/godown
+          git add promoted/godown .agents/skills
           git diff --cached --quiet && { echo "No new files to promote"; exit 1; }
           git commit -m "feat: promote approved Godown resource ${RESOURCE_ID}"
           TRANSFER_COMMIT="$(git rev-parse HEAD)"
