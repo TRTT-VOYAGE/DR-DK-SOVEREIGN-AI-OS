@@ -4390,3 +4390,39 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** no new API request outside the two approved public GET paths; no authentication, private access, endpoint grant, contract repin, runtime activation, enrollment, source transfer, write, deployment or publishing.
 - **Owner action:** review and merge PR #371 if accepted. No merge performed.
 - **Marker:** step-4-public-metadata-registry-reconciliation-verification-20261206
+
+
+## 2026-12-06 — Executable Godown resource promotion worker
+
+- **Branch:** `feat/godown-approved-resource-transfer-worker-20261206`, based on OS-AI main `24123e6797177b4516c9fc332d5c0b0113457e69`.
+- **Source audit baseline:** Godown `TRTT-VOYAGE/DK-IDEAS-GODOWN`, main commit `2fbab54d1c32673c68c2014b641aac180011d508`; selected-repositories registry blob `207483dcb1773c83c6c5b7d688c36083834d373b`; resource-audit blob `93f13101e45e780851d5b6a4bb6b0932673c3054`.
+- **Work added:** `registry/godown-transfer-approvals.json` (30 exact repository IDs initialized HOLD); `scripts/promote_godown_resource.py` (pinned, per-file GitHub API transfer worker); `tests/test_godown_resource_transfer.py`; manual workflow `.github/workflows/godown-approved-resource-promotion.yml`; CI workflow `.github/workflows/godown-resource-transfer-ci.yml`; `docs/GODOWN-EXECUTABLE-PROMOTION.md`.
+- **Actual worker behavior:** validates one resource ID, exact 40-character source commit SHA, explicit per-file source blob SHAs, five PASS review gates, Owner approval receipt linked to a GitHub PR, explicit file allowlist including LICENSE/COPYING and required NOTICE, and a confined destination path. Fetches only allowlisted UTF-8 regular files; blocks symlinks, directories, binaries, path traversal, secrets-like paths, `.git`, `.github`, `node_modules`, duplicate destinations, oversize files and overwrites. It does not clone, install, execute or mirror repositories. Successful run creates a dedicated promotion branch and PR.
+- **Fail-closed baseline:** 30/30 HOLD; 0 source commit pins; 0 file allowlists; 0 review gates PASS; 0 Owner approvals; 0 transferred. This PR adds the real transfer mechanism, not a claim that any source resource has already been copied.
+- **Required owner-side configuration:** GitHub Environment `godown-promotion-approval` must be configured with Abu Taher as required reviewer; fine-grained Actions secret `GODOWN_READ_TOKEN` must have Contents: read only for approved source repositories. Workflow built-in token is scoped to destination OS-AI contents/PR writes. No secret value was created or accessed.
+- **Validation:** 10 boundary tests added; compile, unit tests and Actions results pending exact-head CI. Live source API, secret availability, protected-environment behavior and actual transfer are NOT TESTED until a specific resource is fully reviewed/approved and configuration exists.
+- **Safety:** no resource code copied in this PR; no source repository changed; no bulk approval; no runtime activation, deploy or publish. Existing Step 4 stale metadata contract remains unchanged.
+- **Owner action:** review and merge this PR only if accepted. Merge of this worker does not approve any of the 30 resources.
+- **Marker:** godown-executable-resource-transfer-worker-20261206
+
+
+### Security hardening addendum — Godown promotion worker
+
+- Added live source identity checks before any file fetch: exact GitHub repository ID, canonical owner/name, default branch, archived status and fork status must match the candidate record.
+- GitHub API redirects are rejected; the worker does not follow redirects with the source authorization header.
+- The manifest must pin the Godown registry identity, source main commit and registry blob SHA; candidate repository IDs must be numeric and repositories must belong to TRTT-VOYAGE.
+- Added four tests for repository identity, repository ID mismatch, wrong default branch and archived-source denial.
+- Exact-head worker CI run [47631509792](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631509792) completed SUCCESS; Python compile, unit-test command and help command all PASS. The test module now contains 14 test cases.
+- Live source API transfer remains NOT TESTED; no credential or source file was fetched. The 30 candidate approvals remain HOLD.
+- **Marker:** godown-promotion-worker-source-identity-hardening-20261206
+
+
+### Transfer receipt lifecycle — 2026-12-06
+
+- Added \`scripts/record_godown_transfer.py\` and \`tests/test_godown_transfer_receipts.py\`.
+- The promotion workflow now commits the approved source files first, captures that exact file-transfer commit SHA, then records \`transfer_status=TRANSFERRED\`, \`transfer_commit\`, and the exact \`transfer_paths\` in the same PR's approval manifest.
+- The manifest receipt exists only on the proposed feature branch until Owner merges the promotion PR; an unmerged PR therefore does not change the main-branch transfer status.
+- Receipt writer re-runs the complete promotion approval validator and verifies every destination file exists before recording a transfer. Added six receipt lifecycle tests, including HOLD denial, missing source files, duplicate IDs and missing review evidence.
+- Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
+- No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
+- **Marker:** godown-transfer-receipt-lifecycle-20261206
