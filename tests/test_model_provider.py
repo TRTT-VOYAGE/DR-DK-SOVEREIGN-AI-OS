@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 from model_provider import (
     ModelProviderConfig, OllamaProvider, ProviderConfigurationError,
-    ProviderResponseError, ProviderUnavailableError, create_model_provider,
+    ProviderResponseError, ProviderUnavailableError, create_model_provider, _NoRedirectHandler,
 )
 
 
@@ -97,6 +97,17 @@ class ModelProviderTests(unittest.TestCase):
         provider = OllamaProvider(self.config(), transport=lambda *_: (_ for _ in ()).throw(URLError("offline")))
         with self.assertRaises(ProviderUnavailableError):
             provider.list_models()
+
+    def test_redirect_handler_refuses_redirect_targets(self):
+        handler = _NoRedirectHandler()
+        self.assertIsNone(handler.redirect_request(None, None, 302, "Found", {}, "https://remote.example/"))
+
+    def test_request_size_limit_is_enforced_before_transport(self):
+        transport = Mock()
+        provider = OllamaProvider(self.config(), transport=transport)
+        with self.assertRaises(ValueError):
+            provider.chat([{"role": "user", "content": "x" * 200001}])
+        transport.assert_not_called()
 
     def test_response_size_limit_is_enforced(self):
         class LargeResponse(FakeResponse):
