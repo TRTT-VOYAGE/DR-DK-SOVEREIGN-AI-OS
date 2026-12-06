@@ -33,7 +33,20 @@ function harness(overrides={}) {
       return new Response(JSON.stringify({message:"Not Found"}),{status:404});
     }
     if(url.includes("/contents/") && options.method==="PUT") return Response.json({content:{path:"agent-bridge/sample.txt",sha:"c".repeat(40)}});
-    if(url.endsWith("/pulls")) return Response.json({number:999,html_url:"https://github.com/"+repository+"/pull/999",head:{ref:"feature/test"},base:{ref:"main"}});
+    if(url.includes("/pulls?")) {
+      if(overrides.pullLookupStatus) return new Response(JSON.stringify({message:"lookup failed"}),{status:overrides.pullLookupStatus});
+      if(overrides.existingPullRequest) return Response.json([{
+        number:998,state:overrides.existingPullRequest.state||"open",
+        html_url:"https://github.com/"+repository+"/pull/998",
+        head:{ref:overrides.existingPullRequest.head||"feature/test"},
+        base:{ref:overrides.existingPullRequest.base||"main"}
+      }]);
+      return Response.json([]);
+    }
+    if(url.endsWith("/pulls")) return Response.json({
+      number:999,html_url:"https://github.com/"+repository+"/pull/999",state:"open",
+      head:{ref:"feature/test"},base:{ref:"main"}
+    });
     return new Response(JSON.stringify({message:"unexpected request"}),{status:500});
   };
   const client=createGitHubAppWriteClient({
@@ -91,17 +104,65 @@ test("writes only exact allowlisted paths on feature branches",async()=>{
   assert.equal(calls.length,count);
 });
 
-test("creates pull request from feature branch to main without merge capability",async()=>{
+test("composes a validated pull request to main after duplicate lookup",async()=>{
   const {client,calls}=harness();
   const result=await client.createPullRequest({branch:"feature/test",title:"Review scoped change",body:"Evidence"});
   assert.equal(result.number,999);
+  assert.equal(result.reused,false);
+  assert.match(calls[1].url,/\\/pulls\\?state=all/);
   assert.equal(calls.at(-1).url,"https://api.github.com/repos/"+repository+"/pulls");
   assert.deepEqual(JSON.parse(calls.at(-1).options.body),{
-    title:"Review scoped change",body:"Evidence",head:"feature/test",base:"main",maintainer_can_modify:false
+    title:"Review scoped change",body:"Evidence",head:"feature/test",base:"main",draft:false,maintainer_can_modify:false
   });
   assert.equal(typeof client.mergePullRequest,"undefined");
   assert.equal(typeof client.deleteBranch,"undefined");
 });
+
+test("supports a stacked feature-branch base and draft pull request",async()=>{
+  const {client,calls}=harness();
+  await client.createPullRequest({
+    branch:"feature/t058-pr-composer",base:"feature/t057-scoped-file-writer",
+    title:"Add PR composer",body:"Review this stacked change",draft:true
+  });
+  assert.deepEqual(JSON.parse(calls.at(-1).options.body),{
+    title:"Add PR composer",body:"Review this stacked change",
+    head:"feature/t058-pr-composer",base:"feature/t057-scoped-file-writer",
+    draft:true,maintainer_can_modify:false
+  });
+});
+
+test("reuses an existing open pull request instead of creating a duplicate",async()=>{
+  const {client,calls}=harness({existingPullRequest:{state:"open"}});
+  const result=await client.createPullRequest({branch:"feature/test",title:"Duplicate",body:"Do not create"});
+  assert.equal(result.number,998);
+  assert.equal(result.reused,true);
+  assert.equal(calls.some(call=>call.options.method==="POST"&&call.url.endsWith("/pulls")),false);
+});
+
+test("fails closed when pull request duplicate lookup is unavailable",async()=>{
+  const {client,calls}=harness({pullLookupStatus:503});
+  await assert.rejects(client.createPullRequest({branch:"feature/test",title:"Create PR",body:"Evidence"}),/status 503/);
+  assert.equal(calls.some(call=>call.options.method==="POST"&&call.url.endsWith("/pulls")),false);
+});
+
+test("refuses duplicate creation when a matching pull request is already closed",async()=>{
+  const {client,calls}=harness({existingPullRequest:{state:"closed"}});
+  await assert.rejects(client.createPullRequest({branch:"feature/test",title:"Reopen PR",body:"Evidence"}),/closed pull request already exists/);
+  assert.equal(calls.some(call=>call.options.method==="POST"&&call.url.endsWith("/pulls")),false);
+});
+
+test("validates pull request refs, title, body and draft type before network creation",async()=>{
+  const {client,calls}=harness();
+  const valid={branch:"feature/test",title:"Valid title",body:"Valid body"};
+  await assert.rejects(client.createPullRequest({...valid,branch:"main"}),/feature/);
+  await assert.rejects(client.createPullRequest({...valid,base:"../main"}),/base/);
+  await assert.rejects(client.createPullRequest({...valid,base:"feature/test"}),/must differ/);
+  await assert.rejects(client.createPullRequest({...valid,title:"\\u0000bad"}),/title/);
+  await assert.rejects(client.createPullRequest({...valid,body:""}),/body/);
+  await assert.rejects(client.createPullRequest({...valid,draft:"yes"}),/draft/);
+  assert.equal(calls.length,0);
+});
+
 
 test("fails closed when the GitHub App installation lacks requested permissions",async()=>{
   const {client,calls}=harness({permissions:{contents:"write",issues:"read",metadata:"read"}});
