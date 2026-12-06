@@ -4539,3 +4539,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** Seven focused unit tests authored; execution and exact-head GitHub Actions evidence pending at commit time.
 - **Live integration:** Independent security review, production runtime checks, artifact authenticity and real SaaS launch readiness are NOT TESTED.
 - **Marker:** `t62-saas-readiness-scorer-20261206`
+
+
+## 2026-12-06 — T-62 verification and CI wiring update
+
+- **PR:** #422, `https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/422`, OPEN / UNMERGED; base is T-61 feature branch. Owner review remains required.
+- **Latest implementation head before this memory append:** `909eef9f0eca4c9fcb0726006a32b80b83255e18`.
+- **Read-back:** All six T-62 changed paths fetched from the feature branch; T-62 registry status is `implemented`, execution mode `deterministic_ci`; implementation count 27; active IDs unchanged at 12.
+- **CI wiring:** Added the T-62 focused Node test and syntax check to `.github/workflows/governance-contract-validation.yml`, including push and pull-request path filters.
+- **Workflow evidence:** The exact-head pull_request event lookup returned no runs. The push-event Governance Contract Validation run `47703111753` was CANCELLED before any job record was available; Auto-Pilot run `47703111790` completed SUCCESS but is not T-62 focused test evidence.
+- **Focused tests:** Seven tests authored; execution is NOT TESTED / NOT VERIFIED. Do not claim test PASS until a successful run executes `node --test tests/test_saas_readiness_scorer.mjs` and the syntax check against this exact head.
+- **Live product readiness:** Not evaluated for any real SaaS product. Caller-supplied evidence is not independently verified. No product launch, deployment or external artifact inspection occurred.
+- **Marker:** `t62-saas-readiness-scorer-ci-wiring-20261206`
