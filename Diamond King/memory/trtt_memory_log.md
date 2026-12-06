@@ -4012,6 +4012,44 @@ This file is an append-only operational record. Add new entries at the end; neve
 
 ## 2026-12-05 — Founder reports Private Vault made private; live check PASS
 
+## Reference learning — msitarzewski
+- Owner asked to study `https://github.com/msitarzewski` and learn rapidly without copying or claiming to compress a person's decades of experience into four months.
+- Public reference research identified `msitarzewski/agency-agents` as a large multi-specialist agent collection (public page reported roughly 173k stars and 230+ specialized agents at research time), with agent role/personality/process/deliverable patterns, measurable success metrics, workflow examples, and conversion/install support for multiple agentic coding tools. See https://github.com/msitarzewski/agency-agents.
+- A separate `AGENT-ZERO` repository emphasizes reuse over rewrite, explicit approval gates, architecture alignment, Memory Bank context and repeatable auditable delivery: https://github.com/msitarzewski/AGENT-ZERO.
+- Adopt only as inspiration: define DR-DK-specific specialist roles, bounded inputs/outputs, tool permissions, success metrics, handoff contracts, evals and audit trails. Preserve our own governance, identity and repository boundaries; verify licenses/provenance before importing any code or agent files. No third-party code was copied or integrated in this task.
+
+## Readiness and next action
+- Readiness unchanged under the existing evidence rubric: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, DR-DK-SAAS-NEW 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 270/900 = 30.0%.
+- Documentation/README work and unmerged SVG PRs do not increase runtime or integration readiness.
+- Next: inspect the three SVG PR diffs and their latest checks; fix ALL-LIVE's pre-existing CI failures only as a separate scoped task. Then design a DR-DK-native specialist registry and a small end-to-end agent workflow with measurable tests before expanding the roster.
+
+ 
+# 2026-12-05 — Follow-up: unified README identity PRs and check evidence
+
+## README corrections staged
+- Standardized the Founder/DR-DK identity block across eight repository PR branches: ALL-LIVE #189, ABU-TAHER #30, IDEAS GODOWN #33, OS-AI #359, Command Center #365, Learning Journey #36, DR-DK-SAAS-NEW #22, and ALL-BACK-UP #4.
+- Standardized wording uses “TRTT VOYAGE”, “RISE FROM ASHES | Founder”, “DR-DK SOVEREIGN AI OS 👑💎”, “We are not a user. We are the OS!”, “TRTT VOYAGE 🚢”, “💎 Diamond King · ChatGPT-6 👑 | 🔥🦅 Abu Taher 🔥🦅”, both workflow hashtags with escaped ampersand, and “NINE DESIGNATED REPOSITORIES”.
+- The Command Center and Learning Journey README branches now show their existing repository SVG hero only once (removed duplicate repeated embed). The Private Vault main README already has a distinct, well-structured Founder Manifesto and its own SVG; no change was needed. ALL-BACK-UP remains intentionally without a hero SVG because it is a private recovery-only destination.
+- Read-back PASS for all eight modified README feature branches. The three newly-added SVG files were fetched from their PR branches and passed structural checks for SVG root/closing tag, viewBox, title and description. Existing main-branch SVG files for OS-AI, Command Center, Learning Journey, DR-DK-SAAS-NEW and Private Vault were confirmed present. GitHub visual rendering remains NOT TESTED.
+
+## Latest workflow evidence
+- OS-AI PR #359: Clickable 100-Trigger Control Panel PASS; Local Brain Starter CI PASS; Auto-Pilot push run PASS.
+- Command Center PR #365: Repository Documentation Validation PASS; CodeQL was IN_PROGRESS at audit time.
+- Learning Journey PR #36: Repository Documentation Validation PASS.
+- DR-DK-SAAS-NEW PR #22: Repository Documentation Validation PASS.
+- ALL-LIVE PR #189 (latest amended head): T4 Blog Wiki Validation PASS; PR Asset & Syntax Validation FAIL due to legacy Vercel hostname cocvghuj-trtt-news-bot.vercel.app found outside the README diff; Repository CI FAIL because affiliate catalogue test expected 21 entries but found 25 and the super-app catalogue has mismatched IDs; Pages safe build FAIL with SyntaxError: Unexpected token 'function' in trtt-blog-menu.js; CodeQL FAIL; owner-only validation SKIPPED. These failures block merge and are not README/SVG validation passes.
+- ABU-TAHER PR #30, IDEAS GODOWN PR #33 and ALL-BACK-UP PR #4 had no workflow runs returned for their latest exact heads: CI NOT TESTED. Do not describe those PRs as fully tested.
+- No PR was merged. No main branch was changed. No Wiki, runtime code, secrets, repository settings, visibility, publishing or deployment was changed.
+
+## Learning reference — implementation lessons
+- The public agency-agents project demonstrates role-specialized agent definitions with explicit responsibilities, process, examples and deliverables, plus cross-tool conversion/installation. DR-DK should build a smaller curated roster tied to actual repository needs, not chase agent count.
+- AGENT-ZERO demonstrates reuse-before-rewrite, explicit task states, cited integration points, scoped context and approval gates. Adopt these as enforceable checks, not just prompt prose.
+- agent-room demonstrates attributable coordination records, explicit authorization, idempotency/version checks, trust-boundary separation and clear statements of implemented versus not-yet-implemented worker execution. These are useful design references for a governed DR-DK control plane.
+- Research links: https://github.com/msitarzewski/agency-agents · https://github.com/msitarzewski/AGENT-ZERO · https://github.com/msitarzewski/agent-room. No source code or agent files copied.
+
+## Readiness and next action
+- Readiness unchanged under the existing evidence rubric: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, DR-DK-SAAS-NEW 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 270/900 = 30.0%.
+- README/SVG presentation changes are pending review/merge and do not increase runtime or integration readiness. Next: resolve ALL-LIVE's unrelated failing CI only as a separate scoped change; obtain CI evidence for ABU-TAHER, IDEAS GODOWN and ALL-BACK-UP; then design a small DR-DK-native specialist registry and a tested end-to-end handoff before expanding agent roles.
 - Rechecked exact GitHub repository `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`, immutable repository ID `1471738231`.
 - **PASS:** Live GitHub metadata now reports `visibility=private`, default branch `main`, `archived=false`.
 - Previous public visibility mismatch is resolved. Canonical registry updated to `private`; removed the resolved visibility blocker/security flag.
