@@ -4680,3 +4680,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Prior evidence:** T-67 Governance Contract Validation failed because T-66 test module could not parse; T-67's own test/syntax steps were skipped. Read-only Metadata API Proposal Validation also failed independently with GitHub API rate limit HTTP 403, not a T-67 code assertion.
 - **Status:** T-67 is NOT PASS until fresh exact-head workflows complete. Retry the rate-limited metadata job separately if needed.
 - **Marker:** `t67-dependency-fix-and-ci-rerun-20261206`
+
+
+## 2026-12-06 — T-68 Database Migration Planner
+
+- **Canonical trigger:** T-68 / `database-migration-planner`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t068-database-migration-planner-20261206`, created from T-67 PR #429 exact initial head `7551a1d56d16cf931928dd93e3eadf7ee07a533c`.
+- **Implementation:** Added deterministic PostgreSQL migration planning with safe SQL drafts for create-table, add-column, create-index and add-foreign-key operations.
+- **Validation:** Strict identifier/type allow-lists; schema-version transition; unique operation IDs; column definitions; table and foreign-key references; deterministic dependency ordering.
+- **Destructive gate:** drop-table, drop-column, drop-index and alter-column-type are listed as BLOCKED and produce no SQL. The planner does not execute migrations, inspect data, create backups or claim a verified rollback.
+- **Files:** `agent-bridge/database-migration-planner.mjs`, `tests/test_database_migration_planner.mjs`, `docs/T-68-DATABASE-MIGRATION-PLANNER.md`, registry, registry contract test, Governance Contract Validation workflow and this append-only memory log.
+- **Registry:** T-68 marked implemented / deterministic_ci; implementation count updated from 32 to 33; active trigger IDs unchanged.
+- **Tests:** 7 focused cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
+- **Live integration:** NOT TESTED. No database connected, schema inspected, backup created or SQL executed.
+- **Marker:** `t68-database-migration-planner-20261206`
