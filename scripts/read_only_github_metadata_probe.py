@@ -105,7 +105,17 @@ def _fetch_json(
     except urllib.error.HTTPError as exc:
         if exc.code in (301, 302, 303, 307, 308):
             raise PolicyError("HTTP redirects are forbidden") from exc
-        raise PolicyError(f"GitHub API returned HTTP {exc.code}") from exc
+        # Classify rate limiting without printing the raw response or runner IP.
+        try:
+            error_payload = json.loads(exc.read(1024).decode("utf-8"))
+            message = str(error_payload.get("message", "")).lower()
+        except (UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+            message = ""
+        if "rate limit" in message or "secondary rate" in message:
+            reason = "rate limited"
+        else:
+            reason = "request denied"
+        raise PolicyError(f"GitHub API {reason}: HTTP {exc.code} on allowlisted path {path}") from exc
     if len(raw) > MAX_RESPONSE_BYTES:
         raise PolicyError("response exceeds the bounded size limit")
     try:
