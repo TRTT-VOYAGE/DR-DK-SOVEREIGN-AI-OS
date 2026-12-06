@@ -10,10 +10,21 @@ class GodownTransferReceiptTests(unittest.TestCase):
         target=self.root/dest
         target.parent.mkdir(parents=True)
         target.write_text("MIT License\n",encoding="utf-8")
-        self.manifest={"candidates":[{
-            "repository_id":"123","repository":"TRTT-VOYAGE/example",
-            "decision":"APPROVED","transfer_status":"NOT_TRANSFERRED",
-            "files":[{"destination_path":dest}]
+        self.manifest={"schema_version":"1.0.0",
+            "source_registry":{"repository":"TRTT-VOYAGE/DK-IDEAS-GODOWN","main_commit":"d"*40,"registry_blob_sha":"e"*40},
+            "policy":{"owner_approval_required":True,"per_resource_approval_required":True,
+            "source_commit_pin_required":True,"source_blob_sha_pin_required":True,
+            "explicit_file_allowlist_required":True,"preserve_license_and_notice":True,
+            "text_files_only":True,"overwrite_existing_files":False},
+            "candidates":[{
+            "repository_id":"123","repository":"TRTT-VOYAGE/example","source_class":"fork","source_branch":"main",
+            "source_commit_sha":"a"*40,"decision":"APPROVED","transfer_status":"NOT_TRANSFERRED",
+            "reviews":{"license":"PASS","provenance":"PASS","dependencies":"PASS",
+            "security_privacy":"PASS","duplicate_destination":"PASS"},
+            "owner_approval":{"approved":True,"approved_by":"ABU TAHER",
+            "approval_reference":"https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/999",
+            "approved_at":"2026-12-06T00:00:00Z"},
+            "files":[{"source_path":"LICENSE","source_blob_sha":"b"*40,"destination_path":dest}]
         }],"summary":{"candidate_count":1,"approved_count":1,"transferred_count":0}}
     def tearDown(self):
         self.temp.cleanup()
@@ -28,6 +39,9 @@ class GodownTransferReceiptTests(unittest.TestCase):
         with self.assertRaises(ReceiptError): record_transfer(data,"123","a"*40,self.root)
     def test_missing_transfer_commit_blocked(self):
         with self.assertRaises(ReceiptError): record_transfer(self.manifest,"123","bad",self.root)
+    def test_missing_review_blocks_receipt(self):
+        data=copy.deepcopy(self.manifest); data["candidates"][0]["reviews"]["security_privacy"]="NOT_TESTED"
+        with self.assertRaises(ReceiptError): record_transfer(data,"123","a"*40,self.root)
     def test_missing_file_blocks_receipt(self):
         with self.assertRaises(ReceiptError): record_transfer(self.manifest,"123","a"*40,Path(self.temp.name)/"missing")
     def test_duplicate_resource_id_blocked(self):
