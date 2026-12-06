@@ -9,7 +9,7 @@ import json
 import os
 import socket
 from dataclasses import dataclass
-from typing import Callable
+from typing import Callable, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -75,6 +75,15 @@ class ModelProviderConfig:
             raise ProviderConfigurationError(
                 "OLLAMA_URL must be an HTTP loopback origin (localhost, 127.0.0.1 or ::1) without credentials, path, query or fragment."
             )
+
+
+class ModelProvider(Protocol):
+    """Provider-neutral contract consumed by Diamond Brain."""
+
+    provider_id: str
+
+    def chat(self, messages: list[dict[str, str]]) -> str: ...
+    def list_models(self) -> list[str]: ...
 
 
 class _NoRedirectHandler(HTTPRedirectHandler):
@@ -161,7 +170,7 @@ class OllamaProvider:
 
 def create_model_provider(*, base_url: str | None = None, model: str | None = None,
                           environ: dict[str, str] | None = None,
-                          transport: Callable = _local_transport) -> OllamaProvider:
+                          transport: Callable = _local_transport) -> ModelProvider:
     """Build the selected adapter; unsupported providers fail closed."""
     config = ModelProviderConfig.from_env(base_url=base_url, model=model, environ=environ)
     if config.provider != "ollama":
