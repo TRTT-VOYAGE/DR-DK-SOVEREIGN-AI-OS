@@ -4697,3 +4697,13 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Verification before CI:** Branch read-back and exact-head GitHub Actions verification pending; no local test execution claimed.
 - **Safety boundary:** Generator remains deterministic and metadata-only. No API server contacted, credentials generated, SDK/server implementation created, or deployment/publishing performed. No production service was touched.
 - **Marker:** `t67-api-contract-generator-hardening-20261206`
+
+
+## 2026-12-06 — T-67 CI correction and focused verification
+
+- **Initial validation failure:** Governance run [#47712546081](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47712546081) reached the newly added T-67 test step but failed to parse the media-type regular expression. The syntax-check step was consequently skipped. This was an implementation defect in the hardening patch, not an external service failure.
+- **Correction:** Simplified the media-type token validator to a valid, deliberately narrow type/subtype pattern and read the updated source back from the feature branch.
+- **Exact-head verification:** Governance Contract Validation run [#47712608284](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47712608284) completed SUCCESS on commit `9b36a7ee64c24e7c1a6aa9a4d32150879be6616b`. T-67 focused suite: **10/10 PASS**, 0 failed, 0 skipped. T-67 module syntax check: **PASS**. Full governance job: SUCCESS.
+- **Read-back:** Implementation, test file, governance workflow, T-67 documentation and this memory log were fetched from the feature branch. Final exact-head validation must be repeated after this memory append creates a new commit.
+- **PR:** [#442](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/442) OPEN / UNMERGED; mergeability and review status remain subject to GitHub's live PR state. No merge or deployment performed.
+- **Marker:** `t67-api-contract-generator-10of10-ci-correction-20261206`
