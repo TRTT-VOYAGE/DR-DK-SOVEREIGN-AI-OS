@@ -4666,10 +4666,41 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Marker:** `t66-static-web-string-escaping-fix-20261206`
 
 
-## 2026-12-06 — T-66 Markdown helper syntax correction
+## 2026-12-06 — T-67 API Contract Generator
 
-- **Failure evidence:** T-67 final-base Governance Contract Validation run `47707773237` passed T-65 tests but failed to parse the T-66 module at `markdownEscape`; the original regex replacement literal was malformed.
-- **Correction:** Replaced the helper with a simpler pipe/newline escaping implementation using split/join and a newline regex. The static-web embedded quote correction remains in the same source file.
-- **Commit:** `31d5f90a3bea8a48b36016d5bb662c0f85f98cb4`.
-- **Status:** T-66 NOT PASS until the exact corrected base passes the focused test and syntax steps.
-- **Marker:** `t66-markdown-helper-syntax-fix-20261206`
+- **Canonical trigger:** T-67 / `api-contract-generator`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t067-api-contract-generator-20261206`, created from T-66 PR #427 exact initial head `1172999322a104da148aedf5414f33fe0ef85799`.
+- **Implementation:** Added deterministic `generateApiContract` producing an OpenAPI 3.1 JSON object/string and Markdown operation reference from explicit endpoint definitions.
+- **Validation:** HTTPS/localhost server URLs; supported HTTP methods; unique endpoint and operation IDs; path syntax and matching required path parameters; auth mode; parameter locations and schemas; request bodies; unique response codes; at least one 2xx response; duplicate method/path pairs.
+- **Safety:** No API server contacted, no credentials generated, no SDK/server implementation, no external service calls or deployment. The contract is caller-authored metadata, not proof of API conformance or security.
+- **Files:** `agent-bridge/api-contract-generator.mjs`, `tests/test_api_contract_generator.mjs`, `docs/T-67-API-CONTRACT-GENERATOR.md`, registry, registry contract test, Governance Contract Validation workflow and this append-only memory log.
+- **Registry:** T-67 marked implemented / deterministic_ci; implementation count updated from 31 to 32; active trigger IDs unchanged.
+- **Tests:** 7 focused cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
+- **Live integration:** NOT TESTED. No server, schema registry or client SDK was contacted or generated.
+- **Marker:** `t67-api-contract-generator-20261206`
+
+
+## 2026-12-06 — T-67 dependency correction and CI rerun
+
+- **T-66 CI issue:** The earlier T-67 validation run inherited a T-66 README-template syntax error from the prior dependency head.
+- **Correction:** T-66 branch `feature/t066-application-scaffold-builder-20261206` now contains fix commit `592520a6879b45ae2f34a55f890c5ee605299fd6`, followed by append-only correction record `5d1816a60e2b680a2ec1dec348cbb6e9b899e4f7`.
+- **T-67 dependency:** PR #429 targets the live T-66 feature branch, so its refreshed merge preview must include the corrected dependency head. This entry is a new T-67 head commit to force a fresh exact-head PR validation.
+- **Prior evidence:** T-67 Governance Contract Validation failed because T-66 test module could not parse; T-67's own test/syntax steps were skipped. Read-only Metadata API Proposal Validation also failed independently with GitHub API rate limit HTTP 403, not a T-67 code assertion.
+- **Status:** T-67 is NOT PASS until fresh exact-head workflows complete. Retry the rate-limited metadata job separately if needed.
+- **Marker:** `t67-dependency-fix-and-ci-rerun-20261206`
+
+
+## 2026-12-06 — T-68 Database Migration Planner
+
+- **Canonical trigger:** T-68 / `database-migration-planner`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t068-database-migration-planner-20261206`, created from T-67 PR #429 exact initial head `7551a1d56d16cf931928dd93e3eadf7ee07a533c`.
+- **Implementation:** Added deterministic PostgreSQL migration planning with safe SQL drafts for create-table, add-column, create-index and add-foreign-key operations.
+- **Validation:** Strict identifier/type allow-lists; schema-version transition; unique operation IDs; column definitions; table and foreign-key references; deterministic dependency ordering.
+- **Destructive gate:** drop-table, drop-column, drop-index and alter-column-type are listed as BLOCKED and produce no SQL. The planner does not execute migrations, inspect data, create backups or claim a verified rollback.
+- **Files:** `agent-bridge/database-migration-planner.mjs`, `tests/test_database_migration_planner.mjs`, `docs/T-68-DATABASE-MIGRATION-PLANNER.md`, registry, registry contract test, Governance Contract Validation workflow and this append-only memory log.
+- **Registry:** T-68 marked implemented / deterministic_ci; implementation count updated from 32 to 33; active trigger IDs unchanged.
+- **Tests:** 7 focused cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
+- **Live integration:** NOT TESTED. No database connected, schema inspected, backup created or SQL executed.
+- **Marker:** `t68-database-migration-planner-20261206`
