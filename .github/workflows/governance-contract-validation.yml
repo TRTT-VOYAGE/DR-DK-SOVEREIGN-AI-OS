@@ -24,6 +24,8 @@ on:
       - "scripts/probe_github_staging.mjs"
       - ".github/workflows/kings-trigger-staging-read-probe.yml"
       - "tests/test_kings_trigger_agent_bridge.mjs"
+      - "tests/test_saas_readiness_scorer.mjs"
+      - "docs/T-62-SAAS-READINESS-SCORER.md"
       - "tests/test_kings_trigger_d1_event_store.mjs"
       - "tests/test_kings_trigger_github_write_client.mjs"
       - "tests/test_kings_trigger_worker.mjs"
@@ -148,6 +150,10 @@ jobs:
           node-version: "20"
       - name: Run DK-100 trigger registry contract tests
         run: node --test tests/test_dk_os_ai_trigger.mjs
+      - name: Run T-62 SaaS readiness scorer tests
+        run: node --test tests/test_saas_readiness_scorer.mjs
+      - name: Syntax-check T-62 SaaS readiness scorer
+        run: node --check agent-bridge/saas-readiness-scorer.mjs
       - name: Run KING trigger UI contract tests
         run: node --test tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
