@@ -4438,3 +4438,31 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Read-back:** GitHub feature-branch fetch confirmed the writer module, both test files, registry, T-57 documentation and append-only memory marker. Registry shows 22 implemented records; active IDs remain unchanged and exclude T-57.
 - **Safety:** No live GitHub App file-write was executed. Production integration remains NOT TESTED. No merge, branch deletion, deployment, publication, secret mutation or production-setting change.
 - **Marker:** `t57-scoped-file-writer-exact-head-ci-pass-20261206`
+
+
+## 2026-12-06 — T-58 Pull Request Composer
+
+- **Canonical trigger:** T-58 / `pull-request-composer`, Phase 6 — Engineering Automation.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t058-pull-request-composer-20261206`, created from T-57 exact head `fce55c2b94828e543dee498f18018cded9a90c16`; stacked after T-57 PR #417.
+- **Implementation:** Hardened existing `createPullRequest` client method. It validates feature head/base refs, rejects identical head/base, bounds and validates title/body/draft, checks all PR states for exact owner:head/base before creation, reuses an existing open PR, and refuses duplicate creation when lookup fails or a matching closed PR exists.
+- **Stack support:** Explicit `base` parameter supports dependent feature-branch PRs; default remains `main`. New PRs set `maintainer_can_modify:false`.
+- **Tests:** Added mocked coverage for normal creation, stacked base/draft, open PR reuse, lookup failure, closed PR refusal and invalid request inputs. Updated trigger registry consistency test.
+- **Registry:** T-58 marked `implemented` / `deterministic_ci`; implementation count updated from 22 to 23. `active_trigger_ids` unchanged; owner approval remains required.
+- **Authorization boundary:** PR creation remains owner-approval-gated at the orchestrator layer; client-side validation does not independently authenticate human approval.
+- **Operational boundary:** Tests use mocked fetch. Live GitHub App PR creation remains NOT TESTED. No merge, close, branch deletion, deployment, publication, secret mutation or production-setting change performed.
+- **Marker:** `t58-pull-request-composer-20261206`
+
+
+### T-58 exact-head verification addendum — 2026-12-06
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/418
+- **Tested head before this memory-only append:** `0a4f1158383eaac631b5946c3b32f7080e6aed83`.
+- **GitHub Actions:** all 10 PR workflows completed SUCCESS at that exact tested head, including Governance Contract Validation, Documentation Build, Regression Test Runner, Diamond King Hub Validation, Clickable Trigger Control Panel, Godown Promotion Gate, Command Router, Local Brain Starter, T-40 Evidence Ledger and Read-only Metadata API validation.
+- **Focused tests:** `node --test tests/test_kings_trigger_github_write_client.mjs` — 24/24 PASS, 0 failures. `node --test tests/test_dk_os_ai_trigger.mjs` — 6/6 PASS, 0 failures. Scoped writer syntax check PASS.
+- **CI correction history:** initial run caught a malformed URL regex in a new assertion; a subsequent run caught that the invalid-title test used a literal backslash sequence rather than a control character. Both test defects were corrected, and the final exact tested head passed all focused tests and all 10 PR workflows. Earlier failed workflow attempts remain in Actions history; they are not represented as passes.
+- **Worker:** 100 Trigger Execution Worker completed SUCCESS at the tested head; this is workflow validation evidence, not proof that live GitHub App PR creation was executed.
+- **Registry/read-back:** feature branch registry reports 23 implemented records; active IDs remain unchanged and exclude T-58. All six PR files were read back from GitHub.
+- **PR state:** #418 OPEN and UNMERGED; stacked on T-57 PR #417. No merge or other protected operation performed.
+- **Live integration:** real GitHub App PR creation remains NOT TESTED; all tests use mocked fetch.
+- **Marker:** `t58-pull-request-composer-exact-head-ci-pass-20261206`

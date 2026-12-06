@@ -308,15 +308,43 @@ export function createGitHubAppWriteClient({
       });
     },
 
-    async createPullRequest({branch,title,body}) {
-      if (!featureBranch(branch)) throw new Error("pull requests may only use feature/* branches");
-      if (typeof title !== "string" || !title.trim() || title.length > 256) throw new Error("pull request title is invalid");
-      if (typeof body !== "string" || body.length > 20_000) throw new Error("pull request body is invalid");
-      return api("/repos/" + OWNER + "/" + REPO + "/pulls", {
+    async createPullRequest({branch,title,body,base="main",draft=false}) {
+      if (!featureBranch(branch)) throw new Error("pull requests may only use feature/* head branches");
+      const safeBase = typeof base === "string" &&
+        (base === "main" || /^feature\/[A-Za-z0-9._/-]+$/.test(base)) &&
+        base.split("/").every(part => part && part !== "." && part !== "..");
+      if (!safeBase) throw new Error("pull request base must be main or a safe feature/* branch");
+      if (branch === base) throw new Error("pull request head and base branches must differ");
+      if (typeof title !== "string" || !title.trim() || title.trim().length > 120 ||
+          /[\u0000-\u001f\u007f]/.test(title)) {
+        throw new Error("pull request title must contain 1–120 printable characters");
+      }
+      if (typeof body !== "string" || !body.trim() || body.length > 20_000 ||
+          /[\u0000\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(body)) {
+        throw new Error("pull request body must contain 1–20,000 characters without invalid control characters");
+      }
+      if (typeof draft !== "boolean") throw new Error("draft must be a boolean");
+      const query = "?state=all&head=" + encodeURIComponent(OWNER + ":" + branch) +
+        "&base=" + encodeURIComponent(base) + "&per_page=100";
+      const existing = await api("/repos/" + OWNER + "/" + REPO + "/pulls" + query, {method:"GET"});
+      if (!Array.isArray(existing)) throw new Error("pull request lookup returned an invalid response; creation refused");
+      if (existing.length > 0) {
+        const match = existing.find(item => item.head?.ref === branch && item.base?.ref === base);
+        if (!match) throw new Error("pull request lookup returned an ambiguous result; creation refused");
+        if (match.state !== "open") {
+          throw new Error("a closed pull request already exists for this head/base pair; duplicate creation refused");
+        }
+        return {...match,reused:true};
+      }
+      const created = await api("/repos/" + OWNER + "/" + REPO + "/pulls", {
         method:"POST",
         headers:{"content-type":"application/json"},
-        body:JSON.stringify({title:title.trim(),body,head:branch,base:"main",maintainer_can_modify:false})
+        body:JSON.stringify({
+          title:title.trim(),body,head:branch,base,draft,
+          maintainer_can_modify:false
+        })
       });
+      return {...created,reused:false};
     }
   });
 }

@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 22,
+  "implemented_trigger_count": 23,
   "active_trigger_ids": [
     1,
     2,
@@ -891,11 +891,18 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Pull Request Composer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Accept only a safe feature/* head branch and a distinct main or safe feature/* base branch",
+        "Validate a printable 1–120 character title, a bounded 1–20,000 character body and a boolean draft flag",
+        "Query all pull requests for the exact owner:head and base pair before creation; reuse an existing open PR rather than create a duplicate",
+        "Fail closed when duplicate lookup is unavailable, ambiguous, or an exact matching closed PR already exists",
+        "Create a PR only after a successful lookup confirms no existing PR; never enable maintainer modification",
+        "Support stacked PRs targeting a feature branch so dependent trigger work can preserve its dependency chain",
+        "Use the repository-scoped short-lived GitHub App client with pull_requests permission; expose no merge, close, branch-delete, deploy or publish operation",
+        "Run mocked API regression tests in CI; live GitHub App PR creation remains NOT TESTED"
       ]
     },
     {
