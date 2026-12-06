@@ -4352,3 +4352,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Workflow token distinction:** GitHub Actions automatically supplies a masked read-only GITHUB_TOKEN for checkout of this private OS-AI repository. It is not passed to the probe process and is not used for either GitHub REST API request. Probe API requests remain unauthenticated.
 - **Current PR:** #370 OPEN; Owner review/merge pending. No merge performed.
 - **Persistent runtime:** NOT ENABLED. No private repository access, write API, extra endpoint, secret, GitHub App, deployment or publishing.
+
+
+### Step 3 public live probe — final evidence
+
+- **PR:** #370, open for owner review; latest head `831c1014c597f33e9395f160d38064654b8d9555`.
+- **Negative test evidence:** GitHub Actions run `47624432773`, job `policy-and-negative-tests` PASS. DRDK-API-001 proposal tests 9/9 PASS; new probe negative tests 11/11 PASS.
+- **Live public API evidence:** same Actions run, job `public-live-metadata-probe` PASS. The unauthenticated probe completed exactly two GET requests to the approved repository and main-branch routes. It returned repository ID `1471727658`, canonical public repository identity, default branch `main`, and main SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Credential boundary:** probe code sends no Authorization header and uses no PAT, GitHub App or secret. GitHub Actions checkout receives its platform-provided read-only token for checkout only; that token is not passed to the probe process or API request.
+- **Workflow permissions:** `contents: read`; Actions log reports only read permissions (Contents and platform Metadata).
+- **Other workflow evidence:** all 9 PR workflows completed SUCCESS on this PR head.
+- **Scope:** no write methods, no private repository, no contents endpoint, no additional repository, no persistent runtime, no enrollment, no deployment, no publishing. Runtime remains disabled.
+- **Test-only failure history:** initial probe negative tests failed 2/11 due a fixture NameError; corrected. Latest exact-head run is fully green; original failure remains recorded as historical evidence.
