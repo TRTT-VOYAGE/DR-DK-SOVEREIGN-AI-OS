@@ -80,7 +80,7 @@ def _validate_request(request: Any) -> dict[str, Any]:
     constraints = _string_list(scope["constraints"], "constraints", 100, allow_empty=True)
 
     risk_tier = request["risk_tier"]
-    if risk_tier not in {"low", "medium", "high"}:
+    if not isinstance(risk_tier, str) or risk_tier not in {"low", "medium", "high"}:
         raise PlanRequestError("risk_tier_invalid")
 
     return {
