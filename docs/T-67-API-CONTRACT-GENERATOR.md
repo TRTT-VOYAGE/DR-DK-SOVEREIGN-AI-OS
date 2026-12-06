@@ -15,6 +15,9 @@ Supported methods are GET, POST, PUT, PATCH and DELETE. Supported auth modes are
 - Endpoint IDs, operation IDs and method/path pairs must be unique.
 - Each operation must define at least one 2xx response.
 - Schemas, response codes, methods, auth modes and server URLs are validated.
+- Server URLs are parsed as absolute URLs; remote URLs require HTTPS and embedded credentials/fragments are rejected.
+- Request and response content types must use media-type syntax; duplicate parameter name/location pairs and malformed path placeholders are rejected.
+- API-key security scheme names derive from unique endpoint IDs to prevent sanitized-name collisions.
 - Remote server URLs must use HTTPS; HTTP is accepted only for localhost.
 
 ## Safety and evidence boundary
@@ -25,3 +28,4 @@ Supported methods are GET, POST, PUT, PATCH and DELETE. Supported auth modes are
 
 ## Test
 node --test tests/test_api_contract_generator.mjs
+node --check agent-bridge/api-contract-generator.mjs
