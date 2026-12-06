@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
 from typing import Any
+from scripts.promote_godown_resource import validate_candidate
 
 SHA_RE=re.compile(r"^[0-9a-f]{40}$")
 
@@ -13,6 +14,10 @@ class ReceiptError(ValueError):
 def record_transfer(manifest:dict[str,Any],resource_id:str,transfer_commit:str,root:Path)->dict[str,Any]:
     if not SHA_RE.fullmatch(transfer_commit):
         raise ReceiptError("transfer_commit must be a full 40-character SHA")
+    try:
+        validate_candidate(manifest,resource_id)
+    except ValueError as exc:
+        raise ReceiptError(f"promotion approval gate failed: {exc}") from exc
     matches=[c for c in manifest.get("candidates",[]) if str(c.get("repository_id"))==str(resource_id)]
     if len(matches)!=1:
         raise ReceiptError("resource ID must match exactly one candidate")
