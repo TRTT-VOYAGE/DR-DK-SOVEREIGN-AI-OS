@@ -4426,3 +4426,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Operational boundary:** Tests use mocked fetch. Live GitHub App authentication and real-service file write are NOT TESTED. No merge, branch deletion, deployment, publication, secret mutation or production-setting change performed.
 - **Status at entry:** Implementation files committed to feature branch; exact-head Actions and read-back verification pending.
 - **Marker:** `t57-scoped-file-writer-20261206`
+
+
+### T-57 exact-head verification addendum — 2026-12-06
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/417
+- **Exact head:** `263a11d17d744941d44a6033872d77d78f4d6f41`; PR #417 remains OPEN and UNMERGED, based on T-56 branch `feat/t56-feature-branch-builder-20261206`.
+- **GitHub Actions:** 10/10 workflow runs completed SUCCESS at the exact head. Relevant run: Governance Contract Validation [47694516104](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47694516104).
+- **Focused tests:** `node --test tests/test_kings_trigger_github_write_client.mjs` — 19/19 PASS, 0 failures. `node --test tests/test_dk_os_ai_trigger.mjs` — 6/6 PASS, 0 failures. Governance CI also passed the scoped GitHub write-client contract-test step and adapter syntax check.
+- **Other exact-head CI:** Diamond King Hub Validation, Documentation Build, Local Brain Starter CI, Godown Promotion Gate, Sovereign Command Router, T-40 Evidence Ledger, Read-only Metadata API Proposal Validation, DR-DK Regression Test Runner — all SUCCESS.
+- **Read-back:** GitHub feature-branch fetch confirmed the writer module, both test files, registry, T-57 documentation and append-only memory marker. Registry shows 22 implemented records; active IDs remain unchanged and exclude T-57.
+- **Safety:** No live GitHub App file-write was executed. Production integration remains NOT TESTED. No merge, branch deletion, deployment, publication, secret mutation or production-setting change.
+- **Marker:** `t57-scoped-file-writer-exact-head-ci-pass-20261206`
