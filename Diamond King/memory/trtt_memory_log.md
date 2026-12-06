@@ -4585,3 +4585,14 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Trigger 01 result:** repository identity and admin access PASS for all seven; open PR/Issue and workflow-file inventory captured; branch-protection detail, full branch pagination, Actions run health, test baseline, and PR exact-head mergeability remain NOT VERIFIED / NOT TESTED.
 - **Next:** Trigger 02 will inventory all branches and map each open PR to its head/base branch, ahead/behind status, and mergeability without deleting branches.
 - **Marker:** trigger-01-seven-repo-github-baseline-20261206
+
+
+### Trigger 01 PR validation addendum — PR #382
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/382
+- **Initial PR head:** `0475b02847d043977424d7d9df9029f1aa406b9e`.
+- **Exact-head checks:** all six GitHub Actions check runs completed with `success`: `check`, `policy-and-negative-tests`, `validate-promotion-gate`, `validate`, `Validate and route selected trigger`, and `public-live-metadata-probe`.
+- **Mergeability:** GitHub pull request API reported `mergeable=true`, `mergeable_state=clean` for the initial PR head after checks completed.
+- **Read-back:** append-only log fetched from the feature branch; marker `trigger-01-seven-repo-github-baseline-20261206` and the audit entry were present.
+- **Owner action:** PR remains OPEN and UNMERGED for owner review. No merge or deployment performed.
+- **Marker:** trigger-01-pr382-exact-head-checks-pass-20261206
