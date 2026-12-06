@@ -51,8 +51,17 @@ def validate_candidate(manifest: dict[str, Any], resource_id: str) -> dict[str, 
         raise PromotionError("approved_at is required")
     if not SHA_RE.fullmatch(str(candidate.get("source_commit_sha",""))):
         raise PromotionError("exact 40-character source_commit_sha is required")
-    if not candidate.get("repository") or "/" not in candidate["repository"]:
-        raise PromotionError("source repository must be owner/name")
+    if not candidate.get("repository") or not candidate["repository"].startswith("TRTT-VOYAGE/"):
+        raise PromotionError("source repository must be a registered TRTT-VOYAGE owner/name")
+    if not str(candidate.get("repository_id", "")).isdigit():
+        raise PromotionError("repository_id must be the exact numeric GitHub repository ID")
+    if not isinstance(candidate.get("source_branch"), str) or not candidate["source_branch"]:
+        raise PromotionError("source_branch must be pinned")
+    source_registry = manifest.get("source_registry", {})
+    if source_registry.get("repository") != "TRTT-VOYAGE/DK-IDEAS-GODOWN":
+        raise PromotionError("source registry identity mismatch")
+    if not SHA_RE.fullmatch(str(source_registry.get("main_commit", ""))) or not SHA_RE.fullmatch(str(source_registry.get("registry_blob_sha", ""))):
+        raise PromotionError("Godown source registry commit and blob must be pinned")
     for gate in REQUIRED_REVIEWS:
         if candidate.get("reviews",{}).get(gate) != "PASS":
             raise PromotionError(f"reviews.{gate} must be PASS")
@@ -95,30 +104,57 @@ def decode_github_file(payload: dict[str,Any], expected_sha: str) -> bytes:
         raise PromotionError("binary/non-UTF-8 source files are blocked") from exc
     return raw
 
-def fetch_source_file(repository: str, commit_sha: str, path: str, token: str) -> dict[str,Any]:
-    encoded = urllib.parse.quote(path,safe="/")
-    query = urllib.parse.urlencode({"ref":commit_sha})
-    url = f"https://api.github.com/repos/{repository}/contents/{encoded}?{query}"
+class NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        return None
+
+def github_get_json(url: str, token: str) -> dict[str,Any]:
     request = urllib.request.Request(url,headers={
         "Accept":"application/vnd.github+json","Authorization":f"Bearer {token}",
         "X-GitHub-Api-Version":"2022-11-28","User-Agent":"DR-DK-Godown-Promotion-Worker"
     },method="GET")
+    opener = urllib.request.build_opener(NoRedirectHandler())
     try:
-        with urllib.request.urlopen(request,timeout=20) as response:
+        with opener.open(request,timeout=20) as response:
             if response.status != 200:
-                raise PromotionError(f"GitHub source read returned HTTP {response.status}")
+                raise PromotionError(f"GitHub API read returned HTTP {response.status}")
             data = response.read(MAX_FILE_BYTES*2)
     except urllib.error.HTTPError as exc:
-        raise PromotionError(f"GitHub source read failed with HTTP {exc.code}") from exc
+        raise PromotionError(f"GitHub API read failed with HTTP {exc.code}; redirects are not followed") from exc
     except urllib.error.URLError as exc:
-        raise PromotionError(f"GitHub source read failed: {exc.reason}") from exc
+        raise PromotionError(f"GitHub API read failed: {exc.reason}") from exc
     try:
         return json.loads(data.decode("utf-8"))
     except (UnicodeDecodeError,json.JSONDecodeError) as exc:
-        raise PromotionError("GitHub source response was not valid JSON") from exc
+        raise PromotionError("GitHub API response was not valid JSON") from exc
+
+def verify_source_identity(candidate: dict[str,Any], metadata: dict[str,Any]) -> None:
+    if str(metadata.get("id")) != str(candidate.get("repository_id")):
+        raise PromotionError("live GitHub repository ID does not match the manifest")
+    if metadata.get("full_name") != candidate.get("repository"):
+        raise PromotionError("live GitHub canonical repository name does not match the manifest")
+    if metadata.get("default_branch") != candidate.get("source_branch"):
+        raise PromotionError("live GitHub default branch does not match the manifest")
+    if metadata.get("archived") is True:
+        raise PromotionError("archived source repositories are blocked")
+    expected_fork = candidate.get("source_class") == "fork"
+    if metadata.get("fork") is not expected_fork:
+        raise PromotionError("live fork status does not match the registered source class")
+
+def fetch_repository_metadata(candidate: dict[str,Any], token: str) -> dict[str,Any]:
+    metadata = github_get_json(f"https://api.github.com/repos/{candidate['repository']}",token)
+    verify_source_identity(candidate,metadata)
+    return metadata
+
+def fetch_source_file(repository: str, commit_sha: str, path: str, token: str) -> dict[str,Any]:
+    encoded = urllib.parse.quote(path,safe="/")
+    query = urllib.parse.urlencode({"ref":commit_sha})
+    url = f"https://api.github.com/repos/{repository}/contents/{encoded}?{query}"
+    return github_get_json(url,token)
 
 def promote(manifest:dict[str,Any],resource_id:str,token:str,output_root:Path)->list[str]:
     candidate=validate_candidate(manifest,resource_id)
+    fetch_repository_metadata(candidate,token)
     total=0
     written=[]
     for entry in candidate["files"]:
