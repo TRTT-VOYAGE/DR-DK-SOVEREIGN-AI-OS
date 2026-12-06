@@ -71,7 +71,7 @@ function validateArchitecture(architecture) {
   return { value: { architectureStyle: style.value, components, securityControls: controls.value, deploymentUnits: deployments.value } };
 }
 function markdownEscape(value) {
-  return String(value).replace(/\\/g, "\\\").replace(/[\\`*_{}\[\]<>|]/g, "\\$&").replace(/\n/g, " ");
+  return String(value).split("|").join("\\|").replace(/\r?\n/g, " ");
 }
 function packageJson(name, version, license) {
   return JSON.stringify({ name, version, private: true, license, type: "module", scripts: { test: "node --test", check: "node --check src/app.mjs" }, engines: { node: ">=20" } }, null, 2) + "\n";
