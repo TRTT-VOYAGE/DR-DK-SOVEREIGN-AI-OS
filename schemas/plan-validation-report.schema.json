@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/plan-validation-report.schema.json",
+  "title": "DR-DK Plan Validation Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "valid", "errors", "warnings", "plan_id", "execution_permitted"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "valid": {"type": "boolean"},
+    "errors": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "plan_id": {"type": ["string", "null"]},
+    "execution_permitted": {"const": false}
+  }
+}
