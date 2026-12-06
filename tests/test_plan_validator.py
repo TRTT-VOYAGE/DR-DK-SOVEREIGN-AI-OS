@@ -57,7 +57,7 @@ class PlanValidatorTests(unittest.TestCase):
         self.assertIn("allowed_paths_widened_or_changed", errors)
 
     def test_rejects_dependency_unknown_self_and_order_errors(self):
-        for dependency, expected in (("S99", "dependency_unknown"), ("S02", "dependency_self_reference")):
+        for dependency, expected in (("S99", "dependency_unknown"), ("S01", "dependency_self_reference")):
             bad = copy.deepcopy(self.plan)
             bad["steps"][0]["depends_on"] = [dependency]
             self.assertIn(expected, validate_plan(bad)["errors"])
