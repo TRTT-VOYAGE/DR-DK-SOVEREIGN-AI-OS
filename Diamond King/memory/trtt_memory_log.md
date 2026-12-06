@@ -4631,3 +4631,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** 7 focused test cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
 - **Live integration:** NOT TESTED. No external template source or license was independently inspected.
 - **Marker:** `t65-starter-template-selector-20261206`
+
+
+## 2026-12-06 — T-66 Application Scaffold Builder
+
+- **Canonical trigger:** T-66 / `application-scaffold-builder`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t066-application-scaffold-builder-20261206`, created from T-65 PR #426 exact head `cd5eaef742c0de324e857e807f418358b92ca7f8`.
+- **Implementation:** Added deterministic `buildApplicationScaffold` producing in-memory file manifests for Node API, Worker API and static web profiles. Outputs README, package metadata, ignore rules, source entrypoint, tests, architecture-input document and a CI workflow.
+- **Inputs:** Validated T-63-style product summary/version/functional requirements and T-64-style architecture components/security controls/deployment units, plus profile, npm package manager, license metadata and safe package slug.
+- **Safety:** No filesystem writes, repository mutation, cloning, external template fetches, third-party runtime dependencies, infrastructure provisioning or deployment. Product features are not invented or implemented; scaffold is explicitly `SCAFFOLD_ONLY`. Project names are escaped in HTML; duplicate output paths are rejected. Security approval and deployment authorization remain false.
+- **Files:** `agent-bridge/application-scaffold-builder.mjs`, `tests/test_application_scaffold_builder.mjs`, `docs/T-66-APPLICATION-SCAFFOLD-BUILDER.md`, registry, registry contract test, Governance Contract Validation workflow and this append-only memory log.
+- **Registry:** T-66 marked implemented / deterministic_ci; implementation count updated from 30 to 31; active trigger IDs unchanged.
+- **Tests:** 7 focused cases authored, including all three profiles, invalid inputs, path uniqueness, HTML escaping and no-write safety. Local execution not claimed; exact-head GitHub Actions evidence pending.
+- **Live integration:** NOT TESTED. Generated scaffold files were not written into a product repository.
+- **Marker:** `t66-application-scaffold-builder-20261206`
