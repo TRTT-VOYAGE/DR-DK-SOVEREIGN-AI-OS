@@ -78,6 +78,10 @@ class PlanGeneratorTests(unittest.TestCase):
         with self.assertRaises(PlanRequestError):
             generate_plan(request(scope=bad_scope))
 
+    def test_rejects_invalid_risk_tier_type(self):
+        with self.assertRaises(PlanRequestError):
+            generate_plan(request(risk_tier=[]))
+
     def test_rejects_duplicate_paths_and_control_characters(self):
         duplicate_scope = {"allowed_paths": ["docs/a.md", "docs/a.md"], "excluded_actions": ["delete"], "constraints": []}
         with self.assertRaises(PlanRequestError):
