@@ -4475,3 +4475,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Re-ran global open backlog search after closure: 25 open PRs and 3 open Issues remain across the nine designated repositories; all three open Issues are daily SaaS Factory work triggers #347, #268 and #248. They remain open because their build tasks are not yet completed.
 - Updated the owner map's OS-AI PR evidence and backlog note to include PR #377 and the corrected 25/3 counts.
 - **Marker:** nine-repository-audit-correction-pr285-merged-issue286-closed-20261206
+
+
+## 2026-12-06 — Corrected nine-repository open backlog snapshot
+
+- Repeated per-repository open PR and open Issue queries for all nine immutable-ID-verified repositories.
+- Correct current totals: **21 open PRs and 3 open Issues**. The only open Issues are DR-DK-SOVEREIGN-AI-OS #347, #268 and #248. Issue #286 is closed as completed after PR #285 merge evidence was confirmed.
+- Open PR distribution: Publishing Website 2; OS-AI 11; Command Center 1; Learning Journey 1; DR-DK-SAAS-NEW 1; ABU-TAHER 1; Ideas Godown 3; Private Vault 0; ALL-BACK-UP 1.
+- Updated every row's current open PR evidence and added the explicit backlog snapshot to the owner map. No PR was merged and no issue was closed in this correction step.
+- The 4 failed workflow jobs on PR #377's then-current head were requested for rerun. Rerun requests accepted; final job results are pending.
+- **Marker:** nine-repository-backlog-corrected-20261206
