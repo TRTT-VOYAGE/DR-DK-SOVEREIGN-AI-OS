@@ -1,0 +1,54 @@
+name: T-37 Code Provenance Tracker Validation
+
+on:
+  pull_request:
+    paths:
+      - "registry/repository-provenance.json"
+      - "inventory/t32-fork-parent-license-map-2026-12-05.json"
+      - "scripts/code_provenance_tracker.py"
+      - "schemas/code-provenance-report.schema.json"
+      - "tests/test_code_provenance_tracker.py"
+      - "docs/CODE-PROVENANCE-TRACKER.md"
+      - ".github/workflows/code-provenance-tracker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t37-code-provenance-tracker
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Test read-only code provenance report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile tracker
+        run: python -m py_compile scripts/code_provenance_tracker.py
+      - name: Run T-37 unit tests
+        run: python -m unittest tests.test_code_provenance_tracker -v
+      - name: Build report from checked-in metadata (no network)
+        run: python scripts/code_provenance_tracker.py --output "$RUNNER_TEMP/code-provenance-report.json"
+      - name: Verify generated report contract
+        env:
+          RUNNER_TEMP: ${{ runner.temp }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from scripts.code_provenance_tracker import validate_report
+          report = json.loads((Path(os.environ["RUNNER_TEMP"]) / "code-provenance-report.json").read_text(encoding="utf-8"))
+          errors = validate_report(report)
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print(json.dumps(report["counts"], sort_keys=True))
+          PY
