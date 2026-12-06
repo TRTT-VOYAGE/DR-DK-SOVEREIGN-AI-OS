@@ -4449,3 +4449,11 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated the validator's expected canonical name to match live GitHub metadata. Historical ALL-LIVE alias remains documented in the owner-map evidence and prior append-only history; no repository ID or role changed.
 - Change is on the existing feature branch for PR #377 only. The workflow will rerun on the new exact head; test result remains PENDING until GitHub Actions reports it.
 - **Marker:** nine-repository-owner-map-validator-canonical-rename-fix-20261206
+
+
+## 2026-12-06 — Canonical owner-map full-name regression repair
+
+- Exact-head PR #377 checks exposed that the refreshed owner-map rows had been written with bare repository slugs in the `repository` field rather than canonical `owner/name` identities. The validator and routing tests correctly require full names.
+- Corrected all nine `repository` fields to `TRTT-VOYAGE/<canonical-name>` and rebuilt each URL from the exact full name. Immutable IDs, roles, visibility, default branches, readiness scores and PR evidence were preserved.
+- Re-ran the validator contract in the audit process: exactly nine expected full names, unique identities, matching URLs, and unchanged arithmetic mean 29.4%. This is a structural pre-check; GitHub Actions exact-head rerun remains the authoritative CI evidence.
+- **Marker:** nine-repository-owner-map-full-name-regression-fix-20261206
