@@ -4577,3 +4577,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** no merge, no branch deletion or rewrite, no main write, no secrets, no deployment/publishing, no production setting or visibility change. Private Godown and Private Vault contents were not opened or altered.
 - **Trigger 02 result:** inventory/dependency audit PASS; all-PR merge readiness PARTIAL / BLOCKED by listed CI failures and missing workflow evidence. Owner retains all merge authority.
 - **Marker:** trigger-02-seven-repo-branch-pr-readiness-20261206
+
+
+### Trigger 02 validation addendum — report PR #384 and Private Vault PR #345
+
+- **Trigger 02 report PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/384
+- **Final PR head:** `22c7e2568aeda993347d3c96891a3d63d6c592e0`.
+- **Exact-head checks:** 7/7 GitHub check runs completed with `success`: `public-live-metadata-probe`, `Validate and route selected trigger`, `Build MkDocs handbook`, `validate-promotion-gate`, `validate`, `policy-and-negative-tests`, and `check`.
+- **PR mergeability:** GitHub reports `mergeable=true`, `mergeable_state=clean`; PR remains OPEN and UNMERGED.
+- **Read-back:** Trigger 02 report and this append-only memory marker were fetched from the feature branch and verified.
+- **PR #345 clarification:** previous owner-map validator failure was caused by an empty `blockers` array in its older branch snapshot. A non-empty governance blocker was added to that PR branch without accessing Private Vault contents. The current PR head then reported `mergeable=false`, `mergeable_state=dirty`; current main already records Private Vault visibility as private and has a non-empty blocker. PR #345 is therefore marked SUPERSEDED / DIRTY candidate; its latest branch check is not proven green and owner review is required before any action.
+- **No merge or branch deletion:** none performed.
+- **Marker:** trigger-02-pr384-seven-checks-pass-pr345-superseded-20261206
