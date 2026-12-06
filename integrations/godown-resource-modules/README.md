@@ -5,8 +5,8 @@ One independently addressable module folder is provided for each of the 30 repos
 - 30 repository folders across 10 categories.
 - Source repositories remain separate and unchanged; no code, workflows, assets, secrets, dependencies or data were copied or executed.
 - All candidates remain HOLD; owner approval=false; transfer=NOT_TRANSFERRED.
-- Central index: [module catalog](../../../registry/godown-resource-module-catalog.json).
-- Source decision blueprint: [30-resource promotion plan](../../../registry/godown-30-resource-promotion-plan.json).
+- Central index: [module catalog](../../registry/godown-resource-module-catalog.json).
+- Source decision blueprint: [30-resource promotion plan](../../registry/godown-30-resource-promotion-plan.json).
 
 | Category | Count |
 |---|---:|
