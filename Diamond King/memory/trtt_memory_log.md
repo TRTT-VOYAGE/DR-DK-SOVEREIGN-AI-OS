@@ -4329,3 +4329,13 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Correction:** replaced the fixture path check with the already imported exact `REPOSITORY_PATH` constant in `tests/test_read_only_github_metadata_probe.py`.
 - **Fix commit:** `0e14487f5f31f3433d9e64a668541f2e657c1279`.
 - **Live probe:** NOT RUN while negative tests were failing. Awaiting Actions on corrected exact head.
+
+
+
+### Step 3 live API probe result — PR #370
+
+- **Negative tests:** corrected run PASS (11 probe tests plus 9 proposal-policy tests; verified in the successful policy-and-negative-tests job).
+- **Live unauthenticated API probe:** FAIL — GitHub REST returned HTTP 403. The live job was reached only after all negative tests passed. No write request was made and no Authorization header was sent.
+- **Diagnostic correction:** updated the probe to report the specific allowlisted path and classify rate-limit responses without printing raw response bodies or runner IP addresses.
+- **Current status:** real-service unauthenticated access is BLOCKED/FAIL pending a diagnostic rerun. No fallback to a token, GitHub App, private permission, alternate endpoint, or different repository is allowed.
+- **Next:** rerun the exact approved probe after the safe diagnostic change; if HTTP 403 persists, record the API provider/rate-limit restriction as the blocker. Keep the live probe status FAIL until a real unauthenticated 200 response validates both endpoints.
