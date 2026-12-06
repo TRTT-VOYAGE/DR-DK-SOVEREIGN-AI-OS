@@ -34,8 +34,8 @@
         "Real Blogger OAuth connection and draft create/read-back have not been independently verified",
         "Cross-repository OS control-plane connection not proven"
       ],
-      "latest_main_commit": "4ff7205d197a31e717745b004ca5b46627fe3ee6",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/commit/4ff7205d197a31e717745b004ca5b46627fe3ee6",
+      "latest_main_commit": "188945383889746e201c0a86662997f37f98ca2e",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/commit/188945383889746e201c0a86662997f37f98ca2e",
       "readme_blob_sha": "f510880a639a1ca93ec52b207ddef78d8c43a083",
       "current_open_or_recent_pr_evidence": [
         "#189 open — README/content-pipeline SVG identity",
@@ -61,8 +61,8 @@
         "Cross-repository write orchestration not proven",
         "Blogger API draft creation and read-back not implemented or tested; handoff exporter is local/offline only"
       ],
-      "latest_main_commit": "18b0334e4ea644856dc10857b1d9cf4c592737c7",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commit/18b0334e4ea644856dc10857b1d9cf4c592737c7",
+      "latest_main_commit": "2a5a5a063c7dbee27296ea2b62798b79cba82160",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commit/2a5a5a063c7dbee27296ea2b62798b79cba82160",
       "readme_blob_sha": "f4dff59791a03f286bf2b9fd52e7ed97bcc09e10",
       "current_open_or_recent_pr_evidence": [
         "#377 open — live nine-repository backlog audit and canonical identity refresh",
@@ -95,8 +95,8 @@
       "blockers": [
         "End-to-end trigger execution across all nine repos not proven"
       ],
-      "latest_main_commit": "b66e82c455f6c1f6e3b03f7ef86d5cf1d485dfc3",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/commit/b66e82c455f6c1f6e3b03f7ef86d5cf1d485dfc3",
+      "latest_main_commit": "61df64eeb9a44956389ddc7aacac6ca267694e73",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/commit/61df64eeb9a44956389ddc7aacac6ca267694e73",
       "readme_blob_sha": "2f950c63eedc3ed4a94a1acfe2c65466e4510076",
       "current_open_or_recent_pr_evidence": [
         "#365 open — README identity"
@@ -119,8 +119,8 @@
       "blockers": [
         "No tested OS execution integration"
       ],
-      "latest_main_commit": "7aa28880e5dd3d3a252f0a7d0b044945f595a46b",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/commit/7aa28880e5dd3d3a252f0a7d0b044945f595a46b",
+      "latest_main_commit": "cd4317df10295d230838b249ca84a41f1846837e",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/commit/cd4317df10295d230838b249ca84a41f1846837e",
       "readme_blob_sha": "f9680777e6a06cfd842c5bdba82d009e21577ba0",
       "current_open_or_recent_pr_evidence": [
         "#36 open — README identity"
@@ -144,8 +144,8 @@
         "Unified OS build/release integration not proven",
         "Hosted multi-user runtime not proven"
       ],
-      "latest_main_commit": "b495a8d788de87f2a63d8fa5064a9bb37d373024",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/commit/b495a8d788de87f2a63d8fa5064a9bb37d373024",
+      "latest_main_commit": "d15cde155fcdbd9fd4b47e07be3bcaf87526b166",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/commit/d15cde155fcdbd9fd4b47e07be3bcaf87526b166",
       "readme_blob_sha": "c783905847ee78826b089e4a644c32c14efbbdaa",
       "current_open_or_recent_pr_evidence": [
         "#22 open — README identity"
@@ -168,8 +168,8 @@
       "blockers": [
         "Evidence synchronization is not tested"
       ],
-      "latest_main_commit": "591b14ec592afc97e1139f30cc5e3d61a305cb9d",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/commit/591b14ec592afc97e1139f30cc5e3d61a305cb9d",
+      "latest_main_commit": "b33ddd3583e8958965e9520754ba9ecd78071668",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/commit/b33ddd3583e8958965e9520754ba9ecd78071668",
       "readme_blob_sha": "67a83ab57632364c43d21a3e9e5f235e797e241e",
       "current_open_or_recent_pr_evidence": [
         "#30 open — profile SVG identity"
@@ -193,8 +193,8 @@
         "Approved-idea routing not demonstrated",
         "Per-module provenance and license review remains required"
       ],
-      "latest_main_commit": "2c30139ae7eb93b45a36856e03b925674599985d",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/commit/2c30139ae7eb93b45a36856e03b925674599985d",
+      "latest_main_commit": "2fbab54d1c32673c68c2014b641aac180011d508",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/commit/2fbab54d1c32673c68c2014b641aac180011d508",
       "readme_blob_sha": "875b787705879fda262c4f7168c855350e33047d",
       "current_open_or_recent_pr_evidence": [
         "#38 open — fail-closed resource intake",
@@ -220,8 +220,8 @@
       "blockers": [
         "Backup/restore verification and sensitive-content access audit remain NOT TESTED"
       ],
-      "latest_main_commit": "7c171bc867bd9b43b6449a0343f5cc6d008f173e",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/commit/7c171bc867bd9b43b6449a0343f5cc6d008f173e",
+      "latest_main_commit": "3eee53d368a3177b80e41620e5e8cfdad670b3b6",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/commit/3eee53d368a3177b80e41620e5e8cfdad670b3b6",
       "readme_blob_sha": "9f9cfcb1a6880bd591bd8ae98ceb2c23899de61a",
       "current_open_or_recent_pr_evidence": [],
       "last_identity_verified": "2026-12-06"
@@ -242,8 +242,8 @@
       "blockers": [
         "Automated backup and restore verification not established"
       ],
-      "latest_main_commit": "b593b6431f39b622635b4203222e7451bbe75727",
-      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/commit/b593b6431f39b622635b4203222e7451bbe75727",
+      "latest_main_commit": "782802053c845409d5952e7d62522ef9624f8d41",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/commit/782802053c845409d5952e7d62522ef9624f8d41",
       "readme_blob_sha": "221202435e94a67edcfc89ee04836aa6b41afa18",
       "current_open_or_recent_pr_evidence": [
         "#4 open — backup README identity"
