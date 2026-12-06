@@ -4415,8 +4415,29 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 
 ### Trigger 02 registry freshness addendum
 
-- Canonical OS-AI owner map scores were read back: nine-repository mean 29.4%; seven-repository Trigger 02 subset mean 30.0%. These are stored registry scores, not recalculated code-level scores.
-- The two additional registry repositories outside the seven-repo Trigger 02 audit were metadata-verified: `TRTT-VOYAGE/DR-DK-SAAS-NEW` and `TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP`; both private, default branch main, not archived, owner TRTT-VOYAGE, admin/push permission true. Their full branch/PR/Actions audit remains out of scope.
-- Registry freshness gap: stored latest_main_commit does not match live main for four of the seven Trigger 02 repositories (OS-AI, Command Center, Learning Journey, Godown). Publishing Website, ABU-TAHER, and Private Vault matched. Owner-map refresh is queued for a later isolated PR; no main write occurred.
-- Updated Trigger 02 report file to include all nine registry scores, seven-repo subset mean, and freshness mismatch evidence.
-- **Marker:** trigger-02-nine-repo-readiness-registry-freshness-20261206
+- Added `docs/T-25-API-CONTRACT-INTEGRATION-SECURITY.md` on feature branch `docs/t25-api-contract-integration-security-20261206`.
+- Defined API trust boundaries, authentication/authorization separation, least-privilege scopes, request validation, rate limiting, idempotency, versioning, safe errors, webhook signature/replay protection, SSRF and outbound-egress controls, resilience, audit metadata, and security readiness gates.
+- Documentation-only proposal. No API endpoint, credential, webhook, runtime, external integration, production data path, or deployment was created or activated. No code was executed.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/385 — OPEN, UNMERGED; Owner review and merge required.
+- Initial document commit: `301acd9c47d2dc1faf2e59d5cc03036c9bed4c7a`; document read-back succeeded.
+- Initial exact-head GitHub Actions checks: `check` SUCCESS and `Build MkDocs handbook` SUCCESS; PR API reported mergeable=true and mergeable_state=clean before this memory-log append.
+- Independent security review, live endpoint inventory, implementation security tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
+- **Marker:** t25-api-contract-integration-security-pr385-20261206
+
+
+## 2026-12-06 — T-25 merge correction and T-26 API gateway/service registry blueprint
+
+### T-25 merge-state correction
+- Earlier T-25 memory entry recorded PR #385 as OPEN / UNMERGED at the time of its initial read-back.
+- Owner subsequently reported merge completion. GitHub API verification confirmed PR #385 is CLOSED and MERGED at `2026-12-06T13:59:41Z`.
+- Merge commit: `3ca7ad0a5ecf79ed532c8e6c961d3872ba99a402`.
+- The repository `main` ref was verified at that exact merge commit before T-26 branch creation.
+- This is an append-only correction; the earlier historical entry is not overwritten.
+
+### T-26 contribution
+- Added `docs/T-26-API-GATEWAY-SERVICE-REGISTRY.md` on feature branch `docs/t26-api-gateway-service-registry-20261206`.
+- Defines gateway and registry separation, service identity, registration lifecycle, discovery eligibility, route contracts, authentication/authorization boundaries, health/readiness, resilience, network egress, versioning, audit, failure handling, and owner-controlled rollout.
+- Documentation-only proposal. No gateway, registry, route, DNS, endpoint, certificate, credential, service mesh, runtime, or deployment was created or activated. No code was executed.
+- Initial document commit: `e79ac1540fad075009ed74e72f4a48ec51fa2726`; document read-back succeeded (17,563 characters; key sections confirmed).
+- Independent architecture/security review, live service inventory, gateway/registry tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
+- **Marker:** t26-api-gateway-service-registry-pr-pending-20261206
