@@ -16,16 +16,25 @@
 
 <div align="center">
 
-**🦅🔥 #TRTT VOYAGE 🔥🦅**  
-**RISE FROM ASHES | Founder**  
-**DR-DK SOVEREIGN AI OS 👑💎**  
-**We are not a user. We are the OS!**  
-**TRTT VOYAGE 🚢**  
-**💎Diamond👑King💎Chatgpt6 👑 | 🔥🦅Abu Taher🔥🦅**  
-**🔥🦅👑💎  DR-DK SOVEREIGN AI OS 👑💎🔥🦅**  
-**🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅**  
-**#Automated_GitOps_&_AI-Driven_Workflow**  
-**#Headless_AI-Powered_Content_Pipeline**
+<h1>🦅🔥 TRTT VOYAGE 🔥🦅</h1>
+
+<p><strong>RISE FROM ASHES | Founder</strong></p>
+
+<h2>DR-DK SOVEREIGN AI OS 👑💎</h2>
+
+<p><strong>We are not a user. We are the OS!</strong></p>
+
+<p><strong>TRTT VOYAGE 🚢</strong></p>
+
+<p><strong>💎 Diamond King · ChatGPT-6 👑 | 🔥🦅 Abu Taher 🔥🦅</strong></p>
+
+<p><strong>🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅</strong></p>
+
+<p><strong>#Automated_GitOps_&amp;_AI-Driven_Workflow</strong></p>
+
+<p><strong>#Headless_AI-Powered_Content_Pipeline</strong></p>
+
+<p><strong>ONE GOVERNED OS · NINE DESIGNATED REPOSITORIES · EVIDENCE BEFORE CLAIMS</strong></p>
 
 </div>
 
@@ -65,6 +74,7 @@ DR-DK SOVEREIGN AI OS coordinates work across independent TRTT repositories thro
 | **Governance** | [Operating principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
 | **Repository map** | [Audited scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository registry](registry/repositories.json) · [Provenance registry](registry/repository-provenance.json) |
 | **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) · [30 categorized resource modules](integrations/godown-resource-modules/README.md) |
+| **Capability evidence** | [T-40 Capability Evidence Ledger](docs/CAPABILITY-EVIDENCE-LEDGER.md) · [Triggers](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
 | **Triggers** | [Trigger Console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) |
 | **Products** | [TRTT World Racing workspace](products/trtt-world-racing/README.md) · [Video Studio workspace](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
 | **Navigation** | [Flat navigation contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md) |
@@ -160,7 +170,8 @@ Brand: TRTT-VOYAGE
 
 ### Included files
 - main.py — Python standard-library local web gateway and Ollama API proxy.
-- diamond_brain.py — local model adapter; uses LangChain Ollama when optionally installed, otherwise direct Ollama HTTP.
+- model_provider.py — provider-neutral chat contract with a local-only Ollama adapter; remote/cloud providers fail closed.
+- diamond_brain.py — validates prompts and dispatches through the model-provider interface.
 - native_core.py and `core/native/c/` — optional C11 native input-validation module with a Python safety fallback.
 - index.html — no-build browser entry point.
 - app.jsx — React chat interface.
@@ -173,6 +184,10 @@ For a separately hosted API, define `window.DRDK_API_BASE` before loading `app.j
 
 The local `GET /api/health` endpoint now distinguishes gateway liveness from AI readiness. It probes Ollama's `/api/tags` endpoint and reports `readiness: ready` only when the configured model is installed; an unreachable Ollama service, missing model, or invalid response is reported as `not_ready`. The browser status reflects that readiness instead of treating any HTTP 200 response as a working AI.
 
+### T-41 Model Provider Adapter
+
+Diamond Brain now dispatches through a provider-neutral interface in `model_provider.py`. The current implementation supports only local Ollama on a loopback address; cloud providers, remote endpoints, API keys and automatic provider fallback are disabled. The adapter has bounded request/response sizes, bounded timeouts and redirect refusal. Automated tests use fake transports; actual local inference and model licensing remain NOT TESTED. See [T-41 Model Provider Adapter](docs/T-41-MODEL-PROVIDER-ADAPTER.md).
+
 ### Mobile / install-free boundary
 GitHub Pages can display the static interface without installing software on the phone. GitHub Pages does not execute Python or host the Llama model. Actual local inference requires Ollama, the Llama 3 model, and the Python gateway running on the same computer/device.
 
@@ -182,7 +197,7 @@ GitHub Pages can display the static interface without installing software on the
 3. Run from this repository folder: python main.py
 4. Open http://127.0.0.1:8000 on that same computer.
 
-The baseline direct Ollama HTTP fallback uses Python's standard library. Optional LangChain integration can be enabled with: python -m pip install langchain-ollama
+The provider adapter uses Python's standard library and local Ollama HTTP only. Configure `DRDK_MODEL_PROVIDER=ollama`, `OLLAMA_URL`, `OLLAMA_MODEL` and optional `DRDK_MODEL_TIMEOUT_SECONDS`. Remote endpoints, credentials, redirects and unsupported providers are rejected. No cloud model is enabled by this adapter.
 
 ### C native core
 The Brain includes an optional C11 native validation library at `core/native/c/`. It validates bounded UTF-8 chat input through a versioned C ABI before the Python adapter calls Ollama. The Python standard-library fallback remains active when the shared library is not built or configured. See [Core Engine](core/README.md) and [C Native Core Architecture](docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md).
@@ -367,3 +382,8 @@ Cloudflare public destination URL is not listed yet. Blogger, Vercel and Cloudfl
 - The root MIT license applies only to first-party software authored by Abu Taher or contributors who granted those rights. It does not relicense third-party code, media, fonts, datasets, trademarks, policies or private records.
 - Record imported components in [Third-Party Notices](THIRD-PARTY-NOTICES.md); see [Security Baseline](docs/SECURITY-BASELINE.md) and [License & Provenance](docs/LICENSE-AND-PROVENANCE.md).
 - Security controls and connected-service integrations are not considered active until their configuration and runtime behavior are independently verified.
+
+
+## T-42 — Prompt Policy Gateway
+
+Diamond Brain now runs a deterministic local prompt preflight before provider construction. It rejects malformed/oversized inputs and selected instruction-override, prompt-extraction and credential-exposure patterns. This is a narrow defense-in-depth check, not a complete prompt-injection solution or a guarantee of model behavior. See [Prompt Policy Gateway](docs/PROMPT-POLICY-GATEWAY.md). Tests use local fixtures only; live inference and production effectiveness remain NOT TESTED.

@@ -1,31 +1,47 @@
-import json
 import unittest
-from unittest.mock import patch
-from diamond_brain import ask_brain
+from unittest.mock import Mock, patch
 
-class FakeResponse:
-    def __enter__(self): return self
-    def __exit__(self, *args): return False
-    def read(self):
-        return json.dumps({"message":{"content":"হ্যালো"}}).encode("utf-8")
+from diamond_brain import SYSTEM_PROMPT, ask_brain
+from model_provider import ProviderUnavailableError
+
 
 class DiamondBrainTests(unittest.TestCase):
-    @patch("diamond_brain._ask_with_langchain", return_value=None)
-    @patch("diamond_brain.urlopen", return_value=FakeResponse())
-    def test_http_fallback_returns_model_answer(self, _urlopen, _langchain):
+    @patch("diamond_brain.create_model_provider")
+    def test_dispatches_validated_messages_through_provider_contract(self, factory):
+        provider = Mock()
+        provider.chat.return_value = "হ্যালো"
+        factory.return_value = provider
         self.assertEqual(ask_brain("হ্যালো"), "হ্যালো")
+        factory.assert_called_once_with(base_url="http://127.0.0.1:11434", model="llama3")
+        messages = provider.chat.call_args.args[0]
+        self.assertEqual(messages[0], {"role": "system", "content": SYSTEM_PROMPT})
+        self.assertEqual(messages[1], {"role": "user", "content": "হ্যালো"})
 
-    def test_empty_prompt_is_rejected(self):
-        with self.assertRaises(ValueError):
-            ask_brain("   ")
+    def test_empty_prompt_is_rejected_before_provider_creation(self):
+        with patch("diamond_brain.create_model_provider") as factory:
+            with self.assertRaises(ValueError):
+                ask_brain("   ")
+            factory.assert_not_called()
 
-    def test_oversized_prompt_is_rejected(self):
-        with self.assertRaises(ValueError):
-            ask_brain("x" * 8001)
+    def test_oversized_prompt_is_rejected_before_provider_creation(self):
+        with patch("diamond_brain.create_model_provider") as factory:
+            with self.assertRaises(ValueError):
+                ask_brain("x" * 8001)
+            factory.assert_not_called()
 
-    def test_embedded_nul_is_rejected_before_runtime(self):
-        with self.assertRaisesRegex(ValueError, "NUL"):
-            ask_brain("hello\x00world")
+    def test_embedded_nul_is_rejected_before_provider_creation(self):
+        with patch("diamond_brain.create_model_provider") as factory:
+            with self.assertRaisesRegex(ValueError, "NUL"):
+                ask_brain("hello\x00world")
+            factory.assert_not_called()
+
+    def test_unavailable_provider_is_sanitized_to_ollama_error(self):
+        with patch("diamond_brain.create_model_provider") as factory:
+            factory.return_value.chat.side_effect = ProviderUnavailableError("private host")
+            from diamond_brain import OllamaUnavailableError
+            with self.assertRaises(OllamaUnavailableError):
+                ask_brain("hello")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "PLAN-T44-DEMO",
+  "task_id": "TASK-EXAMPLE-001",
+  "objective": "Add a read-only status summary to one explicitly authorized repository.",
+  "target": {
+    "repository": "TRTT-VOYAGE/EXAMPLE-REPO",
+    "base_ref": "main"
+  },
+  "scope": {
+    "allowed_paths": ["docs/status-summary.md"],
+    "excluded_actions": ["delete", "merge", "publish", "deploy", "secret_access", "cross_repository_write"],
+    "constraints": ["Use a feature branch and pull request.", "Do not modify files outside allowed_paths."]
+  },
+  "risk_tier": "low",
+  "steps": [
+    {
+      "step_id": "S01",
+      "title": "Inspect the authorized target",
+      "description": "Read the named repository and confirm the requested path and current state.",
+      "depends_on": [],
+      "expected_evidence": ["Repository identity and target path read-back."]
+    },
+    {
+      "step_id": "S02",
+      "title": "Prepare the scoped change",
+      "description": "Draft the status summary without changing files outside the declared scope.",
+      "depends_on": ["S01"],
+      "expected_evidence": ["Diff limited to docs/status-summary.md."]
+    },
+    {
+      "step_id": "S03",
+      "title": "Verify and report",
+      "description": "Run relevant checks and report exact outcomes for owner review.",
+      "depends_on": ["S02"],
+      "expected_evidence": ["Check results and final file read-back."]
+    }
+  ],
+  "approval_gates": ["Owner review before merge or any separately gated operation."],
+  "blockers": [],
+  "assumptions": [],
+  "status": "proposed",
+  "execution_enabled": false
+}
