@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 8,
+  "implemented_trigger_count": 9,
   "active_trigger_ids": [
     1,
     2,
@@ -12,7 +12,8 @@
     5,
     6,
     7,
-    8
+    8,
+    37
   ],
   "rule": "A trigger is executable only when status is implemented and its acceptance checks are enforced. Planned triggers fail closed.",
   "triggers": [
@@ -529,11 +530,15 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Code Provenance Tracker",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build a deterministic report from repository-provenance.json and the T-32 fork parent/licence metadata map",
+        "Detect duplicate repository identities and flag upstream/licence metadata conflicts",
+        "Treat null and NOASSERTION licence values as UNKNOWN; never infer authorship or legal/commercial rights",
+        "Keep every record NOT_APPROVED and HOLD; no source code fetch, execution, network call or automatic promotion",
+        "Pass automated unit tests and the read-only GitHub Actions validation workflow"
       ]
     },
     {
