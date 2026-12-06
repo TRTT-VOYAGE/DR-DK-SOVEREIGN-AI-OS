@@ -651,18 +651,19 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Plan Generator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Define a bounded plan envelope for one explicit task, exact target repository/base ref and declared scope",
-        "Separate task planning from the existing Project Spawner product-brief/capability-contract workflow",
-        "Specify deterministic ordered steps, unique IDs, acyclic dependencies, evidence requirements, blockers and assumptions",
-        "Fail closed on malformed or contradictory inputs; never widen scope or infer repository aliases/permissions",
-        "Require explicit human approval gates for high-risk and excluded operations; execution remains disabled",
-        "Test the versioned schema and example; prove the planning contract performs no network, filesystem, GitHub, connector, model-provider or executor calls",
-        "Any future model-assisted path must pass T-42 Prompt Policy Gateway before provider creation",
-        "Runtime implementation, context retrieval, executor integration, GitHub writes, merge, deployment and live inference require a separate implementation checkpoint and remain unimplemented/not tested"
+        "Implement a deterministic local plan generator for one explicit task, exact target repository/base ref and declared scope",
+        "Validate the exact request shape, repository identifier, safe relative paths, duplicate entries, control characters and risk tier; reject unknown fields",
+        "Generate stable plan IDs, ordered steps, unique step IDs, acyclic dependencies, expected evidence, blockers and assumptions",
+        "Preserve objective, target and allowed paths; apply only the fixed safety denylist as additional scope narrowing",
+        "Emit status proposed and execution_enabled false for every generated plan",
+        "Require explicit owner approval gates for medium/high risk and a security/privacy gate for high risk",
+        "Tests prove deterministic serialization and no network, filesystem, GitHub, connector, model-provider or executor calls",
+        "Any future model-assisted path must pass T-42 Prompt Policy Gateway before provider creation; T-43 context must be explicitly supplied and validated",
+        "Diamond Brain/trigger integration, activation, executor operations, GitHub writes, merge, deployment and live inference remain separate and not enabled"
       ]
     },
     {
