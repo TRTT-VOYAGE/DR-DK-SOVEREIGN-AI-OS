@@ -157,7 +157,7 @@ test("validates pull request refs, title, body and draft type before network cre
   await assert.rejects(client.createPullRequest({...valid,branch:"main"}),/feature/);
   await assert.rejects(client.createPullRequest({...valid,base:"../main"}),/base/);
   await assert.rejects(client.createPullRequest({...valid,base:"feature/test"}),/must differ/);
-  await assert.rejects(client.createPullRequest({...valid,title:"\\u0000bad"}),/title/);
+  await assert.rejects(client.createPullRequest({...valid,title:"\u0000bad"}),/title/);
   await assert.rejects(client.createPullRequest({...valid,body:""}),/body/);
   await assert.rejects(client.createPullRequest({...valid,draft:"yes"}),/draft/);
   assert.equal(calls.length,0);
