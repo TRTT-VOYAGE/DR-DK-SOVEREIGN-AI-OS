@@ -191,9 +191,9 @@ ${markdownEscape(spec.problemStatement)}
 
 ## Development
 
-- Install: `npm install`
-- Test: `npm test`
-- Syntax check: `npm run check`
+- Install: npm install
+- Test: npm test
+- Syntax check: npm run check
 
 ## Functional requirements supplied
 
