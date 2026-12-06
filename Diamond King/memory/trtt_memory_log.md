@@ -4290,13 +4290,66 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Trigger:** T-53 — Test Generator, Phase 6: Engineering Automation; resolved from canonical `config/dk-100-trigger-registry.json`.
 - **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`
 - **Base:** main at `d2f374fa041504f49776a692bdd21f016c252ad2`
-- **Branch:** `feat/t53-test-generator-20261206`
-- **Implementation:** Added `scripts/test_generator.py`, generating Python standard-library `unittest` modules from bounded versioned JSON fixture specifications. Supported assertions: exists, equals, not_equals, includes, type over RFC 6901 JSON Pointer paths.
-- **Safety:** Specification is data only; no user-supplied Python, imports, expressions or shell commands. Fixed templates and validated literals only. Input <=128 KB, <=100 cases, <=32 pointer segments. Prototype-related path names rejected. Existing output is never overwritten. No network, credentials, repository writes or external services.
-- **Tests:** Added `tests/test_test_generator.py`; Product Factory CI now runs the generator's unit tests, generates a sample contract test under runner temp, and executes it.
-- **Docs/example:** Added `products/test-generator/README.md`, `docs/T-53-TEST-GENERATOR.md`, and `examples/test-generator.account.json`.
-- **Registry:** T-53 marked implemented in deterministic CI mode in this feature branch; registry implementation count set to 13. Owner approval remains required; no active-trigger-list change.
-- **Readiness objective:** This PR does not claim all GitHub repositories are 100% ready. The full owner inventory and per-repository evidence audits remain outstanding.
-- **Dependencies:** T-51 PR #410, T-52 PR #411, and T-53 PR #412 (once created) each update the trigger registry and append-only memory. These branches share a main base and must be reviewed serially, with remaining branches synchronized and revalidated after each owner merge.
-- **Merge / deployment / secrets / production changes / branch deletion:** NOT EXECUTED.
-- **Status:** Feature branch prepared; exact-head Actions and generated-test execution pending.
+- **Branch:** `feat/t51-issue-triage-20261206`
+- **Implementation:** Extended the offline-first TRTT Issue Radar with deterministic P0/P1/P2/P3/Untriaged suggestions, human-readable rationale, priority sorting/filtering, untriaged count, and explicit pull-request exclusion.
+- **Governance:** Every suggestion requires maintainer review. No GitHub API call, token, automatic label write, issue edit, comment, assignment, or closure is performed.
+- **Files:** `products/trtt-issue-radar/issue-radar.mjs`, related Issue Radar UI/test/documentation files, `config/dk-100-trigger-registry.json`, and `docs/T-51-DETERMINISTIC-ISSUE-TRIAGE.md`.
+- **Registry:** T-51 marked implemented in this feature branch with deterministic CI mode and owner approval retained; registry implemented count updated from 12 to 13.
+- **Tests:** Existing Product Factory CI invokes `node --test tests/test_issue_radar.mjs`; final Actions result pending PR validation.
+- **Live GitHub issue mutation / automated labeling:** NOT TESTED and explicitly out of scope.
+- **Merge / deployment / branch deletion:** NOT EXECUTED.
+- **Status:** IMPLEMENTATION BRANCH PREPARED; owner review required after PR and CI verification.
+
+### T-51 verification addendum — 2026-12-06
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/410
+- **Verified code/evidence head:** `49817efad97cf7841b708704d80ab17e39cb2572`
+- **GitHub Actions:** 12/12 check-runs completed SUCCESS at this exact head; zero failures and zero pending checks.
+- **Focused Issue Radar tests:** `node --test tests/test_issue_radar.mjs` — 11/11 PASS, 0 failures.
+- **Product Factory CI:** PASS; full Node test command reported 784/784 passing tests.
+- **Read-back:** PR file inventory confirms nine changed files, including Issue Radar module/UI/tests/docs, registry and append-only memory log.
+- **PR state:** OPEN, unmerged; GitHub reports mergeable=true. Owner review/merge remains required.
+- **Operational boundary:** offline export-only triage; live GitHub issue reads/writes, automatic labeling, and production operation NOT TESTED / NOT IMPLEMENTED.
+
+
+## 2026-12-06 — T-54 regression test runner
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** T-54 — Regression Test Runner (Phase 6: Engineering Automation), resolved from the canonical trigger registry.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base main SHA:** 322a5b88c54db8e092bf7272bc916a8a3bb0b187
+- **Branch:** feat/t54-regression-test-runner-20261206
+- **Implementation:** Added a bounded Python unittest discovery runner with fixed interpreter invocation, shell disabled, repository-contained test directory validation, 1–900 second timeout bounds, PASS/FAIL/TIMEOUT states and optional JSON output.
+- **Files:** scripts/regression_test_runner.py; tests/test_regression_test_runner.py; .github/workflows/regression-test-runner.yml; docs/T-54-REGRESSION-TEST-RUNNER.md; config/dk-100-trigger-registry.json; this append-only memory log.
+- **Governance:** Workflow contents permission is read-only. No arbitrary command execution, API/token access, secrets, issue mutation, merge, deployment or production change.
+- **Registry:** T-54 set to implemented / deterministic_ci in this feature branch; owner approval retained; not activated. Implemented count incremented from 13 to 14.
+- **Tests:** Seven focused unit tests authored. Exact-head GitHub Actions execution pending at time of this entry.
+- **Operational limits:** The runner executes Python unittest discovery only. Node, browser, native and live integration suites remain outside its claimed coverage.
+- **Status:** IMPLEMENTATION PREPARED; CI and exact-head read-back pending; PR owner review required.
+
+
+### T-54 verification addendum — 2026-12-06
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/413
+- **Verified implementation head:** 5e2f823f9b62fc1c4e5adac59e2fa2ff1d1156fc
+- **Exact-head Actions:** 11/11 workflow runs completed SUCCESS, including DR-DK Regression Test Runner.
+- **Runner workflow:** run 47688853545 completed SUCCESS; the bounded regression suite step completed SUCCESS.
+- **Other validation:** Sovereign Command Router, Local Brain Starter CI, Documentation Build, Godown Promotion Gate, and the remaining governance/metadata validation workflows completed SUCCESS.
+- **Branch comparison:** 6 commits ahead of main, 0 behind; compare status ahead.
+- **Read-back:** runner, focused tests, workflow, documentation, registry and append-only memory fetched from the feature branch.
+- **PR state:** OPEN / UNMERGED; owner review required. No merge, deployment, secret access or branch deletion.
+- **Live services:** not tested; this trigger provides Python unittest execution only.
+
+
+## 2026-12-06 — T-55 Code Change Planner
+
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Canonical registry:** Trigger 55 resolved as `code-change-planner`, Phase 6 Engineering Automation.
+- **Base main SHA:** 6f62fe1b0c29e502b6d33b3458895c38bfdff3e4
+- **Branch:** feat/t55-code-change-planner-20261206
+- **Implementation:** Added deterministic JSON-driven change planner with stable topological dependency ordering; validates repository-relative paths, duplicate targets, supported action types, dependency references, input bounds and cycles.
+- **Files:** scripts/code_change_planner.py; tests/test_code_change_planner.py; docs/T-55-CODE-CHANGE-PLANNER.md; config/dk-100-trigger-registry.json; append-only memory.
+- **Safety:** Plan-only output; execution_authorized=false. No file mutation, shell execution, GitHub API, token, secrets, merge, deployment, publish, branch deletion or production setting change.
+- **Registry:** T-55 status implemented / deterministic_ci, owner approval required, not activated. Implemented count set to 15.
+- **Tests:** Nine focused tests authored; exact-head Actions pending at entry time.
+- **Operational limits:** Advisory planner only; does not execute or apply generated changes.
