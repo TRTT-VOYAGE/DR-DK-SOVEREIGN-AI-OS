@@ -4,7 +4,7 @@
   "owner": "TRTT-VOYAGE",
   "verified_at": "2026-12-06",
   "purpose": "Canonical live-verified owner map for the nine repositories designated for DR-DK OS-AI reporting. This map records repository identity and a conservative readiness baseline; it does not claim that cross-repository runtime integration is complete.",
-  "source": "Live GitHub API metadata re-queried by immutable repository ID for all nine designated repositories on 2026-12-06; all owner=TRTT-VOYAGE, default branch=main, archived=false, admin/maintain/push=true. Open PR and Issue search refreshed on 2026-12-06.",
+  "source": "Live GitHub repository search and README/PR/commit evidence re-queried for all nine exact repository IDs on 2026-12-05; OS-AI PR #342 merge and post-merge workflow runs also verified. Private Vault visibility rechecked live after Owner change on 2026-12-05; repository ID 1471738231 now reports private.",
   "readiness_rubric": {
     "role_and_governance_contract": 10,
     "executable_capability": 25,
@@ -214,11 +214,11 @@
       "archived": false,
       "role": "Continuity and recovery vault for restricted operational material",
       "readiness_percent": 15,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; GitHub API now reports visibility=private, default branch=main, archived=false.",
-      "tests_and_integrations": "Repository metadata verified private; backup/restore and sensitive-content access audit NOT TESTED.",
+      "latest_evidence": "Live GitHub repository search on 2026-12-05 confirms repository ID 1471738231 is now PRIVATE, default branch main, archived=false. The previous public-visibility mismatch is resolved.",
+      "tests_and_integrations": "Repository visibility and identity verified live after Owner changed visibility to PRIVATE. Backup/recovery behavior and access-control validation remain NOT TESTED.",
       "security_flags": [],
       "blockers": [
-        "Backup/restore verification and sensitive-content access audit remain NOT TESTED"
+        "Private Vault contents were not opened during this visibility-only audit; runtime integration and backup/restore evidence remain unverified, and any content access requires separate owner authorization."
       ],
       "latest_main_commit": "3eee53d368a3177b80e41620e5e8cfdad670b3b6",
       "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/commit/3eee53d368a3177b80e41620e5e8cfdad670b3b6",
