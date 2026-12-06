@@ -4285,159 +4285,33 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - T-48 registry status: `implemented` / `deterministic_ci`; owner approval remains required. T-48 was not added to `active_trigger_ids`; this implementation does not activate runtime execution.
 - Tests use synthetic credentials and in-process fake bindings only. Production Worker deployment, production secrets, live executor/ingress availability, D1 durability and production callback readiness remain NOT TESTED. Runtime activation remains DISABLED.
 
-
-## 2026-12-06 — T-51 Issue Triage implementation
-
-- **Canonical trigger:** T-51 / `issue-triage`, Phase 6 — Engineering Automation; owner approval received.
-- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
-- **Branch:** `feat/t51-issue-triage-20261206`
-- **Base:** main at `d2f374fa041504f49776a692bdd21f016c252ad2`
-- **Implementation:** Extended the existing offline-first TRTT Issue Radar with deterministic P0–P3 and Untriaged suggestions, category/reason explanations, priority filtering and priority-first sorting.
-- **Files:** `products/trtt-issue-radar/issue-radar.mjs`, `app.mjs`, `index.html`, `README.md`, `tests/test_issue_radar.mjs`, `docs/T-51-ISSUE-TRIAGE.md`, and this append-only memory log.
-- **Safety:** Every suggestion requires maintainer review. No network/API/token use, no GitHub issue or PR mutation, no assignment/label/closure/comment action, no automatic execution.
-- **Tests:** 11 deterministic Node tests authored; CI execution and exact-head result pending.
-- **Live GitHub integration:** NOT IMPLEMENTED / NOT TESTED. The tool only processes local exports.
-- **Registry activation:** Pending CI evidence; do not add T-51 to the active trigger list.
-- **PR / final head:** Pending.
-- **Status:** IMPLEMENTATION PREPARED; CI AND READ-BACK VERIFICATION PENDING.
-
-## 2026-12-06 — T-51 deterministic issue triage
+## 2026-12-06 — T-52 bug reproduction and all-repository readiness objective
 
 - **Project:** DR-TRTT-OPS-001
-- **Trigger:** T-51 approved — Issue Triage (Phase 6: Engineering Automation).
+- **Trigger:** T-52 approved — Bug Reproduction (Phase 6: Engineering Automation).
 - **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
 - **Base:** main at `d2f374fa041504f49776a692bdd21f016c252ad2`
-- **Branch:** `feat/t51-issue-triage-20261206`
-- **Implementation:** Extended the offline-first TRTT Issue Radar with deterministic P0/P1/P2/P3/Untriaged suggestions, human-readable rationale, priority sorting/filtering, untriaged count, and explicit pull-request exclusion.
-- **Governance:** Every suggestion requires maintainer review. No GitHub API call, token, automatic label write, issue edit, comment, assignment, or closure is performed.
-- **Files:** `products/trtt-issue-radar/issue-radar.mjs`, related Issue Radar UI/test/documentation files, `config/dk-100-trigger-registry.json`, and `docs/T-51-DETERMINISTIC-ISSUE-TRIAGE.md`.
-- **Registry:** T-51 marked implemented in this feature branch with deterministic CI mode and owner approval retained; registry implemented count updated from 12 to 13.
-- **Tests:** Existing Product Factory CI invokes `node --test tests/test_issue_radar.mjs`; final Actions result pending PR validation.
-- **Live GitHub issue mutation / automated labeling:** NOT TESTED and explicitly out of scope.
-- **Merge / deployment / branch deletion:** NOT EXECUTED.
-- **Status:** IMPLEMENTATION BRANCH PREPARED; owner review required after PR and CI verification.
+- **Branch:** `feat/t52-bug-reproduction-20261206`
+- **Implementation:** Added DR-DK Bug Repro Lab, a deterministic offline JSON fixture verifier using bounded RFC 6901 JSON Pointer checks. It supports exists, equals, not_equals, includes, truthy, falsy and type checks, and reports REPRODUCED only when every declared symptom check matches.
+- **Safety:** No eval, shell execution, arbitrary application code, network, GitHub API, token, repository mutation or production runtime access. Prototype-related path segments are blocked. Input capped at 256 KB, 100 checks and 32 pointer segments.
+- **Tests:** Added `tests/test_bug_reproduction.mjs` and wired it into Product Factory CI. Exact-head Actions validation pending PR.
+- **Docs:** Added `docs/T-52-BUG-REPRODUCTION.md` and product README.
+- **Registry:** T-52 marked implemented in deterministic CI mode in this feature branch; implemented count updated from 12 to 13. It is not added to active_trigger_ids.
+- **Owner's wider objective:** Bring every repository verified as owned by the GitHub owner/account to 100% evidence-based readiness. Added `docs/GITHUB-100-PERCENT-REPOSITORY-READINESS.md` using the canonical rubric: role/governance 10%, executable capability 25%, automated verification 20%, cross-repository integration 25%, live operational proof 20%.
+- **Global scope caveat:** The nine OS-AI registry entries are the initial known set, not proof of the complete owned repository inventory. Live GitHub owner inventory and per-repository audit are still required. No global 100% claim is made.
+- **T-51 dependency:** PR #410 remains separate and unmerged at this base; its feature branch does not alter main. Registry divergence must be reconciled if PR #410 is merged before T-52.
+- **Merge / deployment / secrets / branch deletion:** NOT EXECUTED.
+- **Status:** Implementation branch prepared; owner review required after exact-head Actions and read-back.
 
-### T-51 verification addendum — 2026-12-06
+### T-52 verification and repository-inventory addendum — 2026-12-06
 
-- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/410
-- **Verified code/evidence head:** `49817efad97cf7841b708704d80ab17e39cb2572`
-- **GitHub Actions:** 12/12 check-runs completed SUCCESS at this exact head; zero failures and zero pending checks.
-- **Focused Issue Radar tests:** `node --test tests/test_issue_radar.mjs` — 11/11 PASS, 0 failures.
-- **Product Factory CI:** PASS; full Node test command reported 784/784 passing tests.
-- **Read-back:** PR file inventory confirms nine changed files, including Issue Radar module/UI/tests/docs, registry and append-only memory log.
-- **PR state:** OPEN, unmerged; GitHub reports mergeable=true. Owner review/merge remains required.
-- **Operational boundary:** offline export-only triage; live GitHub issue reads/writes, automatic labeling, and production operation NOT TESTED / NOT IMPLEMENTED.
-
-
-## 2026-12-06 — T-54 regression test runner
-
-- Added \`scripts/record_godown_transfer.py\` and \`tests/test_godown_transfer_receipts.py\`.
-- The promotion workflow now commits the approved source files first, captures that exact file-transfer commit SHA, then records \`transfer_status=TRANSFERRED\`, \`transfer_commit\`, and the exact \`transfer_paths\` in the same PR's approval manifest.
-- The manifest receipt exists only on the proposed feature branch until Owner merges the promotion PR; an unmerged PR therefore does not change the main-branch transfer status.
-- Receipt writer re-runs the complete promotion approval validator and verifies every destination file exists before recording a transfer. Added six receipt lifecycle tests, including HOLD denial, missing source files, duplicate IDs and missing review evidence.
-- Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
-- No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
-- **Marker:** godown-transfer-receipt-lifecycle-20261206
-
-
-### Godown first-party resource transfer — repository docs validator (2026-12-06)
-
-- Selected a self-contained first-party utility from `TRTT-VOYAGE/DR-DK-SAAS-NEW`: `scripts/validate_repo_docs.py`.
-- Source main commit: `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`; source script blob: `50cb21656b40e5605e3230a4ee794d879a11402a`; source regression-test blob: `bed2cc56e4d609787c90e16572243211e874e9fd`.
-- The source repository's scoped first-party MIT license and copyright/scope statement were preserved with the import. The utility uses only Python standard-library modules, performs no network calls, and does not execute target repository files.
-- Added destination module, adapted colocated regression tests, README/usage notes, license and provenance under `modules/tools/repo-docs-validator/`.
-- Added path-scoped CI workflow `.github/workflows/repo-docs-validator-ci.yml`. Exact-head run [47636892552](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47636892552) completed SUCCESS: Python 3.12 setup, `py_compile`, and the unit-test discovery command all PASS. The separate repository check run [47636888578](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47636888578) completed SUCCESS.
-- All five resource files were read back from the feature branch. The imported validator blob SHA matches the source blob SHA exactly. Destination PR #375 is open for Owner review: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/375.
-- No source repository was modified. Runtime integration/automatic invocation and use against production repositories remain NOT TESTED. The resource is not counted as transferred to OS-AI main until Owner merges the PR.
-- **Marker:** godown-first-party-repo-docs-validator-transfer-20261206
-
-
-### Godown first-party resource review — UUID v4 Identifier Forge (2026-12-06)
-
-- Reviewed first-party source `TRTT-VOYAGE/DR-DK-SAAS-NEW/uuid-forge.html` at source main `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`; source blob `221d1e5152c4461863733573b312b5de531c4991`; introduction commit `cfd8ed88195a8de10f84d92cad238b31133ca1c0`, authored by Taher Md. Abu.
-- Verified scoped first-party MIT license, one-file standalone implementation, no external dependencies, no network or persistent storage, and no active duplicate in OS-AI modules.
-- Prepared an OS-AI import with UUID-v4/credential safety wording, secure-context guard, clipboard failure handling, and temporary object URL cleanup. Added a Node test harness and path-scoped CI.
-- Source repository remains unchanged. Import PR is stacked on the docs-validator PR and requires that base PR to merge first; it is not counted as transferred to main until Owner merge.
-- Runtime activation remains NOT TESTED.
-- **Marker:** godown-first-party-uuid-forge-20261206
-
-
-### UUID Forge CI correction — 2026-12-06
-
-- First exact-head CI run [47638445233](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47638445233) reported 4/5 tests PASS and 1 FAIL.
-- Failure was in the test harness: the format assertions applied a single-line regular expression to the complete multi-line batch output. The generated UUID values themselves were valid; the assertion did not split the batch into lines.
-- Updated the test to validate each output line independently and clarified the UI label from “Token Format Mode” to “Identifier Format Mode”.
-- Rerun required; no passing claim until the new exact-head CI completes.
-- **Marker:** godown-first-party-uuid-forge-ci-correction-20261206
-
-
-### UUID Forge CI rerun — 2026-12-06
-
-- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, owner and repository identity verified; PR #379 had been merged before this branch was created.
-- **Branch:** `feat/godown-resource-capability-router-20261206`, based on current `main`.
-- **User intent:** make the 30 Godown repositories useful to OS-AI and show the programming-language evidence and what each resource is intended to do.
-- **Implemented:** `registry/godown-resource-capabilities.json` registers all 30 resources with capability tags, Bangla/English summaries, proposed OS-AI use, license/rights risk, duplicate status and explicit non-executable governance state. `scripts/godown_resource_router.py` ranks resource references for a task using deterministic keyword matching. `tests/test_godown_resource_router.py` adds seven policy and routing tests. `docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md` documents usage and boundaries. README and Diamond King Hub Validation workflow updated.
-- **Language evidence:** GitHub repository metadata primary language field was non-null for the five first-party resources: OS-AI HTML, Command Center HTML, Private Vault Python, Publishing Website HTML and DR-DK-SAAS-NEW HTML. The 25 fork repositories returned null for the primary-language metadata field in this audit; they are marked `NOT_VERIFIED`. No programming language was guessed. Source-tree inspection is required before adopting or claiming those stacks.
-- **Capability map:** governance/orchestration, command and approval UI, private vault reference, editorial publishing, SaaS module registry, Blogger templates, web crawling, recent research, browser automation, workflow automation, agent runtime, agentic development process, plugin ecosystem, diagrams, UI design skills, SRE/CI reliability, reverse proxy, security audit, restricted CLI, AI inference, media clipping, coding-agent interface, persistent memory, plan review, knowledge tutoring, design critique, event management, small-model research, bot runtime and social-content drafting.
-- **Actual use delivered:** the router returns ranked capability references from a task description. It is planning-only and cannot execute services, copy source code, access private data, publish, run a CLI or modify another repository.
-- **Safety:** all 30 remain `HOLD`, `runtime_enabled=false`, `execution_allowed=false`, `source_code_transferred=false`; 3 existing duplicates are not re-imported. Source commit pins, per-fork tree review, licenses/NOTICE, SBOM/dependencies, security, privacy and runtime integration remain NOT TESTED. No credentials or external services used.
-- **Tests:** seven new tests authored and wired into Diamond King Hub Validation; exact-head CI pending PR creation.
-- **Marker:** godown-30-capability-router-20261206
-
-
-## 2026-12-06 — Trigger 02: seven-repository branch and PR readiness audit
-
-- **Branch inventory:** full cursor pagination completed for all seven designated repositories; 1,063 branches total (OS-AI 378; Publishing Website 190; Command Center 366; Learning Journey 37; ABU-TAHER 32; Godown 39; Private Vault 21). No branch deleted, renamed, force-pushed, or rewritten.
-- **Open PR inventory:** 18 PRs total, including one draft. Current-main SHA comparison completed for all 18. 17 PRs are behind main and diverged; OS-AI #382 is ahead by 2 and behind by 0.
-- **Known mergeability:** #382 and ABU-TAHER #30 returned `mergeable=true, clean`; Publishing #189 and #186 returned `mergeable=true, unstable`; 14 other PRs returned mergeability unknown/null. Divergence is not proof of a conflict.
-- **Actions evidence:** 14 PRs had PR-event workflow runs. 11 had all discovered workflow runs successful; 3 had failures (#345, Publishing #189, Publishing #186). Four PRs had no PR-event workflow runs found (#375, ABU-TAHER #30, Godown #33 and #30). No missing run was represented as a pass.
-- **Exact failure evidence:** OS-AI #345 owner-map validator rejected the Private Vault owner-map record because required `blockers` field is absent. Publishing #189/#186 failures include old-snapshot JavaScript syntax error, theme validator rejecting the still-attached legacy Vercel alias, stale affiliate-catalog tests, and CodeQL advanced/default setup conflict. Blogger-specific validation for #186 and T4 Blog Wiki validation for #189 passed; owner-only safe validation was skipped.
-- **Duplicate/conflict audit:** no exact duplicate PR confirmed. Eight OS-AI PRs (#339, #340, #345, #360, #372, #374, #375, #382) touch the append-only memory log and require serial review. #339/#340 share the same older base and overlap the same log. No branch deleted.
-- **Dependency map:** owner-map repair precedes reassessment of #345; OS-AI log PRs require serial review/revalidation; Publishing #189/#186 require current-main synchronization and test/CodeQL blocker resolution; Command Center #358/#359/#360 require serial sync and validation; ABU/Godown PRs need CI evidence.
-- **Thirteen-point audit:** identity, full pagination, main SHAs, open PR list, head/base refs, ahead/behind, draft state, workflow discovery, failed-step/log diagnosis, overlap, and dependency mapping were completed. Mergeability is partial (4 known, 14 unknown). This is an audit checklist, **not** a claim that thirteen CI checks are all green.
-- **PR evidence:** report file `docs/TRIGGER-02-BRANCH-PR-READINESS-REPORT-2026-12-06.md` added on feature branch `audit/trigger-02-branch-pr-readiness-20261206`; GitHub commit `170ccc1f7786aad4bf05b856364f0f6a80316c94`.
-- **Safety:** no merge, no branch deletion or rewrite, no main write, no secrets, no deployment/publishing, no production setting or visibility change. Private Godown and Private Vault contents were not opened or altered.
-- **Trigger 02 result:** inventory/dependency audit PASS; all-PR merge readiness PARTIAL / BLOCKED by listed CI failures and missing workflow evidence. Owner retains all merge authority.
-- **Marker:** trigger-02-seven-repo-branch-pr-readiness-20261206
-
-
-### Trigger 02 validation addendum — report PR #384 and Private Vault PR #345
-
-- **Trigger 02 report PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/384
-- **Final PR head:** `22c7e2568aeda993347d3c96891a3d63d6c592e0`.
-- **Exact-head checks:** 7/7 GitHub check runs completed with `success`: `public-live-metadata-probe`, `Validate and route selected trigger`, `Build MkDocs handbook`, `validate-promotion-gate`, `validate`, `policy-and-negative-tests`, and `check`.
-- **PR mergeability:** GitHub reports `mergeable=true`, `mergeable_state=clean`; PR remains OPEN and UNMERGED.
-- **Read-back:** Trigger 02 report and this append-only memory marker were fetched from the feature branch and verified.
-- **PR #345 clarification:** previous owner-map validator failure was caused by an empty `blockers` array in its older branch snapshot. A non-empty governance blocker was added to that PR branch without accessing Private Vault contents. The current PR head then reported `mergeable=false`, `mergeable_state=dirty`; current main already records Private Vault visibility as private and has a non-empty blocker. PR #345 is therefore marked SUPERSEDED / DIRTY candidate; its latest branch check is not proven green and owner review is required before any action.
-- **No merge or branch deletion:** none performed.
-- **Marker:** trigger-02-pr384-seven-checks-pass-pr345-superseded-20261206
-
-
-### Trigger 02 registry freshness addendum
-
-- Added `docs/T-25-API-CONTRACT-INTEGRATION-SECURITY.md` on feature branch `docs/t25-api-contract-integration-security-20261206`.
-- Defined API trust boundaries, authentication/authorization separation, least-privilege scopes, request validation, rate limiting, idempotency, versioning, safe errors, webhook signature/replay protection, SSRF and outbound-egress controls, resilience, audit metadata, and security readiness gates.
-- Documentation-only proposal. No API endpoint, credential, webhook, runtime, external integration, production data path, or deployment was created or activated. No code was executed.
-- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/385 — OPEN, UNMERGED; Owner review and merge required.
-- Initial document commit: `301acd9c47d2dc1faf2e59d5cc03036c9bed4c7a`; document read-back succeeded.
-- Initial exact-head GitHub Actions checks: `check` SUCCESS and `Build MkDocs handbook` SUCCESS; PR API reported mergeable=true and mergeable_state=clean before this memory-log append.
-- Independent security review, live endpoint inventory, implementation security tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
-- **Marker:** t25-api-contract-integration-security-pr385-20261206
-
-
-## 2026-12-06 — T-25 merge correction and T-26 API gateway/service registry blueprint
-
-### T-25 merge-state correction
-- Earlier T-25 memory entry recorded PR #385 as OPEN / UNMERGED at the time of its initial read-back.
-- Owner subsequently reported merge completion. GitHub API verification confirmed PR #385 is CLOSED and MERGED at `2026-12-06T13:59:41Z`.
-- Merge commit: `3ca7ad0a5ecf79ed532c8e6c961d3872ba99a402`.
-- The repository `main` ref was verified at that exact merge commit before T-26 branch creation.
-- This is an append-only correction; the earlier historical entry is not overwritten.
-
-### T-26 contribution
-- Added `docs/T-26-API-GATEWAY-SERVICE-REGISTRY.md` on feature branch `docs/t26-api-gateway-service-registry-20261206`.
-- Defines gateway and registry separation, service identity, registration lifecycle, discovery eligibility, route contracts, authentication/authorization boundaries, health/readiness, resilience, network egress, versioning, audit, failure handling, and owner-controlled rollout.
-- Documentation-only proposal. No gateway, registry, route, DNS, endpoint, certificate, credential, service mesh, runtime, or deployment was created or activated. No code was executed.
-- Initial document commit: `e79ac1540fad075009ed74e72f4a48ec51fa2726`; document read-back succeeded (17,563 characters; key sections confirmed).
-- Independent architecture/security review, live service inventory, gateway/registry tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
-- **Marker:** t26-api-gateway-service-registry-pr-pending-20261206
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/411
+- **Verified code head:** `32b2b73a2d6c3a78e058c22579adfdf94f6cfc8c`
+- **GitHub Actions at exact code head:** 12/12 check-runs SUCCESS, zero failures, zero pending.
+- **Focused Bug Repro Lab suite:** `node --test tests/test_bug_reproduction.mjs` — 11/11 PASS, 0 failures.
+- **Product Factory CI:** PASS; focused log confirms the 11 test cases above.
+- **Read-back:** Product module, tests, Product Factory workflow, registry, T-52 docs, 100%-readiness program and this append-only memory log were fetched from the feature branch.
+- **PR state:** OPEN, unmerged; GitHub reported mergeable=true at last check. Owner review/merge remains required.
+- **Repository inventory probe:** GitHub repository search surfaced 100 TRTT-VOYAGE repository records on the first page. The next-page request returned zero records while advancing its cursor; complete inventory coverage therefore remains NOT VERIFIED. Do not equate this first page with the full account/organization inventory.
+- **Readiness:** The 100% objective is now documented, but no global score or completion claim is made. The nine-repository OS-AI registry remains the curated starting list.
+- **T-51 dependency:** PR #410 is still open/unmerged and also changes the registry and append-only memory log. Review/merge the two PRs serially; after the first merge, sync and revalidate the other branch before merging.

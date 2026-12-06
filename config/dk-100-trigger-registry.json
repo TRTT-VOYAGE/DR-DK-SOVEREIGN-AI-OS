@@ -801,11 +801,17 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Bug Reproduction",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate a versioned JSON reproduction specification with bounded fixture and check counts",
+        "Evaluate deterministic JSON Pointer checks without eval, shell execution, network access or application-code execution",
+        "Support exists, equals, not_equals, includes, truthy, falsy and type operators with per-check evidence",
+        "Reject malformed pointers, prototype-related path segments, duplicate IDs, unsupported operators and oversized inputs",
+        "Return REPRODUCED only when all declared symptom checks match; otherwise return NOT_REPRODUCED",
+        "Run synthetic-fixture contract tests in Product Factory GitHub Actions",
+        "Document that fixture reproduction is not proof of an end-to-end application defect; real runtime reproduction remains maintainer-verified"
       ]
     },
     {
