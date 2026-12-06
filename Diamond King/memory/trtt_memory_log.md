@@ -4153,3 +4153,14 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Main-branch read-back PASS for contract, schema, example, contract tests, registry, dashboard, append-only memory and CI path filters.
 - T-44 registry intentionally remains `planned` / `not_implemented`; this PR delivers the contract blueprint only. Plan Generator runtime, model-assisted generation, context retrieval, executor integration, GitHub writes and production activation remain NOT IMPLEMENTED / NOT TESTED.
 - Owner signature included in PR description: ABU TAHER - ASHES KING 👑.
+
+
+## 2026-12-06 — T-44 deterministic plan generator implementation
+
+- Follow-on implementation branch: `feat/t44-deterministic-plan-generator-20261206`.
+- Added `plan_generator.py` with `generate_plan(request)` and canonical `serialize_plan(request)`; pure-local deterministic transformation only.
+- Added request schema and automated tests for deterministic output, stable step/dependency structure, mandatory safety exclusions, risk-tier approval gates, empty-path blockers, malformed repository IDs, path traversal, duplicate paths, control characters and unknown fields.
+- No filesystem/network/GitHub/connector/model-provider/executor access; output is always `status=proposed` and `execution_enabled=false`.
+- CI path filters/compile step updated to run this module and its schema/tests.
+- Registry implementation status is proposed for this follow-on PR; active trigger/OS integration remains disabled and owner approval remains required.
+- The previous T-44 blueprint PR #396 is merged at `1edc9c251670c53c79645458ed957a572d8a61ca`; this is a separate implementation PR, not a duplicate blueprint.
