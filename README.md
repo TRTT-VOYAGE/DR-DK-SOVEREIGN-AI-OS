@@ -170,7 +170,8 @@ Brand: TRTT-VOYAGE
 
 ### Included files
 - main.py — Python standard-library local web gateway and Ollama API proxy.
-- diamond_brain.py — local model adapter; uses LangChain Ollama when optionally installed, otherwise direct Ollama HTTP.
+- model_provider.py — provider-neutral chat contract with a local-only Ollama adapter; remote/cloud providers fail closed.
+- diamond_brain.py — validates prompts and dispatches through the model-provider interface.
 - native_core.py and `core/native/c/` — optional C11 native input-validation module with a Python safety fallback.
 - index.html — no-build browser entry point.
 - app.jsx — React chat interface.
@@ -183,6 +184,10 @@ For a separately hosted API, define `window.DRDK_API_BASE` before loading `app.j
 
 The local `GET /api/health` endpoint now distinguishes gateway liveness from AI readiness. It probes Ollama's `/api/tags` endpoint and reports `readiness: ready` only when the configured model is installed; an unreachable Ollama service, missing model, or invalid response is reported as `not_ready`. The browser status reflects that readiness instead of treating any HTTP 200 response as a working AI.
 
+### T-41 Model Provider Adapter
+
+Diamond Brain now dispatches through a provider-neutral interface in `model_provider.py`. The current implementation supports only local Ollama on a loopback address; cloud providers, remote endpoints, API keys and automatic provider fallback are disabled. The adapter has bounded request/response sizes, bounded timeouts and redirect refusal. Automated tests use fake transports; actual local inference and model licensing remain NOT TESTED. See [T-41 Model Provider Adapter](docs/T-41-MODEL-PROVIDER-ADAPTER.md).
+
 ### Mobile / install-free boundary
 GitHub Pages can display the static interface without installing software on the phone. GitHub Pages does not execute Python or host the Llama model. Actual local inference requires Ollama, the Llama 3 model, and the Python gateway running on the same computer/device.
 
@@ -192,7 +197,7 @@ GitHub Pages can display the static interface without installing software on the
 3. Run from this repository folder: python main.py
 4. Open http://127.0.0.1:8000 on that same computer.
 
-The baseline direct Ollama HTTP fallback uses Python's standard library. Optional LangChain integration can be enabled with: python -m pip install langchain-ollama
+The provider adapter uses Python's standard library and local Ollama HTTP only. Configure `DRDK_MODEL_PROVIDER=ollama`, `OLLAMA_URL`, `OLLAMA_MODEL` and optional `DRDK_MODEL_TIMEOUT_SECONDS`. Remote endpoints, credentials, redirects and unsupported providers are rejected. No cloud model is enabled by this adapter.
 
 ### C native core
 The Brain includes an optional C11 native validation library at `core/native/c/`. It validates bounded UTF-8 chat input through a versioned C ABI before the Python adapter calls Ollama. The Python standard-library fallback remains active when the shared library is not built or configured. See [Core Engine](core/README.md) and [C Native Core Architecture](docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md).
