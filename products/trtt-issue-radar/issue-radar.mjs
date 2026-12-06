@@ -4,14 +4,14 @@ function triageIssue(title, labels) {
   const normalized = labels.map(label => label.toLocaleLowerCase().trim());
   const titleText = title.toLocaleLowerCase();
   const has = (...values) => normalized.some(label => values.includes(label));
-  const securitySignal = has("security", "security vulnerability") || /\\b(security vulnerability|data breach|credential leak)\\b/.test(titleText);
+  const securitySignal = has("security", "security vulnerability") || /\b(security vulnerability|data breach|credential leak)\b/.test(titleText);
   if (has("p0", "priority: critical", "priority-critical", "severity: critical", "blocker", "critical")) {
     return { priority: "P0", category: "Critical", reason: "Explicit critical/blocker label.", needsHumanReview: true };
   }
   if (has("p1", "priority: high", "priority-high", "severity: high", "urgent") || securitySignal) {
     return { priority: "P1", category: securitySignal ? "Security" : "High priority", reason: securitySignal ? "Security-related signal; prompt maintainer review." : "Explicit high/urgent priority label.", needsHumanReview: true };
   }
-  if (has("p2", "priority: medium", "priority-medium", "bug", "defect") || /\\b(bug|crash|regression|broken)\\b/.test(titleText)) {
+  if (has("p2", "priority: medium", "priority-medium", "bug", "defect") || /\b(bug|crash|regression|broken)\b/.test(titleText)) {
     return { priority: "P2", category: "Bug", reason: "Bug/defect or medium-priority signal.", needsHumanReview: true };
   }
   if (has("p3", "priority: low", "priority-low", "enhancement", "feature", "documentation", "docs")) {
@@ -33,7 +33,7 @@ export function normalizeExport(input) {
     const triage = isPullRequest
       ? { priority: "N/A", category: "Pull request", reason: "PRs are not issue-prioritized by this ruleset.", needsHumanReview: true }
       : triageIssue(typeof row.title === "string" ? row.title : "", labels);
-    return {number,title:typeof row.title === "string" ? row.title : "(untitled record)",type:isPullRequest ? "pr" : "issue",state,labels,triage,updatedAt:typeof row.updated_at === "string" ? row.updated_at : "",url:typeof row.html_url === "string" && /^https:\\/\\//i.test(row.html_url) ? row.html_url : ""};
+    return {number,title:typeof row.title === "string" ? row.title : "(untitled record)",type:isPullRequest ? "pr" : "issue",state,labels,triage,updatedAt:typeof row.updated_at === "string" ? row.updated_at : "",url:typeof row.html_url === "string" && /^https:\/\//i.test(row.html_url) ? row.html_url : ""};
   });
 }
 export function summarize(records) {
