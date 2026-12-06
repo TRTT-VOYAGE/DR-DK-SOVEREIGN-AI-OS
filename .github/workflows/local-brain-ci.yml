@@ -5,6 +5,7 @@ on:
       - "main.py"
       - "plan_generator.py"
       - "plan_validator.py"
+      - "tool_call_authorizer.py"
       - "diamond_brain.py"
       - "model_provider.py"
       - "prompt_policy.py"
@@ -18,9 +19,11 @@ on:
       - "schemas/plan-envelope.schema.json"
       - "schemas/plan-request.schema.json"
       - "schemas/plan-validation-report.schema.json"
+      - "schemas/tool-call-authorization-report.schema.json"
       - "examples/plan-envelope.example.json"
       - "docs/PLAN-GENERATOR.md"
       - "docs/PLAN-VALIDATOR.md"
+      - "docs/TOOL-CALL-AUTHORIZER.md"
       - "config/dk-100-trigger-registry.json"
       - ".github/workflows/local-brain-ci.yml"
   push:
@@ -65,7 +68,7 @@ jobs:
           cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer core/native/c/drdk_native_core.c core/native/c/test_drdk_native_core.c -o /tmp/drdk-native-core/test-native-core
           ASAN_OPTIONS=detect_leaks=1 /tmp/drdk-native-core/test-native-core
       - name: Compile Python sources
-        run: python -m py_compile main.py plan_generator.py plan_validator.py diamond_brain.py model_provider.py prompt_policy.py native_core.py
+        run: python -m py_compile main.py plan_generator.py plan_validator.py tool_call_authorizer.py diamond_brain.py model_provider.py prompt_policy.py native_core.py
       - name: Run unit tests with C native core enabled
         env:
           DRDK_C_CORE_LIBRARY: /tmp/drdk-native-core/libdrdk_native_core.so

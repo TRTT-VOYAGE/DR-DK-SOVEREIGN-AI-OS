@@ -694,11 +694,16 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Tool-Call Authorizer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Implement a pure-local, fail-closed tool-call policy preflight with a fixed allowlist of four read-only GitHub tool labels; unknown and mutating tools are denied",
+        "Bind each call to one exact repository and explicitly supplied allowed relative path prefixes; reject traversal, absolute paths, cross-repository calls, malformed fields and non-low risk",
+        "Return stable reason codes only and distinguish policy eligibility from verified authorization",
+        "Every report must set authorization_verified=false, owner_approval_verified=false, tool_invocation_permitted=false and execution_permitted=false",
+        "Run adversarial unit tests and Python compilation in Local Brain Starter CI",
+        "Do not add tool invocation, identity verification, owner-approval verification, credential access, network access, executor integration or production activation"
       ]
     },
     {

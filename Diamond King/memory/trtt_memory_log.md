@@ -4201,3 +4201,13 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Registry: T-45 `implemented` / `deterministic_ci`; owner approval remains required.
 - Successful validation is not authorization. Every report has `execution_permitted=false`.
 - No Diamond Brain/trigger integration, executor, model-provider call, context retrieval, GitHub operation by the validator, production activation or live inference.
+
+
+## 2026-12-06 — T-46 Tool-Call Authorizer implementation
+
+- Implemented `tool_call_authorizer.py` as a pure-local, fail-closed policy preflight for four fixed read-only GitHub tool labels.
+- Calls must match an exact repository, low-risk tier and non-cross-repository scope; file reads must stay under explicitly supplied safe relative path prefixes. Unknown/mutating tools and malformed or widened requests are denied.
+- Reports contain stable reason codes only and explicitly keep `authorization_verified=false`, `owner_approval_verified=false`, `tool_invocation_permitted=false` and `execution_permitted=false`. A policy-eligible preflight is not a permission token.
+- Added versioned report schema, contract documentation and adversarial unit tests. Updated Local Brain Starter CI path filters and Python compilation.
+- No identity/credential/approval verification, filesystem/network/GitHub/connector/provider/executor calls, actual tool invocation, trigger activation or production operation.
+- Registry T-46 is marked `implemented` / `deterministic_ci` subject to CI evidence; owner approval remains required and runtime invocation remains disabled.
