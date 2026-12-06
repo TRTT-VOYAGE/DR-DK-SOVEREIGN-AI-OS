@@ -4573,3 +4573,21 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Initial exact-head GitHub Actions checks: `check` SUCCESS and `Build MkDocs handbook` SUCCESS; PR API reported mergeable=true and mergeable_state=clean before this memory-log append.
 - Independent security review, live endpoint inventory, implementation security tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
 - **Marker:** t25-api-contract-integration-security-pr385-20261206
+
+
+## 2026-12-06 — T-25 merge correction and T-26 API gateway/service registry blueprint
+
+### T-25 merge-state correction
+- Earlier T-25 memory entry recorded PR #385 as OPEN / UNMERGED at the time of its initial read-back.
+- Owner subsequently reported merge completion. GitHub API verification confirmed PR #385 is CLOSED and MERGED at `2026-12-06T13:59:41Z`.
+- Merge commit: `3ca7ad0a5ecf79ed532c8e6c961d3872ba99a402`.
+- The repository `main` ref was verified at that exact merge commit before T-26 branch creation.
+- This is an append-only correction; the earlier historical entry is not overwritten.
+
+### T-26 contribution
+- Added `docs/T-26-API-GATEWAY-SERVICE-REGISTRY.md` on feature branch `docs/t26-api-gateway-service-registry-20261206`.
+- Defines gateway and registry separation, service identity, registration lifecycle, discovery eligibility, route contracts, authentication/authorization boundaries, health/readiness, resilience, network egress, versioning, audit, failure handling, and owner-controlled rollout.
+- Documentation-only proposal. No gateway, registry, route, DNS, endpoint, certificate, credential, service mesh, runtime, or deployment was created or activated. No code was executed.
+- Initial document commit: `e79ac1540fad075009ed74e72f4a48ec51fa2726`; document read-back succeeded (17,563 characters; key sections confirmed).
+- Independent architecture/security review, live service inventory, gateway/registry tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
+- **Marker:** t26-api-gateway-service-registry-pr-pending-20261206
