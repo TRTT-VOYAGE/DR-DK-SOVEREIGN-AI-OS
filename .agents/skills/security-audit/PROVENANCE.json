@@ -1,0 +1,16 @@
+{
+  "resource": "security-audit-agent-skill",
+  "source_repository": "TRTT-VOYAGE/security-audit-skill",
+  "upstream_repository": "cloudflare/security-audit-skill",
+  "source_commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+  "upstream_main_commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "selection": "Complete self-contained skills/security-audit package, including reference material, JSON schema, dependency-free Node validators and their tests.",
+  "godown_registry": {
+    "repository": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+    "main_commit": "2fbab54d1c32673c68c2014b641aac180011d508",
+    "resource_audit_blob_sha": "93f13101e45e780851d5b6a4bb6b0932673c3054"
+  },
+  "owner_instruction": "2026-12-06: transfer only real resources from the 30 registered repositories for OS-AI."
+}
