@@ -4448,3 +4448,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Source repository remains unchanged. Import PR is stacked on the docs-validator PR and requires that base PR to merge first; it is not counted as transferred to main until Owner merge.
 - Runtime activation remains NOT TESTED.
 - **Marker:** godown-first-party-uuid-forge-20261206
+
+
+### UUID Forge CI correction — 2026-12-06
+
+- First exact-head CI run [47638445233](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47638445233) reported 4/5 tests PASS and 1 FAIL.
+- Failure was in the test harness: the format assertions applied a single-line regular expression to the complete multi-line batch output. The generated UUID values themselves were valid; the assertion did not split the batch into lines.
+- Updated the test to validate each output line independently and clarified the UI label from “Token Format Mode” to “Identifier Format Mode”.
+- Rerun required; no passing claim until the new exact-head CI completes.
+- **Marker:** godown-first-party-uuid-forge-ci-correction-20261206
