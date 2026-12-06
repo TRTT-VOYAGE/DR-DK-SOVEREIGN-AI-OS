@@ -4493,3 +4493,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Recorded the exact main-head SHA and commit URL for each repository in `registry/nine-repository-owner-map.json`. These are main branch heads, not feature-branch or PR head SHAs.
 - No repository source branch was modified. No merge, issue closure, deployment, publishing, settings or secrets action occurred.
 - **Marker:** nine-repository-main-heads-verified-20261206
+
+
+## 2026-12-06 — 30-resource categorized OS-AI module layout
+
+- Verified the 30-candidate promotion blueprint and merged Godown root inventory. The inventory scope is 30 repositories (5 first-party candidates and 25 forks), not 30 source-code transfers.
+- Created a separate OS-AI module README for each candidate under `integrations/godown-resource-modules/<category>/<repo-slug>/README.md`, grouped into 10 capability categories. Added a central `registry/godown-resource-module-catalog.json`, layout documentation, README navigation, a dependency-free validator, seven policy tests and a path-scoped GitHub Actions workflow.
+- Each module records source repository URL/ID, upstream reference, inventory branch, pinned-source-commit state, proposed OS-AI role, priority, rights gate, known blockers and required review gates.
+- This is metadata and adapter-contract preparation only. No source code, workflow, assets, data, dependencies or secrets were copied or executed; no source repository was modified.
+- All 30 candidates remain `HOLD`, owner approval=false, `NOT_TRANSFERRED`. Source commit SHAs are not pinned in the existing blueprint and must be fetched before any code-level review.
+- Exact branch: `intake/30-resource-module-layout-20261206`; base main commit: `2aeea7ad32eab1da144908054f1a8e2b38bcf1e1`.
+- CI and tests are pending until the PR head workflow completes. Runtime integration, source security/dependency review and legal clearance remain NOT TESTED.
+- **Marker:** godown-30-resource-categorized-module-layout-20261206
