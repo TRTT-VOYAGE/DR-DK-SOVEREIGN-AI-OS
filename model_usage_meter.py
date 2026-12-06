@@ -17,8 +17,10 @@ class UsageMeterError(ValueError):
 def _label(value: str, name: str, limit: int) -> str:
     if not isinstance(value, str):
         raise UsageMeterError(f"{name} must be text.")
+    if any(ord(char) < 32 for char in value):
+        raise UsageMeterError(f"{name} must not contain control characters.")
     value = value.strip()
-    if not value or len(value) > limit or any(ord(char) < 32 for char in value):
+    if not value or len(value) > limit:
         raise UsageMeterError(f"{name} must contain 1–{limit} printable characters.")
     return value
 
