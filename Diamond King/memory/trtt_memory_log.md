@@ -4664,3 +4664,12 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Commit:** `ebd671ec80315cd457c76672bd1a530f80b663cf`.
 - **Status:** T-66 remains NOT PASS until the refreshed dependency chain runs the scaffold test and syntax check successfully.
 - **Marker:** `t66-static-web-string-escaping-fix-20261206`
+
+
+## 2026-12-06 — T-66 Markdown helper syntax correction
+
+- **Failure evidence:** T-67 final-base Governance Contract Validation run `47707773237` passed T-65 tests but failed to parse the T-66 module at `markdownEscape`; the original regex replacement literal was malformed.
+- **Correction:** Replaced the helper with a simpler pipe/newline escaping implementation using split/join and a newline regex. The static-web embedded quote correction remains in the same source file.
+- **Commit:** `31d5f90a3bea8a48b36016d5bb662c0f85f98cb4`.
+- **Status:** T-66 NOT PASS until the exact corrected base passes the focused test and syntax steps.
+- **Marker:** `t66-markdown-helper-syntax-fix-20261206`
