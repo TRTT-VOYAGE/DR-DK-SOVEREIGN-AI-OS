@@ -7,6 +7,7 @@ from model_provider import (
     ModelProviderConfig, OllamaProvider, ProviderConfigurationError,
     ProviderResponseError, ProviderUnavailableError, create_model_provider, _NoRedirectHandler,
 )
+from model_usage_meter import ModelUsageMeter
 
 
 class FakeResponse:
@@ -65,6 +66,32 @@ class ModelProviderTests(unittest.TestCase):
         self.assertFalse(payload["stream"])
         self.assertEqual(payload["messages"][1]["content"], "হ্যালো")
         self.assertEqual(timeout, 120)
+
+    def test_provider_usage_metadata_is_recorded_only_when_complete_and_valid(self):
+        meter = ModelUsageMeter()
+        payload = {"message": {"content": "hello"}, "prompt_eval_count": 12,
+                   "eval_count": 8, "total_duration": 2500000}
+        provider = OllamaProvider(self.config(), transport=lambda *_: FakeResponse(payload),
+                                 usage_meter=meter)
+        self.assertEqual(provider.chat([{"role": "user", "content": "hello"}]), "hello")
+        snapshot = meter.snapshot()
+        self.assertEqual(snapshot["request_count"], 1)
+        self.assertEqual(snapshot["input_tokens"], 12)
+        self.assertEqual(snapshot["output_tokens"], 8)
+        self.assertEqual(snapshot["duration_ns"], 2500000)
+
+    def test_missing_or_malformed_provider_usage_is_not_fabricated(self):
+        meter = ModelUsageMeter()
+        for payload in (
+            {"message": {"content": "hello"}},
+            {"message": {"content": "hello"}, "prompt_eval_count": 3},
+            {"message": {"content": "hello"}, "prompt_eval_count": True, "eval_count": 2},
+            {"message": {"content": "hello"}, "prompt_eval_count": -1, "eval_count": 2},
+        ):
+            provider = OllamaProvider(self.config(), transport=lambda *_, p=payload: FakeResponse(p),
+                                      usage_meter=meter)
+            self.assertEqual(provider.chat([{"role": "user", "content": "hello"}]), "hello")
+        self.assertEqual(meter.snapshot()["request_count"], 0)
 
     def test_model_discovery_returns_names(self):
         provider = OllamaProvider(self.config(), transport=lambda *_: FakeResponse(
