@@ -23,3 +23,7 @@ Returns file paths and contents, file count, byte count and explicit scaffold-on
 
 ## Test
 `node --test tests/test_application_scaffold_builder.mjs`
+
+
+## Generated text integrity
+Generated `.gitignore`, architecture documentation and static-web source files use actual newline delimiters. The focused test suite asserts that generated text does not contain literal `\\n` escape sequences in place of line breaks.
