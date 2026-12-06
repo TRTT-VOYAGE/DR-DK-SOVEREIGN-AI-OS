@@ -4457,3 +4457,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated the test to validate each output line independently and clarified the UI label from “Token Format Mode” to “Identifier Format Mode”.
 - Rerun required; no passing claim until the new exact-head CI completes.
 - **Marker:** godown-first-party-uuid-forge-ci-correction-20261206
+
+
+### UUID Forge CI rerun — 2026-12-06
+
+- Corrected the multi-line batch assertions and reran the resource test on commit `ebfdc08b29f1bf34554f12d3bc2b9e1fead4af26`.
+- Exact GitHub Actions run [47638550903](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47638550903) completed SUCCESS: all 5 UUID Forge resource tests PASS.
+- Exact-head required checks at `ebfdc08b29f1bf34554f12d3bc2b9e1fead4af26`: 10/10 SUCCESS, including browser-client syntax, governed route validation, policy/negative tests, Python tests, resource test, promotion gate and repository validation.
+- PR #376 remains open and unmerged, stacked on PR #375; runtime activation remains NOT TESTED.
+- **Marker:** godown-first-party-uuid-forge-ci-pass-20261206
