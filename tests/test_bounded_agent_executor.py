@@ -76,6 +76,7 @@ class BoundedAgentExecutorTests(unittest.TestCase):
         bad = copy.deepcopy(self.plan)
         bad["plan_id"] = "PRIVATE-CONTENT-DO-NOT-ECHO"
         result = simulate_plan(bad)
+        self.assertIsNone(result["plan_id"])
         self.assertNotIn("PRIVATE-CONTENT-DO-NOT-ECHO", str(result))
 
     def test_non_object_plan_fails_closed(self):
