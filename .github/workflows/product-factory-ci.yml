@@ -11,6 +11,8 @@ on:
       - "products/test-generator/**"
       - "docs/T-53-TEST-GENERATOR.md"
       - "tests/test_issue_radar.mjs"
+      - "tests/test_bug_reproduction.mjs"
+      - "products/bug-repro-lab/**"
       - "products/trtt-issue-radar/**"
       - "products/trtt-video-studio/**"
       - "products/trtt-video-studio/tests/test-prototype.mjs"
@@ -62,6 +64,8 @@ jobs:
         run: python "$RUNNER_TEMP/test_account_contract.py"
       - name: Test TRTT Issue Radar MVP
         run: node --test tests/test_issue_radar.mjs
+      - name: Test DR-DK Bug Repro Lab
+        run: node --test tests/test_bug_reproduction.mjs
       # Includes the local editor assertions, deterministic MP4 engine tests and browser test-bench contract.
       - name: Test TRTT Video Studio local prototype
         run: node --test products/trtt-video-studio/tests/*.mjs
