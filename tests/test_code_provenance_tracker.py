@@ -39,6 +39,7 @@ class CodeProvenanceTrackerTests(unittest.TestCase):
         report = build_report(self.provenance, self.fork_map)
         row = next(x for x in report["records"] if x["repository"].endswith("unknown-fork"))
         self.assertEqual(row["repository_license"]["status"], "UNKNOWN")
+        self.assertIsNone(row["repository_license"]["github_spdx_id"])
         self.assertIn("UPSTREAM_NOT_RECORDED", row["review_flags"])
         self.assertIn("UPSTREAM_LICENSE_UNKNOWN", row["review_flags"])
         self.assertEqual(row["rights_decision"], "NOT_APPROVED")
