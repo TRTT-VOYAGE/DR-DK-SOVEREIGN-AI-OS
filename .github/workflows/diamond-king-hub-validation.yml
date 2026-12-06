@@ -20,6 +20,10 @@ on:
       - "assets/diamond-king-hub.*"
       - "trtt-owned-navigation.js"
       - "platform/navigation/**"
+      - "navigation/os-ai-directory.*"
+      - "app.js"
+      - "README.md"
+      - "tests/test_os_ai_directory.py"
       - "Diamond King/memory/trtt_memory_log.md"
 
 permissions:
