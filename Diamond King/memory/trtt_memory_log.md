@@ -4278,3 +4278,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety:** no credentials, secrets, private repository content, GitHub App installation, repository settings, runtime, deployment or publishing were touched.
 - **Next:** open a review PR; inspect exact-head Actions and read back all changed files. Do not activate API access or extend scope before Owner approval.
 - **Marker:** read-only-github-metadata-api-proposal-20261206
+
+
+### Verification addendum — DRDK-API-001 proposal PR #368
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/368 — OPEN, mergeable=true; Owner review/merge pending.
+- **Tested implementation head:** `fbf1fa47194c7a987d3bf518e2a472beefe981e0`.
+- **Proposal validation:** PASS — workflow run [47621282625](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47621282625); validator printed the expected disabled, un-enrolled proposal PASS marker.
+- **Boundary tests:** PASS — 8/8 unittest cases, including runtime/enrollment denial, write-method denial, endpoint expansion denial, repository ID mismatch, private-repository approval gate, and unknown-field rejection.
+- **Other exact-head workflows:** Core-03 Public Metadata Pilot [47621282603], Godown Promotion Gate [47621282549], Hub Validation [47621282563], Sovereign Command Router [47621282598], Engine Foundation Metadata Pilot [47621282600], Local Brain Starter CI [47621282562], Trigger Control Panel [47621282579], and Documentation Build [47621282554] all completed SUCCESS.
+- **Diff:** 6 commits ahead, 0 behind; six changed files; 352 additions, 0 deletions.
+- **Read-back:** all six changed files (five new files plus append-only memory log) fetched from the PR branch.
+- **Live integration:** NOT TESTED by design. No live API request, token, GitHub App, private repository access, runtime activation, or existing contract enrollment occurred.
+- **Next:** Owner review/merge of PR #368 before any live public API probe. Do not merge automatically.
