@@ -1,4 +1,4 @@
-"""Validate the pending, non-enrolled read-only metadata API proposal."""
+"""Validate the pending, public-only read-only metadata API proposal."""
 from __future__ import annotations
 
 import json
@@ -22,9 +22,10 @@ def validate(proposal: dict) -> list[str]:
         "baseline_contract_id", "baseline_contract_commit",
         "baseline_contract_blob_sha", "phase_one_authentication",
         "required_github_app_permissions", "allowed_methods", "allowed_endpoints",
-        "repository_allowlist", "metadata_fields_allowlist", "denied_methods",
-        "denied_endpoint_families", "private_repository_extension",
-        "owner_approval_required_for", "security_invariants",
+        "endpoint_authentication_constraints", "repository_allowlist",
+        "metadata_fields_allowlist", "denied_methods", "denied_endpoint_families",
+        "private_repository_extension", "owner_approval_required_for",
+        "security_invariants",
     }
     if set(proposal) != required:
         errors.append("proposal keys must match the strict allowlist")
@@ -57,9 +58,14 @@ def validate(proposal: dict) -> list[str]:
         f"GET /repos/{REPOSITORY}/branches/main",
     ]
     if proposal.get("allowed_endpoints") != expected_endpoints:
-        errors.append("endpoint allowlist must contain only the two exact pilot GET routes")
-    allowlist = proposal.get("repository_allowlist")
-    if allowlist != [{
+        errors.append("endpoint allowlist must contain only the two exact public pilot GET routes")
+    if proposal.get("endpoint_authentication_constraints") != {
+        "repository_metadata": "public_only_unauthenticated_in_phase_one",
+        "main_branch_metadata": "public_only_unauthenticated_in_phase_one",
+        "private_repository_access": "not_authorized_in_this_proposal",
+    }:
+        errors.append("endpoint authentication constraints mismatch")
+    if proposal.get("repository_allowlist") != [{
         "repository": REPOSITORY,
         "repository_id": REPOSITORY_ID,
         "visibility": "public",
@@ -79,7 +85,11 @@ def validate(proposal: dict) -> list[str]:
     if extension.get("status") != "out_of_scope_pending_separate_owner_approval":
         errors.append("private repositories must remain out of scope")
     if extension.get("required_permission") != "GitHub App repository permission: Metadata (read-only)":
-        errors.append("future private access must require Metadata read-only")
+        errors.append("future private metadata access must require Metadata read-only")
+    if extension.get("permitted_endpoint_if_separately_approved") != f"GET /repos/{REPOSITORY}":
+        errors.append("future private scope must be limited to repository metadata endpoint")
+    if "Contents: read" not in extension.get("excluded_endpoint_reason", ""):
+        errors.append("private branch endpoint exclusion must document Contents read requirement")
     if extension.get("installation_repository_selection") != "explicit_allowlist_only":
         errors.append("future installation must be explicitly allowlisted")
     if extension.get("separate_approval_required") is not True:
@@ -87,8 +97,8 @@ def validate(proposal: dict) -> list[str]:
     if not proposal.get("owner_approval_required_for"):
         errors.append("owner approval gates must be explicit")
     invariants = set(proposal.get("security_invariants", []))
-    if len(invariants) < 6:
-        errors.append("security invariants are incomplete")
+    if len(invariants) < 7 or "The main branch endpoint is never used for private repositories in this proposal" not in invariants:
+        errors.append("security invariants must explicitly exclude private branch metadata")
     return errors
 
 
@@ -99,7 +109,7 @@ def main() -> int:
         for error in errors:
             print(f"FAIL: {error}")
         return 1
-    print("PASS: DRDK-API-001 remains a disabled, un-enrolled, public metadata-only proposal")
+    print("PASS: DRDK-API-001 is a disabled, un-enrolled, public-only metadata proposal")
     return 0
 
 
