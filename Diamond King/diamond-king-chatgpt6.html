@@ -723,6 +723,18 @@
 <p><strong>Marker:</strong> <code>video-studio-t16-postgres-render-queue-20261203</code></p>
 </section>
 
+
+<section id="t37-code-provenance-tracker-2026-12-06">
+  <h2>2026-12-06 — T-37 Code Provenance Tracker</h2>
+  <ul>
+    <li>Added a standard-library-only, read-only report builder over the canonical provenance registry and T-32 fork metadata map.</li>
+    <li>Added a report schema, nine regression tests, operator documentation and a GitHub Actions validation workflow with <code>contents: read</code>.</li>
+    <li>Null and <code>NOASSERTION</code> licence values remain UNKNOWN; upstream and licence metadata conflicts are flagged for manual review.</li>
+    <li>Authorship, commercial-use and security reviews remain NOT_ASSESSED; all rights decisions remain NOT_APPROVED and all promotion states remain HOLD.</li>
+    <li>No network calls, token/secret access, source-code fetch or execution, repository enrollment, source mutation, automatic promotion or runtime activation.</li>
+    <li>Feature branch: <code>feat/t37-code-provenance-tracker-20261206</code>. CI, PR, merge and final main read-back pending.</li>
+  </ul>
+</section>
 </body>
 <section><h2>D1 checkpoints table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>checkpoints</code> as a table. Along with <code>tasks</code>, <code>events</code>, and <code>execution_attempts</code>, four application tables are confirmed. <code>owner_approvals</code> and <code>audit_log</code> remain unverified. No secrets or infrastructure changes.</p></section></body>
 <section><h2>D1 owner_approvals table verification — 2026-12-02T13:48+01:00</h2><p>Owner-provided Cloudflare D1 Console output confirms <code>owner_approvals</code> as a table. Five of the six initial application tables are confirmed: <code>tasks</code>, <code>events</code>, <code>execution_attempts</code>, <code>checkpoints</code>, and <code>owner_approvals</code>. Only <code>audit_log</code> remains unverified. No secrets or infrastructure changes.</p></section></body>
