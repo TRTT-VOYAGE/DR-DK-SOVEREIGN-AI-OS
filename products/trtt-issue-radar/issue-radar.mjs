@@ -32,7 +32,7 @@ export function normalizeExport(input) {
     const triage = isPullRequest
       ? { priority: "N/A", category: "Pull request", reason: "Pull requests are not issue-prioritized by this ruleset.", needsHumanReview: true }
       : triageIssue(typeof row.title === "string" ? row.title : "", labels);
-    return {number,title:typeof row.title === "string" ? row.title : "(untitled record)",type:isPullRequest ? "pr" : "issue",state,labels,triage,updatedAt:typeof row.updated_at === "string" ? row.updated_at : "",url:typeof row.html_url === "string" && /^https:\\/\\//i.test(row.html_url) ? row.html_url : ""};
+    return {number,title:typeof row.title === "string" ? row.title : "(untitled record)",type:isPullRequest ? "pr" : "issue",state,labels,triage,updatedAt:typeof row.updated_at === "string" ? row.updated_at : "",url:typeof row.html_url === "string" && /^https:\/\//i.test(row.html_url) ? row.html_url : ""};
   });
 }
 export function summarize(records) {
