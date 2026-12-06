@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "title": "Account response contract",
+  "fixture": {
+    "account": {
+      "id": "A-7",
+      "active": true,
+      "roles": [
+        "owner",
+        "editor"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "account_exists",
+      "description": "Account is present",
+      "path": "/account",
+      "operator": "exists"
+    },
+    {
+      "id": "id_matches",
+      "description": "Account id matches",
+      "path": "/account/id",
+      "operator": "equals",
+      "expected": "A-7"
+    },
+    {
+      "id": "role_present",
+      "description": "Owner role is present",
+      "path": "/account/roles",
+      "operator": "includes",
+      "expected": "owner"
+    },
+    {
+      "id": "active_type",
+      "description": "Active is boolean",
+      "path": "/account/active",
+      "operator": "type",
+      "expected": "boolean"
+    }
+  ]
+}

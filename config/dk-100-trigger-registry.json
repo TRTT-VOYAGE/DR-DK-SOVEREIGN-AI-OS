@@ -820,11 +820,17 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Test Generator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate a versioned JSON test-generation specification with bounded fixture and case counts",
+        "Generate standard-library unittest modules from fixed templates and JSON literals only",
+        "Support exists, equals, not_equals, includes and type assertions over RFC 6901 JSON Pointer paths",
+        "Reject arbitrary code fields, malformed pointers, prototype-related path segments, duplicate IDs, unsupported operators and oversized inputs",
+        "Refuse to overwrite existing generated test files",
+        "Run generator unit tests and generate/execute a sample contract test in Product Factory CI",
+        "Document that generated fixture tests require maintainer connection to real application behavior before end-to-end claims"
       ]
     },
     {
