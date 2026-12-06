@@ -79,6 +79,10 @@ Use flat links, not nested dropdowns or mega-menus. On mobile, the same navigati
 
 See the [Diamond King Hub](apps/diamond-king-hub/) and [Unified Hub Navigation Contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md).
 
+### Browse the complete OS-AI folder menu
+
+Open the [searchable OS-AI Folder Directory](navigation/os-ai-directory.html) to browse all 34 top-level folders grouped into eight working categories, plus all 30 Godown resource modules grouped into their ten capability categories. The menu is an index over existing paths; it deliberately does not move folders or change import/runtime paths. Resource module links open their individual module READMEs and retain the HOLD / NOT_TRANSFERRED governance boundary.
+
 ## What this repository is
 
 This is a GitHub-centred, human-governed workflow and policy control plane built from repository documentation, registries, GitHub workflows, interfaces and software workspaces. “SOVEREIGN AI OS” is the project identity and long-term vision; this repository is **not** a general-purpose computer operating system or kernel.
