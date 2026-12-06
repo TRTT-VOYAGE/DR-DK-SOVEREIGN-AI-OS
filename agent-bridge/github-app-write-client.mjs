@@ -109,7 +109,7 @@ export function buildFeatureBranchName({triggerId, summary, date}) {
   if (typeof summary !== "string" || summary.trim().length < 3 || summary.trim().length > 120) {
     throw new Error("summary must contain 3–120 characters");
   }
-  if (typeof date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) {
+  if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error("date must use YYYY-MM-DD format");
   }
   const parsed = new Date(date + "T00:00:00.000Z");
@@ -117,7 +117,7 @@ export function buildFeatureBranchName({triggerId, summary, date}) {
     throw new Error("date must be a real calendar date");
   }
   const slug = summary.trim().normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
