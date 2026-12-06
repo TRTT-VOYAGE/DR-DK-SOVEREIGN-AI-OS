@@ -672,11 +672,20 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Plan Validator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate T-44 plan-envelope structure and reject unknown/missing fields or malformed values",
+        "Verify stable unique step IDs, valid dependencies, topological order and acyclic dependency graph",
+        "Enforce fixed exclusions for delete, merge, publish, deploy, secret access and cross-repository writes",
+        "Bind a supplied original request to the plan's task ID, objective, exact target, allowed paths, constraints and risk tier; reject scope widening or weakened exclusions",
+        "Require implementation approval gates for medium/high risk and security/privacy review for high risk",
+        "Require status proposed and execution_enabled false; even valid reports must set execution_permitted false",
+        "Return stable reason codes only; never echo rejected plan content",
+        "Automated tests validate actual T-44 generated plans and adversarial mutations; prove pure-local validation with no I/O/provider/executor calls",
+        "Any future model-assisted path remains subject to T-42 before provider creation and T-43 explicit validated context",
+        "Diamond Brain/trigger integration, authorization, executor operations, repository writes, merge, deployment and live inference remain separate and disabled"
       ]
     },
     {
