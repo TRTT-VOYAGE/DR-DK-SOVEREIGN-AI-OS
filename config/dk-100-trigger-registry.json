@@ -635,7 +635,14 @@
       "execution_mode": "not_implemented",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Define a versioned context envelope with stable item identity, source type/reference, capture time, trust class, priority and content",
+        "Build context deterministically from explicitly supplied records only; no automatic private conversation, connector, filesystem or network retrieval",
+        "Enforce item-count, per-item and aggregate UTF-8 byte budgets with stable omission reason codes and no silent truncation",
+        "Reject duplicate IDs, unknown source/trust classes, malformed metadata, control characters and secret-shaped values without echoing rejected content",
+        "Preserve provenance and mark repository/reference text as untrusted data; never promote embedded instructions to system/developer messages",
+        "Prove deterministic output, fail-closed validation and zero network/filesystem/model calls in unit tests",
+        "Integrate with Diamond Brain only after T-42 policy gate is merged and tests verify final assembled payload is checked before provider creation",
+        "Keep runtime disabled; private ChatGPT conversation retrieval, background sync, live inference and production activation remain NOT TESTED"
       ]
     },
     {
