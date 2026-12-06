@@ -64,7 +64,7 @@ DR-DK SOVEREIGN AI OS coordinates work across independent TRTT repositories thro
 |---|---|
 | **Governance** | [Operating principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
 | **Repository map** | [Audited scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository registry](registry/repositories.json) · [Provenance registry](registry/repository-provenance.json) |
-| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) |
+| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) · [30 categorized resource modules](integrations/godown-resource-modules/README.md) |
 | **Triggers** | [Trigger Console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) |
 | **Products** | [TRTT World Racing workspace](products/trtt-world-racing/README.md) · [Video Studio workspace](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
 | **Navigation** | [Flat navigation contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md) |

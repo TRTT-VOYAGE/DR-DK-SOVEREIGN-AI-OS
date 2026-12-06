@@ -4493,3 +4493,27 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Recorded the exact main-head SHA and commit URL for each repository in `registry/nine-repository-owner-map.json`. These are main branch heads, not feature-branch or PR head SHAs.
 - No repository source branch was modified. No merge, issue closure, deployment, publishing, settings or secrets action occurred.
 - **Marker:** nine-repository-main-heads-verified-20261206
+
+
+## 2026-12-06 — 30-resource categorized OS-AI module layout
+
+- Verified the 30-candidate promotion blueprint and merged Godown root inventory. The inventory scope is 30 repositories (5 first-party candidates and 25 forks), not 30 source-code transfers.
+- Created a separate OS-AI module README for each candidate under `integrations/godown-resource-modules/<category>/<repo-slug>/README.md`, grouped into 10 capability categories. Added a central `registry/godown-resource-module-catalog.json`, layout documentation, README navigation, a dependency-free validator, seven policy tests and a path-scoped GitHub Actions workflow.
+- Each module records source repository URL/ID, upstream reference, inventory branch, pinned-source-commit state, proposed OS-AI role, priority, rights gate, known blockers and required review gates.
+- This is metadata and adapter-contract preparation only. No source code, workflow, assets, data, dependencies or secrets were copied or executed; no source repository was modified.
+- All 30 candidates remain `HOLD`, owner approval=false, `NOT_TRANSFERRED`. Source commit SHAs are not pinned in the existing blueprint and must be fetched before any code-level review.
+- Exact branch: `intake/30-resource-module-layout-20261206`; base main commit: `2aeea7ad32eab1da144908054f1a8e2b38bcf1e1`.
+- CI and tests are pending until the PR head workflow completes. Runtime integration, source security/dependency review and legal clearance remain NOT TESTED.
+- **Marker:** godown-30-resource-categorized-module-layout-20261206
+
+
+## 2026-12-06 — PR #378 module layout exact-head verification
+
+- Opened OS-AI PR [#378](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/378) from `intake/30-resource-module-layout-20261206` to `main`; no merge performed.
+- Exact PR head at verification: `d8b6edbdac8b5c2f946d375814e490eba542450a`.
+- Module-layout workflow run [47642171253](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47642171253) completed SUCCESS; catalog validator and all 7 policy tests completed SUCCESS.
+- Governance contract workflow run [47642169644](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47642169644) completed SUCCESS; module validator compilation, catalog validation and all 7 module tests completed SUCCESS.
+- Other PR workflows observed for this exact head also completed SUCCESS. GitHub PR update API reported `mergeable=true`, `state=open`, `merged=false`.
+- All 30 module README files were read back and matched their catalog identities. Catalog contains 30 candidates across 10 categories; 5 first-party and 25 fork candidates. All remain HOLD, owner approval=false and NOT_TRANSFERRED.
+- External source legal/security/dependency review and real runtime integrations remain NOT TESTED. No upstream code or assets were copied or executed.
+- **Marker:** godown-30-resource-module-pr378-exact-head-ci-pass-20261206
