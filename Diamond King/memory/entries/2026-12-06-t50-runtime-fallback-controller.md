@@ -14,3 +14,19 @@
 - The older architecture document calls item 50 “category/audience”; canonical registry assigns ID 50 to Runtime Fallback Controller. Conflict documented, not silently rewritten.
 - Live Ollama, installed backup models, real failover latency, device behavior and production runtime remain NOT TESTED.
 - PR, final Actions and read-back evidence to be appended after verification.
+
+
+## Pull request and CI evidence
+
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/409 — OPEN, UNMERGED.
+- Final code under review at the time of this record: `5a234079e5514d50aa94a957e80ade395894c582`.
+- Exact-head GitHub Actions: **5/5 workflows PASS**.
+- Local Brain Starter CI: **371 Python tests PASS**; browser-client JavaScript syntax check PASS.
+- DR-DK Sovereign Command Router: PASS.
+- Native Core Platform Matrix: PASS — Linux Python/C ABI integration, Windows CMake, Ubuntu CMake, Android NDK arm64 cross-build.
+- Documentation Build: PASS.
+- T-40 Capability Evidence Ledger Validation: PASS.
+- PR metadata read-back: `mergeable=true`, state OPEN, `merged=false`.
+- All seven changed files read back; registry JSON parses and reports 13 implemented entries, T-50 implemented/deterministic_ci, owner approval required, and active trigger IDs unchanged.
+- The 371-test suite includes the T-50 controller and Diamond Brain integration tests. No live Ollama request was made.
+- Live model availability, real failover, device behavior, latency and production operation remain NOT TESTED.
