@@ -4505,3 +4505,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Exact branch: `intake/30-resource-module-layout-20261206`; base main commit: `2aeea7ad32eab1da144908054f1a8e2b38bcf1e1`.
 - CI and tests are pending until the PR head workflow completes. Runtime integration, source security/dependency review and legal clearance remain NOT TESTED.
 - **Marker:** godown-30-resource-categorized-module-layout-20261206
+
+
+## 2026-12-06 — PR #378 module layout exact-head verification
+
+- Opened OS-AI PR [#378](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/378) from `intake/30-resource-module-layout-20261206` to `main`; no merge performed.
+- Exact PR head at verification: `d8b6edbdac8b5c2f946d375814e490eba542450a`.
+- Module-layout workflow run [47642171253](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47642171253) completed SUCCESS; catalog validator and all 7 policy tests completed SUCCESS.
+- Governance contract workflow run [47642169644](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47642169644) completed SUCCESS; module validator compilation, catalog validation and all 7 module tests completed SUCCESS.
+- Other PR workflows observed for this exact head also completed SUCCESS. GitHub PR update API reported `mergeable=true`, `state=open`, `merged=false`.
+- All 30 module README files were read back and matched their catalog identities. Catalog contains 30 candidates across 10 categories; 5 first-party and 25 fork candidates. All remain HOLD, owner approval=false and NOT_TRANSFERRED.
+- External source legal/security/dependency review and real runtime integrations remain NOT TESTED. No upstream code or assets were copied or executed.
+- **Marker:** godown-30-resource-module-pr378-exact-head-ci-pass-20261206
