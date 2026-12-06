@@ -13,6 +13,10 @@ on:
       - "app.js"
       - "index.html"
       - "tests/**"
+      - "schemas/plan-envelope.schema.json"
+      - "examples/plan-envelope.example.json"
+      - "docs/PLAN-GENERATOR.md"
+      - "config/dk-100-trigger-registry.json"
       - ".github/workflows/local-brain-ci.yml"
   push:
     branches: [main]
@@ -27,6 +31,10 @@ on:
       - "app.js"
       - "index.html"
       - "tests/**"
+      - "schemas/plan-envelope.schema.json"
+      - "examples/plan-envelope.example.json"
+      - "docs/PLAN-GENERATOR.md"
+      - "config/dk-100-trigger-registry.json"
       - ".github/workflows/local-brain-ci.yml"
 permissions:
   contents: read

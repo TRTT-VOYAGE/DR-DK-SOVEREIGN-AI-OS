@@ -4130,3 +4130,14 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Dependency:** T-42 Prompt Policy Gateway PR #393 is MERGED at `080b82c67375f2dcde1527e019218bf30f4f543b`; a separate T-43 implementation task must test the final assembled payload through the T-42 gate before provider creation.
 - **Registry:** T-43 remains `planned`; this blueprint does not claim implementation completion.
 - **Owner signature recorded in PR #394:** ABU TAHER - ASHES KING 👑.
+
+
+## 2026-12-06 — T-44 Plan Generator blueprint
+
+- Canonical registry entry: T-44 / `plan-generator`, Phase 5 — AI Runtime.
+- Existing Project Spawner already creates product briefs, capability contracts and acceptance checklists; T-44 is distinct and plans one already-defined task.
+- Added the plan-generator contract, versioned schema, example plan, contract tests, registry acceptance criteria, dashboard entry and append-only task record.
+- Scope is proposal-only: deterministic planning contract, exact target/scope preservation, ordered steps, dependencies, evidence, blockers, assumptions and approval gates.
+- No model/provider call, context retrieval, network/filesystem/GitHub access, executor call, repository write, PR, merge, deployment or cross-repository fan-out.
+- T-42 Prompt Policy Gateway remains mandatory before provider creation for any future model-assisted planning path. T-43 context must be explicitly supplied and validated.
+- Registry remains `planned`; runtime implementation and production activation are NOT IMPLEMENTED / NOT TESTED.
