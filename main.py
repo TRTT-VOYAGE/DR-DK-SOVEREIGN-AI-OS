@@ -7,8 +7,10 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from native_core import native_core_status
 from diamond_brain import OllamaUnavailableError
-from urllib.error import URLError
-from urllib.request import urlopen
+from model_provider import (
+    ProviderConfigurationError, ProviderResponseError, ProviderUnavailableError,
+    create_model_provider,
+)
 
 ROOT = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
@@ -23,19 +25,19 @@ def _canonical_model_name(name: str) -> str:
 
 
 def probe_ollama() -> dict:
-    """Check that Ollama responds and the configured model is installed."""
+    """Check selected provider configuration and installed local model."""
     try:
-        with urlopen(OLLAMA_URL.rstrip("/") + "/api/tags", timeout=3) as response:
-            payload = json.loads(response.read(1024 * 1024).decode("utf-8"))
-        if not isinstance(payload, dict) or not isinstance(payload.get("models"), list):
-            return {"status": "invalid_response", "reachable": True, "model_available": False}
+        provider = create_model_provider(base_url=OLLAMA_URL, model=MODEL)
+        installed = set(provider.list_models())
         expected = _canonical_model_name(MODEL)
-        installed = {item.get("name") for item in payload["models"] if isinstance(item, dict) and isinstance(item.get("name"), str)}
         available = expected in installed
-        return {"status": "ready" if available else "model_missing", "reachable": True, "model_available": available}
-    except (URLError, TimeoutError, OSError):
+        return {"status": "ready" if available else "model_missing",
+                "reachable": True, "model_available": available}
+    except ProviderUnavailableError:
         return {"status": "unreachable", "reachable": False, "model_available": False}
-    except (json.JSONDecodeError, UnicodeDecodeError, AttributeError, TypeError, ValueError):
+    except ProviderConfigurationError:
+        return {"status": "unsupported_provider", "reachable": False, "model_available": False}
+    except ProviderResponseError:
         return {"status": "invalid_response", "reachable": True, "model_available": False}
 
 
@@ -43,6 +45,7 @@ def health_payload() -> dict:
     ollama = probe_ollama()
     return {"system": "DR-DK SOVEREIGN AI OS", "gateway": "online",
             "readiness": "ready" if ollama["status"] == "ready" else "not_ready",
+            "provider": os.environ.get("DRDK_MODEL_PROVIDER", "ollama"),
             "model": MODEL, "ollama": ollama, "native_core": native_core_status()}
 
 
@@ -71,7 +74,7 @@ class DRDKHandler(SimpleHTTPRequestHandler):
         public_files = {
             "/": ("index.html", "text/html; charset=utf-8"),
             "/index.html": ("index.html", "text/html; charset=utf-8"),
-            "/styles.css": ("styles.css", "text/css; charset=utf-8"),
+            "/styles.css": ("text/css", "text/css; charset=utf-8"),
             "/app.js": ("app.js", "application/javascript; charset=utf-8"),
             "/platform/navigation/saas-workspaces.json": ("platform/navigation/saas-workspaces.json", "application/json; charset=utf-8"),
         }
@@ -146,6 +149,6 @@ class DRDKHandler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"DR-DK gateway: http://{HOST}:{PORT}")
-    print(f"Ollama: {OLLAMA_URL} | model: {MODEL}")
+    print(f"Provider: {os.environ.get('DRDK_MODEL_PROVIDER', 'ollama')} | Ollama: {OLLAMA_URL} | model: {MODEL}")
     print("Local-only server. Press Ctrl+C to stop.")
     ThreadingHTTPServer((HOST, PORT), DRDKHandler).serve_forever()
