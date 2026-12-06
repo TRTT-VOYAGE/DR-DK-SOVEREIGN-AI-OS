@@ -712,11 +712,17 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Bounded Agent Executor",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Implement a deterministic, local-only bounded plan simulation consumer that validates supplied T-44 plans using T-45",
+        "Reject invalid plans, exact-request mismatches, unresolved blockers, malformed step budgets and plans exceeding a 1-50 step budget",
+        "Emit deterministic simulated-step traces only; never mark a step executed or completed",
+        "Every report must set side_effects_performed=false, tool_calls_performed=0 and execution_permitted=false",
+        "No callbacks, user-supplied handlers, plugins, shell, provider, connector, filesystem, network, GitHub, secret or executor integrations",
+        "Add adversarial unit tests, JSON report schema, contract documentation and Local Brain Starter CI compilation/test coverage",
+        "Real execution remains disabled and requires separate security review, authorization/approval design and release evidence"
       ]
     },
     {

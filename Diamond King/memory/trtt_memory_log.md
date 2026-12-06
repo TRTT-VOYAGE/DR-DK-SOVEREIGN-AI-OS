@@ -4231,3 +4231,14 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - This violated the feature-branch/PR-only rule. The commits changed only the T-46 final evidence record and dashboard status; they did not alter the authorizer implementation or enable tool execution.
 - The direct commits remain in Git history; they are not represented as PR merges. This incident is documented by a follow-up audit PR so the repository record is explicit.
 - Preventive action: all further repository changes for this task use a feature branch and pull request. No history rewrite or destructive rollback was attempted.
+
+
+## 2026-12-06 — T-47 Bounded Agent Executor implementation
+
+- Implemented `bounded_agent_executor.py` as a deterministic, local-only plan simulation consumer using T-45 validation.
+- Rejects invalid plans, exact-request mismatches, unresolved blockers, malformed step budgets and plans exceeding the bounded 1–50 step budget.
+- Emits a deterministic trace with each step marked `simulated`; no step is marked executed or completed.
+- All reports enforce `side_effects_performed=false`, `tool_calls_performed=0` and `execution_permitted=false`.
+- Added adversarial tests, report schema and contract documentation; updated Local Brain Starter CI compile and path filters.
+- No callbacks, user-supplied handlers, shell, provider, connector, filesystem, network, GitHub, secrets, real executor, trigger activation or production integration.
+- Registry T-47 is marked `implemented` / `deterministic_ci`; owner approval remains required. Real execution remains disabled pending separate security review and release evidence.
