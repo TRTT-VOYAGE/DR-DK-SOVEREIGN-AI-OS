@@ -42,6 +42,7 @@ test("builds Worker API and static web profiles", () => {
   assert.equal(web.status, "PASS");
   assert.ok(web.files.some(x => x.path === "index.html"));
   assert.ok(web.files.some(x => x.path === "src/styles.css"));
+  assert.equal(new Set(web.files.map(x => x.path)).size, web.files.length);
 });
 
 test("rejects malformed or incomplete product specifications", () => {
@@ -60,6 +61,14 @@ test("rejects unsafe package slugs, unsupported profiles and package managers", 
   assert.equal(buildApplicationScaffold({ ...valid, slug: "../bad" }).status, "NOT TESTED");
   assert.equal(buildApplicationScaffold({ ...valid, profile: "kubernetes" }).status, "NOT TESTED");
   assert.equal(buildApplicationScaffold({ ...valid, packageManager: "pnpm" }).status, "NOT TESTED");
+});
+
+test("escapes product names before embedding them in static HTML", () => {
+  const web = buildApplicationScaffold({ ...valid, profile: "static-web", specification: { ...specification, productName: "<script>alert(1)</script>" } });
+  assert.equal(web.status, "PASS");
+  const html = web.files.find(x => x.path === "index.html").content;
+  assert.doesNotMatch(html, /<script>alert/);
+  assert.match(html, /&lt;script&gt;/);
 });
 
 test("keeps all generated files in memory and grants no operational authority", () => {
