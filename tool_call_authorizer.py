@@ -71,7 +71,7 @@ def authorize_tool_call(tool_call: Any, policy: Any) -> dict[str, Any]:
     tool_name = call.get("tool_name")
     if not isinstance(tool_name, str) or tool_name not in _READ_ONLY_TOOLS:
         reject("tool_not_allowlisted")
-    expected_operation = _READ_ONLY_TOOLS.get(tool_name)
+    expected_operation = _READ_ONLY_TOOLS.get(tool_name) if isinstance(tool_name, str) else None
     if call.get("operation") != expected_operation:
         reject("operation_not_allowlisted")
 
@@ -110,7 +110,7 @@ def authorize_tool_call(tool_call: Any, policy: Any) -> dict[str, Any]:
     allowed = not reasons
     return {
         "schema_version": "1.0",
-        "call_id": call.get("call_id") if _text(call.get("call_id"), 120) else None,
+        "call_id": None,  # Never echo caller-controlled identifiers into reports.
         "policy_decision": "allow_read_only_preflight" if allowed else "deny",
         "eligible": allowed,
         "reason_codes": reasons,
