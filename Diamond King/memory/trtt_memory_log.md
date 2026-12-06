@@ -4320,3 +4320,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Safety boundary:** no private repository endpoint, contents endpoint, non-GET API method, token, GitHub App, persistent runtime, schedule, webhook, deploy or publish.
 - **Validation status:** awaiting exact-head GitHub Actions. Live service status remains NOT TESTED until the unauthenticated workflow probe completes successfully.
 - **PR:** pending creation; do not merge automatically.
+
+
+
+### Step 3 CI correction — PR #370
+
+- **Initial run:** proposal policy validator PASS; original proposal tests PASS 9/9; new probe suite FAIL 2/11 because the test fixture referenced an undefined constant (`REPOSITORY`). This was a test-only NameError; the live API job was correctly blocked by the negative-test dependency.
+- **Correction:** replaced the fixture path check with the already imported exact `REPOSITORY_PATH` constant in `tests/test_read_only_github_metadata_probe.py`.
+- **Fix commit:** `0e14487f5f31f3433d9e64a668541f2e657c1279`.
+- **Live probe:** NOT RUN while negative tests were failing. Awaiting Actions on corrected exact head.
