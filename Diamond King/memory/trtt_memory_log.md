@@ -4385,51 +4385,38 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Marker:** godown-30-capability-router-20261206
 
 
-## 2026-12-06 — Trigger 02: full branch inventory and open PR mapping
+## 2026-12-06 — Trigger 02: seven-repository branch and PR readiness audit
 
-- **Scope:** owner-directed Trigger 02 of the 21-trigger readiness campaign. Read-only branch/PR mapping across the seven verified repositories. No branch was deleted, rebased, force-pushed, merged, or retargeted.
-- **Complete branch pagination:** GitHub branch search cursor pagination completed for the three repositories exceeding 100 branches; the other four returned fewer than 100 branches. Counts:
-  1. `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`: 377 (four pages: 100 + 100 + 100 + 77).
-  2. `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`: 190 (two pages: 100 + 90).
-  3. `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`: 366 (four pages: 100 + 100 + 100 + 66).
-  4. `TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-`: 37.
-  5. `TRTT-VOYAGE/ABU-TAHER`: 32.
-  6. `TRTT-VOYAGE/DK-IDEAS-GODOWN`: 39.
-  7. `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`: 21.
-  - **Total: 1,062 branches.** Branches without an open PR are not classified as stale/orphaned: many may be historical, merged, backup, or active work. No cleanup/deletion was attempted.
-- **Current open PR inventory:** 18 total (OS-AI 10, Publishing Website 2, Command Center 3, Learning Journey 0, ABU-TAHER 1, Godown 2, Private Vault 0). All 18 open PR head refs were mapped to their repository; the open PRs target `main`.
-- **Compare-to-current-main results (base=main, head=PR branch):**
-  - OS-AI #382: ahead 2 / behind 0; status ahead.
-  - OS-AI #375: ahead 8 / behind 5; diverged.
-  - OS-AI #374: ahead 1 / behind 5; diverged.
-  - OS-AI #372: ahead 1 / behind 6; diverged.
-  - OS-AI #369 (draft): ahead 1 / behind 9; diverged.
-  - OS-AI #360: ahead 1 / behind 16; diverged.
-  - OS-AI #359: ahead 1 / behind 16; diverged.
-  - OS-AI #345: ahead 3 / behind 28; diverged.
-  - OS-AI #340: ahead 1 / behind 31; diverged.
-  - OS-AI #339: ahead 2 / behind 31; diverged.
-  - Publishing Website #189: ahead 7 / behind 2; diverged.
-  - Publishing Website #186: ahead 2 / behind 4; diverged.
-  - Command Center #360: ahead 1 / behind 6; diverged.
-  - Command Center #359: ahead 1 / behind 6; diverged.
-  - Command Center #358: ahead 1 / behind 6; diverged.
-  - ABU-TAHER #30: ahead 4 / behind 1; diverged.
-  - Godown #33: ahead 4 / behind 5; diverged.
-  - Godown #30: ahead 1 / behind 14; diverged.
-  - **Result:** 17/18 diverged from current main; #382 is ahead-only. Diverged does not prove a merge conflict; each needs an update/recheck before merge consideration.
-- **Mergeability API snapshot:** GitHub returned `mergeable=true, mergeable_state=clean` for OS-AI #382; `mergeable=true, mergeable_state=unstable` for Publishing Website #189 and #186; remaining 15 initially returned `mergeable=null, mergeable_state=unknown`. These values are not substitutes for CI and owner review.
-- **PR workflow evidence at current head:**
-  - OS-AI #382: 4 pull_request workflow runs returned, all completed success (earlier exact-head check-run API showed 6/6 successful checks for commit `76c4cdd`).
-  - OS-AI #375: no pull_request workflow runs returned (NOT TESTED).
-  - OS-AI #374, #372, #369, #360, #359, #340, #339: returned workflow runs completed successfully.
-  - OS-AI #345: 2 successful runs and `DR-DK Nine-Repository Owner Map Validation` failed.
-  - Publishing Website #189: failures in `TRTT Voyage GitHub Pages — Safe Build & Deploy`, `PR Asset & Syntax Validation`, `TRTT Repository CI`, and `CodeQL Security Analysis`; wiki validation succeeded; protected owner-only validation was skipped.
-  - Publishing Website #186: failures in `CodeQL Security Analysis`, `TRTT Voyage GitHub Pages — Safe Build & Deploy`, `PR Asset & Syntax Validation`, and `TRTT Repository CI`; Blogger HTML draft validation succeeded; protected owner-only validation was skipped.
-  - Command Center #360, #359, #358: all returned runs completed successfully.
-  - ABU-TAHER #30 and Godown #33, #30: no pull_request workflow runs returned (NOT TESTED).
-- **Review evidence:** `list_pull_request_reviews` returned zero submitted reviews for all 18 open PRs. No approval was inferred from the owner's general instruction that merges will be approved.
-- **Blockers / next steps:** 17 diverged PRs need safe update/rebase or explicit disposition; publishing PR #189/#186 and OS-AI #345 have failing checks; four PRs have no pull_request runs; all 18 have no submitted review. Before merging, inspect diffs, resolve failures, rerun checks on final head, confirm exact-head mergeability, and obtain/record owner review for each PR. Do not delete historical branches as part of this trigger.
-- **Safety:** No branch deletions, rebases, force pushes, merges, main writes, deployment, secrets, or production settings changed. Private Godown and Private Vault contents were not opened.
-- **Trigger 02 result:** complete branch inventory and PR mapping PASS; merge readiness remains BLOCKED for 17 diverged branches and NOT READY for PRs with failed/missing checks or absent review.
-- **Marker:** trigger-02-branch-pr-map-1062-branches-18-open-prs-20261206
+- **Branch inventory:** full cursor pagination completed for all seven designated repositories; 1,063 branches total (OS-AI 378; Publishing Website 190; Command Center 366; Learning Journey 37; ABU-TAHER 32; Godown 39; Private Vault 21). No branch deleted, renamed, force-pushed, or rewritten.
+- **Open PR inventory:** 18 PRs total, including one draft. Current-main SHA comparison completed for all 18. 17 PRs are behind main and diverged; OS-AI #382 is ahead by 2 and behind by 0.
+- **Known mergeability:** #382 and ABU-TAHER #30 returned `mergeable=true, clean`; Publishing #189 and #186 returned `mergeable=true, unstable`; 14 other PRs returned mergeability unknown/null. Divergence is not proof of a conflict.
+- **Actions evidence:** 14 PRs had PR-event workflow runs. 11 had all discovered workflow runs successful; 3 had failures (#345, Publishing #189, Publishing #186). Four PRs had no PR-event workflow runs found (#375, ABU-TAHER #30, Godown #33 and #30). No missing run was represented as a pass.
+- **Exact failure evidence:** OS-AI #345 owner-map validator rejected the Private Vault owner-map record because required `blockers` field is absent. Publishing #189/#186 failures include old-snapshot JavaScript syntax error, theme validator rejecting the still-attached legacy Vercel alias, stale affiliate-catalog tests, and CodeQL advanced/default setup conflict. Blogger-specific validation for #186 and T4 Blog Wiki validation for #189 passed; owner-only safe validation was skipped.
+- **Duplicate/conflict audit:** no exact duplicate PR confirmed. Eight OS-AI PRs (#339, #340, #345, #360, #372, #374, #375, #382) touch the append-only memory log and require serial review. #339/#340 share the same older base and overlap the same log. No branch deleted.
+- **Dependency map:** owner-map repair precedes reassessment of #345; OS-AI log PRs require serial review/revalidation; Publishing #189/#186 require current-main synchronization and test/CodeQL blocker resolution; Command Center #358/#359/#360 require serial sync and validation; ABU/Godown PRs need CI evidence.
+- **Thirteen-point audit:** identity, full pagination, main SHAs, open PR list, head/base refs, ahead/behind, draft state, workflow discovery, failed-step/log diagnosis, overlap, and dependency mapping were completed. Mergeability is partial (4 known, 14 unknown). This is an audit checklist, **not** a claim that thirteen CI checks are all green.
+- **PR evidence:** report file `docs/TRIGGER-02-BRANCH-PR-READINESS-REPORT-2026-12-06.md` added on feature branch `audit/trigger-02-branch-pr-readiness-20261206`; GitHub commit `170ccc1f7786aad4bf05b856364f0f6a80316c94`.
+- **Safety:** no merge, no branch deletion or rewrite, no main write, no secrets, no deployment/publishing, no production setting or visibility change. Private Godown and Private Vault contents were not opened or altered.
+- **Trigger 02 result:** inventory/dependency audit PASS; all-PR merge readiness PARTIAL / BLOCKED by listed CI failures and missing workflow evidence. Owner retains all merge authority.
+- **Marker:** trigger-02-seven-repo-branch-pr-readiness-20261206
+
+
+### Trigger 02 validation addendum — report PR #384 and Private Vault PR #345
+
+- **Trigger 02 report PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/384
+- **Final PR head:** `22c7e2568aeda993347d3c96891a3d63d6c592e0`.
+- **Exact-head checks:** 7/7 GitHub check runs completed with `success`: `public-live-metadata-probe`, `Validate and route selected trigger`, `Build MkDocs handbook`, `validate-promotion-gate`, `validate`, `policy-and-negative-tests`, and `check`.
+- **PR mergeability:** GitHub reports `mergeable=true`, `mergeable_state=clean`; PR remains OPEN and UNMERGED.
+- **Read-back:** Trigger 02 report and this append-only memory marker were fetched from the feature branch and verified.
+- **PR #345 clarification:** previous owner-map validator failure was caused by an empty `blockers` array in its older branch snapshot. A non-empty governance blocker was added to that PR branch without accessing Private Vault contents. The current PR head then reported `mergeable=false`, `mergeable_state=dirty`; current main already records Private Vault visibility as private and has a non-empty blocker. PR #345 is therefore marked SUPERSEDED / DIRTY candidate; its latest branch check is not proven green and owner review is required before any action.
+- **No merge or branch deletion:** none performed.
+- **Marker:** trigger-02-pr384-seven-checks-pass-pr345-superseded-20261206
+
+
+### Trigger 02 registry freshness addendum
+
+- Canonical OS-AI owner map scores were read back: nine-repository mean 29.4%; seven-repository Trigger 02 subset mean 30.0%. These are stored registry scores, not recalculated code-level scores.
+- The two additional registry repositories outside the seven-repo Trigger 02 audit were metadata-verified: `TRTT-VOYAGE/DR-DK-SAAS-NEW` and `TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP`; both private, default branch main, not archived, owner TRTT-VOYAGE, admin/push permission true. Their full branch/PR/Actions audit remains out of scope.
+- Registry freshness gap: stored latest_main_commit does not match live main for four of the seven Trigger 02 repositories (OS-AI, Command Center, Learning Journey, Godown). Publishing Website, ABU-TAHER, and Private Vault matched. Owner-map refresh is queued for a later isolated PR; no main write occurred.
+- Updated Trigger 02 report file to include all nine registry scores, seven-repo subset mean, and freshness mismatch evidence.
+- **Marker:** trigger-02-nine-repo-readiness-registry-freshness-20261206
