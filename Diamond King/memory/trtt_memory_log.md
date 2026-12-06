@@ -4589,3 +4589,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **PR #345 clarification:** previous owner-map validator failure was caused by an empty `blockers` array in its older branch snapshot. A non-empty governance blocker was added to that PR branch without accessing Private Vault contents. The current PR head then reported `mergeable=false`, `mergeable_state=dirty`; current main already records Private Vault visibility as private and has a non-empty blocker. PR #345 is therefore marked SUPERSEDED / DIRTY candidate; its latest branch check is not proven green and owner review is required before any action.
 - **No merge or branch deletion:** none performed.
 - **Marker:** trigger-02-pr384-seven-checks-pass-pr345-superseded-20261206
+
+
+### Trigger 02 registry freshness addendum
+
+- Canonical OS-AI owner map scores were read back: nine-repository mean 29.4%; seven-repository Trigger 02 subset mean 30.0%. These are stored registry scores, not recalculated code-level scores.
+- The two additional registry repositories outside the seven-repo Trigger 02 audit were metadata-verified: `TRTT-VOYAGE/DR-DK-SAAS-NEW` and `TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP`; both private, default branch main, not archived, owner TRTT-VOYAGE, admin/push permission true. Their full branch/PR/Actions audit remains out of scope.
+- Registry freshness gap: stored latest_main_commit does not match live main for four of the seven Trigger 02 repositories (OS-AI, Command Center, Learning Journey, Godown). Publishing Website, ABU-TAHER, and Private Vault matched. Owner-map refresh is queued for a later isolated PR; no main write occurred.
+- Updated Trigger 02 report file to include all nine registry scores, seven-repo subset mean, and freshness mismatch evidence.
+- **Marker:** trigger-02-nine-repo-readiness-registry-freshness-20261206
