@@ -61,7 +61,7 @@ Ahead/behind values compare each PR head SHA to the current main SHA fetched dur
 
 ### OS-AI PR #345
 
-The failed job is `Validate owner map and readiness math`. Its validator rejected the owner map because the Private Vault record lacks the required `blockers` field. The failure is a schema/data validation issue, not evidence that the Private Vault is public or that its contents were accessed. Repair the owner-map entry on a separate reviewed change, then rerun the validator. PR #345 also changes the owner map and is 28 commits behind main.
+The previous failed job was `Validate owner map and readiness math`. At that earlier PR head, the validator rejected the Private Vault record because its `blockers` array was empty. A targeted append to the PR branch added a non-empty governance blocker without opening Private Vault contents. Read-back confirmed the field. However, the PR branch now reports `mergeable=false`, `mergeable_state=dirty`, and remains 28 commits behind main. Current main already contains the Private Vault visibility=`private` record and a non-empty blockers entry. Therefore PR #345 is a **superseded / dirty candidate**, not merge-ready; its latest branch check has not been proven green. Do not merge it until the owner reviews whether any remaining changes are still needed.
 
 ### Publishing Website PRs #189 and #186
 
@@ -77,10 +77,10 @@ These logs indicate stale PR snapshots against newer main content; they do not j
 
 ## Conflict, stale, and duplicate classification
 
-- **Confirmed clean by GitHub:** OS-AI #382 (`mergeable=true`, `clean`); ABU-TAHER #30 (`mergeable=true`, `clean`).
+- **Confirmed clean by GitHub:** OS-AI #382 (`mergeable=true`, `clean`); OS-AI Trigger 02 report PR #384 (`mergeable=true`, `clean`, 7/7 checks PASS); ABU-TAHER #30 (`mergeable=true`, `clean`).
 - **Mergeable but checks unstable:** Publishing #189 and #186 (`mergeable=true`, `unstable`); failed checks still block readiness.
 - **Mergeability unknown:** remaining 14 PRs returned `mergeable=null` / `unknown`; exact conflict status is NOT VERIFIED.
-- **Behind-main / needs sync:** 17 PRs are behind current main. This is branch staleness, not inactivity; most were updated on 5–6 December.
+- **Behind-main / needs sync:** 17 PRs are behind current main. This is branch staleness, not inactivity; most were updated on 5–6 December. OS-AI #345 is additionally dirty and likely superseded by equivalent current-main visibility metadata.
 - **Exact duplicate:** none confirmed from PR titles and changed-file lists.
 - **Shared-file collision risk:** OS-AI #339, #340, #345, #360, #372, #374, #375, and #382 all modify `Diamond King/memory/trtt_memory_log.md`. #339 and #340 share the same older base and both modify the same append-only log. These must be handled serially, with each resulting diff and memory history rechecked before the next update.
 - **Independent OS-AI changes:** #359 modifies README identity; #369 adds an editorial draft and remains draft-only. These do not share the memory-log path.
