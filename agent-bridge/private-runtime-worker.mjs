@@ -4,6 +4,7 @@ const EVENT_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/;
 const TASK_ID = /^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$/;
 const SAFE_CODE = /^[A-Za-z0-9_.:-]{1,160}$/;
 const MAX_BODY_BYTES = 64 * 1024;
+const MAX_CALLBACK_BODY_BYTES = 16 * 1024;
 
 function response(status, payload) {
   return new Response(JSON.stringify(payload), {status, headers:{
@@ -21,10 +22,12 @@ function bearer(request) {
   const match=(request.headers.get("authorization")||"").match(/^Bearer ([a-fA-F0-9]{64,})$/);
   return match?match[1].toLowerCase():null;
 }
-async function bodyJson(request) {
+async function bodyJson(request,maxBytes=MAX_BODY_BYTES) {
   if(!(request.headers.get("content-type")||"").toLowerCase().startsWith("application/json")) return {error:response(415,{error:"application/json is required"})};
+  const declaredLength=Number(request.headers.get("content-length")||0);
+  if(declaredLength>maxBytes) return {error:response(413,{error:"request body too large"})};
   const bytes=await request.arrayBuffer();
-  if(bytes.byteLength>MAX_BODY_BYTES) return {error:response(413,{error:"request body too large"})};
+  if(bytes.byteLength>maxBytes) return {error:response(413,{error:"request body too large"})};
   try { return {value:JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes))}; }
   catch { return {error:response(400,{error:"invalid JSON"})}; }
 }
@@ -49,7 +52,17 @@ async function notifyIngress(env,event,outcome,details) {
     "content-type":"application/json","authorization":"Bearer "+secret
   },body:JSON.stringify(details)}));
   if(!result||!result.ok) throw new Error("ingress terminal callback failed");
-  return result.json();
+  let receipt;
+  try { receipt=await result.json(); } catch { throw new Error("ingress terminal callback receipt is invalid"); }
+  const expectedStatus=outcome==="complete"?"completed":"failed";
+  if(!receipt||typeof receipt!=="object"||Array.isArray(receipt)||
+     !["completed","failed","duplicate_ignored"].includes(receipt.status)||
+     (receipt.status!=="duplicate_ignored"&&receipt.status!==expectedStatus)||
+     receipt.event_id!==event.event_id||
+     receipt.attempt_number!==details.attempt_number) {
+    throw new Error("ingress terminal callback receipt does not match the request");
+  }
+  return receipt;
 }
 async function execute(request,env) {
   const secret=env.KING_RUNTIME_INGRESS_SECRET;
@@ -99,7 +112,7 @@ async function asyncCallback(request,env,eventId,outcome) {
   const supplied=bearer(request);
   if(typeof secret!=="string"||! /^[a-fA-F0-9]{64,}$/.test(secret)) return response(503,{error:"executor callback authentication is not configured"});
   if(!supplied||!equalSecret(supplied,secret.toLowerCase())) return response(401,{error:"executor callback authentication failed"});
-  const parsed=await bodyJson(request); if(parsed.error) return parsed.error;
+  const parsed=await bodyJson(request,MAX_CALLBACK_BODY_BYTES); if(parsed.error) return parsed.error;
   const payload=parsed.value;
   const keys=outcome==="complete"?["task_id","attempt_number","result_status"]:["task_id","attempt_number","error_code"];
   if(!exactKeys(payload,keys)||typeof payload.task_id!=="string"||!TASK_ID.test(payload.task_id)||
