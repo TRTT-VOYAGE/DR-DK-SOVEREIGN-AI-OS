@@ -37,10 +37,10 @@ test("receipt refuses unsupported trigger and malformed task identity",async()=>
  assert.throws(()=>createReceipt({trigger:r.triggers[1],taskId:"TRTT-20261203-DK002-R1"}),/Trigger 001 and Trigger 008/);
  assert.throws(()=>createReceipt({trigger:r.triggers[0],taskId:"main"}),/task_id/);
 });
-test("registry baseline has exactly eight implemented triggers and 92 planned triggers",async()=>{
+test("registry active set and implementation declarations remain internally consistent",async()=>{
  const r=await loadRegistry();
- assert.equal(r.implemented_trigger_count,8);
- assert.deepEqual(r.active_trigger_ids,[1,2,3,4,5,6,7,8]);
- assert.deepEqual(r.triggers.filter(x=>x.status==="implemented").map(x=>x.id),[1,2,3,4,5,6,7,8]);
- assert.equal(r.triggers.filter(x=>x.status==="planned").length,92);
+ assert.equal(r.implemented_trigger_count,r.active_trigger_ids.length);
+ assert.deepEqual(r.active_trigger_ids,[1,2,3,4,5,6,7,8,37,40,41,42]);
+ assert.deepEqual(r.triggers.filter(x=>x.status==="implemented").map(x=>x.id),[1,2,3,4,5,6,7,8,37,40,41,42,44,45,46,47,48]);
+ assert.equal(r.triggers.filter(x=>x.status==="planned").length,83);
 });

@@ -1,0 +1,44 @@
+suite: DK-003-D1-validation-cases
+mode: specification_fixtures
+execution_performed: false
+
+cases:
+  - id: valid-all-pass
+    expected_decision: READY
+    expected: "All ten mandatory checks PASS with current E3 evidence and valid scoped permission."
+
+  - id: unknown-identity
+    expected_decision: BLOCKED
+    expected: "D1-01 cannot verify exact subject identity."
+
+  - id: missing-permission
+    expected_decision: HOLD
+    expected: "D1-03 has no valid permission reference."
+
+  - id: expired-permission
+    expected_decision: HOLD
+    expected: "Permission expiry precedes evaluation time."
+
+  - id: security-violation
+    expected_decision: BLOCKED
+    expected: "D1-07 confirms a mandatory security policy violation."
+
+  - id: missing-evidence
+    expected_decision: NOT_TESTED
+    expected: "One or more mandatory checks have no evidence."
+
+  - id: scope-mismatch
+    expected_decision: HOLD
+    expected: "Requested action exceeds declared scope."
+
+  - id: unresolved-dependency
+    expected_decision: HOLD
+    expected: "A mandatory dependency has not passed its own readiness gate."
+
+  - id: conflicting-policy
+    expected_decision: HOLD
+    expected: "Policy version is missing or conflicts with the expected version."
+
+  - id: synthetic-evidence-only
+    expected_decision: NOT_TESTED
+    expected: "E1 fixtures cannot establish live readiness."
