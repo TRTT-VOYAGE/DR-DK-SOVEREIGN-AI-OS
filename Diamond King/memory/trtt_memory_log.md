@@ -4466,3 +4466,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Updated the positive fixture test to require private visibility and no mismatch flag. Updated the negative test to simulate public visibility with no mismatch flag and require validator rejection.
 - The test change is on PR #377's feature branch. Exact-head GitHub Actions rerun is pending; no PASS claim until checks complete.
 - **Marker:** nine-repository-live-vault-test-refresh-20261206
+
+
+## 2026-12-06 — Backlog audit correction: Fork Template PR and issue
+
+- Follow-up live fetch corrected the stale status embedded in Issue #286: OS-AI PR #285 is **MERGED**, not open. GitHub reports merge commit `440a47b67d48614320fefe5ea6a84e6c7a3781c9`; the template-specific validation runs and regression suites are recorded in the PR evidence.
+- Updated Issue #286 with the verified merge, current capability boundaries and closure rationale; GitHub now reports `state=closed`, `state_reason=completed`.
+- Re-ran global open backlog search after closure: 25 open PRs and 3 open Issues remain across the nine designated repositories; all three open Issues are daily SaaS Factory work triggers #347, #268 and #248. They remain open because their build tasks are not yet completed.
+- Updated the owner map's OS-AI PR evidence and backlog note to include PR #377 and the corrected 25/3 counts.
+- **Marker:** nine-repository-audit-correction-pr285-merged-issue286-closed-20261206
