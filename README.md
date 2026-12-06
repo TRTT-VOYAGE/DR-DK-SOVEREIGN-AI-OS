@@ -87,6 +87,8 @@ The [Godown 30 Resource Capability Router](docs/GODOWN-30-RESOURCE-CAPABILITY-RO
 
 Open the [searchable OS-AI Folder Directory](navigation/os-ai-directory.html) to browse all 34 top-level folders grouped into eight working categories, plus all 30 Godown resource modules grouped into their ten capability categories. The menu is an index over existing paths; it deliberately does not move folders or change import/runtime paths. Resource module links open their individual module READMEs and retain the HOLD / NOT_TRANSFERRED governance boundary.
 
+Open the [Bangla 30-resource usage dashboard](navigation/godown-resource-usage.html) or read the [complete Bangla usage map](docs/GODOWN-30-RESOURCE-USAGE-BN.md). The machine-readable map pins all 30 source commit SHAs, and `python scripts/godown_resource_router.py --query "ওয়েব রিসার্চ"` routes a task to matching references without executing upstream code.
+
 ## What this repository is
 
 This is a GitHub-centred, human-governed workflow and policy control plane built from repository documentation, registries, GitHub workflows, interfaces and software workspaces. “SOVEREIGN AI OS” is the project identity and long-term vision; this repository is **not** a general-purpose computer operating system or kernel.
