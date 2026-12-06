@@ -71,7 +71,7 @@ function validateArchitecture(architecture) {
   return { value: { architectureStyle: style.value, components, securityControls: controls.value, deploymentUnits: deployments.value } };
 }
 function markdownEscape(value) {
-  return String(value).replace(/\\/g, "\\\\").replace(/[\\`*_{}\[\]<>|]/g, "\\$&").replace(/\n/g, " ");
+  return String(value).split("|").join("\\|").replace(/\r?\n/g, " ");
 }
 function packageJson(name, version, license) {
   return JSON.stringify({ name, version, private: true, license, type: "module", scripts: { test: "node --test", check: "node --check src/app.mjs" }, engines: { node: ">=20" } }, null, 2) + "\n";
@@ -191,9 +191,9 @@ ${markdownEscape(spec.problemStatement)}
 
 ## Development
 
-- Install: `npm install`
-- Test: `npm test`
-- Syntax check: `npm run check`
+- Install: npm install
+- Test: npm test
+- Syntax check: npm run check
 
 ## Functional requirements supplied
 
@@ -242,7 +242,7 @@ function buildFiles(spec, architecture, profile, license, slug) {
   if (profile === "static-web") {
     files.push({ path: "index.html", content: html(spec.productName) });
     files.push({ path: "src/styles.css", content: "body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; }\\nmain { max-width: 48rem; margin: 0 auto; }\\n" });
-    files.push({ path: "src/app.mjs", content: "export function getApplicationTitle(name) { return String(name || \\"Application\\").trim(); }\\nif (typeof document !== \\"undefined\\") { const status = document.querySelector(\\"#status\\"); if (status) status.textContent = \\"Application scaffold ready.\\"; }\\n" });
+    files.push({ path: "src/app.mjs", content: "export function getApplicationTitle(name) { return String(name || \"Application\").trim(); }\\nif (typeof document !== \"undefined\") { const status = document.querySelector(\"#status\"); if (status) status.textContent = \"Application scaffold ready.\"; }\\n" });
     files.push({ path: "tests/app.test.mjs", content: appTest("static-web") });
   } else {
     files.push({ path: "src/app.mjs", content: nodeApp(profile) });

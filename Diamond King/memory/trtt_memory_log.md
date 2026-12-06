@@ -4631,26 +4631,28 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Marker:** `t66-application-scaffold-builder-20261206`
 
 
-## 2026-12-06 — T-67 API Contract Generator
+## 2026-12-06 — T-66 CI failure correction
 
-- **Canonical trigger:** T-67 / `api-contract-generator`, Phase 7 — SaaS Product Factory.
-- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
-- **Branch:** `feature/t067-api-contract-generator-20261206`, created from T-66 PR #427 exact initial head `1172999322a104da148aedf5414f33fe0ef85799`.
-- **Implementation:** Added deterministic `generateApiContract` producing an OpenAPI 3.1 JSON object/string and Markdown operation reference from explicit endpoint definitions.
-- **Validation:** HTTPS/localhost server URLs; supported HTTP methods; unique endpoint and operation IDs; path syntax and matching required path parameters; auth mode; parameter locations and schemas; request bodies; unique response codes; at least one 2xx response; duplicate method/path pairs.
-- **Safety:** No API server contacted, no credentials generated, no SDK/server implementation, no external service calls or deployment. The contract is caller-authored metadata, not proof of API conformance or security.
-- **Files:** `agent-bridge/api-contract-generator.mjs`, `tests/test_api_contract_generator.mjs`, `docs/T-67-API-CONTRACT-GENERATOR.md`, registry, registry contract test, Governance Contract Validation workflow and this append-only memory log.
-- **Registry:** T-67 marked implemented / deterministic_ci; implementation count updated from 31 to 32; active trigger IDs unchanged.
-- **Tests:** 7 focused cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
-- **Live integration:** NOT TESTED. No server, schema registry or client SDK was contacted or generated.
-- **Marker:** `t67-api-contract-generator-20261206`
+- **Initial failing run:** Governance Contract Validation run `47706467900` reported a JavaScript syntax error in the scaffold builder's README template because inline command backticks were not escaped inside the source template literal.
+- **Correction:** Removed nested Markdown backtick delimiters around the three README commands. The generated README still lists install, test and syntax-check commands as plain text.
+- **Commit:** `592520a6879b45ae2f34a55f890c5ee605299fd6`.
+- **Prior evidence:** The initial T-66 test step failed before tests could load; T-66 syntax-check was skipped. T-66 is NOT PASS until the corrected exact head is re-run successfully.
+- **Marker:** `t66-nested-template-literal-ci-fix-20261206`
 
 
-## 2026-12-06 — T-67 dependency correction and CI rerun
+## 2026-12-06 — T-66 static-web scaffold CI correction
 
-- **T-66 CI issue:** The earlier T-67 validation run inherited a T-66 README-template syntax error from the prior dependency head.
-- **Correction:** T-66 branch `feature/t066-application-scaffold-builder-20261206` now contains fix commit `592520a6879b45ae2f34a55f890c5ee605299fd6`, followed by append-only correction record `5d1816a60e2b680a2ec1dec348cbb6e9b899e4f7`.
-- **T-67 dependency:** PR #429 targets the live T-66 feature branch, so its refreshed merge preview must include the corrected dependency head. This entry is a new T-67 head commit to force a fresh exact-head PR validation.
-- **Prior evidence:** T-67 Governance Contract Validation failed because T-66 test module could not parse; T-67's own test/syntax steps were skipped. Read-only Metadata API Proposal Validation also failed independently with GitHub API rate limit HTTP 403, not a T-67 code assertion.
-- **Status:** T-67 is NOT PASS until fresh exact-head workflows complete. Retry the rate-limited metadata job separately if needed.
-- **Marker:** `t67-dependency-fix-and-ci-rerun-20261206`
+- **Failure evidence:** T-67 refreshed PR #433 Governance Contract Validation run `47707399337` again failed while loading T-66's static-web scaffold source string. The first nested README backtick fix was insufficient; the generated source string contained doubled backslashes before embedded quotes.
+- **Correction:** Replaced the doubled backslash-quote sequences with valid single escaped quotes in the static-web source template.
+- **Commit:** `ebd671ec80315cd457c76672bd1a530f80b663cf`.
+- **Status:** T-66 remains NOT PASS until the refreshed dependency chain runs the scaffold test and syntax check successfully.
+- **Marker:** `t66-static-web-string-escaping-fix-20261206`
+
+
+## 2026-12-06 — T-66 Markdown helper syntax correction
+
+- **Failure evidence:** T-67 final-base Governance Contract Validation run `47707773237` passed T-65 tests but failed to parse the T-66 module at `markdownEscape`; the original regex replacement literal was malformed.
+- **Correction:** Replaced the helper with a simpler pipe/newline escaping implementation using split/join and a newline regex. The static-web embedded quote correction remains in the same source file.
+- **Commit:** `31d5f90a3bea8a48b36016d5bb662c0f85f98cb4`.
+- **Status:** T-66 NOT PASS until the exact corrected base passes the focused test and syntax steps.
+- **Marker:** `t66-markdown-helper-syntax-fix-20261206`
