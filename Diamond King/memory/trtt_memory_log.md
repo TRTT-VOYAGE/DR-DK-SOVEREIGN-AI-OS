@@ -4729,3 +4729,17 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Safety:** No database connection, schema introspection, data reads, backup, SQL execution, transaction or deployment. SQL is a draft only; database integration and disposable-environment execution remain NOT TESTED.
 - **Verification:** Exact-head Actions and review evidence pending; do not infer test PASS from the earlier branch PR.
 - **Marker:** `t68-main-integration-20261207`
+
+
+## 2026-12-07 — T-68 main integration CI verification
+
+- **PR:** #443 targets `main`; current tested implementation head before this evidence-only append: `9bb6a17c0fb4075ac83f8fd370e723933f39c0eb`.
+- **Governance Contract Validation:** run [#47714178744](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47714178744) completed SUCCESS; job `validate-governance-contracts` completed SUCCESS.
+- **Focused tests:** `node --test tests/test_database_migration_planner.mjs` — **10/10 PASS**, 0 failed.
+- **Syntax:** `node --check agent-bridge/database-migration-planner.mjs` — **PASS**.
+- **Registry contract:** DK-100 trigger registry contract test completed SUCCESS with T-68 included in the implemented ID set and declared count reconciled to 36.
+- **Read-back:** T-68 module, 10-case test file, documentation, registry, registry contract test, Governance Contract Validation workflow and append-only memory were fetched from the main-targeted feature branch.
+- **PR state:** OPEN / UNMERGED; mergeability reported true. Owner review/merge remains required.
+- **Boundary:** These checks validate deterministic planning and repository CI only. No live PostgreSQL server, schema, data, backup, SQL execution, transaction or deployment was tested.
+- **Marker:** `t68-main-integration-ci-10of10-20261207`
+- **Exact-head caveat:** This evidence append changes the branch head; final PR-head CI must complete before calling the updated head verified.
