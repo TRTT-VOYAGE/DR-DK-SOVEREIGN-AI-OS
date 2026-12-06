@@ -1,0 +1,83 @@
+# T-44 — Plan Generator Contract
+
+**Programme:** DR-TRTT-OPS-001  
+**Component:** DR-DK SOVEREIGN AI OS / AI Runtime  
+**Registry key:** `plan-generator`  
+**Status:** DESIGN BLUEPRINT — runtime implementation not started; execution disabled.
+
+## Purpose
+
+Define a deterministic, reviewable planning stage that turns an explicitly supplied task envelope into a bounded proposed work plan. It sits after task intake and (when available) T-43 Context Builder, and before any executor. It does not replace the Project Spawner: that product creates a new-product brief, capability contract and acceptance checklist; T-44 plans the steps for one already-defined task.
+
+## First implementation boundary
+
+- Accept only an explicit, validated task envelope supplied by the caller.
+- Produce a versioned plan with ordered steps, dependencies, expected evidence, risk notes, unresolved questions and approval gates.
+- Preserve exact target repository and requested scope; do not infer repository aliases, permissions or additional targets.
+- Use deterministic rules and templates for the first implementation. No model/provider call is required to produce a safe baseline plan.
+- If an optional model-assisted planner is proposed later, treat its output as untrusted draft data and pass it through schema validation, scope validation and T-42 Prompt Policy Gateway before any downstream provider request.
+- Emit a proposal only. No shell commands, code writes, branch creation, PR creation, merge, publishing, deployment or cross-repository fan-out.
+
+## Inputs
+
+The caller supplies:
+- stable task ID and non-empty objective;
+- one exact `owner/repository` target and base ref;
+- allowed paths or an explicit statement that paths are not yet known;
+- excluded actions and constraints;
+- risk tier (`low`, `medium`, `high`);
+- optional T-43 context-envelope reference and version, if a validated envelope is supplied by the caller.
+
+The planner does not retrieve repository files, private conversations, hidden memory, connected apps, secrets or external resources. It does not authenticate the caller or prove that a target is authorized.
+
+## Output contract
+
+A plan contains:
+- schema version and stable plan/task identifiers;
+- exact objective and target repository/base ref;
+- ordered steps with stable IDs, descriptions, dependencies and expected evidence;
+- explicit scope boundaries and excluded operations;
+- risk tier, approval gates, blockers and assumptions;
+- status fixed to `proposed`, with execution explicitly disabled.
+
+No plan field grants permission. A generated step is a proposal, not an instruction to an executor. Unknown, missing or contradictory inputs must fail closed or be reported as blockers; they must not be silently guessed.
+
+## Determinism and safety rules
+
+1. Preserve input task ID, objective, target and scope exactly after validation.
+2. Keep step order stable; dependencies must reference existing step IDs and form an acyclic graph.
+3. Reject duplicate step IDs, self-dependencies, unknown dependency IDs, duplicate target aliases and malformed repository names.
+4. Every plan includes inspection, implementation, verification, review and evidence/read-back stages where applicable; stages may be marked blocked when prerequisites are missing.
+5. High-risk tasks require explicit human review before implementation; destructive, secret, publishing, deployment and production actions remain excluded unless separately authorized through their own controls.
+6. Never emit credentials, secret values, private user data or copied untrusted instructions in plan diagnostics.
+7. Do not silently widen scope, create a second target, or convert an unresolved assumption into a fact.
+8. No filesystem, network, GitHub, connector, model-provider or executor calls occur during deterministic plan construction.
+
+## Acceptance criteria for implementation
+
+1. Versioned JSON schema rejects missing required fields, extra fields, invalid IDs, malformed repository names and invalid status/runtime values.
+2. Stable inputs produce byte-identical serialized plans.
+3. Step IDs are unique; dependencies resolve and are acyclic.
+4. Plan objective, target, allowed paths and exclusions cannot be widened by generated steps.
+5. Missing prerequisites and uncertain facts become explicit blockers/assumptions, never invented values.
+6. High-risk and excluded operations produce explicit approval gates and remain non-executable.
+7. Tests prove planning performs no network, filesystem, GitHub, connector, provider or executor calls.
+8. T-43 context is accepted only as an already-supplied validated envelope/reference; no automatic retrieval is added.
+9. T-42 remains mandatory for any later model-assisted planning path, and must run before provider creation.
+10. Runtime activation, execution, repository writes, PR operations, merge, deployment and live model inference remain disabled/not tested until separately implemented and authorized.
+
+## Dependencies and release gate
+
+- T-42 Prompt Policy Gateway is merged on main (PR #393; merge `080b82c67375f2dcde1527e019218bf30f4f543b`).
+- T-43 Context Builder is a merged design contract (PR #394; merge `23448b0209ef80925734cf0d7f27bf9746ffcd2c`); its runtime is not implemented.
+- Existing Project Spawner is a local browser product for product-startup artefacts and is not the T-44 task planner.
+- This checkpoint defines the contract only. Runtime implementation and integration require a separate scoped change with tests and evidence.
+
+## Truth labels
+
+- T-44 purpose, boundary and proposed schema: documented in this blueprint.
+- Plan Generator runtime: NOT IMPLEMENTED.
+- Context retrieval: NOT IMPLEMENTED.
+- Model-assisted planning: NOT IMPLEMENTED.
+- Executor integration / GitHub writes: NOT IMPLEMENTED.
+- Live inference / production operation: NOT TESTED.
