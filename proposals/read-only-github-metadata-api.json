@@ -17,6 +17,11 @@
     "GET /repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
     "GET /repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/branches/main"
   ],
+  "endpoint_authentication_constraints": {
+    "repository_metadata": "public_only_unauthenticated_in_phase_one",
+    "main_branch_metadata": "public_only_unauthenticated_in_phase_one",
+    "private_repository_access": "not_authorized_in_this_proposal"
+  },
   "repository_allowlist": [
     {
       "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
@@ -45,6 +50,8 @@
   "private_repository_extension": {
     "status": "out_of_scope_pending_separate_owner_approval",
     "required_permission": "GitHub App repository permission: Metadata (read-only)",
+    "permitted_endpoint_if_separately_approved": "GET /repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+    "excluded_endpoint_reason": "GET /branches/main requires Contents: read for private repositories and is not covered by Metadata: read",
     "installation_repository_selection": "explicit_allowlist_only",
     "token_handling": "server_side_only_never_in_chat_or_browser",
     "separate_approval_required": true
@@ -61,7 +68,8 @@
     "No credentials or token values in source, logs, artifacts, or chat",
     "No repository contents, source code, assets, issues, pull requests, workflow data, or secrets are fetched",
     "Repository ID and canonical owner/name must both match the allowlist",
-    "Only main branch metadata is in scope",
+    "Only main branch metadata is in scope for the public-only pilot",
+    "The main branch endpoint is never used for private repositories in this proposal",
     "All non-GET methods and unknown endpoints fail closed",
     "This proposal does not modify or enroll baseline contract DRDK-FPI-002"
   ]
