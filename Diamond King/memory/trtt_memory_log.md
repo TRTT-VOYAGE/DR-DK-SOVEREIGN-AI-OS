@@ -4457,3 +4457,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Corrected all nine `repository` fields to `TRTT-VOYAGE/<canonical-name>` and rebuilt each URL from the exact full name. Immutable IDs, roles, visibility, default branches, readiness scores and PR evidence were preserved.
 - Re-ran the validator contract in the audit process: exactly nine expected full names, unique identities, matching URLs, and unchanged arithmetic mean 29.4%. This is a structural pre-check; GitHub Actions exact-head rerun remains the authoritative CI evidence.
 - **Marker:** nine-repository-owner-map-full-name-regression-fix-20261206
+
+
+## 2026-12-06 — Private Vault live-visibility regression test refresh
+
+- Exact-head PR #377 CI exposed two stale assertions in `tests/test_nine_repository_owner_map.py` that still required the Private Vault to be public and flagged as a visibility mismatch.
+- Live GitHub API by immutable repository ID 1471738231 reports `visibility=private`. The owner map now records that live state, with no visibility-mismatch flag; backup/restore and sensitive-content access audits remain NOT TESTED.
+- Updated the positive fixture test to require private visibility and no mismatch flag. Updated the negative test to simulate public visibility with no mismatch flag and require validator rejection.
+- The test change is on PR #377's feature branch. Exact-head GitHub Actions rerun is pending; no PASS claim until checks complete.
+- **Marker:** nine-repository-live-vault-test-refresh-20261206
