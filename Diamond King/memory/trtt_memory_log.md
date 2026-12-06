@@ -4223,3 +4223,11 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Main-branch read-back PASS for `tool_call_authorizer.py`, its test suite, report schema, contract documentation, CI workflow, trigger registry, dashboard and append-only memory.
 - Registry: T-46 `implemented` / `deterministic_ci`; owner approval remains required.
 - The component performs policy eligibility preflight only. Caller identity, repository permissions and owner approval are not verified; tool invocation and execution remain explicitly disabled. No runtime integration, provider/executor access, secrets, production activation or live inference.
+
+
+## 2026-12-06 — T-46 repository process incident
+
+- After PR #402 merged, the final evidence update for the dashboard and append-only memory was mistakenly committed directly to `main` in commits `e70797923ab57c2dd57d77733714abf8e0469345` and `2050675d2c70ad927b765b3fa24912b17c0a101e`.
+- This violated the feature-branch/PR-only rule. The commits changed only the T-46 final evidence record and dashboard status; they did not alter the authorizer implementation or enable tool execution.
+- The direct commits remain in Git history; they are not represented as PR merges. This incident is documented by a follow-up audit PR so the repository record is explicit.
+- Preventive action: all further repository changes for this task use a feature branch and pull request. No history rewrite or destructive rollback was attempted.
