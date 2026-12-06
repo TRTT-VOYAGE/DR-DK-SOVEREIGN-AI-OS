@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 12,
+  "implemented_trigger_count": 13,
   "active_trigger_ids": [
     1,
     2,
@@ -778,11 +778,16 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Issue Triage",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Classify exported GitHub issues with deterministic, documented priority rules and explicit rationale",
+        "Keep unknown/ambiguous issues Untriaged and make maintainer review mandatory",
+        "Exclude pull requests from issue priority classification",
+        "Never write labels, close issues, edit issue bodies, or call GitHub APIs from the offline triage tool",
+        "Test P0/P1/P2/P3/Untriaged, priority ordering/filtering, pull-request exclusion and safe external links",
+        "Run the Issue Radar suite in GitHub Actions; live repository mutation and automated labeling remain disabled"
       ]
     },
     {
