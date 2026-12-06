@@ -78,11 +78,11 @@ test('supports uppercase, compact and TRTT-prefixed UUID display formats', () =>
   const { context, elements } = makeHarness();
   const button = { classList: { add() {} } };
   context.setMode('upper', button);
-  assert.match(elements.get('uuidOut').value, /^[0-9A-F-]+$/);
+  assert.ok(elements.get('uuidOut').value.split('\n').every(value => /^[0-9A-F-]+$/.test(value)));
   context.setMode('compact', button);
-  assert.match(elements.get('uuidOut').value, /^[0-9A-F]{32}$/);
+  assert.ok(elements.get('uuidOut').value.split('\n').every(value => /^[0-9A-F]{32}$/.test(value)));
   context.setMode('trtt', button);
-  assert.match(elements.get('uuidOut').value, /^TRTT-[0-9A-F-]{36}$/);
+  assert.ok(elements.get('uuidOut').value.split('\n').every(value => /^TRTT-[0-9A-F-]{36}$/.test(value)));
 });
 
 test('honours the 50-item batch limit and refuses generation without Web Crypto', () => {
