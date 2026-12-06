@@ -1,0 +1,16 @@
+{
+  "resource": "superpowers-engineering-methodology",
+  "source_repository": "TRTT-VOYAGE/superpowers",
+  "upstream_repository": "obra/superpowers",
+  "source_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "upstream_main_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "selection": "Six self-contained engineering workflow references plus the TDD test-writing companion; no executable runtime copied.",
+  "godown_registry": {
+    "repository": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+    "main_commit": "2fbab54d1c32673c68c2014b641aac180011d508",
+    "resource_audit_blob_sha": "93f13101e45e780851d5b6a4bb6b0932673c3054"
+  },
+  "owner_instruction": "2026-12-06: transfer only real resources from the 30 registered repositories for OS-AI."
+}
