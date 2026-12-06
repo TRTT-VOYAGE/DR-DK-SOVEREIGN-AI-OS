@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 25,
+  "implemented_trigger_count": 26,
   "active_trigger_ids": [
     1,
     2,
@@ -947,11 +947,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "Product Opportunity Scanner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate the product brief and six explicit 1–5 opportunity dimensions with bounded, substantive rationales",
+        "Calculate a deterministic 0–100 weighted score using documented weights for pain severity, frequency, willingness to pay, audience reachability, competitive gap and build feasibility",
+        "Require unique, typed, dated evidence records and valid evidence references; reject malformed records and non-HTTPS source URLs",
+        "Report evidence coverage separately from score and hold ideas with fewer than four evidence-backed dimensions",
+        "Return triage labels only; always state that user-supplied evidence is not independently verified and market validation is not established",
+        "Run deterministic unit tests; do not perform web research, network calls, AI invocation, repository writes, product approval or deployment"
       ]
     },
     {
