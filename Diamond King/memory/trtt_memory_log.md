@@ -4603,3 +4603,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** 8 focused cases authored. Local execution is not claimed; exact-head GitHub Actions evidence pending.
 - **Live integration:** NOT TESTED. No infrastructure provisioned, deployment performed, external architecture validated or security approval obtained.
 - **Marker:** `t64-architecture-generator-20261206`
+
+
+## 2026-12-06 — T-64 exact-head GitHub Actions verification
+
+- **PR:** #425, OPEN / UNMERGED; exact tested head before this evidence append: `fdeaea5cc6386bdc7392d07e58e1cd998bfa9954`.
+- **Pull-request workflows:** 10/10 completed with conclusion SUCCESS.
+- **Focused workflow:** DR-DK Governance Contract Validation run `47705724326` completed SUCCESS. Its T-64 steps both completed SUCCESS: `node --test tests/test_architecture_generator.mjs` and `node --check agent-bridge/architecture-generator.mjs`.
+- **Other PR workflows:** Regression Test Runner, Godown Promotion Gate, Sovereign Command Router, Diamond King Hub Validation, Clickable 100-Trigger Control Panel, T-40 Capability Evidence Ledger Validation, Local Brain Starter CI, Documentation Build and Read-only Metadata API Proposal Validation all completed SUCCESS.
+- **Read-back:** T-64 module, tests, documentation, registry, registry contract test, workflow and this append-only memory log were fetched from the feature branch.
+- **Boundary:** These checks validate structural generation and repository CI only. They do not prove architecture quality, security certification, compliance, capacity/cost, customer requirements, live infrastructure or production readiness.
+- **Marker:** `t64-architecture-generator-actions-10of10-success-20261206`
+- **Follow-up:** This evidence append changes the branch head; exact-head Actions must be checked again before final handoff.
