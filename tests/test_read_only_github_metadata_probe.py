@@ -1,9 +1,7 @@
 import json
 import unittest
-from unittest.mock import patch
 
 from scripts.read_only_github_metadata_probe import (
-    BRANCH_PATH,
     FULL_NAME,
     REPOSITORY_ID,
     REPOSITORY_PATH,
