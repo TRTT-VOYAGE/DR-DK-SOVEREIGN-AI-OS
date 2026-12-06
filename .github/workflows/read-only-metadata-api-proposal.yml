@@ -1,0 +1,36 @@
+name: Read-only Metadata API Proposal Validation
+
+on:
+  pull_request:
+    paths:
+      - "proposals/read-only-github-metadata-api.json"
+      - "scripts/validate_read_only_metadata_api_proposal.py"
+      - "tests/test_read_only_metadata_api_proposal.py"
+      - "docs/proposals/READ-ONLY-GITHUB-METADATA-API-PROPOSAL.md"
+      - ".github/workflows/read-only-metadata-api-proposal.yml"
+  push:
+    branches: [main]
+    paths:
+      - "proposals/read-only-github-metadata-api.json"
+      - "scripts/validate_read_only_metadata_api_proposal.py"
+      - "tests/test_read_only_metadata_api_proposal.py"
+      - "docs/proposals/READ-ONLY-GITHUB-METADATA-API-PROPOSAL.md"
+      - ".github/workflows/read-only-metadata-api-proposal.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-proposal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate proposal policy
+        run: python scripts/validate_read_only_metadata_api_proposal.py
+      - name: Run proposal boundary tests
+        run: python -m unittest tests.test_read_only_metadata_api_proposal -v

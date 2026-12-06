@@ -4263,3 +4263,45 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Tests:** standard-library validator and 10 unit tests added; local execution NOT TESTED. Await PR Actions.
 - **Safety:** no source repository changed; no secret values, private contents, personal data or recovery records accessed or copied; no deployment/publishing/settings changes.
 - **Next:** review PR and Actions; only after approval design a separately scoped synthetic-payload adapter. Re-pin source SHAs before any future implementation.
+
+
+## 2026-12-06 — Read-only GitHub metadata API proposal (DRDK-API-001)
+
+- **Branch:** `proposal/read-only-github-metadata-api-20261206`, created from OS-AI main `3711cc077ecd496effe55dbf19d43f63b82ac2fa`.
+- **Purpose:** propose a narrowly scoped next stage after Command Center PR #366 merged. This is a proposal only, not a live integration.
+- **Pilot scope:** public Command Center repository `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, repository ID `1471727658`; exact GET routes are repository metadata and `main` branch metadata only.
+- **Permissions:** Phase 1 uses unauthenticated public metadata reads and requires no token or GitHub App. Private repositories are out of scope. Any later private-metadata phase requires separate written owner approval and a GitHub App restricted to the explicit repository allowlist with Metadata read-only permission.
+- **Policy:** status remains `pending_owner_review`; `runtime_enabled=false`; `enrollment_status=not_enrolled`. Existing contract DRDK-FPI-002 is not modified or enrolled. Non-GET methods, unknown routes, content, source, assets, issues, PRs, Actions, secrets, dispatch, publishing, deployment and deletion are denied.
+- **Files added:** `proposals/read-only-github-metadata-api.json`; `scripts/validate_read_only_metadata_api_proposal.py`; `tests/test_read_only_metadata_api_proposal.py`; `docs/proposals/READ-ONLY-GITHUB-METADATA-API-PROPOSAL.md`; `.github/workflows/read-only-metadata-api-proposal.yml`.
+- **Read-back:** all five files fetched from the feature branch; non-empty content and expected policy markers verified — PASS.
+- **Tests:** validator and eight boundary tests added; local execution NOT TESTED. GitHub Actions pending PR creation. No live GitHub API request was made, so real-service integration remains NOT TESTED.
+- **Safety:** no credentials, secrets, private repository content, GitHub App installation, repository settings, runtime, deployment or publishing were touched.
+- **Next:** open a review PR; inspect exact-head Actions and read back all changed files. Do not activate API access or extend scope before Owner approval.
+- **Marker:** read-only-github-metadata-api-proposal-20261206
+
+
+### Verification addendum — DRDK-API-001 proposal PR #368
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/368 — OPEN, mergeable=true; Owner review/merge pending.
+- **Tested implementation head:** `fbf1fa47194c7a987d3bf518e2a472beefe981e0`.
+- **Proposal validation:** PASS — workflow run [47621282625](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47621282625); validator printed the expected disabled, un-enrolled proposal PASS marker.
+- **Boundary tests:** PASS — 8/8 unittest cases, including runtime/enrollment denial, write-method denial, endpoint expansion denial, repository ID mismatch, private-repository approval gate, and unknown-field rejection.
+- **Other exact-head workflows:** Core-03 Public Metadata Pilot [47621282603], Godown Promotion Gate [47621282549], Hub Validation [47621282563], Sovereign Command Router [47621282598], Engine Foundation Metadata Pilot [47621282600], Local Brain Starter CI [47621282562], Trigger Control Panel [47621282579], and Documentation Build [47621282554] all completed SUCCESS.
+- **Diff:** 6 commits ahead, 0 behind; six changed files; 352 additions, 0 deletions.
+- **Read-back:** all six changed files (five new files plus append-only memory log) fetched from the PR branch.
+- **Live integration:** NOT TESTED by design. No live API request, token, GitHub App, private repository access, runtime activation, or existing contract enrollment occurred.
+- **Next:** Owner review/merge of PR #368 before any live public API probe. Do not merge automatically.
+
+
+
+### Permission-boundary correction — DRDK-API-001 (2026-12-06)
+
+- **Finding:** GitHub's current REST documentation specifies `Metadata: read` for `GET /repos/{owner}/{repo}`, but `Contents: read` for `GET /repos/{owner}/{repo}/branches/{branch}` when accessing private resources. Both endpoints can be called without authentication for public resources.
+- **Correction:** the two-endpoint pilot is explicitly public-only and unauthenticated. The branch endpoint must never be used for a private repository under this proposal. Any separately approved private-metadata proposal is limited to the repository metadata endpoint with GitHub App `Metadata: read`; no `Contents: read` permission is requested.
+- **Evidence:** GitHub REST documentation: [Get a repository](https://docs.github.com/en/rest/repos/repos) and [Get a branch](https://docs.github.com/en/rest/branches/branches).
+- **Changed files on existing PR #368:** proposal JSON, proposal document, validator and unit tests. No new PR or parallel proposal created.
+- **Negative-test addition:** validator now rejects a private scope that attempts to add the branch endpoint; test suite expanded from 8 to 9 cases.
+- **Read-back:** all four changed files fetched from the PR branch after update — PASS.
+- **Verification:** latest PR head `019f43d9efa3e5ec9176cf827b3a8ff7c8e40923`; proposal-validation and eight related Actions were still in progress at last inspection. Final outcomes pending.
+- **Safety:** no API request, token, GitHub App, private repository access, source-content read, write API call, runtime activation or enrollment was performed.
+- **Decision gate:** Step 1 and Step 2 are proposal-only. Step 3 requires explicit Owner approval.
