@@ -4426,3 +4426,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
 - No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
 - **Marker:** godown-transfer-receipt-lifecycle-20261206
+
+
+## 2026-12-06 — Nine-repository live GitHub backlog and identity refresh
+
+- Re-queried GitHub repository metadata by immutable IDs for all nine designated repositories. All nine resolve to owner `TRTT-VOYAGE`, default branch `main`, `archived=false`, and connected permissions `admin/maintain/push=true`.
+- Canonical rename reconciled: repository ID `1397728099` is now `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` (formerly recorded as `TRTT-VOYAGE-ALL-LIVE`). URL and name in the owner map now use the live GitHub canonical name.
+- Private Vault security state corrected from the stale 2026-12-05 record: repository ID `1471738231` now reports `visibility=private`, default branch `main`, and `archived=false`. The previous public-visibility mismatch is no longer a current blocker. Backup/restore and sensitive-content access audit remain NOT TESTED.
+- Current nine-repository open backlog: 24 open PRs and 4 open Issues. All four open Issues are in OS-AI: #347, #286, #268, and #248. Daily SaaS factory issues remain open work triggers, not completed tasks. Issue #286 references Fork Template PR #285 and records that branch divergence/review evidence remains unresolved.
+- Open PRs by repository recorded in `registry/nine-repository-owner-map.json`: Publishing Website #189/#186; OS-AI #376/#375/#374/#372/#369/#360/#359/#345/#340/#339; Command Center #365/#360/#359/#358; Learning Journey #36; DR-DK-SAAS-NEW #22; ABU-TAHER #30; Ideas Godown #38/#37/#33/#30; Private Vault none; ALL-BACK-UP #4.
+- OS-AI exact-head checks for PR #374 completed SUCCESS (6 check runs), #376 completed SUCCESS (2 check runs). PR #375 has a successful exact-head check set recorded in its latest run; this is not runtime activation evidence. PR #376 is stacked on #375 and must remain in sequence. PR #374's imported skill is explicitly NOT ACTIVATED. Imported resources are not counted as transferred to main until Owner merge.
+- OS-AI backlog has mergeability blockers: #372, #360, #345, #340 and #339 currently report `mergeable=false`; #369 is Draft. PR #376 targets #375's feature branch. Do not force-merge or flatten append-only memory history. Exact causes for each conflict require separate base/head diff reconciliation.
+- Readiness scores remain unchanged under the existing rubric: 45/50/35/20/40/20/25/15/15; overall 29.4%. Metadata corrections and open PRs do not increase executable or cross-repository readiness. Cross-repository write orchestration and hosted runtime remain NOT TESTED.
+- No PR was merged, no main branch was written, no issue was closed, no secret/settings/deployment/publishing change was made, and no source repository was modified.
+- **Marker:** nine-repository-live-backlog-refresh-20261206
