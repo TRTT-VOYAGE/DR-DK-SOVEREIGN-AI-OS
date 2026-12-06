@@ -62,3 +62,26 @@ At every work session, inspect all nine current repository states and update sco
 - Tests inspected use fake Blogger services/synthetic credentials; they do not prove a live Blogger connection. Neither workflow appeared in the latest 100 ALL-LIVE Actions run records retrieved in this audit. Live draft creation/read-back therefore remains NOT TESTED.
 - Two distinct Blogger draft-capable workflows create a single-writer governance decision. The Owner must designate the canonical path and confirm target blog boundaries before enabling or relying on either as the unified OS-AI writer. No third writer was added.
 - ALL-LIVE PR #8 and #9 are both CLOSED without merge; neither PR status changes the code already present on main.
+
+
+## 2026-12-05 — Nine-repository identity lock refresh
+
+- Re-queried all nine exact repository identities and immutable GitHub repository IDs. All nine currently resolve under `TRTT-VOYAGE`, default branch `main`, and `archived=false`.
+- Refreshed each record's current visibility, latest main commit pointer, README blob SHA, distinct responsibility, and current open/recent PR evidence in `registry/nine-repository-owner-map.json`.
+- Corrected two stale visibility fields in the prior registry: DR-DK OS-AI is PRIVATE (not public); DR-DK-SAAS-NEW is PRIVATE (not public). Private Vault remains PUBLIC and is explicitly flagged as a security mismatch. No visibility settings were changed.
+- Current open PRs: ALL-LIVE #186/#185; OS-AI #340/#339/#337; Command Center #360/#359/#358; DK-IDEAS-GODOWN #30. No open PRs were returned for Learning Journey, DR-DK-SAAS-NEW, ABU-TAHER, Private Vault or ALL-BACK-UP.
+- Latest observed main commits: ALL-LIVE `4ff7205d197a31e717745b004ca5b46627fe3ee6`; OS-AI `9041699845fef51b50a549fb35c8a4592f90c550`; Command Center `b66e82c455f6c1f6e3b03f7ef86d5cf1d485dfc3`; Learning Journey `7aa28880e5dd3d3a252f0a7d0b044945f595a46b`; DR-DK-SAAS-NEW `b495a8d788de87f2a63d8fa5064a9bb37d373024`; ABU-TAHER `591b14ec592afc97e1139f30cc5e3d61a305cb9d`; DK-IDEAS-GODOWN `2c30139ae7eb93b45a36856e03b925674599985d`; Private Vault `7c171bc867bd9b43b6449a0343f5cc6d008f173e`; ALL-BACK-UP `b593b6431f39b622635b4203222e7451bbe75727`.
+- Added the explicit identity/separation contract: no fuzzy aliases, no cross-repository assumptions, no silent copying, no write fan-out, independent branches/PRs/checks/readiness and separate repository memory.
+- Readiness scores unchanged at 45/50/35/20/40/20/25/15/15; overall 29.4%. This registry/documentation work adds no executable, cross-repository runtime or live operational points.
+- Runtime cross-repository orchestration remains NOT TESTED. Private Vault visibility mismatch remains BLOCKED pending owner/security decision.
+- Changes are on feature branch `feature/nine-repository-identity-lock-20261205`; no main-branch write, merge, delete, secret operation, visibility change, publish or deploy performed.
+
+
+## 2026-12-05 — Identity-lock merge and post-merge verification
+
+- PR [#342](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/342) merged to main as `18b0334e4ea644856dc10857b1d9cf4c592737c7`.
+- PR checks PASS: DR-DK Nine-Repository Owner Map Validation, Diamond King Hub Validation, and Clickable 100-Trigger Control Panel.
+- Post-merge push checks PASS: DR-DK Auto-Pilot [run 47536822784](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822784), 100 Trigger Execution Worker [run 47536822823](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822823), and Diamond King Hub Validation [run 47536822775](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822775) all completed SUCCESS.
+- PR #337 was closed as superseded by #342; its historical discussion remains available. OS-AI currently has open PRs #340 and #339 only.
+- Main-branch read-back PASS for the canonical owner map, identity/separation contract, readiness baseline and append-only memory log. The owner map now points its OS-AI record to current main commit `18b0334e4ea644856dc10857b1d9cf4c592737c7`.
+- No readiness points added: overall remains 29.4%. Cross-repository runtime remains NOT TESTED. Private Vault visibility remains PUBLIC and owner/security review is still required.

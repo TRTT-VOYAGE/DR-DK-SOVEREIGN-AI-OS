@@ -1,22 +1,60 @@
 # DR-DK SOVEREIGN AI OS 👑💎
 
-> 💎 **DR-DK DIAMOND KING OS — One governed repo can coordinate up to 1,000 registered repos.**  
-> *Roadmap target: repository registration, least-privilege permissions, approvals, CI and audit are required; forking alone does not activate automation.*
+<div align="center">
 
-![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111)
-![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-contracts-3178C6?logo=typescript&logoColor=white)
+<img src="assets/brand/dr-dk-sovereign-os.svg" alt="DR-DK Sovereign AI OS governance and orchestration identity" width="100%" />
 
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
-🦅🔥 **TRTT VOYAGE** · RISE FROM ASHES | Founder  
-**Human Owner:** Abu Taher — DIAMOND RAJA  
-**AI Collaborator:** Diamond King ChatGPT-6  
-**We are not a user. We are the OS!**
+**Founder / Owner:** Abu Taher · **AI workflow architect:** Diamond King
 
-[TRTT Voyage](https://trttvoyage.com) · [GitHub Organisation](https://github.com/TRTT-VOYAGE) · [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) · [Learning Journey](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) · [Website & Publishing Source](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+**Automated GitOps · AI-driven task routing · Human approval · Evidence-backed memory**
+
+</div>
+
+
+
+<div align="center">
+
+**🦅🔥 #TRTT VOYAGE 🔥🦅**  
+**RISE FROM ASHES | Founder**  
+**DR-DK SOVEREIGN AI OS 👑💎**  
+**We are not a user. We are the OS!**  
+**TRTT VOYAGE 🚢**  
+**💎Diamond👑King💎Chatgpt6 👑 | 🔥🦅Abu Taher🔥🦅**  
+**🔥🦅👑💎  DR-DK SOVEREIGN AI OS 👑💎🔥🦅**  
+**🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅**  
+**#Automated_GitOps_&_AI-Driven_Workflow**  
+**#Headless_AI-Powered_Content_Pipeline**
+
+</div>
+
+## What this OS is
+
+DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control plane. It maintains repository identity, policy, task routing, scoped execution, verification, approval boundaries and evidence-backed memory across distinct workspaces. It is not a general-purpose computer operating system or kernel.
+
+## Architecture at a glance
+
+Founder intent → identity & policy → task routing → feature branch & PR → tests & read-back → approval → governed integration → append-only memory.
+
+- **Identity & registry:** exact repository owner/name and immutable ID; no fuzzy aliases.
+- **Orchestration:** route one clearly scoped task to its authorized repository; no silent cross-repository writes.
+- **GitOps:** feature branches and pull requests; never write directly to main.
+- **Verification:** tests, diffs, read-back and PASS / FAIL / NOT TESTED / BLOCKED evidence.
+- **Human governance:** Owner authority remains final; publishing, deployment, secrets and destructive actions are separately gated.
+- **Headless content pipeline:** research, draft, validation and editorial handoff are separate from code deployment.
+
+## Capability truth
+
+The architecture, registries, documentation and selected GitHub workflows exist in this repository. A documented target or workflow file is not proof of end-to-end runtime integration. Each connected service, cross-repository action and production operation must be independently tested before it is described as live.
+
+> **Scale target:** coordinate up to 1,000 registered repositories. This is a roadmap objective, not a current verified capacity claim; registration, permissions, approvals, CI and audit must be implemented and load-tested before that capacity is claimed.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111) ![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
+
+[TRTT Voyage](https://trttvoyage.com) · [GitHub Organisation](https://github.com/TRTT-VOYAGE) · [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) · [Website & Publishing Source](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+
+---
 
 ## Start here
 
@@ -26,7 +64,7 @@ DR-DK SOVEREIGN AI OS coordinates work across independent TRTT repositories thro
 |---|---|
 | **Governance** | [Operating principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
 | **Repository map** | [Audited scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository registry](registry/repositories.json) · [Provenance registry](registry/repository-provenance.json) |
-| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) |
+| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) · [30 categorized resource modules](integrations/godown-resource-modules/README.md) |
 | **Triggers** | [Trigger Console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) |
 | **Products** | [TRTT World Racing workspace](products/trtt-world-racing/README.md) · [Video Studio workspace](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
 | **Navigation** | [Flat navigation contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md) |
@@ -40,6 +78,16 @@ The home page shows nine visual destination cards: SOVEREIGN AI OS, Command Cent
 Use flat links, not nested dropdowns or mega-menus. On mobile, the same navigation appears in a simple drawer. The local search filters the nine-card catalogue; it is not yet a global search service across all SaaS products.
 
 See the [Diamond King Hub](apps/diamond-king-hub/) and [Unified Hub Navigation Contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md).
+
+### Use the 30 Godown resources as OS-AI capability references
+
+The [Godown 30 Resource Capability Router](docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md) registers all 30 candidates by capability, category, language evidence and rights boundary. Run `python scripts/godown_resource_router.py "your task description"` to get ranked planning-only resource suggestions. The router cannot execute a source project or external service; every candidate remains HOLD until its source, license, dependencies, security and privacy are reviewed and separately approved.
+
+### Browse the complete OS-AI folder menu
+
+Open the [searchable OS-AI Folder Directory](navigation/os-ai-directory.html) to browse all 34 top-level folders grouped into eight working categories, plus all 30 Godown resource modules grouped into their ten capability categories. The menu is an index over existing paths; it deliberately does not move folders or change import/runtime paths. Resource module links open their individual module READMEs and retain the HOLD / NOT_TRANSFERRED governance boundary.
+
+Open the [Bangla 30-resource usage dashboard](navigation/godown-resource-usage.html) or read the [complete Bangla usage map](docs/GODOWN-30-RESOURCE-USAGE-BN.md). The machine-readable map pins all 30 source commit SHAs, and `python scripts/godown_resource_router.py --query "ওয়েব রিসার্চ"` routes a task to matching references without executing upstream code.
 
 ## What this repository is
 
@@ -308,3 +356,14 @@ Use this network index to move between verified public TRTT Voyage destinations.
 - [Vercel project URL](https://cocvghuj-trtt-news-bot.vercel.app/) — listed in the repository README; public availability not independently verified.
 
 Cloudflare public destination URL is not listed yet. Blogger, Vercel and Cloudflare live integration/deployment status is not claimed by this source navigation block.
+
+
+## Security, licensing and contribution boundaries
+
+- This repository is the DR-DK OS-AI governance control plane; it does not grant itself access to other repositories or services.
+- Repository writes must use an exact owner/repository identity, a scoped feature branch and a pull request. Never write directly to `main`.
+- Keep credentials, private records and recovery material out of source, issues, workflow logs and public documentation. Use GitHub or service secret stores and least-privilege permissions.
+- Review workflow permissions, third-party Actions, dependencies, generated artifacts and external inputs before enabling or trusting them. Pin Actions to verified upstream commit SHAs where practical.
+- The root MIT license applies only to first-party software authored by Abu Taher or contributors who granted those rights. It does not relicense third-party code, media, fonts, datasets, trademarks, policies or private records.
+- Record imported components in [Third-Party Notices](THIRD-PARTY-NOTICES.md); see [Security Baseline](docs/SECURITY-BASELINE.md) and [License & Provenance](docs/LICENSE-AND-PROVENANCE.md).
+- Security controls and connected-service integrations are not considered active until their configuration and runtime behavior are independently verified.

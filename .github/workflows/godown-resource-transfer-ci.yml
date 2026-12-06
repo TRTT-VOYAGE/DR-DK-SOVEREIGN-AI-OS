@@ -1,0 +1,38 @@
+name: Godown Resource Transfer Worker CI
+on:
+  pull_request:
+    paths:
+      - "registry/godown-transfer-approvals.json"
+      - "scripts/promote_godown_resource.py"
+      - "scripts/record_godown_transfer.py"
+      - "tests/test_godown_transfer_receipts.py"
+      - "tests/test_godown_resource_transfer.py"
+      - ".github/workflows/godown-resource-transfer-ci.yml"
+      - ".github/workflows/godown-approved-resource-promotion.yml"
+      - "docs/GODOWN-EXECUTABLE-PROMOTION.md"
+  push:
+    branches: [main]
+    paths:
+      - "registry/godown-transfer-approvals.json"
+      - "scripts/promote_godown_resource.py"
+      - "scripts/record_godown_transfer.py"
+      - "tests/test_godown_transfer_receipts.py"
+      - "tests/test_godown_resource_transfer.py"
+      - ".github/workflows/godown-resource-transfer-ci.yml"
+      - ".github/workflows/godown-approved-resource-promotion.yml"
+      - "docs/GODOWN-EXECUTABLE-PROMOTION.md"
+permissions:
+  contents: read
+jobs:
+  test-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m py_compile scripts/promote_godown_resource.py
+      - run: python -m unittest discover -s tests -p 'test_godown_resource_transfer.py' -v
+      - run: python -m unittest discover -s tests -p 'test_godown_transfer_receipts.py' -v
+      - run: python -m py_compile scripts/record_godown_transfer.py
+      - run: python scripts/promote_godown_resource.py --help

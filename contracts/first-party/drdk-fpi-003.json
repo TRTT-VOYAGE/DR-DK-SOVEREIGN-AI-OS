@@ -1,0 +1,45 @@
+{
+  "contract_id": "DRDK-FPI-003",
+  "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+  "repository_id": 1471738231,
+  "visibility": "private",
+  "inspected_main_sha": "3eee53d368a3177b80e41620e5e8cfdad670b3b6",
+  "integration_mode": "reference_only",
+  "data_boundary": "sensitive",
+  "rights_boundary": "Proprietary all-rights-reserved repository. No source, memory, personal data, recovery material or backup transfer without separate file-scoped written authorization and security review.",
+  "schema_version": "1.0",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "project_code": "DR-TRTT-OPS-001",
+  "default_branch": "main",
+  "source_access": "metadata_reference_only",
+  "enrollment_status": "not_enrolled",
+  "runtime_enabled": false,
+  "allowed_operations": [
+    "registry_reference"
+  ],
+  "denied_operations": [
+    "code_copy",
+    "source_sync",
+    "secret_read",
+    "private_data_transfer",
+    "publish",
+    "deploy",
+    "delete",
+    "force_push",
+    "write_dispatch",
+    "asset_copy",
+    "memory_export"
+  ],
+  "allowed_api_methods": [],
+  "allowed_endpoints": [],
+  "owner_approval_required_for": [
+    "source_code_copy",
+    "asset_copy",
+    "cross_repository_write",
+    "execution",
+    "publishing",
+    "deployment",
+    "secret_or_access_change"
+  ],
+  "evidence_status": "identity_and_selected_document_review_only"
+}

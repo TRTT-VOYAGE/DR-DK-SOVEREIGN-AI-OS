@@ -6,6 +6,8 @@ on:
       - "scripts/headless_content_package.py"
       - "tests/test_headless_content_package.py"
       - ".github/workflows/headless-content-package.yml"
+      - ".github/workflows/headless-content-review-pr.yml"
+      - "tests/test_headless_content_pr_workflow.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run pipeline tests
-        run: python -m unittest tests.test_headless_content_package -v
+        run: python -m unittest tests.test_headless_content_package tests.test_headless_content_pr_workflow -v
       - name: Build review-only packages
         run: python scripts/headless_content_package.py --all --output-root artifacts/headless-content
       - name: Upload package artifacts

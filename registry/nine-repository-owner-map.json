@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "project_code": "DR-TRTT-OPS-001",
   "owner": "TRTT-VOYAGE",
-  "verified_at": "2026-12-05",
+  "verified_at": "2026-12-06",
   "purpose": "Canonical live-verified owner map for the nine repositories designated for DR-DK OS-AI reporting. This map records repository identity and a conservative readiness baseline; it does not claim that cross-repository runtime integration is complete.",
-  "source": "Live GitHub repository metadata, main-branch commits, PR #335 merge state and current Actions runs verified on 2026-12-05.",
+  "source": "Live GitHub API metadata re-queried by immutable repository ID for all nine designated repositories on 2026-12-06; all owner=TRTT-VOYAGE, default branch=main, archived=false, admin/maintain/push=true. Open PR and Issue search refreshed on 2026-12-06.",
   "readiness_rubric": {
     "role_and_governance_contract": 10,
     "executable_capability": 25,
@@ -18,23 +18,30 @@
   "repositories": [
     {
       "number": 1,
-      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
-      "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "repository_id": 1397728099,
       "owner": "TRTT-VOYAGE",
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
-      "role": "TRTT Voyage website, Blogger/content source and digital tools",
+      "role": "TRTT Voyage public website, content/news drafts, Blogger handoff and digital publishing assets",
       "readiness_percent": 45,
       "latest_evidence": "Main commit 3c7a24b6b3bd8e428fc4b9fbc321594911e4e285 verified. Two separate draft-capable paths exist: trtt_787950_master.py via trtt-787950-bot.yml, and central opted-in HTML intake via trtt-central-draft-ingest.yml. PR #8 and #9 are both CLOSED without merge.",
-      "tests_and_integrations": "Code uses Blogger OAuth env secrets, inserts with isDraft=True and reads back status=DRAFT in both paths. Tests inspected use mocked Blogger services; no run for either workflow appeared in the latest 100 Actions records retrieved. Real Blogger draft create/read-back remains NOT TESTED.",
+      "tests_and_integrations": "PR #186 focused Blogger HTML safety tests 9 PASS and central intake tests 4 PASS; repository-wide checks have known unrelated failures; Blogger API create/read-back NOT TESTED.",
       "blockers": [
         "Owner must designate one canonical Blogger draft workflow; two distinct draft-capable paths exist",
         "Real Blogger OAuth connection and draft create/read-back have not been independently verified",
         "Cross-repository OS control-plane connection not proven"
       ],
-      "latest_main_commit": "3c7a24b6b3bd8e428fc4b9fbc321594911e4e285"
+      "latest_main_commit": "188945383889746e201c0a86662997f37f98ca2e",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/commit/188945383889746e201c0a86662997f37f98ca2e",
+      "readme_blob_sha": "f510880a639a1ca93ec52b207ddef78d8c43a083",
+      "current_open_or_recent_pr_evidence": [
+        "#189 open — README/content-pipeline SVG identity",
+        "#186 open — Blogger-ready Google Research news draft"
+      ],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 2,
@@ -43,18 +50,34 @@
       "repository_id": 1475803227,
       "owner": "TRTT-VOYAGE",
       "default_branch": "main",
-      "visibility": "public",
+      "visibility": "private",
       "archived": false,
-      "role": "Governance, policy, orchestration, product and content pipelines",
+      "role": "Parent control plane: governance, policy, canonical registry, task routing contracts and OS memory",
       "readiness_percent": 50,
-      "latest_evidence": "PR #335 merged at 2026-12-05T11:44:49Z as 85dc66f12ffdd93a3997fdfd348d5d987dcfea9c; it reconciles the nine-repository map, readiness report and append-only memory.",
-      "tests_and_integrations": "On merged main commit 85dc66f12ffdd93a3997fdfd348d5d987dcfea9c, Diamond King Hub Validation run 47516031443, DR-DK Auto-Pilot run 47516031424 and 100 Trigger Execution Worker run 47516031450 completed SUCCESS. Live Blogger draft creation/read-back, hosted runtime and cross-repository write orchestration remain NOT TESTED.",
+      "latest_evidence": "PR #342 merged as 18b0334e4ea644856dc10857b1d9cf4c592737c7. The nine-repository identity lock, separation contract, refreshed readiness evidence and append-only Founder instruction are on main. Three PR workflows and three post-merge push workflows completed SUCCESS.",
+      "tests_and_integrations": "PR #342: DR-DK Nine-Repository Owner Map Validation, Diamond King Hub Validation and Clickable 100-Trigger Control Panel all SUCCESS; post-merge Auto-Pilot, 100 Trigger Execution Worker and Diamond King Hub Validation all SUCCESS. Cross-repository runtime execution remains NOT TESTED.",
       "blockers": [
         "Hosted runtime end-to-end operation not proven",
         "Cross-repository write orchestration not proven",
         "Blogger API draft creation and read-back not implemented or tested; handoff exporter is local/offline only"
       ],
-      "latest_main_commit": "85dc66f12ffdd93a3997fdfd348d5d987dcfea9c"
+      "latest_main_commit": "2a5a5a063c7dbee27296ea2b62798b79cba82160",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commit/2a5a5a063c7dbee27296ea2b62798b79cba82160",
+      "readme_blob_sha": "f4dff59791a03f286bf2b9fd52e7ed97bcc09e10",
+      "current_open_or_recent_pr_evidence": [
+        "#377 open — live nine-repository backlog audit and canonical identity refresh",
+        "#376 open — UUID Forge (stacked on #375)",
+        "#375 open — repository docs validator",
+        "#374 open — verification-before-completion skill",
+        "#372 open — Step 4 merge evidence",
+        "#369 open draft — editorial brief",
+        "#360 open — README audit memory",
+        "#359 open — README identity",
+        "#345 open — Private Vault visibility evidence",
+        "#340 open — Blogger path repair evidence",
+        "#339 open — affiliate catalogue regression evidence"
+      ],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 3,
@@ -65,14 +88,20 @@
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
-      "role": "Owner control desk, append-only memory, trigger and evidence hub",
+      "role": "Operational command desk: triggers, operator interface, repository navigation and command/evidence views",
       "readiness_percent": 35,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; existing memory, scripts, workflows and dashboard sources are recorded in the baseline.",
-      "tests_and_integrations": "Repository-native assets exist; a live trigger-to-execution loop across all nine repositories is NOT TESTED.",
+      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; existing memory, scripts, workflows and dashboard sources are recorded in the baseline.",
+      "tests_and_integrations": "Repository-native workflows/assets exist; live trigger-to-execution across all nine repositories NOT TESTED.",
       "blockers": [
         "End-to-end trigger execution across all nine repos not proven"
       ],
-      "latest_main_commit": "3d2673537cff097d5609922d4129d9dd50419b1d"
+      "latest_main_commit": "61df64eeb9a44956389ddc7aacac6ca267694e73",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/commit/61df64eeb9a44956389ddc7aacac6ca267694e73",
+      "readme_blob_sha": "2f950c63eedc3ed4a94a1acfe2c65466e4510076",
+      "current_open_or_recent_pr_evidence": [
+        "#365 open — README identity"
+      ],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 4,
@@ -83,14 +112,20 @@
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
-      "role": "Public learning journal, milestones and curated project narrative",
+      "role": "Human–AI learning journal: milestones, decisions and project journey documentation",
       "readiness_percent": 20,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; product and learning documentation described in the baseline.",
-      "tests_and_integrations": "Documentation exists; tested OS execution integration is NOT TESTED.",
+      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; product and learning documentation described in the baseline.",
+      "tests_and_integrations": "Documentation and navigation changes merged; tested OS execution integration NOT TESTED.",
       "blockers": [
         "No tested OS execution integration"
       ],
-      "latest_main_commit": "bba6be4dab6d198d01ac60ff83325a22e9cd01a3"
+      "latest_main_commit": "cd4317df10295d230838b249ca84a41f1846837e",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/commit/cd4317df10295d230838b249ca84a41f1846837e",
+      "readme_blob_sha": "f9680777e6a06cfd842c5bdba82d009e21577ba0",
+      "current_open_or_recent_pr_evidence": [
+        "#36 open — README identity"
+      ],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 5,
@@ -99,17 +134,23 @@
       "repository_id": 1475402329,
       "owner": "TRTT-VOYAGE",
       "default_branch": "main",
-      "visibility": "public",
+      "visibility": "private",
       "archived": false,
-      "role": "Independent Free Tools and SaaS product portfolio",
+      "role": "Independent browser tools and SaaS product portfolio; not the parent OS or command center",
       "readiness_percent": 40,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; browser-local tool collection and catalogue evidence described in the baseline.",
-      "tests_and_integrations": "Standalone browser tools exist; unified OS build/release integration and hosted multi-user SaaS runtime are NOT TESTED.",
+      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; browser-local tool collection and catalogue evidence described in the baseline.",
+      "tests_and_integrations": "Four CI checks for PR #18 PASS; browser runtime, hosted multi-user SaaS, unified OS build/release NOT TESTED.",
       "blockers": [
         "Unified OS build/release integration not proven",
         "Hosted multi-user runtime not proven"
       ],
-      "latest_main_commit": "02420169655fc32cc5cf2c0e5a881fe1a2980bf3"
+      "latest_main_commit": "d15cde155fcdbd9fd4b47e07be3bcaf87526b166",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/commit/d15cde155fcdbd9fd4b47e07be3bcaf87526b166",
+      "readme_blob_sha": "c783905847ee78826b089e4a644c32c14efbbdaa",
+      "current_open_or_recent_pr_evidence": [
+        "#22 open — README identity"
+      ],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 6,
@@ -120,14 +161,20 @@
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
-      "role": "Founder profile, portfolio and public evidence",
+      "role": "Founder public profile, portfolio and evidence presentation; not an operational memory store",
       "readiness_percent": 20,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; profile/CV/portfolio content evidence described in the baseline.",
-      "tests_and_integrations": "Public profile content exists; evidence synchronization from OS is NOT TESTED.",
+      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; profile/CV/portfolio content evidence described in the baseline.",
+      "tests_and_integrations": "Founder profile and portfolio content present; automated OS evidence synchronization NOT TESTED.",
       "blockers": [
         "Evidence synchronization is not tested"
       ],
-      "latest_main_commit": "bfa010ef354181e4e83222a707259dbf0ca4e010"
+      "latest_main_commit": "b33ddd3583e8958965e9520754ba9ecd78071668",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/ABU-TAHER/commit/b33ddd3583e8958965e9520754ba9ecd78071668",
+      "readme_blob_sha": "67a83ab57632364c43d21a3e9e5f235e797e241e",
+      "current_open_or_recent_pr_evidence": [
+        "#30 open — profile SVG identity"
+      ],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 7,
@@ -138,15 +185,23 @@
       "default_branch": "main",
       "visibility": "private",
       "archived": false,
-      "role": "Private ideas warehouse, research intake and preserved snapshots",
+      "role": "Private ideas warehouse and research intake; candidate ideas remain unapproved until reviewed",
       "readiness_percent": 25,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; repository is private and not archived.",
-      "tests_and_integrations": "Warehouse structure and migration records exist; approved-idea routing into OS/product repos is NOT TESTED.",
+      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; repository is private and not archived.",
+      "tests_and_integrations": "Private ideas warehouse records exist; approved-idea routing into OS/product repositories NOT TESTED.",
       "blockers": [
         "Approved-idea routing not demonstrated",
         "Per-module provenance and license review remains required"
       ],
-      "latest_main_commit": "bc7b12b56553a97eaec0694574b468d9e85d76e9"
+      "latest_main_commit": "2fbab54d1c32673c68c2014b641aac180011d508",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/commit/2fbab54d1c32673c68c2014b641aac180011d508",
+      "readme_blob_sha": "875b787705879fda262c4f7168c855350e33047d",
+      "current_open_or_recent_pr_evidence": [
+        "#38 open — fail-closed resource intake",
+        "#37 open — Phase 2B inventory for 30 resources",
+        "#33 open — original Ideas Godown SVG identity"
+      ],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 8,
@@ -155,19 +210,21 @@
       "repository_id": 1471738231,
       "owner": "TRTT-VOYAGE",
       "default_branch": "main",
-      "visibility": "public",
+      "visibility": "private",
       "archived": false,
-      "role": "Continuity, recovery and restricted operational notes",
+      "role": "Continuity and recovery vault for restricted operational material",
       "readiness_percent": 15,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; GitHub API reports visibility public, despite private-vault role/description.",
-      "tests_and_integrations": "Repository identity and visibility metadata verified; no sensitive content copied and no visibility change made.",
-      "security_flags": [
-        "VISIBILITY_MISMATCH_PUBLIC_REPOSITORY_DESCRIBED_AS_PRIVATE_VAULT"
-      ],
+      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; GitHub API now reports visibility=private, default branch=main, archived=false.",
+      "tests_and_integrations": "Repository metadata verified private; backup/restore and sensitive-content access audit NOT TESTED.",
+      "security_flags": [],
       "blockers": [
-        "Owner/security review required to decide intended visibility; no automatic change permitted"
+        "Backup/restore verification and sensitive-content access audit remain NOT TESTED"
       ],
-      "latest_main_commit": "9acefa6f770973bc8744cd8fc6613323c62fa178"
+      "latest_main_commit": "3eee53d368a3177b80e41620e5e8cfdad670b3b6",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/commit/3eee53d368a3177b80e41620e5e8cfdad670b3b6",
+      "readme_blob_sha": "9f9cfcb1a6880bd591bd8ae98ceb2c23899de61a",
+      "current_open_or_recent_pr_evidence": [],
+      "last_identity_verified": "2026-12-06"
     },
     {
       "number": 9,
@@ -178,14 +235,45 @@
       "default_branch": "main",
       "visibility": "private",
       "archived": false,
-      "role": "Preserved backup and reference repository",
+      "role": "Backup and recovery copy; not canonical source of truth and not a working mirror unless restore-tested",
       "readiness_percent": 15,
-      "latest_evidence": "Live GitHub repository metadata verified 2026-12-05; repository is private and not archived.",
-      "tests_and_integrations": "Root README-only baseline; automated backup/restore verification is NOT TESTED.",
+      "latest_evidence": "Live GitHub repository metadata verified 2026-12-06; repository is private and not archived.",
+      "tests_and_integrations": "Backup/reference repository identity verified; automated backup/restore verification NOT TESTED.",
       "blockers": [
         "Automated backup and restore verification not established"
       ],
-      "latest_main_commit": "0721e1457d8454849ef797d743b4822662a3251d"
+      "latest_main_commit": "782802053c845409d5952e7d62522ef9624f8d41",
+      "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/commit/782802053c845409d5952e7d62522ef9624f8d41",
+      "readme_blob_sha": "221202435e94a67edcfc89ee04836aa6b41afa18",
+      "current_open_or_recent_pr_evidence": [
+        "#4 open — backup README identity"
+      ],
+      "last_identity_verified": "2026-12-06"
     }
-  ]
+  ],
+  "identity_lock": {
+    "canonical_identity_key": "owner/full_name + immutable repository_id",
+    "exact_owner": "TRTT-VOYAGE",
+    "exact_default_branch": "main",
+    "separation_policy": "Nine independent repositories. Never infer one repository's files, PRs, tests, permissions, secrets, readiness, or runtime status from another repository.",
+    "routing_requirement": "Every task must name exactly one target repository identity and permitted path/scope before any write. Cross-repository work requires an explicit multi-target task contract with a separate branch/PR and evidence record per repository.",
+    "memory_policy": "The OS registry is the canonical index only. Repository-specific decisions and files remain in their own repository; the OS memory log stores cross-repository evidence pointers and append-only decisions, not copied secrets or private payloads.",
+    "source_of_truth": "GitHub repository ID, exact owner/name, default branch and live metadata",
+    "no_fuzzy_aliases": true,
+    "no_automatic_cross_repo_copy": true,
+    "no_automatic_write_fanout": true,
+    "readiness_is_per_repository": true
+  },
+  "audit_note": "Current backlog snapshot after this audit PR and issue reconciliation: 25 open PRs across the nine designated repositories and 3 open Issues, all three in OS-AI. Fork Template verification issue #286 was closed as completed after PR #285 was confirmed merged. Readiness scores intentionally unchanged pending exact-head checks, review/mergeability reconciliation and live cross-repository runtime proof.",
+  "open_backlog_snapshot": {
+    "verified_at": "2026-12-06",
+    "open_pull_requests": 21,
+    "open_issues": 3,
+    "issues": [
+      "DR-DK-SOVEREIGN-AI-OS#347",
+      "DR-DK-SOVEREIGN-AI-OS#268",
+      "DR-DK-SOVEREIGN-AI-OS#248"
+    ],
+    "note": "Counts come from per-repository GitHub open PR and open issue queries across all nine designated repositories; #286 is closed as completed."
+  }
 }
