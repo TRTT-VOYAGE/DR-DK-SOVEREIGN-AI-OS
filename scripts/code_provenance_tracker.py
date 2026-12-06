@@ -20,7 +20,10 @@ def _records(document: dict[str, Any], key: str, label: str) -> list[dict[str, A
 
 
 def _spdx(value: Any) -> str | None:
-    return value.strip() if isinstance(value, str) and value.strip() else None
+    if not isinstance(value, str) or not value.strip():
+        return None
+    normalized = value.strip()
+    return None if normalized.casefold() == "noassertion" else normalized
 
 
 def build_report(provenance: dict[str, Any], fork_map: dict[str, Any]) -> dict[str, Any]:
