@@ -87,16 +87,16 @@ test("emits real newline-delimited text files for every scaffold profile", () =>
     const gitignore = result.files.find(x => x.path === ".gitignore").content;
     const architectureDoc = result.files.find(x => x.path === "docs/ARCHITECTURE.md").content;
     assert.ok(gitignore.includes("\n"));
-    assert.doesNotMatch(gitignore, /\\\\n/);
+    assert.equal(gitignore.includes("\\n"), false);
     assert.ok(architectureDoc.includes("\n\n## Components"));
-    assert.doesNotMatch(architectureDoc, /\\\\n/);
+    assert.equal(architectureDoc.includes("\\n"), false);
     if (profile === "static-web") {
       const css = result.files.find(x => x.path === "src/styles.css").content;
       const app = result.files.find(x => x.path === "src/app.mjs").content;
       assert.ok(css.includes("\n"));
       assert.ok(app.includes("\n"));
-      assert.doesNotMatch(css, /\\\\n/);
-      assert.doesNotMatch(app, /\\\\n/);
+      assert.equal(css.includes("\\n"), false);
+      assert.equal(app.includes("\\n"), false);
     }
   }
 });
