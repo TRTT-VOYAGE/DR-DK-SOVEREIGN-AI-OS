@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from native_core import validate_message
 from model_provider import ProviderUnavailableError, create_model_provider
+from model_usage_meter import ModelUsageMeter
 from prompt_policy import require_allowed_prompt
 
 
@@ -18,11 +19,15 @@ SYSTEM_PROMPT = (
 )
 
 
-def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434"):
+def ask_brain(message, model="llama3", ollama_url="http://127.0.0.1:11434",
+              usage_meter: ModelUsageMeter | None = None):
     text = (message or "").strip()
     validate_message(text)
     require_allowed_prompt(text)
-    provider = create_model_provider(base_url=ollama_url, model=model)
+    provider_options = {"base_url": ollama_url, "model": model}
+    if usage_meter is not None:
+        provider_options["usage_meter"] = usage_meter
+    provider = create_model_provider(**provider_options)
     try:
         return provider.chat([
             {"role": "system", "content": SYSTEM_PROMPT},
