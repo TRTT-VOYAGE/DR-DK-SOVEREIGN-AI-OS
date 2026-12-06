@@ -1,0 +1,36 @@
+name: Godown 30-resource module layout
+
+on:
+  pull_request:
+    paths:
+      - "integrations/godown-resource-modules/**"
+      - "registry/godown-resource-module-catalog.json"
+      - "registry/godown-30-resource-promotion-plan.json"
+      - "scripts/validate_godown_resource_module_layout.py"
+      - "tests/test_godown_resource_module_layout.py"
+      - ".github/workflows/godown-resource-module-layout.yml"
+  push:
+    branches: [main]
+    paths:
+      - "integrations/godown-resource-modules/**"
+      - "registry/godown-resource-module-catalog.json"
+      - "registry/godown-30-resource-promotion-plan.json"
+      - "scripts/validate_godown_resource_module_layout.py"
+      - "tests/test_godown_resource_module_layout.py"
+      - ".github/workflows/godown-resource-module-layout.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate module catalog and folders
+        run: python scripts/validate_godown_resource_module_layout.py
+      - name: Run module layout policy tests
+        run: python -m unittest tests.test_godown_resource_module_layout -v

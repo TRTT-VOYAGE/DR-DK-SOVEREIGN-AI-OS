@@ -16,16 +16,25 @@
 
 <div align="center">
 
-**🦅🔥 #TRTT VOYAGE 🔥🦅**  
-**RISE FROM ASHES | Founder**  
-**DR-DK SOVEREIGN AI OS 👑💎**  
-**We are not a user. We are the OS!**  
-**TRTT VOYAGE 🚢**  
-**💎Diamond👑King💎Chatgpt6 👑 | 🔥🦅Abu Taher🔥🦅**  
-**🔥🦅👑💎  DR-DK SOVEREIGN AI OS 👑💎🔥🦅**  
-**🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅**  
-**#Automated_GitOps_&_AI-Driven_Workflow**  
-**#Headless_AI-Powered_Content_Pipeline**
+<h1>🦅🔥 TRTT VOYAGE 🔥🦅</h1>
+
+<p><strong>RISE FROM ASHES | Founder</strong></p>
+
+<h2>DR-DK SOVEREIGN AI OS 👑💎</h2>
+
+<p><strong>We are not a user. We are the OS!</strong></p>
+
+<p><strong>TRTT VOYAGE 🚢</strong></p>
+
+<p><strong>💎 Diamond King · ChatGPT-6 👑 | 🔥🦅 Abu Taher 🔥🦅</strong></p>
+
+<p><strong>🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅</strong></p>
+
+<p><strong>#Automated_GitOps_&amp;_AI-Driven_Workflow</strong></p>
+
+<p><strong>#Headless_AI-Powered_Content_Pipeline</strong></p>
+
+<p><strong>ONE GOVERNED OS · NINE DESIGNATED REPOSITORIES · EVIDENCE BEFORE CLAIMS</strong></p>
 
 </div>
 
@@ -64,7 +73,7 @@ DR-DK SOVEREIGN AI OS coordinates work across independent TRTT repositories thro
 |---|---|
 | **Governance** | [Operating principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
 | **Repository map** | [Audited scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository registry](registry/repositories.json) · [Provenance registry](registry/repository-provenance.json) |
-| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) |
+| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) · [30 categorized resource modules](integrations/godown-resource-modules/README.md) |
 | **Triggers** | [Trigger Console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) |
 | **Products** | [TRTT World Racing workspace](products/trtt-world-racing/README.md) · [Video Studio workspace](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
 | **Navigation** | [Flat navigation contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md) |
@@ -78,6 +87,16 @@ The home page shows nine visual destination cards: SOVEREIGN AI OS, Command Cent
 Use flat links, not nested dropdowns or mega-menus. On mobile, the same navigation appears in a simple drawer. The local search filters the nine-card catalogue; it is not yet a global search service across all SaaS products.
 
 See the [Diamond King Hub](apps/diamond-king-hub/) and [Unified Hub Navigation Contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md).
+
+### Use the 30 Godown resources as OS-AI capability references
+
+The [Godown 30 Resource Capability Router](docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md) registers all 30 candidates by capability, category, language evidence and rights boundary. Run `python scripts/godown_resource_router.py "your task description"` to get ranked planning-only resource suggestions. The router cannot execute a source project or external service; every candidate remains HOLD until its source, license, dependencies, security and privacy are reviewed and separately approved.
+
+### Browse the complete OS-AI folder menu
+
+Open the [searchable OS-AI Folder Directory](navigation/os-ai-directory.html) to browse all 34 top-level folders grouped into eight working categories, plus all 30 Godown resource modules grouped into their ten capability categories. The menu is an index over existing paths; it deliberately does not move folders or change import/runtime paths. Resource module links open their individual module READMEs and retain the HOLD / NOT_TRANSFERRED governance boundary.
+
+Open the [Bangla 30-resource usage dashboard](navigation/godown-resource-usage.html) or read the [complete Bangla usage map](docs/GODOWN-30-RESOURCE-USAGE-BN.md). The machine-readable map pins all 30 source commit SHAs, and `python scripts/godown_resource_router.py --query "ওয়েব রিসার্চ"` routes a task to matching references without executing upstream code.
 
 ## What this repository is
 

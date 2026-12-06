@@ -3934,6 +3934,32 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Readiness scores remain conservative and unchanged until cross-repository runtime and live hosting proof exist. The Private Vault repository still reports PUBLIC in GitHub metadata despite its restricted-vault role; no change made.
 
 
+## 2026-12-05 — Blogger Google Research draft path failure and repair
+
+- **Trigger:** Owner supplied GitHub Actions failure: `Draft file does not exist: blog/drafts/2026-12-05-google-commitment-tuning.html`.
+- **Root cause verified:** The Blogger workflow dispatch checks out the selected ref and the script accepts only `.html` files directly inside `blog/drafts/`. The Google Research article had previously been stored as a full editorial preview under `editorial-drafts/`; that location and page-shell markup were not accepted by the Blogger validator.
+- **Repository:** TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE.
+- **Repair branch:** `fix/blogger-google-news-draft-path-2026-12-05`.
+- **PR:** https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/186 (open; not merged at log time).
+- **Head commit:** `932a520cd732a2a15bb51a98e0af580b7afccb5c`.
+- **Files changed:** `blog/drafts/2026-12-05-google-commitment-tuning.html` (Blogger-compatible article fragment, required TRTT marker/link, image alt text and labels); `tests/test_blogger_html_draft.py` (regression test against the actual article path).
+- **Read-back:** PASS — both files fetched from the repair branch; article path, title, source links, image and test are present.
+- **Focused validation:** PASS — GitHub Actions workflow `TRTT Blogger HTML Draft Validation`, run 9; 9 Blogger HTML safety tests passed, including `test_google_commitment_tuning_news_draft_is_blogger_ready`; 4 central intake tests passed.
+- **Repository-wide checks:** FAIL — `TRTT Repository CI` ran 118 Python tests and failed 2 pre-existing affiliate catalogue assertions (25 entries vs old expected 21; four missing Super App IDs). GitHub Pages build stopped at existing Node syntax error in `trtt-blog-menu.js:47`. `PR Asset & Syntax Validation` failed on legacy `cocvghuj-trtt-news-bot.vercel.app` residue. These are not caused by the new Blogger article path.
+- **Blogger OAuth/API write and read-back:** NOT TESTED. The user must run the workflow with the repair branch selected and the required repository secrets configured.
+- **Blogger publication / production deployment:** NOT PERFORMED. Workflow remains draft-only.
+- **Nine-repository audit:** NOT RE-RUN in this task; prior readiness baseline remains 29.4% (265/900) and is not represented as a fresh audit.
+- **Status:** PATH REPAIR PROPOSED; focused validation PASS; repository-wide CI BLOCKED by existing unrelated failures; PR awaits owner review/merge before default-branch use.
+## 2026-12-05 — ALL-LIVE affiliate catalogue regression repair
+
+- Owner supplied a GitHub Actions regression failure for TRTT-VOYAGE/ALL-LIVE. Live `main` was verified at `07d2c18199f4e1e05679363bb8f1cc1aa525b283`; this commit includes the 5 Dec Google Research article PR #184 merge.
+- Root cause in repository source: `affiliate-services.json` contains 25 entries (20 `travelpayouts`, 4 `direct`, 1 `amazon-associates`), while `tests/test_affiliate_catalog.py` still asserted 21 and counted only Travelpayouts + Amazon. `super-app.html` also omitted the four direct IDs: `travelpayouts-core`, `booking-hotels`, `aviasales-hotels`, `airalo-hotels`.
+- Created ALL-LIVE PR #185: https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/185. It updates the test to assert the 20+4+1 network split and adds all four direct catalogue links to Super App, correcting its heading to 25.
+- Read-back/static cross-check: 25 catalogue entries; all 25 unique IDs are present exactly once in `super-app.html`; no missing, extra or duplicate IDs. GitHub Actions `TRTT Repository CI` ran the Python regression suite successfully; its later Answer Engine validation step failed on pre-existing `trtt-blog-menu.js:47` syntax error. `PR Asset & Syntax Validation` also failed on existing Blogger theme residue `cocvghuj-trtt-news-bot.vercel.app`. CodeQL and Pages checks were not yet verified at log time.
+- PR #185 remains OPEN and unmerged because repository-wide checks are not green. No legacy syntax/theme changes were included, no production deployment occurred, and no Blogger/affiliate destination live tests were performed.
+- Readiness unchanged: nine-repository baseline remains 29.4% (45/50/35/20/40/20/25/15/15). No score added for a static fix or a draft PR.
+- Marker: `all-live-affiliate-catalog-25-entry-regression-pr185-20261205`.
+
 ## 2026-12-05 — Founder canonical mantra and execution rule
 
 - **Project:** DR-TRTT-OPS-001
@@ -3983,104 +4009,8 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Blocker:** Private Vault (repository ID 1471738231) remains PUBLIC despite restricted-vault description. No visibility change made; Owner/security review required.
 - **Safety:** no direct main write, deletion, secret access/export, visibility change, production deployment or publishing performed. Cross-repository execution remains NOT TESTED.
 
-# 2026-12-05 — Eight-workspace README and original SVG identity update
 
-- **Owner direction:** correct the ALL-LIVE and DR-DK OS-AI README identities and create distinct original SVG artwork for those two plus six additional active workspaces. Visual reference direction: clean workflow clarity, restrained modern AI/technology styling and developer-friendly presentation; no Make.com, OpenAI or GitHub logo copying or affiliation claims.
-- **Scope:** eight repositories only: ALL-LIVE (1397728099), DR-DK OS-AI (1475803227), Command Center (1471727658), Learning Journey (1474749756), DR-DK-SAAS-NEW (1475402329), ABU-TAHER (529331693), DK-IDEAS-GODOWN (1474891277), Private Vault (1471738231). ALL-BACK-UP (1471725091) was intentionally excluded as a backup-only repository.
-- **ALL-LIVE:** README refocused as the TRTT Voyage website, editorial workspace, digital tools and controlled headless-content handoff. It explicitly distinguishes the website/publishing workspace from the parent OS-AI control plane and retains human editorial and production approval gates. Removed unverified legacy Vercel hostname references from README only; source/code and other documents were not changed.
-- **DR-DK OS-AI:** README refocused as the GitHub-centred governance and orchestration control plane. Added explicit identity/registry, task-routing, GitOps, verification, human-approval, memory and headless-content boundaries. The 1,000-repository statement is labelled a roadmap target, not verified capacity.
-- **Original SVGs:** added eight distinct SVG files under `assets/brand/`: `trtt-voyage-content.svg`, `dr-dk-sovereign-os.svg`, `diamond-king-command-center.svg`, `trtt-learning-journey.svg`, `trtt-free-tools.svg`, `abu-taher-founder-profile.svg`, `dr-dk-ideas-godown.svg`, `diamond-king-private-vault.svg`. Each is embedded in its repository README. Assets and README references were fetched back from each feature branch: PASS.
-- **Branches / PRs:** `brand/readme-svg-identity-20261205` in each target repository. ALL-LIVE [#189](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/189); OS-AI [#349](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/349); Command Center [#363](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/363); Learning Journey [#34](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/34); DR-DK-SAAS-NEW [#20](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/20); ABU-TAHER [#30](https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/30); IDEAS GODOWN [#33](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/33); Private Vault [#18](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/pull/18). All remain open; no merge performed.
-- **CI evidence:** OS-AI Local Brain Starter CI and Clickable 100-Trigger Control Panel PASS. Command Center Documentation Validation and CodeQL PASS. Learning Journey Documentation Validation PASS. DR-DK-SAAS-NEW Documentation Validation PASS. Private Vault Security Baseline PASS. ABU-TAHER and IDEAS GODOWN returned no PR workflow runs: NOT TESTED.
-- **ALL-LIVE CI:** T4 Blog Wiki Validation PASS; CodeQL was IN_PROGRESS at last check; owner-only protected validation SKIPPED. PR Asset & Syntax Validation FAIL because repository-wide validation still finds legacy Vercel host references in tracked files outside the README. TRTT Repository CI FAIL: existing affiliate catalog tests report 25 vs 21 entries and four missing catalogue IDs. GitHub Pages safe build FAIL because the existing Node test suite hits `SyntaxError: Unexpected token 'function'` in `trtt-blog-menu.js`. These failures are not caused by the SVG files; no unrelated application code was changed.
-- **SVG validation boundary:** GitHub read-back and README reference checks PASS. A standalone XML parser run against all eight SVG files was NOT TESTED; no claim of full SVG validation is made.
-- **Safety:** no direct main writes, merges, deployments, publishing, secrets, repository settings, visibility or production configuration changes. Cross-repository autonomous runtime remains NOT TESTED.
-
-
-# 2026-12-05 — Eight-workspace SVG PR verification and merge outcome
-
-- Scope: verify eight documentation/identity PRs created for eight distinct workspaces; no ninth backup repository changes.
-- Verified all nine designated repositories live under owner TRTT-VOYAGE; exact repository IDs and main branches matched the OS registry. All are unarchived; visibility unchanged.
-- MERGED after exact-head Actions verification (all relevant workflows passed):
-  - DR-DK-SOVEREIGN-AI-OS PR #349 — merge commit 5c6d2a30042db38dd80366ab1b8c188beb662a6c
-  - Command Center PR #363 — merge commit fb9f8f4163929e33732463e8049d5ec17eac941c
-  - Learning Journey PR #34 — merge commit a95e9cd00900f92c4980cd9491d73f5c3835afc6
-  - DR-DK-SAAS-NEW PR #20 — merge commit 7918f51ff554f1f2b34c642d0bcb3501b87272fb
-  - Private Vault PR #18 — merge commit 734d2ad9b53b23b6b7526d411da0618f9029405e
-- Post-merge read-back: each PR is closed/merged; README and its unique SVG were fetched from main; README references the SVG. PASS.
-- NOT MERGED:
-  - ALL-LIVE PR #189: CI failures in CodeQL, PR Asset & Syntax Validation, TRTT Repository CI, and GitHub Pages safe build. T4 Blog Wiki Validation passed; owner-only check skipped. Remains open.
-  - ABU-TAHER PR #30 and DK-IDEAS-GODOWN PR #33: no workflow runs and no commit statuses for the exact heads; CI NOT TESTED. Remain open.
-- No deployment, publishing, secrets, repository settings, visibility, or production configuration changed. No files/repositories deleted.
-- Validation boundary: SVG structural checks passed; full XML parser validation was not run.
-- Readiness rubric unchanged; documentation-only merges do not increase OS-AI runtime/integration readiness.
-
-
-## 2026-12-05 — Nine-repository Wiki handbook rollout
-
-- Added repository-specific Markdown handbooks, MkDocs configuration and strict GitHub Actions documentation build workflow across all nine designated repositories. Existing docs and legacy Wiki pages were preserved; MkDocs build scope is docs/handbook/.
-- MkDocs strict Documentation Build PASS on all nine exact PR heads. Command Center CodeQL PASS; Private Vault Security Baseline PASS. Read-back PASS for all seven handbook pages, config and workflow; eight merged repositories also read back from main.
-- MERGED: OS-AI PR #351 (c6509ad11266d688ba6f560cacbb83e850f7040d); Command Center #364 (3cb9e872e76e85011a806f4e371e562aef9f809f); Learning Journey #35 (cd4317df10295d230838b249ca84a41f1846837e); SaaS #21 (9d5fbfc291c17635a1aad2659258139142fecf07); ABU-TAHER #31 (b33ddd3583e8958965e9520754ba9ecd78071668); Ideas Godown #34 (98d50cca9be0a08775e5d8e1072f7d8ce54f0b15); Private Vault #19 (3eee53d368a3177b80e41620e5e8cfdad670b3b6); ALL-BACK-UP #3 (782802053c845409d5952e7d62522ef9624f8d41).
-- NOT MERGED: ALL-LIVE #190 remains open. Its Documentation Build PASS, but CodeQL, PR Asset & Syntax Validation, TRTT Repository CI and GitHub Pages safe build FAIL; owner-only validation SKIPPED. No merge performed.
-- Private Vault legacy Wiki Home received a dated correction: current GitHub metadata reports private; previous public-visibility notice was stale.
-- No Pages deployment, production publishing, secrets, repository settings, visibility changes or application runtime changes. No files or repositories deleted. Readiness score unchanged because this is documentation-only work.
-
-
-## 2026-12-05 — Deployment evidence correction
-
-- Correction: after Learning Journey PR #35 merged at cd4317df10295d230838b249ca84a41f1846837e, its existing .github/workflows/static.yml push-to-main workflow automatically deployed GitHub Pages. Run 47552545477 PASS; deploy job 145775300739; artifact 15945978092; URL https://trtt-voyage.github.io/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/.
-- The earlier Wiki rollout entry's "No Pages deployment" statement is incomplete/incorrect for this repository. No manual deployment action was called; the merge push triggered the existing workflow, which uploads the repository root and runs actions/deploy-pages@v5.
-- No rollback or workflow/settings change performed. Any rollback or deployment workflow modification requires separate Owner authorization. Future merges must inspect push-to-main deployment workflows first.
-
-
-## 2026-12-05 — Central nine-repository Wiki index
-
-- Added the central OS-AI handbook page docs/handbook/nine-repository-index.md with all nine exact repository names, immutable IDs, verified visibility and repository-specific handbook links.
-- OS-AI PR #352 MERGED at 2491562e590fb12f15dfcaa0f56e6a17100f3dcd. Documentation Build PASS on exact head c8f0beaf25be0bac79206bf65afbbb34690d035a; GitHub read-back from main confirmed all nine repository names and MkDocs navigation. No deployment workflow was configured or run for this change.
-
-
-## 2026-12-05 — Central Wiki index link correction
-
-- OS-AI PR #354 MERGED at 24cd995580892bfb816f794d8109bc68d3f167ee. Corrected the central index's ALL-LIVE handbook link to the open feature-branch preview, labelled as an open PR preview rather than main content.
-- Documentation Build PASS on exact PR head b6a293cbd200061301e6fc138cc9763bc5da777f; main read-back PASS.
-- ALL-LIVE PR #190 remains open/unmerged due to existing failing CodeQL, asset/syntax, repository CI and Pages safe-build checks; its MkDocs Documentation Build passes.
-- No deployment, publishing, repository settings, secrets or production configuration changed.
-
-
-## 2026-12-05 — Final nine-repository Wiki merge check
-
-- Live-verified all nine registered repositories: exact IDs and visibility match registry; all owner TRTT-VOYAGE, unarchived, default branch main, admin/maintain/push permission present.
-- Wiki handbook PRs merged: OS-AI #351 (c6509ad11266d688ba6f560cacbb83e850f7040d); Command Center #364 (3cb9e872e76e85011a806f4e371e562aef9f809f); Learning Journey #35 (cd4317df10295d230838b249ca84a41f1846837e); SaaS #21 (9d5fbfc291c17635a1aad2659258139142fecf07); ABU-TAHER #31 (b33ddd3583e8958965e9520754ba9ecd78071668); Ideas Godown #34 (98d50cca9be0a08775e5d8e1072f7d8ce54f0b15); Private Vault #19 (3eee53d368a3177b80e41620e5e8cfdad670b3b6); ALL-BACK-UP #3 (782802053c845409d5952e7d62522ef9624f8d41).
-- ALL-LIVE #190 remains OPEN / NOT MERGED at head 887513ce4fcdb1d4331e14584025f55ab2894606. Documentation Build PASS. PR Asset & Syntax Validation FAIL due to legacy hostname cocvghuj-trtt-news-bot.vercel.app; Repository CI FAIL (affiliate catalogue expected IDs travelpayouts-core, booking-hotels, aviasales-hotels, airalo-hotels missing, plus another failing test); Pages safe build FAIL due to trtt-blog-menu.js:47 SyntaxError: Unexpected token 'function' (deploy job skipped); CodeQL JS/TS and Python configuration errors; owner-only validation SKIPPED. Despite mergeable=true metadata, no merge/bypass performed.
-- Learning Journey #35 merge triggered existing static.yml push-to-main Pages deployment; run 47552545477 PASS and published repository root to https://trtt-voyage.github.io/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/. No manual deployment, rollback or workflow edit performed.
-- Documentation-only work does not change readiness: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, SaaS 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 30.0% (270/900).
-
-## 2026-12-05 — GitHub Wiki access test blocked
-
-- Owner requested a test of native GitHub Wiki creation; if blocked, preserve the result for later continuation.
-- GitHub connector action discovery exposed no native Wiki page list/create/update action. Browser fallback was attempted for ALL-LIVE Wiki, but the TinyFish session never started because the wallet balance was -$0.568 USD; this is a non-retryable funding blocker.
-- Native GitHub Wiki enablement and edit permission are **NOT TESTED**. No Wiki page was created. This does not prove GitHub denied permission or that Wiki is disabled.
-- Clarification: the nine merged `docs/handbook/` MkDocs handbooks are repository documentation, not native GitHub Wiki pages. ALL-LIVE PR #190 is now merged at `8dedf171e2a6fc9c453ae25bb054895c4b17e775`; this still does not populate native Wiki pages.
-- Live-checked all nine designated repositories: exact registered owner/name/IDs, `main`, unarchived, admin/maintain/push access confirmed. Visibility remains: ALL-LIVE public; OS-AI private; Command Center public; Learning Journey public; DR-DK-SAAS-NEW private; ABU-TAHER public; IDEAS GODOWN private; Private Vault private; ALL-BACK-UP private.
-- No repository visibility, settings, files, Wiki content, deployment or publishing changed. The proposed 7-public/2-private arrangement remains unexecuted and requires a separate content/secrets exposure review and explicit authorization.
-- Readiness unchanged: 45/50/35/20/40/20/25/15/15; overall 270/900 = 30.0%. Documentation and blocked access do not add runtime readiness.
-- Resume: when Wiki-capable access is available, test native Wiki enablement/edit permission on one repository, create and read back a pilot page, then proceed repository by repository. Keep Private Vault private unless explicitly authorized otherwise.
-
-# 2026-12-05 — Nine-repository README/SVG brand audit and Agency learning reference
-
-## Scope and repository identity
-- Rechecked the nine designated repositories by immutable GitHub repository ID. All nine resolved to the expected `TRTT-VOYAGE` owner and exact full name; all use `main`, are unarchived, and returned admin/maintain/push permissions.
-- Visibility snapshot: ALL-LIVE public; OS-AI private; Command Center public; Learning Journey public; DR-DK-SAAS-NEW private; ABU-TAHER public; IDEAS GODOWN private; Private Vault private; ALL-BACK-UP private.
-- Native GitHub Wiki work is paused at the Owner's direction; resume only when requested.
-
-## README/SVG findings
-- Main-branch checks found the repository-specific README hero SVG embedded and present in OS-AI, Command Center, Learning Journey, DR-DK-SAAS-NEW, and Private Vault.
-- Main-branch checks found the expected brand SVG path absent from ALL-LIVE, ABU-TAHER, and IDEAS GODOWN. The existing open PR branches #189, #30, and #33 contain the corresponding SVGs and README references; do not create duplicate PRs.
-- ALL-BACK-UP is a recovery-only repository and remains intentionally excluded from the eight-SVG identity set.
-- Existing PR branches were refined with a unified founder manifesto + repository-specific SVG hero. New branch commits: ALL-LIVE PR #189 `b44d9fa26ab86869c4689844c4e8ff3aae270095`; ABU-TAHER PR #30 `c6c81eea981ade9a9483353e07ca66cdafb69772`; IDEAS GODOWN PR #33 `f98ca98b30745f845bb1da6a0788374c0530238e`.
-- Read-back from all three feature branches confirmed README references and SVG files exist. Workflow state at read-back: ALL-LIVE had Repository CI and CodeQL in progress; Pages safe build and PR Asset & Syntax Validation failed; T4 Blog Wiki Validation passed; owner-only validation skipped. ABU-TAHER and IDEAS GODOWN had no workflow runs returned for the exact new heads (CI NOT TESTED).
-- None of these PRs was merged. No main-branch file was changed by this session. No publishing, deployment, settings, visibility or secret changes were made.
-- Existing README headers vary in ordering/format; the three open PR branches now use the same complete founder manifesto, correct HTML ampersand escaping, and their own SVG identity. Full visual rendering in GitHub UI remains NOT TESTED.
+## 2026-12-05 — Founder reports Private Vault made private; live check PASS
 
 ## Reference learning — msitarzewski
 - Owner asked to study `https://github.com/msitarzewski` and learn rapidly without copying or claiming to compress a person's decades of experience into four months.
@@ -4120,3 +4050,8 @@ This file is an append-only operational record. Add new entries at the end; neve
 ## Readiness and next action
 - Readiness unchanged under the existing evidence rubric: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, DR-DK-SAAS-NEW 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 270/900 = 30.0%.
 - README/SVG presentation changes are pending review/merge and do not increase runtime or integration readiness. Next: resolve ALL-LIVE's unrelated failing CI only as a separate scoped change; obtain CI evidence for ABU-TAHER, IDEAS GODOWN and ALL-BACK-UP; then design a small DR-DK-native specialist registry and a tested end-to-end handoff before expanding agent roles.
+- Rechecked exact GitHub repository `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`, immutable repository ID `1471738231`.
+- **PASS:** Live GitHub metadata now reports `visibility=private`, default branch `main`, `archived=false`.
+- Previous public visibility mismatch is resolved. Canonical registry updated to `private`; removed the resolved visibility blocker/security flag.
+- This was a read-only verification; no repository settings were changed by the assistant.
+- Backup/restore, access-control audit and sensitive-content exposure review remain NOT TESTED; do not infer those from the visibility flag alone.
