@@ -5,12 +5,7 @@ const AUTH_TYPES = new Set(["none", "bearer", "apiKey"]);
 const ID = /^[A-Z][A-Z0-9_-]{1,19}$/;
 const OPERATION_ID = /^[a-z][A-Za-z0-9]{1,59}$/;
 const HTTP_STATUS = /^[1-5][0-9][0-9]$/;
-const MEDIA_TYPE = /^[A-Za-z0-9!#const HTTP_STATUS = /^[1-5][0-9][0-9]$/;
-^_.+*-]+\/[A-Za-z0-9!#const HTTP_STATUS = /^[1-5][0-9][0-9]$/;
-^_.+*-]+(?:\s*;\s*[A-Za-z0-9!#const HTTP_STATUS = /^[1-5][0-9][0-9]$/;
-^_.+-]+=[A-Za-z0-9!#const HTTP_STATUS = /^[1-5][0-9][0-9]$/;
-^_.+-]+)*$/;
-
+const MEDIA_TYPE = /^[A-Za-z0-9.+*-]+\/[A-Za-z0-9.+*-]+$/;
 function failed(message) {
   return { status: "NOT TESTED", openapi: null, json: null, markdown: null, reasons: [message], contractInvented: false, apiVerified: false };
 }
