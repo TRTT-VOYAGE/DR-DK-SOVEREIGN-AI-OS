@@ -14,6 +14,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from model_usage_meter import ModelUsageMeter
+
 MAX_REQUEST_BYTES = 200_000
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024
 ALLOWED_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
@@ -96,16 +98,22 @@ def _local_transport(request: Request, timeout: float):
     return build_opener(_NoRedirectHandler()).open(request, timeout=timeout)
 
 
+def _valid_usage_count(value) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
 class OllamaProvider:
     """Ollama implementation of the common chat/list-models provider contract."""
 
     provider_id = "ollama"
 
     def __init__(self, config: ModelProviderConfig,
-                 transport: Callable = _local_transport):
+                 transport: Callable = _local_transport,
+                 usage_meter: ModelUsageMeter | None = None):
         config.validate()
         self.config = config
         self._transport = transport
+        self._usage_meter = usage_meter
 
     def _request_json(self, path: str, *, payload: dict | None = None) -> dict:
         url = self.config.base_url.rstrip("/") + path
@@ -153,6 +161,20 @@ class OllamaProvider:
         content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, str) or not content.strip():
             raise ProviderResponseError("Local model provider returned an empty chat response.")
+        if self._usage_meter is not None:
+            input_tokens = result.get("prompt_eval_count")
+            output_tokens = result.get("eval_count")
+            if _valid_usage_count(input_tokens) and _valid_usage_count(output_tokens):
+                duration_ns = result.get("total_duration")
+                if not _valid_usage_count(duration_ns):
+                    duration_ns = None
+                self._usage_meter.record(
+                    provider=self.provider_id,
+                    model=self.config.model,
+                    input_tokens=input_tokens,
+                    output_tokens=output_tokens,
+                    duration_ns=duration_ns,
+                )
         return content
 
     def list_models(self) -> list[str]:
@@ -170,9 +192,10 @@ class OllamaProvider:
 
 def create_model_provider(*, base_url: str | None = None, model: str | None = None,
                           environ: dict[str, str] | None = None,
-                          transport: Callable = _local_transport) -> ModelProvider:
+                          transport: Callable = _local_transport,
+                          usage_meter: ModelUsageMeter | None = None) -> ModelProvider:
     """Build the selected adapter; unsupported providers fail closed."""
     config = ModelProviderConfig.from_env(base_url=base_url, model=model, environ=environ)
     if config.provider != "ollama":
         raise ProviderConfigurationError("Unsupported model provider.")
-    return OllamaProvider(config, transport=transport)
+    return OllamaProvider(config, transport=transport, usage_meter=usage_meter)
