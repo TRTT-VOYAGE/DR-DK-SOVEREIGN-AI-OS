@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 21,
+  "implemented_trigger_count": 22,
   "active_trigger_ids": [
     1,
     2,
@@ -871,11 +871,18 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Scoped File Writer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Write UTF-8 text only to an exact path included in the caller-supplied task write_scope",
+        "Restrict writes to safe feature/* branches; never write to main or protected runtime/configuration paths",
+        "Reject absolute paths, traversal segments, backslashes, control characters, Git metadata, workflow/configuration and credential-like paths",
+        "Enforce a 1 MB UTF-8 byte limit and printable bounded commit messages",
+        "Create a file only after a confirmed 404; update an existing file only when its live blob SHA exactly matches required expectedSha",
+        "Fail closed on lookup errors, non-file targets, missing/stale/malformed expected SHA and invalid scope",
+        "Use the repository-scoped short-lived GitHub App client; do not merge, delete branches, deploy, publish or mutate secrets",
+        "Run mocked API regression tests in CI; live GitHub App file-write execution remains NOT TESTED"
       ]
     },
     {
