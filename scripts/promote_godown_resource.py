@@ -26,6 +26,17 @@ def safe_relative_path(value: str) -> str:
         raise PromotionError(f"blocked path: {value!r}")
     return path.as_posix()
 
+def expected_destination_root(candidate: dict[str, Any]) -> str:
+    repo_slug = candidate["repository"].split("/",1)[1]
+    legacy_root = f"promoted/godown/{repo_slug}/"
+    root = candidate.get("destination_root",legacy_root)
+    if not isinstance(root,str) or not root.endswith("/"):
+        raise PromotionError("destination_root must be a trailing-slash relative directory")
+    safe_relative_path(root[:-1])
+    if root != legacy_root and not re.fullmatch(r"\\.agents/skills/[a-z0-9]+(?:-[a-z0-9]+)*/",root):
+        raise PromotionError("destination_root must be the repository promotion folder or one exact .agents/skills/<slug>/ folder")
+    return root
+
 def validate_candidate(manifest: dict[str, Any], resource_id: str) -> dict[str, Any]:
     if manifest.get("schema_version") != "1.0.0":
         raise PromotionError("unsupported manifest schema")
@@ -68,7 +79,7 @@ def validate_candidate(manifest: dict[str, Any], resource_id: str) -> dict[str, 
     files = candidate.get("files")
     if not isinstance(files,list) or not files or len(files) > MAX_FILES:
         raise PromotionError("an explicit non-empty file allowlist (max 50) is required")
-    prefix = f"promoted/godown/{candidate['repository'].split('/',1)[1]}/"
+    prefix = expected_destination_root(candidate)
     destinations = set()
     for entry in files:
         source = safe_relative_path(entry.get("source_path"))
