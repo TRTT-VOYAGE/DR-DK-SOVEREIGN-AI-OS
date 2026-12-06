@@ -4656,3 +4656,17 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Commit:** `31d5f90a3bea8a48b36016d5bb662c0f85f98cb4`.
 - **Status:** T-66 NOT PASS until the exact corrected base passes the focused test and syntax steps.
 - **Marker:** `t66-markdown-helper-syntax-fix-20261206`
+
+
+## 2026-12-06 — T-66 Application Scaffold Builder correction and verification
+
+- **Canonical trigger:** T-66 / \`application-scaffold-builder\`, Phase 7 — SaaS Product Factory.
+- **Repository:** \`TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS\`.
+- **Branch / PR:** \`feature/t066-application-scaffold-builder-verification-20261206\`; PR [#441](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/441), OPEN / UNMERGED; owner review required.
+- **Implementation correction:** Fixed generated \`.gitignore\`, architecture Markdown, static-web CSS and static-web ES-module content to use actual newline delimiters rather than literal backslash-n text.
+- **Regression coverage:** Added an eighth focused test covering all three scaffold profiles and asserting generated text does not contain literal newline escape sequences.
+- **Governance prerequisite correction:** The canonical registry contained 35 entries with \`status=implemented\` while \`implemented_trigger_count\` incorrectly remained 31. Updated the count to 35 and reconciled the registry contract test's expected IDs, including implemented T-50 through T-53 and T-67; changed the planned-trigger rejection sample from T-50 to T-49.
+- **Exact-head CI:** Governance Contract Validation run [#439](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47710970158) completed SUCCESS on pre-memory-append head \`63f0e9f80d536a50fa56816325b2c58e4189e3b2\`. DK-100 registry contract tests PASS; T-62, T-63, T-64 and T-65 tests and syntax checks PASS; T-66 focused suite PASS **8/8**; T-66 \`node --check agent-bridge/application-scaffold-builder.mjs\` PASS.
+- **Safety boundary:** The builder remains deterministic and in-memory only. It does not write generated files to disk or a product repository, add third-party runtime dependencies, provision infrastructure, contact services, or authorize security approval/deployment. No live product integration was tested.
+- **Read-back:** Updated implementation, tests, documentation, registry and this memory entry were read from the feature branch. This memory append creates a new head; exact-head Actions must be rechecked before final completion.
+- **Marker:** \`t66-newline-output-registry-contract-and-8of8-verification-20261206\`
