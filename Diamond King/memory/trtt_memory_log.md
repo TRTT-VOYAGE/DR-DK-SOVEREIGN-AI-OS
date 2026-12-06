@@ -4655,3 +4655,12 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Commit:** `592520a6879b45ae2f34a55f890c5ee605299fd6`.
 - **Prior evidence:** The initial T-66 test step failed before tests could load; T-66 syntax-check was skipped. T-66 is NOT PASS until the corrected exact head is re-run successfully.
 - **Marker:** `t66-nested-template-literal-ci-fix-20261206`
+
+
+## 2026-12-06 — T-66 static-web scaffold CI correction
+
+- **Failure evidence:** T-67 refreshed PR #433 Governance Contract Validation run `47707399337` again failed while loading T-66's static-web scaffold source string. The first nested README backtick fix was insufficient; the generated source string contained doubled backslashes before embedded quotes.
+- **Correction:** Replaced the doubled backslash-quote sequences with valid single escaped quotes in the static-web source template.
+- **Commit:** `ebd671ec80315cd457c76672bd1a530f80b663cf`.
+- **Status:** T-66 remains NOT PASS until the refreshed dependency chain runs the scaffold test and syntax check successfully.
+- **Marker:** `t66-static-web-string-escaping-fix-20261206`
