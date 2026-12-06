@@ -42,6 +42,14 @@ class GodownTransferReceiptTests(unittest.TestCase):
     def test_missing_review_blocks_receipt(self):
         data=copy.deepcopy(self.manifest); data["candidates"][0]["reviews"]["security_privacy"]="NOT_TESTED"
         with self.assertRaises(ReceiptError): record_transfer(data,"123","a"*40,self.root)
+    def test_agent_skill_receipt_accepted(self):
+        data=copy.deepcopy(self.manifest); candidate=data["candidates"][0]
+        candidate["destination_root"]=".agents/skills/example-skill/"
+        old="promoted/godown/example/LICENSE"; new=".agents/skills/example-skill/LICENSE"
+        candidate["files"][0]["destination_path"]=new
+        target=self.root/new; target.parent.mkdir(parents=True,exist_ok=True); target.write_text("MIT License\n")
+        receipt=record_transfer(data,"123","a"*40,self.root)
+        self.assertEqual(receipt["transfer_paths"],[new])
     def test_missing_file_blocks_receipt(self):
         with self.assertRaises(ReceiptError): record_transfer(self.manifest,"123","a"*40,Path(self.temp.name)/"missing")
     def test_duplicate_resource_id_blocked(self):
