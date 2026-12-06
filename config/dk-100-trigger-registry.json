@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 29,
+  "implemented_trigger_count": 30,
   "active_trigger_ids": [
     1,
     2,
@@ -1020,11 +1020,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "Starter Template Selector",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Rank caller-supplied starter templates against explicit runtime, deployment, capability, data-sensitivity and feature constraints",
+        "Use a deterministic weighted fit score and separate eligibility hard gates",
+        "Block candidates with unsupported license metadata, commercial-use or modification restrictions, incompatible attribution requirements, unverified provenance, failing/missing tests, missing security review or stale maintenance",
+        "Reject malformed catalog entries, duplicate IDs, invalid URLs/enums and unsupported project constraints",
+        "Keep source/license/provenance evidence caller-supplied and explicitly not independently verified",
+        "Never clone, fork, modify, adopt, publish or deploy a selected template"
       ]
     },
     {

@@ -4615,3 +4615,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Boundary:** These checks validate structural generation and repository CI only. They do not prove architecture quality, security certification, compliance, capacity/cost, customer requirements, live infrastructure or production readiness.
 - **Marker:** `t64-architecture-generator-actions-10of10-success-20261206`
 - **Follow-up:** This evidence append changes the branch head; exact-head Actions must be checked again before final handoff.
+
+
+## 2026-12-06 — T-65 Starter Template Selector
+
+- **Canonical trigger:** T-65 / `starter-template-selector`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t065-starter-template-selector-20261206`, based on T-64 PR #425 exact head `36a8e7b681aa60fe1dcdf51a69206b853d6eb26b`.
+- **Implementation:** Added deterministic `selectStarterTemplates` to rank a caller-supplied catalog against explicit project requirements, runtime, deployment target, data sensitivity, database/authentication needs, license allow-list and attribution constraints.
+- **Scoring:** Required capabilities 30%, preferred capabilities 10%, runtime 15%, deployment target 10%, data sensitivity 10%, database 5%, authentication 5%, test evidence 10%, maintenance 5%. Eligibility is separate from score and requires all explicit hard gates.
+- **Hard gates:** Accepted license ID, commercial-use and modification permissions, attribution compatibility, caller-verified provenance, passing test evidence, passing security-review evidence, active maintenance, required capabilities, runtime, deployment target and data sensitivity.
+- **Safety:** Catalog/license/provenance/test/security metadata is caller-supplied and not independently verified. License screening is not legal advice. No network calls, source fetches, repository cloning/forking, code mutation, adoption or deployment.
+- **Files:** `agent-bridge/starter-template-selector.mjs`, `tests/test_starter_template_selector.mjs`, `docs/T-65-STARTER-TEMPLATE-SELECTOR.md`, registry, registry contract test, Governance Contract Validation workflow and this append-only memory log.
+- **Registry:** T-65 marked implemented / deterministic_ci; implementation count updated from 29 to 30; active trigger IDs unchanged.
+- **Tests:** 7 focused test cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
+- **Live integration:** NOT TESTED. No external template source or license was independently inspected.
+- **Marker:** `t65-starter-template-selector-20261206`
