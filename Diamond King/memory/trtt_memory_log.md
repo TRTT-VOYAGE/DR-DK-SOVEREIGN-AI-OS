@@ -4646,3 +4646,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** 7 focused cases authored, including all three profiles, invalid inputs, path uniqueness, HTML escaping and no-write safety. Local execution not claimed; exact-head GitHub Actions evidence pending.
 - **Live integration:** NOT TESTED. Generated scaffold files were not written into a product repository.
 - **Marker:** `t66-application-scaffold-builder-20261206`
+
+
+## 2026-12-06 — T-67 API Contract Generator
+
+- **Canonical trigger:** T-67 / `api-contract-generator`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t067-api-contract-generator-20261206`, created from T-66 PR #427 exact initial head `1172999322a104da148aedf5414f33fe0ef85799`.
+- **Implementation:** Added deterministic `generateApiContract` producing an OpenAPI 3.1 JSON object/string and Markdown operation reference from explicit endpoint definitions.
+- **Validation:** HTTPS/localhost server URLs; supported HTTP methods; unique endpoint and operation IDs; path syntax and matching required path parameters; auth mode; parameter locations and schemas; request bodies; unique response codes; at least one 2xx response; duplicate method/path pairs.
+- **Safety:** No API server contacted, no credentials generated, no SDK/server implementation, no external service calls or deployment. The contract is caller-authored metadata, not proof of API conformance or security.
+- **Files:** `agent-bridge/api-contract-generator.mjs`, `tests/test_api_contract_generator.mjs`, `docs/T-67-API-CONTRACT-GENERATOR.md`, registry, registry contract test, Governance Contract Validation workflow and this append-only memory log.
+- **Registry:** T-67 marked implemented / deterministic_ci; implementation count updated from 31 to 32; active trigger IDs unchanged.
+- **Tests:** 7 focused cases authored; local execution not claimed; exact-head GitHub Actions evidence pending.
+- **Live integration:** NOT TESTED. No server, schema registry or client SDK was contacted or generated.
+- **Marker:** `t67-api-contract-generator-20261206`
