@@ -4497,3 +4497,29 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Registry:** T-60 marked implemented / deterministic_ci; implementation count 25; active trigger IDs unchanged.
 - **Live integration:** Live branch-protection, check-run, review and review-thread retrieval remains NOT TESTED.
 - **Marker:** `t60-merge-eligibility-gate-20261206`
+
+
+## 2026-12-06 — T-61 Product Opportunity Scanner
+
+- **Canonical trigger:** T-61 / `product-opportunity-scanner`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Branch:** `feature/t061-product-opportunity-scanner-20261206`, created from T-60 PR #420 head `41e836c9d77f0cba9795a59eff453582175e7b86`.
+- **Implementation:** Added a deterministic six-dimension weighted product-opportunity scorer, evidence record validation, evidence coverage, and conservative triage labels.
+- **Scoring:** Pain severity 20%, problem frequency 15%, willingness to pay 20%, audience reachability 10%, competitive gap 15%, build feasibility 20%.
+- **Evidence boundary:** Source records and ratings are caller-supplied and not independently verified. Every result states `marketValidation=NOT_ESTABLISHED`; fewer than four evidence-backed dimensions yields `HOLD_FOR_EVIDENCE`.
+- **Safety:** No network calls, web research, model invocation, credential handling, database or repository mutation, approval, deployment or publishing capability.
+- **Files:** `agent-bridge/product-opportunity-scanner.mjs`, `tests/test_product_opportunity_scanner.mjs`, `docs/T-61-PRODUCT-OPPORTUNITY-SCANNER.md`, registry, registry consistency test and this append-only memory log.
+- **Registry:** T-61 marked implemented / deterministic_ci; implementation count updated from 25 to 26; active trigger IDs unchanged.
+- **Tests:** Unit tests authored; execution and exact-head GitHub Actions evidence pending at commit time.
+- **Live integration:** Market research and independent source verification are NOT TESTED and are explicitly outside this deterministic module.
+- **Marker:** `t61-product-opportunity-scanner-20261206`
+
+
+## 2026-12-06 — T-61 verification update
+
+- **Test command:** `node --test tests/test_product_opportunity_scanner.mjs`.
+- **Local result:** 6 tests passed, 0 failed, 0 skipped; executed against source and test files read back from the T-61 GitHub branch.
+- **GitHub Actions:** Exact prior PR head `d6c18b29fb3e5ac649e9d84f1c7011ecb0474b9f` completed 10/10 pull_request workflow runs with conclusion SUCCESS.
+- **Coverage boundary:** The local unit suite validates deterministic scoring, evidence coverage, conservative triage, malformed inputs and no market-validation claims. It does not validate live demand or external sources.
+- **PR:** #421 remains OPEN and UNMERGED; owner review required. New memory-only commit will trigger another exact-head workflow validation.
+- **Marker:** `t61-product-opportunity-scanner-tests-6of6-actions-10of10-20261206`
