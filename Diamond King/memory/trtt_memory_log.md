@@ -4305,3 +4305,62 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** latest PR head `019f43d9efa3e5ec9176cf827b3a8ff7c8e40923`; proposal-validation and eight related Actions were still in progress at last inspection. Final outcomes pending.
 - **Safety:** no API request, token, GitHub App, private repository access, source-content read, write API call, runtime activation or enrollment was performed.
 - **Decision gate:** Step 1 and Step 2 are proposal-only. Step 3 requires explicit Owner approval.
+
+
+
+## 2026-12-06 — Step 3 approved public GitHub metadata probe
+
+- **Owner approval:** User explicitly approved Step 3 after PR #368 was merged. Approval is limited to the public-only DRDK-API-001 scope.
+- **Base:** OS-AI main commit `0231e0ae33896eec004ed3c0c8418265614f7ab5` (merge commit for PR #368).
+- **Feature branch:** `feat/read-only-metadata-api-live-probe-20261206`.
+- **Implementation:** added `scripts/read_only_github_metadata_probe.py`; exact fixed API host and two exact GET routes; no Authorization header, token, GitHub App or credentials; fixed repository ID/canonical name/public visibility; main branch only; bounded timeout/response size; redirects rejected; response fields reduced to contract allowlist.
+- **Negative tests:** added `tests/test_read_only_github_metadata_probe.py` with synthetic cases for method denial, unknown/contents paths, repository ID mismatch, canonical name mismatch, private repository rejection, non-main branch rejection, Authorization header rejection, redirect rejection, response-field reduction and exact two-GET request behavior.
+- **CI:** updated `.github/workflows/read-only-metadata-api-proposal.yml`; `contents: read` workflow permission only; negative tests must pass before live public probe. No secrets are referenced.
+- **Documentation:** added `docs/proposals/STEP-3-PUBLIC-METADATA-PROBE.md`.
+- **Safety boundary:** no private repository endpoint, contents endpoint, non-GET API method, token, GitHub App, persistent runtime, schedule, webhook, deploy or publish.
+- **Validation status:** awaiting exact-head GitHub Actions. Live service status remains NOT TESTED until the unauthenticated workflow probe completes successfully.
+- **PR:** pending creation; do not merge automatically.
+
+
+
+### Step 3 CI correction — PR #370
+
+- **Initial run:** proposal policy validator PASS; original proposal tests PASS 9/9; new probe suite FAIL 2/11 because the test fixture referenced an undefined constant (`REPOSITORY`). This was a test-only NameError; the live API job was correctly blocked by the negative-test dependency.
+- **Correction:** replaced the fixture path check with the already imported exact `REPOSITORY_PATH` constant in `tests/test_read_only_github_metadata_probe.py`.
+- **Fix commit:** `0e14487f5f31f3433d9e64a668541f2e657c1279`.
+- **Live probe:** NOT RUN while negative tests were failing. Awaiting Actions on corrected exact head.
+
+
+
+### Step 3 live API probe result — PR #370
+
+- **Negative tests:** corrected run PASS (11 probe tests plus 9 proposal-policy tests; verified in the successful policy-and-negative-tests job).
+- **Live unauthenticated API probe:** FAIL — GitHub REST returned HTTP 403. The live job was reached only after all negative tests passed. No write request was made and no Authorization header was sent.
+- **Diagnostic correction:** updated the probe to report the specific allowlisted path and classify rate-limit responses without printing raw response bodies or runner IP addresses.
+- **Current status:** real-service unauthenticated access is BLOCKED/FAIL pending a diagnostic rerun. No fallback to a token, GitHub App, private permission, alternate endpoint, or different repository is allowed.
+- **Next:** rerun the exact approved probe after the safe diagnostic change; if HTTP 403 persists, record the API provider/rate-limit restriction as the blocker. Keep the live probe status FAIL until a real unauthenticated 200 response validates both endpoints.
+
+
+
+### Step 3 final verification — PR #370
+
+- **Exact tested PR head:** `5be23e82c8b50087e69f33f3316a38c918780615`.
+- **Workflow:** Read-only Metadata API Proposal Validation, run [47624365169](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47624365169) — overall PASS.
+- **Policy and negative tests:** PASS. Proposal policy validator, 9 proposal-boundary tests and 11 metadata-probe negative tests all completed successfully.
+- **Unauthenticated public live probe:** PASS. Exactly two GET calls succeeded without Authorization header. Verified repository ID `1471727658`, canonical name `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, `private=false`, `visibility=public`, default branch `main`, and branch SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Initial live 403:** transient unauthenticated API denial during first attempt; later exact-scope retry succeeded. No token fallback was used.
+- **Workflow token distinction:** GitHub Actions automatically supplies a masked read-only GITHUB_TOKEN for checkout of this private OS-AI repository. It is not passed to the probe process and is not used for either GitHub REST API request. Probe API requests remain unauthenticated.
+- **Current PR:** #370 OPEN; Owner review/merge pending. No merge performed.
+- **Persistent runtime:** NOT ENABLED. No private repository access, write API, extra endpoint, secret, GitHub App, deployment or publishing.
+
+
+### Step 3 public live probe — final evidence
+
+- **PR:** #370, open for owner review; latest head `831c1014c597f33e9395f160d38064654b8d9555`.
+- **Negative test evidence:** GitHub Actions run `47624432773`, job `policy-and-negative-tests` PASS. DRDK-API-001 proposal tests 9/9 PASS; new probe negative tests 11/11 PASS.
+- **Live public API evidence:** same Actions run, job `public-live-metadata-probe` PASS. The unauthenticated probe completed exactly two GET requests to the approved repository and main-branch routes. It returned repository ID `1471727658`, canonical public repository identity, default branch `main`, and main SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Credential boundary:** probe code sends no Authorization header and uses no PAT, GitHub App or secret. GitHub Actions checkout receives its platform-provided read-only token for checkout only; that token is not passed to the probe process or API request.
+- **Workflow permissions:** `contents: read`; Actions log reports only read permissions (Contents and platform Metadata).
+- **Other workflow evidence:** all 9 PR workflows completed SUCCESS on this PR head.
+- **Scope:** no write methods, no private repository, no contents endpoint, no additional repository, no persistent runtime, no enrollment, no deployment, no publishing. Runtime remains disabled.
+- **Test-only failure history:** initial probe negative tests failed 2/11 due a fixture NameError; corrected. Latest exact-head run is fully green; original failure remains recorded as historical evidence.
