@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/schemas/first-party-integration-contract.schema.json",
+  "title": "DR-DK First-Party Metadata Integration Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "system",
+    "project_code",
+    "repository",
+    "repository_id",
+    "default_branch",
+    "visibility",
+    "inspected_main_sha",
+    "integration_mode",
+    "data_boundary",
+    "rights_boundary",
+    "source_access",
+    "enrollment_status",
+    "runtime_enabled",
+    "allowed_operations",
+    "denied_operations",
+    "allowed_api_methods",
+    "allowed_endpoints",
+    "owner_approval_required_for",
+    "evidence_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "contract_id": {
+      "type": "string",
+      "pattern": "^DRDK-FPI-[0-9]{3}$"
+    },
+    "system": {
+      "const": "DR-DK-SOVEREIGN-AI-OS"
+    },
+    "project_code": {
+      "const": "DR-TRTT-OPS-001"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+    },
+    "repository_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "default_branch": {
+      "const": "main"
+    },
+    "visibility": {
+      "enum": [
+        "public",
+        "private"
+      ]
+    },
+    "inspected_main_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "integration_mode": {
+      "enum": [
+        "self_reference",
+        "metadata_adapter_candidate",
+        "reference_only"
+      ]
+    },
+    "data_boundary": {
+      "enum": [
+        "public",
+        "internal",
+        "sensitive"
+      ]
+    },
+    "rights_boundary": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 500
+    },
+    "source_access": {
+      "const": "metadata_reference_only"
+    },
+    "enrollment_status": {
+      "const": "not_enrolled"
+    },
+    "runtime_enabled": {
+      "const": false
+    },
+    "allowed_operations": {
+      "type": "array",
+      "const": [
+        "registry_reference"
+      ]
+    },
+    "denied_operations": {
+      "type": "array",
+      "minItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "code_copy",
+          "source_sync",
+          "secret_read",
+          "private_data_transfer",
+          "publish",
+          "deploy",
+          "delete",
+          "force_push",
+          "write_dispatch",
+          "asset_copy",
+          "memory_export"
+        ]
+      }
+    },
+    "allowed_api_methods": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "allowed_endpoints": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "owner_approval_required_for": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_status": {
+      "const": "identity_and_selected_document_review_only"
+    }
+  }
+}
