@@ -42,6 +42,11 @@ on:
       - "wrangler.ingress.toml"
       - "tests/test_kings_trigger_github_write_client.mjs"
       - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
+      - "schemas/first-party-integration-contract.schema.json"
+      - "contracts/first-party/**"
+      - "scripts/validate_first_party_integration_contracts.py"
+      - "tests/test_first_party_integration_contracts.py"
+      - "docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md"
       - ".github/workflows/governance-contract-validation.yml"
   pull_request:
     paths:
@@ -82,6 +87,11 @@ on:
       - "tests/test_kings_trigger_d1_event_store.mjs"
       - "docs/KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md"
       - ".github/workflows/trtt-sovereign-trigger.yml"
+      - "schemas/first-party-integration-contract.schema.json"
+      - "contracts/first-party/**"
+      - "scripts/validate_first_party_integration_contracts.py"
+      - "tests/test_first_party_integration_contracts.py"
+      - "docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md"
       - ".github/workflows/governance-contract-validation.yml"
 
 permissions:
