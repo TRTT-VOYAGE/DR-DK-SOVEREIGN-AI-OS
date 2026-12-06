@@ -4426,3 +4426,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
 - No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
 - **Marker:** godown-transfer-receipt-lifecycle-20261206
+
+
+### Godown first-party resource transfer — repository docs validator (2026-12-06)
+
+- Selected a self-contained first-party utility from `TRTT-VOYAGE/DR-DK-SAAS-NEW`: `scripts/validate_repo_docs.py`.
+- Source main commit: `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`; source script blob: `50cb21656b40e5605e3230a4ee794d879a11402a`; source regression-test blob: `bed2cc56e4d609787c90e16572243211e874e9fd`.
+- The source repository's scoped first-party MIT license and copyright/scope statement were preserved with the import. The utility uses only Python standard-library modules, performs no network calls, and does not execute target repository files.
+- Added destination module, adapted colocated regression tests, README/usage notes, license and provenance under `modules/tools/repo-docs-validator/`.
+- Added path-scoped CI workflow `.github/workflows/repo-docs-validator-ci.yml`. Exact-head run [47636892552](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47636892552) completed SUCCESS: Python 3.12 setup, `py_compile`, and the unit-test discovery command all PASS. The separate repository check run [47636888578](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47636888578) completed SUCCESS.
+- All five resource files were read back from the feature branch. The imported validator blob SHA matches the source blob SHA exactly. Destination PR #375 is open for Owner review: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/375.
+- No source repository was modified. Runtime integration/automatic invocation and use against production repositories remain NOT TESTED. The resource is not counted as transferred to OS-AI main until Owner merges the PR.
+- **Marker:** godown-first-party-repo-docs-validator-transfer-20261206
