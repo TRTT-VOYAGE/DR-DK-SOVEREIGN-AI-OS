@@ -4426,3 +4426,70 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
 - No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
 - **Marker:** godown-transfer-receipt-lifecycle-20261206
+
+
+## 2026-12-06 — Nine-repository live GitHub backlog and identity refresh
+
+- Re-queried GitHub repository metadata by immutable IDs for all nine designated repositories. All nine resolve to owner `TRTT-VOYAGE`, default branch `main`, `archived=false`, and connected permissions `admin/maintain/push=true`.
+- Canonical rename reconciled: repository ID `1397728099` is now `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` (formerly recorded as `TRTT-VOYAGE-ALL-LIVE`). URL and name in the owner map now use the live GitHub canonical name.
+- Private Vault security state corrected from the stale 2026-12-05 record: repository ID `1471738231` now reports `visibility=private`, default branch `main`, and `archived=false`. The previous public-visibility mismatch is no longer a current blocker. Backup/restore and sensitive-content access audit remain NOT TESTED.
+- Current nine-repository open backlog: 24 open PRs and 4 open Issues. All four open Issues are in OS-AI: #347, #286, #268, and #248. Daily SaaS factory issues remain open work triggers, not completed tasks. Issue #286 references Fork Template PR #285 and records that branch divergence/review evidence remains unresolved.
+- Open PRs by repository recorded in `registry/nine-repository-owner-map.json`: Publishing Website #189/#186; OS-AI #376/#375/#374/#372/#369/#360/#359/#345/#340/#339; Command Center #365/#360/#359/#358; Learning Journey #36; DR-DK-SAAS-NEW #22; ABU-TAHER #30; Ideas Godown #38/#37/#33/#30; Private Vault none; ALL-BACK-UP #4.
+- OS-AI exact-head checks for PR #374 completed SUCCESS (6 check runs), #376 completed SUCCESS (2 check runs). PR #375 has a successful exact-head check set recorded in its latest run; this is not runtime activation evidence. PR #376 is stacked on #375 and must remain in sequence. PR #374's imported skill is explicitly NOT ACTIVATED. Imported resources are not counted as transferred to main until Owner merge.
+- OS-AI backlog has mergeability blockers: #372, #360, #345, #340 and #339 currently report `mergeable=false`; #369 is Draft. PR #376 targets #375's feature branch. Do not force-merge or flatten append-only memory history. Exact causes for each conflict require separate base/head diff reconciliation.
+- Readiness scores remain unchanged under the existing rubric: 45/50/35/20/40/20/25/15/15; overall 29.4%. Metadata corrections and open PRs do not increase executable or cross-repository readiness. Cross-repository write orchestration and hosted runtime remain NOT TESTED.
+- No PR was merged, no main branch was written, no issue was closed, no secret/settings/deployment/publishing change was made, and no source repository was modified.
+- **Marker:** nine-repository-live-backlog-refresh-20261206
+
+
+## 2026-12-06 — Owner-map validator canonical rename repair
+
+- Exact-head PR #377 workflow exposed a stale hard-coded repository identity in `scripts/validate_nine_repository_owner_map.py`: it expected `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE`, while GitHub API by immutable repository ID 1397728099 now resolves to `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`.
+- Root cause: owner map had been reconciled to live canonical metadata, but the validator's fixed expected-name set still used the pre-rename alias. This caused the owner-map validation job to FAIL; other PR #377 checks were not all complete at this observation.
+- Updated the validator's expected canonical name to match live GitHub metadata. Historical ALL-LIVE alias remains documented in the owner-map evidence and prior append-only history; no repository ID or role changed.
+- Change is on the existing feature branch for PR #377 only. The workflow will rerun on the new exact head; test result remains PENDING until GitHub Actions reports it.
+- **Marker:** nine-repository-owner-map-validator-canonical-rename-fix-20261206
+
+
+## 2026-12-06 — Canonical owner-map full-name regression repair
+
+- Exact-head PR #377 checks exposed that the refreshed owner-map rows had been written with bare repository slugs in the `repository` field rather than canonical `owner/name` identities. The validator and routing tests correctly require full names.
+- Corrected all nine `repository` fields to `TRTT-VOYAGE/<canonical-name>` and rebuilt each URL from the exact full name. Immutable IDs, roles, visibility, default branches, readiness scores and PR evidence were preserved.
+- Re-ran the validator contract in the audit process: exactly nine expected full names, unique identities, matching URLs, and unchanged arithmetic mean 29.4%. This is a structural pre-check; GitHub Actions exact-head rerun remains the authoritative CI evidence.
+- **Marker:** nine-repository-owner-map-full-name-regression-fix-20261206
+
+
+## 2026-12-06 — Private Vault live-visibility regression test refresh
+
+- Exact-head PR #377 CI exposed two stale assertions in `tests/test_nine_repository_owner_map.py` that still required the Private Vault to be public and flagged as a visibility mismatch.
+- Live GitHub API by immutable repository ID 1471738231 reports `visibility=private`. The owner map now records that live state, with no visibility-mismatch flag; backup/restore and sensitive-content access audits remain NOT TESTED.
+- Updated the positive fixture test to require private visibility and no mismatch flag. Updated the negative test to simulate public visibility with no mismatch flag and require validator rejection.
+- The test change is on PR #377's feature branch. Exact-head GitHub Actions rerun is pending; no PASS claim until checks complete.
+- **Marker:** nine-repository-live-vault-test-refresh-20261206
+
+
+## 2026-12-06 — Backlog audit correction: Fork Template PR and issue
+
+- Follow-up live fetch corrected the stale status embedded in Issue #286: OS-AI PR #285 is **MERGED**, not open. GitHub reports merge commit `440a47b67d48614320fefe5ea6a84e6c7a3781c9`; the template-specific validation runs and regression suites are recorded in the PR evidence.
+- Updated Issue #286 with the verified merge, current capability boundaries and closure rationale; GitHub now reports `state=closed`, `state_reason=completed`.
+- Re-ran global open backlog search after closure: 25 open PRs and 3 open Issues remain across the nine designated repositories; all three open Issues are daily SaaS Factory work triggers #347, #268 and #248. They remain open because their build tasks are not yet completed.
+- Updated the owner map's OS-AI PR evidence and backlog note to include PR #377 and the corrected 25/3 counts.
+- **Marker:** nine-repository-audit-correction-pr285-merged-issue286-closed-20261206
+
+
+## 2026-12-06 — Corrected nine-repository open backlog snapshot
+
+- Repeated per-repository open PR and open Issue queries for all nine immutable-ID-verified repositories.
+- Correct current totals: **21 open PRs and 3 open Issues**. The only open Issues are DR-DK-SOVEREIGN-AI-OS #347, #268 and #248. Issue #286 is closed as completed after PR #285 merge evidence was confirmed.
+- Open PR distribution: Publishing Website 2; OS-AI 11; Command Center 1; Learning Journey 1; DR-DK-SAAS-NEW 1; ABU-TAHER 1; Ideas Godown 3; Private Vault 0; ALL-BACK-UP 1.
+- Updated every row's current open PR evidence and added the explicit backlog snapshot to the owner map. No PR was merged and no issue was closed in this correction step.
+- The 4 failed workflow jobs on PR #377's then-current head were requested for rerun. Rerun requests accepted; final job results are pending.
+- **Marker:** nine-repository-backlog-corrected-20261206
+
+
+## 2026-12-06 — Nine designated repositories: exact main-head read-back
+
+- Queried GitHub `branches/main` for all nine canonical repository names after immutable-ID ownership verification.
+- Recorded the exact main-head SHA and commit URL for each repository in `registry/nine-repository-owner-map.json`. These are main branch heads, not feature-branch or PR head SHAs.
+- No repository source branch was modified. No merge, issue closure, deployment, publishing, settings or secrets action occurred.
+- **Marker:** nine-repository-main-heads-verified-20261206
