@@ -765,11 +765,16 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Runtime Fallback Controller",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Use the existing local Ollama provider and loopback endpoint for primary and explicitly configured fallback models; do not add cloud or remote providers",
+        "Fallback is disabled by default and requires an explicit ordered model list capped at three entries",
+        "Retry only when a provider is unavailable; malformed responses, policy failures and configuration errors must fail closed without fallback",
+        "Validate model labels and reject duplicates, primary-model repetition and excessive fallback count",
+        "Add deterministic automated tests for primary success, fallback success/order, exhaustion, non-retryable errors and disabled default",
+        "Keep runtime activation owner-gated; live Ollama availability, installed fallback models and production failover remain unverified"
       ]
     },
     {
@@ -778,11 +783,16 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Issue Triage",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Classify exported GitHub issues with deterministic, documented priority rules and explicit rationale",
+        "Keep unknown/ambiguous issues Untriaged and make maintainer review mandatory",
+        "Exclude pull requests from issue priority classification",
+        "Never write labels, close issues, edit issue bodies, or call GitHub APIs from the offline triage tool",
+        "Test P0/P1/P2/P3/Untriaged, priority ordering/filtering, pull-request exclusion and safe external links",
+        "Run the Issue Radar suite in GitHub Actions; live repository mutation and automated labeling remain disabled"
       ]
     },
     {
@@ -823,11 +833,14 @@
       "phase": 6,
       "phase_name": "Engineering Automation",
       "title": "Regression Test Runner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Bounded deterministic Python unittest runner implemented",
+        "No arbitrary command or shell execution; repository-contained test directory only",
+        "Timeout, non-zero exit and machine-readable result handled",
+        "Security review, automated tests and exact-head CI evidence required before activation"
       ]
     },
     {
