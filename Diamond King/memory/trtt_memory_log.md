@@ -4291,3 +4291,17 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Read-back:** all six changed files (five new files plus append-only memory log) fetched from the PR branch.
 - **Live integration:** NOT TESTED by design. No live API request, token, GitHub App, private repository access, runtime activation, or existing contract enrollment occurred.
 - **Next:** Owner review/merge of PR #368 before any live public API probe. Do not merge automatically.
+
+
+
+### Permission-boundary correction — DRDK-API-001 (2026-12-06)
+
+- **Finding:** GitHub's current REST documentation specifies `Metadata: read` for `GET /repos/{owner}/{repo}`, but `Contents: read` for `GET /repos/{owner}/{repo}/branches/{branch}` when accessing private resources. Both endpoints can be called without authentication for public resources.
+- **Correction:** the two-endpoint pilot is explicitly public-only and unauthenticated. The branch endpoint must never be used for a private repository under this proposal. Any separately approved private-metadata proposal is limited to the repository metadata endpoint with GitHub App `Metadata: read`; no `Contents: read` permission is requested.
+- **Evidence:** GitHub REST documentation: [Get a repository](https://docs.github.com/en/rest/repos/repos) and [Get a branch](https://docs.github.com/en/rest/branches/branches).
+- **Changed files on existing PR #368:** proposal JSON, proposal document, validator and unit tests. No new PR or parallel proposal created.
+- **Negative-test addition:** validator now rejects a private scope that attempts to add the branch endpoint; test suite expanded from 8 to 9 cases.
+- **Read-back:** all four changed files fetched from the PR branch after update — PASS.
+- **Verification:** latest PR head `019f43d9efa3e5ec9176cf827b3a8ff7c8e40923`; proposal-validation and eight related Actions were still in progress at last inspection. Final outcomes pending.
+- **Safety:** no API request, token, GitHub App, private repository access, source-content read, write API call, runtime activation or enrollment was performed.
+- **Decision gate:** Step 1 and Step 2 are proposal-only. Step 3 requires explicit Owner approval.
