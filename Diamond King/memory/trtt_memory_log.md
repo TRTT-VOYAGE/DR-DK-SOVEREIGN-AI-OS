@@ -4440,3 +4440,12 @@ This file is an append-only operational record. Add new entries at the end; neve
 - Readiness scores remain unchanged under the existing rubric: 45/50/35/20/40/20/25/15/15; overall 29.4%. Metadata corrections and open PRs do not increase executable or cross-repository readiness. Cross-repository write orchestration and hosted runtime remain NOT TESTED.
 - No PR was merged, no main branch was written, no issue was closed, no secret/settings/deployment/publishing change was made, and no source repository was modified.
 - **Marker:** nine-repository-live-backlog-refresh-20261206
+
+
+## 2026-12-06 — Owner-map validator canonical rename repair
+
+- Exact-head PR #377 workflow exposed a stale hard-coded repository identity in `scripts/validate_nine_repository_owner_map.py`: it expected `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE`, while GitHub API by immutable repository ID 1397728099 now resolves to `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`.
+- Root cause: owner map had been reconciled to live canonical metadata, but the validator's fixed expected-name set still used the pre-rename alias. This caused the owner-map validation job to FAIL; other PR #377 checks were not all complete at this observation.
+- Updated the validator's expected canonical name to match live GitHub metadata. Historical ALL-LIVE alias remains documented in the owner-map evidence and prior append-only history; no repository ID or role changed.
+- Change is on the existing feature branch for PR #377 only. The workflow will rerun on the new exact head; test result remains PENDING until GitHub Actions reports it.
+- **Marker:** nine-repository-owner-map-validator-canonical-rename-fix-20261206
