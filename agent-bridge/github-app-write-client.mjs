@@ -81,14 +81,19 @@ async function appJwt({appId, privateKey, now = Date.now()}) {
 
 function safePath(path, writeScope) {
   if (typeof path !== "string" || path.length < 1 || path.length > 240 ||
-      path.startsWith("/") || path.includes("\\") ||
+      path.startsWith("/") || path.includes("\\") || /[\u0000-\u001f\u007f]/.test(path) ||
       path.split("/").some(part => !part || part === "." || part === "..")) {
     throw new Error("file path is invalid");
   }
+  const lower = path.toLowerCase();
   if (path === ".github" || path.startsWith(".github/") ||
+      path === ".git" || path.startsWith(".git/") ||
       /^wrangler(?:\.|$)/i.test(path) ||
       /(^|\/)(?:\.env(?:\.|$)|secrets?)(?:\/|$)/i.test(path) ||
-      /(?:private.?key|credential|token)/i.test(path)) {
+      /(?:private.?key|credential|token)/i.test(path) ||
+      /(^|\/)(?:\.ssh|\.npmrc|\.pypirc|auth\.json|credentials?\.json)(?:\/|$)/i.test(path) ||
+      /(^|\/)(?:id_rsa|id_ed25519)(?:\.|$)/i.test(path) ||
+      /\.(?:pem|key|p12|pfx|keystore)$/i.test(lower)) {
     throw new Error("sensitive repository paths are not writable through this adapter");
   }
   if (!Array.isArray(writeScope) || !writeScope.includes(path)) {
@@ -259,20 +264,44 @@ export function createGitHubAppWriteClient({
       };
     },
 
-    async writeScopedFile({branch,path,content,message,writeScope}) {
+    async writeScopedFile({branch,path,content,message,writeScope,expectedSha}) {
       if (!featureBranch(branch)) throw new Error("writes are restricted to feature/* branches");
       safePath(path,writeScope);
-      if (typeof content !== "string" || content.length > 1_000_000) throw new Error("file content must be text no larger than 1 MB");
-      if (typeof message !== "string" || !message.trim() || message.length > 160) throw new Error("commit message must contain 1–160 characters");
-      const existing = await api("/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(branch), {method:"GET"})
+      if (typeof content !== "string") throw new Error("file content must be UTF-8 text");
+      const bytes = new TextEncoder().encode(content);
+      if (bytes.length > 1_000_000) throw new Error("file content must be no larger than 1 MB when UTF-8 encoded");
+      if (typeof message !== "string" || !message.trim() || message.length > 160 ||
+          /[\u0000-\u001f\u007f]/.test(message)) {
+        throw new Error("commit message must contain 1–160 printable characters");
+      }
+      if (expectedSha !== undefined && expectedSha !== null &&
+          (typeof expectedSha !== "string" || !/^[a-f0-9]{40}$/i.test(expectedSha))) {
+        throw new Error("expectedSha must be a 40-character Git blob SHA");
+      }
+      const pathUrl = path.split("/").map(encodeURIComponent).join("/");
+      const existing = await api("/repos/" + OWNER + "/" + REPO + "/contents/" + pathUrl +
+        "?ref=" + encodeURIComponent(branch), {method:"GET"})
         .catch(error => error.statusCode === 404 ? null : Promise.reject(error));
       const body = {
         message:message.trim(),
-        content:base64(new TextEncoder().encode(content)),
+        content:base64(bytes),
         branch
       };
-      if (existing && typeof existing.sha === "string") body.sha = existing.sha;
-      return api("/repos/" + OWNER + "/" + REPO + "/contents/" + path.split("/").map(encodeURIComponent).join("/"), {
+      if (existing !== null) {
+        if (!existing || existing.type !== "file" || typeof existing.sha !== "string") {
+          throw new Error("target path is not a regular GitHub file; write refused");
+        }
+        if (!expectedSha) {
+          throw new Error("existing file update requires expectedSha; overwrite refused");
+        }
+        if (existing.sha !== expectedSha) {
+          throw new Error("existing file SHA does not match expectedSha; write refused");
+        }
+        body.sha = expectedSha;
+      } else if (expectedSha) {
+        throw new Error("expectedSha was supplied but target file does not exist; write refused");
+      }
+      return api("/repos/" + OWNER + "/" + REPO + "/contents/" + pathUrl, {
         method:"PUT",
         headers:{"content-type":"application/json"},
         body:JSON.stringify(body)
