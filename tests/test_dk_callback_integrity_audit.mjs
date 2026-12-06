@@ -91,7 +91,7 @@ test("DK-008: invalid event route and malformed payload do not mutate state",asy
  assert.equal(malformed.status,400);assert.equal(h.calls.complete.length,0);
 });
 test("DK-008: private runtime executor callback authenticates and forwards exact terminal payload",async()=>{
- const calls=[];const env={KING_AGENT_EXECUTOR_CALLBACK_SECRET:executorSecret,KING_RUNTIME_CALLBACK_SECRET:runtimeSecret,KING_INGRESS:{async fetch(req){calls.push({url:req.url,body:await req.json()});return new Response('{"status":"completed"}',{status:200});}}};
+ const calls=[];const env={KING_AGENT_EXECUTOR_CALLBACK_SECRET:executorSecret,KING_RUNTIME_CALLBACK_SECRET:runtimeSecret,KING_INGRESS:{async fetch(req){const body=await req.json();const url=new URL(req.url);const eventId=url.pathname.split("/").at(-2);calls.push({url:req.url,body});return new Response(JSON.stringify({status:"completed",event_id:eventId,attempt_number:body.attempt_number}),{status:200});}}};
  const req=new Request("https://runtime.test/v1/executor/events/"+event.event_id+"/complete",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+executorSecret},body:JSON.stringify({task_id:event.task_id,attempt_number:1,result_status:"finished"})});
  const r=await createPrivateRuntimeHandler()(req,env);assert.equal(r.status,200);assert.equal(calls.length,1);
  assert.equal(calls[0].body.task_id,event.task_id);assert.equal(calls[0].body.attempt_number,1);
