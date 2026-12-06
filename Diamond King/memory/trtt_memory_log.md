@@ -4327,3 +4327,32 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Read-back:** PR file inventory confirms nine changed files, including Issue Radar module/UI/tests/docs, registry and append-only memory log.
 - **PR state:** OPEN, unmerged; GitHub reports mergeable=true. Owner review/merge remains required.
 - **Operational boundary:** offline export-only triage; live GitHub issue reads/writes, automatic labeling, and production operation NOT TESTED / NOT IMPLEMENTED.
+
+
+## 2026-12-06 — T-54 regression test runner
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** T-54 — Regression Test Runner (Phase 6: Engineering Automation), resolved from the canonical trigger registry.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base main SHA:** 322a5b88c54db8e092bf7272bc916a8a3bb0b187
+- **Branch:** feat/t54-regression-test-runner-20261206
+- **Implementation:** Added a bounded Python unittest discovery runner with fixed interpreter invocation, shell disabled, repository-contained test directory validation, 1–900 second timeout bounds, PASS/FAIL/TIMEOUT states and optional JSON output.
+- **Files:** scripts/regression_test_runner.py; tests/test_regression_test_runner.py; .github/workflows/regression-test-runner.yml; docs/T-54-REGRESSION-TEST-RUNNER.md; config/dk-100-trigger-registry.json; this append-only memory log.
+- **Governance:** Workflow contents permission is read-only. No arbitrary command execution, API/token access, secrets, issue mutation, merge, deployment or production change.
+- **Registry:** T-54 set to implemented / deterministic_ci in this feature branch; owner approval retained; not activated. Implemented count incremented from 13 to 14.
+- **Tests:** Seven focused unit tests authored. Exact-head GitHub Actions execution pending at time of this entry.
+- **Operational limits:** The runner executes Python unittest discovery only. Node, browser, native and live integration suites remain outside its claimed coverage.
+- **Status:** IMPLEMENTATION PREPARED; CI and exact-head read-back pending; PR owner review required.
+
+
+### T-54 verification addendum — 2026-12-06
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/413
+- **Verified implementation head:** 5e2f823f9b62fc1c4e5adac59e2fa2ff1d1156fc
+- **Exact-head Actions:** 11/11 workflow runs completed SUCCESS, including DR-DK Regression Test Runner.
+- **Runner workflow:** run 47688853545 completed SUCCESS; the bounded regression suite step completed SUCCESS.
+- **Other validation:** Sovereign Command Router, Local Brain Starter CI, Documentation Build, Godown Promotion Gate, and the remaining governance/metadata validation workflows completed SUCCESS.
+- **Branch comparison:** 6 commits ahead of main, 0 behind; compare status ahead.
+- **Read-back:** runner, focused tests, workflow, documentation, registry and append-only memory fetched from the feature branch.
+- **PR state:** OPEN / UNMERGED; owner review required. No merge, deployment, secret access or branch deletion.
+- **Live services:** not tested; this trigger provides Python unittest execution only.
