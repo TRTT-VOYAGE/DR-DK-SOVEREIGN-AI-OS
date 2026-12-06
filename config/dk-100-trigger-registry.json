@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 12,
+  "implemented_trigger_count": 13,
   "active_trigger_ids": [
     1,
     2,
@@ -765,11 +765,16 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Runtime Fallback Controller",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Use the existing local Ollama provider and loopback endpoint for primary and explicitly configured fallback models; do not add cloud or remote providers",
+        "Fallback is disabled by default and requires an explicit ordered model list capped at three entries",
+        "Retry only when a provider is unavailable; malformed responses, policy failures and configuration errors must fail closed without fallback",
+        "Validate model labels and reject duplicates, primary-model repetition and excessive fallback count",
+        "Add deterministic automated tests for primary success, fallback success/order, exhaustion, non-retryable errors and disabled default",
+        "Keep runtime activation owner-gated; live Ollama availability, installed fallback models and production failover remain unverified"
       ]
     },
     {
