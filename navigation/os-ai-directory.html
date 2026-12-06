@@ -28,10 +28,10 @@ h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:32px 0 10px}.lead{col
 </main>
 <script>
 "use strict";
-const OWNER="TRTT-VOYAGE",REPO="DR-DK-SOVEREIGN-AI-OS",BASE="https://github.com/"+OWNER+"/"+REPO+"/tree/main/";
+const OWNER="TRTT-VOYAGE",REPO="DR-DK-SOVEREIGN-AI-OS",BASE="https://github.com/"+OWNER+"/"+REPO+"/";
 const $=id=>document.getElementById(id);
 let folders=[],modules=[];
-function card(label,path,meta){const a=document.createElement("a");a.className="item";a.href=BASE+path;a.target="_blank";a.rel="noopener noreferrer";const name=document.createElement("span");name.textContent=label;const small=document.createElement("small");small.textContent=meta||"Open ↗";a.append(name,small);return a}
+function card(label,path,meta){const a=document.createElement("a");a.className="item";a.href=BASE+(path.endsWith(".md")?"blob/main/":"tree/main/")+path;a.target="_blank";a.rel="noopener noreferrer";const name=document.createElement("span");name.textContent=label;const small=document.createElement("small");small.textContent=meta||"Open ↗";a.append(name,small);return a}
 function group(title,icon,items){const box=document.createElement("article");box.className="group";const h=document.createElement("h3");h.textContent=icon+" "+title;const list=document.createElement("div");list.className="items";items.forEach(item=>list.append(card(item.label,item.path,item.meta)));box.append(h,list);return box}
 function render(){
  const q=$("filter").value.trim().toLowerCase(),fg=$("folder-groups"),mg=$("module-groups");fg.replaceChildren();mg.replaceChildren();let shownFolders=0,shownModules=0;
