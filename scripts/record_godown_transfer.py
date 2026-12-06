@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, json, re
 from pathlib import Path
 from typing import Any
-from scripts.promote_godown_resource import validate_candidate
+from scripts.promote_godown_resource import validate_candidate, expected_destination_root
 
 SHA_RE=re.compile(r"^[0-9a-f]{40}$")
 
@@ -30,7 +30,7 @@ def record_transfer(manifest:dict[str,Any],resource_id:str,transfer_commit:str,r
     paths=[]
     for item in files:
         destination=item.get("destination_path")
-        if not isinstance(destination,str) or not destination.startswith("promoted/godown/"):
+        if not isinstance(destination,str) or not destination.startswith(expected_destination_root(candidate)):
             raise ReceiptError("invalid transfer destination in approved file list")
         if not (root/destination).is_file():
             raise ReceiptError(f"transferred file missing from working tree: {destination}")
