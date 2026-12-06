@@ -3933,6 +3933,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - No production deployment, Blogger publishing, Vercel/Cloudflare configuration change, secrets change, visibility change or deletion was performed. A GitHub merge does not publish to any host. Live rendering on Blogger/Vercel/Cloudflare remains NOT TESTED pending host-specific integration and separate deployment approval.
 - Readiness scores remain conservative and unchanged until cross-repository runtime and live hosting proof exist. The Private Vault repository still reports PUBLIC in GitHub metadata despite its restricted-vault role; no change made.
 
+## 2026-12-05 — ALL-LIVE affiliate catalogue regression repair
+
+- Owner supplied a GitHub Actions regression failure for TRTT-VOYAGE/ALL-LIVE. Live `main` was verified at `07d2c18199f4e1e05679363bb8f1cc1aa525b283`; this commit includes the 5 Dec Google Research article PR #184 merge.
+- Root cause in repository source: `affiliate-services.json` contains 25 entries (20 `travelpayouts`, 4 `direct`, 1 `amazon-associates`), while `tests/test_affiliate_catalog.py` still asserted 21 and counted only Travelpayouts + Amazon. `super-app.html` also omitted the four direct IDs: `travelpayouts-core`, `booking-hotels`, `aviasales-hotels`, `airalo-hotels`.
+- Created ALL-LIVE PR #185: https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/185. It updates the test to assert the 20+4+1 network split and adds all four direct catalogue links to Super App, correcting its heading to 25.
+- Read-back/static cross-check: 25 catalogue entries; all 25 unique IDs are present exactly once in `super-app.html`; no missing, extra or duplicate IDs. GitHub Actions `TRTT Repository CI` ran the Python regression suite successfully; its later Answer Engine validation step failed on pre-existing `trtt-blog-menu.js:47` syntax error. `PR Asset & Syntax Validation` also failed on existing Blogger theme residue `cocvghuj-trtt-news-bot.vercel.app`. CodeQL and Pages checks were not yet verified at log time.
+- PR #185 remains OPEN and unmerged because repository-wide checks are not green. No legacy syntax/theme changes were included, no production deployment occurred, and no Blogger/affiliate destination live tests were performed.
+- Readiness unchanged: nine-repository baseline remains 29.4% (45/50/35/20/40/20/25/15/15). No score added for a static fix or a draft PR.
+- Marker: `all-live-affiliate-catalog-25-entry-regression-pr185-20261205`.
 
 ## 2026-12-05 — Founder canonical mantra and execution rule
 
