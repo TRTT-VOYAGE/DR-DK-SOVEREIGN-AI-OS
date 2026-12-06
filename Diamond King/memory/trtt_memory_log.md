@@ -4715,3 +4715,17 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Concurrency correction:** The first memory-only push run [#47712693863](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47712693863) was cancelled before a job was created. Scoped the workflow concurrency group by Git ref to prevent unrelated branches from sharing one global concurrency slot.
 - **Status:** The T-67 focused test and syntax steps had already passed 10/10 and PASS respectively on exact implementation head `9b36a7ee64c24e7c1a6aa9a4d32150879be6616b`. This latest append requires the new branch-head workflow to complete before the final head can be called verified.
 - **Marker:** `t67-governance-memory-path-and-ref-concurrency-20261206`
+
+
+## 2026-12-07 — T-68 main-branch integration and validation hardening
+
+- **Canonical trigger:** T-68 / `database-migration-planner`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Prior-state correction:** PR #436 was merged into the T-67 feature branch, not `main`; the canonical main registry still declared T-68 planned. This entry records the separate main-targeted integration work.
+- **Branch:** `feature/t068-database-migration-planner-main-integration-20261207`, created from main commit `16d98e60e9296f6400318025a8cab3876611512b`.
+- **Implementation scope:** Bring the existing deterministic PostgreSQL planner into main with explicit safe SQL drafts for create-table, add-column, create-index and add-foreign-key operations. Destructive drop/alter operations remain blockers and produce no SQL.
+- **Hardening:** Validate column references for newly created tables in index and foreign-key operations; reject duplicate add-column targets. Existing-table column state remains caller-supplied/unknown because no live schema introspection is performed.
+- **Governance:** Update T-68 registry status and acceptance contract, exact implementation count and registry test; add focused test and syntax steps plus push/PR path filters to Governance Contract Validation.
+- **Safety:** No database connection, schema introspection, data reads, backup, SQL execution, transaction or deployment. SQL is a draft only; database integration and disposable-environment execution remain NOT TESTED.
+- **Verification:** Exact-head Actions and review evidence pending; do not infer test PASS from the earlier branch PR.
+- **Marker:** `t68-main-integration-20261207`
