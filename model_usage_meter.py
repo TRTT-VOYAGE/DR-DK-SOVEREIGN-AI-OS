@@ -60,6 +60,7 @@ class ModelUsageMeter:
         input_count = _counter(input_tokens, "input_tokens")
         output_count = _counter(output_tokens, "output_tokens")
         duration = None if duration_ns is None else _counter(duration_ns, "duration_ns")
+        total_count = _add(input_count, output_count, "total_tokens")
         key = (provider_label, model_label)
 
         with self._lock:
@@ -67,32 +68,36 @@ class ModelUsageMeter:
             if current is None:
                 if len(self._series) >= self._max_series:
                     raise UsageMeterError("Usage meter series capacity reached.")
-                current = {"requests": 0, "input_tokens": 0, "output_tokens": 0, "duration_ns": 0}
+                current = {"requests": 0, "input_tokens": 0, "output_tokens": 0,
+                           "total_tokens": 0, "duration_ns": 0}
+            new_request_count = _add(self._request_count, 1, "request_count")
             updated = {
                 "requests": _add(current["requests"], 1, "requests"),
                 "input_tokens": _add(current["input_tokens"], input_count, "input_tokens"),
                 "output_tokens": _add(current["output_tokens"], output_count, "output_tokens"),
+                "total_tokens": _add(current["total_tokens"], total_count, "total_tokens"),
                 "duration_ns": _add(current["duration_ns"], duration or 0, "duration_ns"),
             }
             self._series[key] = updated
-            self._request_count = _add(self._request_count, 1, "request_count")
+            self._request_count = new_request_count
 
     def snapshot(self) -> dict:
         """Return a detached aggregate snapshot; no prompt or response data exists here."""
         with self._lock:
             rows = [
-                {"provider": provider, "model": model, **counters,
-                 "total_tokens": counters["input_tokens"] + counters["output_tokens"]}
+                {"provider": provider, "model": model, **counters}
                 for (provider, model), counters in sorted(self._series.items())
             ]
+            totals = {"input_tokens": 0, "output_tokens": 0,
+                      "total_tokens": 0, "duration_ns": 0}
+            for row in rows:
+                for key in totals:
+                    totals[key] = _add(totals[key], row[key], key)
             return {
                 "schema_version": 1,
                 "storage": "process_memory_only",
                 "request_count": self._request_count,
-                "input_tokens": sum(row["input_tokens"] for row in rows),
-                "output_tokens": sum(row["output_tokens"] for row in rows),
-                "total_tokens": sum(row["total_tokens"] for row in rows),
-                "duration_ns": sum(row["duration_ns"] for row in rows),
+                **totals,
                 "series": rows,
                 "prompt_content_stored": False,
                 "response_content_stored": False,
