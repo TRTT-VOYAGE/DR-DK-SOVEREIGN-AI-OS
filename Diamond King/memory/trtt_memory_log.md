@@ -4513,3 +4513,13 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** Unit tests authored; execution and exact-head GitHub Actions evidence pending at commit time.
 - **Live integration:** Market research and independent source verification are NOT TESTED and are explicitly outside this deterministic module.
 - **Marker:** `t61-product-opportunity-scanner-20261206`
+
+
+## 2026-12-06 — T-61 verification update
+
+- **Test command:** `node --test tests/test_product_opportunity_scanner.mjs`.
+- **Local result:** 6 tests passed, 0 failed, 0 skipped; executed against source and test files read back from the T-61 GitHub branch.
+- **GitHub Actions:** Exact prior PR head `d6c18b29fb3e5ac649e9d84f1c7011ecb0474b9f` completed 10/10 pull_request workflow runs with conclusion SUCCESS.
+- **Coverage boundary:** The local unit suite validates deterministic scoring, evidence coverage, conservative triage, malformed inputs and no market-validation claims. It does not validate live demand or external sources.
+- **PR:** #421 remains OPEN and UNMERGED; owner review required. New memory-only commit will trigger another exact-head workflow validation.
+- **Marker:** `t61-product-opportunity-scanner-tests-6of6-actions-10of10-20261206`
