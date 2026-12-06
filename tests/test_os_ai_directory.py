@@ -32,7 +32,7 @@ class OsAiDirectoryTests(unittest.TestCase):
         self.assertEqual(len(self.directory["categories"]), 8)
 
     def test_menu_links_to_each_category_folder(self):
-        self.assertIn('const BASE="https://github.com/"+OWNER+"/"+REPO+"/tree/main/"', self.html)
+        self.assertIn('a.href=BASE+(path.endsWith(".md")?"blob/main/":"tree/main/")+path;', self.html)
         self.assertIn('fetch("./os-ai-directory.json")', self.html)
         self.assertIn('fetch("../registry/godown-resource-module-catalog.json")', self.html)
 
