@@ -4251,3 +4251,15 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Verification:** owner/name/visibility/default branch and main SHA pins PASS; README/root LICENSE/selected docs reviewed; full dependency/SBOM, security/privacy, full provenance and runtime integration NOT TESTED; no transfer approval recorded.
 - **Safety:** No code copied, no secrets accessed, no publishing/deployment/settings changed, and no source repository modified.
 - **Next:** Open a review PR for this dossier; then, if accepted, build a metadata-only OS-AI contract with synthetic test payloads. Treat the stale Command Center reference as a separate scoped PR.
+
+
+### First-party metadata-only integration contracts — 2026-12-06
+
+- **Branch:** `feat/first-party-metadata-contracts-20261206`.
+- **Scope:** five verified first-party repository identity contracts; no runtime enrollment or source integration.
+- **Files:** `schemas/first-party-integration-contract.schema.json`; five records under `contracts/first-party/`; `scripts/validate_first_party_integration_contracts.py`; `tests/test_first_party_integration_contracts.py`; `docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md`; governance validation workflow path filters.
+- **Identity pins:** OS-AI ID 1475803227 / `a5ac89728e6afdc35ec04977dbdcd13af717f765`; Command Center ID 1471727658 / `3cb9e872e76e85011a806f4e371e562aef9f809f`; Private Vault ID 1471738231 / `3eee53d368a3177b80e41620e5e8cfdad670b3b6`; Publishing Website ID 1397728099 / `188945383889746e201c0a86662997f37f98ca2e`; DR-DK-SAAS-NEW ID 1475402329 / `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`.
+- **Policy:** all five remain `not_enrolled`, `runtime_enabled=false`, allowed operation only `registry_reference`, no API methods/endpoints, no writes or source transfer. Private Vault remains sensitive/reference-only.
+- **Tests:** standard-library validator and 10 unit tests added; local execution NOT TESTED. Await PR Actions.
+- **Safety:** no source repository changed; no secret values, private contents, personal data or recovery records accessed or copied; no deployment/publishing/settings changes.
+- **Next:** review PR and Actions; only after approval design a separately scoped synthetic-payload adapter. Re-pin source SHAs before any future implementation.
