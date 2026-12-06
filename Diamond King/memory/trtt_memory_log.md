@@ -4364,3 +4364,16 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Other workflow evidence:** all 9 PR workflows completed SUCCESS on this PR head.
 - **Scope:** no write methods, no private repository, no contents endpoint, no additional repository, no persistent runtime, no enrollment, no deployment, no publishing. Runtime remains disabled.
 - **Test-only failure history:** initial probe negative tests failed 2/11 due a fixture NameError; corrected. Latest exact-head run is fully green; original failure remains recorded as historical evidence.
+
+
+## 2026-12-06 — Step 4 public metadata registry reconciliation
+
+- **Owner approval:** User explicitly approved Step 4. Scope is limited to connecting the existing Step 3 unauthenticated public metadata observation to the single already-approved Command Center registry contract DRDK-FPI-002.
+- **Step 3 prerequisite:** PR [#370](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/370) was merged by Owner; OS-AI main is `1a383c381adc4916626e76387f7d34529a3601e4`. The merge-commit push workflow run [47627547384](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47627547384) completed SUCCESS; both policy/negative-tests and unauthenticated public-live-probe jobs completed SUCCESS.
+- **Verified source observation:** public Command Center repository ID `1471727658`, canonical name `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, visibility public, default branch `main`, observed main SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`; exact two approved unauthenticated GET paths only.
+- **Registry comparison:** immutable DRDK-FPI-002 contract blob remains `00cd67a5b2250b0d7fc5f5d49d565aac74c926f0` and pins source SHA `3cb9e872e76e85011a806f4e371e562aef9f809f`. The live observed SHA differs, so registry reconciliation is explicitly `STALE`, not `MATCH`. No silent repin or contract rewrite was made.
+- **Feature branch:** `feat/step-4-metadata-registry-reconciliation-20261206`, based on OS-AI main `1a383c381adc4916626e76387f7d34529a3601e4`.
+- **Files:** added `registry/metadata-observations/drdk-api-001-command-center.json`; extended `scripts/validate_first_party_integration_contracts.py` to validate the observation against the exact Git blob SHA, repository identity, endpoint allowlist, workflow evidence and current contract pin; added negative/reconciliation tests in `tests/test_first_party_integration_contracts.py`; updated `.github/workflows/governance-contract-validation.yml` to run the validator/tests and watch the observation path; updated `docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md`.
+- **Safety:** DRDK-FPI-002 unchanged; `allowed_api_methods=[]`, `allowed_endpoints=[]`, `allowed_operations=[registry_reference]`, `enrollment_status=not_enrolled`, `runtime_enabled=false`. No new API call, token, private repository, source contents, write operation, enrollment, recurring runtime, deployment or publishing.
+- **Verification:** Step 3 live API evidence PASS. Step 4 offline reconciliation tests and Actions are NOT TESTED until the feature-branch PR run completes. PR creation and final read-back pending.
+- **Marker:** step-4-public-metadata-registry-reconciliation-20261206
