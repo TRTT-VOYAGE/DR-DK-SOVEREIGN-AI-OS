@@ -4546,3 +4546,19 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Remaining verification:** browser rendering, screen-reader/accessibility and real mobile viewport interaction NOT TESTED. Resource source-code transfer, legal/security/dependency review and runtime integration remain outside this PR and NOT TESTED. All 30 remain HOLD / NOT_TRANSFERRED.
 - **Owner action:** review and merge PR #379 if accepted. No merge or deployment performed.
 - **Marker:** os-ai-folder-directory-pr379-exact-head-ci-pass-20261206
+
+
+
+## 2026-12-06 — 30 Godown resource capability router and Bangla usage map
+
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, owner `TRTT-VOYAGE`, repository ID `1475803227`.
+- **Branch:** `feat/godown-30-resource-router-20261206`, created from verified main after PR #379 merged. Main base at branch creation: `79ed35934ca3842f911e90cd6d95dc8bbe5366af`.
+- **30-source pinning:** exact default-branch source commit SHAs recorded for all 30 catalog resources in `registry/godown-resource-usage-map.json`. Five first-party source repos are distinguished from 25 external/fork resource candidates in the pre-existing catalog. The SHA pins are snapshots for audit, not a claim that source code was reviewed or transferred.
+- **Actual OS-AI use added:** machine-readable Bangla capability descriptions, 30 task-routing keyword sets, per-resource category/usage/license/language evidence, source URL and module README link. A new standard-library Python router selects resource references from Bangla/English task queries.
+- **Runtime UI:** `navigation/godown-resource-usage.html` presents searchable Bangla cards for all 30 resources. `navigation/os-ai-directory.html` links to it.
+- **Docs/entrypoints:** `docs/GODOWN-30-RESOURCE-USAGE-BN.md`; `scripts/godown_resource_router.py`; `tests/test_godown_resource_router.py`; README and module index links; Diamond King Hub Validation workflow now runs router tests and a Bangla smoke route.
+- **Language evidence:** GitHub repository metadata returned HTML for OS-AI, Command Center, Publishing Website and DR-DK-SAAS-NEW, and Python for Private Vault. It returned no primary language for the other 25 in the metadata read; those are explicitly marked `যাচাই হয়নি` rather than inferred. Full source-tree language audit remains NOT TESTED.
+- **Rights gates:** missing-license resources (Premium Blogger Templates, plugins), proprietary Private Vault, n8n fair-code commercial terms, and specialist AGPL/GPL review resources remain blocked from code reuse/runtime. All other modules also require source/security/dependency/privacy review and per-resource Owner approval.
+- **Safety:** source code/assets/dependencies/workflows were not copied or executed; no external service was called; no credentials accessed; no upstream repository modified; no publish/deploy action performed. All 30 remain `HOLD`, `owner_approval=false`, `NOT_TRANSFERRED`, `execution_allowed=false`.
+- **Validation design:** map validator cross-checks all 30 repo identities, module paths, categories and rights gates against the governed module catalog; checks 40-character source SHA pins and fail-closed runtime policy. CI result pending PR creation.
+- **Marker:** godown-30-resource-router-bangla-map-20261206
