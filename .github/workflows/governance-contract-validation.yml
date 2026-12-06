@@ -47,6 +47,7 @@ on:
       - "scripts/validate_first_party_integration_contracts.py"
       - "tests/test_first_party_integration_contracts.py"
       - "docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md"
+      - "registry/metadata-observations/**"
       - ".github/workflows/governance-contract-validation.yml"
   pull_request:
     paths:
@@ -92,6 +93,7 @@ on:
       - "scripts/validate_first_party_integration_contracts.py"
       - "tests/test_first_party_integration_contracts.py"
       - "docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md"
+      - "registry/metadata-observations/**"
       - ".github/workflows/governance-contract-validation.yml"
 
 permissions:
@@ -112,6 +114,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate first-party contracts and metadata observations
+        run: python scripts/validate_first_party_integration_contracts.py
+      - name: Run first-party contract and metadata observation tests
+        run: python -m unittest tests.test_first_party_integration_contracts -v
       - name: Compile validator
         run: python -m py_compile scripts/validate_governance_contracts.py
       - name: Validate schemas and examples

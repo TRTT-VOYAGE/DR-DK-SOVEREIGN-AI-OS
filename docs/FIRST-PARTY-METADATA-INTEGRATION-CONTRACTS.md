@@ -33,6 +33,23 @@ Code copy, asset copy, source sync, secret access, private-data transfer, writes
 
 Private Vault is always `reference_only` with a `sensitive` data boundary. Its proprietary license and protected data are not an integration grant. No content, memory, recovery data or backup is exposed through these contracts.
 
+
+## Step 4 — public metadata observation and registry reconciliation
+
+The Step 3 unauthenticated public probe completed successfully in GitHub Actions run [47627547384](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47627547384). It observed only the approved Command Center repository and `main` branch metadata. The captured result is stored at `registry/metadata-observations/drdk-api-001-command-center.json` and references contract DRDK-FPI-002 by its immutable blob SHA.
+
+**Reconciliation result: `STALE`, not `MATCH`.** The registry contract's inspected source SHA is `3cb9e872e76e85011a806f4e371e562aef9f809f`; the verified public main-branch SHA is `61df64eeb9a44956389ddc7aacac6ca267694e73`. The observation validator records this drift rather than silently changing the contract pin.
+
+This observation is evidence, not a permission grant:
+- DRDK-FPI-002 remains unchanged and its blob SHA remains pinned.
+- `allowed_api_methods` and `allowed_endpoints` remain empty in the contract.
+- `allowed_operations` remains `["registry_reference"]`.
+- Enrollment remains `not_enrolled`; runtime remains disabled.
+- The probe evidence records two unauthenticated GET requests only. It does not authorize recurring calls, additional endpoints, another repository, private access, or credentials.
+- No source code, assets, contents, secrets, or private data were read or transferred.
+
+A future contract re-pin requires separate Owner review of the exact source snapshot and its provenance. This Step 4 does not auto-update the Command Center adapter's immutable contract reference.
+
 ## Validation
 
 Run:

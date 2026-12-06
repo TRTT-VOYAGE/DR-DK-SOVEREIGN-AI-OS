@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from scripts.validate_first_party_integration_contracts import (
-    DENIED, load_contracts, validate_all, validate_contract,
+    DENIED, load_contracts, load_observation, validate_all, validate_contract, validate_observation,
 )
 
 
@@ -61,6 +61,53 @@ class FirstPartyIntegrationContractTests(unittest.TestCase):
         item = copy.deepcopy(self.command)
         item["inspected_main_sha"] = "1234"
         self.assertTrue(any("full lowercase Git SHA" in e for e in validate_contract(item)))
+
+
+    def test_step_four_observation_reconciles_to_stale_without_repinning(self):
+        observation = load_observation()
+        self.assertEqual(validate_observation(observation, self.contracts), [])
+        self.assertEqual(observation["probe_status"], "PASS")
+        self.assertEqual(observation["reconciliation_status"], "STALE")
+        self.assertNotEqual(observation["observed_main_sha"], self.command["inspected_main_sha"])
+        self.assertEqual(self.command["inspected_main_sha"], "3cb9e872e76e85011a806f4e371e562aef9f809f")
+
+    def test_observation_rejects_another_repository(self):
+        observation = load_observation()
+        observation["repository"] = "TRTT-VOYAGE/another-repository"
+        self.assertTrue(validate_observation(observation, self.contracts))
+
+    def test_observation_rejects_contract_blob_sha_drift(self):
+        observation = load_observation()
+        observation["contract_blob_sha"] = "0" * 40
+        self.assertTrue(any("contract blob SHA" in e for e in validate_observation(observation, self.contracts)))
+
+    def test_observation_rejects_endpoint_expansion(self):
+        observation = load_observation()
+        observation["request_paths"] = observation["request_paths"] + ["/repos/example/repo/contents"]
+        self.assertTrue(any("two approved GET paths" in e for e in validate_observation(observation, self.contracts)))
+
+    def test_observation_rejects_authentication_and_runtime(self):
+        for field, value in (("authentication", "token"), ("runtime_enabled", True), ("enrollment_status", "enrolled")):
+            observation = load_observation()
+            observation[field] = value
+            with self.subTest(field=field):
+                self.assertTrue(validate_observation(observation, self.contracts))
+
+    def test_observation_rejects_forged_reconciliation_status(self):
+        observation = load_observation()
+        observation["reconciliation_status"] = "MATCH"
+        self.assertTrue(any("must be STALE" in e for e in validate_observation(observation, self.contracts)))
+
+    def test_observation_rejects_unexpected_fields(self):
+        observation = load_observation()
+        observation["token"] = "synthetic-do-not-use"
+        self.assertTrue(any("unexpected field" in e for e in validate_observation(observation, self.contracts)))
+
+
+    def test_observation_rejects_archived_repository(self):
+        observation = load_observation()
+        observation["archived"] = True
+        self.assertTrue(any("archived repositories" in e for e in validate_observation(observation, self.contracts)))
 
 
 if __name__ == "__main__":
