@@ -18,6 +18,7 @@ on:
     paths:
       - "main.py"
       - "diamond_brain.py"
+      - "model_provider.py"
       - "native_core.py"
       - "core/native/c/**"
       - "core/README.md"
