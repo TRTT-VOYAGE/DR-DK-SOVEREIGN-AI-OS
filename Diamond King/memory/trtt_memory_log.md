@@ -4546,3 +4546,18 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Remaining verification:** browser rendering, screen-reader/accessibility and real mobile viewport interaction NOT TESTED. Resource source-code transfer, legal/security/dependency review and runtime integration remain outside this PR and NOT TESTED. All 30 remain HOLD / NOT_TRANSFERRED.
 - **Owner action:** review and merge PR #379 if accepted. No merge or deployment performed.
 - **Marker:** os-ai-folder-directory-pr379-exact-head-ci-pass-20261206
+
+
+
+## 2026-12-06 — Godown 30 capability registry and planning-only router
+
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, owner and repository identity verified; PR #379 had been merged before this branch was created.
+- **Branch:** `feat/godown-resource-capability-router-20261206`, based on current `main`.
+- **User intent:** make the 30 Godown repositories useful to OS-AI and show the programming-language evidence and what each resource is intended to do.
+- **Implemented:** `registry/godown-resource-capabilities.json` registers all 30 resources with capability tags, Bangla/English summaries, proposed OS-AI use, license/rights risk, duplicate status and explicit non-executable governance state. `scripts/godown_resource_router.py` ranks resource references for a task using deterministic keyword matching. `tests/test_godown_resource_router.py` adds seven policy and routing tests. `docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md` documents usage and boundaries. README and Diamond King Hub Validation workflow updated.
+- **Language evidence:** GitHub repository metadata primary language field was non-null for the five first-party resources: OS-AI HTML, Command Center HTML, Private Vault Python, Publishing Website HTML and DR-DK-SAAS-NEW HTML. The 25 fork repositories returned null for the primary-language metadata field in this audit; they are marked `NOT_VERIFIED`. No programming language was guessed. Source-tree inspection is required before adopting or claiming those stacks.
+- **Capability map:** governance/orchestration, command and approval UI, private vault reference, editorial publishing, SaaS module registry, Blogger templates, web crawling, recent research, browser automation, workflow automation, agent runtime, agentic development process, plugin ecosystem, diagrams, UI design skills, SRE/CI reliability, reverse proxy, security audit, restricted CLI, AI inference, media clipping, coding-agent interface, persistent memory, plan review, knowledge tutoring, design critique, event management, small-model research, bot runtime and social-content drafting.
+- **Actual use delivered:** the router returns ranked capability references from a task description. It is planning-only and cannot execute services, copy source code, access private data, publish, run a CLI or modify another repository.
+- **Safety:** all 30 remain `HOLD`, `runtime_enabled=false`, `execution_allowed=false`, `source_code_transferred=false`; 3 existing duplicates are not re-imported. Source commit pins, per-fork tree review, licenses/NOTICE, SBOM/dependencies, security, privacy and runtime integration remain NOT TESTED. No credentials or external services used.
+- **Tests:** seven new tests authored and wired into Diamond King Hub Validation; exact-head CI pending PR creation.
+- **Marker:** godown-30-capability-router-20261206
