@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "observation_id": "DRDK-OBS-001",
+  "proposal_id": "DRDK-API-001",
+  "contract_id": "DRDK-FPI-002",
+  "contract_path": "contracts/first-party/drdk-fpi-002.json",
+  "contract_blob_sha": "00cd67a5b2250b0d7fc5f5d49d565aac74c926f0",
+  "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+  "repository_id": 1471727658,
+  "private": false,
+  "visibility": "public",
+  "default_branch": "main",
+  "archived": false,
+  "branch": "main",
+  "observed_main_sha": "61df64eeb9a44956389ddc7aacac6ca267694e73",
+  "probe_status": "PASS",
+  "workflow_run_id": 47627547384,
+  "workflow_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47627547384",
+  "verified_on": "2026-12-06",
+  "authentication": "none",
+  "request_methods": [
+    "GET"
+  ],
+  "request_paths": [
+    "/repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+    "/repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/branches/main"
+  ],
+  "reconciliation_status": "STALE",
+  "enrollment_status": "not_enrolled",
+  "runtime_enabled": false
+}

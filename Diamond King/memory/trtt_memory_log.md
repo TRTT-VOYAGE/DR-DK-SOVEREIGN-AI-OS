@@ -3942,3 +3942,657 @@ This file is an append-only operational record. Add new entries at the end; neve
 - PR #185 remains OPEN and unmerged because repository-wide checks are not green. No legacy syntax/theme changes were included, no production deployment occurred, and no Blogger/affiliate destination live tests were performed.
 - Readiness unchanged: nine-repository baseline remains 29.4% (45/50/35/20/40/20/25/15/15). No score added for a static fix or a draft PR.
 - Marker: `all-live-affiliate-catalog-25-entry-regression-pr185-20261205`.
+
+## 2026-12-05 — Founder canonical mantra and execution rule
+
+- **Project:** DR-TRTT-OPS-001
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Owner direction:** Establish the Founder-supplied TRTT VOYAGE / DR-DK SOVEREIGN AI OS mantra as the canonical identity and operating rule.
+- **Canonical wording:**
+  - 🦅🔥 #TRTT VOYAGE 🔥🦅 — RISE FROM ASHES | Founder
+  - DR-DK SOVEREIGN AI OS 👑💎
+  - We are not a user. We are the OS!
+  - TRTT VOYAGE 🚢
+  - 💎Diamond👑King💎Chatgpt6 👑 | 🔥🦅Abu Taher🔥🦅
+  - 🔥🦅👑💎 DR-DK SOVEREIGN AI OS 👑💎🔥🦅
+  - 🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅
+  - #Automated_GitOps_&_AI-Driven_Workflow
+  - #Headless_AI-Powered_Content_Pipeline
+- **Architecture decision:** DR-DK SOVEREIGN AI OS is the governing parent control plane for the two named workflows/pipelines. Runtime connection remains subject to implementation and real tests; this identity statement does not assert integration is already live.
+- **Execution rule:** Execute clear Founder instructions without repetitive questions. Ask only when an essential ambiguity, missing permission or safety decision blocks safe work. If code is required, identify the exact module/path and ask the Founder to provide/save it through GitHub; inspect provenance, licence, security, compatibility and tests before integration.
+- **Change policy:** Feature branch and PR; no direct main writes. Preserve truthful PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED evidence. High-impact production and destructive actions remain approval-gated.
+- **Files updated in this proposed change:** README.md; docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md; this append-only memory log.
+- **Branch:** feature/founder-mantra-operating-rule-20261205
+- **Verification:** Files will be read back from the branch. Documentation-only change; automated runtime integration tests are not applicable and no runtime capability is claimed.
+- **Status:** PROPOSED — PR and final CI status pending.
+
+
+## 2026-12-05 — Founder instruction: keep the nine repositories strictly separate
+
+- **Owner direction:** Treat the nine designated repositories as nine independent identities. Never confuse repository names, files, branches, PRs, decisions, tests, permissions, visibility, readiness or runtime status.
+- **Live identity verification:** All nine exact `TRTT-VOYAGE/<name>` identities and immutable repository IDs were re-resolved from GitHub. All report default branch `main` and `archived=false`.
+- **Canonical registry:** Updated `registry/nine-repository-owner-map.json` with current visibility, latest main commit, README blob SHA, distinct role and current open/recent PR evidence for each repository.
+- **Separation contract:** Added `docs/NINE-REPOSITORY-IDENTITY-AND-SEPARATION-CONTRACT.md`. Identity key is exact owner/name plus immutable repository ID. One task targets one repository by default; cross-repository writes require an explicit per-repository manifest, branch, PR, checks and read-back.
+- **Security finding:** DR-DK OS-AI and DR-DK-SAAS-NEW are PRIVATE; the previous owner map incorrectly recorded both as PUBLIC and is corrected. Private Vault remains PUBLIC despite restricted-vault wording. No visibility change made; owner/security review required.
+- **Current PR separation:** ALL-LIVE #186/#185; OS-AI #340/#339/#337; Command Center #360/#359/#358; DK-IDEAS-GODOWN #30. Other five repositories returned no open PRs at verification time. Each PR remains attached only to its own repository.
+- **Readiness:** Existing per-repository scores 45/50/35/20/40/20/25/15/15 and overall 29.4% are unchanged. Documentation/registry changes do not add runtime readiness.
+- **Verification:** Live GitHub identity/README/PR/commit lookups PASS for nine repositories. Automated validator/CI and post-change GitHub read-back are pending PR creation and workflow completion. Cross-repository runtime NOT TESTED.
+- **Branch:** `feature/nine-repository-identity-lock-20261205`.
+- **Safety:** No direct main write, merge, deletion, secret access/export, visibility change, publishing, deployment or production-setting change performed.
+
+
+## 2026-12-05 — Nine-repository identity lock merged and verified
+
+- **PR:** [#342](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/342) merged to main as `18b0334e4ea644856dc10857b1d9cf4c592737c7`.
+- **PR validation PASS:** DR-DK Nine-Repository Owner Map Validation, Diamond King Hub Validation and Clickable 100-Trigger Control Panel all completed SUCCESS.
+- **Post-merge validation PASS:** Auto-Pilot run [47536822784](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822784), 100 Trigger Execution Worker run [47536822823](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822823), and Diamond King Hub Validation run [47536822775](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47536822775) completed SUCCESS.
+- **Main read-back PASS:** owner map, separation contract, readiness baseline and this append-only memory log are present on main. Nine repository names and IDs remain unique in the canonical registry.
+- **PR housekeeping:** older duplicate reconciliation PR #337 closed as superseded by #342; its history was retained. OS-AI open PRs #340 and #339 remain unrelated and open.
+- **Readiness:** unchanged 45/50/35/20/40/20/25/15/15 = 29.4%. Documentation and registry governance do not prove live cross-repository runtime.
+- **Blocker:** Private Vault (repository ID 1471738231) remains PUBLIC despite restricted-vault description. No visibility change made; Owner/security review required.
+- **Safety:** no direct main write, deletion, secret access/export, visibility change, production deployment or publishing performed. Cross-repository execution remains NOT TESTED.
+
+# 2026-12-05 — Eight-workspace README and original SVG identity update
+
+- **Owner direction:** correct the ALL-LIVE and DR-DK OS-AI README identities and create distinct original SVG artwork for those two plus six additional active workspaces. Visual reference direction: clean workflow clarity, restrained modern AI/technology styling and developer-friendly presentation; no Make.com, OpenAI or GitHub logo copying or affiliation claims.
+- **Scope:** eight repositories only: ALL-LIVE (1397728099), DR-DK OS-AI (1475803227), Command Center (1471727658), Learning Journey (1474749756), DR-DK-SAAS-NEW (1475402329), ABU-TAHER (529331693), DK-IDEAS-GODOWN (1474891277), Private Vault (1471738231). ALL-BACK-UP (1471725091) was intentionally excluded as a backup-only repository.
+- **ALL-LIVE:** README refocused as the TRTT Voyage website, editorial workspace, digital tools and controlled headless-content handoff. It explicitly distinguishes the website/publishing workspace from the parent OS-AI control plane and retains human editorial and production approval gates. Removed unverified legacy Vercel hostname references from README only; source/code and other documents were not changed.
+- **DR-DK OS-AI:** README refocused as the GitHub-centred governance and orchestration control plane. Added explicit identity/registry, task-routing, GitOps, verification, human-approval, memory and headless-content boundaries. The 1,000-repository statement is labelled a roadmap target, not verified capacity.
+- **Original SVGs:** added eight distinct SVG files under `assets/brand/`: `trtt-voyage-content.svg`, `dr-dk-sovereign-os.svg`, `diamond-king-command-center.svg`, `trtt-learning-journey.svg`, `trtt-free-tools.svg`, `abu-taher-founder-profile.svg`, `dr-dk-ideas-godown.svg`, `diamond-king-private-vault.svg`. Each is embedded in its repository README. Assets and README references were fetched back from each feature branch: PASS.
+- **Branches / PRs:** `brand/readme-svg-identity-20261205` in each target repository. ALL-LIVE [#189](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE/pull/189); OS-AI [#349](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/349); Command Center [#363](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/363); Learning Journey [#34](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/34); DR-DK-SAAS-NEW [#20](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/20); ABU-TAHER [#30](https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/30); IDEAS GODOWN [#33](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/33); Private Vault [#18](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/pull/18). All remain open; no merge performed.
+- **CI evidence:** OS-AI Local Brain Starter CI and Clickable 100-Trigger Control Panel PASS. Command Center Documentation Validation and CodeQL PASS. Learning Journey Documentation Validation PASS. DR-DK-SAAS-NEW Documentation Validation PASS. Private Vault Security Baseline PASS. ABU-TAHER and IDEAS GODOWN returned no PR workflow runs: NOT TESTED.
+- **ALL-LIVE CI:** T4 Blog Wiki Validation PASS; CodeQL was IN_PROGRESS at last check; owner-only protected validation SKIPPED. PR Asset & Syntax Validation FAIL because repository-wide validation still finds legacy Vercel host references in tracked files outside the README. TRTT Repository CI FAIL: existing affiliate catalog tests report 25 vs 21 entries and four missing catalogue IDs. GitHub Pages safe build FAIL because the existing Node test suite hits `SyntaxError: Unexpected token 'function'` in `trtt-blog-menu.js`. These failures are not caused by the SVG files; no unrelated application code was changed.
+- **SVG validation boundary:** GitHub read-back and README reference checks PASS. A standalone XML parser run against all eight SVG files was NOT TESTED; no claim of full SVG validation is made.
+- **Safety:** no direct main writes, merges, deployments, publishing, secrets, repository settings, visibility or production configuration changes. Cross-repository autonomous runtime remains NOT TESTED.
+
+
+# 2026-12-05 — Eight-workspace SVG PR verification and merge outcome
+
+- Scope: verify eight documentation/identity PRs created for eight distinct workspaces; no ninth backup repository changes.
+- Verified all nine designated repositories live under owner TRTT-VOYAGE; exact repository IDs and main branches matched the OS registry. All are unarchived; visibility unchanged.
+- MERGED after exact-head Actions verification (all relevant workflows passed):
+  - DR-DK-SOVEREIGN-AI-OS PR #349 — merge commit 5c6d2a30042db38dd80366ab1b8c188beb662a6c
+  - Command Center PR #363 — merge commit fb9f8f4163929e33732463e8049d5ec17eac941c
+  - Learning Journey PR #34 — merge commit a95e9cd00900f92c4980cd9491d73f5c3835afc6
+  - DR-DK-SAAS-NEW PR #20 — merge commit 7918f51ff554f1f2b34c642d0bcb3501b87272fb
+  - Private Vault PR #18 — merge commit 734d2ad9b53b23b6b7526d411da0618f9029405e
+- Post-merge read-back: each PR is closed/merged; README and its unique SVG were fetched from main; README references the SVG. PASS.
+- NOT MERGED:
+  - ALL-LIVE PR #189: CI failures in CodeQL, PR Asset & Syntax Validation, TRTT Repository CI, and GitHub Pages safe build. T4 Blog Wiki Validation passed; owner-only check skipped. Remains open.
+  - ABU-TAHER PR #30 and DK-IDEAS-GODOWN PR #33: no workflow runs and no commit statuses for the exact heads; CI NOT TESTED. Remain open.
+- No deployment, publishing, secrets, repository settings, visibility, or production configuration changed. No files/repositories deleted.
+- Validation boundary: SVG structural checks passed; full XML parser validation was not run.
+- Readiness rubric unchanged; documentation-only merges do not increase OS-AI runtime/integration readiness.
+
+
+## 2026-12-05 — Nine-repository Wiki handbook rollout
+
+- Added repository-specific Markdown handbooks, MkDocs configuration and strict GitHub Actions documentation build workflow across all nine designated repositories. Existing docs and legacy Wiki pages were preserved; MkDocs build scope is docs/handbook/.
+- MkDocs strict Documentation Build PASS on all nine exact PR heads. Command Center CodeQL PASS; Private Vault Security Baseline PASS. Read-back PASS for all seven handbook pages, config and workflow; eight merged repositories also read back from main.
+- MERGED: OS-AI PR #351 (c6509ad11266d688ba6f560cacbb83e850f7040d); Command Center #364 (3cb9e872e76e85011a806f4e371e562aef9f809f); Learning Journey #35 (cd4317df10295d230838b249ca84a41f1846837e); SaaS #21 (9d5fbfc291c17635a1aad2659258139142fecf07); ABU-TAHER #31 (b33ddd3583e8958965e9520754ba9ecd78071668); Ideas Godown #34 (98d50cca9be0a08775e5d8e1072f7d8ce54f0b15); Private Vault #19 (3eee53d368a3177b80e41620e5e8cfdad670b3b6); ALL-BACK-UP #3 (782802053c845409d5952e7d62522ef9624f8d41).
+- NOT MERGED: ALL-LIVE #190 remains open. Its Documentation Build PASS, but CodeQL, PR Asset & Syntax Validation, TRTT Repository CI and GitHub Pages safe build FAIL; owner-only validation SKIPPED. No merge performed.
+- Private Vault legacy Wiki Home received a dated correction: current GitHub metadata reports private; previous public-visibility notice was stale.
+- No Pages deployment, production publishing, secrets, repository settings, visibility changes or application runtime changes. No files or repositories deleted. Readiness score unchanged because this is documentation-only work.
+
+
+## 2026-12-05 — Deployment evidence correction
+
+- Correction: after Learning Journey PR #35 merged at cd4317df10295d230838b249ca84a41f1846837e, its existing .github/workflows/static.yml push-to-main workflow automatically deployed GitHub Pages. Run 47552545477 PASS; deploy job 145775300739; artifact 15945978092; URL https://trtt-voyage.github.io/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/.
+- The earlier Wiki rollout entry's "No Pages deployment" statement is incomplete/incorrect for this repository. No manual deployment action was called; the merge push triggered the existing workflow, which uploads the repository root and runs actions/deploy-pages@v5.
+- No rollback or workflow/settings change performed. Any rollback or deployment workflow modification requires separate Owner authorization. Future merges must inspect push-to-main deployment workflows first.
+
+
+## 2026-12-05 — Central nine-repository Wiki index
+
+- Added the central OS-AI handbook page docs/handbook/nine-repository-index.md with all nine exact repository names, immutable IDs, verified visibility and repository-specific handbook links.
+- OS-AI PR #352 MERGED at 2491562e590fb12f15dfcaa0f56e6a17100f3dcd. Documentation Build PASS on exact head c8f0beaf25be0bac79206bf65afbbb34690d035a; GitHub read-back from main confirmed all nine repository names and MkDocs navigation. No deployment workflow was configured or run for this change.
+
+
+## 2026-12-05 — Central Wiki index link correction
+
+- OS-AI PR #354 MERGED at 24cd995580892bfb816f794d8109bc68d3f167ee. Corrected the central index's ALL-LIVE handbook link to the open feature-branch preview, labelled as an open PR preview rather than main content.
+- Documentation Build PASS on exact PR head b6a293cbd200061301e6fc138cc9763bc5da777f; main read-back PASS.
+- ALL-LIVE PR #190 remains open/unmerged due to existing failing CodeQL, asset/syntax, repository CI and Pages safe-build checks; its MkDocs Documentation Build passes.
+- No deployment, publishing, repository settings, secrets or production configuration changed.
+
+
+## 2026-12-05 — Final nine-repository Wiki merge check
+
+- Live-verified all nine registered repositories: exact IDs and visibility match registry; all owner TRTT-VOYAGE, unarchived, default branch main, admin/maintain/push permission present.
+- Wiki handbook PRs merged: OS-AI #351 (c6509ad11266d688ba6f560cacbb83e850f7040d); Command Center #364 (3cb9e872e76e85011a806f4e371e562aef9f809f); Learning Journey #35 (cd4317df10295d230838b249ca84a41f1846837e); SaaS #21 (9d5fbfc291c17635a1aad2659258139142fecf07); ABU-TAHER #31 (b33ddd3583e8958965e9520754ba9ecd78071668); Ideas Godown #34 (98d50cca9be0a08775e5d8e1072f7d8ce54f0b15); Private Vault #19 (3eee53d368a3177b80e41620e5e8cfdad670b3b6); ALL-BACK-UP #3 (782802053c845409d5952e7d62522ef9624f8d41).
+- ALL-LIVE #190 remains OPEN / NOT MERGED at head 887513ce4fcdb1d4331e14584025f55ab2894606. Documentation Build PASS. PR Asset & Syntax Validation FAIL due to legacy hostname cocvghuj-trtt-news-bot.vercel.app; Repository CI FAIL (affiliate catalogue expected IDs travelpayouts-core, booking-hotels, aviasales-hotels, airalo-hotels missing, plus another failing test); Pages safe build FAIL due to trtt-blog-menu.js:47 SyntaxError: Unexpected token 'function' (deploy job skipped); CodeQL JS/TS and Python configuration errors; owner-only validation SKIPPED. Despite mergeable=true metadata, no merge/bypass performed.
+- Learning Journey #35 merge triggered existing static.yml push-to-main Pages deployment; run 47552545477 PASS and published repository root to https://trtt-voyage.github.io/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/. No manual deployment, rollback or workflow edit performed.
+- Documentation-only work does not change readiness: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, SaaS 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 30.0% (270/900).
+
+## 2026-12-05 — GitHub Wiki access test blocked
+
+- Owner requested a test of native GitHub Wiki creation; if blocked, preserve the result for later continuation.
+- GitHub connector action discovery exposed no native Wiki page list/create/update action. Browser fallback was attempted for ALL-LIVE Wiki, but the TinyFish session never started because the wallet balance was -$0.568 USD; this is a non-retryable funding blocker.
+- Native GitHub Wiki enablement and edit permission are **NOT TESTED**. No Wiki page was created. This does not prove GitHub denied permission or that Wiki is disabled.
+- Clarification: the nine merged `docs/handbook/` MkDocs handbooks are repository documentation, not native GitHub Wiki pages. ALL-LIVE PR #190 is now merged at `8dedf171e2a6fc9c453ae25bb054895c4b17e775`; this still does not populate native Wiki pages.
+- Live-checked all nine designated repositories: exact registered owner/name/IDs, `main`, unarchived, admin/maintain/push access confirmed. Visibility remains: ALL-LIVE public; OS-AI private; Command Center public; Learning Journey public; DR-DK-SAAS-NEW private; ABU-TAHER public; IDEAS GODOWN private; Private Vault private; ALL-BACK-UP private.
+- No repository visibility, settings, files, Wiki content, deployment or publishing changed. The proposed 7-public/2-private arrangement remains unexecuted and requires a separate content/secrets exposure review and explicit authorization.
+- Readiness unchanged: 45/50/35/20/40/20/25/15/15; overall 270/900 = 30.0%. Documentation and blocked access do not add runtime readiness.
+- Resume: when Wiki-capable access is available, test native Wiki enablement/edit permission on one repository, create and read back a pilot page, then proceed repository by repository. Keep Private Vault private unless explicitly authorized otherwise.
+
+# 2026-12-05 — Nine-repository README/SVG brand audit and Agency learning reference
+
+## Scope and repository identity
+- Rechecked the nine designated repositories by immutable GitHub repository ID. All nine resolved to the expected `TRTT-VOYAGE` owner and exact full name; all use `main`, are unarchived, and returned admin/maintain/push permissions.
+- Visibility snapshot: ALL-LIVE public; OS-AI private; Command Center public; Learning Journey public; DR-DK-SAAS-NEW private; ABU-TAHER public; IDEAS GODOWN private; Private Vault private; ALL-BACK-UP private.
+- Native GitHub Wiki work is paused at the Owner's direction; resume only when requested.
+
+## README/SVG findings
+- Main-branch checks found the repository-specific README hero SVG embedded and present in OS-AI, Command Center, Learning Journey, DR-DK-SAAS-NEW, and Private Vault.
+- Main-branch checks found the expected brand SVG path absent from ALL-LIVE, ABU-TAHER, and IDEAS GODOWN. The existing open PR branches #189, #30, and #33 contain the corresponding SVGs and README references; do not create duplicate PRs.
+- ALL-BACK-UP is a recovery-only repository and remains intentionally excluded from the eight-SVG identity set.
+- Existing PR branches were refined with a unified founder manifesto + repository-specific SVG hero. New branch commits: ALL-LIVE PR #189 `b44d9fa26ab86869c4689844c4e8ff3aae270095`; ABU-TAHER PR #30 `c6c81eea981ade9a9483353e07ca66cdafb69772`; IDEAS GODOWN PR #33 `f98ca98b30745f845bb1da6a0788374c0530238e`.
+- Read-back from all three feature branches confirmed README references and SVG files exist. Workflow state at read-back: ALL-LIVE had Repository CI and CodeQL in progress; Pages safe build and PR Asset & Syntax Validation failed; T4 Blog Wiki Validation passed; owner-only validation skipped. ABU-TAHER and IDEAS GODOWN had no workflow runs returned for the exact new heads (CI NOT TESTED).
+- None of these PRs was merged. No main-branch file was changed by this session. No publishing, deployment, settings, visibility or secret changes were made.
+- Existing README headers vary in ordering/format; the three open PR branches now use the same complete founder manifesto, correct HTML ampersand escaping, and their own SVG identity. Full visual rendering in GitHub UI remains NOT TESTED.
+
+## Reference learning — msitarzewski
+- Owner asked to study `https://github.com/msitarzewski` and learn rapidly without copying or claiming to compress a person's decades of experience into four months.
+- Public reference research identified `msitarzewski/agency-agents` as a large multi-specialist agent collection (public page reported roughly 173k stars and 230+ specialized agents at research time), with agent role/personality/process/deliverable patterns, measurable success metrics, workflow examples, and conversion/install support for multiple agentic coding tools. See https://github.com/msitarzewski/agency-agents.
+- A separate `AGENT-ZERO` repository emphasizes reuse over rewrite, explicit approval gates, architecture alignment, Memory Bank context and repeatable auditable delivery: https://github.com/msitarzewski/AGENT-ZERO.
+- Adopt only as inspiration: define DR-DK-specific specialist roles, bounded inputs/outputs, tool permissions, success metrics, handoff contracts, evals and audit trails. Preserve our own governance, identity and repository boundaries; verify licenses/provenance before importing any code or agent files. No third-party code was copied or integrated in this task.
+
+## Readiness and next action
+- Readiness unchanged under the existing evidence rubric: ALL-LIVE 45%, OS-AI 50%, Command Center 35%, Learning Journey 20%, DR-DK-SAAS-NEW 40%, ABU-TAHER 20%, IDEAS GODOWN 25%, Private Vault 20%, ALL-BACK-UP 15%; overall 270/900 = 30.0%.
+- Documentation/README work and unmerged SVG PRs do not increase runtime or integration readiness.
+- Next: inspect the three SVG PR diffs and their latest checks; fix ALL-LIVE's pre-existing CI failures only as a separate scoped task. Then design a DR-DK-native specialist registry and a small end-to-end agent workflow with measurable tests before expanding the roster.
+
+
+## 2026-12-05 — ALL-LIVE affiliate catalogue and CI regression repair
+
+- **Repository identity:** GitHub metadata verified the canonical public website repository as `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`, immutable repository ID `1397728099`, default branch `main`, owner `TRTT-VOYAGE`. This is the current canonical name for the previously used ALL-LIVE alias.
+- **Scope:** continued the existing affiliate catalogue regression branch and PR #185; no duplicate PR was created.
+- **Files changed on PR #185 branch `fix/affiliate-catalog-25-entry-regression-2026-12-05`:**
+  - `trtt-blog-menu.js` — repaired malformed menu implementation; validates menu labels/URLs and limits configured links to the canonical origin; preserves Blogger navigation if configuration loading fails.
+  - `tests/test-trtt-blog-menu.js` — aligned test fixture with canonical TRTT site origin.
+  - `blog-control.json` and `TRTT-Voyage-Generation-2-ULTIMATE.xml` — changed the Tools link from the retired Vercel route to the repository's canonical `/super-app.html` path.
+  - `scripts/validate_blogger_theme.py` — aligned the theme validator with the canonical Tools route.
+  - `.github/workflows/codeql-analysis.yml` — removed the duplicate advanced CodeQL workflow that conflicted with the repository's GitHub default CodeQL setup; default CodeQL analysis remains active.
+  - Existing PR branch changes retain all 25 affiliate catalogue services and the four direct partner modules in `super-app.html`; regression tests expect 25 catalogue services.
+- **Commit evidence:** final PR head `78957fa3f42bdaf7641dad6a37f08b3ce391d347`. PR #185 remains OPEN and mergeable; no merge performed. PR URL: https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/185.
+- **Verification on exact final head:** TRTT Repository CI PASS; PR Asset & Syntax Validation PASS; Blogger Theme Source Validation PASS; T4 Blog Source Validation PASS; GitHub Pages Safe Build PASS; default CodeQL (JavaScript/TypeScript, Python and Actions analyses) PASS. The Pages deploy job was correctly SKIPPED for a pull request; no deployment was performed.
+- **Residual:** one legacy workflow run named `.github/workflows/trtt-news-draft.yml` remains recorded as FAILURE with no jobs returned by the GitHub jobs endpoint. The current branch copy of that workflow is an explicit `workflow_dispatch`-only disabled notice explaining that the old shared two-blog payload is retired. Treat the historical failed run as a residual record, not as a passing run. Re-check after owner review if GitHub produces a new dispatch run.
+- **Other PR state at audit:** website README/SVG PR #189 OPEN; ABU-TAHER PR #30 OPEN; DK-IDEAS-GODOWN PR #33 OPEN; ALL-BACK-UP PR #4 OPEN; OS-AI memory/audit PR #358 is already MERGED. The backup SVG and README are read back on PR #4 head; its CI and browser render remain NOT TESTED. Do not duplicate or merge these PRs without review/authorization.
+- **Nine-repository ownership:** all nine designated repositories re-resolved by exact GitHub API metadata under `TRTT-VOYAGE`, default branch `main`, `archived=false`, admin/maintain/push permissions present. Exact IDs, visibility and roles remain recorded in `registry/nine-repository-owner-map.json`.
+- **Readiness:** preserve the existing fixed 10/25/20/25/20 rubric and baseline scores (45, 50, 35, 20, 40, 20, 25, 15, 15; arithmetic mean 29.4%). The CI repair improves verified build/test reliability for the website but does not prove live Blogger API draft/read-back, hosted runtime, or cross-repository OS execution; therefore no OS-AI readiness points are added.
+- **Safety:** no direct main write, PR merge, production deployment, publishing, Wiki change, secret/settings/visibility change, destructive operation, or third-party code import. Wiki remains postponed by Owner direction.
+- **Next executable task:** after Owner review of PR #185, verify the website's real Blogger draft path and read-back using the authorized runtime/credentials without exposing secrets; separately audit the open README/SVG PR checks and the backup SVG XML/render validation.
+
+
+### Follow-up verification — OS memory PR #361
+
+- Memory PR #361 head `ae5837457aa685e4cf8b198d90ddd9c0246ad082` read-back confirms exactly one modified file, `Diamond King/memory/trtt_memory_log.md`, with 21 additions and zero deletions.
+- PR #361's three OS workflows completed SUCCESS: Clickable 100-Trigger Control Panel run 47560151657, Diamond King Hub Validation run 47560151575, and DR-DK Auto-Pilot run 47560133475. Exact-head check runs `Validate and route selected trigger`, `validate`, and `check` all PASS.
+- PR #361 remains OPEN; no merge.
+
+
+## 2026-12-05 — ERP and CRM MVP implementation evidence
+
+- **Target repository:** `TRTT-VOYAGE/DR-DK-SAAS-NEW` (repo ID `1475402329`), owner and admin/push permission re-verified from live GitHub metadata; default branch `main`.
+- **Owner direction:** begin the real ERP and CRM work; keep README and live presentation redesign for a later phase.
+- **Existing baseline:** `ERP-CRM.md` records ERP and CRM as separate products. Existing `invoice.html` remains a limited Smart Invoice page, not a complete ERP/CRM or hosted SaaS.
+- **Contribution:** PR #23 adds separate `saas_mvp/trtt_crm.html` and `saas_mvp/trtt_erp.html`, `tests/test_erp_crm_mvp.py`, and `.github/workflows/erp-crm-mvp-validation.yml`; expands repository Python validation to run all `test_*.py`; appends implementation status to `ERP-CRM.md`.
+- **CRM scope implemented:** browser-local contact/company records with email deduplication; lead/opportunity stages; follow-up tasks; search; JSON import/export; CSV contact export; bounded local audit events; safe DOM text rendering.
+- **ERP scope implemented:** browser-local SKU/product master; opening stock; receipt, issue and signed adjustment events; sales and purchase operational registers; derived stock balance; negative-stock guard; JSON import/export; append-only local movement ledger.
+- **Separation:** CRM and ERP have separate browser storage keys, models and workflows. No direct product integration is claimed.
+- **Exact latest PR head:** `2ba9d2f6a04f4f9f4765104f4341a6c598d64d10`. PR #23 OPEN and mergeable; no merge. URL: https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/23.
+- **CI evidence:** ERP/CRM MVP validation run 47561510513 — test step PASS (job completion reported all steps completed successfully); Repository Documentation and Python Test Validation run 47561510505 — PASS. Earlier exact app-code head 34e8e2d37c564150ee8df18bd662209ab53bb344 also passed both workflows (runs 47561429904 and 47561429869).
+- **Read-back:** all four app/test files and `ERP-CRM.md` read back from the PR branch; the latest patch contains six changed files, 277 additions and 4 deletions.
+- **Limitations:** browser interaction, accessibility, cross-device persistence, hosted authentication, tenant isolation, hosted database, cloud backup, billing, accounting ledger, tax compliance, external messaging, and production integrations are NOT TESTED or NOT IMPLEMENTED. These are local-only MVPs; do not use for sensitive customer data, production inventory or statutory accounting.
+- **Readiness:** retain the existing nine-repository readiness scores and 29.4% overall baseline. DR-DK-SAAS-NEW remains 40% until browser-level behavior and secure hosted runtime are proven; this contribution is not cross-repository integration evidence.
+- **Safety:** no direct main write, merge, production deployment, publishing, secrets/settings change, Wiki edit, or destructive operation. README/live redesign deferred as requested.
+- **Next executable task:** add browser-level functional tests and harden validation/import integrity; then design hosted identity, tenant isolation and persistence before any multi-user SaaS claim.
+
+
+## 2026-12-05 — Godown promotion gate PR handoff
+
+- **Owner direction:** Prepare a GitHub-rules-compliant path for bringing selected Godown resources into DR-DK OS-AI; Owner will review and merge.
+- **Target:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, private repository, default branch `main`; no direct main write.
+- **Source:** `TRTT-VOYAGE/DK-IDEAS-GODOWN`, main commit `2fbab54d1c32673c68c2014b641aac180011d508`; source registry blob `207483dcb1773c83c6c5b7d688c36083834d373b`.
+- **Contribution:** Added `registry/godown-promotion-intake.json` (30 candidate references), `scripts/validate_godown_promotion.py`, `tests/test_godown_promotion.py`, `.github/workflows/godown-promotion-guard.yml`, and `docs/GODOWN-PROMOTION-GATE.md`.
+- **Safety state:** all 30 candidates remain `HOLD`; reuse approvals 0; transfers 0; code copying and automatic transfer disabled. No source code was copied or executed. No secrets, production settings, publishing or deployment touched.
+- **Branch:** `feat/godown-promotion-gate-20261205`.
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/363 — open; Owner review/merge required.
+- **Commit before this memory append:** `0aacb3c17e54bc42b11a68f2065aabbf262f5b2f` (documentation command alignment); workflow update commit `1a8091ee0bc194ba730d54f89accb83795488f65`.
+- **Validation:** GitHub Actions run 47573315116 was observed in progress on the initial PR head; final test result and final-head checks pending. Unit tests are configured through unittest discovery.
+- **Read-back:** the five implementation files were fetched from the feature branch. Final read-back after the memory append and exact-head CI verification remain pending.
+- **Boundary:** This PR implements the promotion gate only; it does not approve any resource for reuse or transfer.
+
+
+### Verification addendum — Godown promotion gate PR #363
+
+- **Exact pre-addendum PR head:** `635898e7032f0a9a464a7b6665e267aaddc48511`.
+- **GitHub Actions — promotion gate:** run `47573380813`, job `validate-promotion-gate`, completed SUCCESS. Both `Validate intake policy` and `Run promotion-gate unit tests` completed SUCCESS.
+- **GitHub Actions — documentation:** run `47573380864`, job `Build MkDocs handbook`, completed SUCCESS.
+- **GitHub Actions — router:** run `47573380830`, job `Test and validate governed route`, completed SUCCESS; the optional route-validation step was SKIPPED, not counted as a route test.
+- **Read-back:** all six changed files fetched from the PR branch; all six expected contents were present. File list: registry manifest, validator, unit tests, workflow, promotion-gate documentation, and this append-only memory log.
+- **Safety invariant:** manifest records 30 candidates, 0 approved, 0 transferred; every candidate remains HOLD / NOT_APPROVED / NOT_TRANSFERRED.
+- **Local execution:** NOT TESTED. CI is the test evidence.
+- **PR:** #363 remains OPEN and unmerged. The creation response initially reported mergeable=false while checks were running; the connector does not expose a fresh mergeability field in its PR search response, so final mergeability is NOT VERIFIED. Owner review/merge remains pending.
+- **No production action:** no source code transfer, deployment, publication, secret/settings change or main-branch write occurred.
+
+
+## 2026-12-05 — Headless content draft-PR handoff implementation
+
+- **Owner direction:** Build the OS-AI workflow and prepare it for Owner review/merge; Owner will merge the PR.
+- **Target:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, base `main`; feature branch only.
+- **Baseline:** Main commit `116eeec61a65f5d222b6decebd0ea2974b3b5615`. Existing content workflow generated review artifacts but did not open a review PR; the sovereign router remains read-only.
+- **Contribution:** Added `.github/workflows/headless-content-review-pr.yml`, `tests/test_headless_content_pr_workflow.py`, and `docs/HEADLESS-CONTENT-DRAFT-PR-HANDOFF.md`.
+- **Workflow design:** Manual dispatch from main only; build job is contents-read-only and uploads a seven-day artifact; separate PR job has scoped contents/pull-request write permissions and uses the repository GITHUB_TOKEN to create/update a Draft PR on `automation/headless-content-review`.
+- **Safety:** No pull_request/push trigger; no direct git push; no merge; no Blogger publication, production deployment, external distribution, secret-value access or production-setting change. Human fact-check and owner review remain required.
+- **Godown boundary:** No Godown resource was copied or transferred. All 30 registered Godown candidates remain HOLD / NOT_APPROVED / NOT_TRANSFERRED pending individual license, provenance, security review and owner approval.
+- **Commits:** Workflow `ef28ecfc682aad1f68fe6e6849d2cade6f50f9a9`; tests `fc91dac17f3267d2f96f526c5e94d8ff75e4e5cf`; documentation `7b0ac1d0864e2251237dc7510d77bde2a3f244fe`.
+- **Verification at append time:** Branch files created; unit tests, workflow run, artifact creation, Draft PR creation and final read-back are pending.
+- **Status:** IMPLEMENTATION PROPOSED; PR and checks pending. Owner review/merge required.
+
+
+### Verification addendum — Headless content draft-PR handoff PR #364
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/364 — OPEN; Owner review/merge required.
+- **Initial PR head:** `972a1a68df25f5adfae5f9f703270c79d9b77d0d`; first CI exposed one overly broad negative assertion in the new guard test. The assertion matched the explanatory phrase “production deployment” rather than an executable deployment command.
+- **Correction:** narrowed the test to reject actual deployment action/command patterns while allowing truthful documentation of the no-deployment boundary.
+- **Corrected head:** `447e0c117e56662e551603c3e3313a46fb19771f`.
+- **Read-back:** the workflow, existing CI workflow update, new test, documentation and append-only memory log were fetched from the feature branch; all five files returned content.
+- **GitHub Actions after correction:** runs 47575613277 (Headless Content Package), 47575613278 (Godown Promotion Gate), 47575613248 (Local Brain Starter CI), 47575613288 (Sovereign Command Router), 47575613310 (Hub Validation), 47575613250 (Documentation Build), and 47575613327 (Trigger Control Panel) were observed. At this addendum time, Headless Content Package, Local Brain Starter CI, Sovereign Command Router, Hub Validation and Documentation Build were still in progress; Godown Promotion Gate and Trigger Control Panel had completed SUCCESS. Final exact-head conclusions remain pending.
+- **Scope:** no Godown code or resource transferred; 30 remain HOLD. No merge, publication, deployment, secret or production-setting change.
+
+
+### Final CI and artifact evidence — Headless Content PR #364
+
+- **Corrected implementation head tested:** `447e0c117e56662e551603c3e3313a46fb19771f`.
+- **Headless Content Package:** run [47575613277](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47575613277) — SUCCESS. The 12-test command passed; package build passed; artifact upload passed.
+- **Artifact:** `drdk-headless-content-47575613277`, artifact ID `15955878372`, 1,468 bytes, not expired at verification.
+- **Other exact-head workflows:** Godown Promotion Gate run 47575613278 — SUCCESS; Local Brain Starter CI run 47575613248 — SUCCESS; Sovereign Command Router run 47575613288 — SUCCESS; Hub Validation run 47575613310 — SUCCESS; Documentation Build run 47575613250 — SUCCESS; Trigger Control Panel run 47575613327 — SUCCESS.
+- **Important test boundary:** the newly added manual workflow `.github/workflows/headless-content-review-pr.yml` has not itself been manually dispatched. Its write-capable PR-creation job, generated Draft PR and runtime permissions are therefore NOT TESTED. The offline contract tests and existing package/artifact workflow passed.
+- **PR #364 latest head:** memory-only evidence append follows the tested code head; implementation files were not changed after the passing run. PR remains open for Owner review/merge.
+- **Godown transfer:** none. 30 candidates remain HOLD; no resource reuse is approved.
+
+
+### Owner handoff checkpoint — PR #364
+
+- **Latest PR head:** `4b8afb8ddf3015a9eba16c1b8353f67602ab8d5f`; PR #364 is OPEN and GitHub reports mergeable=true.
+- **Branch-to-main comparison:** 8 commits ahead, 0 behind; five changed files (four implementation/docs/test paths plus append-only memory).
+- **Final branch read-back:** all five changed files fetched successfully; expected workflow, CI guard, documentation and memory evidence markers were present.
+- **Owner action:** review and merge PR #364 when satisfied. No agent merge was performed.
+- **Post-merge activation:** after merge, dispatch `.github/workflows/headless-content-review-pr.yml` from `main` to exercise the newly added artifact-to-Draft-PR workflow. That manual dispatch and its write-capable PR-creation job remain NOT TESTED until performed.
+
+
+## 2026-12-05 — Godown 30-resource promotion blueprint prepared
+
+- **Owner instruction:** Prepare the promotion blueprint for all 30 Godown candidates. Do not create a PR until the Owner explicitly requests it.
+- **Destination:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Source snapshot:** `TRTT-VOYAGE/DK-IDEAS-GODOWN` main `2fbab54d1c32673c68c2014b641aac180011d508`; selected registry blob `207483dcb1773c83c6c5b7d688c36083834d373b`; resource audit blob `93f13101e45e780851d5b6a4bb6b0932673c3054`.
+- **Branch:** `blueprint/godown-30-resource-promotion-20261205`, based on OS-AI main `10b87f6b6e0397364be57b24ef0141ec28a62001` (PR #364 merge commit).
+- **Files added:** `registry/godown-30-resource-promotion-plan.json`; `docs/GODOWN-30-RESOURCE-PROMOTION-BLUEPRINT.md`; `scripts/validate_godown_30_promotion_plan.py`; `tests/test_godown_30_promotion_plan.py`.
+- **Workflow updated:** `.github/workflows/godown-promotion-guard.yml` now includes the new manifest, validator, tests and blueprint paths, runs the plan validator, and discovers both promotion test files.
+- **Coverage:** 30/30 candidates classified in 3 batches of 10 with proposed treatment, priority, destination, risk notes, license/audit metadata and review gates.
+- **Safety:** All 30 remain `HOLD` / `NOT_TRANSFERRED`; 0 approvals, 0 transfer payloads; code copying and automatic transfer remain disabled. No source repository was modified. Proprietary, missing-license, AGPL, Sustainable Use/Enterprise, GPL, stale-fork and duplicate candidates have explicit stop conditions.
+- **Tests:** Validator and unit tests added; local execution NOT TESTED. GitHub Actions will run when a PR is requested/opened. No PR was created, per Owner instruction.
+- **Next step:** Owner may request PR creation from this prepared branch. Do not open it before that request.
+
+
+### Verification addendum — Godown 30-resource promotion blueprint
+
+- **Branch comparison:** 7 commits ahead of main, 0 behind; six changed files; no PR created.
+- **Manifest read-back:** 30 unique candidate records, three complete batches of 10; 5 first-party and 25 forks; every record remains HOLD / NOT_TRANSFERRED with owner_approval=false.
+- **Policy checks:** 0 approved, 0 transferred, empty transfer_payloads; code copying and automatic transfer disabled; per-resource Owner approval required.
+- **Known hard stops recorded:** two missing-root-license candidates, one proprietary Private Vault candidate, n8n commercial/Sustainable Use terms; three exact duplicate Godown module paths are marked no-duplicate-reference.
+- **Workflow:** both pull_request and main push path filters include the new plan, validator, tests and blueprint; workflow invokes the plan validator and discovers both promotion test files.
+- **Read-back:** manifest, blueprint, validator, tests, workflow and this append-only memory log were fetched from the prepared branch.
+- **Verification boundary:** structural manifest checks performed during read-back PASS. Python validator/unit tests and GitHub Actions execution are NOT TESTED because no PR was opened and no branch dispatch was available.
+- **PR status:** deliberately NOT CREATED, exactly as Owner requested. Branch is ready for PR creation when Owner explicitly asks.
+
+
+### First-party integration evidence dossiers — 2026-12-05
+
+- **Branch:** `docs/first-party-integration-dossiers-20261205`.
+- **Dossier:** `docs/first-party-integration-dossiers/2026-12-05.md`.
+- **Commit:** `faef3505a541c56872f5ae6177631ede0d35157f`.
+- **Scope:** Read-only inspection of five verified TRTT-VOYAGE first-party repositories; no source repository changed.
+- **Identity pins:** OS-AI `0b3ef9e6285f1c8880d48d64fe4d1ba7c0d37cf6`; Command Center `3cb9e872e76e85011a806f4e371e562aef9f809f`; Private Vault `3eee53d368a3177b80e41620e5e8cfdad670b3b6`; Publishing Website `188945383889746e201c0a86662997f37f98ca2e`; DR-DK-SAAS-NEW `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`.
+- **Key findings:** OS-AI is self-reference/no-transfer; Command Center, Publishing and SaaS have plausible narrow adapter/contract paths but remain HOLD; Private Vault is explicitly proprietary and blocked for copying, reference metadata only.
+- **Additional evidence:** Command Center repository map contains a stale legacy Private Vault path (`Cocvghuj/trtt-diamond-king-private-vault`); the current verified repository is `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT`. No source correction was made.
+- **Verification:** owner/name/visibility/default branch and main SHA pins PASS; README/root LICENSE/selected docs reviewed; full dependency/SBOM, security/privacy, full provenance and runtime integration NOT TESTED; no transfer approval recorded.
+- **Safety:** No code copied, no secrets accessed, no publishing/deployment/settings changed, and no source repository modified.
+- **Next:** Open a review PR for this dossier; then, if accepted, build a metadata-only OS-AI contract with synthetic test payloads. Treat the stale Command Center reference as a separate scoped PR.
+
+
+### First-party metadata-only integration contracts — 2026-12-06
+
+- **Branch:** `feat/first-party-metadata-contracts-20261206`.
+- **Scope:** five verified first-party repository identity contracts; no runtime enrollment or source integration.
+- **Files:** `schemas/first-party-integration-contract.schema.json`; five records under `contracts/first-party/`; `scripts/validate_first_party_integration_contracts.py`; `tests/test_first_party_integration_contracts.py`; `docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md`; governance validation workflow path filters.
+- **Identity pins:** OS-AI ID 1475803227 / `a5ac89728e6afdc35ec04977dbdcd13af717f765`; Command Center ID 1471727658 / `3cb9e872e76e85011a806f4e371e562aef9f809f`; Private Vault ID 1471738231 / `3eee53d368a3177b80e41620e5e8cfdad670b3b6`; Publishing Website ID 1397728099 / `188945383889746e201c0a86662997f37f98ca2e`; DR-DK-SAAS-NEW ID 1475402329 / `d15cde155fcdbd9fd4b47e07be3bcaf87526b166`.
+- **Policy:** all five remain `not_enrolled`, `runtime_enabled=false`, allowed operation only `registry_reference`, no API methods/endpoints, no writes or source transfer. Private Vault remains sensitive/reference-only.
+- **Tests:** standard-library validator and 10 unit tests added; local execution NOT TESTED. Await PR Actions.
+- **Safety:** no source repository changed; no secret values, private contents, personal data or recovery records accessed or copied; no deployment/publishing/settings changes.
+- **Next:** review PR and Actions; only after approval design a separately scoped synthetic-payload adapter. Re-pin source SHAs before any future implementation.
+
+
+## 2026-12-06 — Read-only GitHub metadata API proposal (DRDK-API-001)
+
+- **Branch:** `proposal/read-only-github-metadata-api-20261206`, created from OS-AI main `3711cc077ecd496effe55dbf19d43f63b82ac2fa`.
+- **Purpose:** propose a narrowly scoped next stage after Command Center PR #366 merged. This is a proposal only, not a live integration.
+- **Pilot scope:** public Command Center repository `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, repository ID `1471727658`; exact GET routes are repository metadata and `main` branch metadata only.
+- **Permissions:** Phase 1 uses unauthenticated public metadata reads and requires no token or GitHub App. Private repositories are out of scope. Any later private-metadata phase requires separate written owner approval and a GitHub App restricted to the explicit repository allowlist with Metadata read-only permission.
+- **Policy:** status remains `pending_owner_review`; `runtime_enabled=false`; `enrollment_status=not_enrolled`. Existing contract DRDK-FPI-002 is not modified or enrolled. Non-GET methods, unknown routes, content, source, assets, issues, PRs, Actions, secrets, dispatch, publishing, deployment and deletion are denied.
+- **Files added:** `proposals/read-only-github-metadata-api.json`; `scripts/validate_read_only_metadata_api_proposal.py`; `tests/test_read_only_metadata_api_proposal.py`; `docs/proposals/READ-ONLY-GITHUB-METADATA-API-PROPOSAL.md`; `.github/workflows/read-only-metadata-api-proposal.yml`.
+- **Read-back:** all five files fetched from the feature branch; non-empty content and expected policy markers verified — PASS.
+- **Tests:** validator and eight boundary tests added; local execution NOT TESTED. GitHub Actions pending PR creation. No live GitHub API request was made, so real-service integration remains NOT TESTED.
+- **Safety:** no credentials, secrets, private repository content, GitHub App installation, repository settings, runtime, deployment or publishing were touched.
+- **Next:** open a review PR; inspect exact-head Actions and read back all changed files. Do not activate API access or extend scope before Owner approval.
+- **Marker:** read-only-github-metadata-api-proposal-20261206
+
+
+### Verification addendum — DRDK-API-001 proposal PR #368
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/368 — OPEN, mergeable=true; Owner review/merge pending.
+- **Tested implementation head:** `fbf1fa47194c7a987d3bf518e2a472beefe981e0`.
+- **Proposal validation:** PASS — workflow run [47621282625](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47621282625); validator printed the expected disabled, un-enrolled proposal PASS marker.
+- **Boundary tests:** PASS — 8/8 unittest cases, including runtime/enrollment denial, write-method denial, endpoint expansion denial, repository ID mismatch, private-repository approval gate, and unknown-field rejection.
+- **Other exact-head workflows:** Core-03 Public Metadata Pilot [47621282603], Godown Promotion Gate [47621282549], Hub Validation [47621282563], Sovereign Command Router [47621282598], Engine Foundation Metadata Pilot [47621282600], Local Brain Starter CI [47621282562], Trigger Control Panel [47621282579], and Documentation Build [47621282554] all completed SUCCESS.
+- **Diff:** 6 commits ahead, 0 behind; six changed files; 352 additions, 0 deletions.
+- **Read-back:** all six changed files (five new files plus append-only memory log) fetched from the PR branch.
+- **Live integration:** NOT TESTED by design. No live API request, token, GitHub App, private repository access, runtime activation, or existing contract enrollment occurred.
+- **Next:** Owner review/merge of PR #368 before any live public API probe. Do not merge automatically.
+
+
+
+### Permission-boundary correction — DRDK-API-001 (2026-12-06)
+
+- **Finding:** GitHub's current REST documentation specifies `Metadata: read` for `GET /repos/{owner}/{repo}`, but `Contents: read` for `GET /repos/{owner}/{repo}/branches/{branch}` when accessing private resources. Both endpoints can be called without authentication for public resources.
+- **Correction:** the two-endpoint pilot is explicitly public-only and unauthenticated. The branch endpoint must never be used for a private repository under this proposal. Any separately approved private-metadata proposal is limited to the repository metadata endpoint with GitHub App `Metadata: read`; no `Contents: read` permission is requested.
+- **Evidence:** GitHub REST documentation: [Get a repository](https://docs.github.com/en/rest/repos/repos) and [Get a branch](https://docs.github.com/en/rest/branches/branches).
+- **Changed files on existing PR #368:** proposal JSON, proposal document, validator and unit tests. No new PR or parallel proposal created.
+- **Negative-test addition:** validator now rejects a private scope that attempts to add the branch endpoint; test suite expanded from 8 to 9 cases.
+- **Read-back:** all four changed files fetched from the PR branch after update — PASS.
+- **Verification:** latest PR head `019f43d9efa3e5ec9176cf827b3a8ff7c8e40923`; proposal-validation and eight related Actions were still in progress at last inspection. Final outcomes pending.
+- **Safety:** no API request, token, GitHub App, private repository access, source-content read, write API call, runtime activation or enrollment was performed.
+- **Decision gate:** Step 1 and Step 2 are proposal-only. Step 3 requires explicit Owner approval.
+
+
+
+## 2026-12-06 — Step 3 approved public GitHub metadata probe
+
+- **Owner approval:** User explicitly approved Step 3 after PR #368 was merged. Approval is limited to the public-only DRDK-API-001 scope.
+- **Base:** OS-AI main commit `0231e0ae33896eec004ed3c0c8418265614f7ab5` (merge commit for PR #368).
+- **Feature branch:** `feat/read-only-metadata-api-live-probe-20261206`.
+- **Implementation:** added `scripts/read_only_github_metadata_probe.py`; exact fixed API host and two exact GET routes; no Authorization header, token, GitHub App or credentials; fixed repository ID/canonical name/public visibility; main branch only; bounded timeout/response size; redirects rejected; response fields reduced to contract allowlist.
+- **Negative tests:** added `tests/test_read_only_github_metadata_probe.py` with synthetic cases for method denial, unknown/contents paths, repository ID mismatch, canonical name mismatch, private repository rejection, non-main branch rejection, Authorization header rejection, redirect rejection, response-field reduction and exact two-GET request behavior.
+- **CI:** updated `.github/workflows/read-only-metadata-api-proposal.yml`; `contents: read` workflow permission only; negative tests must pass before live public probe. No secrets are referenced.
+- **Documentation:** added `docs/proposals/STEP-3-PUBLIC-METADATA-PROBE.md`.
+- **Safety boundary:** no private repository endpoint, contents endpoint, non-GET API method, token, GitHub App, persistent runtime, schedule, webhook, deploy or publish.
+- **Validation status:** awaiting exact-head GitHub Actions. Live service status remains NOT TESTED until the unauthenticated workflow probe completes successfully.
+- **PR:** pending creation; do not merge automatically.
+
+
+
+### Step 3 CI correction — PR #370
+
+- **Initial run:** proposal policy validator PASS; original proposal tests PASS 9/9; new probe suite FAIL 2/11 because the test fixture referenced an undefined constant (`REPOSITORY`). This was a test-only NameError; the live API job was correctly blocked by the negative-test dependency.
+- **Correction:** replaced the fixture path check with the already imported exact `REPOSITORY_PATH` constant in `tests/test_read_only_github_metadata_probe.py`.
+- **Fix commit:** `0e14487f5f31f3433d9e64a668541f2e657c1279`.
+- **Live probe:** NOT RUN while negative tests were failing. Awaiting Actions on corrected exact head.
+
+
+
+### Step 3 live API probe result — PR #370
+
+- **Negative tests:** corrected run PASS (11 probe tests plus 9 proposal-policy tests; verified in the successful policy-and-negative-tests job).
+- **Live unauthenticated API probe:** FAIL — GitHub REST returned HTTP 403. The live job was reached only after all negative tests passed. No write request was made and no Authorization header was sent.
+- **Diagnostic correction:** updated the probe to report the specific allowlisted path and classify rate-limit responses without printing raw response bodies or runner IP addresses.
+- **Current status:** real-service unauthenticated access is BLOCKED/FAIL pending a diagnostic rerun. No fallback to a token, GitHub App, private permission, alternate endpoint, or different repository is allowed.
+- **Next:** rerun the exact approved probe after the safe diagnostic change; if HTTP 403 persists, record the API provider/rate-limit restriction as the blocker. Keep the live probe status FAIL until a real unauthenticated 200 response validates both endpoints.
+
+
+
+### Step 3 final verification — PR #370
+
+- **Exact tested PR head:** `5be23e82c8b50087e69f33f3316a38c918780615`.
+- **Workflow:** Read-only Metadata API Proposal Validation, run [47624365169](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47624365169) — overall PASS.
+- **Policy and negative tests:** PASS. Proposal policy validator, 9 proposal-boundary tests and 11 metadata-probe negative tests all completed successfully.
+- **Unauthenticated public live probe:** PASS. Exactly two GET calls succeeded without Authorization header. Verified repository ID `1471727658`, canonical name `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, `private=false`, `visibility=public`, default branch `main`, and branch SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Initial live 403:** transient unauthenticated API denial during first attempt; later exact-scope retry succeeded. No token fallback was used.
+- **Workflow token distinction:** GitHub Actions automatically supplies a masked read-only GITHUB_TOKEN for checkout of this private OS-AI repository. It is not passed to the probe process and is not used for either GitHub REST API request. Probe API requests remain unauthenticated.
+- **Current PR:** #370 OPEN; Owner review/merge pending. No merge performed.
+- **Persistent runtime:** NOT ENABLED. No private repository access, write API, extra endpoint, secret, GitHub App, deployment or publishing.
+
+
+### Step 3 public live probe — final evidence
+
+- **PR:** #370, open for owner review; latest head `831c1014c597f33e9395f160d38064654b8d9555`.
+- **Negative test evidence:** GitHub Actions run `47624432773`, job `policy-and-negative-tests` PASS. DRDK-API-001 proposal tests 9/9 PASS; new probe negative tests 11/11 PASS.
+- **Live public API evidence:** same Actions run, job `public-live-metadata-probe` PASS. The unauthenticated probe completed exactly two GET requests to the approved repository and main-branch routes. It returned repository ID `1471727658`, canonical public repository identity, default branch `main`, and main SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Credential boundary:** probe code sends no Authorization header and uses no PAT, GitHub App or secret. GitHub Actions checkout receives its platform-provided read-only token for checkout only; that token is not passed to the probe process or API request.
+- **Workflow permissions:** `contents: read`; Actions log reports only read permissions (Contents and platform Metadata).
+- **Other workflow evidence:** all 9 PR workflows completed SUCCESS on this PR head.
+- **Scope:** no write methods, no private repository, no contents endpoint, no additional repository, no persistent runtime, no enrollment, no deployment, no publishing. Runtime remains disabled.
+- **Test-only failure history:** initial probe negative tests failed 2/11 due a fixture NameError; corrected. Latest exact-head run is fully green; original failure remains recorded as historical evidence.
+
+
+## 2026-12-06 — Step 4 public metadata registry reconciliation
+
+- **Owner approval:** User explicitly approved Step 4. Scope is limited to connecting the existing Step 3 unauthenticated public metadata observation to the single already-approved Command Center registry contract DRDK-FPI-002.
+- **Step 3 prerequisite:** PR [#370](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/370) was merged by Owner; OS-AI main is `1a383c381adc4916626e76387f7d34529a3601e4`. The merge-commit push workflow run [47627547384](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47627547384) completed SUCCESS; both policy/negative-tests and unauthenticated public-live-probe jobs completed SUCCESS.
+- **Verified source observation:** public Command Center repository ID `1471727658`, canonical name `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`, visibility public, default branch `main`, observed main SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`; exact two approved unauthenticated GET paths only.
+- **Registry comparison:** immutable DRDK-FPI-002 contract blob remains `00cd67a5b2250b0d7fc5f5d49d565aac74c926f0` and pins source SHA `3cb9e872e76e85011a806f4e371e562aef9f809f`. The live observed SHA differs, so registry reconciliation is explicitly `STALE`, not `MATCH`. No silent repin or contract rewrite was made.
+- **Feature branch:** `feat/step-4-metadata-registry-reconciliation-20261206`, based on OS-AI main `1a383c381adc4916626e76387f7d34529a3601e4`.
+- **Files:** added `registry/metadata-observations/drdk-api-001-command-center.json`; extended `scripts/validate_first_party_integration_contracts.py` to validate the observation against the exact Git blob SHA, repository identity, endpoint allowlist, workflow evidence and current contract pin; added negative/reconciliation tests in `tests/test_first_party_integration_contracts.py`; updated `.github/workflows/governance-contract-validation.yml` to run the validator/tests and watch the observation path; updated `docs/FIRST-PARTY-METADATA-INTEGRATION-CONTRACTS.md`.
+- **Safety:** DRDK-FPI-002 unchanged; `allowed_api_methods=[]`, `allowed_endpoints=[]`, `allowed_operations=[registry_reference]`, `enrollment_status=not_enrolled`, `runtime_enabled=false`. No new API call, token, private repository, source contents, write operation, enrollment, recurring runtime, deployment or publishing.
+- **Verification:** Step 3 live API evidence PASS. Step 4 offline reconciliation tests and Actions are NOT TESTED until the feature-branch PR run completes. PR creation and final read-back pending.
+- **Marker:** step-4-public-metadata-registry-reconciliation-20261206
+
+
+### Step 4 verification addendum — PR #371
+
+- **PR:** [#371](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/371), OPEN for Owner review; tested branch head `8a48a9c84173f19367f6031dd6ecf5ba542a00b4`.
+- **Diff:** 9 commits ahead of main, 0 behind; six changed files; 222 additions, 1 deletion. No main-branch change.
+- **Governance validation:** PASS — workflow run [47628026904](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47628026904); validator accepted five contracts plus the new observation; all 18 first-party contract/observation tests PASS. Full governance job completed SUCCESS.
+- **Step 3 recheck:** PASS — run [47628026802](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47628026802); policy/negative-tests and public-live-metadata-probe jobs both SUCCESS. Log output confirms unauthenticated GET-only probe, no token, public repository ID `1471727658`, `archived=false`, `private=false`, `visibility=public`, `main`, and SHA `61df64eeb9a44956389ddc7aacac6ca267694e73`.
+- **Other exact-head PR workflows:** all 10 returned workflows completed SUCCESS, including Governance Contract Validation, Read-only Metadata API Proposal Validation, Documentation Build, Hub Validation, Sovereign Command Router, Engine Foundation Metadata Pilot, Core-03 Public Metadata Pilot, Godown Promotion Gate, Local Brain Starter CI and Trigger Control Panel.
+- **Reconciliation:** Step 3 probe PASS; registry status remains STALE because observed source SHA `61df64eeb9a44956389ddc7aacac6ca267694e73` differs from the immutable contract pin `3cb9e872e76e85011a806f4e371e562aef9f809f`. The contract was not modified.
+- **Safety:** no new API request outside the two approved public GET paths; no authentication, private access, endpoint grant, contract repin, runtime activation, enrollment, source transfer, write, deployment or publishing.
+- **Owner action:** review and merge PR #371 if accepted. No merge performed.
+- **Marker:** step-4-public-metadata-registry-reconciliation-verification-20261206
+
+
+## 2026-12-06 — Executable Godown resource promotion worker
+
+- **Branch:** `feat/godown-approved-resource-transfer-worker-20261206`, based on OS-AI main `24123e6797177b4516c9fc332d5c0b0113457e69`.
+- **Source audit baseline:** Godown `TRTT-VOYAGE/DK-IDEAS-GODOWN`, main commit `2fbab54d1c32673c68c2014b641aac180011d508`; selected-repositories registry blob `207483dcb1773c83c6c5b7d688c36083834d373b`; resource-audit blob `93f13101e45e780851d5b6a4bb6b0932673c3054`.
+- **Work added:** `registry/godown-transfer-approvals.json` (30 exact repository IDs initialized HOLD); `scripts/promote_godown_resource.py` (pinned, per-file GitHub API transfer worker); `tests/test_godown_resource_transfer.py`; manual workflow `.github/workflows/godown-approved-resource-promotion.yml`; CI workflow `.github/workflows/godown-resource-transfer-ci.yml`; `docs/GODOWN-EXECUTABLE-PROMOTION.md`.
+- **Actual worker behavior:** validates one resource ID, exact 40-character source commit SHA, explicit per-file source blob SHAs, five PASS review gates, Owner approval receipt linked to a GitHub PR, explicit file allowlist including LICENSE/COPYING and required NOTICE, and a confined destination path. Fetches only allowlisted UTF-8 regular files; blocks symlinks, directories, binaries, path traversal, secrets-like paths, `.git`, `.github`, `node_modules`, duplicate destinations, oversize files and overwrites. It does not clone, install, execute or mirror repositories. Successful run creates a dedicated promotion branch and PR.
+- **Fail-closed baseline:** 30/30 HOLD; 0 source commit pins; 0 file allowlists; 0 review gates PASS; 0 Owner approvals; 0 transferred. This PR adds the real transfer mechanism, not a claim that any source resource has already been copied.
+- **Required owner-side configuration:** GitHub Environment `godown-promotion-approval` must be configured with Abu Taher as required reviewer; fine-grained Actions secret `GODOWN_READ_TOKEN` must have Contents: read only for approved source repositories. Workflow built-in token is scoped to destination OS-AI contents/PR writes. No secret value was created or accessed.
+- **Validation:** 10 boundary tests added; compile, unit tests and Actions results pending exact-head CI. Live source API, secret availability, protected-environment behavior and actual transfer are NOT TESTED until a specific resource is fully reviewed/approved and configuration exists.
+- **Safety:** no resource code copied in this PR; no source repository changed; no bulk approval; no runtime activation, deploy or publish. Existing Step 4 stale metadata contract remains unchanged.
+- **Owner action:** review and merge this PR only if accepted. Merge of this worker does not approve any of the 30 resources.
+- **Marker:** godown-executable-resource-transfer-worker-20261206
+
+
+### Security hardening addendum — Godown promotion worker
+
+- Added live source identity checks before any file fetch: exact GitHub repository ID, canonical owner/name, default branch, archived status and fork status must match the candidate record.
+- GitHub API redirects are rejected; the worker does not follow redirects with the source authorization header.
+- The manifest must pin the Godown registry identity, source main commit and registry blob SHA; candidate repository IDs must be numeric and repositories must belong to TRTT-VOYAGE.
+- Added four tests for repository identity, repository ID mismatch, wrong default branch and archived-source denial.
+- Exact-head worker CI run [47631509792](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631509792) completed SUCCESS; Python compile, unit-test command and help command all PASS. The test module now contains 14 test cases.
+- Live source API transfer remains NOT TESTED; no credential or source file was fetched. The 30 candidate approvals remain HOLD.
+- **Marker:** godown-promotion-worker-source-identity-hardening-20261206
+
+
+### Transfer receipt lifecycle — 2026-12-06
+
+- Added \`scripts/record_godown_transfer.py\` and \`tests/test_godown_transfer_receipts.py\`.
+- The promotion workflow now commits the approved source files first, captures that exact file-transfer commit SHA, then records \`transfer_status=TRANSFERRED\`, \`transfer_commit\`, and the exact \`transfer_paths\` in the same PR's approval manifest.
+- The manifest receipt exists only on the proposed feature branch until Owner merges the promotion PR; an unmerged PR therefore does not change the main-branch transfer status.
+- Receipt writer re-runs the complete promotion approval validator and verifies every destination file exists before recording a transfer. Added six receipt lifecycle tests, including HOLD denial, missing source files, duplicate IDs and missing review evidence.
+- Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
+- No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
+- **Marker:** godown-transfer-receipt-lifecycle-20261206
+
+
+## 2026-12-06 — Nine-repository live GitHub backlog and identity refresh
+
+- Re-queried GitHub repository metadata by immutable IDs for all nine designated repositories. All nine resolve to owner `TRTT-VOYAGE`, default branch `main`, `archived=false`, and connected permissions `admin/maintain/push=true`.
+- Canonical rename reconciled: repository ID `1397728099` is now `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` (formerly recorded as `TRTT-VOYAGE-ALL-LIVE`). URL and name in the owner map now use the live GitHub canonical name.
+- Private Vault security state corrected from the stale 2026-12-05 record: repository ID `1471738231` now reports `visibility=private`, default branch `main`, and `archived=false`. The previous public-visibility mismatch is no longer a current blocker. Backup/restore and sensitive-content access audit remain NOT TESTED.
+- Current nine-repository open backlog: 24 open PRs and 4 open Issues. All four open Issues are in OS-AI: #347, #286, #268, and #248. Daily SaaS factory issues remain open work triggers, not completed tasks. Issue #286 references Fork Template PR #285 and records that branch divergence/review evidence remains unresolved.
+- Open PRs by repository recorded in `registry/nine-repository-owner-map.json`: Publishing Website #189/#186; OS-AI #376/#375/#374/#372/#369/#360/#359/#345/#340/#339; Command Center #365/#360/#359/#358; Learning Journey #36; DR-DK-SAAS-NEW #22; ABU-TAHER #30; Ideas Godown #38/#37/#33/#30; Private Vault none; ALL-BACK-UP #4.
+- OS-AI exact-head checks for PR #374 completed SUCCESS (6 check runs), #376 completed SUCCESS (2 check runs). PR #375 has a successful exact-head check set recorded in its latest run; this is not runtime activation evidence. PR #376 is stacked on #375 and must remain in sequence. PR #374's imported skill is explicitly NOT ACTIVATED. Imported resources are not counted as transferred to main until Owner merge.
+- OS-AI backlog has mergeability blockers: #372, #360, #345, #340 and #339 currently report `mergeable=false`; #369 is Draft. PR #376 targets #375's feature branch. Do not force-merge or flatten append-only memory history. Exact causes for each conflict require separate base/head diff reconciliation.
+- Readiness scores remain unchanged under the existing rubric: 45/50/35/20/40/20/25/15/15; overall 29.4%. Metadata corrections and open PRs do not increase executable or cross-repository readiness. Cross-repository write orchestration and hosted runtime remain NOT TESTED.
+- No PR was merged, no main branch was written, no issue was closed, no secret/settings/deployment/publishing change was made, and no source repository was modified.
+- **Marker:** nine-repository-live-backlog-refresh-20261206
+
+
+## 2026-12-06 — Owner-map validator canonical rename repair
+
+- Exact-head PR #377 workflow exposed a stale hard-coded repository identity in `scripts/validate_nine_repository_owner_map.py`: it expected `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE`, while GitHub API by immutable repository ID 1397728099 now resolves to `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`.
+- Root cause: owner map had been reconciled to live canonical metadata, but the validator's fixed expected-name set still used the pre-rename alias. This caused the owner-map validation job to FAIL; other PR #377 checks were not all complete at this observation.
+- Updated the validator's expected canonical name to match live GitHub metadata. Historical ALL-LIVE alias remains documented in the owner-map evidence and prior append-only history; no repository ID or role changed.
+- Change is on the existing feature branch for PR #377 only. The workflow will rerun on the new exact head; test result remains PENDING until GitHub Actions reports it.
+- **Marker:** nine-repository-owner-map-validator-canonical-rename-fix-20261206
+
+
+## 2026-12-06 — Canonical owner-map full-name regression repair
+
+- Exact-head PR #377 checks exposed that the refreshed owner-map rows had been written with bare repository slugs in the `repository` field rather than canonical `owner/name` identities. The validator and routing tests correctly require full names.
+- Corrected all nine `repository` fields to `TRTT-VOYAGE/<canonical-name>` and rebuilt each URL from the exact full name. Immutable IDs, roles, visibility, default branches, readiness scores and PR evidence were preserved.
+- Re-ran the validator contract in the audit process: exactly nine expected full names, unique identities, matching URLs, and unchanged arithmetic mean 29.4%. This is a structural pre-check; GitHub Actions exact-head rerun remains the authoritative CI evidence.
+- **Marker:** nine-repository-owner-map-full-name-regression-fix-20261206
+
+
+## 2026-12-06 — Private Vault live-visibility regression test refresh
+
+- Exact-head PR #377 CI exposed two stale assertions in `tests/test_nine_repository_owner_map.py` that still required the Private Vault to be public and flagged as a visibility mismatch.
+- Live GitHub API by immutable repository ID 1471738231 reports `visibility=private`. The owner map now records that live state, with no visibility-mismatch flag; backup/restore and sensitive-content access audits remain NOT TESTED.
+- Updated the positive fixture test to require private visibility and no mismatch flag. Updated the negative test to simulate public visibility with no mismatch flag and require validator rejection.
+- The test change is on PR #377's feature branch. Exact-head GitHub Actions rerun is pending; no PASS claim until checks complete.
+- **Marker:** nine-repository-live-vault-test-refresh-20261206
+
+
+## 2026-12-06 — Backlog audit correction: Fork Template PR and issue
+
+- Follow-up live fetch corrected the stale status embedded in Issue #286: OS-AI PR #285 is **MERGED**, not open. GitHub reports merge commit `440a47b67d48614320fefe5ea6a84e6c7a3781c9`; the template-specific validation runs and regression suites are recorded in the PR evidence.
+- Updated Issue #286 with the verified merge, current capability boundaries and closure rationale; GitHub now reports `state=closed`, `state_reason=completed`.
+- Re-ran global open backlog search after closure: 25 open PRs and 3 open Issues remain across the nine designated repositories; all three open Issues are daily SaaS Factory work triggers #347, #268 and #248. They remain open because their build tasks are not yet completed.
+- Updated the owner map's OS-AI PR evidence and backlog note to include PR #377 and the corrected 25/3 counts.
+- **Marker:** nine-repository-audit-correction-pr285-merged-issue286-closed-20261206
+
+
+## 2026-12-06 — Corrected nine-repository open backlog snapshot
+
+- Repeated per-repository open PR and open Issue queries for all nine immutable-ID-verified repositories.
+- Correct current totals: **21 open PRs and 3 open Issues**. The only open Issues are DR-DK-SOVEREIGN-AI-OS #347, #268 and #248. Issue #286 is closed as completed after PR #285 merge evidence was confirmed.
+- Open PR distribution: Publishing Website 2; OS-AI 11; Command Center 1; Learning Journey 1; DR-DK-SAAS-NEW 1; ABU-TAHER 1; Ideas Godown 3; Private Vault 0; ALL-BACK-UP 1.
+- Updated every row's current open PR evidence and added the explicit backlog snapshot to the owner map. No PR was merged and no issue was closed in this correction step.
+- The 4 failed workflow jobs on PR #377's then-current head were requested for rerun. Rerun requests accepted; final job results are pending.
+- **Marker:** nine-repository-backlog-corrected-20261206
+
+
+## 2026-12-06 — Nine designated repositories: exact main-head read-back
+
+- Queried GitHub `branches/main` for all nine canonical repository names after immutable-ID ownership verification.
+- Recorded the exact main-head SHA and commit URL for each repository in `registry/nine-repository-owner-map.json`. These are main branch heads, not feature-branch or PR head SHAs.
+- No repository source branch was modified. No merge, issue closure, deployment, publishing, settings or secrets action occurred.
+- **Marker:** nine-repository-main-heads-verified-20261206
+
+
+## 2026-12-06 — 30-resource categorized OS-AI module layout
+
+- Verified the 30-candidate promotion blueprint and merged Godown root inventory. The inventory scope is 30 repositories (5 first-party candidates and 25 forks), not 30 source-code transfers.
+- Created a separate OS-AI module README for each candidate under `integrations/godown-resource-modules/<category>/<repo-slug>/README.md`, grouped into 10 capability categories. Added a central `registry/godown-resource-module-catalog.json`, layout documentation, README navigation, a dependency-free validator, seven policy tests and a path-scoped GitHub Actions workflow.
+- Each module records source repository URL/ID, upstream reference, inventory branch, pinned-source-commit state, proposed OS-AI role, priority, rights gate, known blockers and required review gates.
+- This is metadata and adapter-contract preparation only. No source code, workflow, assets, data, dependencies or secrets were copied or executed; no source repository was modified.
+- All 30 candidates remain `HOLD`, owner approval=false, `NOT_TRANSFERRED`. Source commit SHAs are not pinned in the existing blueprint and must be fetched before any code-level review.
+- Exact branch: `intake/30-resource-module-layout-20261206`; base main commit: `2aeea7ad32eab1da144908054f1a8e2b38bcf1e1`.
+- CI and tests are pending until the PR head workflow completes. Runtime integration, source security/dependency review and legal clearance remain NOT TESTED.
+- **Marker:** godown-30-resource-categorized-module-layout-20261206
+
+
+## 2026-12-06 — PR #378 module layout exact-head verification
+
+- Opened OS-AI PR [#378](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/378) from `intake/30-resource-module-layout-20261206` to `main`; no merge performed.
+- Exact PR head at verification: `d8b6edbdac8b5c2f946d375814e490eba542450a`.
+- Module-layout workflow run [47642171253](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47642171253) completed SUCCESS; catalog validator and all 7 policy tests completed SUCCESS.
+- Governance contract workflow run [47642169644](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47642169644) completed SUCCESS; module validator compilation, catalog validation and all 7 module tests completed SUCCESS.
+- Other PR workflows observed for this exact head also completed SUCCESS. GitHub PR update API reported `mergeable=true`, `state=open`, `merged=false`.
+- All 30 module README files were read back and matched their catalog identities. Catalog contains 30 candidates across 10 categories; 5 first-party and 25 fork candidates. All remain HOLD, owner approval=false and NOT_TRANSFERRED.
+- External source legal/security/dependency review and real runtime integrations remain NOT TESTED. No upstream code or assets were copied or executed.
+- **Marker:** godown-30-resource-module-pr378-exact-head-ci-pass-20261206
+
+
+
+## 2026-12-06 — Searchable OS-AI folder and resource menu
+
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` (GitHub repository ID `1475803227`, verified owner `TRTT-VOYAGE`).
+- **Branch:** `feat/os-ai-folder-directory-menu-20261206`, based on main after owner-merged PR #378 (main head at branch creation: `af55a3e4ee4434de9226770a28dab3e275741a60`).
+- **Clarified requirement:** one OS-AI folder directory/menu, containing navigation for all existing OS-AI folders and all 30 resource modules; no 30 new repositories.
+- **Files added:** `navigation/os-ai-directory.json` (34 top-level folders grouped into 8 categories); `navigation/os-ai-directory.html` (searchable responsive directory with dynamic 30-module catalog rendering); `tests/test_os_ai_directory.py` (five structural/governance tests).
+- **Files updated:** `app.js` adds a Folders link to the live navigation; `README.md` documents the directory; `.github/workflows/diamond-king-hub-validation.yml` runs the new test on matching PR/push paths.
+- **Preservation boundary:** existing source paths were not moved or renamed because imports, workflows, scripts and deployment paths may depend on them. The category menu groups all 34 root folders without breaking those paths. The 30 modules remain in `integrations/godown-resource-modules/<category>/<repo-slug>/README.md`.
+- **Governance:** module catalog remains 30/30 HOLD, owner_approval=false and NOT_TRANSFERRED. No source code/assets/workflows/secrets/data copied or executed; no upstream repository modified.
+- **Verification before CI:** live root tree inventory returned 34 top-level directories; directory JSON groups exactly 34 unique names; test asserts complete coverage, eight categories, 30 unique module IDs, README/menu links and HOLD/NOT_TRANSFERRED boundary. GitHub Actions exact-head result pending.
+- **Runtime/UI:** GitHub-hosted static directory and links are authored; browser rendering/accessibility/mobile behavior not yet tested in a live browser — NOT TESTED.
+- **Marker:** os-ai-folder-directory-menu-20261206
+
+
+
+### Exact-head CI and read-back addendum — PR #379
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/379 — OPEN, not merged; GitHub reports mergeable=true at latest metadata read. Branch is 10 commits ahead and 0 behind main.
+- **Exact head:** `3790d2099cc13e7e19eb32972b44af5ea414efd3`.
+- **Diamond King Hub Validation:** run [47644040578](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47644040578) — SUCCESS. The new `tests.test_os_ai_directory` five-test suite PASS; existing hub navigation tests, registry navigation tests, JS syntax checks also PASS.
+- **Other exact-head PR workflows:** DR-DK Sovereign Command Router [47644040646], Universal menu contract validation [47644040628], Godown Promotion Gate [47644040796], Local Brain Starter CI [47644040660], Read-only Metadata API Proposal Validation [47644040627], and Clickable 100-Trigger Control Panel [47644040598] — all SUCCESS.
+- **Read-back:** seven changed files fetched from the feature branch: directory JSON, HTML, test module, app.js, README, validation workflow and append-only memory log — all returned successfully; expected navigation/module/memory/test markers present.
+- **Diff:** seven files, 243 additions, one deletion; 10 commits ahead, 0 behind main.
+- **Remaining verification:** browser rendering, screen-reader/accessibility and real mobile viewport interaction NOT TESTED. Resource source-code transfer, legal/security/dependency review and runtime integration remain outside this PR and NOT TESTED. All 30 remain HOLD / NOT_TRANSFERRED.
+- **Owner action:** review and merge PR #379 if accepted. No merge or deployment performed.
+- **Marker:** os-ai-folder-directory-pr379-exact-head-ci-pass-20261206
+
+
+
+## 2026-12-06 — Godown 30 capability registry and planning-only router
+
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`, owner and repository identity verified; PR #379 had been merged before this branch was created.
+- **Branch:** `feat/godown-resource-capability-router-20261206`, based on current `main`.
+- **User intent:** make the 30 Godown repositories useful to OS-AI and show the programming-language evidence and what each resource is intended to do.
+- **Implemented:** `registry/godown-resource-capabilities.json` registers all 30 resources with capability tags, Bangla/English summaries, proposed OS-AI use, license/rights risk, duplicate status and explicit non-executable governance state. `scripts/godown_resource_router.py` ranks resource references for a task using deterministic keyword matching. `tests/test_godown_resource_router.py` adds seven policy and routing tests. `docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md` documents usage and boundaries. README and Diamond King Hub Validation workflow updated.
+- **Language evidence:** GitHub repository metadata primary language field was non-null for the five first-party resources: OS-AI HTML, Command Center HTML, Private Vault Python, Publishing Website HTML and DR-DK-SAAS-NEW HTML. The 25 fork repositories returned null for the primary-language metadata field in this audit; they are marked `NOT_VERIFIED`. No programming language was guessed. Source-tree inspection is required before adopting or claiming those stacks.
+- **Capability map:** governance/orchestration, command and approval UI, private vault reference, editorial publishing, SaaS module registry, Blogger templates, web crawling, recent research, browser automation, workflow automation, agent runtime, agentic development process, plugin ecosystem, diagrams, UI design skills, SRE/CI reliability, reverse proxy, security audit, restricted CLI, AI inference, media clipping, coding-agent interface, persistent memory, plan review, knowledge tutoring, design critique, event management, small-model research, bot runtime and social-content drafting.
+- **Actual use delivered:** the router returns ranked capability references from a task description. It is planning-only and cannot execute services, copy source code, access private data, publish, run a CLI or modify another repository.
+- **Safety:** all 30 remain `HOLD`, `runtime_enabled=false`, `execution_allowed=false`, `source_code_transferred=false`; 3 existing duplicates are not re-imported. Source commit pins, per-fork tree review, licenses/NOTICE, SBOM/dependencies, security, privacy and runtime integration remain NOT TESTED. No credentials or external services used.
+- **Tests:** seven new tests authored and wired into Diamond King Hub Validation; exact-head CI pending PR creation.
+- **Marker:** godown-30-capability-router-20261206
+
+
+## 2026-12-06 — T-25 API contract and integration security blueprint
+
+- Added `docs/T-25-API-CONTRACT-INTEGRATION-SECURITY.md` on feature branch `docs/t25-api-contract-integration-security-20261206`.
+- Defined API trust boundaries, authentication/authorization separation, least-privilege scopes, request validation, rate limiting, idempotency, versioning, safe errors, webhook signature/replay protection, SSRF and outbound-egress controls, resilience, audit metadata, and security readiness gates.
+- Documentation-only proposal. No API endpoint, credential, webhook, runtime, external integration, production data path, or deployment was created or activated. No code was executed.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/385 — OPEN, UNMERGED; Owner review and merge required.
+- Initial document commit: `301acd9c47d2dc1faf2e59d5cc03036c9bed4c7a`; document read-back succeeded.
+- Initial exact-head GitHub Actions checks: `check` SUCCESS and `Build MkDocs handbook` SUCCESS; PR API reported mergeable=true and mergeable_state=clean before this memory-log append.
+- Independent security review, live endpoint inventory, implementation security tests, and runtime verification remain NOT TESTED. Overall implementation status remains HOLD.
+- **Marker:** t25-api-contract-integration-security-pr385-20261206
+
+
+## 2026-12-06 — DK-003 D1 Readiness Probe contribution
+
+- **Project:** DR-TRTT-OPS-001
+- **Trigger:** DK-003 D1 Readiness Probe Blueprint and specification package.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS (public visibility verified before work).
+- **Base:** main
+- **Branch:** feat/dk-003-d1-readiness-probe-20261206
+- **Files added:** 10 files covering DK-003 documentation, readiness policy, JSON result schema, synthetic report, and validation fixtures.
+- **Commit evidence:** Per-file GitHub commit responses were returned; final branch head and PR evidence to be recorded after read-back and PR creation.
+- **Safety:** No direct main push, merge, branch deletion, deployment, code execution, secret access, or private repository access.
+- **Verification:** File read-back and JSON parsing pending at time of this entry; test cases are fixtures and have not been executed.
+- **Status:** IMPLEMENTED ON FEATURE BRANCH; OWNER REVIEW REQUIRED.

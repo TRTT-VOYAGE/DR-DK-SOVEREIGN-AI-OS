@@ -18,11 +18,11 @@ class NineRepositoryOwnerMapTests(unittest.TestCase):
         self.assertEqual(round(sum(row["readiness_percent"] for row in data["repositories"]) / 9, 1), 29.4)
         self.assertEqual(validate(data), [])
 
-    def test_private_vault_public_visibility_is_flagged_not_hidden(self):
+    def test_private_vault_visibility_matches_live_metadata(self):
         data = self.fixture
         vault = next(row for row in data["repositories"] if row["repository"].endswith("PRIVATE-VAULT"))
-        self.assertEqual(vault["visibility"], "public")
-        self.assertIn("VISIBILITY_MISMATCH_PUBLIC_REPOSITORY_DESCRIBED_AS_PRIVATE_VAULT", vault["security_flags"])
+        self.assertEqual(vault["visibility"], "private")
+        self.assertEqual(vault["security_flags"], [])
         self.assertEqual(validate(data), [])
 
     def test_missing_repository_is_rejected(self):
@@ -40,9 +40,10 @@ class NineRepositoryOwnerMapTests(unittest.TestCase):
         data["repositories"][0]["readiness_percent"] = 101
         self.assertTrue(any("readiness_percent" in error for error in validate(data)))
 
-    def test_unflagged_private_vault_visibility_mismatch_is_rejected(self):
+    def test_unflagged_public_private_vault_visibility_mismatch_is_rejected(self):
         data = copy.deepcopy(self.fixture)
         vault = next(row for row in data["repositories"] if row["repository"].endswith("PRIVATE-VAULT"))
+        vault["visibility"] = "public"
         vault["security_flags"] = []
         self.assertTrue(any("visibility mismatch flag" in error for error in validate(data)))
 

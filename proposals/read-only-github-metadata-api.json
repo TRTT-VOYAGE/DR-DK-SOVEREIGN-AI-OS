@@ -1,0 +1,76 @@
+{
+  "proposal_id": "DRDK-API-001",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "project_code": "DR-TRTT-OPS-001",
+  "status": "pending_owner_review",
+  "runtime_enabled": false,
+  "enrollment_status": "not_enrolled",
+  "pilot_repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+  "pilot_repository_id": 1471727658,
+  "baseline_contract_id": "DRDK-FPI-002",
+  "baseline_contract_commit": "3711cc077ecd496effe55dbf19d43f63b82ac2fa",
+  "baseline_contract_blob_sha": "00cd67a5b2250b0d7fc5f5d49d565aac74c926f0",
+  "phase_one_authentication": "unauthenticated_public_metadata_only",
+  "required_github_app_permissions": [],
+  "allowed_methods": ["GET"],
+  "allowed_endpoints": [
+    "GET /repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+    "GET /repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/branches/main"
+  ],
+  "endpoint_authentication_constraints": {
+    "repository_metadata": "public_only_unauthenticated_in_phase_one",
+    "main_branch_metadata": "public_only_unauthenticated_in_phase_one",
+    "private_repository_access": "not_authorized_in_this_proposal"
+  },
+  "repository_allowlist": [
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "repository_id": 1471727658,
+      "visibility": "public",
+      "branch": "main"
+    }
+  ],
+  "metadata_fields_allowlist": {
+    "repository": ["id", "full_name", "private", "visibility", "default_branch", "archived"],
+    "branch": ["name", "commit.sha"]
+  },
+  "denied_methods": ["POST", "PUT", "PATCH", "DELETE"],
+  "denied_endpoint_families": [
+    "contents",
+    "git/blobs",
+    "git/trees",
+    "issues",
+    "pulls",
+    "actions",
+    "secrets",
+    "dispatches",
+    "releases",
+    "workflows"
+  ],
+  "private_repository_extension": {
+    "status": "out_of_scope_pending_separate_owner_approval",
+    "required_permission": "GitHub App repository permission: Metadata (read-only)",
+    "permitted_endpoint_if_separately_approved": "GET /repos/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+    "excluded_endpoint_reason": "GET /branches/main requires Contents: read for private repositories and is not covered by Metadata: read",
+    "installation_repository_selection": "explicit_allowlist_only",
+    "token_handling": "server_side_only_never_in_chat_or_browser",
+    "separate_approval_required": true
+  },
+  "owner_approval_required_for": [
+    "GitHub App creation_or_installation",
+    "private_repository_enrollment",
+    "any_additional_repository",
+    "any_additional_endpoint_or_field",
+    "runtime_activation",
+    "any_non_GET_method"
+  ],
+  "security_invariants": [
+    "No credentials or token values in source, logs, artifacts, or chat",
+    "No repository contents, source code, assets, issues, pull requests, workflow data, or secrets are fetched",
+    "Repository ID and canonical owner/name must both match the allowlist",
+    "Only main branch metadata is in scope for the public-only pilot",
+    "The main branch endpoint is never used for private repositories in this proposal",
+    "All non-GET methods and unknown endpoints fail closed",
+    "This proposal does not modify or enroll baseline contract DRDK-FPI-002"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/dk-003/readiness-result.schema.json",
+  "title": "DK-003 D1 Readiness Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["probe_id", "subject_id", "policy_version", "decision", "evaluated_at", "checks", "runtime_enabled", "enrollment"],
+  "properties": {
+    "probe_id": {"type": "string", "minLength": 1},
+    "subject_id": {"type": "string", "minLength": 1},
+    "policy_version": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["READY", "HOLD", "BLOCKED", "NOT_TESTED"]},
+    "evaluated_at": {"type": "string", "format": "date-time"},
+    "correlation_id": {"type": ["string", "null"]},
+    "checks": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "status", "reason_code"],
+        "properties": {
+          "check_id": {"enum": ["D1-01", "D1-02", "D1-03", "D1-04", "D1-05", "D1-06", "D1-07", "D1-08", "D1-09", "D1-10"]},
+          "status": {"enum": ["PASS", "FAIL", "HOLD", "BLOCKED", "NOT_TESTED"]},
+          "reason_code": {"type": "string", "minLength": 1},
+          "evidence_ref": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "runtime_enabled": {"const": false},
+    "enrollment": {"const": "not_enrolled"}
+  }
+}
