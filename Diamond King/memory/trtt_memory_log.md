@@ -4164,3 +4164,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - CI path filters/compile step updated to run this module and its schema/tests.
 - Registry implementation status is proposed for this follow-on PR; active trigger/OS integration remains disabled and owner approval remains required.
 - The previous T-44 blueprint PR #396 is merged at `1edc9c251670c53c79645458ed957a572d8a61ca`; this is a separate implementation PR, not a duplicate blueprint.
+
+
+## 2026-12-06 — T-44 implementation PR #397 merged
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/397 — MERGED.
+- **Merge commit:** `3bd114450a50653f1dbcf90d86196b97126c2f0d`.
+- **Delivered:** deterministic pure-local `plan_generator.py`, request schema, output envelope schema, example, contract tests and behavior tests; CI workflow path filters and Python compilation updated.
+- **CI:** all eight PR workflows SUCCESS. Local Brain Starter CI run `47673836153` passed both Python tests with native C core enabled and browser-client syntax. Documentation Build, Sovereign Command Router, T-40 ledger, Godown Promotion Gate, Diamond King Hub, Clickable Trigger Control Panel and Read-only Metadata API Proposal Validation also SUCCESS.
+- **Main read-back:** module, request/output schemas, example, both test files, contract, registry, dashboard and memory verified after merge.
+- **Registry:** T-44 status `implemented`, execution mode `deterministic_ci`, owner approval required. It is not in the active trigger list; OS trigger/engine integration remains disabled.
+- **Safety:** generated plans always have `status=proposed` and `execution_enabled=false`. No provider, network, filesystem, GitHub, connector or executor calls; no production activation or live inference.
+- **Prior T-44 blueprint PR #396 remains merged separately at `1edc9c251670c53f1dbcf90d86196b97126c2f0d`.
