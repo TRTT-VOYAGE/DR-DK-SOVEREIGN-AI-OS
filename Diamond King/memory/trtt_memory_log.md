@@ -4211,3 +4211,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Added versioned report schema, contract documentation and adversarial unit tests. Updated Local Brain Starter CI path filters and Python compilation.
 - No identity/credential/approval verification, filesystem/network/GitHub/connector/provider/executor calls, actual tool invocation, trigger activation or production operation.
 - Registry T-46 is marked `implemented` / `deterministic_ci` subject to CI evidence; owner approval remains required and runtime invocation remains disabled.
+
+
+## 2026-12-06 — T-46 final merge and verification
+
+- PR #402 https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/402 MERGED to main.
+- Merge commit: `8f60f0449b3267cab6c7cc8942ce0c7230bd5b34`.
+- All eight PR workflows completed SUCCESS: Local Brain Starter CI, Documentation Build, DR-DK Sovereign Command Router, T-40 Capability Evidence Ledger Validation, Godown Promotion Gate, Diamond King Hub Validation, Clickable Trigger Control Panel and Read-only Metadata API Proposal Validation.
+- Local Brain Starter CI: Python compilation PASS; 350 unit tests PASS; native C sanitizer PASS; browser-client syntax PASS.
+- Initial CI exposed a call-ID echo in the diagnostic report. The implementation was corrected to return `call_id=null`, a malformed non-string tool-name case was added, and the complete CI rerun passed.
+- Main-branch read-back PASS for `tool_call_authorizer.py`, its test suite, report schema, contract documentation, CI workflow, trigger registry, dashboard and append-only memory.
+- Registry: T-46 `implemented` / `deterministic_ci`; owner approval remains required.
+- The component performs policy eligibility preflight only. Caller identity, repository permissions and owner approval are not verified; tool invocation and execution remain explicitly disabled. No runtime integration, provider/executor access, secrets, production activation or live inference.
