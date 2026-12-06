@@ -4331,28 +4331,21 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 
 ## 2026-12-06 — T-54 regression test runner
 
-- **Project:** DR-TRTT-OPS-001
-- **Trigger:** T-54 — Regression Test Runner (Phase 6: Engineering Automation), resolved from the canonical trigger registry.
-- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
-- **Base main SHA:** 322a5b88c54db8e092bf7272bc916a8a3bb0b187
-- **Branch:** feat/t54-regression-test-runner-20261206
-- **Implementation:** Added a bounded Python unittest discovery runner with fixed interpreter invocation, shell disabled, repository-contained test directory validation, 1–900 second timeout bounds, PASS/FAIL/TIMEOUT states and optional JSON output.
-- **Files:** scripts/regression_test_runner.py; tests/test_regression_test_runner.py; .github/workflows/regression-test-runner.yml; docs/T-54-REGRESSION-TEST-RUNNER.md; config/dk-100-trigger-registry.json; this append-only memory log.
-- **Governance:** Workflow contents permission is read-only. No arbitrary command execution, API/token access, secrets, issue mutation, merge, deployment or production change.
-- **Registry:** T-54 set to implemented / deterministic_ci in this feature branch; owner approval retained; not activated. Implemented count incremented from 13 to 14.
-- **Tests:** Seven focused unit tests authored. Exact-head GitHub Actions execution pending at time of this entry.
-- **Operational limits:** The runner executes Python unittest discovery only. Node, browser, native and live integration suites remain outside its claimed coverage.
-- **Status:** IMPLEMENTATION PREPARED; CI and exact-head read-back pending; PR owner review required.
+- Added \`scripts/record_godown_transfer.py\` and \`tests/test_godown_transfer_receipts.py\`.
+- The promotion workflow now commits the approved source files first, captures that exact file-transfer commit SHA, then records \`transfer_status=TRANSFERRED\`, \`transfer_commit\`, and the exact \`transfer_paths\` in the same PR's approval manifest.
+- The manifest receipt exists only on the proposed feature branch until Owner merges the promotion PR; an unmerged PR therefore does not change the main-branch transfer status.
+- Receipt writer re-runs the complete promotion approval validator and verifies every destination file exists before recording a transfer. Added six receipt lifecycle tests, including HOLD denial, missing source files, duplicate IDs and missing review evidence.
+- Exact-head worker CI run [47631825715](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47631825715) completed SUCCESS: worker compile, 14 worker tests, six receipt tests, receipt-writer compile and CLI help all PASS (20 unit tests total).
+- No candidate has been approved or transferred; live source API access and GitHub Environment/secret configuration remain NOT TESTED.
+- **Marker:** godown-transfer-receipt-lifecycle-20261206
 
 
-### T-54 verification addendum — 2026-12-06
+### Godown resource transfer — verification-before-completion skill (2026-12-06)
 
-- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/413
-- **Verified implementation head:** 5e2f823f9b62fc1c4e5adac59e2fa2ff1d1156fc
-- **Exact-head Actions:** 11/11 workflow runs completed SUCCESS, including DR-DK Regression Test Runner.
-- **Runner workflow:** run 47688853545 completed SUCCESS; the bounded regression suite step completed SUCCESS.
-- **Other validation:** Sovereign Command Router, Local Brain Starter CI, Documentation Build, Godown Promotion Gate, and the remaining governance/metadata validation workflows completed SUCCESS.
-- **Branch comparison:** 6 commits ahead of main, 0 behind; compare status ahead.
-- **Read-back:** runner, focused tests, workflow, documentation, registry and append-only memory fetched from the feature branch.
-- **PR state:** OPEN / UNMERGED; owner review required. No merge, deployment, secret access or branch deletion.
-- **Live services:** not tested; this trigger provides Python unittest execution only.
+- Selected one standalone, text-only skill from the 30-resource Godown intake: `TRTT-VOYAGE/superpowers`, source commit `22f0b463e7a5e579904dd6211a520321035526f7`, file `skills/verification-before-completion/SKILL.md`.
+- Source file blob SHA: `7d45333cc4a49c57a80df6c1fe2fa777a207afbc`; source project is an MIT-licensed fork identical to upstream at the recorded Godown audit. Original MIT LICENSE and copyright notice are preserved under `third_party/superpowers/`.
+- Imported the skill verbatim under `modules/skills/verification-before-completion/SKILL.md`; added provenance and a DR-DK integration note. The note explicitly marks runtime activation NOT ACTIVATED.
+- No source repository was modified. No package runtime, executable code, external dependencies, secrets, telemetry, or personal data were imported.
+- Transfer is proposed on a feature branch/PR; it is not counted as TRANSFERRED into main until Owner merges the PR.
+- Validation: source blob identity and text integrity checked; destination path absence checked; repository CI/runtime activation NOT TESTED in this session.
+- **Marker:** godown-superpowers-verification-skill-transfer-20261206
