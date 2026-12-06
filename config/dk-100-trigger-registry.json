@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 26,
+  "implemented_trigger_count": 27,
   "active_trigger_ids": [
     1,
     2,
@@ -965,11 +965,16 @@
       "phase": 7,
       "phase_name": "SaaS Product Factory",
       "title": "SaaS Readiness Scorer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate an eight-dimension SaaS readiness dossier with explicit PASS, FAIL, BLOCKED or NOT_TESTED states and substantive rationales",
+        "Calculate a deterministic 0-100 readiness score using documented weights for product definition, core functionality, automated testing, security/privacy, deployment/operations, observability/support, documentation/accessibility and recovery/data portability",
+        "Require unique, typed, dated evidence records and valid evidence references; reject malformed records and non-HTTPS source URLs",
+        "Require all five hard gates for the production-readiness-review stage; report blockers and evidence coverage separately",
+        "Always return launchAuthorized=false and deploymentAuthorized=false and disclose that caller-supplied evidence is not independently verified",
+        "Run deterministic unit tests; do not perform network research, inspect external artifacts, authorize launch, deploy or mutate product repositories"
       ]
     },
     {
