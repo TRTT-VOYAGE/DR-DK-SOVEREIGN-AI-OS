@@ -46,6 +46,10 @@ A trigger remains planned until its code, security boundary, tests and operation
 
 The repository now includes a manual-only GitHub Actions workflow that makes real HTTPS GET requests to the configured ingress origin at /healthz and /readyz. It fails unless health is alive and readiness is ready, then uploads a redacted JSON receipt. Unit tests cover the probe logic, but the workflow has not been dispatched during this PR; therefore production ingress readiness remains NOT VERIFIED. This probe does not queue a task or prove model invocation.
 
+### Latest live endpoint observation
+
+A real read-only request from GitHub Actions reached the configured Worker origin: /healthz returned 200 (alive), while /readyz returned 404 (not found). Overall readiness is FAIL / NOT READY. The probe was invoked unintentionally during an initial unit-test import because its CLI guard was too broad; the guard is now fixed. This is evidence of service reachability only, not runtime readiness or model invocation.
+
 ## Evidence required to claim live operation
 
 1. Deployed service URL and verified deployment identity.
