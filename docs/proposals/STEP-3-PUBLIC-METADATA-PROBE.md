@@ -30,11 +30,17 @@ The tests use synthetic fixtures and do not send write requests. They also verif
 
 ## CI controls
 
-The workflow has `permissions: contents: read`, no secrets, and separates negative tests from the live public probe. The live probe runs only after policy and negative tests pass. No persistent service, scheduled runtime, webhook, token, GitHub App or private repository enrollment is created.
+The workflow has `permissions: contents: read`, no secrets, and separates deterministic policy/negative tests from the external public API probe.
+
+- Pull-request and main-push events run the policy validator and all synthetic negative tests; the external API probe is skipped.
+- Manual `workflow_dispatch` and the daily `schedule` run the same policy/negative tests first, then execute the unauthenticated public probe.
+- The probe remains unauthenticated by design. GitHub's shared unauthenticated API quota can return HTTP 403 rate-limit responses; that means the live probe is BLOCKED for that run, not that repository metadata is invalid and not a LIVE PASS.
+- No credentials, persistent service, webhook, GitHub App or private repository enrollment is created.
 
 ## Evidence labels
 
 - Local unit tests: run in GitHub Actions.
 - Live service: PASS only if the unauthenticated public GitHub API calls return matching metadata.
+- Rate-limit response: BLOCKED / NOT VERIFIED for that live run.
 - Private access, write methods, other endpoints and additional repositories: NOT AUTHORIZED.
 - Persistent runtime: NOT ENABLED.
