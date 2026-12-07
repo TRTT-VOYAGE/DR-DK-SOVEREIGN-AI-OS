@@ -12,7 +12,7 @@ test("registry contains exactly 100 unique triggers with stable IDs",async()=>{
 test("implemented triggers are executable; planned triggers fail closed",async()=>{
  const r=await loadRegistry();
  for(const id of [1,2,3,4,5,6,7,8])assert.equal(resolveTrigger(id,r).status,"implemented");
- for(const id of [9,10,49,100])assert.throws(()=>resolveTrigger(id,r),/not implemented/);
+ for(const id of [69,100])assert.throws(()=>resolveTrigger(id,r),/not implemented/);
  for(const id of [0,101,"abc","1.5"])assert.throws(()=>resolveTrigger(id,r),/trigger_id/);
 });
 test("Trigger 001 receipt records evidence and does not claim model execution",async()=>{
@@ -34,7 +34,7 @@ test("Trigger 008 receipt is explicit about fake-only, non-production callback a
 });
 test("receipt refuses unsupported trigger and malformed task identity",async()=>{
  const r=await loadRegistry();
- assert.throws(()=>createReceipt({trigger:r.triggers[1],taskId:"TRTT-20261203-DK002-R1"}),/Trigger 001 and Trigger 008/);
+ assert.throws(()=>createReceipt({trigger:r.triggers[68],taskId:"TRTT-20261203-DK069-R1"}),/no deterministic CI receipt contract/);
  assert.throws(()=>createReceipt({trigger:r.triggers[0],taskId:"main"}),/task_id/);
 });
 test("registry active set and implementation declarations remain internally consistent",async()=>{
@@ -43,7 +43,7 @@ test("registry active set and implementation declarations remain internally cons
  const planned=r.triggers.filter(x=>x.status==="planned");
  assert.equal(r.implemented_trigger_count,implemented.length);
  assert.deepEqual(r.active_trigger_ids,[1,2,3,4,5,6,7,8,37,40,41,42]);
- assert.deepEqual(implemented,[1,2,3,4,5,6,7,8,37,40,41,42,44,45,46,47,48,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67]);
+ assert.deepEqual(implemented,Array.from({length:68},(_,i)=>i+1));
  assert.ok(r.active_trigger_ids.every(id=>implemented.includes(id)));
  assert.equal(planned.length,r.total_triggers-implemented.length);
 });

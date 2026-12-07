@@ -10,6 +10,9 @@ on:
       - "config/dk-100-trigger-registry.json"
       - "scripts/dk_os_ai_trigger.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
+      - "tests/test_dk_trigger_foundation_pack.mjs"
+      - "agent-bridge/trigger-foundation-pack.mjs"
+      - "docs/T-9-49-DETERMINISTIC-FOUNDATION-PACK.md"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
       - "tests/test_dk_callback_integrity_audit.mjs"
@@ -36,6 +39,9 @@ on:
       - "docs/T-66-APPLICATION-SCAFFOLD-BUILDER.md"
       - "tests/test_api_contract_generator.mjs"
       - "docs/T-67-API-CONTRACT-GENERATOR.md"
+      - "agent-bridge/database-migration-planner.mjs"
+      - "tests/test_database_migration_planner.mjs"
+      - "docs/T-68-DATABASE-MIGRATION-PLANNER.md"
       - "Diamond King/memory/trtt_memory_log.md"
       - "tests/test_kings_trigger_d1_event_store.mjs"
       - "tests/test_kings_trigger_github_write_client.mjs"
@@ -198,6 +204,10 @@ jobs:
         run: node --test tests/test_api_contract_generator.mjs
       - name: Syntax-check T-67 API contract generator
         run: node --check agent-bridge/api-contract-generator.mjs
+      - name: Run T-68 database migration planner tests
+        run: node --test tests/test_database_migration_planner.mjs
+      - name: Syntax-check T-68 database migration planner
+        run: node --check agent-bridge/database-migration-planner.mjs
       - name: Run KING trigger UI contract tests
         run: node --test tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
@@ -233,3 +243,8 @@ jobs:
         run: node --check agent-bridge/github-app-write-client.mjs
       - name: Syntax-check staging probe
         run: node --check scripts/probe_github_staging.mjs
+
+      - name: Run T-9–T-49 deterministic trigger foundation tests
+        run: node --test tests/test_dk_trigger_foundation_pack.mjs
+      - name: Syntax-check T-9–T-49 deterministic trigger foundation
+        run: node --check agent-bridge/trigger-foundation-pack.mjs

@@ -4715,3 +4715,72 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Concurrency correction:** The first memory-only push run [#47712693863](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47712693863) was cancelled before a job was created. Scoped the workflow concurrency group by Git ref to prevent unrelated branches from sharing one global concurrency slot.
 - **Status:** The T-67 focused test and syntax steps had already passed 10/10 and PASS respectively on exact implementation head `9b36a7ee64c24e7c1a6aa9a4d32150879be6616b`. This latest append requires the new branch-head workflow to complete before the final head can be called verified.
 - **Marker:** `t67-governance-memory-path-and-ref-concurrency-20261206`
+
+
+## 2026-12-07 — T-68 main-branch integration and validation hardening
+
+- **Canonical trigger:** T-68 / `database-migration-planner`, Phase 7 — SaaS Product Factory.
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`.
+- **Prior-state correction:** PR #436 was merged into the T-67 feature branch, not `main`; the canonical main registry still declared T-68 planned. This entry records the separate main-targeted integration work.
+- **Branch:** `feature/t068-database-migration-planner-main-integration-20261207`, created from main commit `16d98e60e9296f6400318025a8cab3876611512b`.
+- **Implementation scope:** Bring the existing deterministic PostgreSQL planner into main with explicit safe SQL drafts for create-table, add-column, create-index and add-foreign-key operations. Destructive drop/alter operations remain blockers and produce no SQL.
+- **Hardening:** Validate column references for newly created tables in index and foreign-key operations; reject duplicate add-column targets. Existing-table column state remains caller-supplied/unknown because no live schema introspection is performed.
+- **Governance:** Update T-68 registry status and acceptance contract, exact implementation count and registry test; add focused test and syntax steps plus push/PR path filters to Governance Contract Validation.
+- **Safety:** No database connection, schema introspection, data reads, backup, SQL execution, transaction or deployment. SQL is a draft only; database integration and disposable-environment execution remain NOT TESTED.
+- **Verification:** Exact-head Actions and review evidence pending; do not infer test PASS from the earlier branch PR.
+- **Marker:** `t68-main-integration-20261207`
+
+
+## 2026-12-07 — T-68 main integration CI verification
+
+- **PR:** #443 targets `main`; current tested implementation head before this evidence-only append: `9bb6a17c0fb4075ac83f8fd370e723933f39c0eb`.
+- **Governance Contract Validation:** run [#47714178744](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47714178744) completed SUCCESS; job `validate-governance-contracts` completed SUCCESS.
+- **Focused tests:** `node --test tests/test_database_migration_planner.mjs` — **10/10 PASS**, 0 failed.
+- **Syntax:** `node --check agent-bridge/database-migration-planner.mjs` — **PASS**.
+- **Registry contract:** DK-100 trigger registry contract test completed SUCCESS with T-68 included in the implemented ID set and declared count reconciled to 36.
+- **Read-back:** T-68 module, 10-case test file, documentation, registry, registry contract test, Governance Contract Validation workflow and append-only memory were fetched from the main-targeted feature branch.
+- **PR state:** OPEN / UNMERGED; mergeability reported true. Owner review/merge remains required.
+- **Boundary:** These checks validate deterministic planning and repository CI only. No live PostgreSQL server, schema, data, backup, SQL execution, transaction or deployment was tested.
+- **Marker:** `t68-main-integration-ci-10of10-20261207`
+- **Exact-head caveat:** This evidence append changes the branch head; final PR-head CI must complete before calling the updated head verified.
+
+
+## 2026-12-07 — T-1–T-68 reconciliation audit
+
+- **Canonical registry:** `config/dk-100-trigger-registry.json`; 68 IDs checked. Before PR #443 main showed 35 implemented / 33 planned. PR branch now reconciles to 36 implemented / 32 planned, with T-68 implemented in the branch only; no planned ID was represented as done.
+- **Evidence report:** `docs/T-1-68-RECONCILIATION-AUDIT.md`, appended in the same main-targeted PR #443.
+- **Historical integrity:** PR #436 was merged into a feature branch, not main; PR #288's historical merge did not guarantee T-17 artifacts remain on main; T-420/220 historical counter conflict retained without rewriting.
+- **Nine repositories:** all nine live repository identities fetched on 2026-12-07; owner `TRTT-VOYAGE`, default branch `main`, unarchived. Live visibility differs from owner-map text for OS (public) and SaaS NEW (public). No settings changed.
+- **Readiness:** existing nine-repository scores retained at 29.4% overall. No unsupported score increase.
+- **Cross-repository operation:** NOT TESTED. Merging one PR cannot make all triggers live across nine independent repositories; identity policy explicitly disallows automatic write fan-out.
+- **T-68 evidence:** earlier exact head `7fa996b8148ed052d1c2f1b9ab3ad096e728ec43` passed Governance Contract Validation and focused planner tests 10/10; final CI must be repeated after this report/memory commit.
+- **Safety:** no merge, main push, deployment, secrets/settings change or database contact.
+- **Marker:** `t001-068-reconciliation-audit-20261207`
+
+## 2026-12-07 — T-9–T-49 deterministic foundation pack
+
+- **Scope:** T-9–T-36, T-38, T-39, T-43 and T-49 (32 canonical triggers); combined with T-68 in the same main-targeted PR #443.
+- **Branch:** `feature/t068-database-migration-planner-main-integration-20261207`; base `main`.
+- **Implementation:** Added `agent-bridge/trigger-foundation-pack.mjs` with deterministic, caller-supplied-data operations for lifecycle validation, execution evidence, trigger counts, task IDs, routing, scheduling, queue claims, retry bounds, checkpoints, duplicate suppression, failure classification, next-step planning, repository inventory/ownership/provenance, license screening, capability evidence, read-only contracts, health assessment, enrollment eligibility, exclusions, cross-repository route planning, tool metadata, local document indexing/retrieval, skill compatibility, dependency risk, pattern-based secret scanning, upstream SHA comparison, tool version registration, bounded context assembly and model usage estimates.
+- **Tests:** Added `tests/test_dk_trigger_foundation_pack.mjs` with one focused test per trigger. Exact-head GitHub Actions is the authoritative verification; local test execution is not claimed.
+- **Registry:** The 32 previously planned IDs are marked implemented / deterministic_ci with trigger-specific acceptance criteria; expected implemented count is 68 (IDs 1–68). Active trigger IDs remain unchanged; deterministic CI implementation is not production activation.
+- **Workflow:** Added focused tests/syntax checks to Governance Contract Validation and bounded trigger-dispatch receipt support to the execution worker. The worker runs contract tests only for this pack; it does not perform live external operations.
+- **Safety:** No repository fan-out, upstream fetch, dependency lookup, filesystem secret scan, model call, private memory retrieval, cross-repo write, GitHub App operation, merge, deployment, publishing, secret or production setting change.
+- **Readiness:** Cross-repository runtime and all external integrations remain NOT TESTED. Pattern-based secret scanning is not exhaustive; license screening is not legal clearance; model usage estimates are not billing records.
+- **Marker:** `t009-036-038-039-043-049-foundation-pack-20261207`
+
+## 2026-12-07 — T-9–T-49 foundation pack exact-head CI evidence
+
+- **PR:** #443, main-targeted, OPEN / UNMERGED.
+- **Verified implementation head:** `9429bffd9c46b64f4163eb7c9081039125cc615b`.
+- **Governance Contract Validation:** run [#47770436673](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47770436673) completed SUCCESS on this exact head.
+- **T-9–T-49 focused suite:** `node --test tests/test_dk_trigger_foundation_pack.mjs` — **32/32 PASS**, 0 failed, 0 skipped.
+- **Syntax:** `node --check agent-bridge/trigger-foundation-pack.mjs` — **PASS**.
+- **Registry contract:** `node --test tests/test_dk_os_ai_trigger.mjs` — **6/6 PASS**; registry count 68 and IDs 1–68 implemented, IDs 69–100 planned.
+- **T-68 regression:** `node --test tests/test_database_migration_planner.mjs` — **10/10 PASS**; `node --check agent-bridge/database-migration-planner.mjs` — **PASS**.
+- **Execution Worker:** run [#47770436874](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47770436874) completed SUCCESS. The new T-9–T-49 workflow-dispatch execution branch was not exercised by this push event; the suite was independently run by Governance Contract Validation.
+- **Correction history:** An earlier exact-head run exposed the directory-prefix path validation defect in T-9. The path validator was corrected and the exact-head suite then passed 32/32.
+- **Boundary:** All tests validate deterministic caller-supplied-data contracts only. Live repository discovery, cross-repository dispatch, upstream/dependency network lookup, filesystem-wide secret scans, private-memory retrieval, model-provider contact, database connection/SQL execution, production deployment and publishing remain NOT TESTED.
+- **Exact-head caveat:** This evidence entry creates a new commit. The resulting new PR head must receive its own CI validation before final review handoff.
+- **Marker:** `t009-049-foundation-pack-exact-head-ci-20261207`
+

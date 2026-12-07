@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (1 through 8 are active; planned IDs fail closed)"
+        description: "Implemented trigger ID (1–68 have deterministic CI contracts; external operations remain separately gated)"
         required: true
         default: "1"
         type: string
@@ -40,6 +40,8 @@ on:
       - "tests/test_diamond_brain.py"
       - "apps/dk-command-dashboard/**"
       - "tests/test_kings_trigger_*.mjs"
+      - "tests/test_dk_trigger_foundation_pack.mjs"
+      - "agent-bridge/trigger-foundation-pack.mjs"
       - "schemas/kings-trigger-task-state.schema.json"
       - "scripts/validate_kings_trigger_state.py"
 permissions:
@@ -208,5 +210,24 @@ jobs:
         with:
           name: dk-trigger-002-ingress-health-${{ github.run_number }}
           path: artifacts/dk-trigger-002-ingress-health-receipt.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Run T-9–T-49 deterministic foundation contract suite
+        if: github.event_name == 'workflow_dispatch' && contains(fromJSON('[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,43,49]'), fromJSON(inputs.trigger_id))
+        run: node --test tests/test_dk_trigger_foundation_pack.mjs
+      - name: Write bounded deterministic trigger receipt
+        if: github.event_name == 'workflow_dispatch' && contains(fromJSON('[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,43,49]'), fromJSON(inputs.trigger_id))
+        env:
+          DK_TRIGGER_ID: ${{ inputs.trigger_id }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: node scripts/dk_os_ai_trigger.mjs
+      - name: Upload bounded deterministic trigger receipt
+        if: github.event_name == 'workflow_dispatch' && contains(fromJSON('[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,43,49]'), fromJSON(inputs.trigger_id))
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-trigger-receipt-${{ inputs.trigger_id }}-${{ github.run_number }}
+          path: artifacts/dk-trigger-*-receipt.json
           if-no-files-found: error
           retention-days: 90
