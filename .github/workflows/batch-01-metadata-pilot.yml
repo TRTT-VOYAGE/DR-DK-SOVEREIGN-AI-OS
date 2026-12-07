@@ -4,12 +4,20 @@ on:
   pull_request:
     paths:
       - "contracts/batch-01/**"
+      - "registry/repositories.json"
+      - "scripts/sovereign_router.py"
+      - "scripts/github_readonly_adapter.py"
+      - "tests/test_sovereign_router.py"
       - ".github/workflows/batch-01-metadata-pilot.yml"
   push:
     branches:
       - feature/drdk-batch01-metadata-pilot-20261128
     paths:
       - "contracts/batch-01/**"
+      - "registry/repositories.json"
+      - "scripts/sovereign_router.py"
+      - "scripts/github_readonly_adapter.py"
+      - "tests/test_sovereign_router.py"
       - ".github/workflows/batch-01-metadata-pilot.yml"
   workflow_dispatch:
 
@@ -21,20 +29,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  contract-policy:
+    name: Deterministic contract and router validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Sovereign OS
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository inventory and engine map
+        run: python scripts/validate_engine_registry.py
+      - name: Run read-only router and registry tests
+        run: python -m unittest tests.test_sovereign_router tests.test_engine_registry
+
   public-metadata:
-    name: Public metadata GET — ${{ matrix.repository }}
+    if: github.event_name == 'workflow_dispatch'
+    name: Manual public metadata GET — ${{ matrix.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
         repository:
-          - TRTT-VOYAGE/TRTTVOYAG-BLOG
-          - TRTT-VOYAGE/Cocvghuj-trtt-news-bot
+          - TRTT-VOYAGE/TRTT-Voyage-Publishing-Website
           - TRTT-VOYAGE/newspaper-bot-tg
-          - TRTT-VOYAGE/trtt-voyage-affiliate-compass
-          - TRTT-VOYAGE/trttvoyage-smart-invoice-saas
-          - TRTT-VOYAGE/trtt-ai
     steps:
       - name: Checkout Sovereign OS
         uses: actions/checkout@v4

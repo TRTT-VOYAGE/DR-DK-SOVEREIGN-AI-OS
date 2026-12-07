@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project_code": "DR-TRTT-OPS-001",
   "system": "DR-DK-SOVEREIGN-AI-OS",
-  "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+  "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
   "contract_status": "provisional_read_only",
   "enrollment_status": "not_enrolled",
   "runtime_enabled": false,
@@ -14,7 +14,7 @@
     "GET"
   ],
   "allowed_endpoints": [
-    "/repos/TRTT-VOYAGE/Cocvghuj-trtt-news-bot"
+    "/repos/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website"
   ],
   "evidence": {
     "checked_on": "2026-11-28",
@@ -37,5 +37,5 @@
     "deletion": false,
     "force_push": false
   },
-  "notes": "Batch-01 metadata reconnaissance only. Candidate role: news-bot-project. This contract authorizes only unauthenticated public repository metadata GET; it does not authorize source-content reads, workflow execution, secrets, writes, enrollment, publishing or deployment."
+  "notes": "Batch-01 metadata reconnaissance only. Candidate role: publishing-website-project. This contract authorizes only unauthenticated public repository metadata GET; it does not authorize source-content reads, workflow execution, secrets, writes, enrollment, publishing or deployment."
 }

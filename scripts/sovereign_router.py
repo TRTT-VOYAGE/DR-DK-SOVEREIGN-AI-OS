@@ -41,7 +41,11 @@ def _find_contract(contracts_dir: str | Path, repository: str) -> dict:
             candidate = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if isinstance(candidate, dict) and candidate.get("repository") == repository:
+        if (
+            isinstance(candidate, dict)
+            and candidate.get("repository") == repository
+            and candidate.get("contract_status") in ("provisional_read_only", "reviewed")
+        ):
             matches.append(path)
     if len(matches) != 1:
         raise RouterError(

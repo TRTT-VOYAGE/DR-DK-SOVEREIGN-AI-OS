@@ -96,7 +96,7 @@
       "notes": "Source/license audit still required"
     },
     {
-      "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "classification": "FIRST_PARTY_CANDIDATE",
       "license": "NOASSERTION",
       "verification": "GitHub API reports fork=false",
@@ -109,7 +109,7 @@
       "notes": "Source/license audit still required"
     },
     {
-      "repository": "TRTT-VOYAGE/trtt-diamond-king-private-vault",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
       "classification": "FIRST_PARTY_CANDIDATE",
       "verification": "GitHub API reports fork=false",
       "notes": "Private workspace; do not expose contents or alter visibility"
@@ -121,7 +121,7 @@
       "notes": "Control plane; full source/license review pending"
     },
     {
-      "repository": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
       "classification": "FIRST_PARTY_CANDIDATE",
       "verification": "GitHub API reports fork=false",
       "notes": "Command/memory repo; full source/license review pending"
