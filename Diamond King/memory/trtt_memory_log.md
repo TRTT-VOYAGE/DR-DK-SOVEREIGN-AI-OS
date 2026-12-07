@@ -5231,6 +5231,31 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Status:** 11-REPOSITORY CORE INVENTORY RECORDED IN PROPOSED APPEND-ONLY CHANGE; SOURCE METADATA VERIFIED; CROSS-REPOSITORY RUNTIME NOT VERIFIED; OWNER MERGE REQUIRED.
 
 
+## 2026-12-07 — /readyz stale-deployment diagnosis and probe classification
+
+- Marker: drdk-readyz-stale-deployment-diagnostics-20261207
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- Current source: main commit 083aad0837d3ec5f039552982ad6b89f2d99dd7e; agent-bridge/worker.mjs contains GET /readyz; ingress Wrangler config targets that file and declares D1 + private-runtime bindings.
+- Route-introduction evidence: PR #202 merge commit 74e9e7c7efa405e02c745f2ec19e6684f1fa6f14, 2026-12-02 19:10:48 UTC.
+- Last recorded successful Cloudflare deployment evidence: Run #18, ID 46945151831, source commit e559ecfaa14ecfed0c3c6cf8ad06c26b8d124397, started 2026-12-02 18:54:33 UTC; ingress version fc67e35b-ca5a-4934-9ee9-01df4d128f2f. This deployment predates the route-introduction merge.
+- Diagnosis: stale deployed ingress code is the strongest explanation for the earlier /healthz=200, /readyz=404 observation. Current handler returns HTTP 503 for missing D1/runtime bindings, so a 404 indicates route/script/version/hostname mismatch rather than ordinary readiness degradation.
+- Live verification: NOT TESTED in this session; direct GET attempt was blocked by DNS resolution failure in the execution environment. Active Cloudflare version remains NOT VERIFIED.
+- Change: live probe now classifies /readyz HTTP 404 as readyz_route_not_found, includes likely causes and explicitly excludes missing bindings as the cause under the current handler contract. Added a unit test for /healthz=200 + /readyz=404.
+- Safety: feature branch only; no Cloudflare deployment, production setting, secret, D1 data or DNS changed. Owner authorization is required before deployment.
+
+
+## 2026-12-07 — PR #452 exact-head verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/452
+- **Verified code head before this memory-only evidence append:** 4fecbccbf514123c28fcdeff7e55a79571ef6668.
+- **Governance Contract Validation:** run 47831640374 SUCCESS; workflow log confirms the new regression subtest “HTTP 404 on /readyz identifies a route/deployment mismatch, not a binding-readiness failure” passed. Live ingress probe unit suite: 6 tests, 6 passed, 0 failed. Worker/probe syntax check passed.
+- **PR workflows:** 12/12 SUCCESS on code head 4fecbccbf514123c28fcdeff7e55a79571ef6668.
+- **Push workflows:** 3/3 SUCCESS on code head: Auto-Pilot 47831627383, Governance Contract Validation 47831627362, OS-AI Execution Worker 47831627352.
+- **Read-back:** probe, regression tests, Agent Bridge documentation and append-only memory fetched from the feature branch. PR compare: 4 commits ahead, 0 behind, 4 changed files before this memory-only evidence append; mergeable=true, OPEN / UNMERGED.
+- **Runtime:** direct endpoint GET remains NOT TESTED in this session due DNS resolution failure; Cloudflare active version remains NOT VERIFIED. No production deployment or settings change.
+- **Note:** this append-only memory update creates a new PR head and therefore requires fresh CI on the final head; prior exact-head CI evidence applies to the code before this memory-only append.
+
+
 ## 2026-12-07 — 11-repository Security & Quality Blueprint
 
 - Marker: drdk-11-repository-security-quality-blueprint-20261207

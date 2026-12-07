@@ -623,3 +623,17 @@ This verification does not establish a Worker/D1 adapter, migrations tested agai
 - The ingress worker contains an authenticated terminal callback route at /v1/runtime/events/{event_id}/complete|fail; the private runtime contains the callback handoff. Automated tests cover callback authentication, active-attempt matching, duplicate handling, and readiness checks.
 - A successful dispatch is not a terminal callback. Live /readyz success, D1 persistence for task TRTT-20261202-KING-SMOKE01, the runtime's actual README read, and a terminal completion callback remain NOT VERIFIED from the issue history.
 - Keep issue #210 open until a live staging run records the terminal result. No production deployment or secret access is authorized by this record.
+
+
+## 2026-12-07 — /readyz 404 root-cause analysis
+
+**Finding: stale deployed ingress code is the strongest evidence-backed explanation for the previously observed HTTP 404. The active Cloudflare version is not independently read back in this session, so this remains a high-confidence diagnosis rather than a live deployment verification.**
+
+- Current repository main contains GET /readyz in agent-bridge/worker.mjs (current file blob: f257ae161fca649bf57ef9bea8dc1bd25abd1f14). The ingress Wrangler config points its main entry to that exact file and binds D1 as TRTT_KING_DB plus the private runtime as KING_RUNTIME.
+- The route was introduced by PR #202, merge commit 74e9e7c7efa405e02c745f2ec19e6684f1fa6f14, timestamped 2026-12-02 19:10:48 UTC.
+- The latest specifically recorded successful Cloudflare stack deployment is Run #18 (https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/46945151831), started 2026-12-02 18:54:33 UTC from commit e559ecfaa14ecfed0c3c6cf8ad06c26b8d124397. It recorded ingress version fc67e35b-ca5a-4934-9ee9-01df4d128f2f and hostname https://trtt-king-trigger-bridge.engrtaher2017.workers.dev. That deployment started before PR #202 added /readyz.
+- In the current source handler, absent/unavailable D1 or private-runtime bindings result in HTTP 503 and a sanitized readiness=not_ready body. They do not explain an HTTP 404 from the current handler.
+- Therefore, if the historical live observation (/healthz = 200, /readyz = 404) is reproduced, it indicates the request is not reaching the current route implementation—most plausibly an older deployed Worker version or a hostname/script/routing mismatch.
+- A GET-only live probe was attempted from this session, but DNS resolution for the workers.dev hostname failed in the execution environment. Current Cloudflare active version and current endpoint status are therefore NOT VERIFIED. No production deployment, secret access, D1 mutation or Cloudflare setting change was performed.
+- The live probe now emits a structured readyz_route_not_found diagnostic with the source-contract distinction (binding failure = 503, route mismatch = 404). Unit coverage asserts this classification.
+- Owner-controlled next step: run the manual DR-DK Live Ingress Smoke Test workflow. If it confirms /healthz = 200 and /readyz = 404, review the active Worker/version and then separately authorize a deployment of the reviewed ingress config. Do not treat this PR or CI as a deployment.
