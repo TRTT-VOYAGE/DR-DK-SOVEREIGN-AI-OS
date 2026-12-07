@@ -15,7 +15,7 @@
     ["Facebook Page","https://www.facebook.com/profile.php?id=61595319351601"],
     ["CodePen profile","https://codepen.io/Abu-Taher-the-styleful"],
     ["Buy Me a Coffee","https://buymeacoffee.com/engrtaher20"],
-    ["Vercel project URL · availability unverified","https://cocvghuj-trtt-news-bot.vercel.app/"]
+    ["Vercel project URL · availability unverified","https://trttvoyage.vercel.app/"]
   ];
   const style = document.createElement("style");
   style.id = "trtt-owned-network-style";
