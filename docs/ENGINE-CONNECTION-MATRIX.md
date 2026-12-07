@@ -22,7 +22,7 @@ A repository link is a governed reference, not permission to run code or write t
 | TRTT-VOYAGE/NextChat | Fork of ChatGPTNextWeb/NextChat | MIT | UI reference/integration candidate |
 | TRTT-VOYAGE/newspaper-bot-tg | Fork of MS-Jahan/newspaper-bot-tg | MIT | Do not execute pending workflow review |
 
-The following were reported by GitHub API metadata as not forks, but this alone does not establish authorship or licence ownership: TRTTVOYAG-BLOG, trttvoyage-smart-invoice-saas, trtt-ai, Cocvghuj-trtt-news-bot, trtt-voyage-affiliate-compass, private vault, Sovereign OS and command-memory repository. Their full source, commit provenance and licence review remains incomplete.
+The following were reported by GitHub API metadata as not forks, but this alone does not establish authorship or licence ownership: TRTTVOYAG-BLOG, trttvoyage-smart-invoice-saas, trtt-ai, TRTT-Voyage-Publishing-Website, trtt-voyage-affiliate-compass, private vault, Sovereign OS and command-memory repository. Their full source, commit provenance and licence review remains incomplete.
 
 ## Engine boundaries
 
