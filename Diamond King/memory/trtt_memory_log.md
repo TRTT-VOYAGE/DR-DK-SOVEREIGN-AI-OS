@@ -997,7 +997,8 @@ This file is an append-only operational record. Add new entries at the end; neve
 ## 2026-12-01 — TRTT World Racing offline-ready PWA build
 
 - **Trigger:** Owner said “Next” after merging the Racing merge-only policy memory PR; Racing project only was active. Unrelated projects remain paused.
-- **Repository:** TRTT-VOYAGE/TRTT-WORLD-RACING; current main before work: 15dceb562d8289700b9525785dd6caaa490eafba.- **Inspection:** Confirmed PR #6 had been merged then reverted by PR #7; main had only the sovereign core file. PR #5 remained closed and unmerged; no changes made to its Family/Cosmic Treasure Quest paths.
+- **Repository:** TRTT-VOYAGE/TRTT-WORLD-RACING; current main before work: 15dceb562d8289700b9525785dd6caaa490eafba.
+- **Inspection:** Confirmed PR #6 had been merged then reverted by PR #7; main had only the sovereign core file. PR #5 remained closed and unmerged; no changes made to its Family/Cosmic Treasure Quest paths.
 - **Decision:** Re-propose the Racing browser MVP on a new feature branch, extending it with installable/offline-capable PWA support. Owner retains merge authority; no revert or merge performed by agent.
 - **Branch / PR:** feature/racing-offline-pwa-20261201; https://github.com/TRTT-VOYAGE/TRTT-WORLD-RACING/pull/8 (OPEN, unmerged).
 - **Head commit:** 86a0d49a4fa29fb62d456263a7a3c03873d5e9f9.
@@ -1996,7 +1997,8 @@ This file is an append-only operational record. Add new entries at the end; neve
 - **Merge commit:** `511dc0d17f707184b8a1438028db6d52d703ce3d`; PR head `b6b86373296859af58063f39a2698c94fb2700e2`.
 - **CI:** Governance Contract Validation run `46899245780` SUCCESS; scoped GitHub write-client contract tests and adapter syntax check passed. Local Brain Starter CI run `46899245794` SUCCESS. Sovereign Command Router run `46899245916` SUCCESS.
 - **Main read-back:** `agent-bridge/github-app-write-client.mjs`, six adapter tests, Governance workflow, Phase 4 docs, this append-only memory record and HTML marker are present on main.
-- **Implemented:** One-repository installation-token request; explicit Contents write / Pull requests write / Issues read / Metadata read checks; PKCS#8 and RSA PKCS#1 PEM parsing; feature/* branch creation from main; exact write_scope path updates; deny .github, Wrangler, secrets, environment and credential/token paths; PR creation to main only. Adapter has no merge/delete/force-push/deploy/publish methods.- **Not verified:** No live GitHub App installation token with write permissions; no real App-based branch/file/PR write; no GitHub App settings update or installation reauthorization.
+- **Implemented:** One-repository installation-token request; explicit Contents write / Pull requests write / Issues read / Metadata read checks; PKCS#8 and RSA PKCS#1 PEM parsing; feature/* branch creation from main; exact write_scope path updates; deny .github, Wrangler, secrets, environment and credential/token paths; PR creation to main only. Adapter has no merge/delete/force-push/deploy/publish methods.
+- **Not verified:** No live GitHub App installation token with write permissions; no real App-based branch/file/PR write; no GitHub App settings update or installation reauthorization.
 - **Cloudflare blocker:** No Cloudflare management/deployment connector or authenticated session available in this environment. No private runtime Worker, D1 binding/service binding deployment, callback secret, GitHub App runtime secrets or production configuration changed.
 - **Remaining:** App permission update and reauthorization; private executor/model runtime; callback timeout/reconciliation; Cloudflare deployment and live D1/callback tests; end-to-end execution. Automatic ChatGPT wake-up remains NOT VERIFIED.
 - **Status:** PR #165 merge, CI and main read-back PASS. Scoped GitHub App write adapter code PASS. Actual GitHub App write capability, private runtime and live Trigger System remain BLOCKED/NOT VERIFIED.
