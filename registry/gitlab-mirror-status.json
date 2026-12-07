@@ -12,14 +12,14 @@
       "action": "Do not create a duplicate mirror until a canonical GitLab namespace/target is selected."
     },
     {
-      "source": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+      "source": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
       "source_commit": null,
       "gitlab_project": null,
       "status": "NO_MATCH_FOUND",
       "action": "No matching GitLab project found by exact search."
     },
     {
-      "source": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "source": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "source_repository_id": 1397728099,
       "source_commit": "a39bc944744c806801c233141b650490a2024565",
       "gitlab_project": "trttnews24bd-group/Cocvghuj-trtt-news-bot",
@@ -31,7 +31,7 @@
       "action": "Do not treat as backup; source path and main commit differ. Reconcile canonical source and import lineage before any write."
     },
     {
-      "source": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "source": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "gitlab_project": "Cocvghuj/Cocvghuj-trtt-news-bot-fix-deletion_scheduled-88270736",
       "gitlab_project_id": 88270736,
       "status": "DUPLICATE_MARKED_FOR_DELETION",
