@@ -50,6 +50,10 @@ The following were reported by GitHub API metadata as not forks, but this alone 
 
 GitHub PR executor, GitLab mirror/restore verifier, Blogger theme installer, live publisher, Telegram sender, payment processor, cloud SaaS auth/database/billing and production deployment orchestrator.
 
+## Metadata pilot scope
+
+The Batch-01 metadata workflow runs only for repositories with exactly one explicit provisional read-only capability contract: the Publishing Website and the newspaper-bot fork. Other Batch-01 candidates remain in the review queue and are not routed until their own contracts exist. An integration dossier or registry entry alone is not an execution contract.
+
 ## Verification
 
 python scripts/validate_engine_registry.py checks the 192-record inventory, repository IDs, visibility counts, safe operations, engine references, disabled runtime and approval gates. GitHub Actions runs the validator and tests on pull requests.
