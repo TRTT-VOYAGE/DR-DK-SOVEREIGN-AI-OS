@@ -62,6 +62,10 @@ The figures are computed and validated against the JSON; they are not manually p
 - Production/live status requires an actual deployed endpoint/service, authenticated real request, durable state read-back, terminal callback/result, and independently inspectable run evidence.
 - Current production ingress, D1, private runtime, Agent Executor, cross-repository fan-out and hosted AI/model invocation are NOT VERIFIED. Do not mark them live until a real service test succeeds.
 
+### Read-only live ingress probe
+
+A manual-only GitHub Actions workflow, live-runtime-smoke-test.yml, now calls the deployed ingress origin over HTTPS and performs real GET requests to /healthz and /readyz. It records HTTP status and readiness in a non-secret artifact. It does not queue a task, mutate data, invoke a model or claim full end-to-end execution. The workflow has not yet been manually dispatched in this PR; live service status remains NOT VERIFIED until that real run succeeds.
+
 ## 6. Required change lifecycle
 
 1. Retrieve relevant memory and inspect live repository metadata, current default branch, open PRs, Actions and existing code.
