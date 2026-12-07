@@ -22,17 +22,17 @@
       "source": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "source_repository_id": 1397728099,
       "source_commit": "a39bc944744c806801c233141b650490a2024565",
-      "gitlab_project": "trttnews24bd-group/Cocvghuj-trtt-news-bot",
+      "gitlab_project": "trttnews24bd-group/private-project-88270725",
       "gitlab_project_id": 88270725,
       "gitlab_visibility": "private",
       "gitlab_commit": "95cff41c0ca8453c6e8519f6f59899d5b576edc5",
-      "gitlab_import_source": "Cocvghuj/Cocvghuj-trtt-news-bot",
+      "gitlab_import_source": "legacy-github-import-source-unverified",
       "status": "DIVERGED_NOT_VERIFIED",
       "action": "Do not treat as backup; source path and main commit differ. Reconcile canonical source and import lineage before any write."
     },
     {
       "source": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
-      "gitlab_project": "Cocvghuj/Cocvghuj-trtt-news-bot-fix-deletion_scheduled-88270736",
+      "gitlab_project": "legacy-github-import-source-unverified-fix-deletion_scheduled-88270736",
       "gitlab_project_id": 88270736,
       "status": "DUPLICATE_MARKED_FOR_DELETION",
       "action": "No changes made; preserve evidence and confirm whether project is intentionally pending deletion."
