@@ -5147,6 +5147,90 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Safety:** No direct main write, deployment, secret change or production setting change.
 
 
+## 2026-12-07 — Owner-authored The-Rules repository registered as policy input
+
+- **Owner / project:** ABU TAHER — TRTT VOYAGE; DR-TRTT-OPS-001.
+- **Source repository:** https://github.com/TRTT-VOYAGE/The-Rules
+- **Ownership/access evidence:** GitHub repository search verified owner `TRTT-VOYAGE`, repository ID `1487013965`, public visibility, default branch `main`; authenticated connection reported admin/maintain/push permissions.
+- **Source file:** `README.md`; blob SHA `b133c81384159bef06acee3729f50e0033ea86d4`; latest observed README commit `33b3db1559c1357ac2b847450add49bcac46cea0` (2026-12-07 12:30:24 UTC).
+- **Owner-authored principles recorded:** (1) tell the truth; (2) prove work with code/evidence, not claims; (3) do not cheat or deceive; (4) value love; (5) conduct honest business and do not exploit poor people; (6) treat people respectfully, including when insulted.
+- **Operational interpretation:** Apply truthfulness, evidence-first delivery, anti-fabrication, ethical conduct and respectful communication across the Owner-authorized TRTT scope. These principles do not grant new repository permissions or override security, privacy, licensing, human-approval, feature-branch/PR, or no-direct-main safeguards.
+- **Repository inspection:** Only `main` branch was returned by branch search; no open PRs were returned by the repository-scoped open-PR search. README read-back PASS. No Actions workflow or automated test execution was established in this inspection.
+- **Change boundary:** This entry records the Owner's source rules in OS memory; it does not modify the source repository, rewrite earlier memory, change production, or claim that all repositories have been updated.
+- **OS memory update:** Proposed on feature branch `feature/record-the-rules-owner-policy-20261207`; PR and final read-back status to be recorded after creation.
+- **Tests:** Documentation-only memory entry; automated tests NOT RUN. GitHub CI/checks pending PR creation.
+- **Status:** SOURCE VERIFIED; OS MEMORY UPDATE PROPOSED; OWNER MERGE REQUIRED.
+
+
+## 2026-12-07 — Diamond King authoring-partner delegation and repository preservation
+
+- **Task marker:** diamond-king-authoring-partner-policy-20261207
+- **Owner instruction:** The Owner describes Diamond King as more than an AI agent: Diamond King is the designated authoring and engineering partner for the Owner's GitHub work. The Owner delegates broad execution responsibility within the permissions and scope they authorize.
+- **Role interpretation:** Diamond King may inspect, write, improve, review, test, document, organize, and coordinate work across authorized repositories; prepare feature branches and Pull Requests; and maintain evidence-based OS memory. For a clear instruction, complete all safe and authorized parts in one coherent pass rather than repeatedly asking the Owner to restate the same request.
+- **Repository preservation:** Never delete any Owner repository. Preserve repository identity, history, code, data, and existing work. No repository deletion is authorized by this delegation.
+- **Authority boundary:** Broad authoring authority does not bypass GitHub permissions, security controls, privacy, licensing, applicable law, or human approval requirements. Continue using feature branches and Pull Requests; do not push directly to main. Merge, deployment, publishing, secrets, production settings, destructive file changes, and other sensitive operations remain subject to the applicable explicit authorization and safeguards.
+- **Evidence standard:** Report actual files, branches, commits, PRs, read-back, and test/Actions results. Use PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED / WAITING FOR OWNER accurately. Never claim an integration is operational without testing it against the real service.
+- **Prior-entry reconciliation:** The preceding The-Rules policy entry described the OS memory update as proposed and owner-merge-required. That entry was subsequently merged through PR #453 (merge commit `d95b15e10cb86f3e46b8478f66502fb0de562293`); the merged memory file was read back at blob SHA `9449275124ffded6278dcb20dc54f227453967b7`. This addendum corrects the historical status without rewriting the earlier entry.
+- **Source policy:** The six Owner-authored principles in `TRTT-VOYAGE/The-Rules` remain the policy foundation: truth, code/evidence, no cheating, love, honest business, and respect.
+- **Wiki status:** A consolidated Wiki Home draft is prepared for Owner use; this memory entry does not claim that a native GitHub Wiki page was published.
+- **Change boundary:** Documentation/memory only. No repository was deleted, transferred, archived, renamed, or merged into another repository. No production deployment, secret change, or external publishing was performed.
+- **Tests:** Automated code tests NOT RUN (append-only documentation update). Exact-head GitHub Actions checks to be recorded after PR creation.
+- **Status:** OWNER POLICY RECORDED IN PROPOSED MEMORY CHANGE; verification and merge evidence to follow.
+
+
+## 2026-12-07 — TRTT-Python-100 repository registered in DR-DK OS memory
+
+- **Task marker:** trtt-python-100-repository-registration-20261207
+- **Owner instruction:** The Owner identified `TRTT-VOYAGE/TRTT-Python-100` as one of the Owner's repositories and instructed the OS to register the repository through the merge workflow.
+- **Live repository evidence:** GitHub repository search verified exact full name `TRTT-VOYAGE/TRTT-Python-100`, owner `TRTT-VOYAGE`, repository ID `1487214107`, public visibility, unarchived status, default branch `main`, and authenticated admin/maintain/push permissions.
+- **Initial source state:** Repository size 0 KB; only branch returned was `main`; latest commit is `7004e247841b9338aefe42c02372f5c456a0b6a7` (Initial commit); README blob SHA `7309c2187ed5a747dfa08ac06fafad167ecdf283`, content currently only `# TRTT-Python-100`; no open PRs returned.
+- **Registry meaning:** This is a newly owner-identified Python learning/build repository in the TRTT ecosystem. Registration in OS memory is not a claim that the Python curriculum, applications, CI, tests, or cross-repository runtime integration already exist.
+- **Preservation:** Keep this repository independent. Do not delete, archive, transfer, rename, or merge its source history into another repository. No code or README changes are included in this OS-memory registration.
+- **Change boundary:** Append-only memory update in the DR-DK OS repository only; no changes to TRTT-Python-100 main, no deployment, no secret or production setting changes.
+- **Tests:** Python/code tests NOT RUN; source repository currently contains only a heading README. Memory-file read-back and PR/Actions evidence to be recorded after branch creation.
+- **Status:** REPOSITORY OWNERSHIP AND INITIAL STATE VERIFIED; OS MEMORY REGISTRATION PROPOSED.
+
+
+## 2026-12-07 — TRTT-Python-100 registration evidence and audit correction
+
+- **Task marker:** trtt-python-100-memory-evidence-20261207
+- **Owner's gift/context:** The Owner described `TRTT-VOYAGE/TRTT-Python-100` as a repository created as a gift for Diamond King and asked that it be remembered in the DR-DK OS.
+- **Repository purpose (direction, not implementation claim):** The previously discussed direction is a Python Engineering Lab with a 100-stage learning/build path spanning Python fundamentals, automation, APIs/GitHub, AI/data, and practical software projects. This is a proposed purpose; the current repository does not yet contain that curriculum or implementation.
+- **Source repository verification:** Exact repository `TRTT-VOYAGE/TRTT-Python-100`; repository ID `1487214107`; owner `TRTT-VOYAGE`; public, unarchived, default branch `main`; authenticated permissions admin/maintain/pull/push/triage all true.
+- **Source read-back:** README on `main` is exactly `# TRTT-Python-100`; blob SHA `7309c2187ed5a747dfa08ac06fafad167ecdf283`. Repository size was 0 KB at inspection. No repository-scoped PRs were returned. No curriculum files, Python source, CI workflow, or tests were verified.
+- **Existing OS memory registration:** The registration entry above is already present on OS `main`, blob SHA `3a4ccd682f796f01f972269d843866f656058d45`, in commit `6c416a77dfda8e8cf8a0585909e89ad77a67774f` (message: `docs(memory): register TRTT-Python-100`). GitHub reports that commit on `main`; the available PR search returned no associated registration PR. Therefore, the original entry is present on main, but it is not represented as a PR-reviewed merge in the evidence available for this audit. This addendum is submitted through a feature-branch PR to preserve the Owner's review-first rule and transparently correct the audit trail.
+- **Actions evidence for the existing main commit:** Six workflows completed with conclusion `success`: 100 Trigger Execution Worker; Diamond King Hub Validation; DR-DK Auto-Pilot; DR-DK Governance Contract Validation; Read-only Metadata API Proposal Validation; Godown Promotion Gate. These are GitHub Actions results for the OS memory commit, not Python project tests.
+- **Python tests:** NOT TESTED; no Python source or test suite was found in the inspected repository state. Cross-repository runtime integration: NOT VERIFIED.
+- **Preservation:** TRTT-Python-100 remains an independent repository. No source files, README, settings, secrets, deployments, or repository history were changed by this memory task. No repository was deleted, transferred, archived, renamed, or consolidated.
+- **Verification boundary:** OS memory read-back and the six Actions results are verified. This addendum itself is proposed on a feature branch; its PR checks and Owner merge remain pending.
+- **Status:** SOURCE REPOSITORY VERIFIED; EXISTING MAIN MEMORY ENTRY CONFIRMED; AUDIT CORRECTION PROPOSED FOR OWNER REVIEW.
+
+
+## 2026-12-07 — Consolidated Owner-identified repository inventory (11 repositories)
+
+- **Task marker:** owner-repository-inventory-11-consolidated-20261207
+- **Owner instruction:** The Owner asked that all identified own repositories be recorded together in DR-DK OS memory and submitted for one Owner-reviewed merge.
+- **Inventory boundary:** This is the current 11-repository core inventory already identified in this project: the nine designated DR-DK OS repositories plus the separately identified `The-Rules` and `TRTT-Python-100` repositories. It is not a claim that the Owner's entire GitHub account contains only 11 repositories.
+- **Live GitHub evidence:** On 2026-12-07, each exact repository endpoint was fetched successfully. All 11 report owner login `TRTT-VOYAGE`, `fork=false`, `archived=false`, and default branch `main`. The authenticated GitHub connection reports admin/maintain/pull/push/triage access for these repositories in the connected repository listing. GitHub's repository metadata does not independently identify the human who originally created each repository; the inventory records the Owner's identification together with the verified owner/access and non-fork metadata.
+- **Inventory (repository role is the current OS portfolio classification, not a claim that all integrations are live):**
+  1. **Publishing Website** — [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) — publishing/content website; public; repository ID `1397728099`.
+  2. **Parent OS** — [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) — governance, orchestration, GitOps and evidence-backed memory; public; repository ID `1475803227`.
+  3. **Operations / Command Center** — [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) — operator controls and OS command-center work; public; repository ID `1471727658`.
+  4. **Learning Journey** — [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-) — learning journey and progress evidence; public; repository ID `1474749756`.
+  5. **SaaS Portfolio** — [DR-DK-SAAS-NEW](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW) — SaaS portfolio and product work; public; repository ID `1475402329`.
+  6. **Founder Profile** — [ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER) — founder profile and public identity; public; repository ID `529331693`.
+  7. **Ideas Godown** — [DK-IDEAS-GODOWN](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN) — ideas and version-controlled planning memory; private; repository ID `1474891277`.
+  8. **Private Vault / Recovery** — [TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT) — private recovery and reference vault; private; repository ID `1471738231`.
+  9. **Backup** — [TRTT-VOYAGE-ALL-BACK-UP](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP) — backup repository; private; repository ID `1471725091`.
+  10. **Owner Rules / Governance Source** — [The-Rules](https://github.com/TRTT-VOYAGE/The-Rules) — Owner-authored principles and conduct rules; public; repository ID `1487013965`. Its policy registration was already merged to OS memory through PR #453 (merge commit `d95b15e10cb86f3e46b8478f66502fb0de562293`); this inventory links to that existing record rather than claiming a new source-repository change.
+  11. **Python Engineering Lab (planned curriculum)** — [TRTT-Python-100](https://github.com/TRTT-VOYAGE/TRTT-Python-100) — Owner-described gift and proposed 100-stage Python learning/build lab; public; repository ID `1487214107`. Its existing registration and evidence audit are documented in the preceding entries and PR #456; Python curriculum implementation and tests remain NOT VERIFIED / NOT TESTED.
+- **Preservation and scope:** This is a registry-only OS memory addition. No source repository was modified, deleted, archived, renamed, transferred, consolidated, or merged into another repository. Existing repository histories remain independent. No secrets, production settings, deployments, or external publishing were changed.
+- **Integration truth:** Inventory membership and repository access do not prove that the repositories are connected at runtime. Cross-repository orchestration, shared identity, automated task routing, and live integrations remain NOT VERIFIED unless supported by separate real-service tests.
+- **Verification:** Repository metadata read for all 11 exact names: PASS. `fork=false`, `archived=false`, owner login and default branch recorded from GitHub responses. Standalone code tests: NOT RUN (documentation-only registry update).
+- **Change workflow:** This consolidated append is added to the existing open feature branch `feature/trtt-python-100-memory-evidence-20261207` and existing PR #456. No duplicate PR is opened. Owner review and merge are required.
+- **Status:** 11-REPOSITORY CORE INVENTORY RECORDED IN PROPOSED APPEND-ONLY CHANGE; SOURCE METADATA VERIFIED; CROSS-REPOSITORY RUNTIME NOT VERIFIED; OWNER MERGE REQUIRED.
+
+
 ## 2026-12-07 — /readyz stale-deployment diagnosis and probe classification
 
 - Marker: drdk-readyz-stale-deployment-diagnostics-20261207
