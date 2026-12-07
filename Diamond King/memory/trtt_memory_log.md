@@ -5145,3 +5145,16 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Mergeability:** GitHub reported PR #451 OPEN / UNMERGED / mergeable=true at the validated head. Owner merge only; no merge performed.
 - **Production status:** NOT READY / NOT VERIFIED. Prior read-only observation remains /healthz HTTP 200 and /readyz HTTP 404. CI does not prove model invocation or cross-repository runtime.
 - **Safety:** No direct main write, deployment, secret change or production setting change.
+
+
+## 2026-12-07 — /readyz stale-deployment diagnosis and probe classification
+
+- Marker: drdk-readyz-stale-deployment-diagnostics-20261207
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- Current source: main commit 083aad0837d3ec5f039552982ad6b89f2d99dd7e; agent-bridge/worker.mjs contains GET /readyz; ingress Wrangler config targets that file and declares D1 + private-runtime bindings.
+- Route-introduction evidence: PR #202 merge commit 74e9e7c7efa405e02c745f2ec19e6684f1fa6f14, 2026-12-02 19:10:48 UTC.
+- Last recorded successful Cloudflare deployment evidence: Run #18, ID 46945151831, source commit e559ecfaa14ecfed0c3c6cf8ad06c26b8d124397, started 2026-12-02 18:54:33 UTC; ingress version fc67e35b-ca5a-4934-9ee9-01df4d128f2f. This deployment predates the route-introduction merge.
+- Diagnosis: stale deployed ingress code is the strongest explanation for the earlier /healthz=200, /readyz=404 observation. Current handler returns HTTP 503 for missing D1/runtime bindings, so a 404 indicates route/script/version/hostname mismatch rather than ordinary readiness degradation.
+- Live verification: NOT TESTED in this session; direct GET attempt was blocked by DNS resolution failure in the execution environment. Active Cloudflare version remains NOT VERIFIED.
+- Change: live probe now classifies /readyz HTTP 404 as readyz_route_not_found, includes likely causes and explicitly excludes missing bindings as the cause under the current handler contract. Added a unit test for /healthz=200 + /readyz=404.
+- Safety: feature branch only; no Cloudflare deployment, production setting, secret, D1 data or DNS changed. Owner authorization is required before deployment.
