@@ -13,6 +13,9 @@ on:
       - "docs/DK-100-TRIGGER-EXECUTION-PLAN.md"
       - "scripts/validate_drdk_operating_contract.mjs"
       - "tests/test_drdk_operating_contract.mjs"
+      - ".github/workflows/live-runtime-smoke-test.yml"
+      - "scripts/probe_live_kings_trigger_ingress.mjs"
+      - "tests/test_probe_live_kings_trigger_ingress.mjs"
       - "scripts/dk_os_ai_trigger.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
       - "tests/test_dk_trigger_foundation_pack.mjs"
@@ -263,3 +266,7 @@ jobs:
         run: node scripts/validate_drdk_operating_contract.mjs
       - name: Test unified DR-DK operating contract and fail-closed boundaries
         run: node --test tests/test_drdk_operating_contract.mjs
+      - name: Run live ingress probe unit tests
+        run: node --test tests/test_probe_live_kings_trigger_ingress.mjs
+      - name: Syntax-check live ingress probe
+        run: node --check scripts/probe_live_kings_trigger_ingress.mjs
