@@ -5239,3 +5239,12 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Security and scope:** Both workflows request only `contents: read`, use the immutable `actions/checkout` commit `11bd71901bbe5b1630ceea73d27597364c9af683`, and have job timeouts. No secrets, branch protection, repository settings, production state, deployments, publishing, or `main` branches were changed. No PR was merged.
 - **Interpretation:** Workflow success proves only the checks defined in each workflow. It does not prove secret scanning, push protection, Dependabot alerts, branch protection, vulnerability-reporting feature availability, or a full security certification. Those controls remain NOT VERIFIED unless separately inspected.
 - **Owner gate:** Both implementation PRs require Owner review and merge. The two repository PRs are separate because GitHub does not support one PR changing files in multiple repositories.
+
+
+### CI accuracy correction — final workflow revisions
+
+- During final review, the initial `git diff --check` steps in the two repository workflows were found to run without an explicit base/head range after checkout; that invocation did not validate the proposed PR patch. The earlier workflow successes are retained as historical run records, but they are not accepted as proof of patch-whitespace validation.
+- Both workflows were corrected to fetch full history and compare the actual pull-request base SHA to the head SHA (and to compare before/after SHAs for main-branch pushes). The actions/checkout dependency remains pinned to the same immutable commit.
+- **The-Rules final workflow head:** `a2858563b1194dcd95f6f9003ea3099ef9f80e5b`; exact-head GitHub Actions run [47869687063](https://github.com/TRTT-VOYAGE/The-Rules/actions/runs/47869687063): SUCCESS.
+- **TRTT-Python-100 corrected workflow head:** `1330606cd6cb2717ba292df1ce2a75892f449525`; exact-head run [47869705549](https://github.com/TRTT-VOYAGE/TRTT-Python-100/actions/runs/47869705549) was IN PROGRESS at the time this correction was appended; final outcome must be recorded only after the run completes.
+- PR descriptions were updated to disclose the initial CI-check limitation and identify the corrected final-head evidence. Both implementation PRs remain OPEN / UNMERGED.
