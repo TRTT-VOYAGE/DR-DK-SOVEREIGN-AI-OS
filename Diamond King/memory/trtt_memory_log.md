@@ -5354,3 +5354,12 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Branch safety:** All PRs remain open for Owner review; no main-branch write, merge, force-push, visibility change, secret access, deployment or production setting change was performed. Feature branches were 0 behind main at initial comparison.
 - **Limits / NOT VERIFIED:** Full recursive third-party source/license provenance scan (especially forked Ideas Godown modules and backup contents), historical secret scan, malware scan, GitHub secret scanning/push protection/Dependabot alerts activation, account 2FA, required branch protection/review enforcement, private vulnerability reporting availability, and backup encryption/restore drill. Branch-protection API requests returned 403 `Resource not accessible by integration`; ruleset API also returned a plan/feature 403 for private repositories. A policy-validation workflow passing is not a security certification.
 - **Owner gate:** Review and merge each repository PR. Account-level settings and any legal change to an open-source license require explicit Owner decision and appropriate GitHub permissions.
+
+
+### Follow-up verification — 2026-12-07
+
+- Re-fetched all 11 security/license PRs after the baseline batch. GitHub reports all 11 OPEN, UNMERGED and mergeable=true at this observation; no PR was merged or closed.
+- Repositories/PRs: DR-DK-SOVEREIGN-AI-OS #462; Command Center #368; TRTT-Python-100 #1; DR-DK-SAAS-NEW #24; Learning Journey #37; The-Rules #2; Private Vault #21; ABU-TAHER #33; Publishing Website #192; Ideas Godown #41; All Back-Up #6.
+- Branch-protection read attempt: BLOCKED — GitHub API returned 403 Resource not accessible by integration. This is an access limitation, not evidence that protection is disabled or enabled.
+- No account-level security settings, secrets, default branches, production settings, deployments, or public publishing were changed. Dependabot processing, secret scanning/push protection, required-review enforcement, 2FA and restore drills remain NOT VERIFIED / NOT TESTED.
+- Owner review and merge remain required. Exact PR head and final checks must be re-verified after any subsequent branch update or before merge.
