@@ -11,7 +11,7 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: independent-code-review-${{ github.event.pull_request.number }}
+  group: independent-code-review-\${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
             const pull_number = context.payload.pull_request?.number;
             if (!pull_number) { core.setFailed("Pull request number is unavailable."); return; }
             const { data: pr } = await github.rest.pulls.get({ owner: context.repo.owner, repo: context.repo.repo, pull_number });
-            const codePattern = /^(agent-bridge|apps|core|scripts|tests|config|schemas)\\/|^\\.github\\/workflows\\/|\\.(mjs|c|h|py|js|jsx|ts|tsx|sql|toml)$/i;
+            const codePattern = /^(agent-bridge|apps|core|scripts|tests|config|schemas)\/|^\.github\/workflows\/|\.(mjs|c|h|py|js|jsx|ts|tsx|sql|toml)$/i;
             const files = await github.paginate(github.rest.pulls.listFiles, { owner: context.repo.owner, repo: context.repo.repo, pull_number, per_page: 100 });
             const codeFiles = files.filter(f => codePattern.test(f.filename));
             if (!codeFiles.length) {
@@ -50,10 +50,10 @@ jobs:
             const changesRequested = independent.some(([, review]) => review.state === "CHANGES_REQUESTED");
             const approvals = independent.filter(([, review]) => review.state === "APPROVED");
             const table = [
-              { data: ["Executable files changed", String(codeFiles.length)] },
-              { data: ["PR author", author] },
-              { data: ["Independent approvals", String(approvals.length)] },
-              { data: ["Self-approval", "Excluded"] }
+              ["Executable files changed", String(codeFiles.length)],
+              ["PR author", author],
+              ["Independent approvals", String(approvals.length)],
+              ["Self-approval", "Excluded"]
             ];
             if (changesRequested) {
               await core.summary.addHeading("Code review: FAIL").addTable(table).addRaw("An independent reviewer has an outstanding CHANGES_REQUESTED review.").write();
