@@ -59,7 +59,7 @@ jobs:
           name: drdk-headless-content-review-${{ github.run_id }}
           path: content/review-packages
       - name: Open or update a draft PR
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/headless-content-review
