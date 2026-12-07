@@ -1,0 +1,54 @@
+name: Security Automation Config Validation
+
+on:
+  pull_request:
+    paths:
+      - ".github/CODEOWNERS"
+      - ".github/dependabot.yml"
+      - ".github/workflows/security-automation-config-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-automation-config-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-security-automation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+
+      - name: Validate Dependabot YAML and ecosystem coverage
+        run: |
+          ruby <<'RUBY'
+          require "yaml"
+
+          config = YAML.load_file(".github/dependabot.yml")
+          expected = [
+            ["github-actions", "/"],
+            ["cargo", "/core"],
+            ["gradle", "/core/native/android/jni-harness"],
+            ["gradle", "/core/native/android/jni-harness/app"],
+            ["npm", "/products/trtt-world-racing"]
+          ]
+          actual = config.fetch("updates").map do |entry|
+            [entry.fetch("package-ecosystem"), entry.fetch("directory")]
+          end
+
+          abort "Dependabot schema version must be 2" unless config.fetch("version") == 2
+          abort "Dependabot ecosystem paths do not match inspected manifests" unless actual == expected
+          config.fetch("updates").each do |entry|
+            abort "Every ecosystem must use weekly updates" unless entry.dig("schedule", "interval") == "weekly"
+            abort "Every ecosystem must cap open PRs at five" unless entry.fetch("open-pull-requests-limit") == 5
+          end
+          puts "PASS: Dependabot YAML parses and all five ecosystem paths/policies match."
+          RUBY
+
+      - name: Validate default CODEOWNERS route
+        run: |
+          grep -Fxq '* @TRTT-VOYAGE' .github/CODEOWNERS
+          echo "PASS: default CODEOWNERS route points to @TRTT-VOYAGE."
