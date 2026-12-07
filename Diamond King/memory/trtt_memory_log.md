@@ -5250,3 +5250,16 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - README navigation validation: PASS — blueprint link resolves as the intended relative path and the portfolio label says ELEVEN CORE REPOSITORIES.
 - Append-only memory marker read-back: PASS.
 - Exact branch read-back completed for the blueprint, README and memory before PR creation. Documentation-only; no runtime or repository-setting test was run.
+
+
+## 2026-12-07 — Read-only 11-repository security baseline audit
+
+- Marker: drdk-11-repository-security-baseline-audit-20261207
+- Audit report: docs/11-REPOSITORY-SECURITY-BASELINE-AUDIT-2026-12-07.md
+- Scope: read-only GitHub file/configuration inventory for the 11 core repositories; no settings, source code, secrets, deployment, publication or other-repository files changed.
+- Findings: SECURITY.md 9/11; CODEOWNERS 1/11 (Private Vault only; its @TRTT-VOYAGE target is not a verified user/team reviewer mapping); Dependabot config 2/11 (Command Center and Private Vault, GitHub Actions ecosystem only); workflows directories 9/11; CONTRIBUTING.md 6/11.
+- Missing SECURITY.md and workflow directories: The-Rules and TRTT-Python-100. Missing CONTRIBUTING.md: Ideas Godown, Private Vault, All Back-Up, The-Rules and TRTT-Python-100.
+- Rulesets: one active ruleset observed in Publishing Website (TRTT Main Protection); other accessible public repositories returned no rulesets. Private ruleset API calls were blocked by GitHub plan/feature limitation.
+- Classic branch protection: NOT VERIFIED; API returned 403 Resource not accessible by integration for all 11. Secret scanning, push protection and Dependabot alert status NOT VERIFIED. Fleet-wide workflow runs and restore drills NOT TESTED.
+- README navigation updated to link the audit report. Structural validation and branch read-back to be completed before PR update.
+- Approval boundary: existing PR #457 only; no new PR, no direct main write, no merge.
