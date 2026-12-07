@@ -48,5 +48,8 @@
     "NOT VERIFIED",
     "BLOCKED",
     "WAITING_FOR_OWNER"
-  ]
+  ],
+  "live_smoke_workflow": ".github/workflows/live-runtime-smoke-test.yml",
+  "live_probe_script": "scripts/probe_live_kings_trigger_ingress.mjs",
+  "live_probe_tests": "tests/test_probe_live_kings_trigger_ingress.mjs"
 }
