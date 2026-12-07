@@ -4982,3 +4982,14 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - The previous identity-related test failure was fixed: the final Vault's frozen endpoint assertion now expects `https://trttvoyage.vercel.app/api/answer`, matching the updated runtime. PR Asset & Syntax Validation is now SUCCESS.
 - Current PRs remain open/unmerged: Publishing Website #191, Command Center #367, Founder Profile #32, OS-AI #450, and memory record #449. No merge performed.
 - Marker: `canonical-identity-sweep-final-ci-20261207`
+
+
+## 2026-12-07 — Publishing Website validation correction
+
+- Latest Publishing Website PR #191 head: `8ba4c61b600a0d06cb9d12b1240dacd7685e3d5a`, OPEN / UNMERGED / mergeable, 43 files changed.
+- Exact-head PR checks: Documentation Build, PR Asset & Syntax Validation, GitHub Pages Safe Build, Next.js app validation, Blogger HTML Draft Validation, Blogger Dark Mode Validation and T4 Blog Source Validation = SUCCESS. Protected V106 check = SKIPPED by owner-only condition.
+- Exact-head TRTT Repository CI = FAILURE: 117/118 Python regression tests passed; the sole failure is `test_daily_route_queue_has_30_contiguous_draft_days`. The current queue ends 2026-12-06 while runner date is 2026-12-07. This is a pre-existing stale 30-day draft queue and is unrelated to identity replacement. No queue dates/routes were altered because that would change publishing data outside the identity scope.
+- Push workflow `.github/workflows/trtt-news-draft.yml` failed without returning job records; root cause NOT VERIFIED. Main PR validation workflows above are separate and have the results stated.
+- The previous memory entry's statement that all Publishing Website validation had passed was too broad; this correction supersedes that statement for the current head.
+- No merge, production deployment, Blogger publishing, DNS, account settings, secrets or GitHub Pages destination changes.
+- Marker: `publishing-pr191-ci-correction-20261207`
