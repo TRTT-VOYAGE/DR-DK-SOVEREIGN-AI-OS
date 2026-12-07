@@ -5254,3 +5254,33 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Read-back:** probe, regression tests, Agent Bridge documentation and append-only memory fetched from the feature branch. PR compare: 4 commits ahead, 0 behind, 4 changed files before this memory-only evidence append; mergeable=true, OPEN / UNMERGED.
 - **Runtime:** direct endpoint GET remains NOT TESTED in this session due DNS resolution failure; Cloudflare active version remains NOT VERIFIED. No production deployment or settings change.
 - **Note:** this append-only memory update creates a new PR head and therefore requires fresh CI on the final head; prior exact-head CI evidence applies to the code before this memory-only append.
+
+
+## 2026-12-07 — 11-repository Open-Source Licensing Blueprint
+
+- **Task marker:** trtt-11-repository-open-source-license-blueprint-20261207
+- **Owner objective:** Make eligible TRTT first-party software freely available to independent developers for use, study, modification and redistribution; preserve genuine open-source licensing while preventing spam and abuse in community spaces.
+- **Blueprint:** `docs/11-REPOSITORY-OPEN-SOURCE-LICENSE-BLUEPRINT.md`; linked from OS README. Blueprint commit: `f98ad57e8836c968647f16b5567ab03b2078eb3e`; README link commit: `79b2a4684427d0217c64f173cf8185f84fd6ec5f`.
+- **Root-file audit:** Read root LICENSE and README from all 11 exact repositories on their main branches. Six have a first-party-scoped MIT license: Publishing Website, DR-DK OS, Command Center, Learning Journey, DR-DK SaaS, ABU-TAHER. The-Rules and TRTT-Python-100 have no root LICENSE file. Ideas Godown has a proprietary first-party materials notice; Private Vault has a proprietary software/documentation license; All Back-Up has a proprietary first-party materials notice and preserves upstream snapshot licenses.
+- **Visibility:** Eight public and three private. The private repositories are Ideas Godown, Private Vault and All Back-Up. No visibility changes were made. The three private repositories are explicitly excluded from automatic public release; curated components may be considered only after provenance, privacy and Owner review.
+- **License recommendation:** Preserve existing MIT grants unless all relevant copyright holders authorize relicensing. For new eligible first-party developer code, recommend unmodified Apache-2.0; consider CC BY 4.0 for independently reusable documentation. Do not modify standard license texts or insert anti-spam/field-of-use clauses.
+- **Open-source boundary:** OSI rules do not allow field-of-use or person/group restrictions. Spam/abuse prevention belongs in Code of Conduct, contribution moderation, GitHub abuse reporting, security controls and separate terms for TRTT-operated hosted services, not in an OSI-approved software license.
+- **README modification:** Recommend allowing developers to modify the entire licensed README/documentation, with required notices/attribution and clear change marking. No arbitrary 50% cap is proposed; a fixed percentage rule is not a standard open-source licensing requirement.
+- **Not tested:** No recursive dependency/license scan, submodule scan, Git-history scan, binary asset/model/dataset provenance audit, secret scan or full copyright-chain verification was performed. No root license was changed and no license is claimed to cover third-party or unclear-provenance material.
+- **Change boundary:** One documentation blueprint and one OS README link in this feature branch; append-only memory update. No changes to the 11 source repositories' LICENSE files, visibility, secrets, branch protection, deployments or production settings. No main-branch push or merge.
+- **Owner gate:** This blueprint is submitted in one OS repository PR for review. Actual relicensing, adding root LICENSE files, and any visibility change require separate explicit Owner approval and repository-specific implementation PRs after provenance review.
+- **Status:** ROOT LICENSE INVENTORY VERIFIED FOR 11 REPOSITORIES; BLUEPRINT DOCUMENTED; RECURSIVE PROVENANCE AUDIT NOT TESTED; LICENSE CHANGES NOT MADE; OWNER REVIEW REQUIRED.
+
+
+### Final PR and CI verification — 11-repository licensing blueprint
+
+- **PR:** [#459 — 11-repository open-source licensing blueprint](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/459), branch `docs/11-repo-open-source-license-blueprint`, base `main`.
+- **Verified head before this evidence addendum:** `d0f95f0d6d803571fd7ed9ba864bdf59b517dd35`; base `3ebc35f3467e16751e6842df35fc4ead811d0e57`; compare status AHEAD, 3 commits ahead, 0 behind.
+- **Changed files:** `docs/11-REPOSITORY-OPEN-SOURCE-LICENSE-BLUEPRINT.md` (168 lines added), `README.md` (blueprint link), and this append-only memory log. PR snapshot: 3 files, 185 additions, 0 deletions.
+- **Actions:** 8/8 workflows completed SUCCESS for exact head `d0f95f0d6d803571fd7ed9ba864bdf59b517dd35`: Independent Code Review Gate, Diamond King Hub Validation, Local Brain Starter CI, Godown Promotion Gate, Documentation Build, Clickable 100-Trigger Control Panel, Read-only Metadata API Proposal Validation, and Governance Contract Validation.
+- **Read-back:** Blueprint document, README link, and append-only memory entry fetched from the feature branch. PASS.
+- **Audit baseline:** 11 exact repositories; six first-party-scoped MIT root licenses; two public repositories without root LICENSE (The-Rules and TRTT-Python-100); three private repositories with proprietary notices (Ideas Godown, Private Vault, All Back-Up); eight public and three private.
+- **Licensing design:** Preserve existing MIT grants; recommend unmodified Apache-2.0 for new eligible first-party developer code; consider CC BY 4.0 for independently reusable documentation; no arbitrary 50% README modification cap; require attribution and applicable notices; moderate spam in community/service operations rather than restricting software use in an OSI-approved license.
+- **Reference verification:** Open Source Initiative Open Source Definition and FAQ; Creative Commons CC BY 4.0; OpenAI's official gpt-oss licensing page confirms Apache-2.0 and a separate gpt-oss usage policy. These references support the blueprint's licensing distinctions, not a claim that all OpenAI products use Apache-2.0.
+- **Not tested:** recursive source/dependency/submodule/history/asset license scan; full copyright-chain verification; secret/privacy scan. No root license, repository visibility, branch protection, secrets, deployment or production setting was changed.
+- **Status:** PR OPEN / UNMERGED; mergeable at the time of verification; Owner review required. This PR is a blueprint only and does not apply or relicense any repository.
