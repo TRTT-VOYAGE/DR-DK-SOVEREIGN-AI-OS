@@ -31,3 +31,14 @@ test("probe stops after health failure and never queues a task",async()=>{
  const result=await runLiveIngressProbe({fetchImpl:async()=>{calls++;return response(404,{error:"not found"});}});
  assert.equal(calls,1);assert.equal(result.production_ready,false);assert.ok(result.limitations.some(x=>x.includes("no task is queued")));
 });
+
+
+test("HTTP 404 on /readyz identifies a route/deployment mismatch, not a binding-readiness failure",async()=>{
+ const result=await runLiveIngressProbe({fetchImpl:async url=>url.endsWith("/healthz")?response(200,{status:"alive",readiness:"not_checked"}):response(404,{error:"not found"})});
+ assert.equal(result.status,"FAIL");
+ assert.equal(result.production_service_reachable,true);
+ assert.equal(result.production_ready,false);
+ assert.equal(result.diagnostic.code,"readyz_route_not_found");
+ assert.ok(result.diagnostic.likely_causes.some(x=>x.includes("predates the /readyz route")));
+ assert.ok(result.diagnostic.excluded_by_current_source_contract.some(x=>x.includes("HTTP 503")));
+});
