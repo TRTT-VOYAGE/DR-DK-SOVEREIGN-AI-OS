@@ -4868,3 +4868,11 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Production endpoint observation:** /healthz HTTP 200; /readyz HTTP 404; service readiness FAIL / NOT READY. No model invocation or full runtime is claimed.
 - **PR/main/demo split:** PR #445 remains open/unmerged; PR #443 is merged; dashboard/HTML is interface/prototype; production end-to-end execution remains NOT TESTED.
 - **No aggregate 300/420 trigger total is asserted.** The 100-ID and 220-target programmes remain separate until the Owner chooses a unified numbering policy.
+
+
+## 2026-12-07 — Governance source-of-truth discrepancy
+
+- Command Center governance says Command Center is canonical for shared OS rules/memory; OS-AI master prompt says DR-DK-SOVEREIGN-AI-OS is canonical for master rules, memory, registry and orchestration. Conflicting authority statements recorded in the master ledger; neither silently overwritten.
+- Command Center PR #285 is verified merged (`78b14a7273e2ad7134dc7945e22d615eed108b11`), but the governance document header still labels itself “Proposed by Pull Request”; this header is stale.
+- 100-ID OS-AI registry and 220-target Command Center programme remain separate. A single total requires an Owner-approved ID crosswalk and deduplication.
+- Marker: drdk-governance-source-of-truth-conflict-20261207
