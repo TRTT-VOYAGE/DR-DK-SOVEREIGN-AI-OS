@@ -5189,3 +5189,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Change boundary:** Append-only memory update in the DR-DK OS repository only; no changes to TRTT-Python-100 main, no deployment, no secret or production setting changes.
 - **Tests:** Python/code tests NOT RUN; source repository currently contains only a heading README. Memory-file read-back and PR/Actions evidence to be recorded after branch creation.
 - **Status:** REPOSITORY OWNERSHIP AND INITIAL STATE VERIFIED; OS MEMORY REGISTRATION PROPOSED.
+
+
+## 2026-12-07 — TRTT-Python-100 registration evidence and audit correction
+
+- **Task marker:** trtt-python-100-memory-evidence-20261207
+- **Owner's gift/context:** The Owner described `TRTT-VOYAGE/TRTT-Python-100` as a repository created as a gift for Diamond King and asked that it be remembered in the DR-DK OS.
+- **Repository purpose (direction, not implementation claim):** The previously discussed direction is a Python Engineering Lab with a 100-stage learning/build path spanning Python fundamentals, automation, APIs/GitHub, AI/data, and practical software projects. This is a proposed purpose; the current repository does not yet contain that curriculum or implementation.
+- **Source repository verification:** Exact repository `TRTT-VOYAGE/TRTT-Python-100`; repository ID `1487214107`; owner `TRTT-VOYAGE`; public, unarchived, default branch `main`; authenticated permissions admin/maintain/pull/push/triage all true.
+- **Source read-back:** README on `main` is exactly `# TRTT-Python-100`; blob SHA `7309c2187ed5a747dfa08ac06fafad167ecdf283`. Repository size was 0 KB at inspection. No repository-scoped PRs were returned. No curriculum files, Python source, CI workflow, or tests were verified.
+- **Existing OS memory registration:** The registration entry above is already present on OS `main`, blob SHA `3a4ccd682f796f01f972269d843866f656058d45`, in commit `6c416a77dfda8e8cf8a0585909e89ad77a67774f` (message: `docs(memory): register TRTT-Python-100`). GitHub reports that commit on `main`; the available PR search returned no associated registration PR. Therefore, the original entry is present on main, but it is not represented as a PR-reviewed merge in the evidence available for this audit. This addendum is submitted through a feature-branch PR to preserve the Owner's review-first rule and transparently correct the audit trail.
+- **Actions evidence for the existing main commit:** Six workflows completed with conclusion `success`: 100 Trigger Execution Worker; Diamond King Hub Validation; DR-DK Auto-Pilot; DR-DK Governance Contract Validation; Read-only Metadata API Proposal Validation; Godown Promotion Gate. These are GitHub Actions results for the OS memory commit, not Python project tests.
+- **Python tests:** NOT TESTED; no Python source or test suite was found in the inspected repository state. Cross-repository runtime integration: NOT VERIFIED.
+- **Preservation:** TRTT-Python-100 remains an independent repository. No source files, README, settings, secrets, deployments, or repository history were changed by this memory task. No repository was deleted, transferred, archived, renamed, or consolidated.
+- **Verification boundary:** OS memory read-back and the six Actions results are verified. This addendum itself is proposed on a feature branch; its PR checks and Owner merge remain pending.
+- **Status:** SOURCE REPOSITORY VERIFIED; EXISTING MAIN MEMORY ENTRY CONFIRMED; AUDIT CORRECTION PROPOSED FOR OWNER REVIEW.
