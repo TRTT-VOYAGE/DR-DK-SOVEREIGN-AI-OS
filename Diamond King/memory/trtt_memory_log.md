@@ -4769,3 +4769,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Readiness:** Cross-repository runtime and all external integrations remain NOT TESTED. Pattern-based secret scanning is not exhaustive; license screening is not legal clearance; model usage estimates are not billing records.
 - **Marker:** `t009-036-038-039-043-049-foundation-pack-20261207`
 
+## 2026-12-07 — T-9–T-49 foundation pack exact-head CI evidence
+
+- **PR:** #443, main-targeted, OPEN / UNMERGED.
+- **Verified implementation head:** `9429bffd9c46b64f4163eb7c9081039125cc615b`.
+- **Governance Contract Validation:** run [#47770436673](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47770436673) completed SUCCESS on this exact head.
+- **T-9–T-49 focused suite:** `node --test tests/test_dk_trigger_foundation_pack.mjs` — **32/32 PASS**, 0 failed, 0 skipped.
+- **Syntax:** `node --check agent-bridge/trigger-foundation-pack.mjs` — **PASS**.
+- **Registry contract:** `node --test tests/test_dk_os_ai_trigger.mjs` — **6/6 PASS**; registry count 68 and IDs 1–68 implemented, IDs 69–100 planned.
+- **T-68 regression:** `node --test tests/test_database_migration_planner.mjs` — **10/10 PASS**; `node --check agent-bridge/database-migration-planner.mjs` — **PASS**.
+- **Execution Worker:** run [#47770436874](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47770436874) completed SUCCESS. The new T-9–T-49 workflow-dispatch execution branch was not exercised by this push event; the suite was independently run by Governance Contract Validation.
+- **Correction history:** An earlier exact-head run exposed the directory-prefix path validation defect in T-9. The path validator was corrected and the exact-head suite then passed 32/32.
+- **Boundary:** All tests validate deterministic caller-supplied-data contracts only. Live repository discovery, cross-repository dispatch, upstream/dependency network lookup, filesystem-wide secret scans, private-memory retrieval, model-provider contact, database connection/SQL execution, production deployment and publishing remain NOT TESTED.
+- **Exact-head caveat:** This evidence entry creates a new commit. The resulting new PR head must receive its own CI validation before final review handoff.
+- **Marker:** `t009-049-foundation-pack-exact-head-ci-20261207`
+
