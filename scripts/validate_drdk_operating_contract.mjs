@@ -50,7 +50,7 @@ export function validateOperatingContract(input){
  add(manifest?.live_probe_script==="scripts/probe_live_kings_trigger_ingress.mjs","manifest must register live probe script");
  add(liveWorkflow.includes("workflow_dispatch")&&liveWorkflow.includes("live-ingress-smoke"),"manual live ingress workflow missing");
  add(liveWorkflow.includes("probe_live_kings_trigger_ingress.mjs"),"live workflow is not wired to the real HTTP probe");
- add(liveProbeScript.includes('method:"GET"')&&liveProbeScript.includes('"/healthz"')&&liveProbeScript.includes('"/readyz"'),"live probe must perform GET healthz and readyz requests");
+ add(liveProbeScript.includes('method:"GET"')&&liveProbeScript.includes('["healthz","readyz"]'),"live probe must perform GET healthz and readyz requests");
  add(liveProbeScript.includes("production_ready:passed")&&liveProbeScript.includes("model_runtime_invoked:false"),"live probe receipt must separate ingress readiness from model invocation");
  add(!liveProbeScript.includes('method:"POST"'),"read-only live smoke probe must not queue or mutate tasks");
  add(liveProbeTests.includes("network failure")&&liveProbeTests.includes("readiness failure"),"live probe negative tests missing");
