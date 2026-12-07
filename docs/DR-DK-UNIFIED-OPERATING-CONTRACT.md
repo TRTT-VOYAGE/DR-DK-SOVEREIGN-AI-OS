@@ -66,6 +66,16 @@ The figures are computed and validated against the JSON; they are not manually p
 
 A manual-only GitHub Actions workflow, live-runtime-smoke-test.yml, now calls the deployed ingress origin over HTTPS and performs real GET requests to /healthz and /readyz. It records HTTP status and readiness in a non-secret artifact. It does not queue a task, mutate data, invoke a model or claim full end-to-end execution. The workflow has not yet been manually dispatched in this PR; live service status remains NOT VERIFIED until that real run succeeds.
 
+
+### Live endpoint observation — 2026-12-07 (read-only request)
+
+The exact-head Governance Contract Validation run #47777294714 inadvertently invoked the probe's CLI entry point while Node's test runner imported the module. The requests were real HTTPS GETs to the configured Cloudflare Worker origin, not fixtures:
+- GET /healthz returned HTTP 200 with status=alive — PASS (service reachable).
+- GET /readyz returned HTTP 404 with error=not found — FAIL (deployed service does not expose the expected readiness endpoint).
+- Overall readiness: FAIL / NOT READY. This is not a successful production integration test.
+- No task was queued, no state was mutated and no model was invoked.
+- The import-time CLI guard is corrected in this PR; future unit tests will use only injected fetch fixtures. A separate manual workflow remains the deliberate live-probe entry point.
+
 ## 6. Required change lifecycle
 
 1. Retrieve relevant memory and inspect live repository metadata, current default branch, open PRs, Actions and existing code.
