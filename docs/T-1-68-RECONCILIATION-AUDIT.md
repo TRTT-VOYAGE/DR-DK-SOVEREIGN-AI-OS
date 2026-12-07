@@ -76,3 +76,17 @@ The nine repositories are independent. The identity contract prohibits automatic
 ## Merge gate
 
 PR #443 is the only new merge candidate produced by this session. Merge only after its final head CI is green and owner review is complete. Do not merge unrelated historical PRs as a batch. No direct push to `main`, no automatic merge, no deployment.
+
+
+## 2026-12-07 post-merge correction — PR #443
+
+This correction preserves the historical audit above and records the verified post-merge state. GitHub reports PR #443 CLOSED / MERGED with merge commit e334f852c218d5a511207f2fa33ce363006fb597.
+
+- Canonical main registry read-back: 100 records; implemented_trigger_count=68; 68 records have status implemented; 32 have status planned.
+- All 68 implemented records currently declare execution_mode=deterministic_ci.
+- active_trigger_ids contains 12 IDs: 1–8, 37, 40, 41, 42.
+- Therefore 56 implemented entries are not listed active; do not conflate implemented with active.
+- The worker has explicit manual-dispatch contract paths for T-1–T-8 and the 32-trigger foundation pack (40 IDs). The input range 1–68 is not proof of equal dispatch/receipt support for every ID.
+- Production Cloudflare ingress, D1, private runtime, Agent Executor, hosted model invocation, ChatGPT wake-up and cross-repository fan-out remain NOT VERIFIED by this read-back.
+- This corrected snapshot supersedes the earlier branch-only count of 36 implemented / 32 planned above for the current main branch. The historical branch snapshot is retained unchanged for audit history.
+- Unified contract marker: drdk-unified-operating-contract-20261207.
