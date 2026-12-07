@@ -55,10 +55,10 @@ The complete source text remains in the linked canonical files. This index group
 | Command Center range 22–219 | `docs/TRIGGER-14-219-RANGE-AUDIT-2026-12-04.md` | Task definitions not found in reviewed canonical sources | BLOCKED / NOT DEFINED; do not count as complete |
 | Trigger 420 | Command Center PR #292 | One merged task labelled “Trigger 420” | A task ID, not a 420-trigger programme |
 | “250” | Command Center PR inventory, PR #250 | PR #250 is a merged revert PR; not Trigger 250 | PR number only |
-| “300” | Command Center PR inventory, PR #300 | PR #300 is a merged revert PR; not Trigger 300 | PR number only |
+| “300” | Owner’s current chat instruction accepts 300 as intended unified target; PR #300 is separately a merged revert PR | REQUESTED TARGET / NOT YET CANONICAL OR LIVE | Proposed future target only; PR number is not a trigger ID |
 | T-1…T-29 prompt sequence | Command Center / OS-AI historical memory and Wiki references | Separate prompt-sequence numbering; not interchangeable with 220 or 100 registries | Historical memory sequence |
 | 149 / T-0…T-148 | No canonical main-branch registry confirming this total was located in this audit | NOT VERIFIED from current GitHub source | Do not include in total |
-| 250-trigger / 300-trigger programme | No canonical registry or governance document found | NOT VERIFIED / NOT FOUND | Do not include in total |
+| 250-trigger programme | No canonical 250-ID registry found; PR #250 is only a PR number | NOT VERIFIED / NOT FOUND | Do not include as a current programme |
 
 ### 2.1 Command Center merged task register
 
