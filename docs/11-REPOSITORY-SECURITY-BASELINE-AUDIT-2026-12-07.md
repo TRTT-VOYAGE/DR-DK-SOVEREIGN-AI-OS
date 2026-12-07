@@ -12,7 +12,7 @@
 |---|---:|---|
 | Repository identity metadata | 11/11 matched | Exact owner, immutable ID, visibility, default branch, fork and archive values matched live GitHub metadata |
 | SECURITY.md | 9/11 present | Missing in The-Rules and TRTT-Python-100 |
-| CODEOWNERS file | 1/11 present | Found only in Private Vault; its owner target needs validation |
+| CODEOWNERS file | 1/11 present | Found only in Private Vault; `@TRTT-VOYAGE` resolves to the verified owner user (ID `112194363`); enforcement remains NOT VERIFIED |
 | Dependabot config | 2/11 present | Found in Command Center and Private Vault; inspected configs cover GitHub Actions only |
 | .github/workflows directory | 9/11 present | Missing in The-Rules and TRTT-Python-100 |
 | CONTRIBUTING.md | 6/11 present | Missing in Ideas Godown, Private Vault, All Back-Up, The-Rules and TRTT-Python-100 |
@@ -82,7 +82,7 @@ Assess each repository's actual dependency manifests before adding ecosystem ent
 2. **P1 — Missing security policy:** add tailored SECURITY.md to The-Rules and TRTT-Python-100.
 3. **P1 — Python quality foundation:** add a minimal Python CI workflow to TRTT-Python-100 only after inspecting its intended curriculum and source structure; current root listing showed README.md only.
 4. **P1 — The-Rules governance checks:** add Markdown/link validation only after agreeing which files and links should be checked; do not invent a software test suite for a policy-only repository.
-5. **P2 — CODEOWNERS coverage:** add valid path ownership rules to repositories after the Owner identity is verified.
+5. **P2 — CODEOWNERS coverage:** add valid path ownership rules to repositories where appropriate, using the verified owner login.
 6. **P2 — Dependency automation:** inspect actual manifests and add Dependabot ecosystems where relevant.
 7. **P2 — Branch protection evidence:** obtain authorized access to settings or Owner-provided screenshots/export; verify required reviews, status checks, force-push and deletion restrictions.
 8. **P3 — Secret scanning, restore and live security tests:** inspect actual feature availability/settings, run controlled scans, and perform an isolated backup restore drill only with Owner-approved scope.
@@ -98,4 +98,4 @@ Assess each repository's actual dependency manifests before adding ecosystem ent
 
 ## 6. Required next action
 
-After the Owner confirms the exact GitHub reviewer identity, create narrowly scoped PRs for the missing security policies and CI foundations. Keep every repository independent, preserve private/public boundaries, and verify each change on its exact PR head.
+With the owner login verified, create narrowly scoped PRs for the missing security policies and CI foundations after Owner review of rollout scope. Keep every repository independent, preserve private/public boundaries, and verify each change on its exact PR head.
