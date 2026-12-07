@@ -4884,3 +4884,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Safety:** No token, secret, credential, private endpoint, write request, production setting, deployment or publication added. No merge or direct main write.
 - **Validation:** Updated workflow and documentation committed to the existing PR #447 feature branch. Exact-head Actions, workflow syntax validation and final read-back are pending.
 - **Marker:** `pr447-public-metadata-probe-rate-limit-isolation-20261207`
+
+## 2026-12-07 — PR #447 rate-limit correction validation evidence
+
+- **Previously validated head:** `89dbbc60e7a352c1b7c1c55f28fa6c30b77088ab`.
+- **GitHub Actions:** 16/16 workflow runs completed SUCCESS on that exact head; check runs were 17 SUCCESS, 3 SKIPPED, 0 FAILED and 0 PENDING.
+- **Idea Catalog Validation:** run [#47798212466](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47798212466) — validator PASS for 30 records; six Node positive/negative tests PASS (6/6).
+- **Metadata proposal validation:** run [#47798212304](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47798212304) — proposal policy tests PASS (9/9) and read-only probe negative tests PASS (11/11). Live public API probe was SKIPPED on the PR event by design; no live service PASS claimed.
+- **Solo-owner review gate:** run [#47798212308](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47798212308) — PASS, NOT REQUIRED / SOLO OWNER MODE. No independent approval was fabricated; zero GitHub reviews and zero inline threads.
+- **Read-back:** the updated workflow, probe documentation and append-only memory marker were fetched from the feature branch. Memory patch comparison against the preceding head shows additions only; no prior log lines deleted.
+- **PR:** #447 remained OPEN / UNMERGED and GitHub reported mergeable=true at this check. Owner merge only.
+- **Caveat:** This evidence append creates a new PR head. Exact-head checks must rerun before the owner merges.
+- **Marker:** `pr447-rate-limit-correction-exact-head-validation-20261207`
