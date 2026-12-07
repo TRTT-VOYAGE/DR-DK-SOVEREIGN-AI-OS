@@ -5379,3 +5379,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Remaining NOT TESTED:** live browser rendering, real browser CORS/API behavior, audio playback/stop behavior on mobile and desktop, and deployed URL smoke test.
 - **Safety boundary:** no direct main write, no merge, no deployment, no Blogger publication, no secrets or production settings changed. Owner review and merge remain required.
 - **Status:** CODE AND REGRESSION FIXES PROPOSED; AUTOMATED CI PASS ON PR BRANCH; DEPLOYMENT AND LIVE BROWSER TESTS NOT DONE.
+
+
+## 2026-12-07 — Publishing Website Affiliate Catalog and Amazon Picks
+
+- **Scope:** Owner-authorized cleanup of `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` only. Other paused TRTT work was not resumed.
+- **Repository:** [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website).
+- **Implementation PR:** [#209](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/209), branch `chore/affiliate-catalog-amazon-six-link-sync-20261207`, observed head `7c2cb8f6d355d60086d3b189a3cee2cdcf72b27d`; OPEN, UNMERGED, mergeable=true at the observation.
+- **Travelpayouts links:** Added 21 owner-supplied 2026-11-30 partner/campaign destinations and 15 separate Kiwi.com country/intent links, each retaining its own URL/path and receiving the configured `marker=787950` query parameter. Existing 20 Travelpayouts catalog entries were preserved rather than overwritten or collapsed. Total: 56 Travelpayouts entries; 4 existing direct entries and one Amazon hub entry remain.
+- **Catalog synchronization:** Updated `affiliate-services.json`, `public/affiliate-services.json`, and `next-app/public/affiliate-services.json` identically. Expanded `super-app.html` with 36 separate partner/country cards, each bound to a unique catalog ID.
+- **Amazon:** Added the six owner-supplied product short links to `config/amazon-config.json`; rebuilt `components/amazon-menu.html` with an exact six-item allowlist, configuration validation, safe DOM construction (no `innerHTML`), and sponsored/nofollow/noopener link attributes. General Amazon navigation now points to the site Picks hub. Obsolete generic link `https://amzn.to/4shg6Hn` removed from active runtime/config surfaces; it remains only in regression assertions/documentary references where needed to detect regressions.
+- **Other changed files:** `config.py`, `trtt_787950_master.py`, `engine/trtt_menu_generator.py`, `trtt-voyage-menu.js`, `next-app/app/components/partner-marketplace.tsx`, `trtt-control/trtt-app.js`, `trtt-auto-sync.js`, `main.py`, `tests/test_affiliate_catalog.py`, and `tests/test_amazon_six_item_policy.py`.
+- **Exact-head automated checks:** TRTT Repository CI SUCCESS; Next.js app validation SUCCESS; PR Asset & Syntax Validation SUCCESS; CodeQL JavaScript/Python/Actions SUCCESS; Pages build SUCCESS. The Pages deploy job was SKIPPED on the PR event. The separate `trtt-news-draft.yml` workflow FAILED with zero jobs; root cause NOT VERIFIED and not represented as a passing test.
+- **Read-back:** Updated catalog mirrors returned identical blob SHA `29ab9e81d91aefe6653c696d01d4a668a7440fe6`; `super-app.html` read-back contains 36 new `data-affiliate-id` cards. Amazon config and component read-back contain all six owner links.
+- **NOT TESTED:** Local execution of the Python test suite in a checked-out runner; live browser rendering; actual affiliate redirects/commission attribution for each Travelpayouts and Amazon destination; Amazon product availability/prices; production deployment and live site smoke test.
+- **Safety boundary:** No main-branch write, merge, production deployment, Blogger publishing, secret access/change, or production setting change. Owner review and merge remain required.
+- **Status:** CATALOG AND SITE-SOURCE UPDATES PROPOSED; AUTOMATED CI/BUILD CHECKS PASS ON PR HEAD; LIVE AFFILIATE REDIRECTS AND DEPLOYMENT NOT VERIFIED.
