@@ -1,25 +1,33 @@
-# Independent Code Review Gate
+# Independent Code Review and Solo-Owner Merge Policy
 
 ## Purpose
 
-Executable code, tests, configuration and GitHub workflow changes must receive at least one GitHub `APPROVED` review from someone other than the pull-request author. The author cannot approve their own contribution. The latest review state per reviewer is authoritative: a later `CHANGES_REQUESTED` state blocks the gate until the reviewer later approves or the request is dismissed.
+This repository supports two truthful review modes. Independent human review is preferred when an independent reviewer is available. When the repository has a single owner and no independent reviewer, the workflow reports `NOT REQUIRED — SOLO OWNER MODE`; it does not create, simulate or imply an approval. PR-author self-approval never counts.
+
+The latest review state per reviewer is authoritative. An outstanding independent `CHANGES_REQUESTED` review fails the review gate until it is later approved or dismissed.
 
 ## Automation
 
-`.github/workflows/independent-code-review-gate.yml` runs when a pull request is opened, reopened, synchronized or marked ready, and when a review is submitted or dismissed. It uses read-only GitHub permissions, checks live changed-file metadata and review submissions, and fails closed if no independent approval exists for executable changes. Documentation-only changes are marked not applicable for this code-specific gate.
+`.github/workflows/independent-code-review-gate.yml` inspects changed-file metadata and submitted reviews using read-only GitHub permissions. It:
+- records PASS when an independent GitHub APPROVED review exists;
+- reports NOT REQUIRED — SOLO OWNER MODE when no independent approval exists;
+- fails when an independent reviewer has an outstanding CHANGES_REQUESTED review;
+- marks documentation-only changes not applicable.
 
-`.github/workflows/merge-eligibility-gate-tests.yml` runs syntax validation and the deterministic merge-eligibility evaluator test suite.
+The solo-owner status is not a human review and is not proof that code is defect-free. It only prevents a missing second person from deadlocking the review-status workflow.
 
-## Required repository configuration
-
-A repository administrator must add the exact check name `Independent code review` as a required status check in the `main` branch rules and require pull-request reviews. Keep administrator bypass disabled where supported. The workflow alone cannot enforce branch protection or make itself a required check.
+`.github/workflows/merge-eligibility-gate-tests.yml` runs Node syntax validation and deterministic tests.
 
 ## Merge safety
 
-This check proves only that GitHub has recorded an independent approval. It does not prove tests, security scans, licence review or deployment readiness. Those remain separate checks. Merge eligibility must also verify the exact tested head SHA, all required checks, zero unresolved review threads, branch protection and explicit owner authorization.
+Keep pull requests mandatory. Keep required CI, security and policy checks enabled. Do not disable all branch protection to solve the reviewer shortage. The deterministic evaluator can require one independent approval or use `requiredApprovals: 0` for solo-owner mode. In both modes it still requires an open, mergeable PR; exact tested head SHA; all configured required checks green; verified branch protection; zero unresolved review threads; and explicit owner authorization.
 
-The deterministic evaluator is read-only and never performs a merge. It rejects PR-author self-approval, stale approvals superseded by later change requests, stale tested SHAs, missing checks, bypassable protection and unresolved review threads.
+The evaluator is read-only and never merges. The owner inspects the PR and performs the merge. A green solo-owner review status does not replace tests, security scans, licence review, runtime smoke tests or owner inspection.
 
 ## Verification
 
-Run `node --test tests/test_merge_eligibility_gate.mjs`.
+Run:
+```sh
+node --check agent-bridge/merge-eligibility-gate.mjs
+node --test tests/test_merge_eligibility_gate.mjs
+```
