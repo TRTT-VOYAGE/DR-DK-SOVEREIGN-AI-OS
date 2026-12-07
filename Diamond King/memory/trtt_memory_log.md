@@ -4801,3 +4801,15 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Tests:** Contract validator and negative tests are added to Governance Contract Validation; exact-head Actions results must be recorded after the PR commit.
 - **PR / commit:** To be recorded after creation and read-back.
 - **Status:** IN_PROGRESS until branch read-back and exact-head CI finish.
+
+
+## 2026-12-07 — Real live ingress probe added (manual, not yet run)
+
+- **Task marker:** drdk-unified-operating-contract-20261207
+- **Added workflow:** .github/workflows/live-runtime-smoke-test.yml
+- **Added implementation:** scripts/probe_live_kings_trigger_ingress.mjs
+- **Added unit tests:** tests/test_probe_live_kings_trigger_ingress.mjs
+- **Behavior:** The manual-only workflow performs real HTTPS GET requests to the configured deployed ingress origin at /healthz and /readyz; it uploads a non-secret JSON receipt and fails if health or readiness is not successful.
+- **Safety:** Read-only GET only; no task creation, D1 mutation, GitHub write, model invocation, secret access or deployment.
+- **Live execution status:** NOT TESTED — the workflow was not dispatched in this session. A successful unit test is not a production health check.
+- **Full-runtime status:** Production ingress readiness, D1, private runtime, Agent Executor, terminal callback and hosted model invocation remain NOT VERIFIED.
