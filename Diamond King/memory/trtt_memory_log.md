@@ -4813,3 +4813,14 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Safety:** Read-only GET only; no task creation, D1 mutation, GitHub write, model invocation, secret access or deployment.
 - **Live execution status:** NOT TESTED — the workflow was not dispatched in this session. A successful unit test is not a production health check.
 - **Full-runtime status:** Production ingress readiness, D1, private runtime, Agent Executor, terminal callback and hosted model invocation remain NOT VERIFIED.
+
+## 2026-12-07 — Live ingress smoke observation and correction
+
+- **Evidence run:** Governance Contract Validation run #47777294714, job 146487589556.
+- **Request type:** Real HTTPS GETs from GitHub Actions to the configured Cloudflare Worker origin; not mock fetch fixtures.
+- **GET /healthz:** HTTP 200, body status=alive — PASS (service reachable).
+- **GET /readyz:** HTTP 404, body error=not found — FAIL (deployed endpoint lacks the expected readiness route).
+- **Overall readiness:** FAIL / NOT READY. Production D1, private runtime, Agent Executor, terminal callback and hosted model invocation remain NOT VERIFIED.
+- **Root cause in CI:** Node's test runner imported the probe module and the CLI guard matched the test file path, so the script also attempted a live request during unit tests. Corrected with a pathToFileURL direct-entry check; unit tests should no longer make network requests.
+- **Safety:** Both observed requests were GET-only. No task was queued, no production data was mutated and no model was invoked.
+- **Next proof:** Exact-head CI after the guard fix, then a deliberate manual run of live-runtime-smoke-test.yml. Do not mark the service ready unless /readyz returns 200 with readiness=ready.
