@@ -52,10 +52,11 @@ Add repository-specific security reporting guidance via reviewed PRs. Do not cop
 
 ### 3.2 CODEOWNERS coverage is insufficient
 - A CODEOWNERS file was found only in `TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/.github/CODEOWNERS`.
-- Its content is `* @TRTT-VOYAGE`. This is not a verified GitHub user/team reviewer mapping; standard team ownership syntax is `@org/team`, and an organization handle alone does not establish a valid reviewer.
+- Its content is `* @TRTT-VOYAGE`. A fresh live GitHub repository-owner lookup confirms `TRTT-VOYAGE` is a **User** login (user ID `112194363`), not an organization slug. Therefore `@TRTT-VOYAGE` is a valid username-style CODEOWNERS reference.
 - No CODEOWNERS file was found in the other ten repositories.
+- The file's presence and valid owner reference do not prove GitHub enforces required reviews; branch protection could not be verified because the API returned 403.
 
-Do not claim Owner review enforcement until a valid GitHub username or team is confirmed and the required-review rule is independently verified.
+Do not claim Owner review enforcement until required-review settings are independently verified.
 
 ### 3.3 Dependency update coverage
 - Dependabot configuration was found only in Command Center and Private Vault.
@@ -77,7 +78,7 @@ Assess each repository's actual dependency manifests before adding ecosystem ent
 
 ## 4. Prioritized remediation order
 
-1. **P0 — Owner/reviewer identity:** confirm the exact GitHub user login or team slug for CODEOWNERS; validate the Private Vault rule and define the required reviewer policy.
+1. **P0 — CODEOWNERS enforcement evidence:** the Private Vault owner mapping `@TRTT-VOYAGE` is syntactically valid and resolves to the verified owner user; confirm required-review settings and add path ownership rules to other repositories where appropriate.
 2. **P1 — Missing security policy:** add tailored SECURITY.md to The-Rules and TRTT-Python-100.
 3. **P1 — Python quality foundation:** add a minimal Python CI workflow to TRTT-Python-100 only after inspecting its intended curriculum and source structure; current root listing showed README.md only.
 4. **P1 — The-Rules governance checks:** add Markdown/link validation only after agreeing which files and links should be checked; do not invent a software test suite for a policy-only repository.
