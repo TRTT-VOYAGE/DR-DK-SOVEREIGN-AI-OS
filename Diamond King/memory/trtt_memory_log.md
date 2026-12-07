@@ -4860,3 +4860,17 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Safety: feature branch only; no fork modified, no private notes copied, no settings/secrets/deployment/publishing/merge/deletion.
 - Validation: Actions exact-head results pending PR creation; do not mark PASS until workflow completes.
 - Marker: one-pass-idea-reconciliation-headless-gitops-20261207
+
+
+## 2026-12-07 — Idea catalog first exact-head CI evidence addendum
+
+- **Initial PR head:** 7942d809e604783b2ab87b3a32c8089d719bdee9.
+- **Idea Catalog Validation:** run [#47792881286](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881286) — SUCCESS. Both the deterministic catalog validator and six positive/negative Node tests completed successfully.
+- **Regression Test Runner:** run [#47792881495](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881495) — SUCCESS.
+- **Governance Contract Validation:** run [#47792881303](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881303) — SUCCESS.
+- **Other PR checks:** Documentation Build, Local Brain Starter CI, Command Router, Hub Validation, Core-03 Metadata Pilot, Godown Promotion Gate, Clickable Control Panel, Engine Foundation Metadata Pilot, Independent Code Review Gate and OS-AI Execution Worker — SUCCESS.
+- **Unrelated check:** Read-only Metadata API Proposal Validation run [#47792881153](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881153): policy/negative-test job SUCCESS; separate public-live metadata probe job FAILURE. This task did not alter that probe or its production endpoint. Treat the overall workflow as FAIL until independently diagnosed.
+- **Read-back:** all six changed paths were fetched from the feature branch; append-only memory marker present.
+- **PR #447:** OPEN / UNMERGED; mergeable true at last metadata read, mergeable_state unstable while checks were still running. Owner merge only after required checks resolve.
+- **Exact-head caveat:** This evidence append creates a new head; rerun PR checks on the final head before merge.
+- **Marker:** idea-catalog-ci-evidence-20261207
