@@ -4972,3 +4972,13 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Unmodified five repositories:** Learning Journey, DR-DK SaaS, Ideas Godown, Private Vault and All Back-Up returned zero indexed default-branch matches and received no changes.
 - **Identity boundary:** a repository PR cannot change a GitHub account login or Vercel deployment creator metadata. Historical commits, immutable snapshots and append-only records remain intact. No GitHub Pages destination, GitLab slug, DNS, Blogger, secrets or production configuration was changed.
 - **Marker:** `canonical-identity-sweep-current-evidence-20261207`
+
+
+### Final PR #191 CI addendum — 2026-12-07
+
+- Publishing Website PR #191 final audited head for this session: `8ba4c61b600a0d06cb9d12b1240dacd7685e3d5a`, 43 files, OPEN / UNMERGED / mergeable.
+- Exact-head checks: PR Asset & Syntax Validation SUCCESS; Documentation Build SUCCESS; Blogger HTML Draft Validation SUCCESS; Blogger Dark Mode Validation SUCCESS; T4 Blog Source Validation SUCCESS; GitHub Pages Safe Build SUCCESS; Next.js app validation SUCCESS; V106 protected validation SKIPPED by owner-only condition.
+- TRTT Repository CI remains FAILURE for one unrelated date-sensitive regression: `test_daily_route_queue_has_30_contiguous_draft_days` found zero entries for today's date in the active 30-day draft queue. The other 117 regression tests passed. The queue was not modified because it is outside this identity change.
+- The previous identity-related test failure was fixed: the final Vault's frozen endpoint assertion now expects `https://trttvoyage.vercel.app/api/answer`, matching the updated runtime. PR Asset & Syntax Validation is now SUCCESS.
+- Current PRs remain open/unmerged: Publishing Website #191, Command Center #367, Founder Profile #32, OS-AI #450, and memory record #449. No merge performed.
+- Marker: `canonical-identity-sweep-final-ci-20261207`
