@@ -5363,3 +5363,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Branch-protection read attempt: BLOCKED — GitHub API returned 403 Resource not accessible by integration. This is an access limitation, not evidence that protection is disabled or enabled.
 - No account-level security settings, secrets, default branches, production settings, deployments, or public publishing were changed. Dependabot processing, secret scanning/push protection, required-review enforcement, 2FA and restore drills remain NOT VERIFIED / NOT TESTED.
 - Owner review and merge remain required. Exact PR head and final checks must be re-verified after any subsequent branch update or before merge.
+
+
+## 2026-12-07 — ASHES KING Integrated Audio-Code Command Center
+
+- **Scope:** Owner-authorized Command Center work only; other OS/product work remains on HOLD.
+- **Implementation repository:** [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website).
+- **Ownership / repository evidence:** GitHub authenticated login and repository metadata confirmed owner `TRTT-VOYAGE`; Publishing Website repository is public, unarchived, default branch `main`, with admin/push permission available to the connected account.
+- **Initial implementation:** PR [#193](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/193) was observed on GitHub as merged at 2026-12-07 20:42:48 UTC. Its two files are present on `main`: `ashes-king-command-center.html` and `tests/command-center-ashes.test.js`.
+- **Source inspection:** `trtt-chat-board.html` is JavaScript prompt/source text, not a standalone HTML document, and references an `OPENROUTER_KEY` variable. `trtt-all-in-one.js` is a legacy Blogger-hostname navigation loader. Neither was embedded into the public Command Center page.
+- **Verified follow-up:** PR [#208](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/208) is OPEN, UNMERGED and mergeable at this observation. Feature branch: `fix/ashes-command-center-test-and-api-polling-20261207`; head: `c536910bf63486f77c980f5f69bf8d3c443f7df7`.
+- **PR #208 changes:** repair the regression assertion to match composed GitHub API URLs; reduce public GitHub API polling from 60 seconds to 5 minutes; add the homepage navigation link; add the standalone page to the explicit GitHub Pages public allowlist; add regression tests for navigation and allowlist coverage.
+- **Exact-head verification:** TRTT Repository CI SUCCESS; PR Asset & Syntax Validation SUCCESS; GitHub Pages Safe Build SUCCESS; T4 Blog Source Validation SUCCESS; TRTT 24/7 Development Pipeline SUCCESS; PR #208 CodeQL workflow SUCCESS. The V106 owner-merge-only gate was SKIPPED by design. A separate `trtt-news-draft.yml` workflow returned FAILURE with zero jobs; this is unrelated to the Command Center checks and its cause is NOT VERIFIED.
+- **Pages artifact proof:** the safe build log confirms the artifact contains `ashes-king-command-center.html`, validates local HTML links, and reports base URL `https://trtt-voyage.github.io/TRTT-Voyage-Publishing-Website/`. The deployment job was SKIPPED on the PR event; no production deployment is claimed.
+- **Remaining NOT TESTED:** live browser rendering, real browser CORS/API behavior, audio playback/stop behavior on mobile and desktop, and deployed URL smoke test.
+- **Safety boundary:** no direct main write, no merge, no deployment, no Blogger publication, no secrets or production settings changed. Owner review and merge remain required.
+- **Status:** CODE AND REGRESSION FIXES PROPOSED; AUTOMATED CI PASS ON PR BRANCH; DEPLOYMENT AND LIVE BROWSER TESTS NOT DONE.
