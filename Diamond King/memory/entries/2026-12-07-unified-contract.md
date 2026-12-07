@@ -31,3 +31,7 @@ Consolidate all operating-rule sources, canonical memory references and trigger 
 
 ## Integrity rule
 This entry supplements rather than rewrites earlier memory. The canonical log receives this same record as an append-only addition. No credentials or secret values are included.
+
+## Live runtime evidence path
+
+A manual-only workflow, .github/workflows/live-runtime-smoke-test.yml, now performs actual HTTPS GET requests to /healthz and /readyz on the deployed ingress origin. It is read-only and writes a non-secret artifact. Unit tests are included, but the workflow itself has not been dispatched. Production readiness therefore remains NOT TESTED / NOT VERIFIED. No model invocation, task enqueue, production mutation or deployment is claimed.
