@@ -5302,3 +5302,14 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 
 - Updated the CODEOWNERS summary table and remediation steps to reflect the verified GitHub User login `TRTT-VOYAGE` (ID `112194363`).
 - No remaining statement asks the Owner to reconfirm that identity; the unresolved item is required-review/branch-protection enforcement, which remains NOT VERIFIED due the 403 API access limitation.
+
+
+### Security automation and owner routing PR #462 — 2026-12-07
+
+- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; verified owner account `TRTT-VOYAGE` has admin/push permission.
+- **Scope:** Added root `.github/dependabot.yml` for the observed GitHub Actions, Cargo, Gradle and npm project paths, plus `.github/CODEOWNERS` routing repository files to `@TRTT-VOYAGE`.
+- **Branch / PR:** `security/owner-routing-dependabot-20261207`; [PR #462](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/462).
+- **Read-back:** Both new files were read back from the feature branch. Initial compare: 2 commits ahead / 0 behind; 2 files, 34 additions, 0 deletions.
+- **Verification:** No existing workflow explicitly targets these two paths; exact-head Actions workflow runs: NOT TESTED at PR creation. GitHub accepted the CODEOWNERS and Dependabot files into the PR, but Dependabot activation and automatic review routing are NOT TESTED until GitHub processes the merged configuration.
+- **Limit:** CODEOWNERS does not enforce required reviews; branch protection / required-review enforcement remains NOT VERIFIED. No dependency update PR has been observed from this new configuration.
+- **Safety:** No main-branch write, merge, settings change, secret access, deployment or publication. PR remains open for Owner review.
