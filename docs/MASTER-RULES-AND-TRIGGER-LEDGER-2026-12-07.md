@@ -84,7 +84,7 @@ The complete source text remains in the linked canonical files. This index group
 - The 100-ID OS-AI registry is a separate programme. Do not add 100 to 220.
 - Duplicate PRs #289/#290 represent one Trigger 19 task, not two.
 
-**Deduplicated conclusion:** No evidence-backed single “300 triggers” or “420 triggers” programme exists in the reviewed canonical sources. Keep the 100-ID OS-AI registry and 220-target Command Center ledger separate until the Owner formally chooses one unified numbering policy and a complete deduplicated ID register is created.
+**Deduplicated conclusion:** The Owner has now requested 300 as the intended unified target in this chat. That is a new requested target, not yet a live/canonical GitHub counter. The current Command Center main policy still says 220; the OS-AI registry still contains 100 IDs; 250 is only a PR number; 420 is one separately numbered merged task. Keep the old ledgers separate and do not claim 300 live until a reviewed PR establishes one authoritative 300-ID registry and a deduplicated crosswalk.
 
 ## 3. PR / main / demo / production status
 
