@@ -1,0 +1,28 @@
+name: Idea Catalog Validation
+on:
+  pull_request:
+    paths:
+      - "registry/idea-catalog.json"
+      - "scripts/validate-idea-catalog.mjs"
+      - "tests/idea-catalog.test.mjs"
+      - ".github/workflows/idea-catalog-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "registry/idea-catalog.json"
+      - "scripts/validate-idea-catalog.mjs"
+      - "tests/idea-catalog.test.mjs"
+      - ".github/workflows/idea-catalog-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Validate catalog
+        run: node scripts/validate-idea-catalog.mjs
+      - name: Run catalog tests
+        run: node --test tests/idea-catalog.test.mjs

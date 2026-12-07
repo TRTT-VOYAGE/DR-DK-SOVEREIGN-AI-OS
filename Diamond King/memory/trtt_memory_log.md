@@ -4845,3 +4845,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Owner handoff:** manual owner diff inspection and merge only. No merge, deployment, secret or production-setting change performed.
 - **Exact-head caveat:** This evidence-only append creates a new PR head. Re-run exact-head CI before final merge handoff.
 - **Marker:** `pr446-solo-owner-mode-12of12-exact-head-validation-20261207`
+
+
+## 2026-12-07 — One-pass idea reconciliation and headless GitOps contract
+
+- Task: reconcile curated product ideas and OS capabilities across Ideas Godown, DR-DK OS-AI, Command Center and available conversation history; add deterministic catalog validation.
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS. Base main commit: 348e8382452f3f21167310763f516201d1064d1e. Branch: feature/one-pass-idea-reconciliation-headless-gitops-20261207.
+- Evidence: Godown main recursive tree had 1,019 entries; selected registry records 30 repositories (5 first-party, 25 forks); resource audit records 0 approved reuses, 30 HOLD, 3 exact duplicate module paths, dependency/security review NOT TESTED and partial README review. Command Center preserves Trigger 20 opportunity audit and T-29 repository/memory audit. OS-AI contains product workspaces and T4/headless product-factory architecture.
+- Implementation: 30 curated stable-ID records, reconciliation report, deterministic Node validator, six positive/negative tests and PR/push CI workflow.
+- Truth controls: CI_ONLY is not production-live; OWNER_DECLARED_LIVE is not LIVE_VERIFIED; LIVE_VERIFIED requires PRODUCTION_VERIFIED. Catalog inclusion does not grant license clearance, code reuse, deployment, publication, billing, secret access or destructive-operation permission.
+- Owner declaration: SaaS Showroom EPM + CRM is recorded OWNER_DECLARED_LIVE based on Owner statement; customer/record/pipeline production evidence remains NOT_VERIFIED.
+- Repository correction: nine canonical repos live metadata confirms six public and three private; OS-AI and DR-DK-SAAS-NEW are public. No visibility settings changed.
+- Coverage limitation: curated reconciliation only; not a full scan of all Godown files, all refs/history or complete ChatGPT chat list. Full chat-list export unavailable in this execution.
+- Safety: feature branch only; no fork modified, no private notes copied, no settings/secrets/deployment/publishing/merge/deletion.
+- Validation: Actions exact-head results pending PR creation; do not mark PASS until workflow completes.
+- Marker: one-pass-idea-reconciliation-headless-gitops-20261207
