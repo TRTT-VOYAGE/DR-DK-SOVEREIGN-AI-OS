@@ -42,6 +42,10 @@ A previous CI test that composes handlers with in-memory bindings is a contract 
 ## Activation policy
 A trigger remains planned until its code, security boundary, tests and operational evidence are complete. An implemented deterministic contract remains non-production until its actual runtime path, credentials, service bindings, persistence, acceptance checks and terminal evidence are tested. Planned triggers fail closed. Never mark all 100 active merely because they are registered.
 
+## Live ingress smoke test
+
+The repository now includes a manual-only GitHub Actions workflow that makes real HTTPS GET requests to the configured ingress origin at /healthz and /readyz. It fails unless health is alive and readiness is ready, then uploads a redacted JSON receipt. Unit tests cover the probe logic, but the workflow has not been dispatched during this PR; therefore production ingress readiness remains NOT VERIFIED. This probe does not queue a task or prove model invocation.
+
 ## Evidence required to claim live operation
 
 1. Deployed service URL and verified deployment identity.
