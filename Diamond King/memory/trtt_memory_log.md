@@ -4784,3 +4784,20 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Exact-head caveat:** This evidence entry creates a new commit. The resulting new PR head must receive its own CI validation before final review handoff.
 - **Marker:** `t009-049-foundation-pack-exact-head-ci-20261207`
 
+
+
+## 2026-12-07 — Unified rules, memory and trigger contract
+
+- **Task marker:** drdk-unified-operating-contract-20261207
+- **Owner request:** Put the complete operating-rules index, canonical memory references and trigger execution evidence into a real GitHub PR; no demo-only status claims.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base:** main
+- **Branch:** feature/unified-rules-memory-trigger-contract-20261207
+- **Source of truth:** docs/DR-DK-MASTER-OPERATING-PROMPT.md, docs/DR-DK-OWNER-AUTHENTICITY-ANTI-FABRICATION.md, wiki/Governance.md, docs/DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md, config/dk-100-trigger-registry.json, and this append-only memory log.
+- **Verified registry snapshot:** 100 registered; 68 marked implemented with deterministic_ci; 12 IDs explicitly listed active; 32 planned. The 56 implemented-but-not-listed-active IDs are not promoted by this record.
+- **Runtime boundary:** CI contract execution is real GitHub Actions execution, but it is not proof of deployed Cloudflare ingress, production D1, private runtime, hosted AI/model invocation, cross-repository writes or autonomous SaaS execution. Those remain NOT VERIFIED unless a real service run and read-back prove them.
+- **Manual dispatch coverage:** Workflow source includes T-1–T-8 and the 32-trigger foundation pack (40 IDs with explicit dispatch contract paths). This does not imply all 68 have the same direct-dispatch receipt path.
+- **Memory integrity:** Existing log content is preserved byte-for-byte before this appended entry; credentials and secret values are excluded.
+- **Tests:** Contract validator and negative tests are added to Governance Contract Validation; exact-head Actions results must be recorded after the PR commit.
+- **PR / commit:** To be recorded after creation and read-back.
+- **Status:** IN_PROGRESS until branch read-back and exact-head CI finish.
