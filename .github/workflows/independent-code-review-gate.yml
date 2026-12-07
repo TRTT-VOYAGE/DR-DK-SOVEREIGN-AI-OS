@@ -1,0 +1,67 @@
+name: DR-DK Independent Code Review Gate
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: independent-code-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  independent-code-review:
+    name: Independent code review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Evaluate independent review or solo-owner mode
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pull_number = context.payload.pull_request?.number;
+            if (!pull_number) { core.setFailed("Pull request number is unavailable."); return; }
+            const { data: pr } = await github.rest.pulls.get({ owner: context.repo.owner, repo: context.repo.repo, pull_number });
+            const codePattern = /^(agent-bridge|apps|core|scripts|tests|config|schemas)\/|^\.github\/workflows\/|\.(mjs|c|h|py|js|jsx|ts|tsx|sql|toml)$/i;
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner: context.repo.owner, repo: context.repo.repo, pull_number, per_page: 100 });
+            const codeFiles = files.filter(f => codePattern.test(f.filename));
+            if (!codeFiles.length) {
+              await core.summary.addHeading("Code review: not applicable").addRaw("No executable code, tests, configuration or workflow files changed.").write();
+              core.info("NOT APPLICABLE: documentation-only change.");
+              return;
+            }
+            const reviews = await github.paginate(github.rest.pulls.listReviews, { owner: context.repo.owner, repo: context.repo.repo, pull_number, per_page: 100 });
+            const latest = new Map();
+            for (const review of reviews) {
+              const login = review.user?.login;
+              if (!login) continue;
+              const timestamp = Date.parse(review.submitted_at || review.dismissed_at || review.created_at || 0);
+              const previous = latest.get(login);
+              if (!previous || timestamp >= previous.timestamp) latest.set(login, { state: review.state, timestamp });
+            }
+            const author = pr.user?.login;
+            if (!author) { core.setFailed("PR author identity is unavailable; review status cannot be evaluated."); return; }
+            const independent = [...latest.entries()].filter(([login]) => login !== author);
+            const changesRequested = independent.some(([, review]) => review.state === "CHANGES_REQUESTED");
+            const approvals = independent.filter(([, review]) => review.state === "APPROVED");
+            const table = [
+              ["Executable files changed", String(codeFiles.length)],
+              ["PR author", author],
+              ["Independent approvals", String(approvals.length)],
+              ["Self-approval", "Excluded"]
+            ];
+            if (changesRequested) {
+              await core.summary.addHeading("Code review: FAIL").addTable(table).addRaw("An independent reviewer has an outstanding CHANGES_REQUESTED review.").write();
+              core.setFailed("FAIL: an independent reviewer has an outstanding CHANGES_REQUESTED review.");
+            } else if (approvals.length) {
+              await core.summary.addHeading("Code review: PASS").addTable(table).addRaw("A GitHub APPROVED review from someone other than the PR author is recorded.").write();
+              core.info("PASS: independent GitHub approval recorded.");
+            } else {
+              await core.summary.addHeading("Code review: NOT REQUIRED — SOLO OWNER MODE").addTable(table).addRaw("No independent approval is recorded. This is not an approval and does not claim human review. The PR remains subject to required automated checks, exact-head validation, owner inspection and the repository's actual merge rules.").write();
+              core.notice("NOT REQUIRED — SOLO OWNER MODE: no independent reviewer approval exists; no approval was fabricated.");
+            }

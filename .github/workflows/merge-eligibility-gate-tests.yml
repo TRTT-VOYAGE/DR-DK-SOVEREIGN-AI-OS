@@ -1,0 +1,33 @@
+name: DR-DK Merge Eligibility Gate Tests
+
+on:
+  pull_request:
+    paths:
+      - "agent-bridge/merge-eligibility-gate.mjs"
+      - "tests/test_merge_eligibility_gate.mjs"
+      - ".github/workflows/merge-eligibility-gate-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "agent-bridge/merge-eligibility-gate.mjs"
+      - "tests/test_merge_eligibility_gate.mjs"
+      - ".github/workflows/merge-eligibility-gate-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-merge-eligibility-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax check
+        run: node --check agent-bridge/merge-eligibility-gate.mjs
+      - name: Run merge eligibility tests
+        run: node --test tests/test_merge_eligibility_gate.mjs

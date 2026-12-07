@@ -4784,3 +4784,64 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Exact-head caveat:** This evidence entry creates a new commit. The resulting new PR head must receive its own CI validation before final review handoff.
 - **Marker:** `t009-049-foundation-pack-exact-head-ci-20261207`
 
+
+
+## 2026-12-07 — Independent code review gate hardening
+
+- **Task:** Require an independent GitHub approval for executable code, test, configuration and workflow changes; exclude PR-author self-approval.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/independent-code-review-gate-20261207
+- **Implementation:** Hardened the existing read-only merge eligibility evaluator to require PR author identity, count only distinct non-author approvals, and evaluate the latest review state per reviewer so a later change request invalidates an earlier approval.
+- **Automation:** Added a read-only GitHub Actions review gate and a dedicated evaluator test workflow. The review gate checks live changed-file metadata and review submissions; it fails closed for executable changes without an independent approval and reruns on review submission/dismissal.
+- **Tests:** Expanded deterministic evaluator tests for self-approval rejection, latest-review semantics, exact-head matching, branch protection, required checks and unresolved review threads. Exact-head CI pending.
+- **Governance boundary:** Workflows do not approve, merge, alter branch protection or bypass required checks. A repository administrator must configure `Independent code review` as a required status check and require PR reviews on `main`.
+- **Limitations:** No independent reviewer was assigned because no reviewer identity was provided/verified. No repository protection settings were changed.
+- **Status:** Proposed on a feature branch; PR and exact-head test evidence pending.
+
+## 2026-12-07 — Independent code review gate exact-head verification addendum
+
+- **PR:** [#446](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/446), OPEN / UNMERGED.
+- **Verified head at audit:** `dd54e5fb008b4b03885073cdc9fc7cf823e52422`.
+- **Focused evaluator workflow:** [run #47782989178](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989178) — SUCCESS; dedicated Node syntax and test workflow completed successfully.
+- **Governance Contract Validation:** [run #47782989075](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989075) — SUCCESS.
+- **Documentation Build:** [run #47782988959](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782988959) — SUCCESS.
+- **Regression Test Runner:** [run #47782989111](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989111) — SUCCESS.
+- **Other exact-head workflows:** Hub Validation, Command Router, Control Panel, Local Brain Starter CI, Godown Promotion Gate and Sovereign Command Router — SUCCESS.
+- **Expected fail-closed gate:** Independent Code Review Gate [run #47782989126](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989126) — FAILURE/BLOCKED because no independent approval exists. This is the intended safety outcome, not a passing review.
+- **Unrelated failure:** Read-only Metadata API Proposal Validation [run #47782989193](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989193) — FAILURE; unrelated to the evaluator test workflow. Root cause not diagnosed in this task.
+- **Review evidence:** GitHub returned zero review submissions and zero inline review threads. No independent reviewer approval exists.
+- **Repository scope check:** All nine canonical TRTT-VOYAGE repositories were re-fetched; all remain unarchived with default branch `main`. Six are public and three are private. No visibility or protection setting changed.
+- **Protection limitation:** Branch-protection/ruleset enforcement could not be verified with the available GitHub integration; treat it as NOT VERIFIED, not enabled.
+- **Merge decision:** BLOCKED. No merge, deployment, secret change, production-setting change or direct main write performed.
+- **Exact-head caveat:** This evidence-only append creates a new PR head; all required checks must rerun on that new head before final review handoff.
+- **Marker:** `independent-review-gate-pr446-exact-head-audit-20261207`
+
+
+## 2026-12-07 — PR #446 solo-owner review mode implementation
+
+- **Task:** Remove the single-owner deadlock without inventing a human approval or weakening automated checks.
+- **Repository / PR:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS, [PR #446](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/446).
+- **Branch:** `feature/independent-code-review-gate-20261207`.
+- **Implementation:** The independent-review workflow now distinguishes a real non-author APPROVED review, an outstanding independent CHANGES_REQUESTED review, and `NOT REQUIRED — SOLO OWNER MODE` when no independent approval exists. PR-author self-approval is excluded. No approval is fabricated.
+- **Evaluator:** `agent-bridge/merge-eligibility-gate.mjs` now supports `requiredApprovals: 0` for solo-owner policy while retaining exact-head, required-check, branch-protection, unresolved-thread and explicit-owner-authorization gates. Independent CHANGES_REQUESTED remains a failure.
+- **Tests:** Added coverage for solo-owner mode without approval, independent-review-required mode, author self-approval rejection, review-state ordering, stale head, missing/pending/failed checks, protection and owner authorization.
+- **Documentation:** Replaced mandatory-independent-review-only instructions with the two explicit review modes and retained PR/CI/security/owner safeguards.
+- **Security boundary:** Workflow permissions remain read-only (`contents: read`, `pull-requests: read`). No branch-protection/ruleset settings, secrets, production settings, deployments or main branch were changed.
+- **Validation:** GitHub Actions on the final head are pending. Do not treat this implementation as PASS until exact-head workflow runs complete and files are read back.
+- **Owner action:** Review the PR diff and merge manually only after all required checks are green and GitHub reports mergeable. The assistant does not merge.
+- **Marker:** `pr446-solo-owner-review-mode-20261207`
+
+
+## 2026-12-07 — PR #446 solo-owner mode exact-head validation addendum
+
+- **Verified code head:** `2420f709b4778dee7aed805d92913777b6fd93d6`.
+- **Independent Code Review Gate:** run [#47788597861](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47788597861) — SUCCESS. Job log explicitly reports `NOT REQUIRED — SOLO OWNER MODE`; zero independent approvals and no fabricated approval.
+- **Merge Eligibility Gate Tests:** run [#47788597957](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47788597957) — SUCCESS; `node --check` PASS; `node --test tests/test_merge_eligibility_gate.mjs` — 12/12 PASS, 0 failed, 0 skipped.
+- **Governance Contract Validation:** run [#47788598539](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47788598539) — SUCCESS.
+- **Other PR workflows:** Regression Test Runner #113, Sovereign Command Router #388, Documentation Build #255, Local Brain Starter CI #813, Clickable Control Panel #672, Godown Promotion Gate #286, Diamond King Hub Validation #408 and Read-only Metadata API Proposal Validation #269 — all SUCCESS on the same PR event/head.
+- **Review state:** zero submitted GitHub reviews; zero inline review threads; no independent human approval.
+- **Read-back:** all six changed paths fetched successfully from the feature branch after implementation.
+- **PR state at verification:** #446 OPEN / UNMERGED; GitHub metadata reports `mergeable=true`. Branch-protection/ruleset enforcement remains NOT VERIFIED; no settings changed.
+- **Owner handoff:** manual owner diff inspection and merge only. No merge, deployment, secret or production-setting change performed.
+- **Exact-head caveat:** This evidence-only append creates a new PR head. Re-run exact-head CI before final merge handoff.
+- **Marker:** `pr446-solo-owner-mode-12of12-exact-head-validation-20261207`
