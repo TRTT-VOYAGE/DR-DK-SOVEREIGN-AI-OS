@@ -3,6 +3,8 @@ name: Security Automation Config Validation
 on:
   pull_request:
     paths:
+      - "LICENSE"
+      - "SECURITY.md"
       - ".github/CODEOWNERS"
       - ".github/dependabot.yml"
       - ".github/workflows/security-automation-config-validation.yml"
@@ -27,6 +29,8 @@ jobs:
           ruby <<'RUBY'
           require "yaml"
 
+          abort "LICENSE must exist" unless File.file?("LICENSE") && File.size("LICENSE") > 0
+          abort "SECURITY.md must exist" unless File.file?("SECURITY.md") && File.size("SECURITY.md") > 0
           config = YAML.load_file(".github/dependabot.yml")
           expected = [
             ["github-actions", "/"],
