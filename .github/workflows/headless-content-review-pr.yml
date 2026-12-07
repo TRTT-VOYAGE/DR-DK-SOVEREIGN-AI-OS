@@ -54,7 +54,7 @@ jobs:
         with:
           ref: main
       - name: Download generated review packages
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: drdk-headless-content-review-${{ github.run_id }}
           path: content/review-packages
