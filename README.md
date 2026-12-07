@@ -43,6 +43,7 @@
 - [Unified Operating Contract — rules, memory and triggers](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md)
 - [Master Rules & Deduplicated Trigger Ledger (2026-12-07)](docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md)
 - [Manual Live Ingress Smoke Test](.github/workflows/live-runtime-smoke-test.yml)
+- [11-Repository Open-Source Licensing Blueprint](docs/11-REPOSITORY-OPEN-SOURCE-LICENSE-BLUEPRINT.md)
 
 DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control plane. It maintains repository identity, policy, task routing, scoped execution, verification, approval boundaries and evidence-backed memory across distinct workspaces. It is not a general-purpose computer operating system or kernel.
 
