@@ -29,12 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         repository:
-          - TRTT-VOYAGE/TRTTVOYAG-BLOG
           - TRTT-VOYAGE/TRTT-Voyage-Publishing-Website
           - TRTT-VOYAGE/newspaper-bot-tg
-          - TRTT-VOYAGE/trtt-voyage-affiliate-compass
-          - TRTT-VOYAGE/trttvoyage-smart-invoice-saas
-          - TRTT-VOYAGE/trtt-ai
     steps:
       - name: Checkout Sovereign OS
         uses: actions/checkout@v4
