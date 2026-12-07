@@ -4993,3 +4993,17 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - The previous memory entry's statement that all Publishing Website validation had passed was too broad; this correction supersedes that statement for the current head.
 - No merge, production deployment, Blogger publishing, DNS, account settings, secrets or GitHub Pages destination changes.
 - Marker: `publishing-pr191-ci-correction-20261207`
+
+
+## [2026-12-07] Canonical identity sweep — final verification pass
+- Verification time: 2026-12-07; this entry records only the live GitHub connector results observed in this pass.
+- Identity PRs remain OPEN / UNMERGED: Publishing Website #191 (head 8ba4c61b600a0d06cb9d12b1240dacd7685e3d5a), OS-AI #450 (head 8435fa0d554dc1a7bf3fe9947ef9746d53ded99c), Command Center #367 (head 030b72f000492149256907233e9040cb6d97c918), Founder Profile #32 (head 28e451d359bdab4cff3140ef45cb5ba5271483c2), and this memory PR #449 (head b8ddfd4668bd64975f6c1da6fb1737d2b11474df). No PR was merged by the agent.
+- Exact-head Actions evidence: OS-AI #450 = 13/13 SUCCESS; OS-AI memory #449 = 6/6 SUCCESS; Command Center #367 = 3/3 SUCCESS; Founder Profile #32 = 1/1 SUCCESS.
+- Publishing Website #191 = 7 SUCCESS, 1 SKIPPED (protected owner-merge-only check), 1 FAILURE (TRTT Repository CI). Prior job evidence: 117/118 Python tests passed; the only failure is the existing 30-day draft queue ending 2026-12-06 while runner date is 2026-12-07. Overall Publishing CI is NOT GREEN. The separate push-only trtt-news-draft workflow failure remains root-cause NOT VERIFIED.
+- Read-back of the Publishing Website PR branch confirms active owner/repository references in CONTRIBUTING.md, trtt-app.js, trtt-loader.js and COMPLIANCE.md use TRTT-VOYAGE canonical identity. Current README.md, index.html and package.json have no retired login string.
+- Residual legacy GitHub Pages routes remain in trtt-auto-sync.js (12 occurrences) and compatibility rewrite rules in scripts/build-github-pages.js (4 occurrences). These URLs point to historical content paths; no verified one-to-one destination mapping or replacement Pages project was established. Status: BLOCKED — preserve routes until destination and page mapping are verified; do not redirect to guessed URLs.
+- The Founder Profile PR branch read-back confirms docs/PROJECT-DIRECTORY.md, docs/REPOSITORY-PORTFOLIO.md and wiki/Project-Links.md contain no retired login string. The dated archive remains historical and untouched.
+- Default-branch indexed search across the nine designated repositories found no matches in Learning Journey, DR-DK SaaS, Ideas Godown, Private Vault or All Back-Up. Search is limited to indexed default-branch content and does not prove a full history/all-branches purge. Publishing Website, OS-AI, Command Center and Founder Profile still have legacy matches in default-branch snapshots/records pending owner merge and/or historical preservation.
+- Account-level GitHub login/display identity, Vercel creator metadata, historical commit authorship and old deployment metadata cannot be rewritten by these repository PRs. No account setting, DNS, production domain, secret, Blogger setting or deployment was changed.
+- No integration is claimed live by this sweep. Cross-repository runtime enrollment remains NOT TESTED / NOT ENABLED.
+- Owner retains all merge and production authority. This entry is append-only; prior records remain intact.
