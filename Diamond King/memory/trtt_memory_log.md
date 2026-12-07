@@ -4926,3 +4926,14 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Historical preservation:** old commit authorship, PR history, archived snapshots and append-only memory were not rewritten. User-facing/current navigation is being canonicalized; immutable history remains historical.
 - **Next gate:** finish the full tracked-file/runtime URL inventory, complete latest-head CI, and only then prepare the separate OS-AI consolidation plan requested by the Owner. No repository consolidation or source moves were performed in this sweep.
 - **Marker:** `canonical-github-identity-sweep-20261207`
+
+
+### Vercel alias addendum — 2026-12-07
+
+- Owner's explicit identity-cleanup instruction included replacing the legacy Vercel hostname where safe.
+- Vercel project `trttvoyage` and READY production deployment `dpl_AF7arYSSvwA4DFqsWhrt8g6NEs9L` were inspected. The deployment points to canonical GitHub repository `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website`, main commit `9e07c9dfae54b5bc40d72a2e6b08c7e9fee92311`.
+- Vercel alias assignment API accepted `trttvoyage.vercel.app` for that deployment. A subsequent Vercel deployment lookup by `trttvoyage.vercel.app` resolved to the same deployment ID.
+- External HTTP/browser smoke test is **NOT TESTED** because the available network probe could not resolve external hosts. Do not yet replace runtime URLs with the new alias until a real browser/HTTP request confirms the page and API routes.
+- The previous `cocvghuj-trtt-news-bot.vercel.app` verified project domain remains in the project-domain inventory and has not been removed.
+- No deployment was created, no DNS changed, no old alias removed, and no Blogger configuration changed.
+- **Marker:** `trttvoyage-vercel-alias-assignment-20261207`
