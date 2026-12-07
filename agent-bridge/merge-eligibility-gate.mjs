@@ -6,14 +6,17 @@ const result = (status, reason, evidence = {}) => ({
   status, merge_eligible: status === "PASS", reasons: reason ? [reason] : [], evidence
 });
 
-/** Read-only merge eligibility assessment. Never performs a merge. */
+/**
+ * Read-only merge eligibility assessment. Never performs a merge.
+ * Set requiredApprovals=0 for transparent solo-owner mode; no human approval is implied.
+ */
 export function evaluateMergeEligibility({
   pullRequest, checks, reviews, branchProtection, currentHeadSha, testedHeadSha,
   requiredCheckNames = [], requiredApprovals = 1, unresolvedReviewThreads = null, ownerApproval = false
 } = {}) {
   if (!pullRequest || typeof pullRequest.author_login !== "string" || !Array.isArray(checks) || !Array.isArray(reviews) ||
       !Array.isArray(requiredCheckNames) || !branchProtection || typeof currentHeadSha !== "string" ||
-      typeof testedHeadSha !== "string" || !Number.isInteger(requiredApprovals) || requiredApprovals < 1 ||
+      typeof testedHeadSha !== "string" || !Number.isInteger(requiredApprovals) || requiredApprovals < 0 ||
       !Number.isInteger(unresolvedReviewThreads) || typeof ownerApproval !== "boolean") {
     return result("NOT TESTED","complete PR (including author), CI, review, branch-protection, SHA and approval evidence is required");
   }
@@ -55,5 +58,15 @@ export function evaluateMergeEligibility({
   if (approvals.size < requiredApprovals) return result("BLOCKED","required distinct independent human approvals are missing",{approvals:approvals.size,required:requiredApprovals,pr_author_excluded:true});
   if (unresolvedReviewThreads !== 0) return result("BLOCKED","unresolved review threads remain",{unresolved_review_threads:unresolvedReviewThreads});
   if (ownerApproval !== true) return result("BLOCKED","explicit owner authorization for merge has not been supplied");
-  return {status:"PASS",merge_eligible:true,reasons:[],evidence:{head_sha:currentHeadSha,required_checks:requiredCheckNames,passed_checks:requiredCheckNames.length,approvals:approvals.size,unresolved_review_threads:0,branch_protection_verified:true,owner_approval:true,independent_review_verified:true},action:"NONE — assessment only; a separately authorized human must perform any merge"};
+  const soloOwnerMode = requiredApprovals === 0;
+  return {
+    status:"PASS",merge_eligible:true,reasons:[],
+    evidence:{
+      head_sha:currentHeadSha,required_checks:requiredCheckNames,passed_checks:requiredCheckNames.length,
+      approvals:approvals.size,required_approvals:requiredApprovals,review_mode:soloOwnerMode?"solo-owner":"independent-review",
+      independent_review_verified:approvals.size>0,independent_review_status:soloOwnerMode&&approvals.size===0?"NOT REQUIRED — SOLO OWNER MODE":"APPROVED",
+      unresolved_review_threads:0,branch_protection_verified:true,owner_approval:true
+    },
+    action:"NONE — assessment only; the owner performs any merge"
+  };
 }
