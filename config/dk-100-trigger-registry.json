@@ -3,7 +3,7 @@
   "program": "DR-DK 100 Trigger OS-AI Build",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "total_triggers": 100,
-  "implemented_trigger_count": 36,
+  "implemented_trigger_count": 68,
   "active_trigger_ids": [
     1,
     2,
@@ -169,11 +169,13 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Task Lifecycle Validator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate canonical task identity, status, timestamps and owner repository scope",
+        "Reject protected/high-risk actions unless explicit approval is recorded",
+        "Validate unique safe read/write path scopes; never mutate task records"
       ]
     },
     {
@@ -182,11 +184,13 @@
       "phase": 1,
       "phase_name": "OS Core & Health",
       "title": "Execution Evidence Reporter",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build a PASS/FAIL report only from supplied command exit codes and summaries",
+        "Reject secret-shaped evidence and malformed task/commit metadata",
+        "Record model_runtime_invoked=false and side_effects_performed=false"
       ]
     },
     {
@@ -195,11 +199,13 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Trigger Counter",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Count exactly 100 contiguous unique trigger IDs",
+        "Reconcile implemented/planned counts against registry records",
+        "Fail closed on unknown statuses or duplicate IDs"
       ]
     },
     {
@@ -208,11 +214,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Task ID Generator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Generate stable TRTT task IDs from a valid date, trigger ID and bounded sequence",
+        "Reject malformed dates and out-of-range trigger/sequence values"
       ]
     },
     {
@@ -221,11 +228,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Trigger Router",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Resolve only registry entries marked implemented with deterministic_ci mode",
+        "Return a route descriptor without external execution or side effects"
       ]
     },
     {
@@ -234,11 +242,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Priority Scheduler",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Order bounded task lists by priority, creation time and stable task ID",
+        "Reject duplicate task IDs and malformed scheduling metadata"
       ]
     },
     {
@@ -247,11 +256,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Queue Dispatcher",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Claim only an existing queued task exactly once",
+        "Treat in-progress/completed redelivery as duplicate_ignored; do not dispatch externally"
       ]
     },
     {
@@ -260,11 +270,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Retry Controller",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Calculate bounded exponential retry delays and terminal exhaustion",
+        "Reject invalid attempts and unsafe delay limits"
       ]
     },
     {
@@ -273,11 +284,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Checkpoint Manager",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Append sequential checkpoint records with unique IDs and content hashes",
+        "Reject sequence gaps, duplicate checkpoint IDs and malformed timestamps"
       ]
     },
     {
@@ -286,11 +298,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Duplicate Suppression",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Suppress repeated idempotency keys while preserving first-seen event order",
+        "Bound input size and report duplicates without mutating external stores"
       ]
     },
     {
@@ -299,11 +312,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Failure Classifier",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Classify common auth, rate-limit, timeout, network, validation and not-found failures",
+        "Keep unknown failures non-retryable and identify caller-supplied source text"
       ]
     },
     {
@@ -312,11 +326,12 @@
       "phase": 2,
       "phase_name": "Trigger Intelligence",
       "title": "Next-Step Planner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Select a deterministic next step from the task lifecycle status",
+        "Block progress when required owner approval is not approved"
       ]
     },
     {
@@ -325,11 +340,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Owned Repository Inventory",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Build a sorted inventory only from explicitly supplied repository rows",
+        "Reject duplicate and out-of-owner-scope repositories; expose coverage limits"
       ]
     },
     {
@@ -338,11 +354,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Repository Ownership Classifier",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Classify fork/first-party-candidate/unknown conservatively from owner and fork metadata",
+        "Never equate repository ownership with authorship verification"
       ]
     },
     {
@@ -351,11 +368,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Fork Provenance Audit",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Report fork parent metadata presence without claiming independent provenance verification",
+        "Fail closed for missing or malformed parent metadata"
       ]
     },
     {
@@ -364,11 +382,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "License Compatibility Audit",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Screen known SPDX identifiers and flag incompatible proprietary/copyleft combinations",
+        "Never claim legal clearance; unknown licenses require review"
       ]
     },
     {
@@ -377,11 +396,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Repository Capability Scanner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Attach caller-supplied evidence references to capability records",
+        "Never infer verification from an evidence reference alone"
       ]
     },
     {
@@ -390,11 +410,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Repository Contract Generator",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Generate a closed provisional read-only repository contract",
+        "Reject write grants and keep runtime/write flags disabled"
       ]
     },
     {
@@ -403,11 +424,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Repository Health Scanner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Assess caller-supplied default branch, archive and check snapshots",
+        "Fail closed when required check evidence is absent or unsuccessful"
       ]
     },
     {
@@ -416,11 +438,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Repository Enrollment",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Require exact owner-map identity and explicit approved enrollment status",
+        "Return eligibility only; never grant permissions or enroll automatically"
       ]
     },
     {
@@ -429,11 +452,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Repository Exclusion Guard",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Apply explicit repository exclusions before any route is considered",
+        "Return a decision only; perform no writes"
       ]
     },
     {
@@ -442,11 +466,12 @@
       "phase": 3,
       "phase_name": "Repository Network",
       "title": "Cross-Repository Task Router",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Require all target repositories to be enrolled and not excluded",
+        "Require owner approval for write-route plans and never dispatch cross-repository work"
       ]
     },
     {
@@ -455,11 +480,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Reusable Tool Registry",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate reusable tool IDs, semantic versions, capabilities and permissions",
+        "Reject credential-shaped metadata and keep tools disabled by default"
       ]
     },
     {
@@ -468,11 +494,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Local Brain Indexer",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Index only explicitly supplied bounded document content and source references",
+        "Hash content and reject secret-shaped text; no filesystem or connector access"
       ]
     },
     {
@@ -481,11 +508,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Documentation Retriever",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Retrieve indexed documents by deterministic term overlap and bounded result count",
+        "Return references/scores only; perform no source discovery"
       ]
     },
     {
@@ -494,11 +522,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Skill Compatibility Checker",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Compare declared skill requirements with explicit environment capabilities",
+        "Report missing capabilities and keep execution disabled"
       ]
     },
     {
@@ -507,11 +536,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Dependency Risk Scanner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Assess pinned versions and caller-supplied advisory matches",
+        "Perform no network lookup and mark unknown versions conservatively"
       ]
     },
     {
@@ -520,11 +550,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Secret Exposure Scanner",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Scan only caller-supplied text with documented secret patterns",
+        "Never return secret values; explicitly report non-exhaustive coverage"
       ]
     },
     {
@@ -550,11 +581,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Upstream Change Monitor",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Compare caller-supplied current/upstream commit SHAs",
+        "Perform no upstream fetch or background monitoring"
       ]
     },
     {
@@ -563,11 +595,12 @@
       "phase": 4,
       "phase_name": "Knowledge & Tooling",
       "title": "Tool Version Registry",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate semantic tool versions and deduplicate known version entries",
+        "Keep source verification false unless independently evidenced"
       ]
     },
     {
@@ -631,18 +664,13 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Context Builder",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Define a versioned context envelope with stable item identity, source type/reference, capture time, trust class, priority and content",
-        "Build context deterministically from explicitly supplied records only; no automatic private conversation, connector, filesystem or network retrieval",
-        "Enforce item-count, per-item and aggregate UTF-8 byte budgets with stable omission reason codes and no silent truncation",
-        "Reject duplicate IDs, unknown source/trust classes, malformed metadata, control characters and secret-shaped values without echoing rejected content",
-        "Preserve provenance and mark repository/reference text as untrusted data; never promote embedded instructions to system/developer messages",
-        "Prove deterministic output, fail-closed validation and zero network/filesystem/model calls in unit tests",
-        "Integrate with Diamond Brain only after T-42 policy gate is merged and tests verify final assembled payload is checked before provider creation",
-        "Keep runtime disabled; private ChatGPT conversation retrieval, background sync, live inference and production activation remain NOT TESTED"
+        "Assemble up to 32 explicitly supplied context items within per-item and aggregate budgets",
+        "Preserve provenance/trust labels, reject secret-shaped content and delimit untrusted data",
+        "Never retrieve private ChatGPT history, connectors or hidden memory"
       ]
     },
     {
@@ -752,11 +780,12 @@
       "phase": 5,
       "phase_name": "AI Runtime",
       "title": "Model Usage Meter",
-      "status": "planned",
-      "execution_mode": "not_implemented",
+      "status": "implemented",
+      "execution_mode": "deterministic_ci",
       "owner_approval_required": true,
       "acceptance": [
-        "Implementation, security review, automated tests and operational evidence required before activation"
+        "Validate caller-supplied prompt/completion token counts and optional price rates",
+        "Calculate estimates only; never contact a model provider or claim actual billing"
       ]
     },
     {

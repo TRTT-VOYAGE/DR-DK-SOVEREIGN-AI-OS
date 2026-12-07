@@ -10,6 +10,9 @@ on:
       - "config/dk-100-trigger-registry.json"
       - "scripts/dk_os_ai_trigger.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
+      - "tests/test_dk_trigger_foundation_pack.mjs"
+      - "agent-bridge/trigger-foundation-pack.mjs"
+      - "docs/T-9-49-DETERMINISTIC-FOUNDATION-PACK.md"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "agent-bridge/**"
       - "tests/test_dk_callback_integrity_audit.mjs"
@@ -240,3 +243,8 @@ jobs:
         run: node --check agent-bridge/github-app-write-client.mjs
       - name: Syntax-check staging probe
         run: node --check scripts/probe_github_staging.mjs
+
+      - name: Run T-9–T-49 deterministic trigger foundation tests
+        run: node --test tests/test_dk_trigger_foundation_pack.mjs
+      - name: Syntax-check T-9–T-49 deterministic trigger foundation
+        run: node --check agent-bridge/trigger-foundation-pack.mjs

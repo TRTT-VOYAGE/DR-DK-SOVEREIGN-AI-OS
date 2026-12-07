@@ -4756,3 +4756,16 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **T-68 evidence:** earlier exact head `7fa996b8148ed052d1c2f1b9ab3ad096e728ec43` passed Governance Contract Validation and focused planner tests 10/10; final CI must be repeated after this report/memory commit.
 - **Safety:** no merge, main push, deployment, secrets/settings change or database contact.
 - **Marker:** `t001-068-reconciliation-audit-20261207`
+
+## 2026-12-07 — T-9–T-49 deterministic foundation pack
+
+- **Scope:** T-9–T-36, T-38, T-39, T-43 and T-49 (32 canonical triggers); combined with T-68 in the same main-targeted PR #443.
+- **Branch:** `feature/t068-database-migration-planner-main-integration-20261207`; base `main`.
+- **Implementation:** Added `agent-bridge/trigger-foundation-pack.mjs` with deterministic, caller-supplied-data operations for lifecycle validation, execution evidence, trigger counts, task IDs, routing, scheduling, queue claims, retry bounds, checkpoints, duplicate suppression, failure classification, next-step planning, repository inventory/ownership/provenance, license screening, capability evidence, read-only contracts, health assessment, enrollment eligibility, exclusions, cross-repository route planning, tool metadata, local document indexing/retrieval, skill compatibility, dependency risk, pattern-based secret scanning, upstream SHA comparison, tool version registration, bounded context assembly and model usage estimates.
+- **Tests:** Added `tests/test_dk_trigger_foundation_pack.mjs` with one focused test per trigger. Exact-head GitHub Actions is the authoritative verification; local test execution is not claimed.
+- **Registry:** The 32 previously planned IDs are marked implemented / deterministic_ci with trigger-specific acceptance criteria; expected implemented count is 68 (IDs 1–68). Active trigger IDs remain unchanged; deterministic CI implementation is not production activation.
+- **Workflow:** Added focused tests/syntax checks to Governance Contract Validation and bounded trigger-dispatch receipt support to the execution worker. The worker runs contract tests only for this pack; it does not perform live external operations.
+- **Safety:** No repository fan-out, upstream fetch, dependency lookup, filesystem secret scan, model call, private memory retrieval, cross-repo write, GitHub App operation, merge, deployment, publishing, secret or production setting change.
+- **Readiness:** Cross-repository runtime and all external integrations remain NOT TESTED. Pattern-based secret scanning is not exhaustive; license screening is not legal clearance; model usage estimates are not billing records.
+- **Marker:** `t009-036-038-039-043-049-foundation-pack-20261207`
+
