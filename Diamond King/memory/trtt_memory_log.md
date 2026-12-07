@@ -4876,3 +4876,11 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Command Center PR #285 is verified merged (`78b14a7273e2ad7134dc7945e22d615eed108b11`), but the governance document header still labels itself “Proposed by Pull Request”; this header is stale.
 - 100-ID OS-AI registry and 220-target Command Center programme remain separate. A single total requires an Owner-approved ID crosswalk and deduplication.
 - Marker: drdk-governance-source-of-truth-conflict-20261207
+
+
+## 2026-12-07 — Owner accepts 300 as intended unified trigger target
+
+- Owner clarified in chat: 500 is rejected; 300 is accepted as the intended target.
+- This is recorded as a REQUESTED TARGET, not a live/canonical counter yet. Current Command Center main still states 220; OS-AI main registry remains 100 IDs; PR #250 and #300 are pull-request numbers; Trigger 420 is one separately numbered merged task.
+- The master ledger now distinguishes the new 300 target from existing programme IDs and requires a reviewed canonical 300-ID registry plus deduplicated crosswalk before any live-count claim.
+- Marker: owner-requested-master-trigger-target-300-20261207
