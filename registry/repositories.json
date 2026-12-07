@@ -2,9 +2,9 @@
   "schema_version": 1,
   "project_code": "DR-TRTT-OPS-001",
   "system": "DR-DK-SOVEREIGN-AI-OS",
-  "inventory_source": "GitHub connected-installation repository search pages 1-2, reconciled against org:TRTT-VOYAGE search on 2026-11-28",
+  "inventory_source": "GitHub connected-installation repository search pages 1-2, reconciled against org:TRTT-VOYAGE search on 2026-11-28; canonical identity reconciliation 2026-12-07",
   "inventory_count": 192,
-  "inventory_complete": true,
+  "inventory_complete": false,
   "source_of_truth": "GitHub",
   "default_mode": "discovery_and_dry_run",
   "runtime_enabled": false,
@@ -1942,13 +1942,13 @@
       "inventory_verified_at": "2026-11-28"
     },
     {
-      "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot-fix",
+      "repository": "UNRESOLVED/1436342111",
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
       "description": null,
-      "role": "unclassified",
-      "integration_status": "discovered_not_enrolled",
+      "role": "legacy_unresolved",
+      "integration_status": "not_found_unverified",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
@@ -1966,7 +1966,11 @@
         "production_deploy"
       ],
       "repository_id": 1436342111,
-      "inventory_verified_at": "2026-11-28"
+      "inventory_verified_at": "2026-11-28",
+      "legacy_repository_name": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot-fix",
+      "next_review": [
+        "GitHub repository ID 1436342111 returned 404 during identity audit; recheck before any routing or enrollment."
+      ]
     },
     {
       "repository": "TRTT-VOYAGE/node",
@@ -4293,7 +4297,7 @@
       "inventory_verified_at": "2026-11-28"
     },
     {
-      "repository": "TRTT-VOYAGE/trtt-diamond-king-private-vault",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
       "default_branch": "main",
       "visibility": "private",
       "archived": false,
@@ -4590,7 +4594,7 @@
       "inventory_verified_at": "2026-11-28"
     },
     {
-      "repository": "TRTT-VOYAGE/abu-taher",
+      "repository": "TRTT-VOYAGE/ABU-TAHER",
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
@@ -5092,7 +5096,7 @@
       "inventory_verified_at": "2026-11-28"
     },
     {
-      "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
