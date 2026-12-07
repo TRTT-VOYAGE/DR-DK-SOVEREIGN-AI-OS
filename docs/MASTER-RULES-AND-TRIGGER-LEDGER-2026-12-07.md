@@ -114,3 +114,9 @@ A real read-only GitHub Actions request reached the configured Worker: `/healthz
 - [Command Center T-21 ledger reconciliation](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/blob/main/docs/T21-CURRENT-LEDGER-RECONCILIATION-2026-12-05.md)
 
 **Status:** Evidence-backed reconciliation only. No unsupported aggregate trigger total is asserted.
+
+## 6. Source-of-truth and stale-status conflicts
+
+- The Command Center governance file says the Command Center is the canonical home for shared OS rules and memory. The OS-AI master prompt says `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is the canonical home for master rules, append-only memory, registry, orchestration contracts and cross-repository status. These authority statements conflict. This PR indexes both but does not silently choose or overwrite either.
+- Command Center PR #285 is verified MERGED with merge commit `78b14a7273e2ad7134dc7945e22d615eed108b11`, establishing the live-trigger governance document on main. However, the current governance document header still says “Proposed by Pull Request; becomes repository policy when Owner merges.” That status line is stale and should be corrected additively in a separate reviewed edit.
+- The Command Center's canonical 220 counter and the OS-AI 100-ID registry remain distinct until one authoritative, owner-approved crosswalk assigns every ID and resolves duplicates.
