@@ -28,7 +28,7 @@ jobs:
         with:
           ref: main
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Stage OS-AI dashboard and Racing client only
         shell: bash
         run: |
