@@ -4815,3 +4815,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Merge decision:** BLOCKED. No merge, deployment, secret change, production-setting change or direct main write performed.
 - **Exact-head caveat:** This evidence-only append creates a new PR head; all required checks must rerun on that new head before final review handoff.
 - **Marker:** `independent-review-gate-pr446-exact-head-audit-20261207`
+
+
+## 2026-12-07 — PR #446 solo-owner review mode implementation
+
+- **Task:** Remove the single-owner deadlock without inventing a human approval or weakening automated checks.
+- **Repository / PR:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS, [PR #446](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/446).
+- **Branch:** `feature/independent-code-review-gate-20261207`.
+- **Implementation:** The independent-review workflow now distinguishes a real non-author APPROVED review, an outstanding independent CHANGES_REQUESTED review, and `NOT REQUIRED — SOLO OWNER MODE` when no independent approval exists. PR-author self-approval is excluded. No approval is fabricated.
+- **Evaluator:** `agent-bridge/merge-eligibility-gate.mjs` now supports `requiredApprovals: 0` for solo-owner policy while retaining exact-head, required-check, branch-protection, unresolved-thread and explicit-owner-authorization gates. Independent CHANGES_REQUESTED remains a failure.
+- **Tests:** Added coverage for solo-owner mode without approval, independent-review-required mode, author self-approval rejection, review-state ordering, stale head, missing/pending/failed checks, protection and owner authorization.
+- **Documentation:** Replaced mandatory-independent-review-only instructions with the two explicit review modes and retained PR/CI/security/owner safeguards.
+- **Security boundary:** Workflow permissions remain read-only (`contents: read`, `pull-requests: read`). No branch-protection/ruleset settings, secrets, production settings, deployments or main branch were changed.
+- **Validation:** GitHub Actions on the final head are pending. Do not treat this implementation as PASS until exact-head workflow runs complete and files are read back.
+- **Owner action:** Review the PR diff and merge manually only after all required checks are green and GitHub reports mergeable. The assistant does not merge.
+- **Marker:** `pr446-solo-owner-review-mode-20261207`
