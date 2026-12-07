@@ -30,7 +30,7 @@ jobs:
       matrix:
         repository:
           - TRTT-VOYAGE/TRTTVOYAG-BLOG
-          - TRTT-VOYAGE/Cocvghuj-trtt-news-bot
+          - TRTT-VOYAGE/TRTT-Voyage-Publishing-Website
           - TRTT-VOYAGE/newspaper-bot-tg
           - TRTT-VOYAGE/trtt-voyage-affiliate-compass
           - TRTT-VOYAGE/trttvoyage-smart-invoice-saas
