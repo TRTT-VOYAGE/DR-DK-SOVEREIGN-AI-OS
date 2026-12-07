@@ -34,13 +34,15 @@
 
 <p><strong>#Headless_AI-Powered_Content_Pipeline</strong></p>
 
-<p><strong>ONE GOVERNED OS · NINE DESIGNATED REPOSITORIES · EVIDENCE BEFORE CLAIMS</strong></p>
+<p><strong>ONE GOVERNED OS · ELEVEN CORE REPOSITORIES · EVIDENCE BEFORE CLAIMS</strong></p>
 
 </div>
 
 ## What this OS is
 
 - [Unified Operating Contract — rules, memory and triggers](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md)
+- [11-Repository Security & Quality Blueprint](docs/11-REPOSITORY-SECURITY-QUALITY-BLUEPRINT.md)
+- [11-Repository Security Baseline Audit — 2026-12-07](docs/11-REPOSITORY-SECURITY-BASELINE-AUDIT-2026-12-07.md)
 - [Master Rules & Deduplicated Trigger Ledger (2026-12-07)](docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md)
 - [Manual Live Ingress Smoke Test](.github/workflows/live-runtime-smoke-test.yml)
 
