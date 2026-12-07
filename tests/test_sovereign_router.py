@@ -76,6 +76,27 @@ class ContractAwareRouterTests(unittest.TestCase):
         with self.assertRaises(RouterError):
             route(REGISTRY, KNOWN, "inspect", self.contracts, Mock())
 
+    def test_inspect_ignores_non_capability_integration_dossier(self):
+        dossier = {
+            "contract_id": "DRDK-FPI-004",
+            "repository": KNOWN,
+            "integration_mode": "metadata_adapter_candidate",
+            "runtime_enabled": False,
+            "allowed_operations": ["registry_reference"]
+        }
+        (self.contracts / "first-party-dossier.json").write_text(
+            json.dumps(dossier), encoding="utf-8"
+        )
+        adapter = Mock(return_value={
+            "repository": KNOWN,
+            "repository_id": 1471727658,
+            "default_branch": "main",
+            "visibility": "public"
+        })
+        result = route(REGISTRY, KNOWN, "inspect", self.contracts, adapter)
+        self.assertEqual(result["decision"], "READ_ONLY_METADATA_FETCHED")
+        adapter.assert_called_once()
+
     def test_inspect_rejects_contract_without_metadata_capability(self):
         item = valid_contract()
         item["allowed_operations"] = ["dry_run"]
