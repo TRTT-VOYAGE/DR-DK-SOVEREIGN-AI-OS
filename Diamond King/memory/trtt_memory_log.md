@@ -5145,3 +5145,18 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Mergeability:** GitHub reported PR #451 OPEN / UNMERGED / mergeable=true at the validated head. Owner merge only; no merge performed.
 - **Production status:** NOT READY / NOT VERIFIED. Prior read-only observation remains /healthz HTTP 200 and /readyz HTTP 404. CI does not prove model invocation or cross-repository runtime.
 - **Safety:** No direct main write, deployment, secret change or production setting change.
+
+
+## 2026-12-07 — Owner-authored The-Rules repository registered as policy input
+
+- **Owner / project:** ABU TAHER — TRTT VOYAGE; DR-TRTT-OPS-001.
+- **Source repository:** https://github.com/TRTT-VOYAGE/The-Rules
+- **Ownership/access evidence:** GitHub repository search verified owner `TRTT-VOYAGE`, repository ID `1487013965`, public visibility, default branch `main`; authenticated connection reported admin/maintain/push permissions.
+- **Source file:** `README.md`; blob SHA `b133c81384159bef06acee3729f50e0033ea86d4`; latest observed README commit `33b3db1559c1357ac2b847450add49bcac46cea0` (2026-12-07 12:30:24 UTC).
+- **Owner-authored principles recorded:** (1) tell the truth; (2) prove work with code/evidence, not claims; (3) do not cheat or deceive; (4) value love; (5) conduct honest business and do not exploit poor people; (6) treat people respectfully, including when insulted.
+- **Operational interpretation:** Apply truthfulness, evidence-first delivery, anti-fabrication, ethical conduct and respectful communication across the Owner-authorized TRTT scope. These principles do not grant new repository permissions or override security, privacy, licensing, human-approval, feature-branch/PR, or no-direct-main safeguards.
+- **Repository inspection:** Only `main` branch was returned by branch search; no open PRs were returned by the repository-scoped open-PR search. README read-back PASS. No Actions workflow or automated test execution was established in this inspection.
+- **Change boundary:** This entry records the Owner's source rules in OS memory; it does not modify the source repository, rewrite earlier memory, change production, or claim that all repositories have been updated.
+- **OS memory update:** Proposed on feature branch `feature/record-the-rules-owner-policy-20261207`; PR and final read-back status to be recorded after creation.
+- **Tests:** Documentation-only memory entry; automated tests NOT RUN. GitHub CI/checks pending PR creation.
+- **Status:** SOURCE VERIFIED; OS MEMORY UPDATE PROPOSED; OWNER MERGE REQUIRED.
