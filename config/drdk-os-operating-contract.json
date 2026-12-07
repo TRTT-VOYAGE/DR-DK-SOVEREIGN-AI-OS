@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "contract": "DR-DK Unified Operating Contract",
+  "owner": "TRTT-VOYAGE",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "canonical_rules": [
+    "docs/DR-DK-MASTER-OPERATING-PROMPT.md",
+    "docs/DR-DK-OWNER-AUTHENTICITY-ANTI-FABRICATION.md",
+    "wiki/Governance.md",
+    "docs/DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md",
+    "docs/SECURITY-BASELINE.md",
+    "docs/LICENSE-AND-PROVENANCE.md",
+    "docs/DR-DK-CORE-CAPABILITY-PILLARS.md",
+    "docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md"
+  ],
+  "canonical_memory": {
+    "append_only_log": "Diamond King/memory/trtt_memory_log.md",
+    "historical_trace": "Diamond King/diamond-king-chatgpt6.html",
+    "task_state_schema": "schemas/kings-trigger-task-state.schema.json",
+    "task_state_is_separate_from_memory": true,
+    "credentials_or_secret_values_allowed": false
+  },
+  "trigger_registry": "config/dk-100-trigger-registry.json",
+  "execution_worker": ".github/workflows/dk-os-ai-execution-worker.yml",
+  "governance_validation_workflow": ".github/workflows/governance-contract-validation.yml",
+  "live_runtime_policy": {
+    "deterministic_ci_is_production": false,
+    "workflow_dispatch_acceptance_is_completion": false,
+    "http_202_is_completion": false,
+    "production_ingress": "NOT_VERIFIED",
+    "production_d1": "NOT_VERIFIED",
+    "private_runtime": "NOT_VERIFIED",
+    "agent_executor": "NOT_VERIFIED",
+    "hosted_model_runtime": "NOT_VERIFIED",
+    "cross_repository_fanout": "NOT_VERIFIED"
+  },
+  "approval_gates": {
+    "direct_default_branch_write": false,
+    "merge_without_required_owner_approval": false,
+    "production_deploy_without_explicit_owner_approval": false,
+    "live_publish_without_explicit_owner_approval": false,
+    "destructive_changes_without_explicit_owner_approval": false
+  },
+  "status_labels": [
+    "PASS",
+    "FAIL",
+    "NOT TESTED",
+    "NOT VERIFIED",
+    "BLOCKED",
+    "WAITING_FOR_OWNER"
+  ]
+}
