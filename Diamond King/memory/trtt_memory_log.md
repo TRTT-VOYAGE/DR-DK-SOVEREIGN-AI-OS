@@ -5313,3 +5313,12 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Verification:** No existing workflow explicitly targets these two paths; exact-head Actions workflow runs: NOT TESTED at PR creation. GitHub accepted the CODEOWNERS and Dependabot files into the PR, but Dependabot activation and automatic review routing are NOT TESTED until GitHub processes the merged configuration.
 - **Limit:** CODEOWNERS does not enforce required reviews; branch protection / required-review enforcement remains NOT VERIFIED. No dependency update PR has been observed from this new configuration.
 - **Safety:** No main-branch write, merge, settings change, secret access, deployment or publication. PR remains open for Owner review.
+
+
+#### PR #462 validation workflow addendum — 2026-12-07
+
+- Added `.github/workflows/security-automation-config-validation.yml` to validate Dependabot YAML parsing, all five configured ecosystem/directory pairs, weekly cadence, five-PR limits, and the default CODEOWNERS route.
+- The workflow uses `actions/checkout` pinned to immutable commit `11bd71901bbe5b1630ceea73d27597364c9af683`.
+- Exact-head GitHub Actions run [47890866360](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47890866360): `validate-security-automation` SUCCESS for `d4742063396e9908c2701108234a9080b94354c7`.
+- The same exact head also passed `Independent code review`, `Validate and route selected trigger`, and `policy-and-negative-tests`. `check` SUCCESS; `public-live-metadata-probe` SKIPPED. At this observation, `validate-governance-contracts`, `validate-promotion-gate`, and `validate` were still IN_PROGRESS; do not report the whole PR gate as complete until these finish.
+- Final observed diff at this point: 4 files, 99 additions, 0 deletions; 4 commits ahead / 0 behind. PR #462 remains OPEN and mergeable. No main-branch write or merge.
