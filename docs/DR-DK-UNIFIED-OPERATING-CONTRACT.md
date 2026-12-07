@@ -76,7 +76,11 @@ The exact-head Governance Contract Validation run #47777294714 inadvertently inv
 - No task was queued, no state was mutated and no model was invoked.
 - The import-time CLI guard is corrected in this PR; future unit tests will use only injected fetch fixtures. A separate manual workflow remains the deliberate live-probe entry point.
 
-## 6. Required change lifecycle
+## 6. Master rules and trigger ledger
+
+See [MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md](MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md) for the consolidated rule index, deduplicated 100/220/420 reconciliation, PR-number disambiguation (250/300), and PR/main/demo/production evidence split.
+
+## 7. Required change lifecycle
 
 1. Retrieve relevant memory and inspect live repository metadata, current default branch, open PRs, Actions and existing code.
 2. Define one bounded task, acceptance criteria, risk and exact repository/path scope.
