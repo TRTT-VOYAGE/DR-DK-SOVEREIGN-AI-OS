@@ -5030,3 +5030,118 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - The nine designated repositories were re-queried by exact name under TRTT-VOYAGE; all nine returned owner `TRTT-VOYAGE`, default branch `main`, and unarchived status. This confirms repository identity only, not 100% OS-AI readiness.
 - PRs #191, #449, #450, #32, #367 and #445 were re-read and remain OPEN / UNMERGED at this check. No merge was performed. No production settings, secrets, deployments, DNS or publishing state were changed.
 - Marker: `memory-pr449-exact-head-actions-verification-20261207`.
+
+## 2026-12-07 — Unified rules, memory and trigger contract
+
+- **Task marker:** drdk-unified-operating-contract-20261207
+- **Owner request:** Put the complete operating-rules index, canonical memory references and trigger execution evidence into a real GitHub PR; no demo-only status claims.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base:** main
+- **Branch:** feature/unified-rules-memory-trigger-contract-20261207
+- **Source of truth:** docs/DR-DK-MASTER-OPERATING-PROMPT.md, docs/DR-DK-OWNER-AUTHENTICITY-ANTI-FABRICATION.md, wiki/Governance.md, docs/DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md, config/dk-100-trigger-registry.json, and this append-only memory log.
+- **Verified registry snapshot:** 100 registered; 68 marked implemented with deterministic_ci; 12 IDs explicitly listed active; 32 planned. The 56 implemented-but-not-listed-active IDs are not promoted by this record.
+- **Runtime boundary:** CI contract execution is real GitHub Actions execution, but it is not proof of deployed Cloudflare ingress, production D1, private runtime, hosted AI/model invocation, cross-repository writes or autonomous SaaS execution. Those remain NOT VERIFIED unless a real service run and read-back prove them.
+- **Manual dispatch coverage:** Workflow source includes T-1–T-8 and the 32-trigger foundation pack (40 IDs with explicit dispatch contract paths). This does not imply all 68 have the same direct-dispatch receipt path.
+- **Memory integrity:** Existing log content is preserved byte-for-byte before this appended entry; credentials and secret values are excluded.
+- **Tests:** Contract validator and negative tests are added to Governance Contract Validation; exact-head Actions results must be recorded after the PR commit.
+- **PR / commit:** To be recorded after creation and read-back.
+- **Status:** IN_PROGRESS until branch read-back and exact-head CI finish.
+
+
+## 2026-12-07 — Real live ingress probe added (manual, not yet run)
+
+- **Task marker:** drdk-unified-operating-contract-20261207
+- **Added workflow:** .github/workflows/live-runtime-smoke-test.yml
+- **Added implementation:** scripts/probe_live_kings_trigger_ingress.mjs
+- **Added unit tests:** tests/test_probe_live_kings_trigger_ingress.mjs
+- **Behavior:** The manual-only workflow performs real HTTPS GET requests to the configured deployed ingress origin at /healthz and /readyz; it uploads a non-secret JSON receipt and fails if health or readiness is not successful.
+- **Safety:** Read-only GET only; no task creation, D1 mutation, GitHub write, model invocation, secret access or deployment.
+- **Live execution status:** NOT TESTED — the workflow was not dispatched in this session. A successful unit test is not a production health check.
+- **Full-runtime status:** Production ingress readiness, D1, private runtime, Agent Executor, terminal callback and hosted model invocation remain NOT VERIFIED.
+
+## 2026-12-07 — Live ingress smoke observation and correction
+
+- **Evidence run:** Governance Contract Validation run #47777294714, job 146487589556.
+- **Request type:** Real HTTPS GETs from GitHub Actions to the configured Cloudflare Worker origin; not mock fetch fixtures.
+- **GET /healthz:** HTTP 200, body status=alive — PASS (service reachable).
+- **GET /readyz:** HTTP 404, body error=not found — FAIL (deployed endpoint lacks the expected readiness route).
+- **Overall readiness:** FAIL / NOT READY. Production D1, private runtime, Agent Executor, terminal callback and hosted model invocation remain NOT VERIFIED.
+- **Root cause in CI:** Node's test runner imported the probe module and the CLI guard matched the test file path, so the script also attempted a live request during unit tests. Corrected with a pathToFileURL direct-entry check; unit tests should no longer make network requests.
+- **Safety:** Both observed requests were GET-only. No task was queued, no production data was mutated and no model was invoked.
+- **Next proof:** Exact-head CI after the guard fix, then a deliberate manual run of live-runtime-smoke-test.yml. Do not mark the service ready unless /readyz returns 200 with readiness=ready.
+
+
+## 2026-12-07 — PR #445 exact-head CI verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/445
+- **Verified head:** 4bf591314a0d12af4af92f664fdfbb1894afe49e
+- **Governance Contract Validation:** run #47777464341 — SUCCESS.
+- **Unified contract validator:** PASS; output reports 100 registered, 68 implemented, 32 planned, 12 active, 56 implemented-but-not-listed-active, 40 manual-dispatch contract IDs, production runtime NOT_VERIFIED.
+- **Unified contract tests:** 5/5 PASS; negative registry drift, unimplemented-active-ID and CI-to-live promotion tests included.
+- **Live probe unit tests:** 5/5 PASS; live HTTP calls are not part of unit tests after the direct-entry guard fix.
+- **Live probe syntax check:** PASS.
+- **Other PR workflows:** all 10 other observed PR workflows completed SUCCESS on this head.
+- **Live endpoint observation remains:** /healthz HTTP 200; /readyz HTTP 404; overall production readiness FAIL / NOT READY. This is a real read-only observation, not a unit-test pass.
+- **PR state at verification:** OPEN / UNMERGED / mergeable. No merge, deployment, secret or production-setting change performed.
+
+
+## 2026-12-07 — Current PR #445 head verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/445
+- **Exact head at verification:** c9e768df9d1465b1e40ec61a65480fc9ff8e0605
+- **Governance Contract Validation:** run #47777663736 — SUCCESS.
+- **Unified contract validator:** PASS; registry snapshot 100 registered / 68 implemented / 32 planned / 12 active / 56 implemented but not listed active; 40 manual-dispatch contract IDs; production runtime NOT_VERIFIED.
+- **Unified contract tests:** 5/5 PASS.
+- **Live probe unit tests:** 5/5 PASS; probe CLI is no longer invoked on test import.
+- **Live probe syntax:** PASS.
+- **All 11 observed PR workflows:** SUCCESS on this head.
+- **Live endpoint evidence:** /healthz HTTP 200; /readyz HTTP 404; production readiness FAIL / NOT READY.
+- **PR state:** OPEN / UNMERGED / mergeable. No merge or deployment performed.
+
+
+## 2026-12-07 — Master rules and deduplicated trigger ledger
+
+- **Task marker:** drdk-master-rules-trigger-ledger-20261207
+- **New audit:** `docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md`
+- **Scope:** Read Command Center main governance, Diamond Trigger card, append-only memory, 14–219 audit, T-21 reconciliation, OS-AI master prompt, sovereign governance rules, 100-trigger registry and execution plan.
+- **Rules index:** 32 consolidated rule groups, preserving source policy meaning and linking canonical files.
+- **OS-AI registry:** 100 registered; 68 implemented; 32 planned; 12 registry-active IDs (1–8, 37, 40–42). All 68 implemented entries declare deterministic_ci; not production-live.
+- **Command Center:** canonical target 220; verified merged task IDs 14,15,16,17,19,20,21; Trigger 18 is a gap; tasks 22–219 are not defined in reviewed sources.
+- **420:** PR #292 is one merged task labelled Trigger 420, not proof of a 420-trigger programme.
+- **250 / 300:** PR #250 and PR #300 are merged revert pull requests, not trigger counts.
+- **Deduplication:** PRs #289 and #290 overlap on Trigger 19 and count as one task ID.
+- **Production endpoint observation:** /healthz HTTP 200; /readyz HTTP 404; service readiness FAIL / NOT READY. No model invocation or full runtime is claimed.
+- **PR/main/demo split:** PR #445 remains open/unmerged; PR #443 is merged; dashboard/HTML is interface/prototype; production end-to-end execution remains NOT TESTED.
+- **No aggregate 300/420 trigger total is asserted.** The 100-ID and 220-target programmes remain separate until the Owner chooses a unified numbering policy.
+
+
+## 2026-12-07 — Governance source-of-truth discrepancy
+
+- Command Center governance says Command Center is canonical for shared OS rules/memory; OS-AI master prompt says DR-DK-SOVEREIGN-AI-OS is canonical for master rules, memory, registry and orchestration. Conflicting authority statements recorded in the master ledger; neither silently overwritten.
+- Command Center PR #285 is verified merged (`78b14a7273e2ad7134dc7945e22d615eed108b11`), but the governance document header still labels itself “Proposed by Pull Request”; this header is stale.
+- 100-ID OS-AI registry and 220-target Command Center programme remain separate. A single total requires an Owner-approved ID crosswalk and deduplication.
+- Marker: drdk-governance-source-of-truth-conflict-20261207
+
+
+## 2026-12-07 — Owner accepts 300 as intended unified trigger target
+
+- Owner clarified in chat: 500 is rejected; 300 is accepted as the intended target.
+- This is recorded as a REQUESTED TARGET, not a live/canonical counter yet. Current Command Center main still states 220; OS-AI main registry remains 100 IDs; PR #250 and #300 are pull-request numbers; Trigger 420 is one separately numbered merged task.
+- The master ledger now distinguishes the new 300 target from existing programme IDs and requires a reviewed canonical 300-ID registry plus deduplicated crosswalk before any live-count claim.
+- Marker: owner-requested-master-trigger-target-300-20261207
+
+## 2026-12-07 — Rebased unified operating contract PR #451
+
+- **Task marker:** drdk-unified-operating-contract-rebased-pr451-20261207
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Original PR:** #445 closed as superseded; its branch and commit history were preserved, and it was not merged.
+- **Replacement PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/451
+- **Branch:** feature/unified-rules-memory-contract-rebased-20261207
+- **Base:** current main at 9c16087f62571c2e46e3d9700df31415dcfb0325
+- **Exact branch head at initial validation:** 7ed5886c113f96de537989c87f7d8cda328524d1
+- **Reconciliation:** 14 commits ahead, 0 behind; compare status ahead; 14 changed files; no overlapping paths with the five commits added to main after the original PR merge base except README and append-only memory, which were preserved and extended.
+- **Validation:** Push Governance Contract Validation run #597 (47830448952) SUCCESS. Pull-request checks on exact head: 12/12 workflow runs SUCCESS, including Governance Contract Validation run #598 (47830508732), Documentation Build, Local Brain Starter CI, regression, router, code review gate, metadata validations, control panel and Godown Promotion Gate.
+- **Read-back:** README, governance workflow, machine-readable manifest, unified contract, validator, tests and append-only memory log fetched from the replacement branch; all present. Memory marker verified.
+- **Mergeability:** GitHub reported PR #451 OPEN / UNMERGED / mergeable=true at the validated head. Owner merge only; no merge performed.
+- **Production status:** NOT READY / NOT VERIFIED. Prior read-only observation remains /healthz HTTP 200 and /readyz HTTP 404. CI does not prove model invocation or cross-repository runtime.
+- **Safety:** No direct main write, deployment, secret change or production setting change.
