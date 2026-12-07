@@ -5263,3 +5263,11 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Classic branch protection: NOT VERIFIED; API returned 403 Resource not accessible by integration for all 11. Secret scanning, push protection and Dependabot alert status NOT VERIFIED. Fleet-wide workflow runs and restore drills NOT TESTED.
 - README navigation updated to link the audit report. Structural validation and branch read-back to be completed before PR update.
 - Approval boundary: existing PR #457 only; no new PR, no direct main write, no merge.
+
+
+### Correction — 2026-12-07 (CODEOWNERS identity verification)
+
+- The first audit draft incorrectly described `@TRTT-VOYAGE` as an organization handle that was not a verified reviewer mapping.
+- Live GitHub repository metadata confirms the repository owner login `TRTT-VOYAGE` has owner type `User`, user ID `112194363`.
+- Therefore `* @TRTT-VOYAGE` in Private Vault's `.github/CODEOWNERS` is a valid username-style owner reference. The remaining limitation is that branch-protection/required-review enforcement is NOT VERIFIED because the API returned 403.
+- The audit report and PR description are corrected. Earlier append-only text is preserved; this correction supersedes the erroneous interpretation.
