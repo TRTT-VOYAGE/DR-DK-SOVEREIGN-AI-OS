@@ -4784,3 +4784,16 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Exact-head caveat:** This evidence entry creates a new commit. The resulting new PR head must receive its own CI validation before final review handoff.
 - **Marker:** `t009-049-foundation-pack-exact-head-ci-20261207`
 
+
+
+## 2026-12-07 — Independent code review gate hardening
+
+- **Task:** Require an independent GitHub approval for executable code, test, configuration and workflow changes; exclude PR-author self-approval.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feature/independent-code-review-gate-20261207
+- **Implementation:** Hardened the existing read-only merge eligibility evaluator to require PR author identity, count only distinct non-author approvals, and evaluate the latest review state per reviewer so a later change request invalidates an earlier approval.
+- **Automation:** Added a read-only GitHub Actions review gate and a dedicated evaluator test workflow. The review gate checks live changed-file metadata and review submissions; it fails closed for executable changes without an independent approval and reruns on review submission/dismissal.
+- **Tests:** Expanded deterministic evaluator tests for self-approval rejection, latest-review semantics, exact-head matching, branch protection, required checks and unresolved review threads. Exact-head CI pending.
+- **Governance boundary:** Workflows do not approve, merge, alter branch protection or bypass required checks. A repository administrator must configure `Independent code review` as a required status check and require PR reviews on `main`.
+- **Limitations:** No independent reviewer was assigned because no reviewer identity was provided/verified. No repository protection settings were changed.
+- **Status:** Proposed on a feature branch; PR and exact-head test evidence pending.
