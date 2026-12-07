@@ -4910,3 +4910,20 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Historical status correction:** Earlier entries in this log correctly captured the pre-merge state at the time they were written. This later entry supersedes their OPEN / UNMERGED status for PR #447; no historical line was rewritten or removed.
 - **Truth boundary:** The 30-record catalog remains a curated reconciliation, not a complete scan of all Godown content or the full ChatGPT chat list. Headless publishing, Blogger integration, hosted model invocation, production Agent Executor and cross-repository fan-out remain NOT VERIFIED.
 - **Marker:** `pr447-merged-main-readback-10of10-20261207`
+
+
+## 2026-12-07 — Publishing Website canonical identity foundation PR
+
+- **Task:** Begin the approved TRTT Voyage Publishing Website stabilization work after the owner requested execution of the blueprint.
+- **Repository:** [TRTT-VOYAGE/TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website).
+- **Verified repository metadata:** owner `TRTT-VOYAGE`; public; default branch `main`; repository ID `1397728099`; authenticated permissions include admin and push.
+- **Existing state inspected:** no open PRs returned at the start of this task; prior merged PRs #185–#190 include documented historical CI failures. Main files inspected: `package.json`, `build.js`, `README.md`, `index.html`, `CONTRIBUTING.md`, and `COMPLIANCE.md`. Main base SHA: `9e07c9dfae54b5bc40d72a2e6b08c7e9fee92311`.
+- **Implementation PR:** [#191](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/191), branch `feature/trttvoyage-identity-foundation-20261207`, head `7e0511dc5a1122cebc81a88acb4fa9d55697d8ef`.
+- **Changed files:** `package.json` (canonical package name `trttvoyage-publishing` and identity test command); `CONTRIBUTING.md` (correct owner/repository links and safe contribution guidance); `tests/brand-identity.test.js` (three regression assertions); `docs/IDENTITY-AND-DEPLOYMENT.md` (brand/deployment map and release naming convention).
+- **Read-back:** all four changed files fetched successfully from the feature branch; PASS.
+- **PR status:** OPEN / UNMERGED; GitHub reports mergeable=true on latest metadata read. Combined status currently contains a pending Netlify deploy-preview context. Exact-head workflow run query returned no runs at check time; CI is therefore NOT VERIFIED, not PASS.
+- **Vercel evidence:** linked Vercel project slug is `trttvoyage`; no duplicate project created. Blogger-hosted `www.trttvoyage.com` remains a separate public website.
+- **Compatibility boundary:** historical Travel Tools URL remains unchanged because replacement alias and redirects have not been verified end-to-end. No DNS, Blogger publication/theme, Vercel project/settings, secret, release, production deployment, or GitHub account handle changed.
+- **Release:** `TRTT Voyage v1.0.0` is a proposed first stable release name only; no tag or GitHub Release created. Existing release/tag inventory remains NOT TESTED.
+- **Next gate:** inspect exact-head checks and run the identity test/build; then continue with the tracked legacy URL inventory and verified route migration. Owner retains merge authority.
+- **Marker:** `publishing-website-pr191-identity-foundation-20261207`
