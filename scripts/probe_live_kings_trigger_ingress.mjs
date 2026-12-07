@@ -36,6 +36,13 @@ export async function runLiveIngressProbe({ingressUrl=DEFAULT_INGRESS,fetchImpl=
   if(!checks[endpoint].passed)break;
  }
  const passed=checks.healthz.passed&&checks.readyz.passed;
+ const diagnostic=checks.readyz.http_status===404?{
+  code:"readyz_route_not_found",
+  meaning:"The deployed HTTP handler did not expose GET /readyz at the requested origin.",
+  likely_causes:["The deployed Worker version predates the /readyz route in the repository source.","The workers.dev hostname is attached to a different Worker script or deployment.","A routing or path rewrite sends /readyz to a different handler."],
+  excluded_by_current_source_contract:["In the current ingress handler, missing D1 or KING_RUNTIME bindings produce HTTP 503 with readiness=not_ready, not HTTP 404."],
+  next_action:"Compare the active deployed Worker script/version and hostname with agent-bridge/worker.mjs and wrangler.ingress.toml. Do not deploy until the owner explicitly authorizes it."
+ }:null;
  return {
   schema_version:"1.0",
   probe:"DR-DK live ingress health and readiness",
@@ -49,6 +56,7 @@ export async function runLiveIngressProbe({ingressUrl=DEFAULT_INGRESS,fetchImpl=
   model_runtime_invoked:false,
   checks,
   status:passed?"PASS":"FAIL",
+  diagnostic,
   limitations:["GET-only probe; no task is queued or mutated","A ready ingress does not prove a full task-to-model-to-PR lifecycle","No secret values or response headers are recorded"]
  };
 }
