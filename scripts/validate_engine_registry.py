@@ -23,7 +23,7 @@ def validate(registry, engine_map):
         if record.get("allowed_operations") != ["inspect", "dry_run"]: errors.append(f"unsafe or unexpected operations: {record.get('repository')}")
     if counts != {"public": 191, "private": 1}: errors.append(f"visibility counts mismatch: {counts}")
     private = [r for r in records if r.get("visibility") == "private"]
-    if len(private) != 1 or private[0].get("repository") != "TRTT-VOYAGE/trtt-diamond-king-private-vault": errors.append("expected private vault identity is not verified")
+    if len(private) != 1 or private[0].get("repository") != "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT": errors.append("expected private vault identity is not verified")
     engines = engine_map.get("engines", [])
     engine_ids = [e.get("id") for e in engines]
     if len(set(engine_ids)) != len(engine_ids): errors.append("duplicate engine IDs found")
