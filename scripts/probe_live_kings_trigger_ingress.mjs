@@ -1,5 +1,6 @@
 import {mkdir,writeFile} from "node:fs/promises";
 import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
 
 const DEFAULT_INGRESS="https://trtt-king-trigger-bridge.engrtaher2017.workers.dev";
 const TIMEOUT_MS=10000;
@@ -61,4 +62,4 @@ async function main(){
  process.stdout.write(JSON.stringify(result,null,2)+"\n");
  if(!result.production_ready)process.exitCode=1;
 }
-if(process.argv[1]?.endsWith("probe_live_kings_trigger_ingress.mjs"))main().catch(error=>{process.stderr.write("Live ingress probe failed: "+error.message+"\n");process.exitCode=1;});
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(error=>{process.stderr.write("Live ingress probe failed: "+error.message+"\n");process.exitCode=1;});
