@@ -18,13 +18,13 @@
           "allowed_stage": "inspect,dry_run"
         },
         {
-          "repository": "TRTT-VOYAGE/trttvoyage-diamond-king-chatgpt-6",
+          "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
           "role": "gitops-command-center",
           "status": "pilot_candidate",
           "allowed_stage": "inspect,dry_run"
         },
         {
-          "repository": "TRTT-VOYAGE/abu-taher",
+          "repository": "TRTT-VOYAGE/ABU-TAHER",
           "role": "profile-hub",
           "status": "pilot_candidate",
           "allowed_stage": "inspect,dry_run"
@@ -43,7 +43,7 @@
           "status": "review_required"
         },
         {
-          "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+          "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
           "role": "news-bot-project",
           "status": "security_review_required"
         },
