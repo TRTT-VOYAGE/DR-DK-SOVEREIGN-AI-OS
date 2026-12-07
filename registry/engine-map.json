@@ -248,7 +248,7 @@
     },
     {
       "id": "news-bot",
-      "repository": "TRTT-VOYAGE/Cocvghuj-trtt-news-bot",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "role": "news automation candidate",
       "connection_mode": "workflow-adapter",
       "status": "isolated",
@@ -288,7 +288,7 @@
     },
     {
       "id": "private-vault",
-      "repository": "TRTT-VOYAGE/trtt-diamond-king-private-vault",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
       "role": "private knowledge and backup vault",
       "connection_mode": "restricted-reference",
       "status": "isolated",
