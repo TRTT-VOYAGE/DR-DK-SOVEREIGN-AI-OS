@@ -35,3 +35,7 @@ This entry supplements rather than rewrites earlier memory. The canonical log re
 ## Live runtime evidence path
 
 A manual-only workflow, .github/workflows/live-runtime-smoke-test.yml, now performs actual HTTPS GET requests to /healthz and /readyz on the deployed ingress origin. It is read-only and writes a non-secret artifact. Unit tests are included, but the workflow itself has not been dispatched. Production readiness therefore remains NOT TESTED / NOT VERIFIED. No model invocation, task enqueue, production mutation or deployment is claimed.
+
+## Live endpoint evidence — NOT READY
+
+A real read-only GitHub Actions request to the configured Worker origin returned /healthz HTTP 200 (alive) and /readyz HTTP 404 (not found). Overall readiness is FAIL / NOT READY. The first unit-test run accidentally invoked the CLI because its direct-entry guard matched the Node test runner; the guard is corrected to compare import.meta.url with pathToFileURL(process.argv[1]). No task was queued, no production data was changed and no model was invoked. Exact-head CI and a deliberate manual workflow run remain pending.
