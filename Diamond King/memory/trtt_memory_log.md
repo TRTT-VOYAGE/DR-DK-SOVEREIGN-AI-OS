@@ -4852,3 +4852,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **All 11 observed PR workflows:** SUCCESS on this head.
 - **Live endpoint evidence:** /healthz HTTP 200; /readyz HTTP 404; production readiness FAIL / NOT READY.
 - **PR state:** OPEN / UNMERGED / mergeable. No merge or deployment performed.
+
+
+## 2026-12-07 — Master rules and deduplicated trigger ledger
+
+- **Task marker:** drdk-master-rules-trigger-ledger-20261207
+- **New audit:** `docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md`
+- **Scope:** Read Command Center main governance, Diamond Trigger card, append-only memory, 14–219 audit, T-21 reconciliation, OS-AI master prompt, sovereign governance rules, 100-trigger registry and execution plan.
+- **Rules index:** 32 consolidated rule groups, preserving source policy meaning and linking canonical files.
+- **OS-AI registry:** 100 registered; 68 implemented; 32 planned; 12 registry-active IDs (1–8, 37, 40–42). All 68 implemented entries declare deterministic_ci; not production-live.
+- **Command Center:** canonical target 220; verified merged task IDs 14,15,16,17,19,20,21; Trigger 18 is a gap; tasks 22–219 are not defined in reviewed sources.
+- **420:** PR #292 is one merged task labelled Trigger 420, not proof of a 420-trigger programme.
+- **250 / 300:** PR #250 and PR #300 are merged revert pull requests, not trigger counts.
+- **Deduplication:** PRs #289 and #290 overlap on Trigger 19 and count as one task ID.
+- **Production endpoint observation:** /healthz HTTP 200; /readyz HTTP 404; service readiness FAIL / NOT READY. No model invocation or full runtime is claimed.
+- **PR/main/demo split:** PR #445 remains open/unmerged; PR #443 is merged; dashboard/HTML is interface/prototype; production end-to-end execution remains NOT TESTED.
+- **No aggregate 300/420 trigger total is asserted.** The 100-ID and 220-target programmes remain separate until the Owner chooses a unified numbering policy.
