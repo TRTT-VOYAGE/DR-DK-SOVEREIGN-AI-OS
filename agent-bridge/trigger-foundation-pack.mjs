@@ -26,7 +26,9 @@ function uniqueStrings(value, label, max = 100) {
   return value;
 }
 function safePath(value) {
-  return typeof value === "string" && value.length > 0 && value.length <= 240 && !value.startsWith("/") && !value.includes("\\") && value.split("/").every(part => part && part !== "." && part !== "..");
+  if (typeof value !== "string" || value.length === 0 || value.length > 240 || value.startsWith("/") || value.includes("\\")) return false;
+  const normalized = value.endsWith("/") ? value.slice(0, -1) : value;
+  return normalized.length > 0 && normalized.split("/").every(part => part && part !== "." && part !== "..");
 }
 function hasSecret(value) {
   return SECRET_PATTERNS.some(([, pattern]) => pattern.test(String(value)));
