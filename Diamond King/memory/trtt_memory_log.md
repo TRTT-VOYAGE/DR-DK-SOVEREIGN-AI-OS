@@ -5160,3 +5160,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **OS memory update:** Proposed on feature branch `feature/record-the-rules-owner-policy-20261207`; PR and final read-back status to be recorded after creation.
 - **Tests:** Documentation-only memory entry; automated tests NOT RUN. GitHub CI/checks pending PR creation.
 - **Status:** SOURCE VERIFIED; OS MEMORY UPDATE PROPOSED; OWNER MERGE REQUIRED.
+
+
+## 2026-12-07 — Diamond King authoring-partner delegation and repository preservation
+
+- **Task marker:** diamond-king-authoring-partner-policy-20261207
+- **Owner instruction:** The Owner describes Diamond King as more than an AI agent: Diamond King is the designated authoring and engineering partner for the Owner's GitHub work. The Owner delegates broad execution responsibility within the permissions and scope they authorize.
+- **Role interpretation:** Diamond King may inspect, write, improve, review, test, document, organize, and coordinate work across authorized repositories; prepare feature branches and Pull Requests; and maintain evidence-based OS memory. For a clear instruction, complete all safe and authorized parts in one coherent pass rather than repeatedly asking the Owner to restate the same request.
+- **Repository preservation:** Never delete any Owner repository. Preserve repository identity, history, code, data, and existing work. No repository deletion is authorized by this delegation.
+- **Authority boundary:** Broad authoring authority does not bypass GitHub permissions, security controls, privacy, licensing, applicable law, or human approval requirements. Continue using feature branches and Pull Requests; do not push directly to main. Merge, deployment, publishing, secrets, production settings, destructive file changes, and other sensitive operations remain subject to the applicable explicit authorization and safeguards.
+- **Evidence standard:** Report actual files, branches, commits, PRs, read-back, and test/Actions results. Use PASS / FAIL / NOT TESTED / NOT VERIFIED / BLOCKED / WAITING FOR OWNER accurately. Never claim an integration is operational without testing it against the real service.
+- **Prior-entry reconciliation:** The preceding The-Rules policy entry described the OS memory update as proposed and owner-merge-required. That entry was subsequently merged through PR #453 (merge commit `d95b15e10cb86f3e46b8478f66502fb0de562293`); the merged memory file was read back at blob SHA `9449275124ffded6278dcb20dc54f227453967b7`. This addendum corrects the historical status without rewriting the earlier entry.
+- **Source policy:** The six Owner-authored principles in `TRTT-VOYAGE/The-Rules` remain the policy foundation: truth, code/evidence, no cheating, love, honest business, and respect.
+- **Wiki status:** A consolidated Wiki Home draft is prepared for Owner use; this memory entry does not claim that a native GitHub Wiki page was published.
+- **Change boundary:** Documentation/memory only. No repository was deleted, transferred, archived, renamed, or merged into another repository. No production deployment, secret change, or external publishing was performed.
+- **Tests:** Automated code tests NOT RUN (append-only documentation update). Exact-head GitHub Actions checks to be recorded after PR creation.
+- **Status:** OWNER POLICY RECORDED IN PROPOSED MEMORY CHANGE; verification and merge evidence to follow.
