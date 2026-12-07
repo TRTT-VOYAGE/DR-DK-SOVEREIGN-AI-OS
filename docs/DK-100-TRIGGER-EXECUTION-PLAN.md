@@ -1,71 +1,74 @@
 # DR-DK OS-AI — 100 Trigger Execution Programme
 
-**Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`  
-**Programme:** 100 bounded triggers, one verified capability at a time  
-**First active trigger:** DK-001 — Core Engine Health Audit
+**Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS  
+**Canonical registry:** config/dk-100-trigger-registry.json  
+**Last reconciled:** 2026-12-07 after PR #443 merge  
+**Unified rules/memory contract:** [DR-DK Unified Operating Contract](DR-DK-UNIFIED-OPERATING-CONTRACT.md)
 
 ## Trigger semantics
-A trigger is a counted, identified task signal that must enter a real execution path and produce a verifiable result. A dashboard click, queue issue, workflow dispatch acceptance, or HTTP 202 response is not by itself task completion.
+A trigger is a counted, identified task signal that must enter a real execution path and produce a verifiable result. A dashboard click, queue issue, workflow-dispatch acceptance, HTTP 202 response, local fixture, or synthetic receipt is not by itself completed domain work.
 
 Every trigger requires a stable ID, task identity/idempotency for mutations, explicit repository/path scope, an execution worker and timeout, acceptance checks/evidence, and a terminal status.
 
-## Current registry
-Machine-readable source: `config/dk-100-trigger-registry.json`.
+## Current main-branch registry snapshot
+
+The following values are read from the canonical JSON and validated by scripts/validate_drdk_operating_contract.mjs:
+
 - Registered: **100**
-- Implemented: **8** (DK-001 through DK-008)
-- Active: **001–008**
-- Planned and fail-closed: **009–100**
+- Status implemented: **68** (all use deterministic_ci)
+- Status planned / not implemented: **32**
+- Explicitly listed in active_trigger_ids: **12** — IDs 1–8, 37, 40, 41 and 42
+- Implemented but not listed active: **56**
+- Production-live / hosted model-runtime triggers proven by this registry: **0**
 
-Ten programmes: OS Core & Health; Trigger Intelligence; Repository Network; Knowledge & Tooling; AI Runtime; Engineering Automation; SaaS Product Factory; Quality & Release; Governance & Memory; Operations & Growth.
+The 68 implemented entries mean deterministic code/contracts exist under their declared execution mode. They do not mean 68 production services or AI agents are live. The 56 implemented-but-not-listed-active entries are not silently promoted by this document.
 
-## DK-001 — Core Engine Health Audit
-The GitHub Actions worker runs the registry contract tests, existing Agent Bridge/Cloudflare ingress/private runtime/D1/Agent Executor/queue/UI contract tests, durable task-state validation and Python unit tests. It uploads a JSON execution receipt.
+## Dispatch coverage
 
-The receipt explicitly records `model_runtime_invoked: false`. This proves GitHub can wake a runner and execute the deterministic test suite. It does **not** prove Cloudflare production readiness, an LLM connection, ChatGPT wake-up or SaaS product generation.
+The GitHub Actions worker has explicit manual-dispatch contract paths for T-1–T-8 and the 32-trigger foundation pack (T-9–T-36, T-38, T-39, T-43 and T-49): **40 IDs**. The workflow input range alone does not establish that every ID has an equivalent execution/receipt path. Remaining implemented IDs require explicit per-trigger dispatch wiring and exact-run evidence before being described as directly executable.
+
+## Runtime status — NOT VERIFIED
+
+- GitHub Actions deterministic CI: real runner execution when a matching workflow run completes successfully.
+- Cloudflare ingress endpoint and /readyz: **NOT VERIFIED** from a production request in this audit.
+- Production D1 persistence and restart-safe event state: **NOT VERIFIED**.
+- Private runtime and Agent Executor service binding: **NOT VERIFIED**.
+- Authenticated event delivery through terminal callback: **NOT VERIFIED**.
+- Hosted AI/model invocation or ChatGPT wake-up: **NOT VERIFIED**.
+- Cross-repository fan-out and nine-repository autonomous execution: **NOT VERIFIED**.
+
+A previous CI test that composes handlers with in-memory bindings is a contract test, not a production health check. An HTTP 202 is accepted/queued, not completed. A receipt must truthfully state whether a model runtime was invoked.
 
 ## Activation policy
-A trigger remains planned until its code, security boundary, tests and operational evidence are complete. Selecting a planned trigger fails closed. Never mark all 100 active merely because they are registered.
+A trigger remains planned until its code, security boundary, tests and operational evidence are complete. An implemented deterministic contract remains non-production until its actual runtime path, credentials, service bindings, persistence, acceptance checks and terminal evidence are tested. Planned triggers fail closed. Never mark all 100 active merely because they are registered.
 
-## DK-003 — D1 Readiness Probe
-A dedicated deterministic probe queries only SQLite schema metadata through a D1-compatible binding and verifies the six canonical DR-DK tables. Missing bindings, malformed results, query errors or missing tables fail closed. The receipt contains table names only and explicitly records `production_d1_contacted: false`. GitHub Actions runs the healthy/degraded contract tests and uploads a receipt. This is not a live Cloudflare D1 check.
+## Live ingress smoke test
 
-## DK-004 — Private Runtime Health Probe
-A deterministic in-process contract probe exercises the private runtime /healthz handler using isolated fake service bindings. It verifies healthy readiness and fail-closed readiness when ingress binding or callback secret is missing, or when the Agent Executor is unavailable or throws. It preserves the distinction between liveness (alive) and readiness (ready / not_ready). Five scenario tests and the receipt passed in GitHub Actions run 47066816513. The receipt records production_runtime_contacted=false. This does not contact a deployed Cloudflare Worker or prove production availability.
+The repository now includes a manual-only GitHub Actions workflow that makes real HTTPS GET requests to the configured ingress origin at /healthz and /readyz. It fails unless health is alive and readiness is ready, then uploads a redacted JSON receipt. Unit tests cover the probe logic, but the workflow has not been dispatched during this PR; therefore production ingress readiness remains NOT VERIFIED. This probe does not queue a task or prove model invocation.
 
-## Next critical milestone
-DK-006 — End-to-End Readiness Gate, DK-007 — Event Idempotency Audit, and DK-008 — Callback Integrity Audit are merged and active. Next planned milestone: DK-009 — select only after a concrete runtime or OS capability gap is evidenced.
+### Latest live endpoint observation
 
-## Deployment boundary
-This change does not deploy Cloudflare Workers, alter D1, access production secrets or write to another repository. Production deployment is a separate operation.
+A real read-only request from GitHub Actions reached the configured Worker origin: /healthz returned 200 (alive), while /readyz returned 404 (not found). Overall readiness is FAIL / NOT READY. The probe was invoked unintentionally during an initial unit-test import because its CLI guard was too broad; the guard is now fixed. This is evidence of service reachability only, not runtime readiness or model invocation.
 
+## Evidence required to claim live operation
 
-## Owner-approved cross-cutting core capabilities
+1. Deployed service URL and verified deployment identity.
+2. Real authenticated request using a narrowly scoped secret held only in the approved secret store.
+3. Live readiness result including required D1/runtime/executor components.
+4. Durable task/event/attempt state read-back after the request.
+5. Real worker output and authenticated terminal callback, not just HTTP acceptance.
+6. Exact GitHub Actions/service logs and artifact/receipt with secrets redacted.
+7. Negative tests for duplicate events, invalid auth, scope escape, failure, timeout and missing bindings.
+8. Human approval for any write, merge, production deployment or publishing operation.
 
-The owner approved three architecture pillars that span the DK-100 programme: **Memory OS** (durable, append-only, resumable memory); **Write Power** (scoped, tested feature-branch writes and PRs); and **Command Dashboard** (one evidence-backed view of triggers, tasks, checks, PRs and approvals). These are not new trigger IDs and do not activate planned registry entries. See [the capability contract](DR-DK-CORE-CAPABILITY-PILLARS.md) for requirements, existing building blocks, acceptance evidence and delivery sequence.
+## Current exact source of truth
 
+- Registry: [dk-100-trigger-registry.json](../config/dk-100-trigger-registry.json)
+- Worker: [dk-os-ai-execution-worker.yml](../.github/workflows/dk-os-ai-execution-worker.yml)
+- Foundation pack: [T-9–T-49 deterministic foundation pack](T-9-49-DETERMINISTIC-FOUNDATION-PACK.md)
+- Reconciliation: [T-1–T-68 reconciliation audit](T-1-68-RECONCILIATION-AUDIT.md)
+- Phase 4 runtime boundary: [KING's Trigger Agent Bridge Phase 4](KINGS-TRIGGER-AGENT-BRIDGE-PHASE4-V1.md)
 
-## DK-005 — Agent Executor Health Probe
-An in-process probe exercises the existing Agent Executor `/healthz` handler with isolated fixture configuration. It checks healthy configuration and fail-closed readiness for absent or malformed GitHub App ID, installation ID, private-key marker and ingress secret. Health responses reveal readiness only, never credential values. The receipt records `production_executor_contacted=false`; this does not contact a deployed Worker or prove production availability.
+## Status labels
 
-
-## DK-006 — End-to-End Readiness Gate
-A deterministic integration probe composes the actual ingress Worker `/healthz` and `/readyz` handlers, the private-runtime `/healthz` handler and the Agent Executor `/healthz` handler in one in-process stack. It verifies one healthy path plus fail-closed paths for missing D1 binding, runtime binding, runtime ingress binding, callback secret and executor credentials. Liveness remains `alive` and separate from readiness; degraded readiness returns HTTP 503. The D1 binding returns schema metadata from an isolated fixture only, and synthetic credentials are never used for GitHub operations. The receipt explicitly records all four production-contact flags as false. This proves the composed handler contracts in CI only; it does not prove deployed Cloudflare, production D1, real secrets or live executor availability.
-
-
-## DK-007 — Event Idempotency Audit
-
-A deterministic CI audit exercises the persistent single-host file event journal under duplicate concurrency and retry conditions. Twelve concurrent deliveries of one stable event ID must produce exactly one accepted claim; completed events remain terminal; failed events may retry with the next attempt number; stale locks return busy without lock stealing; malformed journals and invalid IDs fail closed. The same worker run executes the existing D1 event-store suite with isolated FakeD1 and the event-dispatch suite with stubbed fetch. The receipt records all production-contact flags as false. This is not a distributed-lock or production Cloudflare D1 guarantee.
-
-
-## DK-007 — CI verification
-
-Execution Worker run `47074813065` passed on the PR branch. DK-007 audit test: 1/1 passed; existing D1 event-store and event-dispatch contract tests: 16/16 passed; trigger registry tests: 5/5 passed. Receipt artifact `dk-trigger-007-event-idempotency-31` (ID `15703202333`) uploaded. Governance, Auto-Pilot and all required PR checks passed. No production ingress, D1, runtime, executor, GitHub App or LLM was contacted. This historical run preceded merge of DK-007; current main now has DK-001 through DK-008 active (8/100).
-
-
-## DK-008 — Callback Integrity Audit
-
-DK-008 is implemented as a deterministic CI audit of the existing ingress Worker and private-runtime callback handlers. The suite uses in-process handlers, fake event stores and synthetic credentials only. It verifies authentication fail-closed behavior; exact payload fields; event, task and attempt identity; active-attempt matching; duplicate terminal delivery; conflicting outcomes; and exact forwarding from the private runtime to ingress. The worker emits a non-secret receipt with production ingress, runtime, D1 and executor contact flags all false. This proves callback contract behavior in CI only; it does not activate or verify deployed Cloudflare Workers, production secrets, D1 or live callback availability.
-
-### DK-008 — CI verification status
-
-The callback audit is wired to the execution workflow for explicit Trigger 008 dispatch and feature-branch validation. The trigger registry identifies DK-008 as implemented in deterministic CI mode. Verification: execution workflow run [47505300638](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47505300638) completed SUCCESS; dedicated callback audit step passed and receipt artifact `dk-trigger-008-callback-integrity-1013` (ID `15926605481`) uploaded. The audit used fake stores and synthetic credentials only; production ingress/runtime/D1/executor were not contacted.
+Use PASS only for exact executed evidence; FAIL for an executed failure; NOT TESTED when no test ran; NOT VERIFIED when code exists but live behavior is unproven; BLOCKED for a concrete missing dependency/permission; WAITING_FOR_OWNER when approval is required.
