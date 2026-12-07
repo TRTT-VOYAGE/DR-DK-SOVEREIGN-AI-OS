@@ -4797,3 +4797,21 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Governance boundary:** Workflows do not approve, merge, alter branch protection or bypass required checks. A repository administrator must configure `Independent code review` as a required status check and require PR reviews on `main`.
 - **Limitations:** No independent reviewer was assigned because no reviewer identity was provided/verified. No repository protection settings were changed.
 - **Status:** Proposed on a feature branch; PR and exact-head test evidence pending.
+
+## 2026-12-07 — Independent code review gate exact-head verification addendum
+
+- **PR:** [#446](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/446), OPEN / UNMERGED.
+- **Verified head at audit:** `dd54e5fb008b4b03885073cdc9fc7cf823e52422`.
+- **Focused evaluator workflow:** [run #47782989178](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989178) — SUCCESS; dedicated Node syntax and test workflow completed successfully.
+- **Governance Contract Validation:** [run #47782989075](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989075) — SUCCESS.
+- **Documentation Build:** [run #47782988959](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782988959) — SUCCESS.
+- **Regression Test Runner:** [run #47782989111](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989111) — SUCCESS.
+- **Other exact-head workflows:** Hub Validation, Command Router, Control Panel, Local Brain Starter CI, Godown Promotion Gate and Sovereign Command Router — SUCCESS.
+- **Expected fail-closed gate:** Independent Code Review Gate [run #47782989126](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989126) — FAILURE/BLOCKED because no independent approval exists. This is the intended safety outcome, not a passing review.
+- **Unrelated failure:** Read-only Metadata API Proposal Validation [run #47782989193](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47782989193) — FAILURE; unrelated to the evaluator test workflow. Root cause not diagnosed in this task.
+- **Review evidence:** GitHub returned zero review submissions and zero inline review threads. No independent reviewer approval exists.
+- **Repository scope check:** All nine canonical TRTT-VOYAGE repositories were re-fetched; all remain unarchived with default branch `main`. Six are public and three are private. No visibility or protection setting changed.
+- **Protection limitation:** Branch-protection/ruleset enforcement could not be verified with the available GitHub integration; treat it as NOT VERIFIED, not enabled.
+- **Merge decision:** BLOCKED. No merge, deployment, secret change, production-setting change or direct main write performed.
+- **Exact-head caveat:** This evidence-only append creates a new PR head; all required checks must rerun on that new head before final review handoff.
+- **Marker:** `independent-review-gate-pr446-exact-head-audit-20261207`
