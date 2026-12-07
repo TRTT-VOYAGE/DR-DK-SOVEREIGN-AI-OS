@@ -34,7 +34,7 @@ test("Trigger 008 receipt is explicit about fake-only, non-production callback a
 });
 test("receipt refuses unsupported trigger and malformed task identity",async()=>{
  const r=await loadRegistry();
- assert.throws(()=>createReceipt({trigger:r.triggers[1],taskId:"TRTT-20261203-DK002-R1"}),/Trigger 001 and Trigger 008/);
+ assert.throws(()=>createReceipt({trigger:r.triggers[68],taskId:"TRTT-20261203-DK069-R1"}),/no deterministic CI receipt contract/);
  assert.throws(()=>createReceipt({trigger:r.triggers[0],taskId:"main"}),/task_id/);
 });
 test("registry active set and implementation declarations remain internally consistent",async()=>{

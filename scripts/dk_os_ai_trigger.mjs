@@ -12,7 +12,7 @@ export function resolveTrigger(triggerId,registry){
  return trigger;
 }
 export function createReceipt({trigger,taskId,runId,runNumber,sha,ref,eventName,runUrl,timestamp}){
- if(!trigger||trigger.status!=="implemented"||trigger.execution_mode!=="deterministic_ci")throw new Error("trigger has no deterministic CI receipt contract");
+ if(!trigger||trigger.status!=="implemented"||trigger.execution_mode!=="deterministic_ci"||!(trigger.id===1||trigger.id===8||FOUNDATION_IDS.has(trigger.id)))throw new Error("trigger has no deterministic CI receipt contract");
  if(typeof taskId!=="string"||!/^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$/.test(taskId))throw new Error("task_id is invalid");
  const isCallbackAudit=trigger.id===8;
  const common={schema_version:"1.0",program:"DR-DK 100 Trigger OS-AI Build",repository:"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",trigger_id:trigger.id,trigger_key:trigger.key,task_id:taskId,execution_status:"completed",execution_mode:"deterministic_ci",model_runtime_invoked:false,workflow:{run_id:String(runId||""),run_number:Number(runNumber||0),url:runUrl||""},source:{sha:sha||"",ref:ref||"",event_name:eventName||""},completed_at:timestamp||new Date().toISOString()};
