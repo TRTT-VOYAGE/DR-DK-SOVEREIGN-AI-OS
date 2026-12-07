@@ -5271,3 +5271,9 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - Live GitHub repository metadata confirms the repository owner login `TRTT-VOYAGE` has owner type `User`, user ID `112194363`.
 - Therefore `* @TRTT-VOYAGE` in Private Vault's `.github/CODEOWNERS` is a valid username-style owner reference. The remaining limitation is that branch-protection/required-review enforcement is NOT VERIFIED because the API returned 403.
 - The audit report and PR description are corrected. Earlier append-only text is preserved; this correction supersedes the erroneous interpretation.
+
+
+### Audit wording correction — 2026-12-07
+
+- Updated the CODEOWNERS summary table and remediation steps to reflect the verified GitHub User login `TRTT-VOYAGE` (ID `112194363`).
+- No remaining statement asks the Owner to reconfirm that identity; the unresolved item is required-review/branch-protection enforcement, which remains NOT VERIFIED due the 403 API access limitation.
