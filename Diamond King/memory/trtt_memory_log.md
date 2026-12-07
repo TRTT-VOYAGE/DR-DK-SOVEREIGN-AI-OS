@@ -4824,3 +4824,17 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Root cause in CI:** Node's test runner imported the probe module and the CLI guard matched the test file path, so the script also attempted a live request during unit tests. Corrected with a pathToFileURL direct-entry check; unit tests should no longer make network requests.
 - **Safety:** Both observed requests were GET-only. No task was queued, no production data was mutated and no model was invoked.
 - **Next proof:** Exact-head CI after the guard fix, then a deliberate manual run of live-runtime-smoke-test.yml. Do not mark the service ready unless /readyz returns 200 with readiness=ready.
+
+
+## 2026-12-07 — PR #445 exact-head CI verification
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/445
+- **Verified head:** 4bf591314a0d12af4af92f664fdfbb1894afe49e
+- **Governance Contract Validation:** run #47777464341 — SUCCESS.
+- **Unified contract validator:** PASS; output reports 100 registered, 68 implemented, 32 planned, 12 active, 56 implemented-but-not-listed-active, 40 manual-dispatch contract IDs, production runtime NOT_VERIFIED.
+- **Unified contract tests:** 5/5 PASS; negative registry drift, unimplemented-active-ID and CI-to-live promotion tests included.
+- **Live probe unit tests:** 5/5 PASS; live HTTP calls are not part of unit tests after the direct-entry guard fix.
+- **Live probe syntax check:** PASS.
+- **Other PR workflows:** all 10 other observed PR workflows completed SUCCESS on this head.
+- **Live endpoint observation remains:** /healthz HTTP 200; /readyz HTTP 404; overall production readiness FAIL / NOT READY. This is a real read-only observation, not a unit-test pass.
+- **PR state at verification:** OPEN / UNMERGED / mergeable. No merge, deployment, secret or production-setting change performed.
