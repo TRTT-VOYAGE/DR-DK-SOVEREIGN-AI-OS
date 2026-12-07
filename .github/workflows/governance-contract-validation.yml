@@ -8,6 +8,11 @@ on:
       - "feature/**"
     paths:
       - "config/dk-100-trigger-registry.json"
+      - "config/drdk-os-operating-contract.json"
+      - "docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md"
+      - "docs/DK-100-TRIGGER-EXECUTION-PLAN.md"
+      - "scripts/validate_drdk_operating_contract.mjs"
+      - "tests/test_drdk_operating_contract.mjs"
       - "scripts/dk_os_ai_trigger.mjs"
       - "tests/test_dk_os_ai_trigger.mjs"
       - "tests/test_dk_trigger_foundation_pack.mjs"
@@ -43,6 +48,11 @@ on:
       - "tests/test_database_migration_planner.mjs"
       - "docs/T-68-DATABASE-MIGRATION-PLANNER.md"
       - "Diamond King/memory/trtt_memory_log.md"
+      - "config/drdk-os-operating-contract.json"
+      - "docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md"
+      - "docs/DK-100-TRIGGER-EXECUTION-PLAN.md"
+      - "scripts/validate_drdk_operating_contract.mjs"
+      - "tests/test_drdk_operating_contract.mjs"
       - "tests/test_kings_trigger_d1_event_store.mjs"
       - "tests/test_kings_trigger_github_write_client.mjs"
       - "tests/test_kings_trigger_worker.mjs"
@@ -248,3 +258,8 @@ jobs:
         run: node --test tests/test_dk_trigger_foundation_pack.mjs
       - name: Syntax-check T-9–T-49 deterministic trigger foundation
         run: node --check agent-bridge/trigger-foundation-pack.mjs
+
+      - name: Validate unified DR-DK operating contract
+        run: node scripts/validate_drdk_operating_contract.mjs
+      - name: Test unified DR-DK operating contract and fail-closed boundaries
+        run: node --test tests/test_drdk_operating_contract.mjs
