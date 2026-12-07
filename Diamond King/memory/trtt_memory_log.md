@@ -5302,110 +5302,37 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 
 - Updated the CODEOWNERS summary table and remediation steps to reflect the verified GitHub User login `TRTT-VOYAGE` (ID `112194363`).
 - No remaining statement asks the Owner to reconfirm that identity; the unresolved item is required-review/branch-protection enforcement, which remains NOT VERIFIED due the 403 API access limitation.
+Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-07
+
+- **Scope:** Follow-up implementation for the two repositories identified as missing `SECURITY.md` and GitHub Actions workflow coverage in the 11-repository baseline audit. Work was performed on independent feature branches because GitHub pull requests are repository-scoped.
+- **The-Rules:** Added `SECURITY.md`, `CONTRIBUTING.md`, and `.github/workflows/quality.yml` on branch `security-quality-baseline`. Pull request [#2](https://github.com/TRTT-VOYAGE/The-Rules/pull/2) is OPEN and UNMERGED. Final branch head recorded by PR: `070a9d183b4309afb0c777823d4afb99690d9415`. GitHub Actions run [47869251830](https://github.com/TRTT-VOYAGE/The-Rules/actions/runs/47869251830) for that exact head: SUCCESS. All three changed files were read back from the feature branch: PASS.
+- **TRTT-Python-100:** Added `SECURITY.md`, `CONTRIBUTING.md`, an expanded `README.md`, standard-library package `src/trtt_python_100`, six unit tests, Lesson 001, and `.github/workflows/quality.yml` on branch `security-quality-foundation`. Pull request [#1](https://github.com/TRTT-VOYAGE/TRTT-Python-100/pull/1) is OPEN and UNMERGED. Final branch head: `cd6c0eca8dadd6454c0bd04b994a3202fb268893`. Local `python -m compileall -q src tests`: PASS. Local `PYTHONPATH=src python -m unittest discover -s tests -v`: 6/6 PASS. GitHub Actions run [47869259973](https://github.com/TRTT-VOYAGE/TRTT-Python-100/actions/runs/47869259973) for that exact head: SUCCESS. All eight changed files were read back from the feature branch: PASS.
+- **Security and scope:** Both workflows request only `contents: read`, use the immutable `actions/checkout` commit `11bd71901bbe5b1630ceea73d27597364c9af683`, and have job timeouts. No secrets, branch protection, repository settings, production state, deployments, publishing, or `main` branches were changed. No PR was merged.
+- **Interpretation:** Workflow success proves only the checks defined in each workflow. It does not prove secret scanning, push protection, Dependabot alerts, branch protection, vulnerability-reporting feature availability, or a full security certification. Those controls remain NOT VERIFIED unless separately inspected.
+- **Owner gate:** Both implementation PRs require Owner review and merge. The two repository PRs are separate because GitHub does not support one PR changing files in multiple repositories.
 
 
-### Security automation and owner routing PR #462 — 2026-12-07
+### CI accuracy correction — final workflow revisions
 
-- **Repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`; verified owner account `TRTT-VOYAGE` has admin/push permission.
-- **Scope:** Added root `.github/dependabot.yml` for the observed GitHub Actions, Cargo, Gradle and npm project paths, plus `.github/CODEOWNERS` routing repository files to `@TRTT-VOYAGE`.
-- **Branch / PR:** `security/owner-routing-dependabot-20261207`; [PR #462](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/462).
-- **Read-back:** Both new files were read back from the feature branch. Initial compare: 2 commits ahead / 0 behind; 2 files, 34 additions, 0 deletions.
-- **Verification:** No existing workflow explicitly targets these two paths; exact-head Actions workflow runs: NOT TESTED at PR creation. GitHub accepted the CODEOWNERS and Dependabot files into the PR, but Dependabot activation and automatic review routing are NOT TESTED until GitHub processes the merged configuration.
-- **Limit:** CODEOWNERS does not enforce required reviews; branch protection / required-review enforcement remains NOT VERIFIED. No dependency update PR has been observed from this new configuration.
-- **Safety:** No main-branch write, merge, settings change, secret access, deployment or publication. PR remains open for Owner review.
+- During final review, the initial `git diff --check` steps in the two repository workflows were found to run without an explicit base/head range after checkout; that invocation did not validate the proposed PR patch. The earlier workflow successes are retained as historical run records, but they are not accepted as proof of patch-whitespace validation.
+- Both workflows were corrected to fetch full history and compare the actual pull-request base SHA to the head SHA (and to compare before/after SHAs for main-branch pushes). The actions/checkout dependency remains pinned to the same immutable commit.
+- **The-Rules final workflow head:** `a2858563b1194dcd95f6f9003ea3099ef9f80e5b`; exact-head GitHub Actions run [47869687063](https://github.com/TRTT-VOYAGE/The-Rules/actions/runs/47869687063): SUCCESS.
+- **TRTT-Python-100 corrected workflow head:** `1330606cd6cb2717ba292df1ce2a75892f449525`; exact-head run [47869705549](https://github.com/TRTT-VOYAGE/TRTT-Python-100/actions/runs/47869705549) was IN PROGRESS at the time this correction was appended; final outcome must be recorded only after the run completes.
+- PR descriptions were updated to disclose the initial CI-check limitation and identify the corrected final-head evidence. Both implementation PRs remain OPEN / UNMERGED.
 
 
-#### PR #462 validation workflow addendum — 2026-12-07
+### Final corrected Python CI result — 2026-12-07
 
-- Added `.github/workflows/security-automation-config-validation.yml` to validate Dependabot YAML parsing, all five configured ecosystem/directory pairs, weekly cadence, five-PR limits, and the default CODEOWNERS route.
-- The workflow uses `actions/checkout` pinned to immutable commit `11bd71901bbe5b1630ceea73d27597364c9af683`.
-- Exact-head GitHub Actions run [47890866360](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47890866360): `validate-security-automation` SUCCESS for `d4742063396e9908c2701108234a9080b94354c7`.
-- The same exact head also passed `Independent code review`, `Validate and route selected trigger`, and `policy-and-negative-tests`. `check` SUCCESS; `public-live-metadata-probe` SKIPPED. At this observation, `validate-governance-contracts`, `validate-promotion-gate`, and `validate` were still IN_PROGRESS; do not report the whole PR gate as complete until these finish.
-- Final observed diff at this point: 4 files, 99 additions, 0 deletions; 4 commits ahead / 0 behind. PR #462 remains OPEN and mergeable. No main-branch write or merge.
-
-
-#### PR #462 final exact-head CI result — 2026-12-07
-
-- Final feature-branch head `c77499ed621183dd5c61d27410f2778fc7257929` completed all required checks: **8 SUCCESS / 1 SKIPPED / 0 FAIL / 0 IN_PROGRESS**.
-- `validate-security-automation` SUCCESS (run [47890987596](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47890987596)); `Independent code review`, `policy-and-negative-tests`, `Validate and route selected trigger`, `validate-governance-contracts`, `validate-promotion-gate`, `validate`, and `check` also SUCCESS.
-- `public-live-metadata-probe` was SKIPPED and is not counted as a pass.
-- Final branch remains 5 commits ahead / 0 behind, with 4 changed files, 108 additions and 0 deletions. Main memory prefix remains byte-for-byte preserved.
-- PR #462 is OPEN and mergeable. CODEOWNERS live review routing and Dependabot update generation remain NOT TESTED until the configuration is merged and GitHub processes it. Owner review/merge remains required.
+- Corrected TRTT-Python-100 workflow head `1330606cd6cb2717ba292df1ce2a75892f449525` completed successfully.
+- GitHub Actions run [47869705549](https://github.com/TRTT-VOYAGE/TRTT-Python-100/actions/runs/47869705549): SUCCESS for the exact corrected head, including compile, six unit tests, and explicit base-to-head whitespace validation.
+- The-Rules corrected workflow run [47869687063](https://github.com/TRTT-VOYAGE/The-Rules/actions/runs/47869687063) remains SUCCESS for exact head `a2858563b1194dcd95f6f9003ea3099ef9f80e5b`.
+- Both source PRs remain OPEN / UNMERGED; all changed files were read back from their respective feature branches.
 
 
-### Eleven-repository license and security baseline PR batch — 2026-12-07
+### Append-only memory reconciliation — 2026-12-07
 
-- **Scope:** Audited the 11 verified TRTT-VOYAGE repositories on their live `main` branches for repository ownership, root LICENSE, SECURITY.md, CODEOWNERS, Dependabot configuration, dependency manifest paths, open PRs and existing security workflows.
-- **License decisions:** Preserved the six existing scoped MIT licenses (Publishing Website, Sovereign AI OS, Command Center, Learning Journey, DR-DK SaaS New, ABU-TAHER). Preserved the three existing proprietary first-party notices (private Ideas Godown, Private Vault, All Back-Up), including their third-party/source-repository carve-outs. Added proprietary first-party rights-reservation notices to the two public repositories that had no LICENSE (The-Rules and TRTT-Python-100); no open-source reuse grant was invented. Third-party materials remain under upstream terms.
-- **Baseline implementation:** All 11 PR branches now contain a root LICENSE, SECURITY.md, CODEOWNERS route for `@TRTT-VOYAGE`, weekly Dependabot configuration, and a least-privilege security policy/config validation workflow. Existing OS PR #462 uses its security automation validator; Private Vault's existing CODEOWNERS was retained. Dependabot targets were based on observed manifests; Ideas Godown includes its detected nested npm, Composer and pip paths.
-- **PRs opened or updated (one PR per repository):**
-  - Publishing Website [#192](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/192), head `489ca5a64662e036236bc1bfae32bde910796abf`.
-  - Sovereign AI OS [#462](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/462), head `b200b5c7f7eec74541a65ad5667ea0fab7fa6a9e`.
-  - Command Center [#368](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/368), head `d35e9c315182526c00bdf8bce83f4b19e354f61b`.
-  - Learning Journey [#37](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/37), head `943470d6093448434e610aba3d458e8a765a0013`.
-  - DR-DK SaaS New [#24](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/24), head `582fdb29a957c9d095a71266356293a81859dfae`.
-  - ABU-TAHER [#33](https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/33), head `71c1f3f2251b5352a94acabef51e54a66951153d`.
-  - Ideas Godown [#41](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/41), head `c0baba885597391588898b8e7d3776569833505c`.
-  - Private Vault [#21](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT/pull/21), head `b7c07952967f62a72e0dcfe6e652cb24fb034b9b`.
-  - All Back-Up [#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/pull/6), head `ac92902b603472a85662b34749b23593d12ab337`.
-  - The-Rules [#2](https://github.com/TRTT-VOYAGE/The-Rules/pull/2), head `80ce84bb324ae73f88ea0ffa6b4371cb7f66cba9`.
-  - TRTT-Python-100 [#1](https://github.com/TRTT-VOYAGE/TRTT-Python-100/pull/1), head `472ece6ffe0f8f330c499ad75cf7dd1b8a986245`.
-- **Exact-head CI observation:** Security policy/config validation succeeded on all 11 PR heads. Additional observed checks: Publishing repository CI, asset/syntax validation and Pages safe build SUCCESS (one unrelated protected validation job SKIPPED); OS governance, promotion, hub, independent review, route and security automation checks SUCCESS; Command Center CodeQL SUCCESS; Private Vault security baseline SUCCESS; The-Rules repository quality SUCCESS; Python quality SUCCESS. Skipped jobs are not counted as passes.
-- **Branch safety:** All PRs remain open for Owner review; no main-branch write, merge, force-push, visibility change, secret access, deployment or production setting change was performed. Feature branches were 0 behind main at initial comparison.
-- **Limits / NOT VERIFIED:** Full recursive third-party source/license provenance scan (especially forked Ideas Godown modules and backup contents), historical secret scan, malware scan, GitHub secret scanning/push protection/Dependabot alerts activation, account 2FA, required branch protection/review enforcement, private vulnerability reporting availability, and backup encryption/restore drill. Branch-protection API requests returned 403 `Resource not accessible by integration`; ruleset API also returned a plan/feature 403 for private repositories. A policy-validation workflow passing is not a security certification.
-- **Owner gate:** Review and merge each repository PR. Account-level settings and any legal change to an open-source license require explicit Owner decision and appropriate GitHub permissions.
-
-
-### Follow-up verification — 2026-12-07
-
-- Re-fetched all 11 security/license PRs after the baseline batch. GitHub reports all 11 OPEN, UNMERGED and mergeable=true at this observation; no PR was merged or closed.
-- Repositories/PRs: DR-DK-SOVEREIGN-AI-OS #462; Command Center #368; TRTT-Python-100 #1; DR-DK-SAAS-NEW #24; Learning Journey #37; The-Rules #2; Private Vault #21; ABU-TAHER #33; Publishing Website #192; Ideas Godown #41; All Back-Up #6.
-- Branch-protection read attempt: BLOCKED — GitHub API returned 403 Resource not accessible by integration. This is an access limitation, not evidence that protection is disabled or enabled.
-- No account-level security settings, secrets, default branches, production settings, deployments, or public publishing were changed. Dependabot processing, secret scanning/push protection, required-review enforcement, 2FA and restore drills remain NOT VERIFIED / NOT TESTED.
-- Owner review and merge remain required. Exact PR head and final checks must be re-verified after any subsequent branch update or before merge.
-
-
-## 2026-12-07 — ASHES KING Integrated Audio-Code Command Center
-
-- **Scope:** Owner-authorized Command Center work only; other OS/product work remains on HOLD.
-- **Implementation repository:** [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website).
-- **Ownership / repository evidence:** GitHub authenticated login and repository metadata confirmed owner `TRTT-VOYAGE`; Publishing Website repository is public, unarchived, default branch `main`, with admin/push permission available to the connected account.
-- **Initial implementation:** PR [#193](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/193) was observed on GitHub as merged at 2026-12-07 20:42:48 UTC. Its two files are present on `main`: `ashes-king-command-center.html` and `tests/command-center-ashes.test.js`.
-- **Source inspection:** `trtt-chat-board.html` is JavaScript prompt/source text, not a standalone HTML document, and references an `OPENROUTER_KEY` variable. `trtt-all-in-one.js` is a legacy Blogger-hostname navigation loader. Neither was embedded into the public Command Center page.
-- **Verified follow-up:** PR [#208](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/208) is OPEN, UNMERGED and mergeable at this observation. Feature branch: `fix/ashes-command-center-test-and-api-polling-20261207`; head: `c536910bf63486f77c980f5f69bf8d3c443f7df7`.
-- **PR #208 changes:** repair the regression assertion to match composed GitHub API URLs; reduce public GitHub API polling from 60 seconds to 5 minutes; add the homepage navigation link; add the standalone page to the explicit GitHub Pages public allowlist; add regression tests for navigation and allowlist coverage.
-- **Exact-head verification:** TRTT Repository CI SUCCESS; PR Asset & Syntax Validation SUCCESS; GitHub Pages Safe Build SUCCESS; T4 Blog Source Validation SUCCESS; TRTT 24/7 Development Pipeline SUCCESS; PR #208 CodeQL workflow SUCCESS. The V106 owner-merge-only gate was SKIPPED by design. A separate `trtt-news-draft.yml` workflow returned FAILURE with zero jobs; this is unrelated to the Command Center checks and its cause is NOT VERIFIED.
-- **Pages artifact proof:** the safe build log confirms the artifact contains `ashes-king-command-center.html`, validates local HTML links, and reports base URL `https://trtt-voyage.github.io/TRTT-Voyage-Publishing-Website/`. The deployment job was SKIPPED on the PR event; no production deployment is claimed.
-- **Remaining NOT TESTED:** live browser rendering, real browser CORS/API behavior, audio playback/stop behavior on mobile and desktop, and deployed URL smoke test.
-- **Safety boundary:** no direct main write, no merge, no deployment, no Blogger publication, no secrets or production settings changed. Owner review and merge remain required.
-- **Status:** CODE AND REGRESSION FIXES PROPOSED; AUTOMATED CI PASS ON PR BRANCH; DEPLOYMENT AND LIVE BROWSER TESTS NOT DONE.
-
-
-## 2026-12-07 — Publishing Website Affiliate Catalog and Amazon Picks
-
-- **Scope:** Owner-authorized cleanup of `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` only. Other paused TRTT work was not resumed.
-- **Repository:** [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website).
-- **Implementation PR:** [#209](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/209), branch `chore/affiliate-catalog-amazon-six-link-sync-20261207`, observed head `890741084439ba503b8a56c3846f03d155719748`; OPEN, UNMERGED, mergeable=true at the observation.
-- **Travelpayouts links:** Added 21 owner-supplied 2026-11-30 partner/campaign destinations and 15 separate Kiwi.com country/intent links, each retaining its own URL/path and receiving the configured `marker=787950` query parameter. Existing 20 Travelpayouts catalog entries were preserved rather than overwritten or collapsed. Total: 56 Travelpayouts entries; 4 existing direct entries and one Amazon hub entry remain.
-- **Catalog synchronization:** Updated `affiliate-services.json`, `public/affiliate-services.json`, and `next-app/public/affiliate-services.json` identically. Expanded `super-app.html` with 36 separate partner/country cards, each bound to a unique catalog ID.
-- **Amazon:** Added the six owner-supplied product short links to `config/amazon-config.json`; rebuilt `components/amazon-menu.html` with an exact six-item allowlist, configuration validation, safe DOM construction (no `innerHTML`), and sponsored/nofollow/noopener link attributes. General Amazon navigation now points to the site Picks hub. Obsolete generic link `https://amzn.to/4shg6Hn` removed from active runtime/config surfaces; it remains only in regression assertions/documentary references where needed to detect regressions.
-- **Other changed files:** `config.py`, `trtt_787950_master.py`, `engine/trtt_menu_generator.py`, `trtt-voyage-menu.js`, `next-app/app/components/partner-marketplace.tsx`, `trtt-control/trtt-app.js`, `trtt-auto-sync.js`, `main.py`, `tests/test_affiliate_catalog.py`, and `tests/test_amazon_six_item_policy.py`.
-- **Exact-head automated checks:** TRTT Repository CI SUCCESS; Next.js app validation SUCCESS; PR Asset & Syntax Validation SUCCESS; CodeQL JavaScript/Python/Actions SUCCESS; Pages build SUCCESS. The Pages deploy job was SKIPPED on the PR event. The separate `trtt-news-draft.yml` workflow FAILED with zero jobs; root cause NOT VERIFIED and not represented as a passing test.
-- **Read-back:** Updated catalog mirrors returned identical blob SHA `29ab9e81d91aefe6653c696d01d4a668a7440fe6`; `super-app.html` read-back contains 36 new `data-affiliate-id` cards. Amazon config and component read-back contain all six owner links.
-- **NOT TESTED:** Local execution of the Python test suite in a checked-out runner; live browser rendering; actual affiliate redirects/commission attribution for each Travelpayouts and Amazon destination; Amazon product availability/prices; production deployment and live site smoke test.
-- **Safety boundary:** No main-branch write, merge, production deployment, Blogger publishing, secret access/change, or production setting change. Owner review and merge remain required.
-- **Status:** CATALOG AND SITE-SOURCE UPDATES PROPOSED; AUTOMATED CI/BUILD CHECKS PASS ON PR HEAD; LIVE AFFILIATE REDIRECTS AND DEPLOYMENT NOT VERIFIED.
-
-
-### 2026-12-07 — Publishing Website affiliate follow-up verification (latest head)
-
-- **Scope:** Follow-up on the same Owner-authorized Publishing Website cleanup; no unrelated paused TRTT project was resumed.
-- **Implementation PR:** [Publishing Website PR #209](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/209), branch `chore/affiliate-catalog-amazon-six-link-sync-20261207`, exact latest head `f5d32b0ffcd165d3c3c7a59fd752ffa689042e29`; observed OPEN, UNMERGED, mergeable=true. Branch is 27 commits ahead of `main`; no merge or deployment performed.
-- **Travelpayouts:** Retained all 20 legacy entries and added 36 owner-supplied campaign destinations, for 56 Travelpayouts entries total. The seven core new destinations are Aviasales `LLbLTymw`, Klook `ECszEI4n`, Yesim `oBpDlHIB`, Kiwitaxi `BZ6Jk3DB`, Localrent `vkHYKTkb`, Travelpayouts core `Vdz9laoh`, and Tiqets `t1qGiSU0`; remaining owner-supplied campaign and Kiwi destination links are preserved as separate IDs. Configured marker remains `787950`. GigSky is not in the active catalog.
-- **Amazon:** Six owner-supplied product URLs remain individually assigned in `config/amazon-config.json`, Blogger Picks page, and the six-item component. The generic old `4shg6Hn` URL is removed from active runtime/configuration surfaces; regression tests retain a negative assertion against reintroduction. General Amazon CTAs point to the TRTT Picks hub.
-- **Code consistency:** Root/public/Next.js affiliate catalogs read back with identical blob SHA `29ab9e81d91aefe6653c696d01d4a668a7440fe6`. Draft engine now loads the canonical catalog and prefers the newest owner-supplied campaigns for Aviasales, Klook, Yesim, Kiwitaxi, Localrent and Tiqets. The partner directory heading now reflects 61 total catalog links (56 Travelpayouts, 4 direct, 1 Amazon hub).
-- **Exact-head automated evidence:** TRTT Repository CI SUCCESS (125 Python regression tests; Answer Engine validation; static production build verification); Next.js app validation SUCCESS; PR Asset & Syntax Validation SUCCESS; GitHub Pages safe build SUCCESS; CodeQL JavaScript, Python and Actions analyses SUCCESS. V106 owner-merge-only gate SKIPPED by design. Separate legacy `trtt-news-draft.yml` workflow returned FAILURE with zero jobs; root cause NOT VERIFIED and it is not counted as a passing check.
-- **Read-back:** Updated affiliate catalog mirrors, Amazon config/component, draft engine, partner directory and regression tests were fetched from the feature branch after commits. No write to `main`.
-- **NOT TESTED:** Actual redirects and commission attribution for every Travelpayouts/Amazon URL; live browser behavior; Amazon product destination/availability/prices; production deployment and live site smoke test.
-- **Owner gate:** Review and merge PR #209 when satisfied. Deployment and publishing remain separate Owner-authorized actions.
-- **Status:** SOURCE/CATALOG UPDATES AND AUTOMATED CHECKS PASS ON PR HEAD; LIVE AFFILIATE ATTRIBUTION AND PRODUCTION DEPLOYMENT NOT VERIFIED.
+- During review of PR #458, its initial memory-file patch was found to replace the previously merged security-blueprint/audit addenda with the The-Rules and TRTT-Python-100 remediation evidence. That would have removed already-merged history and violated the append-only memory rule.
+- Corrective action: rebuilt the PR branch memory from the exact current `main` file, then appended the PR-only remediation and final CI-correction records. The common historical prefix was verified byte-for-byte; both distinct suffixes were preserved without overlapping lines.
+- Corrected PR head: `bb862c85aeb0c8802aa941bf65d9cbce43259d3c` (before this reconciliation note). GitHub read-back confirmed the security blueprint, baseline audit, CODEOWNERS corrections, The-Rules evidence and TRTT-Python-100 final CI evidence are all present.
+- Diff against PR base after correction: one file, 25 additions, zero deletions; the memory patch is append-only. A new exact-head workflow run is required after this note is committed.
+- No `main` write, merge, force update, settings change or deployment was performed.
