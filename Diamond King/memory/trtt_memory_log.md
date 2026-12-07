@@ -5129,3 +5129,19 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - This is recorded as a REQUESTED TARGET, not a live/canonical counter yet. Current Command Center main still states 220; OS-AI main registry remains 100 IDs; PR #250 and #300 are pull-request numbers; Trigger 420 is one separately numbered merged task.
 - The master ledger now distinguishes the new 300 target from existing programme IDs and requires a reviewed canonical 300-ID registry plus deduplicated crosswalk before any live-count claim.
 - Marker: owner-requested-master-trigger-target-300-20261207
+
+## 2026-12-07 — Rebased unified operating contract PR #451
+
+- **Task marker:** drdk-unified-operating-contract-rebased-pr451-20261207
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Original PR:** #445 closed as superseded; its branch and commit history were preserved, and it was not merged.
+- **Replacement PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/451
+- **Branch:** feature/unified-rules-memory-contract-rebased-20261207
+- **Base:** current main at 9c16087f62571c2e46e3d9700df31415dcfb0325
+- **Exact branch head at initial validation:** 7ed5886c113f96de537989c87f7d8cda328524d1
+- **Reconciliation:** 14 commits ahead, 0 behind; compare status ahead; 14 changed files; no overlapping paths with the five commits added to main after the original PR merge base except README and append-only memory, which were preserved and extended.
+- **Validation:** Push Governance Contract Validation run #597 (47830448952) SUCCESS. Pull-request checks on exact head: 12/12 workflow runs SUCCESS, including Governance Contract Validation run #598 (47830508732), Documentation Build, Local Brain Starter CI, regression, router, code review gate, metadata validations, control panel and Godown Promotion Gate.
+- **Read-back:** README, governance workflow, machine-readable manifest, unified contract, validator, tests and append-only memory log fetched from the replacement branch; all present. Memory marker verified.
+- **Mergeability:** GitHub reported PR #451 OPEN / UNMERGED / mergeable=true at the validated head. Owner merge only; no merge performed.
+- **Production status:** NOT READY / NOT VERIFIED. Prior read-only observation remains /healthz HTTP 200 and /readyz HTTP 404. CI does not prove model invocation or cross-repository runtime.
+- **Safety:** No direct main write, deployment, secret change or production setting change.
