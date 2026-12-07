@@ -4845,3 +4845,54 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Owner handoff:** manual owner diff inspection and merge only. No merge, deployment, secret or production-setting change performed.
 - **Exact-head caveat:** This evidence-only append creates a new PR head. Re-run exact-head CI before final merge handoff.
 - **Marker:** `pr446-solo-owner-mode-12of12-exact-head-validation-20261207`
+
+
+## 2026-12-07 — One-pass idea reconciliation and headless GitOps contract
+
+- Task: reconcile curated product ideas and OS capabilities across Ideas Godown, DR-DK OS-AI, Command Center and available conversation history; add deterministic catalog validation.
+- Repository: TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS. Base main commit: 348e8382452f3f21167310763f516201d1064d1e. Branch: feature/one-pass-idea-reconciliation-headless-gitops-20261207.
+- Evidence: Godown main recursive tree had 1,019 entries; selected registry records 30 repositories (5 first-party, 25 forks); resource audit records 0 approved reuses, 30 HOLD, 3 exact duplicate module paths, dependency/security review NOT TESTED and partial README review. Command Center preserves Trigger 20 opportunity audit and T-29 repository/memory audit. OS-AI contains product workspaces and T4/headless product-factory architecture.
+- Implementation: 30 curated stable-ID records, reconciliation report, deterministic Node validator, six positive/negative tests and PR/push CI workflow.
+- Truth controls: CI_ONLY is not production-live; OWNER_DECLARED_LIVE is not LIVE_VERIFIED; LIVE_VERIFIED requires PRODUCTION_VERIFIED. Catalog inclusion does not grant license clearance, code reuse, deployment, publication, billing, secret access or destructive-operation permission.
+- Owner declaration: SaaS Showroom EPM + CRM is recorded OWNER_DECLARED_LIVE based on Owner statement; customer/record/pipeline production evidence remains NOT_VERIFIED.
+- Repository correction: nine canonical repos live metadata confirms six public and three private; OS-AI and DR-DK-SAAS-NEW are public. No visibility settings changed.
+- Coverage limitation: curated reconciliation only; not a full scan of all Godown files, all refs/history or complete ChatGPT chat list. Full chat-list export unavailable in this execution.
+- Safety: feature branch only; no fork modified, no private notes copied, no settings/secrets/deployment/publishing/merge/deletion.
+- Validation: Actions exact-head results pending PR creation; do not mark PASS until workflow completes.
+- Marker: one-pass-idea-reconciliation-headless-gitops-20261207
+
+
+## 2026-12-07 — Idea catalog first exact-head CI evidence addendum
+
+- **Initial PR head:** 7942d809e604783b2ab87b3a32c8089d719bdee9.
+- **Idea Catalog Validation:** run [#47792881286](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881286) — SUCCESS. Both the deterministic catalog validator and six positive/negative Node tests completed successfully.
+- **Regression Test Runner:** run [#47792881495](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881495) — SUCCESS.
+- **Governance Contract Validation:** run [#47792881303](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881303) — SUCCESS.
+- **Other PR checks:** Documentation Build, Local Brain Starter CI, Command Router, Hub Validation, Core-03 Metadata Pilot, Godown Promotion Gate, Clickable Control Panel, Engine Foundation Metadata Pilot, Independent Code Review Gate and OS-AI Execution Worker — SUCCESS.
+- **Unrelated check:** Read-only Metadata API Proposal Validation run [#47792881153](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47792881153): policy/negative-test job SUCCESS; separate public-live metadata probe job FAILURE. This task did not alter that probe or its production endpoint. Treat the overall workflow as FAIL until independently diagnosed.
+- **Read-back:** all six changed paths were fetched from the feature branch; append-only memory marker present.
+- **PR #447:** OPEN / UNMERGED; mergeable true at last metadata read, mergeable_state unstable while checks were still running. Owner merge only after required checks resolve.
+- **Exact-head caveat:** This evidence append creates a new head; rerun PR checks on the final head before merge.
+- **Marker:** idea-catalog-ci-evidence-20261207
+
+## 2026-12-07 — PR #447 metadata-probe CI rate-limit correction
+
+- **Repository / PR:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS, [PR #447](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/447).
+- **Failure diagnosis:** Exact-head Actions run [#47793056422](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47793056422) failed only in `public-live-metadata-probe`; the log reports GitHub API HTTP 403 rate limited on the allowlisted public Command Center repository endpoint. The `policy-and-negative-tests` job passed. This is an external unauthenticated API quota failure, not a repository metadata mismatch.
+- **Correction:** Keep the unauthenticated, no-secret, read-only probe contract. Run deterministic policy and negative tests on pull-request and main-push events; run the live public API probe only on manual `workflow_dispatch` or daily `schedule`, after policy/tests pass.
+- **Documentation:** Clarify that an API rate-limit response is BLOCKED / NOT VERIFIED for that live run, never a LIVE PASS.
+- **Safety:** No token, secret, credential, private endpoint, write request, production setting, deployment or publication added. No merge or direct main write.
+- **Validation:** Updated workflow and documentation committed to the existing PR #447 feature branch. Exact-head Actions, workflow syntax validation and final read-back are pending.
+- **Marker:** `pr447-public-metadata-probe-rate-limit-isolation-20261207`
+
+## 2026-12-07 — PR #447 rate-limit correction validation evidence
+
+- **Previously validated head:** `89dbbc60e7a352c1b7c1c55f28fa6c30b77088ab`.
+- **GitHub Actions:** 16/16 workflow runs completed SUCCESS on that exact head; check runs were 17 SUCCESS, 3 SKIPPED, 0 FAILED and 0 PENDING.
+- **Idea Catalog Validation:** run [#47798212466](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47798212466) — validator PASS for 30 records; six Node positive/negative tests PASS (6/6).
+- **Metadata proposal validation:** run [#47798212304](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47798212304) — proposal policy tests PASS (9/9) and read-only probe negative tests PASS (11/11). Live public API probe was SKIPPED on the PR event by design; no live service PASS claimed.
+- **Solo-owner review gate:** run [#47798212308](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/runs/47798212308) — PASS, NOT REQUIRED / SOLO OWNER MODE. No independent approval was fabricated; zero GitHub reviews and zero inline threads.
+- **Read-back:** the updated workflow, probe documentation and append-only memory marker were fetched from the feature branch. Memory patch comparison against the preceding head shows additions only; no prior log lines deleted.
+- **PR:** #447 remained OPEN / UNMERGED and GitHub reported mergeable=true at this check. Owner merge only.
+- **Caveat:** This evidence append creates a new PR head. Exact-head checks must rerun before the owner merges.
+- **Marker:** `pr447-rate-limit-correction-exact-head-validation-20261207`
