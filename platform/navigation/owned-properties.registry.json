@@ -118,9 +118,9 @@
       "id": "vercel-project",
       "label": "TRTT Voyage Vercel project URL",
       "kind": "vercel-project-url",
-      "url": "https://cocvghuj-trtt-news-bot.vercel.app/",
-      "verification": "listed as Vercel project domain in ALL-LIVE README; public alias not independently confirmed",
-      "status": "owner_documented_public_availability_not_verified"
+      "url": "https://trttvoyage.vercel.app/",
+      "verification": "Vercel accepted alias assignment to READY canonical-repository deployment; external HTTP/browser smoke test pending",
+      "status": "alias_assigned_http_not_tested"
     },
     {
       "id": "abu-taher-profile",
