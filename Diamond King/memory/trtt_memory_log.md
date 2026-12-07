@@ -4896,3 +4896,17 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **PR:** #447 remained OPEN / UNMERGED and GitHub reported mergeable=true at this check. Owner merge only.
 - **Caveat:** This evidence append creates a new PR head. Exact-head checks must rerun before the owner merges.
 - **Marker:** `pr447-rate-limit-correction-exact-head-validation-20261207`
+
+## 2026-12-07 — PR #447 post-merge confirmation and main read-back
+
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.
+- **Pull request:** [#447 — one-pass idea reconciliation and headless GitOps catalog](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/447).
+- **Final PR head before merge:** `09bf481222a6f4a6a8a4bf684fc02578646f22b7`.
+- **Merge status:** GitHub API confirmed state CLOSED and merged=true; merged at 2026-12-07T10:40:18Z.
+- **Merge commit:** `90e0495c50f2495c0f84999c2d36855153b2c2c9`.
+- **Scope:** 8 changed files; 808 additions and 1 deletion. No unrelated repository, secret, production setting, deployment or publishing operation was changed by this verification.
+- **Post-merge Actions:** 10/10 workflow runs associated with the merge commit completed SUCCESS, including Idea Catalog Validation, Read-only Metadata API Proposal Validation, Governance Contract Validation, Regression Test Runner, Documentation Build and Local Brain Starter CI. This is GitHub Actions evidence, not proof of production runtime integration.
+- **Main read-back:** `registry/idea-catalog.json`, `.github/workflows/idea-catalog-validation.yml` and this append-only memory log were fetched from `main`. The catalog content is present; workflow content is present; the memory log retains its append-only header and historical entries.
+- **Historical status correction:** Earlier entries in this log correctly captured the pre-merge state at the time they were written. This later entry supersedes their OPEN / UNMERGED status for PR #447; no historical line was rewritten or removed.
+- **Truth boundary:** The 30-record catalog remains a curated reconciliation, not a complete scan of all Godown content or the full ChatGPT chat list. Headless publishing, Blogger integration, hosted model invocation, production Agent Executor and cross-repository fan-out remain NOT VERIFIED.
+- **Marker:** `pr447-merged-main-readback-10of10-20261207`
