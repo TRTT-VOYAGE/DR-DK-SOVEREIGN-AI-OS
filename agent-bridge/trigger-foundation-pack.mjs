@@ -390,7 +390,9 @@ export function buildContextEnvelope(input) {
     const content=nonEmpty(item.content,"content",8000);
     if(hasSecret(content)) throw new Error("secret-shaped context rejected");
     if(!isoDate(item.captured_at)||!Number.isInteger(item.priority)||item.priority<0||item.priority>100) throw new Error("invalid context metadata");
-    return {...item,item_id:id,content,bytes:Buffer.byteLength(content,"utf8")};
+    const bytes=Buffer.byteLength(content,"utf8");
+    if(bytes>8000) throw new Error("context item exceeds 8000 UTF-8 bytes");
+    return {...item,item_id:id,content,bytes};
   }).sort((a,b)=>b.priority-a.priority||Date.parse(a.captured_at)-Date.parse(b.captured_at)||a.item_id.localeCompare(b.item_id));
   const total=items.reduce((sum,item)=>sum+item.bytes,0);
   if(total>48000) throw new Error("context exceeds aggregate byte budget");

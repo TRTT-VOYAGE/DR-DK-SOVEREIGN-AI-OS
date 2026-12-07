@@ -217,7 +217,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && contains(fromJSON('[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,43,49]'), fromJSON(inputs.trigger_id))
         run: node --test tests/test_dk_trigger_foundation_pack.mjs
       - name: Write bounded deterministic trigger receipt
-        if: github.event_name == 'workflow_dispatch' && fromJSON(inputs.trigger_id) >= 9
+        if: github.event_name == 'workflow_dispatch' && contains(fromJSON('[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,43,49]'), fromJSON(inputs.trigger_id))
         env:
           DK_TRIGGER_ID: ${{ inputs.trigger_id }}
           GITHUB_REPOSITORY: ${{ github.repository }}
