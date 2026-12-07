@@ -1,0 +1,42 @@
+name: DR-DK Live Ingress Smoke Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      ingress_url:
+        description: "Deployed ingress HTTPS origin; defaults to the configured TRTT Worker URL"
+        required: false
+        type: string
+        default: "https://trtt-king-trigger-bridge.engrtaher2017.workers.dev"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-live-ingress-smoke
+  cancel-in-progress: false
+
+jobs:
+  live-ingress-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Execute real HTTPS health and readiness requests
+        env:
+          KING_TRIGGER_INGRESS_URL: ${{ inputs.ingress_url }}
+        run: node scripts/probe_live_kings_trigger_ingress.mjs
+      - name: Upload live ingress evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: drdk-live-ingress-smoke-${{ github.run_number }}
+          path: artifacts/dk-live-ingress-smoke-receipt.json
+          if-no-files-found: error
+          retention-days: 90
