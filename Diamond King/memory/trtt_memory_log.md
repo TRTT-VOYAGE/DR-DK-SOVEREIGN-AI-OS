@@ -5176,3 +5176,16 @@ T-40 PR #390 MERGED to main. Merge commit: 9ba20535be12e73b2755d62b4a75889d0b8bb
 - **Change boundary:** Documentation/memory only. No repository was deleted, transferred, archived, renamed, or merged into another repository. No production deployment, secret change, or external publishing was performed.
 - **Tests:** Automated code tests NOT RUN (append-only documentation update). Exact-head GitHub Actions checks to be recorded after PR creation.
 - **Status:** OWNER POLICY RECORDED IN PROPOSED MEMORY CHANGE; verification and merge evidence to follow.
+
+
+## 2026-12-07 — TRTT-Python-100 repository registered in DR-DK OS memory
+
+- **Task marker:** trtt-python-100-repository-registration-20261207
+- **Owner instruction:** The Owner identified `TRTT-VOYAGE/TRTT-Python-100` as one of the Owner's repositories and instructed the OS to register the repository through the merge workflow.
+- **Live repository evidence:** GitHub repository search verified exact full name `TRTT-VOYAGE/TRTT-Python-100`, owner `TRTT-VOYAGE`, repository ID `1487214107`, public visibility, unarchived status, default branch `main`, and authenticated admin/maintain/push permissions.
+- **Initial source state:** Repository size 0 KB; only branch returned was `main`; latest commit is `7004e247841b9338aefe42c02372f5c456a0b6a7` (Initial commit); README blob SHA `7309c2187ed5a747dfa08ac06fafad167ecdf283`, content currently only `# TRTT-Python-100`; no open PRs returned.
+- **Registry meaning:** This is a newly owner-identified Python learning/build repository in the TRTT ecosystem. Registration in OS memory is not a claim that the Python curriculum, applications, CI, tests, or cross-repository runtime integration already exist.
+- **Preservation:** Keep this repository independent. Do not delete, archive, transfer, rename, or merge its source history into another repository. No code or README changes are included in this OS-memory registration.
+- **Change boundary:** Append-only memory update in the DR-DK OS repository only; no changes to TRTT-Python-100 main, no deployment, no secret or production setting changes.
+- **Tests:** Python/code tests NOT RUN; source repository currently contains only a heading README. Memory-file read-back and PR/Actions evidence to be recorded after branch creation.
+- **Status:** REPOSITORY OWNERSHIP AND INITIAL STATE VERIFIED; OS MEMORY REGISTRATION PROPOSED.
