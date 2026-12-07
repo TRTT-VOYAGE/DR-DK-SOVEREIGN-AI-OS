@@ -5327,3 +5327,12 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - GitHub Actions run [47869705549](https://github.com/TRTT-VOYAGE/TRTT-Python-100/actions/runs/47869705549): SUCCESS for the exact corrected head, including compile, six unit tests, and explicit base-to-head whitespace validation.
 - The-Rules corrected workflow run [47869687063](https://github.com/TRTT-VOYAGE/The-Rules/actions/runs/47869687063) remains SUCCESS for exact head `a2858563b1194dcd95f6f9003ea3099ef9f80e5b`.
 - Both source PRs remain OPEN / UNMERGED; all changed files were read back from their respective feature branches.
+
+
+### Append-only memory reconciliation — 2026-12-07
+
+- During review of PR #458, its initial memory-file patch was found to replace the previously merged security-blueprint/audit addenda with the The-Rules and TRTT-Python-100 remediation evidence. That would have removed already-merged history and violated the append-only memory rule.
+- Corrective action: rebuilt the PR branch memory from the exact current `main` file, then appended the PR-only remediation and final CI-correction records. The common historical prefix was verified byte-for-byte; both distinct suffixes were preserved without overlapping lines.
+- Corrected PR head: `bb862c85aeb0c8802aa941bf65d9cbce43259d3c` (before this reconciliation note). GitHub read-back confirmed the security blueprint, baseline audit, CODEOWNERS corrections, The-Rules evidence and TRTT-Python-100 final CI evidence are all present.
+- Diff against PR base after correction: one file, 25 additions, zero deletions; the memory patch is append-only. A new exact-head workflow run is required after this note is committed.
+- No `main` write, merge, force update, settings change or deployment was performed.
