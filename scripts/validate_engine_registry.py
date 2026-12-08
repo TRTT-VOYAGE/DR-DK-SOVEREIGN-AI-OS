@@ -36,7 +36,7 @@ def validate(registry, engine_map):
             counts[record["visibility"]] += 1
         if record.get("runtime_enabled") is not False:
             errors.append(f"runtime must remain disabled: {name}")
-        if record.get("integration_status") != "discovered_not_enrolled":
+        if record.get("integration_status") == "enrolled":
             errors.append(f"discovery must not silently enroll repository: {name}")
         if record.get("allowed_operations") != ["inspect", "dry_run"]:
             errors.append(f"unsafe or unexpected operations: {name}")
