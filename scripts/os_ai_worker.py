@@ -141,9 +141,9 @@ def build_artifacts(
     upstream_url = parent.get("html_url")
     upstream_spdx_id = parent_license.get("spdx_id")
     readme_paths = [root / name for name in ("README.md", "README.rst", "README") if (root / name).is_file()]
-    readme_content = "\\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
+    readme_content = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
     section_match = re.search(
-        r"^#{1,4}\\s+original creator\\s*&\\s*upstream attribution\\b([\\s\\S]*?)(?=^#{1,4}\\s|\\Z)",
+        r"^#{1,4}\s+original creator\s*&\s*upstream attribution\b([\s\S]*?)(?=^#{1,4}\s|\Z)",
         readme_content, re.I | re.M,
     )
     attribution_section = section_match.group(1).lower() if section_match else ""
@@ -156,7 +156,7 @@ def build_artifacts(
         "upstream_url_mentioned": bool(upstream_url and upstream_url.lower() in attribution_section),
         "upstream_license_mentioned": bool(license_label and license_label.lower() in attribution_section),
         "fork_url_mentioned": bool(fork_url and fork_url.lower() in attribution_section),
-        "changes_described": bool(re.search(r"\\bchanges?\\s+(?:made|by|in)\\b|\\btrtt voyage changes\\b", attribution_section, re.I)),
+        "changes_described": bool(re.search(r"\bchanges?\s+(?:made|by|in)\b|\btrtt voyage changes\b", attribution_section, re.I)),
     }
     attribution_complete = bool(
         checks["original_creator_attribution_section_present"]
