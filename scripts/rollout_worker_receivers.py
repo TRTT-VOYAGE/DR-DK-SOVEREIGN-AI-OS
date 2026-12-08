@@ -93,6 +93,14 @@ def select_targets(repos: list[dict[str, Any]], scope: str, repo_name: str = "")
     raise ValueError("Unsupported target_scope.")
 
 
+def render_receiver_template(content: str) -> str:
+    """Convert escaped Actions expressions in the source template to runnable YAML."""
+    rendered = content.replace(r"\${{", "${{")
+    if r"\${{" in rendered:
+        raise ValueError("Receiver template still contains escaped GitHub Actions expressions.")
+    return rendered
+
+
 def validate_receiver_template(content: str) -> None:
     required = (
         "repository_dispatch:",
@@ -104,6 +112,8 @@ def validate_receiver_template(content: str) -> None:
     )
     if any(marker not in content for marker in required):
         raise ValueError("Receiver template is missing a required owner-gated worker marker.")
+    if r"\\${{" in content:
+        raise ValueError("Receiver template contains escaped GitHub Actions expressions.")
     if "gh pr merge" in content or "--auto" in content or "eval " in content or "os.system(" in content:
         raise ValueError("Receiver template contains a forbidden auto-merge or dynamic execution pattern.")
 
@@ -219,7 +229,7 @@ def main() -> int:
     scope = os.environ.get("TARGET_SCOPE", "ALL_OWNED_FORKS")
     repo_name = os.environ.get("TARGET_REPO", "").strip()
     api = GitHubAPI(token)
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    template = render_receiver_template(TEMPLATE_PATH.read_text(encoding="utf-8"))
     worker = WORKER_TEMPLATE_PATH.read_text(encoding="utf-8")
     validate_receiver_template(template)
     validate_worker_template(worker)
