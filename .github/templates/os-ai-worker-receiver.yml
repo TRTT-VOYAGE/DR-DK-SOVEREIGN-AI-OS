@@ -1,4 +1,4 @@
-name: OS-AI Worker Receipt (Owner-Signed Dispatch)
+name: OS-AI Worker — Allowlisted Repository Health Audit
 
 on:
   repository_dispatch:
@@ -9,94 +9,56 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: os-ai-receipt-${{ github.repository }}-${{ github.run_id }}
+  group: os-ai-health-\${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
-  receipt:
-    name: Validate Dispatch and Open Receipt PR
+  health-audit:
+    name: Validate owner dispatch and open health-report PR
     if: github.event.sender.login == 'TRTT-VOYAGE'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout default branch
+      - name: Checkout target default branch
         uses: actions/checkout@v4
         with:
-          token: ${{ github.token }}
+          token: \${{ github.token }}
           persist-credentials: true
 
-      - name: Validate envelope and write JSON receipt
-        id: receipt
+      - name: Run allowlisted OS-AI health audit
+        id: audit
         env:
-          EVENT_PATH: ${{ github.event_path }}
-          RUN_ID: ${{ github.run_id }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import re
-          import sys
-          from datetime import datetime, timezone
+          GITHUB_EVENT_PATH: \${{ github.event_path }}
+          GITHUB_RUN_ID: \${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: \${{ github.run_attempt }}
+        run: python3 .github/os-ai/worker.py
 
-          with open(os.environ["EVENT_PATH"], encoding="utf-8") as handle:
-              event = json.load(handle)
-
-          sender = (event.get("sender") or {}).get("login")
-          payload = event.get("client_payload") or {}
-          command = payload.get("command")
-          note = payload.get("note")
-          origin = payload.get("origin")
-
-          if sender != "TRTT-VOYAGE":
-              sys.exit("BLOCKED: dispatch sender is not the verified OS owner.")
-          if not isinstance(command, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", command):
-              sys.exit("BLOCKED: command must be a lowercase 1-64 character slug.")
-          if not isinstance(note, str) or len(note) > 500:
-              sys.exit("BLOCKED: note must be a string of at most 500 characters.")
-          if origin != "DR-DK-SOVEREIGN-AI-OS":
-              sys.exit("BLOCKED: unexpected dispatch origin.")
-
-          run_id = os.environ["RUN_ID"]
-          attempt = os.environ["RUN_ATTEMPT"]
-          path = f".github/os-ai-receipts/dispatch-{run_id}-{attempt}.json"
-          os.makedirs(os.path.dirname(path), exist_ok=True)
-          receipt = {
-              "schema_version": 1,
-              "sender": sender,
-              "origin": origin,
-              "command": command,
-              "note": note,
-              "received_at": datetime.now(timezone.utc).isoformat(),
-              "repository": event.get("repository", {}).get("full_name"),
-              "run_id": run_id,
-              "run_attempt": attempt,
-              "execution_status": "RECEIPT_ONLY_NOT_EXECUTED",
-          }
-          with open(path, "w", encoding="utf-8") as handle:
-              json.dump(receipt, handle, ensure_ascii=False, indent=2)
-              handle.write("\n")
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"receipt_path={path}\n")
-          print(f"PASS: validated dispatch envelope; receipt written to {path}")
-          print("NOTE: command is recorded only; no command is executed.")
-          PY
-
-      - name: Create feature branch and receipt PR
+      - name: Create health-report feature branch and PR
         env:
-          GH_TOKEN: ${{ github.token }}
-          RECEIPT_PATH: ${{ steps.receipt.outputs.receipt_path }}
-          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: \${{ github.token }}
+          MANIFEST_PATH: \${{ steps.audit.outputs.manifest_path }}
+          REPORT_PATH: \${{ steps.audit.outputs.report_path }}
+          BASE_BRANCH: \${{ github.event.repository.default_branch }}
         run: |
           set -euo pipefail
-          BRANCH="chore/os-ai-receipt-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          BRANCH="chore/os-ai-health-\${GITHUB_RUN_ID}-\${GITHUB_RUN_ATTEMPT}"
           git config user.name "DR-DK Sovereign AI OS"
           git config user.email "actions@github.com"
           git checkout -b "$BRANCH"
-          git add "$RECEIPT_PATH"
-          git commit -m "chore(os-ai): record dispatch receipt"
+          git add "$MANIFEST_PATH" "$REPORT_PATH"
+          git diff --cached --check
+          git commit -m "chore(os-ai): add repository health report"
           git push --set-upstream origin "$BRANCH"
           gh pr create \
-            --title "OS-AI Dispatch Receipt #${GITHUB_RUN_ID}" \
-            --body "Validated owner-originated dispatch receipt. This PR records metadata only; it does not execute the command, approve itself, or merge. Owner review and merge are required." \
+            --title "OS-AI health audit: \${GITHUB_REPOSITORY}" \
+            --body "## OS-AI Repository Health Audit
+
+This PR adds/updates the OS-AI integration manifest and a repository health report generated by the allowlisted worker.
+
+- Command: os-ai-health-and-rules-sync
+- Scope: repository metadata and file-presence checks only
+- No application source, secrets, production settings, deployment, publishing, messaging, or payment actions were changed.
+- This is not a runtime integration test.
+- Owner review and merge are required; this worker never approves or merges its own PR." \
             --base "$BASE_BRANCH" \
             --head "$BRANCH"
