@@ -59,10 +59,10 @@ async function main() {
   const inventory = JSON.parse(await readFile(inventoryPath, "utf8"));
   const report = reconcileCoreRepositories(registry, inventory);
   await mkdir(dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, JSON.stringify(report, null, 2) + "\\n");
-  process.stdout.write(JSON.stringify({ overall: report.overall, counts: report.counts, output: outputPath }, null, 2) + "\\n");
+  await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n");
+  process.stdout.write(JSON.stringify({ overall: report.overall, counts: report.counts, output: outputPath }, null, 2) + "\n");
   if (report.overall !== "RECONCILED") process.exitCode = 1;
 }
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1])) {
-  main().catch((error) => { process.stderr.write("Core repository reconciliation failed: " + error.message + "\\n"); process.exitCode = 1; });
+  main().catch((error) => { process.stderr.write("Core repository reconciliation failed: " + error.message + "\n"); process.exitCode = 1; });
 }

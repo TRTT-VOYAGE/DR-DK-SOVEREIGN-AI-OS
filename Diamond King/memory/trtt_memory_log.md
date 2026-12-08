@@ -5644,3 +5644,13 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Validation:** Live metadata reads PASS (9/9). GitHub Actions for the proposed change: pending. Local tests in this chat runtime: NOT TESTED.
 - **Safety:** Feature branch and PR only; no default-branch writes, merge, deploy, publish, deletion, secret access, or production setting changes.
 - **Status:** PROPOSED; Owner review required.
+
+
+## 2026-12-08 — GitOps reconciliation newline defect repair
+
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Observation:** Live read-back of the merged reconciliation engine and scheduled workflow showed JSON writers appending the two literal characters backslash+n rather than a newline. This can make the inventory artifact invalid JSON before the reconciliation step consumes it.
+- **Correction:** Replace escaped-backslash newline literals with actual newline escapes in the reconciliation script and workflow normalization step.
+- **Regression coverage:** Add a CLI-level test that executes the real script, verifies the output ends in an actual newline (not literal backslash+n), and parses the generated JSON.
+- **Safety:** Feature branch only; no secrets inspected, no default-branch write, merge, deployment, or publishing.
+- **Validation:** GitHub Actions pending after PR creation; local execution in this chat runtime NOT TESTED.
