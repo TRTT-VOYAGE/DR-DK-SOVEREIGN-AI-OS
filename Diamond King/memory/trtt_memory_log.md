@@ -5592,3 +5592,13 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - Read-back: GitHub PR file diff confirms the intended code and tests. GitHub Actions on PR head: 7/7 checks completed SUCCESS, including unit-tests, python-tests, regression-tests, browser-client-syntax, governed-route validation, and independent code review.
 - Local test execution in this chat session: NOT TESTED. Cross-repository provenance reconciliation across the 251-repository inventory: NOT TESTED.
 - Safety: no main writes, merges, deploys, publishes, secret changes, or production setting changes performed in this follow-up.
+
+## 2026-12-08 — GitOps desired-state registry for nine core repositories
+
+- Branch: `feat/gitops-nine-repo-desired-state-20261208`.
+- Added `registry/desired-state-nine-core-repositories.json` defining nine verified TRTT-VOYAGE core repositories, intended roles, logical dependency edges, reconciliation stages, and fail-safe defaults.
+- Extended `tests/test_gitops_reconcile_workflow.mjs` to validate exactly nine unique repositories, disabled runtime enrollment/auto-merge/deploy/direct default-branch writes, and resolvable dependency references.
+- Extended `docs/DR-DK-GITOPS-REPOSITORY-RECONCILIATION.md` to clarify that dependency edges are targets, not proof of runtime integration, and that drift proposals are repository-scoped PRs.
+- Live metadata check: all nine declared repositories resolve under owner `TRTT-VOYAGE`, default branch `main`, with authenticated admin/maintain/push/pull/triage permissions; visibility: seven public, two private.
+- Validation: GitHub Actions for this new branch/PR not yet run at log-write time; local tests NOT TESTED in this chat runtime. Runtime cross-repository integration NOT TESTED.
+- Safety: no default-branch write, merge, deploy, publish, deletion, secret mutation, or production setting change. Owner review required.
