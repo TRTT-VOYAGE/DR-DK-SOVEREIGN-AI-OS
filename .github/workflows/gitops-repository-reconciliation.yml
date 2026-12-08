@@ -53,7 +53,7 @@ jobs:
             const path = "inventory/live-repository-network-inventory.json";
             const report = JSON.parse(await readFile(path, "utf8"));
             delete report.generated_at;
-            await writeFile(path, JSON.stringify(report, null, 2) + "\\n");
+            await writeFile(path, JSON.stringify(report, null, 2) + "\n");
           '
       - name: Reconcile nine-core desired state against observed inventory
         env:
