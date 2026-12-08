@@ -50,3 +50,7 @@ test("README distinguishes nine designated core repositories from broader fleet 
   assert.match(readme, /NINE DESIGNATED CORE REPOSITORIES/);
   assert.doesNotMatch(readme, /ELEVEN CORE REPOSITORIES/);
 });
+
+test("all nine designated repositories declare the live-verified main default branch", () => {
+  assert.ok(desiredState.repositories.every((item) => item.default_branch === "main"));
+});

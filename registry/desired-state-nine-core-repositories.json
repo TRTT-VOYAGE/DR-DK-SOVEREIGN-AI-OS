@@ -21,17 +21,23 @@
       "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
       "role": "governance_control_plane",
       "desired_state": "policy_registry_orchestration_and_evidence",
-      "depends_on": ["TRTT-VOYAGE/DK-IDEAS-GODOWN"],
+      "depends_on": [
+        "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+      ],
       "integration_stage": "control_plane",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
       "role": "operator_command_center",
       "desired_state": "human_operated_status_and_approval_interface",
-      "depends_on": ["TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"],
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
       "integration_stage": "contract_required",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
@@ -39,31 +45,42 @@
       "desired_state": "provenance_tagged_candidate_catalog",
       "depends_on": [],
       "integration_stage": "intake_only",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
       "role": "saas_product_workspace",
       "desired_state": "reusable_product_and_erp_crm_build_workspace",
-      "depends_on": ["TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS", "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub"],
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+        "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub"
+      ],
       "integration_stage": "contract_required",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "role": "publishing_and_content_pipeline",
       "desired_state": "draft_validate_and_owner_approve_content",
-      "depends_on": ["TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"],
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
       "integration_stage": "approval_gated",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
       "role": "learning_and_documentation",
       "desired_state": "versioned_learning_guides_and_operating_docs",
-      "depends_on": ["TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"],
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
       "integration_stage": "documentation",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/ABU-TAHER",
@@ -71,15 +88,19 @@
       "desired_state": "verified_owner_profile_and_public_portfolio",
       "depends_on": [],
       "integration_stage": "identity_reference",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
       "role": "protected_private_memory",
       "desired_state": "restricted_sensitive_project_records",
-      "depends_on": ["TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"],
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
       "integration_stage": "restricted_manual_review",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     },
     {
       "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
@@ -87,7 +108,8 @@
       "desired_state": "tested_reusable_offline_utilities",
       "depends_on": [],
       "integration_stage": "contract_required",
-      "runtime_enabled": false
+      "runtime_enabled": false,
+      "default_branch": "main"
     }
   ],
   "dependency_edges_are": "logical target relationships only; they do not assert a tested runtime connection",
