@@ -90,49 +90,6 @@ A queued task, trigger selection, workflow dispatch or successful routing receip
 
 </details>
 
-<details>
-<summary><strong>Delivery, repository change & safety rules</strong></summary>
-
-1. Inspect the exact repository, branch, files, ownership and licence before changing anything.
-2. Keep each task scoped; use a feature branch and pull request. Never push directly to `main`.
-3. Run relevant checks and read back changed files before reporting success.
-4. Merge only when the target, diff, mergeability, required checks and repository protections are verified and the Owner's standing delegation permits it.
-5. Keep credentials in approved secret stores. Never place secrets in source, README files, logs or public memory.
-6. Treat Blogger publishing, theme replacement, Vercel production deployment, Cloudflare DNS/routing, billing and destructive changes as separate high-impact operations.
-7. Preserve upstream licences, attribution, provenance and private/public boundaries.
-
-Additional release rules:
-- Inspect the target repository and exact files before making changes.
-- Keep changes limited to the approved task and use a feature branch plus a pull request.
-- Do not push directly to `main`.
-- The assistant may merge narrowly scoped PRs under the Owner's standing delegation after verifying target, diff, required checks and mergeability. Stop for failed checks, conflicts, branch protections, unclear scope or high-impact production changes.
-- Do not deploy, publish, alter DNS, rotate secrets, or change production configuration as part of a documentation task.
-- Preserve source ownership, license notices, repository provenance and private/public boundaries.
-- Record what was actually changed, tested, read back and left unverified.
-
-</details>
-
-<details>
-<summary><strong>Security, licensing & platform boundaries</strong></summary>
-
-- This repository is the DR-DK OS-AI governance control plane; it does not grant itself access to other repositories or services.
-- Repository writes must use an exact owner/repository identity, a scoped feature branch and a pull request. Never write directly to `main`.
-- Keep credentials, private records and recovery material out of source, issues, workflow logs and public documentation. Use GitHub or service secret stores and least-privilege permissions.
-- Review workflow permissions, third-party Actions, dependencies, generated artifacts and external inputs before enabling or trusting them. Pin Actions to verified upstream commit SHAs where practical.
-- The root MIT license applies only to first-party software authored by Abu Taher or contributors who granted those rights. It does not relicense third-party code, media, fonts, datasets, trademarks, policies or private records.
-- Record imported components in [Third-Party Notices](THIRD-PARTY-NOTICES.md); see [Security Baseline](docs/SECURITY-BASELINE.md) and [License & Provenance](docs/LICENSE-AND-PROVENANCE.md).
-
-**Platform boundaries**
-- **GitHub:** reviewed source history, pull requests and workflow evidence.
-- **GitLab:** backup only after visibility, commit parity and repeatable synchronization are verified.
-- **Vercel:** verify the project, production domain, live alias and latest deployment separately.
-- **Cloudflare:** verify the zone, route and deployment before describing a page as live.
-- **Blogger:** back up and stage theme changes; validate before any separately authorized production import or publishing.
-
-No external connection, mirror, deployment or publication is implied by configuration or documentation alone. Security controls and connected-service integrations are not active until their configuration and runtime behavior are independently verified.
-
-</details>
-
 ---
 
 ## One simple Diamond King menu
@@ -160,6 +117,9 @@ Open the [Bangla 30-resource usage dashboard](navigation/godown-resource-usage.h
 This is a GitHub-centred, human-governed workflow and policy control plane built from repository documentation, registries, GitHub workflows, interfaces and software workspaces. “SOVEREIGN AI OS” is the project identity and long-term vision; this repository is **not** a general-purpose computer operating system or kernel.
 
 The OS coordinates independent repositories; it does not flatten them into one codebase or grant itself unrestricted authority over other platforms.
+
+<details>
+<summary><strong>Original delivery, evidence & release policies</strong></summary>
 
 ## Delivery and safety rules
 
@@ -190,6 +150,9 @@ A queued task, trigger selection, workflow dispatch or successful routing receip
 - Do not deploy, publish, alter DNS, rotate secrets, or change production configuration as part of a documentation task.
 - Preserve source ownership, license notices, repository provenance and private/public boundaries.
 - Record what was actually changed, tested, read back and left unverified.
+
+
+</details>
 
 This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
 
