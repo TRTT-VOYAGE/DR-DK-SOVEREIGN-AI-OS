@@ -20,7 +20,7 @@ Branch: feat/green-merger-owner-gate-dispatcher-20261208
 - HTTP 204 means GitHub accepted the dispatch event only. Recipient workflow execution/completion remains unverified.
 
 ## Test status
-- Local Python tests: NOT TESTED in this session.
-- GitHub Actions validation: pending PR event.
+- Local Python tests: NOT RUN separately in this session.
+- GitHub Actions validation: PASS — Green Merger run 48045672029; 412 unit tests ran, 1 skipped, 0 failures; changed-file guard passed.
 - Live repository_dispatch: NOT TESTED; requires the Owner-configured `OS_AI_FLEET_TOKEN` and recipient listeners.
 - No merge, deployment, publication, branch protection, repository setting, or secret was changed.
