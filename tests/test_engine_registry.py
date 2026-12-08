@@ -22,4 +22,14 @@ class EngineRegistryTests(unittest.TestCase):
     def test_rejects_missing_approval_gate(self):
         altered = json.loads(json.dumps(self.engine_map)); altered["policy"]["live_publish_and_production_deploy_require_founder_approval"] = False
         self.assertTrue(any("Founder approval gate" in x for x in validate(self.registry, altered)))
-if __name__ == "__main__": unittest.main()
+    def test_rejects_incomplete_inventory_count(self):
+        altered = json.loads(json.dumps(self.registry)); altered["inventory_count"] -= 1
+        self.assertTrue(any("active inventory count" in x for x in validate(altered, self.engine_map)))
+    def test_rejects_silently_enrolled_repository(self):
+        altered = json.loads(json.dumps(self.registry)); altered["repository_records"][0]["integration_status"] = "enrolled"
+        self.assertTrue(any("discovery must not silently enroll" in x for x in validate(altered, self.engine_map)))
+    def test_rejects_missing_historical_preservation_status(self):
+        altered = json.loads(json.dumps(self.registry)); altered["historical_records"][0]["reconciliation_status"] = "deleted"
+        self.assertTrue(any("historical record lacks stale-search status" in x for x in validate(altered, self.engine_map)))
+if __name__ == "__main__":
+    unittest.main()
