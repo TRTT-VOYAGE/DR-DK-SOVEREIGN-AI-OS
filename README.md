@@ -4,6 +4,14 @@
 
 <img src="assets/brand/dr-dk-sovereign-os.svg" alt="DR-DK Sovereign AI OS governance and orchestration identity" width="100%" />
 
+## Ashes King 2027 — GitHub Target
+
+<div align="center">
+
+![Ashes King 2027 GitHub Target](Ashes%20king%202027%20github%20target.jpg)
+
+</div>
+
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
 **Founder / Owner:** Abu Taher · **AI workflow architect:** Diamond King
