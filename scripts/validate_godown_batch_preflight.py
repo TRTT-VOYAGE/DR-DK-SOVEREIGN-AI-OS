@@ -121,7 +121,7 @@ def validate_batch(data: dict[str, Any]) -> list[str]:
                 errors.append(f"{prefix} fork comparison must be explicitly recorded")
             if upstream.get("ahead_by") != 0 or upstream.get("behind_by") != 0:
                 errors.append(f"{prefix} fork comparison counts are inconsistent with identical status")
-        elif item.get("fork") is not False:
+        elif expected_repo is not None and item.get("fork") is not False:
             errors.append(f"{prefix} first-party candidate must not be marked as a fork")
 
     summary = data.get("summary", {})
