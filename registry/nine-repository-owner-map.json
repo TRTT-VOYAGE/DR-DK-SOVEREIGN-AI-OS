@@ -440,9 +440,10 @@
   "live_snapshot_summary": {
     "verified_at": "2026-12-08",
     "exact_repositories_verified": 9,
-    "current_open_pull_requests": 29,
-    "open_pr_distribution": "TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING- has 5; DK-IDEAS-GODOWN has 22; TRTT-VOYAGE-ALL-BACK-UP has 2; the other six have 0.",
+    "open_pr_distribution": "Pre-T-0 PR baseline: TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING- has 5; DK-IDEAS-GODOWN has 22; TRTT-VOYAGE-ALL-BACK-UP has 2; the other six had 0. T-0 PR #513 adds one OS-AI open PR.",
     "os_ai_main_branch_protection": "NOT_ENABLED: live branch metadata reports protected=false and required status checks enforcement=off.",
-    "readiness_note": "Per-repository scores and the 29.4% unweighted overall mean are retained from the 2026-12-06 scoring baseline. They were not recalculated in this metadata refresh."
+    "readiness_note": "Per-repository scores and the 29.4% unweighted overall mean are retained from the 2026-12-06 scoring baseline. They were not recalculated in this metadata refresh.",
+    "open_pull_requests_before_t0_pr": 29,
+    "open_pull_requests_after_t0_pr": 30
   }
 }
