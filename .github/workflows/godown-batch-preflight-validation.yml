@@ -1,0 +1,40 @@
+name: Godown Batch 01 Preflight Validation
+
+on:
+  pull_request:
+    paths:
+      - "registry/godown-promotion-batch-01.json"
+      - "docs/GODOWN-PROMOTION-BATCH-01-PREFLIGHT-2026-12-08.md"
+      - "scripts/validate_godown_batch_preflight.py"
+      - "tests/test_godown_batch_preflight.py"
+      - ".github/workflows/godown-batch-preflight-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godown-batch-01-preflight-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-batch-01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile batch preflight validator
+        run: python -m py_compile scripts/validate_godown_batch_preflight.py
+      - name: Validate batch preflight ledger
+        run: python scripts/validate_godown_batch_preflight.py
+      - name: Run batch preflight tests
+        run: python -m unittest tests.test_godown_batch_preflight -v
+      - name: Validate existing promotion gate
+        run: python scripts/validate_godown_promotion.py
+      - name: Run existing promotion gate regression tests
+        run: python -m unittest tests.test_godown_promotion -v
