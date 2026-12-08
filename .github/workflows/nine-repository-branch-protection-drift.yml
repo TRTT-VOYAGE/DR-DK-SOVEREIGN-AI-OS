@@ -1,0 +1,51 @@
+name: Nine-Repository Branch Protection Drift Monitor
+
+on:
+  pull_request:
+    paths:
+      - "config/branch-protection/nine-repository-baseline.json"
+      - "scripts/nine_repository_branch_protection_drift.py"
+      - "tests/test_nine_repository_branch_protection_drift.py"
+      - ".github/workflows/nine-repository-branch-protection-drift.yml"
+      - "docs/T-2-NINE-REPOSITORY-BRANCH-PROTECTION-DRIFT-2026-12-08.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nine-repository-branch-protection-drift
+  cancel-in-progress: false
+
+jobs:
+  validate-offline-contract:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile monitor
+        run: python -m py_compile scripts/nine_repository_branch_protection_drift.py
+      - name: Validate nine-repository baseline
+        run: python scripts/nine_repository_branch_protection_drift.py --validate-baseline
+      - name: Run drift, unknown-state, and read-only tests
+        run: python -m unittest tests.test_nine_repository_branch_protection_drift -v
+
+  live-read-only-scan:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run nine-repository GET-only scan
+        env:
+          NINE_REPO_READ_TOKEN: ${{ secrets.NINE_REPO_READ_TOKEN }}
+        run: |
+          set -o pipefail
+          python scripts/nine_repository_branch_protection_drift.py --live --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
