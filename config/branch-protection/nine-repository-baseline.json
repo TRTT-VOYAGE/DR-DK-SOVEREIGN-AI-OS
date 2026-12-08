@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "owner": "TRTT-VOYAGE",
+  "target_branch": "main",
+  "captured_at": "2026-12-08",
+  "mode": "OBSERVATION_ONLY",
+  "note": "Observed state only; no desired protection policy is imposed by this baseline. Main commit SHA is informational and is excluded from drift comparison.",
+  "repositories": [
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "repository_status": "observed",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "ec03002b6ccb8baa5dee73dd22f6e0544138aa70",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": true,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "observed",
+        "items": [
+          {
+            "id": 26963518,
+            "name": "TRTT Main Protection",
+            "target": "branch",
+            "enforcement": "active",
+            "applies_to_main": true,
+            "rule_types": [
+              "pull_request",
+              "required_status_checks",
+              "non_fast_forward",
+              "deletion"
+            ],
+            "required_status_checks": [],
+            "strict_required_status_checks_policy": false
+          }
+        ]
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "repository_status": "observed",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "75d76887df81d4a6735a3070038bd1adf7b9b0bd",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "observed",
+        "items": []
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "repository_status": "observed",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "936044979db229c6613af4930dee094a8b5711a6",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "observed",
+        "items": []
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "repository_status": "observed",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "4c43dda01066cffec6dd6670dfd4856cabb0ebcc",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "observed",
+        "items": []
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "repository_status": "observed",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "8c859f99dfe9a4977c18c1b4b489a7d9296d66f7",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "observed",
+        "items": []
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/ABU-TAHER",
+      "repository_status": "observed",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "6b1749405d9e8f98b2127d3e3ef82c607f89ab16",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "observed",
+        "items": []
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+      "repository_status": "observed",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "040118122039f60305705a2edcb07f27b19e545b",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "unavailable",
+        "reason": "GitHub API 403: private-repository rulesets feature unavailable on current plan",
+        "items": []
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+      "repository_status": "observed",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "c22b502e480d904253b35f167fc3db5396a9adee",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "unavailable",
+        "reason": "GitHub API 403: private-repository rulesets feature unavailable on current plan",
+        "items": []
+      }
+    },
+    {
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP",
+      "repository_status": "observed",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "main_commit_sha": "0b09a0ce1d94e922575f4c6a35dd3f05e81ebde8",
+      "branch_status": "observed",
+      "branch_protection": {
+        "protected": false,
+        "required_status_checks_enforcement": "off",
+        "required_status_check_contexts": []
+      },
+      "rulesets": {
+        "status": "unavailable",
+        "reason": "GitHub API 403: private-repository rulesets feature unavailable on current plan",
+        "items": []
+      }
+    }
+  ]
+}
