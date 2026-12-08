@@ -1,0 +1,96 @@
+import unittest
+
+from scripts.dispatch_owned_forks import DEFAULT_TARGET_SCOPE as DISPATCH_DEFAULT_SCOPE, validate_registry_enrollment
+from scripts.rollout_worker_receivers import DEFAULT_TARGET_SCOPE as ROLLOUT_DEFAULT_SCOPE
+
+
+def approved_record(name="TRTT-VOYAGE/opencv"):
+    return {
+        "repository": name,
+        "is_fork": True,
+        "integration_status": "enrolled",
+        "runtime_enabled": True,
+        "allowed_operations": ["inspect", "health_audit_pr"],
+        "origin_and_license_review": "passed",
+        "permissions_review": "passed",
+        "security_review": "passed",
+        "capability_contract": "passed",
+    }
+
+
+class FleetDispatchEnrollmentTests(unittest.TestCase):
+    def test_both_dispatch_entrypoints_default_to_single_repo(self):
+        self.assertEqual(DISPATCH_DEFAULT_SCOPE, "SINGLE_REPO")
+        self.assertEqual(ROLLOUT_DEFAULT_SCOPE, "SINGLE_REPO")
+
+    def test_allows_a_single_explicitly_reviewed_canary(self):
+        registry = {"inventory_complete": False, "repository_records": [approved_record()]}
+        validate_registry_enrollment(
+            "SINGLE_REPO",
+            [{"full_name": "TRTT-VOYAGE/opencv"}],
+            registry,
+        )
+
+    def test_blocks_discovered_but_not_enrolled_repository(self):
+        record = approved_record()
+        record["integration_status"] = "discovered_not_enrolled"
+        registry = {"repository_records": [record]}
+        with self.assertRaisesRegex(ValueError, "not explicitly enrolled"):
+            validate_registry_enrollment(
+                "SINGLE_REPO",
+                [{"full_name": "TRTT-VOYAGE/opencv"}],
+                registry,
+            )
+
+    def test_blocks_repo_without_all_review_gates(self):
+        record = approved_record()
+        record["security_review"] = "required"
+        registry = {"repository_records": [record]}
+        with self.assertRaisesRegex(ValueError, "security_review=passed"):
+            validate_registry_enrollment(
+                "SINGLE_REPO",
+                [{"full_name": "TRTT-VOYAGE/opencv"}],
+                registry,
+            )
+
+    def test_blocks_fleet_dispatch_when_inventory_is_incomplete(self):
+        registry = {
+            "inventory_complete": False,
+            "inventory_count": 1,
+            "repository_records": [approved_record()],
+        }
+        with self.assertRaisesRegex(ValueError, "inventory_complete=true"):
+            validate_registry_enrollment(
+                "ALL_OWNED_FORKS",
+                [{"full_name": "TRTT-VOYAGE/opencv"}],
+                registry,
+            )
+
+    def test_blocks_fleet_dispatch_when_registered_fork_set_differs(self):
+        registry = {
+            "inventory_complete": True,
+            "inventory_count": 1,
+            "repository_records": [approved_record()],
+        }
+        with self.assertRaisesRegex(ValueError, "exactly match"):
+            validate_registry_enrollment(
+                "ALL_OWNED_FORKS",
+                [
+                    {"full_name": "TRTT-VOYAGE/opencv"},
+                    {"full_name": "TRTT-VOYAGE/another-fork"},
+                ],
+                registry,
+            )
+
+    def test_blocks_unregistered_target(self):
+        registry = {"repository_records": []}
+        with self.assertRaisesRegex(ValueError, "no explicit registry enrollment"):
+            validate_registry_enrollment(
+                "SINGLE_REPO",
+                [{"full_name": "TRTT-VOYAGE/opencv"}],
+                registry,
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

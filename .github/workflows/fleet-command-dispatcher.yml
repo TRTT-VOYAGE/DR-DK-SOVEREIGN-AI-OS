@@ -6,7 +6,7 @@ on:
       target_scope:
         description: Dispatch to all eligible owned forks or one canary
         required: true
-        default: ALL_OWNED_FORKS
+        default: SINGLE_REPO
         type: choice
         options:
           - ALL_OWNED_FORKS

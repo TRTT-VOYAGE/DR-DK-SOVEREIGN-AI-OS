@@ -20,6 +20,8 @@ from typing import Any
 
 OWNER = "TRTT-VOYAGE"
 API = "https://api.github.com"
+DEFAULT_TARGET_SCOPE = "SINGLE_REPO"
+
 RECEIVER_PATH = ".github/workflows/os-ai-worker-receiver.yml"
 WORKER_PATH = ".github/os-ai/worker.py"
 BRANCH = "chore/os-ai-worker-receiver-v2"
@@ -216,7 +218,7 @@ def install_receiver(api: GitHubAPI, repo: dict[str, Any], template: str, worker
 
 def main() -> int:
     token = os.environ.get("GITHUB_TOKEN", "")
-    scope = os.environ.get("TARGET_SCOPE", "ALL_OWNED_FORKS")
+    scope = os.environ.get("TARGET_SCOPE", DEFAULT_TARGET_SCOPE)
     repo_name = os.environ.get("TARGET_REPO", "").strip()
     api = GitHubAPI(token)
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
