@@ -67,7 +67,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/gitops-repository-network-reconcile
           delete-branch: false
-          add-paths: |\n            inventory/live-repository-network-inventory.json\n            inventory/core-repository-reconciliation.json
+          add-paths: |
+            inventory/live-repository-network-inventory.json
+            inventory/core-repository-reconciliation.json
           commit-message: "chore(gitops): reconcile observed repository inventory"
           title: "chore(gitops): reconcile live repository inventory"
           body: |
@@ -75,7 +77,8 @@ jobs:
 
             This PR contains a metadata-only snapshot collected from GitHub using the owner-approved read-only fleet credential.
 
-            - Observe only: GitHub repository metadata GET requests.\n            - Reconcile the nine declared core repositories against the observed inventory; missing, duplicate, or owner-mismatched entries fail validation.
+            - Observe only: GitHub repository metadata GET requests.
+            - Reconcile the nine declared core repositories against the observed inventory; missing, duplicate, or owner-mismatched entries fail validation.
             - Drift handling: propose the snapshot as a PR; never write to repository default branches.
             - No automatic merge, deployment, publishing, deletion, secret access, or runtime enrollment.
             - Review fork/source/license metadata and access coverage before accepting changes.
