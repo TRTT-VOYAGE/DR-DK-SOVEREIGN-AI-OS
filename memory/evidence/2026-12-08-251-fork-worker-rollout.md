@@ -13,10 +13,10 @@ PR branch: feat/green-merger-owner-gate-dispatcher-20261208
 - Separate search returned 13 non-fork repositories. These are not included in the 251-fork rollout.
 
 ## Rollout implementation
-- Adds a reusable receiver template, a manual Owner-only rollout workflow, and a standard-library Python REST client.
+- Adds a reusable receiver template, a manual Owner-only rollout workflow, a standard-library Python REST client, and a separate Owner-only command dispatcher for already-installed receivers.
 - The rollout discovers owned repositories dynamically through the authenticated `/user/repos?affiliation=owner` endpoint, filters to active forks owned by TRTT-VOYAGE with admin permission, and supports all-forks or single-repository canary mode.
 - It opens a feature branch and PR in each eligible fork. It never writes to a default branch, approves, enables auto-merge, or merges.
-- Existing receiver files are skipped. Existing rollout branches are reported rather than overwritten.
+- Existing receiver files are skipped. Existing rollout branches are reported rather than overwritten. The command dispatcher checks that the receiver file exists before sending an event.
 - The receiver accepts only sender `TRTT-VOYAGE`, validates a bounded command slug, note length, and expected origin, writes a JSON receipt, and opens a receipt PR. It explicitly does not execute the command.
 - No arbitrary command is run on any target repository.
 
@@ -24,7 +24,7 @@ PR branch: feat/green-merger-owner-gate-dispatcher-20261208
 The Owner-configured `OS_AI_FLEET_TOKEN` must be able to list owned repositories and create refs, repository contents, and pull requests in the selected forks. Token value is never read or logged by this conversation.
 
 ## Verification
-- Static/unit tests: pending PR Actions run.
+- Static/unit tests: GitHub Actions run pending at evidence update time; includes owner/fork filter tests, receiver-template guard tests, and dispatch-envelope validation tests.
 - Live rollout across forks: NOT TESTED; the workflow is added to the open control-plane PR and becomes manually runnable after Owner review and merge.
 - Receiver workflow execution: NOT TESTED; target PRs must first be reviewed/merged and Actions must be enabled in the target repositories.
-- Auto-merge: intentionally not configured; Owner approval remains required.
+- Auto-merge: intentionally not configured; Owner approval remains required. The dispatch workflow records a receipt only; it does not execute the command.
