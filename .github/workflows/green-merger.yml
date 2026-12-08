@@ -3,7 +3,6 @@ name: DR-DK Green Merger Scenario (Owner-Gated)
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -35,7 +34,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           if [ -n "$BASE_REF" ]; then
-            git fetch --no-tags origin "$BASE_REF"
+            git fetch --no-tags origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
             python3 scripts/verify_rules.py --base "origin/$BASE_REF"
           else
             python3 scripts/verify_rules.py
