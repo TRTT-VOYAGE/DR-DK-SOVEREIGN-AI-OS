@@ -1,0 +1,75 @@
+name: DR-DK GitOps Repository Reconciliation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: drdk-gitops-repository-reconciliation
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    name: Observe fleet and propose inventory drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout control-plane default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - name: Validate reconciliation contracts
+        run: |
+          node --test tests/test_drdk_repository_network_inventory.mjs
+          node --test tests/test_gitops_reconcile_workflow.mjs
+      - name: Require owner-approved read-only fleet credential
+        env:
+          DRDK_REPOSITORY_READ_TOKEN: ${{ secrets.DRDK_REPOSITORY_READ_TOKEN }}
+        run: |
+          if [ -z "$DRDK_REPOSITORY_READ_TOKEN" ]; then
+            echo "::error::DRDK_REPOSITORY_READ_TOKEN is missing. Refusing to publish an incomplete fleet snapshot."
+            exit 1
+          fi
+      - name: Observe GitHub repository state (GET-only)
+        env:
+          DRDK_REPOSITORY_READ_TOKEN: ${{ secrets.DRDK_REPOSITORY_READ_TOKEN }}
+          DRDK_GITHUB_OWNER: TRTT-VOYAGE
+          DRDK_INVENTORY_OUTPUT: inventory/live-repository-network-inventory.json
+        run: node scripts/drdk_repository_network_inventory.mjs
+      - name: Normalize snapshot to avoid timestamp-only drift
+        run: |
+          node --input-type=module -e '
+            import {readFile, writeFile} from "node:fs/promises";
+            const path = "inventory/live-repository-network-inventory.json";
+            const report = JSON.parse(await readFile(path, "utf8"));
+            delete report.generated_at;
+            await writeFile(path, JSON.stringify(report, null, 2) + "\\n");
+          '
+      - name: Create or update a reviewable GitOps pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/gitops-repository-network-reconcile
+          delete-branch: false
+          add-paths: inventory/live-repository-network-inventory.json
+          commit-message: "chore(gitops): reconcile observed repository inventory"
+          title: "chore(gitops): reconcile live repository inventory"
+          body: |
+            ## Automated GitOps reconciliation
+
+            This PR contains a metadata-only snapshot collected from GitHub using the owner-approved read-only fleet credential.
+
+            - Observe only: GitHub repository metadata GET requests.
+            - Drift handling: propose the snapshot as a PR; never write to repository default branches.
+            - No automatic merge, deployment, publishing, deletion, secret access, or runtime enrollment.
+            - Review fork/source/license metadata and access coverage before accepting changes.
+            - A snapshot is not proof of authorship, legal rights, or full account visibility.
