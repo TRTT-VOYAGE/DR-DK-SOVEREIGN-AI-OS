@@ -48,9 +48,14 @@ def validate(registry, engine_map):
         errors.append("duplicate historical repository names found")
     if set(names) & set(historical_names):
         errors.append("historical records must not overlap the active inventory")
+    active_by_id = {r.get("repository_id"): r.get("repository") for r in records}
     for record in historical:
-        if record.get("reconciliation_status") != "not_in_current_fork_search":
-            errors.append(f"historical record lacks stale-search status: {record.get('repository')}")
+        status = record.get("reconciliation_status")
+        if status == "renamed_alias":
+            if active_by_id.get(record.get("repository_id")) != record.get("renamed_to"):
+                errors.append(f"rename alias does not resolve by repository ID: {record.get('repository')}")
+        elif status != "not_in_current_fork_search":
+            errors.append(f"historical record lacks valid reconciliation status: {record.get('repository')}")
     engines = engine_map.get("engines", [])
     engine_ids = [e.get("id") for e in engines]
     if len(set(engine_ids)) != len(engine_ids):
