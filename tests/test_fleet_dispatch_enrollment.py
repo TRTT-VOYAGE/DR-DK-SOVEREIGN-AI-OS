@@ -99,6 +99,21 @@ class FleetDispatchEnrollmentTests(unittest.TestCase):
                 registry,
             )
 
+    def test_blocks_duplicate_rollout_targets(self):
+        registry = {"repository_records": [approved_record()]}
+        target = {"full_name": "TRTT-VOYAGE/opencv"}
+        with self.assertRaisesRegex(ValueError, "duplicate repository targets"):
+            validate_registry_enrollment("SINGLE_REPO", [target, target], registry)
+
+    def test_blocks_foreign_owner_rollout_target(self):
+        registry = {"repository_records": [approved_record()]}
+        with self.assertRaisesRegex(ValueError, "canonical TRTT-VOYAGE repository name"):
+            validate_registry_enrollment(
+                "SINGLE_REPO",
+                [{"full_name": "someone-else/opencv"}],
+                registry,
+            )
+
     def test_blocks_unregistered_target(self):
         registry = {"repository_records": []}
         with self.assertRaisesRegex(ValueError, "no explicit registry enrollment"):
