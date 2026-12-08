@@ -1,7 +1,7 @@
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
-from tools.repository_auditor import classify_link, extract_links, permission_flags, redact_url
+from tools.repository_auditor import classify_link, extract_links, permission_flags, provenance_fields, redact_url
 
 
 class AuditorTests(unittest.TestCase):
@@ -37,6 +37,47 @@ class AuditorTests(unittest.TestCase):
         self.assertEqual(
             permission_flags({"permissions": {"admin": True, "maintain": False, "push": True, "triage": True, "pull": True}}),
             {"admin": True, "maintain": False, "push": True, "triage": True, "pull": True},
+        )
+
+    def test_provenance_preserves_explicit_fork_and_license(self):
+        self.assertEqual(
+            provenance_fields({
+                "fork": True,
+                "parent": {"full_name": "upstream/project"},
+                "source": {"full_name": "upstream/project"},
+                "license": {"spdx_id": "MIT"},
+            }),
+            {
+                "fork": True,
+                "parent": "upstream/project",
+                "source": "upstream/project",
+                "license_spdx": "MIT",
+                "license_state": "DECLARED",
+            },
+        )
+
+    def test_missing_provenance_stays_unknown(self):
+        self.assertEqual(
+            provenance_fields({}),
+            {
+                "fork": None,
+                "parent": None,
+                "source": None,
+                "license_spdx": None,
+                "license_state": "METADATA_MISSING",
+            },
+        )
+
+    def test_unclassified_license_is_not_called_missing_metadata(self):
+        self.assertEqual(
+            provenance_fields({"fork": False, "license": None}),
+            {
+                "fork": False,
+                "parent": None,
+                "source": None,
+                "license_spdx": None,
+                "license_state": "UNCLASSIFIED_OR_UNLICENSED",
+            },
         )
 
     def test_missing_permissions_remain_unknown(self):

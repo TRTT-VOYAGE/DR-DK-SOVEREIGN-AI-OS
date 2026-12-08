@@ -5567,3 +5567,16 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - The earlier list_repositories call exposed only the first 100 and did not paginate successfully. The three-page installed-repository search resolves the inventory count to 251; the earlier 100-only limitation is superseded for inventory discovery.
 - Important limitation: installed-repository search results do not include fork, parent, or source metadata. Direct repository metadata reads confirmed fork=false for all nine designated repositories, but fork/upstream/license reconciliation for the remaining 242 repositories is NOT VERIFIED.
 - This correction is appended without changing prior evidence.
+
+
+## 2026-12-08 — PR #486 provenance unknown-state hardening
+
+- Prior PR #485 is now confirmed MERGED on live GitHub; merge commit: 14dc7d0f2aa093ab4fefbadc1c900e367ea18348.
+- Master Trigger run 47971721137 completed SUCCESS; the earlier manual Master Trigger run 47970142382 completed CANCELLED, so no successful artifact is claimed for that run.
+- Follow-up feature branch: fix/provenance-unknown-state-20261208.
+- Added provenance_fields() to preserve fork=null when metadata is missing, preserve parent/source references when present, and distinguish declared SPDX license, unclassified/unlicensed metadata, and missing license metadata.
+- Added unit tests for explicit fork/license provenance, missing metadata, and unclassified license metadata.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/486 — OPEN, not merged; head 0d5ff5ef8abc500a0e3a143abfce3850a5897c0b.
+- Read-back: GitHub PR file diff confirms the intended code and tests. GitHub Actions on PR head: 7/7 checks completed SUCCESS, including unit-tests, python-tests, regression-tests, browser-client-syntax, governed-route validation, and independent code review.
+- Local test execution in this chat session: NOT TESTED. Cross-repository provenance reconciliation across the 251-repository inventory: NOT TESTED.
+- Safety: no main writes, merges, deploys, publishes, secret changes, or production setting changes performed in this follow-up.

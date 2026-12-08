@@ -163,6 +163,31 @@ def permission_flags(repo: dict[str, Any]) -> dict[str, bool | None]:
         for key in ("admin", "maintain", "push", "triage", "pull")
     }
 
+def provenance_fields(repo: dict[str, Any]) -> dict[str, Any]:
+    """Preserve unknown provenance metadata instead of inferring non-fork or no license."""
+    fork_value = repo.get("fork")
+    fork = fork_value if isinstance(fork_value, bool) else None
+    license_info = repo.get("license")
+    if "license" not in repo:
+        license_state = "METADATA_MISSING"
+        license_spdx = None
+    elif isinstance(license_info, dict) and license_info.get("spdx_id"):
+        license_state = "DECLARED"
+        license_spdx = license_info["spdx_id"]
+    else:
+        license_state = "UNCLASSIFIED_OR_UNLICENSED"
+        license_spdx = None
+    parent = repo.get("parent")
+    source = repo.get("source")
+    return {
+        "fork": fork,
+        "parent": parent.get("full_name") if isinstance(parent, dict) else None,
+        "source": source.get("full_name") if isinstance(source, dict) else None,
+        "license_spdx": license_spdx,
+        "license_state": license_state,
+    }
+
+
 def audit_repository(api: GitHub, repo: dict[str, Any], check_links: bool, timeout: float) -> dict[str, Any]:
     full_name = repo.get("full_name", "")
     readme, readme_state = api.readme(full_name)
@@ -176,7 +201,7 @@ def audit_repository(api: GitHub, repo: dict[str, Any], check_links: bool, timeo
                 links.append(result)
             else:
                 links.append(asdict(LinkResult(redact_url(candidate), kind)))
-    license_info = repo.get("license") or {}
+    provenance = provenance_fields(repo)
     return {
         "repository_id": repo.get("id"),
         "owner": (repo.get("owner") or {}).get("login"),
@@ -186,10 +211,7 @@ def audit_repository(api: GitHub, repo: dict[str, Any], check_links: bool, timeo
         "visibility": "PRIVATE" if repo.get("private") else "PUBLIC",
         "default_branch": repo.get("default_branch"),
         "archived": bool(repo.get("archived")),
-        "fork": bool(repo.get("fork")),
-        "parent": (repo.get("parent") or {}).get("full_name"),
-        "source": (repo.get("source") or {}).get("full_name"),
-        "license_spdx": license_info.get("spdx_id", "NOT_VERIFIED"),
+        **provenance,
         "updated_at": repo.get("updated_at"),
         "readme_state": readme_state,
         "links": links,
@@ -237,7 +259,7 @@ def main() -> int:
             handle,
             fieldnames=[
                 "repository_id", "owner", "full_name", "status", "visibility", "fork",
-                "parent", "license_spdx", "readme_state", "relative_links_not_checked",
+                "parent", "source", "license_spdx", "license_state", "readme_state", "relative_links_not_checked",
                 "permission_admin", "permission_maintain", "permission_push",
                 "permission_triage", "permission_pull",
             ],
