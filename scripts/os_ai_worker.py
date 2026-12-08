@@ -140,10 +140,27 @@ def build_artifacts(
     upstream_full_name = parent.get("full_name")
     upstream_url = parent.get("html_url")
     upstream_spdx_id = parent_license.get("spdx_id")
+    readme_paths = [root / name for name in ("README.md", "README.rst", "README") if (root / name).is_file()]
+    readme_content = "\\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
+    section_match = re.search(
+        r"^#{1,4}\\s+original creator\\s*&\\s*upstream attribution\\b([\\s\\S]*?)(?=^#{1,4}\\s|\\Z)",
+        readme_content, re.I | re.M,
+    )
+    attribution_section = section_match.group(1).lower() if section_match else ""
+    upstream_owner = upstream_full_name.split("/", 1)[0] if isinstance(upstream_full_name, str) and "/" in upstream_full_name else None
+    fork_url = repository.get("html_url")
+    license_label = upstream_spdx_id or parent_license.get("name")
+    attribution_evidence = {
+        "upstream_repository_mentioned": bool(upstream_full_name and upstream_full_name.lower() in attribution_section),
+        "upstream_creator_or_organization_mentioned": bool(upstream_owner and upstream_owner.lower() in attribution_section),
+        "upstream_url_mentioned": bool(upstream_url and upstream_url.lower() in attribution_section),
+        "upstream_license_mentioned": bool(license_label and license_label.lower() in attribution_section),
+        "fork_url_mentioned": bool(fork_url and fork_url.lower() in attribution_section),
+        "changes_described": bool(re.search(r"\\bchanges?\\s+(?:made|by|in)\\b|\\btrtt voyage changes\\b", attribution_section, re.I)),
+    }
     attribution_complete = bool(
         checks["original_creator_attribution_section_present"]
-        and isinstance(upstream_full_name, str) and upstream_full_name
-        and isinstance(upstream_url, str) and upstream_url.startswith("https://")
+        and all(attribution_evidence.values())
     )
     checks["upstream_provenance"] = {
         "upstream_repository": upstream_full_name,
@@ -151,9 +168,10 @@ def build_artifacts(
         "upstream_license_spdx_id": upstream_spdx_id,
         "upstream_license_name": parent_license.get("name"),
         "upstream_license_metadata_available": bool(upstream_spdx_id or parent_license.get("name")),
+        "attribution_evidence": attribution_evidence,
         "original_creator_attribution_complete": attribution_complete,
         "legal_compatibility_reviewed": False,
-        "note": "Metadata and README section presence only; this does not establish licence compatibility or legal compliance.",
+        "note": "Checks README attribution evidence and upstream metadata only; this does not establish licence compatibility or legal compliance.",
     }
     if not upstream_spdx_id and not parent_license.get("name"):
         checks["warnings"].append("UPSTREAM_LICENSE_METADATA_UNAVAILABLE")
