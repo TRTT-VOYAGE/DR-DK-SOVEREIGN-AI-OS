@@ -17,7 +17,7 @@ from typing import Any
 
 OWNER = "TRTT-VOYAGE"
 CONTROL_PLANE = "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
-WORKER_VERSION = "1.1.0"
+WORKER_VERSION = "1.2.0"
 SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}
 RUN_ID_PATTERN = re.compile(r"[0-9]{1,24}")
 SOURCE_MANIFESTS = (
@@ -63,8 +63,13 @@ def validate_dispatch_event(event: dict[str, Any]) -> tuple[dict[str, Any], dict
 
 def collect_checks(root: Path) -> dict[str, Any]:
     """Collect deterministic repository-contract signals without executing project code."""
-    readme = any((root / name).is_file() for name in ("README.md", "README.rst", "README"))
+    readme_paths = [root / name for name in ("README.md", "README.rst", "README") if (root / name).is_file()]
+    readme = bool(readme_paths)
+    readme_text = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
     license_file = any((root / name).is_file() for name in ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"))
+    license_directory = (root / "LICENSES").is_dir()
+    code_overview_present = bool(re.search(r"^#{1,4}\s+(?:code overview|architecture|project structure)\b", readme_text, re.I | re.M))
+    attribution_heading_present = bool(re.search(r"^#{1,4}\s+original creator\s*&\s*upstream attribution\b", readme_text, re.I | re.M))
     workflows_dir = root / ".github" / "workflows"
     workflow_files = []
     if workflows_dir.is_dir():
@@ -90,15 +95,22 @@ def collect_checks(root: Path) -> dict[str, Any]:
     warnings = []
     if not readme:
         warnings.append("README_MISSING")
-    if not license_file:
+    if not license_file and not license_directory:
         warnings.append("LICENSE_FILE_MISSING")
+    if not code_overview_present:
+        warnings.append("CODE_OVERVIEW_MISSING")
+    if not attribution_heading_present:
+        warnings.append("ORIGINAL_CREATOR_ATTRIBUTION_SECTION_MISSING")
     if manifests and not lockfiles:
         warnings.append("NO_ROOT_LOCKFILE_DETECTED")
     if not workflow_files:
         warnings.append("GITHUB_ACTIONS_WORKFLOWS_MISSING")
     return {
         "readme_present": readme,
+        "code_overview_present": code_overview_present,
+        "original_creator_attribution_section_present": attribution_heading_present,
         "license_file_present": license_file,
+        "licenses_directory_present": license_directory,
         "github_actions_workflow_count": len(workflow_files),
         "github_actions_workflows": workflow_files[:50],
         "project_manifests": manifests,
@@ -124,6 +136,47 @@ def build_artifacts(
     checked_at = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat()
     checks = collect_checks(root)
     parent = repository.get("parent") or {}
+    parent_license = parent.get("license") or {}
+    upstream_full_name = parent.get("full_name")
+    upstream_url = parent.get("html_url")
+    upstream_spdx_id = parent_license.get("spdx_id")
+    readme_paths = [root / name for name in ("README.md", "README.rst", "README") if (root / name).is_file()]
+    readme_content = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
+    section_match = re.search(
+        r"^#{1,4}\s+original creator\s*&\s*upstream attribution\b([\s\S]*?)(?=^#{1,4}\s|\Z)",
+        readme_content, re.I | re.M,
+    )
+    attribution_section = section_match.group(1).lower() if section_match else ""
+    upstream_owner = upstream_full_name.split("/", 1)[0] if isinstance(upstream_full_name, str) and "/" in upstream_full_name else None
+    fork_url = repository.get("html_url")
+    license_label = upstream_spdx_id or parent_license.get("name")
+    attribution_evidence = {
+        "upstream_repository_mentioned": bool(upstream_full_name and upstream_full_name.lower() in attribution_section),
+        "upstream_creator_or_organization_mentioned": bool(upstream_owner and upstream_owner.lower() in attribution_section),
+        "upstream_url_mentioned": bool(upstream_url and upstream_url.lower() in attribution_section),
+        "upstream_license_mentioned": bool(license_label and license_label.lower() in attribution_section),
+        "fork_url_mentioned": bool(fork_url and fork_url.lower() in attribution_section),
+        "changes_described": bool(re.search(r"\bchanges?\s+(?:made|by|in)\b|\btrtt voyage changes\b", attribution_section, re.I)),
+    }
+    attribution_complete = bool(
+        checks["original_creator_attribution_section_present"]
+        and all(attribution_evidence.values())
+    )
+    checks["upstream_provenance"] = {
+        "upstream_repository": upstream_full_name,
+        "upstream_url": upstream_url,
+        "upstream_license_spdx_id": upstream_spdx_id,
+        "upstream_license_name": parent_license.get("name"),
+        "upstream_license_metadata_available": bool(upstream_spdx_id or parent_license.get("name")),
+        "attribution_evidence": attribution_evidence,
+        "original_creator_attribution_complete": attribution_complete,
+        "legal_compatibility_reviewed": False,
+        "note": "Checks README attribution evidence and upstream metadata only; this does not establish licence compatibility or legal compliance.",
+    }
+    if not upstream_spdx_id and not parent_license.get("name"):
+        checks["warnings"].append("UPSTREAM_LICENSE_METADATA_UNAVAILABLE")
+    if not attribution_complete:
+        checks["warnings"].append("UPSTREAM_ATTRIBUTION_INCOMPLETE")
     full_name = repository["full_name"]
     manifest_path = ".github/os-ai/manifest.json"
     report_path = f".github/os-ai/reports/health-{run_id}-{run_attempt}.json"
@@ -176,6 +229,7 @@ def build_artifacts(
         "run_id": str(run_id),
         "run_attempt": str(run_attempt),
         "worker_version": WORKER_VERSION,
+        "policy_reference": "https://github.com/TRTT-VOYAGE/The-Rules/blob/main/TRTT-VOYAGE-GITHUB-USAGE-POLICY.md",
     }
     return manifest, report, manifest_path, report_path
 
