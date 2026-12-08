@@ -1,0 +1,60 @@
+{
+  "policy_version": 1,
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "target_branch": "main",
+  "status": "PROPOSED_NOT_APPLIED",
+  "evidence_snapshot": {
+    "audited_at": "2026-12-08",
+    "main_commit": "75d76887df81d4a6735a3070038bd1adf7b9b0bd",
+    "branch_protected": false,
+    "required_status_checks_enforcement": "off",
+    "required_status_check_contexts": [],
+    "repository_rulesets": [],
+    "protection_detail_endpoint": "403 Resource not accessible by integration"
+  },
+  "required_status_checks": {
+    "strict": true,
+    "contexts": [
+      "Independent code review",
+      "Truth, Rules & Syntax Verification"
+    ],
+    "context_evidence": [
+      {
+        "context": "Independent code review",
+        "workflow": ".github/workflows/independent-code-review-gate.yml",
+        "job": "independent-code-review",
+        "job_display_name": "Independent code review",
+        "trigger": "pull_request",
+        "scope": "all pull requests"
+      },
+      {
+        "context": "Truth, Rules & Syntax Verification",
+        "workflow": ".github/workflows/green-merger.yml",
+        "job": "truth-and-quality-gate",
+        "job_display_name": "Truth, Rules & Syntax Verification",
+        "trigger": "pull_request",
+        "scope": "all non-draft pull requests"
+      }
+    ]
+  },
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 0,
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": false
+  },
+  "enforce_admins": true,
+  "required_conversation_resolution": true,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "bypass_actors": [],
+  "owner_action_required": [
+    "Review this proposal and verify the two status-check context names on a fresh pull request.",
+    "Apply the settings through GitHub repository Settings only after owner approval.",
+    "Re-read main branch protection and confirm enforcement is active."
+  ],
+  "safety": {
+    "settings_changed_by_this_change": false,
+    "auto_merge_enabled": false,
+    "production_deployment_performed": false
+  }
+}
