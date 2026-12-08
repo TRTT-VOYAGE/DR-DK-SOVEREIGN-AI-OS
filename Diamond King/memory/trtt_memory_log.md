@@ -5711,3 +5711,19 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Readiness:** unchanged at carried-forward OS-AI 50% and nine-repository mean 29.4%; no score increase claimed.
 - **Backlog accounting:** 29 open PRs existed before T-0 PR creation; PR #513 adds one, so the observed post-creation total is 30. The per-repository pre-audit distribution remains recorded in the owner-map snapshot.
 - **Status:** PR READY FOR OWNER REVIEW; runtime integration and production readiness remain NOT VERIFIED.
+
+
+## 2026-12-08 — T-1 main branch protection audit and policy proposal
+
+- **Trigger:** T-1 — inspect live main branch protection and required checks; implement safe scoped improvements on a feature branch; create a PR; run tests; never merge.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base main at branch creation:** `75d76887df81d4a6735a3070038bd1adf7b9b0bd`
+- **Branch:** `security/t1-main-branch-protection-policy-20261208`
+- **Live evidence:** branch metadata reports `protected=false`, required status-check enforcement `off`, and empty required contexts; repository rulesets endpoint returned an empty list. Detailed branch-protection endpoint returned 403 Resource not accessible by integration.
+- **Check evidence:** audited main commit had 11 check runs: 10 success and one skipped optional `public-live-metadata-probe`; legacy commit statuses returned no contexts. PR-wide workflow job display names were inspected in `.github/workflows/independent-code-review-gate.yml` and `.github/workflows/green-merger.yml`.
+- **Files added:** `config/branch-protection/main.json`; `scripts/validate_branch_protection_policy.py`; `tests/test_branch_protection_policy.py`; `.github/workflows/branch-protection-policy-validation.yml`; `docs/T-1-MAIN-BRANCH-PROTECTION-POLICY-2026-12-08.md`.
+- **Policy status:** PROPOSED_NOT_APPLIED. It recommends strict required checks, admin enforcement, conversation resolution, no force pushes/deletions/bypass actors, and no mandatory second reviewer under the solo-owner mode. Exact check-run names must be verified on this PR before the owner applies settings.
+- **Safety:** No branch-protection or ruleset write was performed; no secrets accessed; no auto-merge, merge, or deployment performed.
+- **T-0 correction:** The current main commit history now contains the T-0 PR #513 merge commit. This supersedes the earlier log statement that PR #513 was open at the previous check; this entry records the fresh observed state without attributing who merged it.
+- **Tests:** Pending PR Actions. Local execution: NOT TESTED.
+- **Status:** IN PROGRESS — awaiting PR creation, remote checks, and exact-head read-back.
