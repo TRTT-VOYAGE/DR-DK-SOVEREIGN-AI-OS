@@ -5745,3 +5745,33 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Repository settings:** unchanged. No ruleset/branch-protection writes, secrets access, merge, deployment, publication or deletion.
 - **Nine-repository readiness:** unchanged; carried-forward OS-AI 50% and unweighted nine-repository mean 29.4%. This monitor PR does not raise readiness until live scheduled/manual monitoring is executed and verified.
 - **Status:** PR READY FOR OWNER REVIEW; live scan remains NOT TESTED / owner setup required.
+## 2026-12-08 — T-1 main branch protection audit and policy proposal
+
+- **Trigger:** T-1 — inspect live main branch protection and required checks; implement safe scoped improvements on a feature branch; create a PR; run tests; never merge.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base main at branch creation:** `75d76887df81d4a6735a3070038bd1adf7b9b0bd`
+- **Branch:** `security/t1-main-branch-protection-policy-20261208`
+- **Live evidence:** branch metadata reports `protected=false`, required status-check enforcement `off`, and empty required contexts; repository rulesets endpoint returned an empty list. Detailed branch-protection endpoint returned 403 Resource not accessible by integration.
+- **Check evidence:** audited main commit had 11 check runs: 10 success and one skipped optional `public-live-metadata-probe`; legacy commit statuses returned no contexts. PR-wide workflow job display names were inspected in `.github/workflows/independent-code-review-gate.yml` and `.github/workflows/green-merger.yml`.
+- **Files added:** `config/branch-protection/main.json`; `scripts/validate_branch_protection_policy.py`; `tests/test_branch_protection_policy.py`; `.github/workflows/branch-protection-policy-validation.yml`; `docs/T-1-MAIN-BRANCH-PROTECTION-POLICY-2026-12-08.md`.
+- **Policy status:** PROPOSED_NOT_APPLIED. It recommends strict required checks, admin enforcement, conversation resolution, no force pushes/deletions/bypass actors, and no mandatory second reviewer under the solo-owner mode. Exact check-run names must be verified on this PR before the owner applies settings.
+- **Safety:** No branch-protection or ruleset write was performed; no secrets accessed; no auto-merge, merge, or deployment performed.
+- **T-0 correction:** The current main commit history now contains the T-0 PR #513 merge commit. This supersedes the earlier log statement that PR #513 was open at the previous check; this entry records the fresh observed state without attributing who merged it.
+- **Tests:** Pending PR Actions. Local execution: NOT TESTED.
+- **Status:** IN PROGRESS — awaiting PR creation, remote checks, and exact-head read-back.
+
+
+## 2026-12-08 — T-1 PR #514 verification close-out (first verified head)
+
+- **PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/514 — OPEN, not merged.
+- **Branch:** `security/t1-main-branch-protection-policy-20261208`
+- **Verified head at this check:** `540ac1442e25644094ff6569cf3b8a1f68ef6b9a`
+- **Diff:** 6 files changed; 312 additions; 0 deletions.
+- **Required-check candidates verified on PR:** `Independent code review` — SUCCESS; `Truth, Rules & Syntax Verification` — SUCCESS.
+- **New policy workflow:** `Validate branch protection policy` — SUCCESS. All job steps passed: checkout, Python setup, validator compile, policy validation, positive/negative tests.
+- **Other PR checks:** 18 SUCCESS, 3 SKIPPED optional metadata probes, 0 FAIL, 0 pending at close-out. The optional live metadata probes were skipped by their workflow conditions; they are not reported as passing.
+- **Merge metadata:** GitHub reports `mergeable=true`, `state=open`, `merged=false`.
+- **Read-back:** all six changed paths were fetched from the feature branch; the owner-map/policy, validator, tests, workflow, report and append-only memory entry were read back.
+- **Branch settings:** main remains unprotected with required checks enforcement off; this PR proposes settings but does not apply them.
+- **Local tests:** NOT TESTED. GitHub Actions remote tests: PASS for the policy workflow and all completed required checks.
+- **Status:** PR READY FOR OWNER REVIEW; DO NOT MERGE automatically.

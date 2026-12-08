@@ -1,0 +1,42 @@
+name: Main Branch Protection Policy Validation
+
+on:
+  pull_request:
+    paths:
+      - "config/branch-protection/main.json"
+      - "scripts/validate_branch_protection_policy.py"
+      - "tests/test_branch_protection_policy.py"
+      - ".github/workflows/branch-protection-policy-validation.yml"
+      - "docs/T-1-MAIN-BRANCH-PROTECTION-POLICY-2026-12-08.md"
+  push:
+    branches: [main]
+    paths:
+      - "config/branch-protection/main.json"
+      - "scripts/validate_branch_protection_policy.py"
+      - "tests/test_branch_protection_policy.py"
+      - ".github/workflows/branch-protection-policy-validation.yml"
+      - "docs/T-1-MAIN-BRANCH-PROTECTION-POLICY-2026-12-08.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-branch-protection-policy-validation
+  cancel-in-progress: false
+
+jobs:
+  validate-branch-protection-policy:
+    name: Validate branch protection policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator
+        run: python -m py_compile scripts/validate_branch_protection_policy.py
+      - name: Validate proposal
+        run: python scripts/validate_branch_protection_policy.py
+      - name: Run positive and negative policy tests
+        run: python -m unittest tests.test_branch_protection_policy -v
