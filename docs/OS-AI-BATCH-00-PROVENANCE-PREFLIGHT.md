@@ -50,3 +50,16 @@ No repository was enrolled or modified. No Actions dispatch, receiver installati
 ## Decision
 
 **Batch 0 remains BLOCKED.** The licence findings above are preliminary evidence, not completed legal approval. Do not set any review gate to passed or enable runtime until exact parent/upstream identity, source diff, full licence obligations, security configuration, default-branch CI, permissions, and a narrow capability contract are individually verified.
+
+## Source files inspected
+
+- [ABU-TAHER README](https://github.com/TRTT-VOYAGE/ABU-TAHER/blob/main/README.md) · [MIT scope](https://github.com/TRTT-VOYAGE/ABU-TAHER/blob/main/LICENSE)
+- [AFFiNE README](https://github.com/TRTT-VOYAGE/AFFiNE/blob/canary/README.md) · [root licence](https://github.com/TRTT-VOYAGE/AFFiNE/blob/canary/LICENSE) · [MIT licence](https://github.com/TRTT-VOYAGE/AFFiNE/blob/canary/LICENSE-MIT) · [backend/server EE licence](https://github.com/TRTT-VOYAGE/AFFiNE/blob/canary/packages/backend/server/LICENSE)
+- [ARTEX README](https://github.com/TRTT-VOYAGE/ARTEX/blob/main/README.md) · [AGPL licence](https://github.com/TRTT-VOYAGE/ARTEX/blob/main/LICENSE) · [security policy](https://github.com/TRTT-VOYAGE/ARTEX/blob/main/SECURITY.md)
+- [AntennaPod README](https://github.com/TRTT-VOYAGE/AntennaPod/blob/develop/README.md) · [GPL licence](https://github.com/TRTT-VOYAGE/AntennaPod/blob/develop/LICENSE)
+- [AutoGPT README](https://github.com/TRTT-VOYAGE/AutoGPT/blob/master/README.md) · [path-specific licence terms](https://github.com/TRTT-VOYAGE/AutoGPT/blob/master/LICENSE) · [security policy](https://github.com/TRTT-VOYAGE/AutoGPT/blob/master/SECURITY.md)
+- [AvaTax README](https://github.com/TRTT-VOYAGE/AvaTax-Calc-REST-PHP/blob/master/README.md) · [Apache licence](https://github.com/TRTT-VOYAGE/AvaTax-Calc-REST-PHP/blob/master/LICENSE)
+- [BPB Worker Panel README](https://github.com/TRTT-VOYAGE/BPB-Worker-Panel/blob/main/README.md) · [GPL licence](https://github.com/TRTT-VOYAGE/BPB-Worker-Panel/blob/main/LICENSE)
+- [C4-PlantUML README](https://github.com/TRTT-VOYAGE/C4-PlantUML/blob/master/README.md) · [MIT licence](https://github.com/TRTT-VOYAGE/C4-PlantUML/blob/master/LICENSE)
+- [CLI-Anything README](https://github.com/TRTT-VOYAGE/CLI-Anything/blob/main/README.md) · [Apache licence](https://github.com/TRTT-VOYAGE/CLI-Anything/blob/main/LICENSE)
+- [COMP3206MachineLearningLabs README](https://github.com/TRTT-VOYAGE/COMP3206MachineLearningLabs/blob/master/README.md) · root licence candidates returned 404 for `LICENSE`, `LICENSE.md`, `LICENSE.txt`, and `COPYING`
