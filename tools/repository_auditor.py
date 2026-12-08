@@ -153,6 +153,16 @@ def check_http(url: str, timeout: float) -> LinkResult:
         return LinkResult(safe, "TIMEOUT_OR_NETWORK_ERROR", None, None, str(exc)[:180])
 
 
+def permission_flags(repo: dict[str, Any]) -> dict[str, bool | None]:
+    """Return only explicit GitHub permission flags; missing data stays unknown."""
+    permissions = repo.get("permissions")
+    if not isinstance(permissions, dict):
+        return {key: None for key in ("admin", "maintain", "push", "triage", "pull")}
+    return {
+        key: permissions.get(key) if isinstance(permissions.get(key), bool) else None
+        for key in ("admin", "maintain", "push", "triage", "pull")
+    }
+
 def audit_repository(api: GitHub, repo: dict[str, Any], check_links: bool, timeout: float) -> dict[str, Any]:
     full_name = repo.get("full_name", "")
     readme, readme_state = api.readme(full_name)
@@ -168,8 +178,11 @@ def audit_repository(api: GitHub, repo: dict[str, Any], check_links: bool, timeo
                 links.append(asdict(LinkResult(redact_url(candidate), kind)))
     license_info = repo.get("license") or {}
     return {
+        "repository_id": repo.get("id"),
+        "owner": (repo.get("owner") or {}).get("login"),
         "full_name": full_name,
         "html_url": repo.get("html_url"),
+        "permissions": permission_flags(repo),
         "visibility": "PRIVATE" if repo.get("private") else "PUBLIC",
         "default_branch": repo.get("default_branch"),
         "archived": bool(repo.get("archived")),
@@ -220,10 +233,21 @@ def main() -> int:
     }
     Path(args.out).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     with Path(args.csv).open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["full_name", "status", "visibility", "fork", "parent", "license_spdx", "readme_state", "relative_links_not_checked"])
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=[
+                "repository_id", "owner", "full_name", "status", "visibility", "fork",
+                "parent", "license_spdx", "readme_state", "relative_links_not_checked",
+                "permission_admin", "permission_maintain", "permission_push",
+                "permission_triage", "permission_pull",
+            ],
+        )
         writer.writeheader()
         for item in results:
-            writer.writerow({key: item.get(key, "") for key in writer.fieldnames})
+            permissions = item.get("permissions") or {}
+            row = {key: item.get(key, "") for key in writer.fieldnames if not key.startswith("permission_")}
+            row.update({f"permission_{key}": permissions.get(key, "") for key in ("admin", "maintain", "push", "triage", "pull")})
+            writer.writerow(row)
     print(json.dumps({key: report[key] for key in ("repository_count", "audited_count", "partial_count", "failed_count")}, ensure_ascii=False))
     return 0 if report["failed_count"] == 0 else 1
 

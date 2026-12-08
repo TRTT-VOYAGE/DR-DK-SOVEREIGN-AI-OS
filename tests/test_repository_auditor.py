@@ -1,7 +1,7 @@
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
-from tools.repository_auditor import classify_link, extract_links, redact_url
+from tools.repository_auditor import classify_link, extract_links, permission_flags, redact_url
 
 
 class AuditorTests(unittest.TestCase):
@@ -32,6 +32,18 @@ class AuditorTests(unittest.TestCase):
         value = redact_url("https://user:pass@example.com/path")
         self.assertNotIn("user", value)
         self.assertNotIn("pass", value)
+
+    def test_permission_flags_capture_explicit_capabilities(self):
+        self.assertEqual(
+            permission_flags({"permissions": {"admin": True, "maintain": False, "push": True, "triage": True, "pull": True}}),
+            {"admin": True, "maintain": False, "push": True, "triage": True, "pull": True},
+        )
+
+    def test_missing_permissions_remain_unknown(self):
+        self.assertEqual(
+            permission_flags({}),
+            {"admin": None, "maintain": None, "push": None, "triage": None, "pull": None},
+        )
 
 
 if __name__ == "__main__":

@@ -5536,3 +5536,34 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - The earlier PR #483 entry records its state at the time of capture (OPEN). A later live GitHub read confirms PR #483 is now CLOSED and MERGED.
 - Merge commit: `3bddcab21d645d84cd95adce05a21cda24d5faee`.
 - This correction is appended; prior history is intentionally unchanged.
+
+## 2026-12-08 — OS_AUTOMATION_110 live audit and permission-aware inventory
+
+- Trigger: OS_AUTOMATION_110 — connected GitHub integration; no OS_AUTOMATION_TOKEN or OS_AUDIT_TOKEN supplied by this chat execution.
+- Scope: Nine designated repositories plus connected owner-filtered repository discovery.
+- Live ownership evidence: Direct GitHub API reads confirmed all nine designated repositories are owned by TRTT-VOYAGE, report fork=false, and expose admin/maintain/push/pull permissions to the connected integration. Six were returned by the first 100-item owner listing; three were confirmed by direct repository API reads. The connector listing returned 100 unique repositories; offsets 100/200/300 returned zero, so complete account inventory remains NOT VERIFIED.
+- Nine-repository state: Main branch and README reads succeeded for all nine. Open PRs observed: Command Center #368; Learning Journey #37; DR-DK-SAAS-NEW #24; ABU-TAHER #33; Ideas Godown #41 and #40; Private Vault #21 and #20. Publishing Website and OS had no open PRs returned at audit time. Utility Hub had no open PR returned.
+- Automation evidence: Utility Hub tests PASS on main commit 30097598d4. SaaS documentation/Python validation PASS on c5c46e2665. Learning Journey documentation validation PASS on 72bda44458. ABU-TAHER documentation build PASS on 342066fb2b. Private Vault security baseline PASS on 3eee53d368. Command Center CodeQL/security checks PASS on reviewed commits. Publishing Pages build PASS but trtt-news-draft workflow FAIL on 3399ea9d5c. Ideas Godown Dependabot jobs FAIL on 63b3295ee4 while its security policy validation PASS. Master Trigger run 47970142382 started via workflow_dispatch; secret-presence step PASS, audit job remained IN_PROGRESS at last check; final artifact/result NOT VERIFIED.
+- Runtime integration: Cross-repository end-to-end execution was not demonstrated for any of the nine repositories; mark NOT TESTED, not PASS.
+- Contribution: Added permission-aware metadata output to tools/repository_auditor.py and explicit permission flags to CSV; missing permission fields remain null/unknown. Added unit tests for explicit and missing permissions.
+- Branch: feat/permission-aware-inventory-20261208
+- Validation: GitHub Actions CI pending PR creation; local tests NOT TESTED in this session. No main branch writes, merges, deployments, publications, secret changes, or production setting changes.
+- Status: IMPLEMENTED ON FEATURE BRANCH; PR handoff pending.
+
+## 2026-12-08 — PR #485 validation follow-up
+
+- Pull request: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/485
+- Head commit validated: f1a02e30c356539cc12224a471f3d70a093bfe5e.
+- Repository Auditor Tests workflow: PASS; unit-tests job and Run unit tests step completed successfully.
+- Additional PR workflows on the validated head: 10/10 observed workflows completed successfully, including regression runner, independent code review gate, governance contract validation, metadata proposal validation, hub validation, Godown promotion gate, and local brain starter CI.
+- PR state at follow-up: OPEN, mergeable=true, merged=false. Owner review/merge remains required.
+- Master Trigger run 47970142382: still IN_PROGRESS with no final conclusion/artifact visible at the last check; audit outcome remains NOT VERIFIED.
+- This follow-up records validation evidence without altering earlier memory entries.
+
+## 2026-12-08 — 251-repository inventory pagination correction
+
+- Follow-up discovery: the installed-repository search API returned pages 1–3 with 100 + 100 + 51 = 251 unique TRTT-VOYAGE repositories.
+- All 251 results reported owner login TRTT-VOYAGE and explicit admin=true, maintain=true, push=true, pull=true, triage=true; 247 public, 4 private, 0 archived; all had a default branch.
+- The earlier list_repositories call exposed only the first 100 and did not paginate successfully. The three-page installed-repository search resolves the inventory count to 251; the earlier 100-only limitation is superseded for inventory discovery.
+- Important limitation: installed-repository search results do not include fork, parent, or source metadata. Direct repository metadata reads confirmed fork=false for all nine designated repositories, but fork/upstream/license reconciliation for the remaining 242 repositories is NOT VERIFIED.
+- This correction is appended without changing prior evidence.
