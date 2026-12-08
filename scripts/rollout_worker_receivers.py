@@ -81,14 +81,33 @@ def is_owned_active_fork(repo: dict[str, Any]) -> bool:
     )
 
 
-def select_targets(repos: list[dict[str, Any]], scope: str, repo_name: str = "") -> list[dict[str, Any]]:
+BATCH_SIZE = 10
+
+
+def select_targets(
+    repos: list[dict[str, Any]],
+    scope: str,
+    repo_name: str = "",
+    batch_index: int = 0,
+) -> list[dict[str, Any]]:
     eligible = [repo for repo in repos if is_owned_active_fork(repo)]
+    ordered = sorted(
+        eligible,
+        key=lambda repo: repo.get("full_name") or f"{OWNER}/{repo.get('name', '')}",
+    )
     if scope == "ALL_OWNED_FORKS":
-        return eligible
+        return ordered
+    if scope == "BATCH_10":
+        if isinstance(batch_index, bool) or not isinstance(batch_index, int) or batch_index < 0:
+            raise ValueError("BATCH_10 requires a non-negative integer batch index.")
+        start = batch_index * BATCH_SIZE
+        if start >= len(ordered):
+            raise ValueError("BATCH_10 index is outside the current owned-fork inventory.")
+        return ordered[start : start + BATCH_SIZE]
     if scope == "SINGLE_REPO":
         if not repo_name:
             raise ValueError("repo_name is required when target_scope is SINGLE_REPO.")
-        matches = [repo for repo in eligible if repo.get("name") == repo_name]
+        matches = [repo for repo in ordered if repo.get("name") == repo_name]
         if len(matches) != 1:
             raise ValueError("SINGLE_REPO target must match exactly one active, admin-accessible TRTT-VOYAGE fork.")
         return matches
@@ -102,6 +121,9 @@ def validate_registry_enrollment(
     scope: str,
     targets: list[dict[str, Any]],
     registry: dict[str, Any],
+    *,
+    all_targets: list[dict[str, Any]] | None = None,
+    batch_index: int = 0,
 ) -> None:
     """Fail closed before installing a receiver unless every target is reviewed and enrolled."""
     records = registry.get("repository_records")
@@ -139,6 +161,32 @@ def validate_registry_enrollment(
         }
         if target_names != registered_forks:
             raise ValueError("BLOCKED: selected rollout targets do not exactly match the complete registered fork inventory.")
+    elif scope == "BATCH_10":
+        if registry.get("inventory_complete") is not True:
+            raise ValueError("BLOCKED: BATCH_10 requires inventory_complete=true.")
+        if registry.get("inventory_count") != len(records):
+            raise ValueError("BLOCKED: BATCH_10 requires inventory_count to match registry records.")
+        if all_targets is None:
+            raise ValueError("BLOCKED: BATCH_10 requires the complete live owned-fork inventory.")
+        all_names = [
+            repo.get("full_name", f"{OWNER}/{repo.get('name', '')}")
+            for repo in all_targets
+        ]
+        if any(not isinstance(name, str) or not name.startswith(OWNER + "/") for name in all_names):
+            raise ValueError("BLOCKED: BATCH_10 live inventory contains a non-canonical owner.")
+        if len(all_names) != len(set(all_names)):
+            raise ValueError("BLOCKED: BATCH_10 live inventory contains duplicate repository names.")
+        registered_forks = {
+            name for name, record in by_name.items()
+            if record.get("is_fork") is True
+        }
+        if set(all_names) != registered_forks:
+            raise ValueError("BLOCKED: BATCH_10 live inventory does not exactly match the complete registered fork inventory.")
+        ordered_names = sorted(all_names)
+        start = batch_index * BATCH_SIZE
+        expected_names = set(ordered_names[start : start + BATCH_SIZE])
+        if not expected_names or target_names != expected_names or len(target_names) > BATCH_SIZE:
+            raise ValueError("BLOCKED: BATCH_10 targets do not match the requested deterministic batch.")
     elif scope != "SINGLE_REPO":
         raise ValueError("BLOCKED: unsupported rollout scope.")
 
@@ -288,6 +336,10 @@ def main() -> int:
     token = os.environ.get("GITHUB_TOKEN", "")
     scope = os.environ.get("TARGET_SCOPE", DEFAULT_TARGET_SCOPE)
     repo_name = os.environ.get("TARGET_REPO", "").strip()
+    try:
+        batch_index = int(os.environ.get("TARGET_BATCH_INDEX", "0"))
+    except ValueError as error:
+        raise ValueError("TARGET_BATCH_INDEX must be a non-negative integer.") from error
     api = GitHubAPI(token)
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     worker = WORKER_TEMPLATE_PATH.read_text(encoding="utf-8")
@@ -295,9 +347,16 @@ def main() -> int:
     validate_worker_template(worker)
 
     repos = list_owned_repositories(api)
-    targets = select_targets(repos, scope, repo_name)
+    all_targets = select_targets(repos, "ALL_OWNED_FORKS") if scope == "BATCH_10" else None
+    targets = select_targets(repos, scope, repo_name, batch_index=batch_index)
     registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
-    validate_registry_enrollment(scope, targets, registry)
+    validate_registry_enrollment(
+        scope,
+        targets,
+        registry,
+        all_targets=all_targets,
+        batch_index=batch_index,
+    )
     if scope == "ALL_OWNED_FORKS" and not targets:
         print("BLOCKED: no active, admin-accessible owned forks were returned by GitHub.")
         return 2
@@ -305,6 +364,8 @@ def main() -> int:
     counts: dict[str, int] = {}
     failures = 0
     print(f"Inventory: {len(repos)} repositories visible to token; {len(targets)} eligible fork target(s).")
+    if scope == "BATCH_10":
+        print(f"Batch: {batch_index} (zero-based), maximum {BATCH_SIZE} repositories; ordering is canonical full_name.")
     for index, repo in enumerate(targets, start=1):
         full_name = repo.get("full_name", repo.get("name", "unknown"))
         try:
