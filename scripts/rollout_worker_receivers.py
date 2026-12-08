@@ -119,10 +119,15 @@ def validate_registry_enrollment(
             raise ValueError(f"BLOCKED: duplicate registry record for {name}.")
         by_name[name] = record
 
-    target_names = {
+    target_name_list = [
         repo.get("full_name", f"{OWNER}/{repo.get('name', '')}")
         for repo in targets
-    }
+    ]
+    if any(not isinstance(name, str) or not name.startswith(OWNER + "/") for name in target_name_list):
+        raise ValueError("BLOCKED: every rollout target must be a canonical TRTT-VOYAGE repository name.")
+    if len(target_name_list) != len(set(target_name_list)):
+        raise ValueError("BLOCKED: duplicate repository targets are not allowed.")
+    target_names = set(target_name_list)
     if scope == "ALL_OWNED_FORKS":
         if registry.get("inventory_complete") is not True:
             raise ValueError("BLOCKED: fleet rollout requires inventory_complete=true.")
