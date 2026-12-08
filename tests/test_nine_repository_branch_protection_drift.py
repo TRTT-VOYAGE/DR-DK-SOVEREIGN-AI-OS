@@ -10,6 +10,7 @@ from scripts.nine_repository_branch_protection_drift import (
     MonitorError,
     _request_json,
     compare_snapshots,
+    collect_live_snapshot,
     validate_snapshot,
 )
 
@@ -152,6 +153,50 @@ class NineRepositoryProtectionDriftTests(unittest.TestCase):
         with self.assertRaisesRegex(MonitorError, "fixed nine-repository GET allowlist"):
             _request_json("/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/contents")
     
+
+    def test_live_collector_uses_only_get_for_the_nine_allowlisted_repositories(self):
+        calls = []
+
+        def fake_open(request, timeout):
+            calls.append((request.get_method(), request.full_url, request.get_header("Authorization")))
+            if request.full_url.endswith("/rulesets"):
+                payload = []
+            elif request.full_url.endswith("/branches/main"):
+                payload = {
+                    "name": "main",
+                    "commit": {"sha": "c" * 40},
+                    "protected": False,
+                    "protection": {
+                        "required_status_checks": {
+                            "enforcement_level": "off",
+                            "contexts": [],
+                        }
+                    },
+                }
+            else:
+                full_name = request.full_url.removeprefix("https://api.github.com/repos/")
+                payload = {
+                    "full_name": full_name,
+                    "visibility": "public",
+                    "default_branch": "main",
+                    "archived": False,
+                }
+            return Response(payload, request.full_url)
+
+        observed = collect_live_snapshot(opener=fake_open)
+        self.assertEqual(len(observed["repositories"]), 9)
+        self.assertEqual(len(calls), 27)
+        self.assertTrue(all(method == "GET" for method, _, _ in calls))
+        self.assertTrue(all(auth is None for _, _, auth in calls))
+        self.assertEqual(
+            {item["repository_status"] for item in observed["repositories"]},
+            {"observed"},
+        )
+        self.assertEqual(
+            {item["rulesets"]["status"] for item in observed["repositories"]},
+            {"observed"},
+        )
+
     def test_request_is_get_only_and_token_is_never_in_url(self):
         calls = []
         def opener(request, timeout):
