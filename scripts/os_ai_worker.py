@@ -7,6 +7,7 @@ It creates a repository manifest and an evidence report for an Owner-reviewed PR
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -66,8 +67,26 @@ def collect_checks(root: Path) -> dict[str, Any]:
     readme_paths = [root / name for name in ("README.md", "README.rst", "README") if (root / name).is_file()]
     readme = bool(readme_paths)
     readme_text = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
-    license_file = any((root / name).is_file() for name in ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"))
+    license_names = ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING")
+    license_paths = [root / name for name in license_names if (root / name).is_file()]
+    license_file = bool(license_paths)
     license_directory = (root / "LICENSES").is_dir()
+    license_files = []
+    declared_spdx_identifiers: set[str] = set()
+    for path in license_paths:
+        raw = path.read_bytes()
+        text = raw.decode("utf-8", errors="replace")
+        identifiers = re.findall(
+            r"^\s*SPDX-License-Identifier:\s*([^\r\n]+)",
+            text, re.I | re.M,
+        )
+        declared_spdx_identifiers.update(identifier.strip() for identifier in identifiers if identifier.strip())
+        license_files.append({
+            "path": path.relative_to(root).as_posix(),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "size_bytes": len(raw),
+            "spdx_identifiers": sorted(identifier.strip() for identifier in identifiers if identifier.strip()),
+        })
     code_overview_present = bool(re.search(r"^#{1,4}\s+(?:code overview|architecture|project structure)\b", readme_text, re.I | re.M))
     attribution_heading_present = bool(re.search(r"^#{1,4}\s+original creator\s*&\s*upstream attribution\b", readme_text, re.I | re.M))
     workflows_dir = root / ".github" / "workflows"
@@ -110,6 +129,8 @@ def collect_checks(root: Path) -> dict[str, Any]:
         "code_overview_present": code_overview_present,
         "original_creator_attribution_section_present": attribution_heading_present,
         "license_file_present": license_file,
+        "license_files": license_files,
+        "declared_spdx_identifiers": sorted(declared_spdx_identifiers),
         "licenses_directory_present": license_directory,
         "github_actions_workflow_count": len(workflow_files),
         "github_actions_workflows": workflow_files[:50],
@@ -162,12 +183,20 @@ def build_artifacts(
         checks["original_creator_attribution_section_present"]
         and all(attribution_evidence.values())
     )
+    declared_spdx_identifiers = checks["declared_spdx_identifiers"]
+    spdx_matches_upstream = (
+        upstream_spdx_id in declared_spdx_identifiers
+        if upstream_spdx_id and declared_spdx_identifiers
+        else None
+    )
     checks["upstream_provenance"] = {
         "upstream_repository": upstream_full_name,
         "upstream_url": upstream_url,
         "upstream_license_spdx_id": upstream_spdx_id,
         "upstream_license_name": parent_license.get("name"),
         "upstream_license_metadata_available": bool(upstream_spdx_id or parent_license.get("name")),
+        "fork_declared_spdx_identifiers": declared_spdx_identifiers,
+        "fork_spdx_matches_upstream": spdx_matches_upstream,
         "attribution_evidence": attribution_evidence,
         "original_creator_attribution_complete": attribution_complete,
         "legal_compatibility_reviewed": False,
@@ -175,6 +204,8 @@ def build_artifacts(
     }
     if not upstream_spdx_id and not parent_license.get("name"):
         checks["warnings"].append("UPSTREAM_LICENSE_METADATA_UNAVAILABLE")
+    if spdx_matches_upstream is False:
+        checks["warnings"].append("LICENSE_SPDX_DECLARATION_MISMATCH")
     if not attribution_complete:
         checks["warnings"].append("UPSTREAM_ATTRIBUTION_INCOMPLETE")
     full_name = repository["full_name"]
