@@ -5654,3 +5654,16 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Regression coverage:** Add a CLI-level test that executes the real script, verifies the output ends in an actual newline (not literal backslash+n), and parses the generated JSON.
 - **Safety:** Feature branch only; no secrets inspected, no default-branch write, merge, deployment, or publishing.
 - **Validation:** GitHub Actions pending after PR creation; local execution in this chat runtime NOT TESTED.
+
+
+## 2026-12-08 — Headless content contract PR created
+
+- **Source repository:** TRTT-VOYAGE/TRTT-Voyage-Publishing-Website
+- **Source PR:** https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/210
+- **Branch:** feat/headless-content-contract-validation-20261208
+- **Head commit at creation:** 88d214e0db22298047262b5c7d958d55ccd5380a
+- **Observed baseline:** blog.json contained 22 posts. Required title, html, date, marker, and category fields were populated; dates parsed; article URL and imageUrl were optional in existing records.
+- **Change:** Added a dependency-free content validator, contract tests against the live feed and invalid fixtures, and a GitHub Actions validation step. Corrected pull_request target filter to main so PRs against the production default branch are in scope.
+- **Validation:** Feature-branch read-back PASS for validator, tests, and workflow. GitHub Actions NOT YET RETURNED at memory update time. Local test execution in this chat runtime NOT TESTED.
+- **Publishing boundary:** Blogger publishing and Vercel deployment remain approval-gated and NOT TESTED.
+- **Status:** PR OPEN; mergeable at latest metadata check; owner review required.
