@@ -5677,3 +5677,22 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Private Godown inspection:** Confirmed private repository ownership/visibility and read its README, licence/provenance policy, security baseline, and six module README/migration-record pairs. Candidate snapshots include AI Agent Capability Firewall, AI Hallucination Fact Check Gatekeeper, DR-DK Agent Registry, DR-DK Core Kernel, Source-Verified News Summary Feed, and Affiliate Offer Truth Verifier. The first, second, third, fifth and sixth inspected folders contain README plus migration record only; the Core Kernel snapshot contains a kernel/docs/tests structure and states `/drdk run` is disabled and production use is not approved pending trusted adapter, persistence, replay and end-to-end security tests.
 - **Rights/security status:** No full source-to-snapshot diff, current upstream licence compatibility, dependency audit, secret/malware scan, or execution test has yet been completed. No candidate is approved for promotion. Preserve source and snapshot boundaries; do not infer a licence from repository ownership.
 - **Safety:** No Godown files changed, no source repository changed, no public exposure, no secrets accessed, no publishing/deployment, no merge action performed in this work session.
+
+
+## 2026-12-08 — T-0 OS-AI foundation baseline audit
+
+- **Task:** T-0 — one-time baseline audit for the 100-trigger OS-AI programme; this chat-facing kickoff label does not renumber the canonical machine registry DK-TRIGGER-001…100.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** audit/t0-foundation-baseline-20261208
+- **Base main SHA:** e9d5771a2609eb618774543b3bbe72e46d45d71b
+- **Live identity:** authenticated owner TRTT-VOYAGE; all nine exact designated repository IDs, main default branches, visibility, archived state and admin/push/pull permissions were queried.
+- **Current metadata correction:** live GitHub reports DR-DK-SOVEREIGN-AI-OS and DR-DK-SAAS-NEW as public; the owner map previously said private. Both visibility values and the nine-repository live snapshot were refreshed.
+- **Portfolio evidence:** 29 open PRs found across the nine repositories (Learning Journey 5, Ideas Godown 22, Backup 2; six others 0). Latest main commits and latest-head push Actions are recorded in docs/T-0-FOUNDATION-BASELINE-AUDIT-2026-12-08.md.
+- **OS-AI baseline:** latest main e9d5771a2609eb618774543b3bbe72e46d45d71b; no open OS-AI PR at audit time; Auto-Pilot #4159 and Documentation Build #325 PASS.
+- **Governance finding:** main branch metadata reports protected=false and required status-check enforcement=off. No merge was attempted.
+- **Readiness:** existing nine-repository scores retained (45, 50, 35, 20, 40, 20, 25, 15, 15); arithmetic mean remains 29.4%. OS-AI carried-forward score is 50%. Scores were not re-scored or inflated by this metadata audit.
+- **Workflow findings:** Publishing Website latest commit has 4 latest-head workflows PASS and trtt-news-draft.yml FAIL; Backup latest commit returned no push workflow run (NOT TESTED). Other latest-head workflow results are recorded in the audit report.
+- **Changes:** refreshed registry/nine-repository-owner-map.json with live visibility, commit, PR and workflow snapshot; added docs/T-0-FOUNDATION-BASELINE-AUDIT-2026-12-08.md.
+- **Tests:** owner-map validator workflow is expected from PR path matching; result NOT YET RETURNED at log creation. Local execution in this chat runtime NOT TESTED. Read-back and PR metadata verification pending.
+- **Safety:** no secrets accessed; no private Vault contents read; no repository deletion, direct-main write, merge, deployment, publication or cross-repository write fan-out.
+- **Status:** IN PROGRESS / WAITING FOR PR checks and read-back.
