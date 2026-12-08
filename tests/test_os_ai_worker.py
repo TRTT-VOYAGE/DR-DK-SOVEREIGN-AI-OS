@@ -17,6 +17,7 @@ def valid_event():
         },
         "repository": {
             "full_name": "TRTT-VOYAGE/opencv",
+            "html_url": "https://github.com/TRTT-VOYAGE/opencv",
             "owner": {"login": "TRTT-VOYAGE"},
             "fork": True,
             "archived": False,
@@ -40,7 +41,9 @@ class OsAiWorkerTests(unittest.TestCase):
                 "## Original Creator & Upstream Attribution\n"
                 "Original project: opencv/opencv\n"
                 "Upstream: https://github.com/opencv/opencv\n"
-                "Licence: Apache-2.0\n",
+                "Licence: Apache-2.0\n"
+                "Fork: https://github.com/TRTT-VOYAGE/opencv\n"
+                "Changes made by TRTT Voyage: added the OS-AI health report integration.\n",
                 encoding="utf-8",
             )
             (root / "LICENSE").write_text("License text\n", encoding="utf-8")
@@ -71,6 +74,7 @@ class OsAiWorkerTests(unittest.TestCase):
             self.assertTrue(report["checks"]["license_file_present"])
             self.assertEqual(report["checks"]["upstream_provenance"]["upstream_license_spdx_id"], "Apache-2.0")
             self.assertTrue(report["checks"]["upstream_provenance"]["original_creator_attribution_complete"])
+            self.assertTrue(all(report["checks"]["upstream_provenance"]["attribution_evidence"].values()))
             self.assertFalse(report["checks"]["upstream_provenance"]["legal_compatibility_reviewed"])
             self.assertEqual(report["checks"]["github_actions_workflows"], ["ci.yml"])
             self.assertEqual(report["checks"]["project_manifests"], ["package.json"])
