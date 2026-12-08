@@ -112,7 +112,7 @@ def validate_receiver_template(content: str) -> None:
     )
     if any(marker not in content for marker in required):
         raise ValueError("Receiver template is missing a required owner-gated worker marker.")
-    if r"\\${{" in content:
+    if r"\${{" in content:
         raise ValueError("Receiver template contains escaped GitHub Actions expressions.")
     if "gh pr merge" in content or "--auto" in content or "eval " in content or "os.system(" in content:
         raise ValueError("Receiver template contains a forbidden auto-merge or dynamic execution pattern.")
