@@ -57,7 +57,8 @@ The optional token should be a fine-grained, read-only credential restricted to 
 
 ## Current run status
 
-- Baseline and tests: intended to be validated by PR Actions.
-- Live runtime integration: NOT TESTED in this PR.
+- PR Actions on code/test head `fc0d363928c605af15f7d40c2efe6177432b403b`: dedicated workflow run 48124750337 completed SUCCESS; 14 unit tests ran with 0 failures; baseline validation and Python compilation passed.
+- Full PR check set on that verified code/test head: 18 SUCCESS, 4 SKIPPED, 0 FAIL, 0 pending. The subsequent memory-only append does not change monitor code; checks are re-running on the final PR head.
+- Live runtime integration: NOT TESTED in this PR; the manual dispatch job is intentionally skipped on pull_request events.
 - Repository settings changed: NO.
 - Merge/deployment/publication: NOT PERFORMED.
