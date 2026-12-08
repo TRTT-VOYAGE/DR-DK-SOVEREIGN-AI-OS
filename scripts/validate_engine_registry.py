@@ -8,9 +8,15 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 def validate(registry, engine_map):
     errors = []
+    if not isinstance(registry, dict):
+        return ["registry must be an object"]
+    if not isinstance(engine_map, dict):
+        return ["engine_map must be an object"]
     records = registry.get("repository_records")
     if not isinstance(records, list):
         return ["repository_records must be an array"]
+    if any(not isinstance(record, dict) for record in records):
+        return ["repository_records must contain only objects"]
     names = [r.get("repository") for r in records]
     ids = [r.get("repository_id") for r in records]
     reconciliation = registry.get("inventory_reconciliation", {})
