@@ -5711,3 +5711,20 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Readiness:** unchanged at carried-forward OS-AI 50% and nine-repository mean 29.4%; no score increase claimed.
 - **Backlog accounting:** 29 open PRs existed before T-0 PR creation; PR #513 adds one, so the observed post-creation total is 30. The per-repository pre-audit distribution remains recorded in the owner-map snapshot.
 - **Status:** PR READY FOR OWNER REVIEW; runtime integration and production readiness remain NOT VERIFIED.
+
+
+## 2026-12-08 — T-2 nine-repository branch-protection drift monitor
+
+- **Trigger:** T-2 — build a read-only nine-repository branch-protection drift monitor with tests, feature branch, PR, Actions verification, read-back and evidence log; never change settings or merge.
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Base main SHA at branch creation:** `75d76887df81d4a6735a3070038bd1adf7b9b0bd`
+- **Feature branch:** `feat/t2-nine-repo-branch-protection-drift-monitor-20261208`
+- **Fresh metadata audit:** all nine exact repositories under owner `TRTT-VOYAGE` were queried for repository metadata, `main` branch metadata, open PR counts and rulesets metadata. No repository contents were read in the three private repositories.
+- **Observed branch state:** Publishing Website reports `protected=true`, but required status-check enforcement is `off` and contexts empty. Its active `TRTT Main Protection` ruleset (ID 26963518) applies to `main`, has an empty required-status-check list, and strict required checks false. The other eight main branches report `protected=false`, enforcement `off`, and empty contexts.
+- **Rulesets API limitation:** public rulesets were observable. The rulesets endpoint returned HTTP 403 for DK-IDEAS-GODOWN, Private Vault and Backup with a GitHub plan limitation message. Those three states are recorded as `unavailable`, not as an empty list.
+- **Files added:** `config/branch-protection/nine-repository-baseline.json`; `scripts/nine_repository_branch_protection_drift.py`; `tests/test_nine_repository_branch_protection_drift.py`; `.github/workflows/nine-repository-branch-protection-drift.yml`; `docs/T-2-NINE-REPOSITORY-BRANCH-PROTECTION-DRIFT-2026-12-08.md`.
+- **Monitor behavior:** exact nine-repository allowlist; GET-only API client; compares visibility/default branch/archive state, main protected flag, required-check enforcement/contexts, and observable ruleset signatures. Main commit SHA is informational and excluded from drift comparison. Unavailable data is UNKNOWN, never coerced to false/empty.
+- **Execution contract:** PR Actions validate the baseline and run offline unit tests. Manual `workflow_dispatch` runs the live scan. An optional owner-configured read-only `NINE_REPO_READ_TOKEN` supports private repository metadata reads; no token was requested in chat or committed.
+- **Safety:** no GitHub write API, ruleset change, branch protection change, settings change, merge, deployment, publication, deletion, or secrets access was performed.
+- **Test status:** GitHub Actions pending. Local tests NOT TESTED. Live workflow dispatch NOT TESTED.
+- **Status:** IN PROGRESS — awaiting PR, Actions, and exact-head read-back.
