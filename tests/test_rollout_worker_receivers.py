@@ -33,6 +33,24 @@ class FleetReceiverRolloutTests(unittest.TestCase):
         items = [repo("one"), repo("two"), repo("original", fork=False)]
         self.assertEqual([x["name"] for x in select_targets(items, "ALL_OWNED_FORKS")], ["one", "two"])
 
+    def test_batch_10_selects_sorted_maximum_ten_targets(self):
+        items = [repo(f"repo-{index:02d}") for index in range(12, 0, -1)]
+        selected = select_targets(items, "BATCH_10", batch_index=0)
+        self.assertEqual(len(selected), 10)
+        self.assertEqual([item["name"] for item in selected], [f"repo-{index:02d}" for index in range(1, 11)])
+
+    def test_batch_10_selects_remaining_partial_batch(self):
+        items = [repo(f"repo-{index:02d}") for index in range(1, 13)]
+        selected = select_targets(items, "BATCH_10", batch_index=1)
+        self.assertEqual([item["name"] for item in selected], ["repo-11", "repo-12"])
+
+    def test_batch_10_rejects_negative_or_out_of_range_index(self):
+        items = [repo("one")]
+        with self.assertRaisesRegex(ValueError, "non-negative"):
+            select_targets(items, "BATCH_10", batch_index=-1)
+        with self.assertRaisesRegex(ValueError, "outside"):
+            select_targets(items, "BATCH_10", batch_index=1)
+
     def test_single_scope_requires_exact_eligible_repository(self):
         items = [repo("opencv"), repo("original", fork=False)]
         self.assertEqual(select_targets(items, "SINGLE_REPO", "opencv")[0]["name"], "opencv")

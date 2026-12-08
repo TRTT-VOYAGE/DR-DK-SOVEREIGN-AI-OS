@@ -114,6 +114,42 @@ class FleetDispatchEnrollmentTests(unittest.TestCase):
                 registry,
             )
 
+    def test_batch_10_requires_complete_live_inventory_and_exact_slice(self):
+        record = approved_record()
+        target = {"full_name": "TRTT-VOYAGE/opencv", "name": "opencv"}
+        registry = {
+            "inventory_complete": True,
+            "inventory_count": 1,
+            "repository_records": [record],
+        }
+        validate_registry_enrollment(
+            "BATCH_10",
+            [target],
+            registry,
+            all_targets=[target],
+            batch_index=0,
+        )
+        with self.assertRaisesRegex(ValueError, "complete live owned-fork inventory"):
+            validate_registry_enrollment("BATCH_10", [target], registry, batch_index=0)
+
+    def test_blocks_batch_10_when_live_inventory_differs_from_registry(self):
+        record = approved_record()
+        target = {"full_name": "TRTT-VOYAGE/opencv", "name": "opencv"}
+        other = {"full_name": "TRTT-VOYAGE/other", "name": "other"}
+        registry = {
+            "inventory_complete": True,
+            "inventory_count": 1,
+            "repository_records": [record],
+        }
+        with self.assertRaisesRegex(ValueError, "does not exactly match"):
+            validate_registry_enrollment(
+                "BATCH_10",
+                [target],
+                registry,
+                all_targets=[target, other],
+                batch_index=0,
+            )
+
     def test_blocks_unregistered_target(self):
         registry = {"repository_records": []}
         with self.assertRaisesRegex(ValueError, "no explicit registry enrollment"):
