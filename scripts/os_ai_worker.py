@@ -65,11 +65,11 @@ def collect_checks(root: Path) -> dict[str, Any]:
     """Collect deterministic repository-contract signals without executing project code."""
     readme_paths = [root / name for name in ("README.md", "README.rst", "README") if (root / name).is_file()]
     readme = bool(readme_paths)
-    readme_text = "\\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
+    readme_text = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in readme_paths)
     license_file = any((root / name).is_file() for name in ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"))
     license_directory = (root / "LICENSES").is_dir()
-    code_overview_present = bool(re.search(r"^#{1,4}\\s+(?:code overview|architecture|project structure)\\b", readme_text, re.I | re.M))
-    attribution_heading_present = bool(re.search(r"^#{1,4}\\s+original creator\\s*&\\s*upstream attribution\\b", readme_text, re.I | re.M))
+    code_overview_present = bool(re.search(r"^#{1,4}\s+(?:code overview|architecture|project structure)\b", readme_text, re.I | re.M))
+    attribution_heading_present = bool(re.search(r"^#{1,4}\s+original creator\s*&\s*upstream attribution\b", readme_text, re.I | re.M))
     workflows_dir = root / ".github" / "workflows"
     workflow_files = []
     if workflows_dir.is_dir():
