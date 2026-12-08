@@ -36,6 +36,10 @@ class OsAiWorkerTests(unittest.TestCase):
             (root / "package.json").write_text('{"name":"sample"}\n', encoding="utf-8")
             workflow_dir = root / ".github" / "workflows"
             workflow_dir.mkdir(parents=True)
+            (root / "package-lock.json").write_text("{}\n", encoding="utf-8")
+            (root / "CODEOWNERS").write_text("* @TRTT-VOYAGE\n", encoding="utf-8")
+            (root / "SECURITY.md").write_text("# Security\n", encoding="utf-8")
+            (root / ".github" / "dependabot.yml").write_text("version: 2\n", encoding="utf-8")
             (workflow_dir / "ci.yml").write_text("name: CI\n", encoding="utf-8")
 
             manifest, report, manifest_path, report_path = build_artifacts(
