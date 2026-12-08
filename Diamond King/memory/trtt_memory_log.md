@@ -5612,6 +5612,26 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - Tests: GitHub Actions pending PR; local tests NOT TESTED in this chat runtime.
 - Safety: documentation/test-only; no runtime, secrets, production settings, merge, or deployment changes.
 
+## 2026-12-08 — Nine-core GitOps desired-state reconciliation implementation
+
+- **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Branch:** feat/gitops-core-registry-drift-check-20261208
+- **Purpose:** Close the gap between a declared nine-repository registry and the scheduled metadata inventory workflow.
+- **Changes:** Add a pure reconciliation engine that compares all nine desired repository identities against observed inventory; report MISSING, DUPLICATE, OWNER_MISMATCH, or FOUND; preserve visibility, default branch, fork and provenance as observed evidence; emit a machine-readable reconciliation report; fail the workflow on identity drift.
+- **Workflow:** Run the reconciliation tests and engine after the GET-only inventory collector; include both inventory and reconciliation report in the review PR.
+- **Safety:** No default-branch writes, auto-merge, deploy, publish, deletion, secret access or runtime enrollment. Runtime integration remains NOT TESTED.
+- **Live metadata spot-check:** All nine designated repositories resolve under TRTT-VOYAGE with admin/maintain/push/pull/triage permissions; seven public and two private (DK-IDEAS-GODOWN and PRIVATE-VAULT); all nine default branches reported main.
+- **Validation:** GitHub Actions pending PR creation. Local execution in this chat runtime NOT TESTED.
+- **Status:** IMPLEMENTED ON FEATURE BRANCH; awaiting CI and Owner review.
+
+
+## 2026-12-08 — GitOps workflow YAML defect correction
+
+- **Related PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/491
+- **Finding:** Feature-branch read-back exposed literal escaped newline sequences in the workflow `add-paths` block and PR body. These would prevent the intended multiline YAML configuration from being expressed correctly.
+- **Correction:** Replace escaped newline text with actual YAML multiline block lines; normalize generated JSON newline string escaping; add a regression assertion against escaped multiline syntax.
+- **Validation:** Feature-branch read-back confirms actual multiline `add-paths` and body lines. GitHub Actions after correction: pending. Local tests: NOT TESTED.
+- **Status:** CORRECTED ON PR BRANCH; revalidation required before merge.
 
 ## 2026-12-08 — Live default-branch reconciliation for nine-core registry
 

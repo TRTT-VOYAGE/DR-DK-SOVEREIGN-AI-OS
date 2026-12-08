@@ -51,6 +51,16 @@ test("README distinguishes nine designated core repositories from broader fleet 
   assert.doesNotMatch(readme, /ELEVEN CORE REPOSITORIES/);
 });
 
+test("workflow runs desired-state reconciliation and includes its report in the PR", () => {
+  assert.match(workflow, /node scripts\/drdk_desired_state_reconcile\.mjs/);
+  assert.match(workflow, /inventory\/core-repository-reconciliation\.json/);
+  assert.match(workflow, /tests\/test_drdk_desired_state_reconcile\.mjs/);
+});
+
+test("fleet reconciliation workflow uses valid multiline YAML for PR paths and body", () => {
+  assert.match(workflow, /add-paths: \\|\\n\\s+inventory\\/live-repository-network-inventory\\.json\\n\\s+inventory\\/core-repository-reconciliation\\.json/);
+  assert.doesNotMatch(workflow, /add-paths: \\|\\\\n/);
+  assert.doesNotMatch(workflow, /GET requests\\.\\\\n\\s+- Reconcile/);
 test("all nine designated repositories declare the live-verified main default branch", () => {
   assert.ok(desiredState.repositories.every((item) => item.default_branch === "main"));
 });

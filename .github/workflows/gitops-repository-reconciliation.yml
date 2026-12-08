@@ -31,6 +31,7 @@ jobs:
         run: |
           node --test tests/test_drdk_repository_network_inventory.mjs
           node --test tests/test_gitops_reconcile_workflow.mjs
+          node --test tests/test_drdk_desired_state_reconcile.mjs
       - name: Require owner-approved read-only fleet credential
         env:
           DRDK_REPOSITORY_READ_TOKEN: ${{ secrets.DRDK_REPOSITORY_READ_TOKEN }}
@@ -54,13 +55,21 @@ jobs:
             delete report.generated_at;
             await writeFile(path, JSON.stringify(report, null, 2) + "\\n");
           '
+      - name: Reconcile nine-core desired state against observed inventory
+        env:
+          DRDK_DESIRED_STATE_PATH: registry/desired-state-nine-core-repositories.json
+          DRDK_INVENTORY_INPUT: inventory/live-repository-network-inventory.json
+          DRDK_CORE_RECONCILIATION_OUTPUT: inventory/core-repository-reconciliation.json
+        run: node scripts/drdk_desired_state_reconcile.mjs
       - name: Create or update a reviewable GitOps pull request
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/gitops-repository-network-reconcile
           delete-branch: false
-          add-paths: inventory/live-repository-network-inventory.json
+          add-paths: |
+            inventory/live-repository-network-inventory.json
+            inventory/core-repository-reconciliation.json
           commit-message: "chore(gitops): reconcile observed repository inventory"
           title: "chore(gitops): reconcile live repository inventory"
           body: |
@@ -69,6 +78,7 @@ jobs:
             This PR contains a metadata-only snapshot collected from GitHub using the owner-approved read-only fleet credential.
 
             - Observe only: GitHub repository metadata GET requests.
+            - Reconcile the nine declared core repositories against the observed inventory; missing, duplicate, or owner-mismatched entries fail validation.
             - Drift handling: propose the snapshot as a PR; never write to repository default branches.
             - No automatic merge, deployment, publishing, deletion, secret access, or runtime enrollment.
             - Review fork/source/license metadata and access coverage before accepting changes.
