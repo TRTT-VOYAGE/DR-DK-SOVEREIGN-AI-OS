@@ -1,31 +1,51 @@
-name: DR-DK Green Merger Scenario
+name: DR-DK Green Merger Scenario (Owner-Gated)
 
 on:
   pull_request:
-    types: [opened, synchronize, labeled, ready_for_review]
-  check_suite:
-    types: [completed]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: green-merger-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  verify-and-merge:
+  truth-and-quality-gate:
+    name: Truth, Rules & Syntax Verification
     runs-on: ubuntu-latest
-    if: github.event.pull_request.draft == false
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     steps:
-      - name: Checkout repository
+      - name: Checkout source without a write-capable credential
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Run Truth & Quality Verification
-        run: |
-          echo "Verifying files and repository rules..."
-          # Add your real test commands here (e.g., npm test or pytest)
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-      - name: Enable GitHub Auto-Merge (When Green)
-        if: success()
+      - name: Run changed-file secret-pattern guard
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          gh pr merge "${{ github.event.pull_request.html_url }}" --auto --squash
+          if [ -n "$BASE_REF" ]; then
+            git fetch --no-tags origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+            python3 scripts/verify_rules.py --base "origin/$BASE_REF"
+          else
+            python3 scripts/verify_rules.py
+          fi
+
+      - name: Run project unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Owner review remains required
+        if: success()
+        run: |
+          echo "PASS: Validation checks completed."
+          echo "OWNER ACTION REQUIRED: Review and merge this PR manually."
+          echo "This workflow never approves, enables auto-merge, or merges pull requests."

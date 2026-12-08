@@ -1,0 +1,121 @@
+name: DR-DK Sovereign Multi-Repo Dispatcher
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_scope:
+        description: Select a verified TRTT-VOYAGE repository target
+        required: true
+        default: ALL_CORE_REPOS
+        type: choice
+        options:
+          - ALL_CORE_REPOS
+          - TRTT-Voyage-Publishing-Website
+          - DR-DK-SAAS-NEW
+          - ABU-TAHER
+          - TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-
+          - The-Rules
+          - Private-Algorithm-Free-Utility-Hub
+      task_command:
+        description: Allowlisted command slug (not arbitrary shell code)
+        required: true
+        default: os-ai-health-and-rules-sync
+        type: string
+      evidence_note:
+        description: Founder note (max 500 characters)
+        required: true
+        default: Dispatched from DR-DK SOVEREIGN AI OS Mobile Console
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch-fleet:
+    name: Dispatch scoped event to verified repositories
+    if: github.actor == 'TRTT-VOYAGE'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate inputs and dispatch repository events
+        env:
+          PAT_TOKEN: ${{ secrets.OS_AI_FLEET_TOKEN }}
+          SCOPE: ${{ inputs.target_scope }}
+          COMMAND: ${{ inputs.task_command }}
+          NOTE: ${{ inputs.evidence_note }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "$PAT_TOKEN" ]]; then
+            echo "BLOCKED: Configure OS_AI_FLEET_TOKEN in repository Actions secrets."
+            exit 1
+          fi
+
+          if [[ ! "$COMMAND" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]]; then
+            echo "BLOCKED: task_command must be a lowercase command slug (1-64 chars)."
+            exit 1
+          fi
+
+          if (( ${#NOTE} > 500 )); then
+            echo "BLOCKED: evidence_note exceeds 500 characters."
+            exit 1
+          fi
+
+          OWNER="TRTT-VOYAGE"
+          if [[ "$SCOPE" == "ALL_CORE_REPOS" ]]; then
+            REPOS=(
+              "TRTT-Voyage-Publishing-Website"
+              "DR-DK-SAAS-NEW"
+              "ABU-TAHER"
+              "TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-"
+              "The-Rules"
+              "Private-Algorithm-Free-Utility-Hub"
+            )
+          else
+            case "$SCOPE" in
+              "TRTT-Voyage-Publishing-Website"|"DR-DK-SAAS-NEW"|"ABU-TAHER"|"TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-"|"The-Rules"|"Private-Algorithm-Free-Utility-Hub")
+                REPOS=("$SCOPE")
+                ;;
+              *)
+                echo "BLOCKED: target_scope is not in the verified repository allowlist."
+                exit 1
+                ;;
+            esac
+          fi
+
+          for REPO in "${REPOS[@]}"; do
+            export OWNER REPO COMMAND NOTE
+            python3 - <<'PY'
+          import json
+          import os
+          payload = {
+              "event_type": "drdk-os-command",
+              "client_payload": {
+                  "command": os.environ["COMMAND"],
+                  "note": os.environ["NOTE"],
+                  "origin": "DR-DK-SOVEREIGN-AI-OS",
+              },
+          }
+          with open("dispatch-payload.json", "w", encoding="utf-8") as handle:
+              json.dump(payload, handle, ensure_ascii=False)
+          PY
+
+            URL="https://api.github.com/repos/$OWNER/$REPO/dispatches"
+            STATUS="$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" \
+              --request POST \
+              --header "Accept: application/vnd.github+json" \
+              --header "Authorization: Bearer $PAT_TOKEN" \
+              --header "X-GitHub-Api-Version: 2022-11-28" \
+              --header "Content-Type: application/json" \
+              --data-binary @dispatch-payload.json \
+              "$URL")"
+
+            if [[ "$STATUS" == "204" ]]; then
+              echo "PASS: $OWNER/$REPO accepted repository_dispatch (HTTP 204)."
+            else
+              echo "FAIL: $OWNER/$REPO returned HTTP $STATUS."
+              exit 1
+            fi
+          done
+
+          echo "NOTE: HTTP 204 confirms event acceptance only; it does not prove a recipient workflow ran or completed."

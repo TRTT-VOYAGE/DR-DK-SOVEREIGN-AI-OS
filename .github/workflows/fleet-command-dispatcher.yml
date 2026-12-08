@@ -1,0 +1,58 @@
+name: OS-AI Fleet Command Dispatcher (251 Owned Forks)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_scope:
+        description: Dispatch to all eligible owned forks or one canary
+        required: true
+        default: ALL_OWNED_FORKS
+        type: choice
+        options:
+          - ALL_OWNED_FORKS
+          - SINGLE_REPO
+      repo_name:
+        description: Exact repository name when SINGLE_REPO is selected
+        required: false
+        default: opencv
+        type: string
+      task_command:
+        description: Select the fixed allowlisted repository health task
+        required: true
+        default: os-ai-health-and-rules-sync
+        type: choice
+        options:
+          - os-ai-health-and-rules-sync
+      evidence_note:
+        description: Founder note (maximum 500 characters)
+        required: true
+        default: Dispatched from DR-DK SOVEREIGN AI OS Mobile Console
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    name: Dispatch to installed OS-AI receivers
+    if: github.actor == 'TRTT-VOYAGE'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout OS-AI control plane
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Send validated repository_dispatch events
+        env:
+          GITHUB_TOKEN: ${{ secrets.OS_AI_FLEET_TOKEN }}
+          TARGET_SCOPE: ${{ inputs.target_scope }}
+          TARGET_REPO: ${{ inputs.repo_name }}
+          TASK_COMMAND: ${{ inputs.task_command }}
+          EVIDENCE_NOTE: ${{ inputs.evidence_note }}
+        run: python3 -m scripts.dispatch_owned_forks

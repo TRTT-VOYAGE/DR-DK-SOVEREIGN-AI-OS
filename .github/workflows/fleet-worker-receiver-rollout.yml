@@ -1,0 +1,44 @@
+name: OS-AI Fleet Worker Receiver Rollout
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_scope:
+        description: Install on all owned forks, or run one canary repository first
+        required: true
+        default: ALL_OWNED_FORKS
+        type: choice
+        options:
+          - ALL_OWNED_FORKS
+          - SINGLE_REPO
+      repo_name:
+        description: Exact repository name when SINGLE_REPO is selected
+        required: false
+        default: opencv
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rollout:
+    name: Open receiver installation PRs (no direct main writes)
+    if: github.actor == 'TRTT-VOYAGE'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout OS-AI control plane
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Create receiver PRs across verified owned forks
+        env:
+          GITHUB_TOKEN: ${{ secrets.OS_AI_FLEET_TOKEN }}
+          TARGET_SCOPE: ${{ inputs.target_scope }}
+          TARGET_REPO: ${{ inputs.repo_name }}
+        run: python3 scripts/rollout_worker_receivers.py
