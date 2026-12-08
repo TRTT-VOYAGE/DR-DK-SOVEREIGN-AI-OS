@@ -29,7 +29,9 @@ class EngineRegistryTests(unittest.TestCase):
         altered = json.loads(json.dumps(self.registry)); altered["repository_records"][0]["integration_status"] = "enrolled"
         self.assertTrue(any("discovery must not silently enroll" in x for x in validate(altered, self.engine_map)))
     def test_rejects_broken_rename_alias(self):
-        altered = json.loads(json.dumps(self.registry)); altered["historical_records"][0]["renamed_to"] = "TRTT-VOYAGE/wrong-name"
+        altered = json.loads(json.dumps(self.registry))
+        alias = next(r for r in altered["historical_records"] if r.get("reconciliation_status") == "renamed_alias")
+        alias["renamed_to"] = "TRTT-VOYAGE/wrong-name"
         self.assertTrue(any("rename alias does not resolve" in x for x in validate(altered, self.engine_map)))
 if __name__ == "__main__":
     unittest.main()
