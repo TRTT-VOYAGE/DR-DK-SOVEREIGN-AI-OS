@@ -46,7 +46,7 @@ class OsAiWorkerTests(unittest.TestCase):
                 "Changes made by TRTT Voyage: added the OS-AI health report integration.\n",
                 encoding="utf-8",
             )
-            (root / "LICENSE").write_text("License text\n", encoding="utf-8")
+            (root / "LICENSE").write_text("SPDX-License-Identifier: Apache-2.0\nLicense text\n", encoding="utf-8")
             (root / "package.json").write_text('{"name":"sample"}\n', encoding="utf-8")
             workflow_dir = root / ".github" / "workflows"
             workflow_dir.mkdir(parents=True)
@@ -72,8 +72,11 @@ class OsAiWorkerTests(unittest.TestCase):
             self.assertTrue(report["checks"]["code_overview_present"])
             self.assertTrue(report["checks"]["original_creator_attribution_section_present"])
             self.assertTrue(report["checks"]["license_file_present"])
+            self.assertEqual(report["checks"]["license_files"][0]["path"], "LICENSE")
+            self.assertEqual(report["checks"]["declared_spdx_identifiers"], ["Apache-2.0"])
             self.assertEqual(report["checks"]["upstream_provenance"]["upstream_license_spdx_id"], "Apache-2.0")
             self.assertTrue(report["checks"]["upstream_provenance"]["original_creator_attribution_complete"])
+            self.assertTrue(report["checks"]["upstream_provenance"]["fork_spdx_matches_upstream"])
             self.assertTrue(all(report["checks"]["upstream_provenance"]["attribution_evidence"].values()))
             self.assertFalse(report["checks"]["upstream_provenance"]["legal_compatibility_reviewed"])
             self.assertEqual(report["checks"]["github_actions_workflows"], ["ci.yml"])
@@ -99,6 +102,19 @@ class OsAiWorkerTests(unittest.TestCase):
             self.assertFalse(provenance["legal_compatibility_reviewed"])
             self.assertIn("UPSTREAM_LICENSE_METADATA_UNAVAILABLE", report["checks"]["warnings"])
             self.assertIn("UPSTREAM_ATTRIBUTION_INCOMPLETE", report["checks"]["warnings"])
+
+    def test_reports_spdx_mismatch_without_claiming_legal_noncompliance(self):
+        event = valid_event()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "LICENSE").write_text(
+                "SPDX-License-Identifier: MIT\\n", encoding="utf-8"
+            )
+            _, report, _, _ = build_artifacts(event, "123", "1", root=root)
+            provenance = report["checks"]["upstream_provenance"]
+            self.assertFalse(provenance["fork_spdx_matches_upstream"])
+            self.assertIn("LICENSE_SPDX_DECLARATION_MISMATCH", report["checks"]["warnings"])
+            self.assertFalse(provenance["legal_compatibility_reviewed"])
 
     def test_preserves_existing_manifest_fields(self):
         with tempfile.TemporaryDirectory() as directory:
