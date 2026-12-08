@@ -24,7 +24,7 @@ PR branch: feat/green-merger-owner-gate-dispatcher-20261208
 The Owner-configured `OS_AI_FLEET_TOKEN` must be able to list owned repositories and create refs, repository contents, and pull requests in the selected forks. Token value is never read or logged by this conversation.
 
 ## Verification
-- Static/unit tests: GitHub Actions run pending at evidence update time; includes owner/fork filter tests, receiver-template guard tests, and dispatch-envelope validation tests.
-- Live rollout across forks: NOT TESTED; the workflow is added to the open control-plane PR and becomes manually runnable after Owner review and merge.
-- Receiver workflow execution: NOT TESTED; target PRs must first be reviewed/merged and Actions must be enabled in the target repositories.
-- Auto-merge: intentionally not configured; Owner approval remains required. The dispatch workflow records a receipt only; it does not execute the command.
+- Static/unit tests: PASS in Green Merger Actions run #48047058156 on code commit 9850d66bb4e2a6fb6b618c0695d055126bfe2882; 420 tests ran, 1 skipped, 0 failures. Changed-file guard scanned 13 tracked paths and passed.
+- Live rollout across forks: NOT TESTED; workflow is in open PR #498 and becomes manually runnable after Owner review and merge. Inventory found 251 owned forks (247 public, 4 private), all with admin/push permission in GitHub search; one fork is empty and will be skipped.
+- Receiver workflow execution: NOT TESTED; target PRs must first be reviewed/merged. GitHub Actions must be enabled in each target and the setting allowing Actions to create pull requests must be enabled for GITHUB_TOKEN-based PR creation.
+- Auto-merge: intentionally not configured; Owner approval remains required. The dispatch workflow records a receipt only; it does not execute the command. The fleet dispatcher skips repositories where the receiver file is not yet installed; HTTP 204 proves acceptance only, not completion.
