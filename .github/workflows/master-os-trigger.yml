@@ -1,0 +1,58 @@
+name: DR-DK Master Trigger T-OS-100
+
+on:
+  workflow_dispatch:
+    inputs:
+      check_external_links:
+        description: "Also check public README links (slower; read-only HTTP requests)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drdk-master-trigger-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  repository-intelligence:
+    name: T-001 to T-010 — Read-only repository intelligence
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout OS source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Require owner-authorized cross-repository audit token
+        env:
+          OS_AUDIT_TOKEN: ${{ secrets.OS_AUDIT_TOKEN }}
+        run: |
+          if [ -z "$OS_AUDIT_TOKEN" ]; then
+            echo "::error::BLOCKED — add an owner-authorized OS_AUDIT_TOKEN repository secret with read-only access to the intended repositories."
+            exit 2
+          fi
+      - name: Run read-only owner repository audit
+        env:
+          GITHUB_TOKEN: ${{ secrets.OS_AUDIT_TOKEN }}
+          CHECK_EXTERNAL_LINKS: ${{ inputs.check_external_links }}
+        run: |
+          if [ "$CHECK_EXTERNAL_LINKS" = "true" ]; then
+            python tools/repository_auditor.py --check-links --out repository-audit.json --csv repository-audit.csv
+          else
+            python tools/repository_auditor.py --out repository-audit.json --csv repository-audit.csv
+          fi
+      - name: Upload evidence reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t-os-100-repository-audit-${{ github.run_id }}
+          path: |
+            repository-audit.json
+            repository-audit.csv
+          if-no-files-found: warn
+          retention-days: 30
