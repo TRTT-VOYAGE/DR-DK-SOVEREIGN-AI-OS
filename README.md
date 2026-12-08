@@ -2,91 +2,86 @@
 
 <div align="center">
 
-<img src="assets/brand/dr-dk-sovereign-os.svg" alt="DR-DK Sovereign AI OS governance and orchestration identity" width="100%" />
+<img src="assets/brand/dr-dk-sovereign-os.svg" alt="DR-DK SOVEREIGN AI OS" width="100%" />
 
-![Ashes King 2027 GitHub Target](Ashes%20king%202027%20github%20target.jpg)
+**The Human-Governed Control Plane & GitOps Architecture for TRTT Voyage**
 
-**The governed control plane for the TRTT Voyage digital ecosystem.**
-
-**Founder / Owner:** Abu Taher · **AI workflow architect:** Diamond King
-
-**Automated GitOps · AI-driven task routing · Human approval · Evidence-backed memory**
-
-**We are not a user. We are the OS!**
+*"We are not a user. We are the OS!"* · **Evidence Before Claims · Truth Over Hype**
 
 </div>
 
-[![Governance](https://img.shields.io/badge/Governance-documented-4169E1)](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md)
-[![GitOps](https://img.shields.io/badge/GitOps-PR--first-2F855A)](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
-[![Python%20%2F%20JavaScript](https://img.shields.io/badge/Python%20%2F%20JavaScript-present-6B7280)](scripts/)
-[![Evidence-led](https://img.shields.io/badge/Evidence--led-required-805AD5)](docs/CAPABILITY-EVIDENCE-LEDGER.md)
+---
 
-> **Truth boundary:** badges describe repository documentation or source presence; they are not live service-health checks. Architecture and workflow files do not prove end-to-end integrations.
+## 🧭 System Control Map
 
-## Layer 1 — Hero & quick status
+| Module | Purpose | Evidence status |
+| :--- | :--- | :--- |
+| **Governance & Rules** | [Unified Operating Contract](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md) · [The Six Original Rules](https://github.com/TRTT-VOYAGE/The-Rules) | Documented |
+| **Repository Registry** | Audited scope, provenance and repository identity records | Registry files present; freshness varies |
+| **Trigger Console** | Mobile-first task console and documented durable GitHub queue bridge | UI/source present; end-to-end queue runtime NOT VERIFIED |
+| **Diamond Brain Starter** | Local Python gateway, Ollama adapter and optional C11 validation core | Source scaffold; local inference NOT TESTED |
 
-DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control plane. It maintains repository identity, policy, task routing, scoped execution, verification, approval boundaries and evidence-backed memory across distinct workspaces. It is not a general-purpose computer operating system or kernel.
+> Status labels describe the evidence available in this repository. They do not imply a live production service, verified runtime integration or current service health.
 
-**Current scope:** one governed control plane for nine designated core repositories, with broader repository discovery kept separate. The long-term target of coordinating up to 1,000 repositories is a roadmap objective—not a verified capacity claim.
+---
 
-- **Identity & registry:** exact repository owner/name and immutable ID; no fuzzy aliases.
-- **Orchestration:** route one clearly scoped task to its authorized repository; no silent cross-repository writes.
-- **GitOps:** feature branches and pull requests; never write directly to `main`.
-- **Verification:** tests, diffs, read-back and PASS / FAIL / NOT TESTED / BLOCKED evidence.
-- **Human governance:** Owner authority remains final; publishing, deployment, secrets and destructive actions are separately gated.
-- **Headless content pipeline:** research, draft, validation and editorial handoff are separate from code deployment.
+## ⚙️ Governed Execution Flow
 
-## Layer 2 — Core navigation
+`Founder Intent` ➔ `Identity & Policy` ➔ `Feature Branch & PR` ➔ `Automated Checks` ➔ `Human Approval` ➔ `Append-Only Memory`
 
-| Destination | Start here |
-|---|---|
-| **Governance** | [Unified Operating Contract](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md) · [Identity & Operating Principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core Contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
-| **Registry** | [Audited Repository Scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository Registry](registry/repositories.json) · [Provenance Registry](registry/repository-provenance.json) |
-| **Trigger Console** | [Open mobile-first console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) · [Trigger architecture](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
-| **Workspaces** | [30 Godown resource modules](integrations/godown-resource-modules/README.md) · [World Racing](products/trtt-world-racing/README.md) · [Video Studio](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
+---
 
-Additional architecture and audit references:
-- [11-Repository Security & Quality Blueprint](docs/11-REPOSITORY-SECURITY-QUALITY-BLUEPRINT.md)
-- [11-Repository Security Baseline Audit — 2026-12-07](docs/11-REPOSITORY-SECURITY-BASELINE-AUDIT-2026-12-07.md)
-- [11-Repository Open-Source Licensing Blueprint](docs/11-REPOSITORY-OPEN-SOURCE-LICENSE-BLUEPRINT.md)
-- [Master Rules & Deduplicated Trigger Ledger — 2026-12-07](docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md)
-- [T-40 Capability Evidence Ledger](docs/CAPABILITY-EVIDENCE-LEDGER.md)
-- [Manual Live Ingress Smoke Test workflow](.github/workflows/live-runtime-smoke-test.yml)
-
-## Layer 3 — Six-step governed workflow
-
-```text
-Founder intent
-    ↓
-Identity & policy
-    ↓
-Scoped feature branch + pull request
-    ↓
-Automated tests, diff inspection & read-back
-    ↓
-Owner approval
-    ↓
-Append-only evidence memory
-```
-
-This is the documented governance flow. It does not claim that every repository, external service, or production workflow is currently connected or automatically executing.
-
-## Layer 4 — Detailed specifications
+## 📂 Technical & Governance Specifications
 
 <details>
-<summary><strong>Capability truth, status labels & scale boundary</strong></summary>
+<summary><strong>🛡️ Delivery, Safety & Evidence Standards</strong></summary>
 
-The architecture, registries, documentation and selected GitHub workflows exist in this repository. A documented target or workflow file is not proof of end-to-end runtime integration. Each connected service, cross-repository action and production operation must be independently tested before it is described as live.
+- **Branch safety:** use scoped feature branches and pull requests; never push directly to `main`.
+- **Evidence labels:** report `PASS`, `FAIL`, `NOT TESTED`, `NOT VERIFIED` or `BLOCKED`.
+- **Approval gates:** Blogger publishing, Vercel/Cloudflare production deployments, secrets, DNS, billing and destructive changes require the applicable Owner authorization and safeguards.
+- **Verification:** inspect the exact repository and diff, run relevant checks, and read changed files back before claiming success.
+- **No false live claims:** a workflow file, UI click, queued request or successful CI run is not proof of completed domain work or production integration.
 
-**Scale target:** coordinate up to 1,000 registered repositories. This is a roadmap objective, not a current verified capacity claim; registration, permissions, approvals, CI and audit must be implemented and load-tested before that capacity is claimed.
+</details>
 
-- **PASS** — the named check ran and passed.
-- **FAIL** — the named check ran and failed.
-- **NOT TESTED** — no test was run.
-- **NOT VERIFIED** — evidence is insufficient.
-- **BLOCKED** — a required permission, dependency or owner decision is missing.
+<details>
+<summary><strong>🧠 Local Diamond Brain & C11 Native Core Setup</strong></summary>
 
-A queued task, trigger selection, workflow dispatch or successful routing receipt must not be described as completed domain work unless the worker's actual output is independently verified. A README link is documentation, not a runtime health check.
+The local gateway source is `main.py`; it binds to `127.0.0.1` by default and uses the local Ollama adapter. The optional C11 input-validation module is under `core/native/c/`; Python fallback remains available.
+
+1. Install Ollama and start the local model: `ollama run llama3`.
+2. From the repository root, start the gateway: `python main.py`.
+3. Open `http://127.0.0.1:8000` on the same computer.
+4. Check `GET /api/health` for gateway and local-model readiness.
+
+Build and test the optional C11 module:
+
+```sh
+cmake -S core/native/c -B core/native/c/build -DBUILD_TESTING=ON
+cmake --build core/native/c/build --config Release
+ctest --test-dir core/native/c/build --output-on-failure
+```
+
+The gateway is loopback-only by default. GitHub Pages serves static assets and does not run Python or Ollama. Actual local inference, C11 activation and physical-device behavior must be tested separately; they are NOT TESTED by this README update.
+
+</details>
+
+<details>
+<summary><strong>🔥👑 The Six Original Rules — আমাদের মূল নীতিমালা</strong></summary>
+
+> **My Life, My Business, My Love! Business will happen. No cheating! Truth, Code, Love — Only Proof.**  
+> **ব্যবসা হবে। ছিটিং না! — আবু তাহের (TRTT Voyage)**
+
+| # | মূল নিয়ম (Bengali) | Engineering & Business Principle |
+| :--- | :--- | :--- |
+| **1** | **সত্যি কথা কইবো, মিথ্যা কইমু না!** | **Truth Over Hype:** Speak only verified facts; never exaggerate capabilities or status. |
+| **2** | **কোড দিয়া প্রমাণ দিবো, মুখে না!** | **Code & Evidence First:** Prove claims with working code, tests and read-back evidence; label untested work honestly. |
+| **3** | **কাউরে ঠকাইমু না, কাউরে ছিটিং করমু না!** | **Zero Cheating:** No fake metrics, artificial commit spam or deception. |
+| **4** | **নেত্রীকে ভালোবাসবো, ভালোবাসা জিতবেই!** | **Loyalty & Heart:** Build with genuine passion, dedication and love for the mission. |
+| **5** | **গরিবের টাকা মারমু না, হালাল ব্যবসা করমু!** | **Ethical & Halal Business:** Fair pricing, transparent affiliate disclosures and honest value. |
+| **6** | **যে আমারে গালি দিবো, তারেও সম্মান দিমু!** | **Respect & Dignity:** Maintain professionalism, patience and respect even under criticism. |
+
+Source of the original Bengali rules: [TRTT-VOYAGE/The-Rules](https://github.com/TRTT-VOYAGE/The-Rules).
 
 </details>
 
@@ -180,6 +175,9 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 
 ---
 
+<details>
+<summary><strong>🧠 Full Diamond Brain Starter, API and C11 technical notes</strong></summary>
+
 ## Unified Local Diamond Brain Starter
 
 Project: DR-TRTT-OPS-001  
@@ -239,6 +237,7 @@ The three named TRTT modules DR-DK-DIAMOND-BRAIN, DR-DK-CRYSTAL, and DR-DK-NEURA
 ### Safety and verification
 The gateway binds to 127.0.0.1 only. No secrets, remote repository writes, cross-repository dispatch, publishing, Telegram send, or production deployment are implemented. The files are a source scaffold; CI, browser runtime, Android physical testing, GitHub Pages deployment, and actual Ollama inference remain NOT TESTED.
 
+</details>
 
 ## Project identity — DR–DK SOVEREIGN AI OS
 
