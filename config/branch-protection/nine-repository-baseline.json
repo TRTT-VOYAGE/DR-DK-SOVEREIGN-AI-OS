@@ -17,7 +17,8 @@
       "branch_protection": {
         "protected": true,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "observed",
@@ -51,7 +52,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "observed",
@@ -69,7 +71,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "observed",
@@ -87,7 +90,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "observed",
@@ -105,7 +109,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "observed",
@@ -123,7 +128,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "observed",
@@ -141,7 +147,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "unavailable",
@@ -160,7 +167,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "unavailable",
@@ -179,7 +187,8 @@
       "branch_protection": {
         "protected": false,
         "required_status_checks_enforcement": "off",
-        "required_status_check_contexts": []
+        "required_status_check_contexts": [],
+        "required_status_checks_status": "observed"
       },
       "rulesets": {
         "status": "unavailable",
