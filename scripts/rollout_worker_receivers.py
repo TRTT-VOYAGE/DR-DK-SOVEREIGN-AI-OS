@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Open one review PR per owned fork to install the governed OS-AI receipt worker.
+"""Open one review PR per owned fork to install the allowlisted OS-AI health worker.
 
 The rollout never writes to a default branch and never merges a pull request.
 It uses only the GitHub REST API and a repository-scoped token supplied by
@@ -21,8 +21,10 @@ from typing import Any
 OWNER = "TRTT-VOYAGE"
 API = "https://api.github.com"
 RECEIVER_PATH = ".github/workflows/os-ai-worker-receiver.yml"
-BRANCH = "chore/os-ai-worker-receiver-v1"
+WORKER_PATH = ".github/os-ai/worker.py"
+BRANCH = "chore/os-ai-worker-receiver-v2"
 TEMPLATE_PATH = Path(__file__).resolve().parents[1] / ".github" / "templates" / "os-ai-worker-receiver.yml"
+WORKER_TEMPLATE_PATH = Path(__file__).resolve().with_name("os_ai_worker.py")
 
 
 class GitHubAPIError(RuntimeError):
@@ -96,13 +98,28 @@ def validate_receiver_template(content: str) -> None:
         "repository_dispatch:",
         "types: [drdk-os-command]",
         "github.event.sender.login == 'TRTT-VOYAGE'",
-        "RECEIPT_ONLY_NOT_EXECUTED",
-        "Owner review and merge are required.",
+        "python3 .github/os-ai/worker.py",
+        "gh pr create",
+        "Owner review and merge are required",
     )
     if any(marker not in content for marker in required):
-        raise ValueError("Receiver template is missing a required governance marker.")
-    if "gh pr merge" in content or "--auto" in content or "eval " in content:
+        raise ValueError("Receiver template is missing a required owner-gated worker marker.")
+    if "gh pr merge" in content or "--auto" in content or "eval " in content or "os.system(" in content:
         raise ValueError("Receiver template contains a forbidden auto-merge or dynamic execution pattern.")
+
+
+def validate_worker_template(content: str) -> None:
+    required = (
+        'SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}',
+        "def validate_dispatch_event",
+        "def build_artifacts",
+        "HEALTH_REPORT_GENERATED",
+        "production_runtime_verified",
+    )
+    if any(marker not in content for marker in required):
+        raise ValueError("OS-AI worker template is missing an allowlisted health-audit marker.")
+    if any(marker in content for marker in ("subprocess.", "os.system(", "eval(", "exec(")):
+        raise ValueError("OS-AI worker template contains a forbidden dynamic execution primitive.")
 
 
 def list_owned_repositories(api: GitHubAPI) -> list[dict[str, Any]]:
@@ -117,22 +134,31 @@ def list_owned_repositories(api: GitHubAPI) -> list[dict[str, Any]]:
     return repos
 
 
-def install_receiver(api: GitHubAPI, repo: dict[str, Any], template: str) -> str:
+def _content_exists(api: GitHubAPI, full_name: str, path: str, base: str) -> bool:
+    encoded_path = urllib.parse.quote(path, safe="/")
+    encoded_base = urllib.parse.quote(base, safe="")
+    try:
+        api.request("GET", f"/repos/{full_name}/contents/{encoded_path}?ref={encoded_base}")
+        return True
+    except GitHubAPIError as error:
+        if error.status == 404:
+            return False
+        raise
+
+
+def install_receiver(api: GitHubAPI, repo: dict[str, Any], template: str, worker: str) -> str:
     name = repo.get("name", "")
     full_name = repo.get("full_name", f"{OWNER}/{name}")
     base = repo.get("default_branch")
     if not base or int(repo.get("size") or 0) == 0:
         return "BLOCKED_EMPTY_OR_NO_DEFAULT_BRANCH"
 
-    encoded_path = urllib.parse.quote(RECEIVER_PATH, safe="/")
-    encoded_base = urllib.parse.quote(base, safe="")
-    content_path = f"/repos/{full_name}/contents/{encoded_path}?ref={encoded_base}"
-    try:
-        api.request("GET", content_path)
+    receiver_exists = _content_exists(api, full_name, RECEIVER_PATH, base)
+    worker_exists = _content_exists(api, full_name, WORKER_PATH, base)
+    if receiver_exists and worker_exists:
         return "ALREADY_INSTALLED"
-    except GitHubAPIError as error:
-        if error.status != 404:
-            raise
+    if receiver_exists or worker_exists:
+        return "BLOCKED_PARTIAL_INSTALL_REQUIRES_OWNER_REVIEW"
 
     branch_ref = urllib.parse.quote(BRANCH, safe="")
     ref_path = f"/repos/{full_name}/git/ref/heads/{branch_ref}"
@@ -152,28 +178,31 @@ def install_receiver(api: GitHubAPI, repo: dict[str, Any], template: str) -> str
     base_sha = base_data["object"]["sha"]
     api.request("POST", f"/repos/{full_name}/git/refs", {"ref": f"refs/heads/{BRANCH}", "sha": base_sha})
 
-    encoded = base64.b64encode(template.encode("utf-8")).decode("ascii")
-    api.request(
-        "PUT",
-        f"/repos/{full_name}/contents/{encoded_path}",
-        {
-            "message": "chore(os-ai): add governed dispatch receipt worker",
-            "content": encoded,
-            "branch": BRANCH,
-        },
-    )
+    for path, content, message in (
+        (RECEIVER_PATH, template, "chore(os-ai): add allowlisted health worker receiver"),
+        (WORKER_PATH, worker, "chore(os-ai): add repository health audit worker"),
+    ):
+        encoded_path = urllib.parse.quote(path, safe="/")
+        encoded = base64.b64encode(content.encode("utf-8")).decode("ascii")
+        api.request(
+            "PUT",
+            f"/repos/{full_name}/contents/{encoded_path}",
+            {"message": message, "content": encoded, "branch": BRANCH},
+        )
+
     body = (
-        "## OS-AI Worker Receiver\n"
-        "Adds an owner-signed repository_dispatch receiver that validates the event envelope, "
-        "records a JSON receipt, and opens this PR.\n\n"
-        "**Safety:** this worker records the command only. It does not execute arbitrary commands, "
-        "approve itself, enable auto-merge, or merge. Owner review and merge are required.\n"
+        "## OS-AI Allowlisted Health Worker\n"
+        "Adds an owner-signed repository_dispatch receiver and a fixed Python health-audit worker. "
+        "The worker writes a repository integration manifest and a health report on a feature branch.\n\n"
+        "**Safety:** only os-ai-health-and-rules-sync is accepted. No arbitrary command, source-code "
+        "execution, deployment, publishing, messaging, secret access, self-approval, auto-merge, or "
+        "default-branch write is performed. Owner review and merge are required.\n"
     )
     try:
         pr = api.request(
             "POST",
             f"/repos/{full_name}/pulls",
-            {"title": "OS-AI: add governed worker receipt", "head": BRANCH, "base": base, "body": body, "draft": False},
+            {"title": "OS-AI: add allowlisted repository health worker", "head": BRANCH, "base": base, "body": body, "draft": False},
         )
         return f"PR_CREATED:{pr.get('html_url', '')}"
     except GitHubAPIError as error:
@@ -191,7 +220,9 @@ def main() -> int:
     repo_name = os.environ.get("TARGET_REPO", "").strip()
     api = GitHubAPI(token)
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    worker = WORKER_TEMPLATE_PATH.read_text(encoding="utf-8")
     validate_receiver_template(template)
+    validate_worker_template(worker)
 
     repos = list_owned_repositories(api)
     targets = select_targets(repos, scope, repo_name)
@@ -205,7 +236,7 @@ def main() -> int:
     for index, repo in enumerate(targets, start=1):
         full_name = repo.get("full_name", repo.get("name", "unknown"))
         try:
-            status = install_receiver(api, repo, template)
+            status = install_receiver(api, repo, template, worker)
         except Exception as error:  # continue so one inaccessible fork does not hide the rest
             status = f"FAIL:{type(error).__name__}:{error}"
             failures += 1
