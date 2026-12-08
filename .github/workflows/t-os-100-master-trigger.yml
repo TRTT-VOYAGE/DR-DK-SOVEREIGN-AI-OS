@@ -1,0 +1,83 @@
+name: T-OS-100 Master Trigger
+
+on:
+  workflow_dispatch:
+    inputs:
+      check_external_links:
+        description: "Also check public README links (slower)"
+        required: false
+        type: boolean
+        default: false
+      confirm_read_only:
+        description: "Confirm this run is read-only"
+        required: true
+        type: choice
+        options:
+          - "YES_READ_ONLY"
+        default: "YES_READ_ONLY"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t-os-100-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  master-audit:
+    name: T-OS-100 read-only batch audit
+    if: ${{ inputs.confirm_read_only == 'YES_READ_ONLY' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout OS repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run OS regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Run owner repository and README audit
+        env:
+          GH_TOKEN: ${{ secrets.DR_DK_OS_TOKEN || github.token }}
+        run: |
+          python tools/repository_auditor.py \
+            --out t-os-100-repository-audit.json \
+            --csv t-os-100-repository-audit.csv \
+            ${{ inputs.check_external_links && '--check-links' || '' }}
+      - name: Publish audit summary
+        if: always()
+        run: |
+          {
+            echo "## T-OS-100 Master Trigger"
+            echo "- Mode: READ_ONLY"
+            echo "- Trigger: workflow_dispatch"
+            echo "- Repository: ${GITHUB_REPOSITORY}"
+            echo "- Ref: ${GITHUB_REF}"
+            if [ -f t-os-100-repository-audit.json ]; then
+              python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("t-os-100-repository-audit.json").read_text())
+          print(f"- Repositories returned: {data.get('repository_count', 0)}")
+          print(f"- Fully audited: {data.get('audited_count', 0)}")
+          print(f"- Partial: {data.get('partial_count', 0)}")
+          print(f"- Failed: {data.get('failed_count', 0)}")
+          PY
+            else
+              echo "- Audit report: NOT CREATED (inspect the failed step)"
+            fi
+            echo "- Cross-repository writes: DISABLED"
+            echo "- PR creation/merge/deployment: NOT PERFORMED"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload evidence bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t-os-100-audit-${{ github.run_id }}
+          path: |
+            t-os-100-repository-audit.json
+            t-os-100-repository-audit.csv
+          if-no-files-found: warn
+          retention-days: 30
