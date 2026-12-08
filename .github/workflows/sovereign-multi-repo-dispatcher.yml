@@ -33,6 +33,7 @@ permissions:
 jobs:
   dispatch-fleet:
     name: Dispatch scoped event to verified repositories
+    if: github.actor == 'TRTT-VOYAGE'
     runs-on: ubuntu-latest
     steps:
       - name: Validate inputs and dispatch repository events
