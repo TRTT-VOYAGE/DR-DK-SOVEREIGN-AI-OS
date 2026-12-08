@@ -22,7 +22,11 @@ def valid_event():
             "archived": False,
             "default_branch": "5.x",
             "visibility": "public",
-            "parent": {"full_name": "opencv/opencv"},
+            "parent": {
+                "full_name": "opencv/opencv",
+                "html_url": "https://github.com/opencv/opencv",
+                "license": {"spdx_id": "Apache-2.0", "name": "Apache License 2.0"},
+            },
         },
     }
 
@@ -55,7 +59,12 @@ class OsAiWorkerTests(unittest.TestCase):
             self.assertFalse(manifest["production_runtime_verified"])
             self.assertEqual(report["result"], "HEALTH_REPORT_GENERATED")
             self.assertTrue(report["checks"]["readme_present"])
+            self.assertTrue(report["checks"]["code_overview_present"])
+            self.assertTrue(report["checks"]["original_creator_attribution_section_present"])
             self.assertTrue(report["checks"]["license_file_present"])
+            self.assertEqual(report["checks"]["upstream_provenance"]["upstream_license_spdx_id"], "Apache-2.0")
+            self.assertTrue(report["checks"]["upstream_provenance"]["original_creator_attribution_complete"])
+            self.assertFalse(report["checks"]["upstream_provenance"]["legal_compatibility_reviewed"])
             self.assertEqual(report["checks"]["github_actions_workflows"], ["ci.yml"])
             self.assertEqual(report["checks"]["project_manifests"], ["package.json"])
             self.assertEqual(report["checks"]["root_lockfiles"], ["package-lock.json"])
@@ -65,6 +74,20 @@ class OsAiWorkerTests(unittest.TestCase):
                 "dependabot_config_present": True,
             })
             self.assertEqual(report["checks"]["warnings"], [])
+
+    def test_reports_missing_upstream_license_and_attribution_without_claiming_compliance(self):
+        event = valid_event()
+        event["repository"]["parent"] = {"full_name": "upstream/project"}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# Project\\n", encoding="utf-8")
+            _, report, _, _ = build_artifacts(event, "123", "1", root=root)
+            provenance = report["checks"]["upstream_provenance"]
+            self.assertFalse(provenance["upstream_license_metadata_available"])
+            self.assertFalse(provenance["original_creator_attribution_complete"])
+            self.assertFalse(provenance["legal_compatibility_reviewed"])
+            self.assertIn("UPSTREAM_LICENSE_METADATA_UNAVAILABLE", report["checks"]["warnings"])
+            self.assertIn("UPSTREAM_ATTRIBUTION_INCOMPLETE", report["checks"]["warnings"])
 
     def test_preserves_existing_manifest_fields(self):
         with tempfile.TemporaryDirectory() as directory:
