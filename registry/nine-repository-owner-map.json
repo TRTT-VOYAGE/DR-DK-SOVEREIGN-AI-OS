@@ -75,7 +75,9 @@
       "latest_main_commit": "e9d5771a2609eb618774543b3bbe72e46d45d71b",
       "latest_main_commit_url": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/commit/e9d5771a2609eb618774543b3bbe72e46d45d71b",
       "readme_blob_sha": "f4dff59791a03f286bf2b9fd52e7ed97bcc09e10",
-      "current_open_or_recent_pr_evidence": [],
+      "current_open_or_recent_pr_evidence": [
+        "#513 open — T-0 foundation baseline audit"
+      ],
       "last_identity_verified": "2026-12-08",
       "live_snapshot": {
         "verified_at": "2026-12-08",
@@ -83,7 +85,9 @@
         "visibility": "public",
         "archived": false,
         "latest_main_commit": "e9d5771a2609eb618774543b3bbe72e46d45d71b",
-        "open_pr_numbers": [],
+        "open_pr_numbers": [
+          513
+        ],
         "latest_push_actions": {
           "success": 2,
           "failure": 0,
@@ -440,7 +444,7 @@
   "live_snapshot_summary": {
     "verified_at": "2026-12-08",
     "exact_repositories_verified": 9,
-    "open_pr_distribution": "Pre-T-0 PR baseline: TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING- has 5; DK-IDEAS-GODOWN has 22; TRTT-VOYAGE-ALL-BACK-UP has 2; the other six had 0. T-0 PR #513 adds one OS-AI open PR.",
+    "open_pr_distribution": "Pre-T-0 PR baseline: Learning Journey 5, Ideas Godown 22, Backup 2, all other repositories 0. T-0 PR #513 adds one OS-AI open PR; post-creation total is 30.",
     "os_ai_main_branch_protection": "NOT_ENABLED: live branch metadata reports protected=false and required status checks enforcement=off.",
     "readiness_note": "Per-repository scores and the 29.4% unweighted overall mean are retained from the 2026-12-06 scoring baseline. They were not recalculated in this metadata refresh.",
     "open_pull_requests_before_t0_pr": 29,
