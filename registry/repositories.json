@@ -30,8 +30,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -46,8 +44,10 @@
         "production_deploy"
       ],
       "repository_id": 1475091119,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/free-programming-books",
@@ -60,8 +60,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -76,8 +74,10 @@
         "production_deploy"
       ],
       "repository_id": 1475083411,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/project-based-learning",
@@ -90,8 +90,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -106,8 +104,10 @@
         "production_deploy"
       ],
       "repository_id": 1475129361,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/computer-science-flash-cards",
@@ -120,8 +120,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -136,8 +134,10 @@
         "production_deploy"
       ],
       "repository_id": 1475055592,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/termux-packages",
@@ -180,8 +180,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -196,8 +194,10 @@
         "production_deploy"
       ],
       "repository_id": 1475057376,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/CS-Notes",
@@ -210,8 +210,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -226,8 +224,10 @@
         "production_deploy"
       ],
       "repository_id": 1475118152,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/Python",
@@ -240,8 +240,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -256,8 +254,10 @@
         "production_deploy"
       ],
       "repository_id": 1475117851,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/javascript-algorithms",
@@ -270,8 +270,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -286,8 +284,10 @@
         "production_deploy"
       ],
       "repository_id": 1475138604,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/pytorch",
@@ -300,8 +300,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -316,8 +314,10 @@
         "production_deploy"
       ],
       "repository_id": 1475138927,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/courses",
@@ -330,8 +330,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -346,8 +344,10 @@
         "production_deploy"
       ],
       "repository_id": 1475139151,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/opensre",
@@ -360,8 +360,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -376,8 +374,10 @@
         "production_deploy"
       ],
       "repository_id": 1473788973,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/instagram-agent-skill",
@@ -390,8 +390,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -406,8 +404,10 @@
         "production_deploy"
       ],
       "repository_id": 1473795335,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/stitch-skills",
@@ -420,8 +420,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -436,8 +434,10 @@
         "production_deploy"
       ],
       "repository_id": 1473788248,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/flirextractor",
@@ -510,8 +510,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -526,8 +524,10 @@
         "production_deploy"
       ],
       "repository_id": 1473787296,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/posthog-js",
@@ -540,8 +540,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -556,8 +554,10 @@
         "production_deploy"
       ],
       "repository_id": 1473803995,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/gitignore",
@@ -570,8 +570,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -586,8 +584,10 @@
         "production_deploy"
       ],
       "repository_id": 1475082518,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/bootstrap",
@@ -600,8 +600,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -616,8 +614,10 @@
         "production_deploy"
       ],
       "repository_id": 1475080604,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/awesome-python",
@@ -630,8 +630,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -646,8 +644,10 @@
         "production_deploy"
       ],
       "repository_id": 1475140946,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/Python-100-Days",
@@ -660,8 +660,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -676,8 +674,10 @@
         "production_deploy"
       ],
       "repository_id": 1475091735,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/spring-framework",
@@ -690,8 +690,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -706,8 +704,10 @@
         "production_deploy"
       ],
       "repository_id": 1475127808,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/claude-plugins-official",
@@ -746,12 +746,10 @@
       "archived": false,
       "description": null,
       "role": "sovereign-control-plane",
-      "integration_status": "core_repository",
+      "integration_status": "discovered_not_enrolled",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -765,9 +763,19 @@
         "live_publish",
         "production_deploy"
       ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
+      ],
       "repository_id": 1475803227,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/ARTEX",
@@ -780,8 +788,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -796,8 +802,10 @@
         "production_deploy"
       ],
       "repository_id": 1473772296,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/You-Dont-Know-JS",
@@ -810,8 +818,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -826,8 +832,10 @@
         "production_deploy"
       ],
       "repository_id": 1475135084,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/Trtt-frok-from-skill",
@@ -840,8 +848,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -856,8 +862,10 @@
         "production_deploy"
       ],
       "repository_id": 1475144555,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/github-readme-stats",
@@ -870,8 +878,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -886,8 +892,10 @@
         "production_deploy"
       ],
       "repository_id": 1475128319,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/swot",
@@ -900,8 +908,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -916,8 +922,10 @@
         "production_deploy"
       ],
       "repository_id": 1475128574,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/reactionview",
@@ -1020,8 +1028,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1036,8 +1042,10 @@
         "production_deploy"
       ],
       "repository_id": 1473786703,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/AFFiNE",
@@ -1050,8 +1058,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1066,8 +1072,10 @@
         "production_deploy"
       ],
       "repository_id": 1473789398,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/odoo",
@@ -1080,8 +1088,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1096,8 +1102,10 @@
         "production_deploy"
       ],
       "repository_id": 1475132304,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/agency-agents",
@@ -1110,8 +1118,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1126,8 +1132,10 @@
         "production_deploy"
       ],
       "repository_id": 1475144967,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/AvaTax-Calc-REST-PHP",
@@ -1140,8 +1148,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1156,8 +1162,10 @@
         "production_deploy"
       ],
       "repository_id": 1475062584,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/register",
@@ -1170,8 +1178,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1186,8 +1192,10 @@
         "production_deploy"
       ],
       "repository_id": 1475130410,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/termux.github.io",
@@ -1290,8 +1298,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1306,8 +1312,10 @@
         "production_deploy"
       ],
       "repository_id": 1473785392,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/kickstart.nvim",
@@ -1320,8 +1328,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1336,8 +1342,10 @@
         "production_deploy"
       ],
       "repository_id": 1475121581,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/patchwork",
@@ -1350,8 +1358,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1366,8 +1372,10 @@
         "production_deploy"
       ],
       "repository_id": 1475125718,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/core",
@@ -1380,8 +1388,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1396,8 +1402,10 @@
         "production_deploy"
       ],
       "repository_id": 1475127591,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/MoonTV",
@@ -1410,8 +1418,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1426,8 +1432,10 @@
         "production_deploy"
       ],
       "repository_id": 1475139945,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub",
@@ -1440,8 +1448,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1456,8 +1462,10 @@
         "production_deploy"
       ],
       "repository_id": 1475143599,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-LANGCHIAN",
@@ -1496,12 +1504,10 @@
       "archived": false,
       "description": null,
       "role": "gitops-command-center",
-      "integration_status": "pilot_candidate",
+      "integration_status": "discovered_not_enrolled",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1515,9 +1521,19 @@
         "live_publish",
         "production_deploy"
       ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
+      ],
       "repository_id": 1471727658,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/llm-usage-bar",
@@ -1620,8 +1636,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1636,8 +1650,10 @@
         "production_deploy"
       ],
       "repository_id": 1473784618,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/cluster-api",
@@ -1650,8 +1666,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1666,8 +1680,10 @@
         "production_deploy"
       ],
       "repository_id": 1473803149,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/edgetunnel",
@@ -1680,8 +1696,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1696,8 +1710,10 @@
         "production_deploy"
       ],
       "repository_id": 1475092706,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/LibreTV",
@@ -1710,8 +1726,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1726,8 +1740,10 @@
         "production_deploy"
       ],
       "repository_id": 1475136418,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE",
@@ -1770,8 +1786,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1786,8 +1800,10 @@
         "production_deploy"
       ],
       "repository_id": 1473806118,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/DeepTutor",
@@ -1800,8 +1816,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1816,8 +1830,10 @@
         "production_deploy"
       ],
       "repository_id": 1473796982,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/sherlock",
@@ -1830,8 +1846,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1846,8 +1860,10 @@
         "production_deploy"
       ],
       "repository_id": 1473800364,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/ant-design",
@@ -1860,8 +1876,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1876,8 +1890,10 @@
         "production_deploy"
       ],
       "repository_id": 1475091984,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/next.js",
@@ -1890,8 +1906,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1906,8 +1920,10 @@
         "production_deploy"
       ],
       "repository_id": 1475135459,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/stable-diffusion-webui",
@@ -1920,8 +1936,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1936,8 +1950,10 @@
         "production_deploy"
       ],
       "repository_id": 1475138251,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/BPB-Worker-Panel",
@@ -1950,8 +1966,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -1966,8 +1980,10 @@
         "production_deploy"
       ],
       "repository_id": 1475136683,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/startbootstrap-agency",
@@ -2040,8 +2056,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2056,8 +2070,10 @@
         "production_deploy"
       ],
       "repository_id": 1475061227,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/analytics",
@@ -2070,8 +2086,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2086,8 +2100,10 @@
         "production_deploy"
       ],
       "repository_id": 1475059766,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/Premium-blogger-templates",
@@ -2100,8 +2116,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2116,8 +2130,10 @@
         "production_deploy"
       ],
       "repository_id": 1475053245,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/javascript-exercises",
@@ -2130,8 +2146,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2146,8 +2160,10 @@
         "production_deploy"
       ],
       "repository_id": 1475118447,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/skills",
@@ -2160,8 +2176,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2176,8 +2190,10 @@
         "production_deploy"
       ],
       "repository_id": 1473794677,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/magpie",
@@ -2190,8 +2206,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2206,8 +2220,10 @@
         "production_deploy"
       ],
       "repository_id": 1473797868,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/machine-learning-for-software-engineers",
@@ -2220,8 +2236,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2236,8 +2250,10 @@
         "production_deploy"
       ],
       "repository_id": 1475059043,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/cpp-experiments",
@@ -2250,8 +2266,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2266,8 +2280,10 @@
         "production_deploy"
       ],
       "repository_id": 1475061424,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/awesome",
@@ -2280,8 +2296,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2296,8 +2310,10 @@
         "production_deploy"
       ],
       "repository_id": 1475128084,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/JavaScript30",
@@ -2310,8 +2326,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2326,8 +2340,10 @@
         "production_deploy"
       ],
       "repository_id": 1475125295,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/hallmark",
@@ -2340,8 +2356,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2356,8 +2370,10 @@
         "production_deploy"
       ],
       "repository_id": 1473793329,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/DietPi",
@@ -2370,8 +2386,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2386,8 +2400,10 @@
         "production_deploy"
       ],
       "repository_id": 1473805791,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-Python-100",
@@ -2430,8 +2446,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2446,8 +2460,10 @@
         "production_deploy"
       ],
       "repository_id": 1475056783,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/octocat.github.io",
@@ -2460,8 +2476,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2476,8 +2490,10 @@
         "production_deploy"
       ],
       "repository_id": 1475145651,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/ScrewFast",
@@ -2550,8 +2566,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2566,8 +2580,10 @@
         "production_deploy"
       ],
       "repository_id": 1473793668,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/node",
@@ -2580,8 +2596,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2596,11 +2610,14 @@
         "production_deploy"
       ],
       "repository_id": 1475128843,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/ollama",
+      "repository_id": 1475919346,
       "default_branch": "main",
       "visibility": "public",
       "archived": false,
@@ -2610,8 +2627,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2625,9 +2640,10 @@
         "live_publish",
         "production_deploy"
       ],
-      "repository_id": 1475919346,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/HTMLpaper",
@@ -2700,8 +2716,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2716,8 +2730,10 @@
         "production_deploy"
       ],
       "repository_id": 1475061074,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/cgm-remote-monitor",
@@ -2730,8 +2746,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2746,8 +2760,10 @@
         "production_deploy"
       ],
       "repository_id": 1475081434,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/vue-element-admin",
@@ -2760,8 +2776,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2776,8 +2790,10 @@
         "production_deploy"
       ],
       "repository_id": 1475139696,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/django",
@@ -2790,8 +2806,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2806,8 +2820,10 @@
         "production_deploy"
       ],
       "repository_id": 1475131637,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/system-design-primer",
@@ -2820,8 +2836,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2836,8 +2850,10 @@
         "production_deploy"
       ],
       "repository_id": 1475085554,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/tailwindcss",
@@ -2910,8 +2926,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2926,8 +2940,10 @@
         "production_deploy"
       ],
       "repository_id": 1473795681,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/freeradius-server",
@@ -2940,8 +2956,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2956,8 +2970,10 @@
         "production_deploy"
       ],
       "repository_id": 1473805290,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/firecrawl",
@@ -2970,8 +2986,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -2986,8 +3000,10 @@
         "production_deploy"
       ],
       "repository_id": 1473786347,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/scikit-learn",
@@ -3000,8 +3016,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3016,8 +3030,10 @@
         "production_deploy"
       ],
       "repository_id": 1475145167,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/material-ui",
@@ -3030,8 +3046,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3046,8 +3060,10 @@
         "production_deploy"
       ],
       "repository_id": 1475135879,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/TRTT-README",
@@ -3150,8 +3166,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3166,8 +3180,10 @@
         "production_deploy"
       ],
       "repository_id": 1473787037,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/NextChat",
@@ -3180,8 +3196,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3196,8 +3210,10 @@
         "production_deploy"
       ],
       "repository_id": 1475090887,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/coding-interview-university",
@@ -3210,8 +3226,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3226,8 +3240,10 @@
         "production_deploy"
       ],
       "repository_id": 1475053866,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/claw-code",
@@ -3240,8 +3256,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3256,8 +3270,10 @@
         "production_deploy"
       ],
       "repository_id": 1475071594,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/vue",
@@ -3270,8 +3286,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3286,8 +3300,10 @@
         "production_deploy"
       ],
       "repository_id": 1475132788,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/tailwind-nextjs-starter-blog",
@@ -3360,8 +3376,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3376,8 +3390,10 @@
         "production_deploy"
       ],
       "repository_id": 1475131379,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/cpp-practice",
@@ -3390,8 +3406,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3406,8 +3420,10 @@
         "production_deploy"
       ],
       "repository_id": 1475060967,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/RepData_PeerAssessment1",
@@ -3420,8 +3436,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3436,8 +3450,10 @@
         "production_deploy"
       ],
       "repository_id": 1475129726,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/newspaper-bot-tg",
@@ -3446,12 +3462,10 @@
       "archived": false,
       "description": null,
       "role": "newspaper-bot-fork-candidate",
-      "integration_status": "security_review_required",
+      "integration_status": "discovered_not_enrolled",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3465,9 +3479,19 @@
         "live_publish",
         "production_deploy"
       ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
+      ],
       "repository_id": 1475777131,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/markdown-core",
@@ -3570,8 +3594,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3586,8 +3608,10 @@
         "production_deploy"
       ],
       "repository_id": 1475123154,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/three.js",
@@ -3600,8 +3624,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3616,8 +3638,10 @@
         "production_deploy"
       ],
       "repository_id": 1475129129,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/genomic-read-matching",
@@ -3630,8 +3654,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3646,8 +3668,10 @@
         "production_deploy"
       ],
       "repository_id": 1475061662,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/angular",
@@ -3660,8 +3684,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3676,8 +3698,10 @@
         "production_deploy"
       ],
       "repository_id": 1475143900,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/astro-paper",
@@ -3750,8 +3774,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3766,8 +3788,10 @@
         "production_deploy"
       ],
       "repository_id": 1473790592,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/vscode",
@@ -3780,8 +3804,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3796,8 +3818,10 @@
         "production_deploy"
       ],
       "repository_id": 1475123719,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/system-prompts-and-models-of-ai-tools",
@@ -3810,8 +3834,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3826,8 +3848,10 @@
         "production_deploy"
       ],
       "repository_id": 1475131845,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/spring-petclinic",
@@ -3840,8 +3864,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3856,8 +3878,10 @@
         "production_deploy"
       ],
       "repository_id": 1475136961,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/practice-python",
@@ -3870,8 +3894,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3886,8 +3908,10 @@
         "production_deploy"
       ],
       "repository_id": 1475056470,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/simple-java-maven-app",
@@ -3900,8 +3924,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -3916,8 +3938,10 @@
         "production_deploy"
       ],
       "repository_id": 1475132555,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/tenancy",
@@ -4080,8 +4104,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4096,8 +4118,10 @@
         "production_deploy"
       ],
       "repository_id": 1473804966,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/agent-browser",
@@ -4110,8 +4134,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4126,8 +4148,10 @@
         "production_deploy"
       ],
       "repository_id": 1473801307,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/rea",
@@ -4140,8 +4164,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4156,8 +4178,10 @@
         "production_deploy"
       ],
       "repository_id": 1475064704,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/SmartThingsPublic",
@@ -4170,8 +4194,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4186,8 +4208,10 @@
         "production_deploy"
       ],
       "repository_id": 1475075963,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/hermes-agent",
@@ -4200,8 +4224,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4216,8 +4238,10 @@
         "production_deploy"
       ],
       "repository_id": 1475084851,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/build-your-own-x",
@@ -4230,8 +4254,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4246,8 +4268,10 @@
         "production_deploy"
       ],
       "repository_id": 1475093035,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/proot-distro",
@@ -4320,8 +4344,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4336,8 +4358,10 @@
         "production_deploy"
       ],
       "repository_id": 1473796719,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/lubanovic-python",
@@ -4350,8 +4374,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4366,8 +4388,10 @@
         "production_deploy"
       ],
       "repository_id": 1475060492,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/awesome-travel-blogging",
@@ -4380,8 +4404,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4396,8 +4418,10 @@
         "production_deploy"
       ],
       "repository_id": 1475043707,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/IPSender",
@@ -4410,8 +4434,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4426,8 +4448,10 @@
         "production_deploy"
       ],
       "repository_id": 1475059343,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/opencode",
@@ -4440,8 +4464,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4456,8 +4478,10 @@
         "production_deploy"
       ],
       "repository_id": 1475137978,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/git",
@@ -4470,8 +4494,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4486,8 +4508,10 @@
         "production_deploy"
       ],
       "repository_id": 1475142075,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/mermaid-v13",
@@ -4620,8 +4644,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4636,8 +4658,10 @@
         "production_deploy"
       ],
       "repository_id": 1473794999,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/jekyll-now",
@@ -4650,8 +4674,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4666,8 +4688,10 @@
         "production_deploy"
       ],
       "repository_id": 1475132065,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/linux",
@@ -4680,8 +4704,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4696,8 +4718,10 @@
         "production_deploy"
       ],
       "repository_id": 1475083933,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/barebones",
@@ -4710,8 +4734,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4726,8 +4748,10 @@
         "production_deploy"
       ],
       "repository_id": 1475062732,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/ECC",
@@ -4740,8 +4764,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4756,8 +4778,10 @@
         "production_deploy"
       ],
       "repository_id": 1475122697,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/public-apis",
@@ -4770,8 +4794,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4786,8 +4808,10 @@
         "production_deploy"
       ],
       "repository_id": 1475091316,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/free-nextjs-admin-dashboard",
@@ -4920,8 +4944,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4936,8 +4958,10 @@
         "production_deploy"
       ],
       "repository_id": 1473783332,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/OpenMausBot",
@@ -4950,8 +4974,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4966,8 +4988,10 @@
         "production_deploy"
       ],
       "repository_id": 1473794065,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/css-exercises",
@@ -4980,8 +5004,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -4996,8 +5018,10 @@
         "production_deploy"
       ],
       "repository_id": 1475072109,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/docs",
@@ -5010,8 +5034,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5026,8 +5048,10 @@
         "production_deploy"
       ],
       "repository_id": 1475081869,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/models",
@@ -5040,8 +5064,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5056,8 +5078,10 @@
         "production_deploy"
       ],
       "repository_id": 1475123388,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/DO180-apps",
@@ -5070,8 +5094,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5086,8 +5108,10 @@
         "production_deploy"
       ],
       "repository_id": 1475125502,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/docker-ghost-template",
@@ -5100,8 +5124,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5116,8 +5138,10 @@
         "production_deploy"
       ],
       "repository_id": 1475059956,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/casper-startup-next-door",
@@ -5130,8 +5154,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5146,8 +5168,10 @@
         "production_deploy"
       ],
       "repository_id": 1475056175,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/stimulus",
@@ -5190,8 +5214,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5206,8 +5228,10 @@
         "production_deploy"
       ],
       "repository_id": 1475130672,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/termux-tools",
@@ -5280,8 +5304,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5296,8 +5318,10 @@
         "production_deploy"
       ],
       "repository_id": 1475057674,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/websites",
@@ -5310,8 +5334,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5326,8 +5348,10 @@
         "production_deploy"
       ],
       "repository_id": 1475080859,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/practice-go",
@@ -5340,8 +5364,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5356,8 +5378,10 @@
         "production_deploy"
       ],
       "repository_id": 1475060135,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/daily_stock_analysis",
@@ -5370,8 +5394,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5386,8 +5408,10 @@
         "production_deploy"
       ],
       "repository_id": 1475087596,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/free-programming-books-zh_CN",
@@ -5400,8 +5424,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5416,8 +5438,10 @@
         "production_deploy"
       ],
       "repository_id": 1475142294,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/generative-ai-for-beginners",
@@ -5430,8 +5454,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5446,8 +5468,10 @@
         "production_deploy"
       ],
       "repository_id": 1475083684,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/it-cert-automation-practice",
@@ -5460,8 +5484,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5476,8 +5498,10 @@
         "production_deploy"
       ],
       "repository_id": 1475121005,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/gatherpress",
@@ -5490,8 +5514,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5506,8 +5528,10 @@
         "production_deploy"
       ],
       "repository_id": 1473803640,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/impeccable",
@@ -5520,8 +5544,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5536,8 +5558,10 @@
         "production_deploy"
       ],
       "repository_id": 1473799836,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/nanoclaw",
@@ -5580,8 +5604,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5596,8 +5618,10 @@
         "production_deploy"
       ],
       "repository_id": 1475122061,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/flutter",
@@ -5610,8 +5634,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5626,8 +5648,10 @@
         "production_deploy"
       ],
       "repository_id": 1475136122,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/Complete-Python-3-Bootcamp",
@@ -5640,8 +5664,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5656,8 +5678,10 @@
         "production_deploy"
       ],
       "repository_id": 1475073235,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/spring-boot",
@@ -5670,8 +5694,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5686,8 +5708,10 @@
         "production_deploy"
       ],
       "repository_id": 1475125145,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/freeCodeCamp",
@@ -5700,8 +5724,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5716,8 +5738,10 @@
         "production_deploy"
       ],
       "repository_id": 1475118705,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/mall",
@@ -5730,8 +5754,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5746,8 +5768,10 @@
         "production_deploy"
       ],
       "repository_id": 1475140169,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/avatar-service",
@@ -5760,8 +5784,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5776,8 +5798,10 @@
         "production_deploy"
       ],
       "repository_id": 1475062389,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/framework",
@@ -5790,8 +5814,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5806,8 +5828,10 @@
         "production_deploy"
       ],
       "repository_id": 1473802829,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/codex-autorunner",
@@ -5880,8 +5904,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5896,8 +5918,10 @@
         "production_deploy"
       ],
       "repository_id": 1475778015,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/superpowers",
@@ -5910,8 +5934,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5926,8 +5948,10 @@
         "production_deploy"
       ],
       "repository_id": 1473784251,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/awesome-cheatsheet",
@@ -5940,8 +5964,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -5956,8 +5978,10 @@
         "production_deploy"
       ],
       "repository_id": 1475055875,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/pretender",
@@ -6060,8 +6084,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6076,8 +6098,10 @@
         "production_deploy"
       ],
       "repository_id": 1471738231,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/plugins",
@@ -6090,8 +6114,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6106,8 +6128,10 @@
         "production_deploy"
       ],
       "repository_id": 1473785838,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/last30days-skill",
@@ -6120,8 +6144,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6136,8 +6158,10 @@
         "production_deploy"
       ],
       "repository_id": 1473787884,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/app-store-compliance",
@@ -6150,8 +6174,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6166,8 +6188,10 @@
         "production_deploy"
       ],
       "repository_id": 1473788591,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/t3code",
@@ -6180,8 +6204,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6196,8 +6218,10 @@
         "production_deploy"
       ],
       "repository_id": 1473794433,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/dio-lab-open-source",
@@ -6210,8 +6234,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6226,8 +6248,10 @@
         "production_deploy"
       ],
       "repository_id": 1475085066,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/cpython",
@@ -6240,8 +6264,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6256,8 +6278,10 @@
         "production_deploy"
       ],
       "repository_id": 1475129991,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/react",
@@ -6270,8 +6294,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6286,8 +6308,10 @@
         "production_deploy"
       ],
       "repository_id": 1475093231,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/tutorials",
@@ -6300,8 +6324,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6316,8 +6338,10 @@
         "production_deploy"
       ],
       "repository_id": 1475092335,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/termux-boot",
@@ -6416,12 +6440,10 @@
       "archived": false,
       "description": null,
       "role": "profile-hub",
-      "integration_status": "pilot_candidate",
+      "integration_status": "discovered_not_enrolled",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6435,9 +6457,19 @@
         "live_publish",
         "production_deploy"
       ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
+      ],
       "repository_id": 529331693,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/spark",
@@ -6450,8 +6482,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6466,8 +6496,10 @@
         "production_deploy"
       ],
       "repository_id": 1475140460,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/digraph-degree-distribution",
@@ -6480,8 +6512,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6496,8 +6526,10 @@
         "production_deploy"
       ],
       "repository_id": 1475061898,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/sentiment-classifier-service",
@@ -6510,8 +6542,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6526,8 +6556,10 @@
         "production_deploy"
       ],
       "repository_id": 1475062189,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/qmk_firmware",
@@ -6540,8 +6572,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6556,8 +6586,10 @@
         "production_deploy"
       ],
       "repository_id": 1475123545,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/lecture-reference",
@@ -6570,8 +6602,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6586,8 +6616,10 @@
         "production_deploy"
       ],
       "repository_id": 1475056306,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/pm-slop",
@@ -6660,8 +6692,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6676,8 +6706,10 @@
         "production_deploy"
       ],
       "repository_id": 1475052464,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/bitcoin",
@@ -6690,8 +6722,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6706,8 +6736,10 @@
         "production_deploy"
       ],
       "repository_id": 1475126516,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/Ghost-Downloader-3",
@@ -6720,8 +6752,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6736,8 +6766,10 @@
         "production_deploy"
       ],
       "repository_id": 1473789959,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/practice-c",
@@ -6750,8 +6782,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6766,8 +6796,10 @@
         "production_deploy"
       ],
       "repository_id": 1475057218,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/tensorflow",
@@ -6780,8 +6812,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6796,8 +6826,10 @@
         "production_deploy"
       ],
       "repository_id": 1475081095,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/ProgrammingAssignment2",
@@ -6810,8 +6842,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6826,8 +6856,10 @@
         "production_deploy"
       ],
       "repository_id": 1475064345,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/roundhouse",
@@ -6960,8 +6992,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -6976,8 +7006,10 @@
         "production_deploy"
       ],
       "repository_id": 1475051192,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/dotfiles",
@@ -6990,8 +7022,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7006,8 +7036,10 @@
         "production_deploy"
       ],
       "repository_id": 1475141708,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/developer-roadmap",
@@ -7020,8 +7052,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7036,8 +7066,10 @@
         "production_deploy"
       ],
       "repository_id": 1475122937,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/undici",
@@ -7050,8 +7082,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7066,8 +7096,10 @@
         "production_deploy"
       ],
       "repository_id": 1473804684,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/saas-starter",
@@ -7256,12 +7288,10 @@
       "archived": false,
       "description": null,
       "role": "news-bot-project",
-      "integration_status": "security_review_required",
+      "integration_status": "discovered_not_enrolled",
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7275,9 +7305,19 @@
         "live_publish",
         "production_deploy"
       ],
+      "classification_basis": "Owner project context and accessible GitHub repository metadata; source contents, fork/upstream, license, CI and security still require per-repository review.",
+      "next_review": [
+        "README and source structure",
+        "fork/upstream and license",
+        "workflows and least-privilege permissions",
+        "dependencies and security",
+        "capability contract and owner-approved enrollment"
+      ],
       "repository_id": 1397728099,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/docker-nuke",
@@ -7290,8 +7330,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7306,8 +7344,10 @@
         "production_deploy"
       ],
       "repository_id": 1475057558,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/ExData_Plotting1",
@@ -7320,8 +7360,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7336,8 +7374,10 @@
         "production_deploy"
       ],
       "repository_id": 1475091552,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/text-to-diagram-site",
@@ -7380,8 +7420,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7396,8 +7434,10 @@
         "production_deploy"
       ],
       "repository_id": 1475060825,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/Casper",
@@ -7410,8 +7450,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7426,8 +7464,10 @@
         "production_deploy"
       ],
       "repository_id": 1475059609,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/n8n",
@@ -7440,8 +7480,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7456,8 +7494,10 @@
         "production_deploy"
       ],
       "repository_id": 1475084179,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/DefinitelyTyped",
@@ -7470,8 +7510,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7486,8 +7524,10 @@
         "production_deploy"
       ],
       "repository_id": 1475139397,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/AutoGPT",
@@ -7500,8 +7540,6 @@
       "runtime_enabled": false,
       "origin_and_license_review": "required",
       "permissions_review": "required",
-      "security_review": "required",
-      "capability_contract": "required",
       "allowed_operations": [
         "inspect",
         "dry_run"
@@ -7516,8 +7554,10 @@
         "production_deploy"
       ],
       "repository_id": 1475122439,
-      "is_fork": true,
-      "inventory_verified_at": "2026-12-08"
+      "inventory_verified_at": "2026-12-08",
+      "security_review": "required",
+      "capability_contract": "required",
+      "is_fork": true
     },
     {
       "repository": "TRTT-VOYAGE/rails",
@@ -7582,7 +7622,30 @@
     "duplicate_repository_ids": 0,
     "repository_id_mismatches_for_existing_records": 0,
     "inventory_scope": "All results returned by the owner-scoped GitHub fork:true search at reconciliation time. This establishes search-snapshot completeness, not source/license/security audit completion.",
-    "reconciled_at": "2026-12-08"
+    "reconciled_at": "2026-12-08",
+    "renamed_aliases": [
+      {
+        "from": "TRTT-VOYAGE/langchain",
+        "to": "TRTT-VOYAGE/TRTT-LANGCHIAN",
+        "id": 1475921272
+      },
+      {
+        "from": "TRTT-VOYAGE/trttvoyage-smart-invoice-saas",
+        "to": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+        "id": 1475402329
+      },
+      {
+        "from": "TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey",
+        "to": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+        "id": 1474749756
+      },
+      {
+        "from": "TRTT-VOYAGE/trttvoyage-ashes-fall-king",
+        "to": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+        "id": 1474891277
+      }
+    ],
+    "unmatched_historical_records": 12
   },
   "integration_policy": {
     "control_plane": "DR-DK-SOVEREIGN-AI-OS",
@@ -7633,7 +7696,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/trtt-rise-from-ashes-studio",
@@ -7671,7 +7734,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/langchain",
@@ -7699,9 +7762,10 @@
         "production_deploy"
       ],
       "inventory_verified_at": "2026-11-28",
-      "reconciliation_status": "not_in_current_fork_search",
+      "reconciliation_status": "renamed_alias",
+      "renamed_to": "TRTT-VOYAGE/TRTT-LANGCHIAN",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "GitHub repository ID matches the current name; preserved as a rename alias."
     },
     {
       "repository": "TRTT-VOYAGE/Travelpayout",
@@ -7731,7 +7795,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/trtt-voyage-affiliate-compass",
@@ -7769,7 +7833,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "UNRESOLVED/1436342111",
@@ -7802,7 +7866,7 @@
       ],
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG",
@@ -7840,7 +7904,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/trttvoyage-smart-invoice-saas",
@@ -7876,9 +7940,10 @@
       ],
       "repository_id": 1475402329,
       "inventory_verified_at": "2026-11-28",
-      "reconciliation_status": "not_in_current_fork_search",
+      "reconciliation_status": "renamed_alias",
+      "renamed_to": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "GitHub repository ID matches the current name; preserved as a rename alias."
     },
     {
       "repository": "TRTT-VOYAGE/trtt-ai",
@@ -7916,7 +7981,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/trttvoyage--muse-diary",
@@ -7954,7 +8019,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/diamond-raja-diamond-king-learning-journey",
@@ -7990,9 +8055,10 @@
       ],
       "repository_id": 1474749756,
       "inventory_verified_at": "2026-11-28",
-      "reconciliation_status": "not_in_current_fork_search",
+      "reconciliation_status": "renamed_alias",
+      "renamed_to": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "GitHub repository ID matches the current name; preserved as a rename alias."
     },
     {
       "repository": "TRTT-VOYAGE/Hello-World",
@@ -8022,7 +8088,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/trtt-muse-gift",
@@ -8060,7 +8126,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/AMAZON",
@@ -8090,7 +8156,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/Spoon-Knife",
@@ -8120,7 +8186,7 @@
       "inventory_verified_at": "2026-11-28",
       "reconciliation_status": "not_in_current_fork_search",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "Preserved for history; absent from current owner-scoped fork:true search. No deletion inferred."
     },
     {
       "repository": "TRTT-VOYAGE/trttvoyage-ashes-fall-king",
@@ -8156,9 +8222,10 @@
       ],
       "repository_id": 1474891277,
       "inventory_verified_at": "2026-11-28",
-      "reconciliation_status": "not_in_current_fork_search",
+      "reconciliation_status": "renamed_alias",
+      "renamed_to": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
       "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "Preserved for history; not present in the current owner-scoped fork:true search. Do not delete without owner review."
+      "reconciliation_note": "GitHub repository ID matches the current name; preserved as a rename alias."
     }
   ]
 }
