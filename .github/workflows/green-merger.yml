@@ -1,0 +1,31 @@
+name: DR-DK Green Merger Scenario
+
+on:
+  pull_request:
+    types: [opened, synchronize, labeled, ready_for_review]
+  check_suite:
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  verify-and-merge:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Truth & Quality Verification
+        run: |
+          echo "Verifying files and repository rules..."
+          # Add your real test commands here (e.g., npm test or pytest)
+
+      - name: Enable GitHub Auto-Merge (When Green)
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr merge "${{ github.event.pull_request.html_url }}" --auto --squash
