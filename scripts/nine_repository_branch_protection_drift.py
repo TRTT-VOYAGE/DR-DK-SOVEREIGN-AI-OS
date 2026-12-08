@@ -122,7 +122,9 @@ def validate_snapshot(snapshot: dict[str, Any]) -> None:
             protection = item.get("branch_protection")
             if not isinstance(protection, dict) or not isinstance(protection.get("protected"), bool):
                 raise MonitorError("observed branch protection must include a boolean protected value")
-            if not isinstance(protection.get("required_status_check_contexts"), list):
+            if protection.get("required_status_checks_status") not in ("observed", "unavailable"):
+                raise MonitorError("required_status_checks_status must be observed or unavailable")
+            if protection["required_status_checks_status"] == "observed" and not isinstance(protection.get("required_status_check_contexts"), list):
                 raise MonitorError("required status check contexts must be a list")
         sha = item.get("main_commit_sha")
         if sha is not None and (not isinstance(sha, str) or not SHA_RE.fullmatch(sha)):
@@ -216,10 +218,16 @@ def collect_live_snapshot(
             protection = branch.get("protection") or {}
             checks = protection.get("required_status_checks") or {}
             item["branch_status"] = "observed"
+            checks_observed = (
+                isinstance(checks, dict)
+                and isinstance(checks.get("enforcement_level"), str)
+                and isinstance(checks.get("contexts"), list)
+            )
             item["branch_protection"] = {
                 "protected": branch.get("protected") if isinstance(branch.get("protected"), bool) else None,
-                "required_status_checks_enforcement": checks.get("enforcement_level"),
-                "required_status_check_contexts": sorted(checks.get("contexts", [])),
+                "required_status_checks_status": "observed" if checks_observed else "unavailable",
+                "required_status_checks_enforcement": checks.get("enforcement_level") if checks_observed else None,
+                "required_status_check_contexts": sorted(checks.get("contexts", [])) if checks_observed else [],
             }
             if item["branch_protection"]["protected"] is None:
                 item["branch_status"] = "unavailable"
@@ -287,11 +295,16 @@ def compare_snapshots(baseline: dict[str, Any], current: dict[str, Any]) -> dict
         if before.get("branch_status") != "observed" or after.get("branch_status") != "observed":
             unknown.append("main branch protection cannot be compared")
         else:
-            for field in ("protected", "required_status_checks_enforcement", "required_status_check_contexts"):
-                old_value = before["branch_protection"].get(field)
-                new_value = after["branch_protection"].get(field)
-                if old_value != new_value:
-                    drift.append(f"{field}: {old_value!r} -> {new_value!r}")
+            old_checks_status = before["branch_protection"].get("required_status_checks_status")
+            new_checks_status = after["branch_protection"].get("required_status_checks_status")
+            if old_checks_status != "observed" or new_checks_status != "observed":
+                unknown.append("required status checks cannot be compared")
+            else:
+                for field in ("required_status_checks_enforcement", "required_status_check_contexts"):
+                    old_value = before["branch_protection"].get(field)
+                    new_value = after["branch_protection"].get(field)
+                    if old_value != new_value:
+                        drift.append(f"{field}: {old_value!r} -> {new_value!r}")
         old_rules, new_rules = before["rulesets"], after["rulesets"]
         if old_rules.get("status") != "observed" or new_rules.get("status") != "observed":
             unknown.append("repository rulesets are not fully observable")
