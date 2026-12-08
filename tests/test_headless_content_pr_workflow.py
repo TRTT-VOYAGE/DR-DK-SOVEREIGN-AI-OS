@@ -26,8 +26,8 @@ class HeadlessContentPrWorkflowTests(unittest.TestCase):
         proposal = self.source.split("  open-draft-review-pr:", 1)[1]
         self.assertIn("contents: write", proposal)
         self.assertIn("pull-requests: write", proposal)
-        self.assertIn("actions/download-artifact@v4", proposal)
-        self.assertIn("peter-evans/create-pull-request@v7", proposal)
+        self.assertIn("actions/download-artifact@v8", proposal)
+        self.assertIn("peter-evans/create-pull-request@v8", proposal)
         self.assertIn("draft: true", proposal)
         self.assertIn("automation/headless-content-review", proposal)
 
