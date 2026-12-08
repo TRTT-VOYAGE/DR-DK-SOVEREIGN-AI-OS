@@ -31,6 +31,7 @@ def snapshot():
                 "branch_status": "observed",
                 "branch_protection": {
                     "protected": False,
+                    "required_status_checks_status": "observed",
                     "required_status_checks_enforcement": "off",
                     "required_status_check_contexts": [],
                 },
@@ -107,6 +108,16 @@ class NineRepositoryProtectionDriftTests(unittest.TestCase):
         ]
         result = compare_snapshots(before, after)
         self.assertEqual(result["repositories"][0]["state"], "DRIFT")
+
+
+    def test_missing_required_check_metadata_is_unknown_not_false_drift(self):
+        before = snapshot()
+        after = snapshot()
+        after["repositories"][0]["branch_protection"]["required_status_checks_status"] = "unavailable"
+        after["repositories"][0]["branch_protection"]["required_status_checks_enforcement"] = None
+        result = compare_snapshots(before, after)
+        self.assertEqual(result["repositories"][0]["state"], "UNKNOWN")
+        self.assertEqual(result["counts"]["DRIFT"], 0)
 
     def test_unavailable_private_rulesets_are_unknown_not_empty(self):
         before = snapshot()
