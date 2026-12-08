@@ -35,7 +35,14 @@ class OsAiWorkerTests(unittest.TestCase):
     def test_builds_manifest_and_report_with_repository_checks(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "README.md").write_text("# Project\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                "# Project\n\n## Code Overview\nArchitecture and setup.\n"
+                "## Original Creator & Upstream Attribution\n"
+                "Original project: opencv/opencv\n"
+                "Upstream: https://github.com/opencv/opencv\n"
+                "Licence: Apache-2.0\n",
+                encoding="utf-8",
+            )
             (root / "LICENSE").write_text("License text\n", encoding="utf-8")
             (root / "package.json").write_text('{"name":"sample"}\n', encoding="utf-8")
             workflow_dir = root / ".github" / "workflows"
@@ -80,7 +87,7 @@ class OsAiWorkerTests(unittest.TestCase):
         event["repository"]["parent"] = {"full_name": "upstream/project"}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "README.md").write_text("# Project\\n", encoding="utf-8")
+            (root / "README.md").write_text("# Project\n", encoding="utf-8")
             _, report, _, _ = build_artifacts(event, "123", "1", root=root)
             provenance = report["checks"]["upstream_provenance"]
             self.assertFalse(provenance["upstream_license_metadata_available"])
