@@ -54,6 +54,13 @@ class OsAiWorkerTests(unittest.TestCase):
             self.assertTrue(report["checks"]["license_file_present"])
             self.assertEqual(report["checks"]["github_actions_workflows"], ["ci.yml"])
             self.assertEqual(report["checks"]["project_manifests"], ["package.json"])
+            self.assertEqual(report["checks"]["root_lockfiles"], ["package-lock.json"])
+            self.assertEqual(report["checks"]["governance"], {
+                "codeowners_present": True,
+                "security_policy_present": True,
+                "dependabot_config_present": True,
+            })
+            self.assertEqual(report["checks"]["warnings"], [])
 
     def test_preserves_existing_manifest_fields(self):
         with tempfile.TemporaryDirectory() as directory:
