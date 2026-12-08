@@ -295,6 +295,11 @@ def compare_snapshots(baseline: dict[str, Any], current: dict[str, Any]) -> dict
         if before.get("branch_status") != "observed" or after.get("branch_status") != "observed":
             unknown.append("main branch protection cannot be compared")
         else:
+            if before["branch_protection"].get("protected") != after["branch_protection"].get("protected"):
+                drift.append(
+                    f"protected: {before['branch_protection'].get('protected')!r} -> "
+                    f"{after['branch_protection'].get('protected')!r}"
+                )
             old_checks_status = before["branch_protection"].get("required_status_checks_status")
             new_checks_status = after["branch_protection"].get("required_status_checks_status")
             if old_checks_status != "observed" or new_checks_status != "observed":
