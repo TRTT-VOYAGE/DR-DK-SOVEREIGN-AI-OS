@@ -4,6 +4,7 @@ from scripts.rollout_worker_receivers import (
     is_owned_active_fork,
     select_targets,
     validate_receiver_template,
+    validate_worker_template,
 )
 
 
@@ -42,16 +43,28 @@ class FleetReceiverRolloutTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             select_targets([repo("one")], "SINGLE_REPO", "")
 
-    def test_receiver_template_is_owner_gated_and_receipt_only(self):
+    def test_receiver_template_is_owner_gated_pr_only_worker(self):
         template = """repository_dispatch:
 types: [drdk-os-command]
 if: github.event.sender.login == 'TRTT-VOYAGE'
-RECEIPT_ONLY_NOT_EXECUTED
+python3 .github/os-ai/worker.py
+gh pr create
 Owner review and merge are required.
 """
         validate_receiver_template(template)
         with self.assertRaises(ValueError):
             validate_receiver_template(template + "gh pr merge --auto")
+
+    def test_worker_template_has_one_allowlisted_health_task(self):
+        worker = """SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}
+def validate_dispatch_event(event): pass
+def build_artifacts(event, run_id, run_attempt): pass
+HEALTH_REPORT_GENERATED
+production_runtime_verified
+"""
+        validate_worker_template(worker)
+        with self.assertRaises(ValueError):
+            validate_worker_template(worker + "import subprocess")
 
 
 if __name__ == "__main__":
