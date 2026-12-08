@@ -17,10 +17,12 @@ on:
         default: opencv
         type: string
       task_command:
-        description: Receipt command slug (recorded only; never executed)
+        description: Select the fixed allowlisted repository health task
         required: true
         default: os-ai-health-and-rules-sync
-        type: string
+        type: choice
+        options:
+          - os-ai-health-and-rules-sync
       evidence_note:
         description: Founder note (maximum 500 characters)
         required: true
