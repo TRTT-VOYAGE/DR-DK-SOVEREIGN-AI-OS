@@ -5602,3 +5602,12 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - Live metadata check: all nine declared repositories resolve under owner `TRTT-VOYAGE`, default branch `main`, with authenticated admin/maintain/push/pull/triage permissions; visibility: seven public, two private.
 - Validation: GitHub Actions for this new branch/PR not yet run at log-write time; local tests NOT TESTED in this chat runtime. Runtime cross-repository integration NOT TESTED.
 - Safety: no default-branch write, merge, deploy, publish, deletion, secret mutation, or production setting change. Owner review required.
+
+## 2026-12-08 — README desired-state drift correction
+
+- Observed drift: README hero claimed "ELEVEN CORE REPOSITORIES" while the Owner-designated desired-state registry contains nine core repositories.
+- Corrected the hero to distinguish nine designated core repositories from broader fleet discovery.
+- Added a regression assertion preventing the stale eleven-core label from returning.
+- PR branch: `fix/readme-nine-core-repository-count-20261208`.
+- Tests: GitHub Actions pending PR; local tests NOT TESTED in this chat runtime.
+- Safety: documentation/test-only; no runtime, secrets, production settings, merge, or deployment changes.

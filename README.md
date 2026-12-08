@@ -34,7 +34,7 @@
 
 <p><strong>#Headless_AI-Powered_Content_Pipeline</strong></p>
 
-<p><strong>ONE GOVERNED OS · ELEVEN CORE REPOSITORIES · EVIDENCE BEFORE CLAIMS</strong></p>
+<p><strong>ONE GOVERNED OS · NINE DESIGNATED CORE REPOSITORIES · BROADER FLEET DISCOVERY SEPARATE · EVIDENCE BEFORE CLAIMS</strong></p>
 
 </div>
 

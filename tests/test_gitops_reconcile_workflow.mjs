@@ -44,3 +44,9 @@ test("desired-state dependency references resolve within the nine-repository reg
     for (const dependency of item.depends_on) assert.ok(names.has(dependency), `${item.repository} -> ${dependency}`);
   }
 });
+
+const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+test("README distinguishes nine designated core repositories from broader fleet discovery", () => {
+  assert.match(readme, /NINE DESIGNATED CORE REPOSITORIES/);
+  assert.doesNotMatch(readme, /ELEVEN CORE REPOSITORIES/);
+});
