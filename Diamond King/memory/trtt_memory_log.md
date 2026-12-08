@@ -5623,3 +5623,12 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Live metadata spot-check:** All nine designated repositories resolve under TRTT-VOYAGE with admin/maintain/push/pull/triage permissions; seven public and two private (DK-IDEAS-GODOWN and PRIVATE-VAULT); all nine default branches reported main.
 - **Validation:** GitHub Actions pending PR creation. Local execution in this chat runtime NOT TESTED.
 - **Status:** IMPLEMENTED ON FEATURE BRANCH; awaiting CI and Owner review.
+
+
+## 2026-12-08 — GitOps workflow YAML defect correction
+
+- **Related PR:** https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/491
+- **Finding:** Feature-branch read-back exposed literal escaped newline sequences in the workflow `add-paths` block and PR body. These would prevent the intended multiline YAML configuration from being expressed correctly.
+- **Correction:** Replace escaped newline text with actual YAML multiline block lines; normalize generated JSON newline string escaping; add a regression assertion against escaped multiline syntax.
+- **Validation:** Feature-branch read-back confirms actual multiline `add-paths` and body lines. GitHub Actions after correction: pending. Local tests: NOT TESTED.
+- **Status:** CORRECTED ON PR BRANCH; revalidation required before merge.
