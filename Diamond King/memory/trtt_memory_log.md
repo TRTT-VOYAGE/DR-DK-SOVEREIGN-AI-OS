@@ -5632,3 +5632,15 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - **Correction:** Replace escaped newline text with actual YAML multiline block lines; normalize generated JSON newline string escaping; add a regression assertion against escaped multiline syntax.
 - **Validation:** Feature-branch read-back confirms actual multiline `add-paths` and body lines. GitHub Actions after correction: pending. Local tests: NOT TESTED.
 - **Status:** CORRECTED ON PR BRANCH; revalidation required before merge.
+
+## 2026-12-08 — Live default-branch reconciliation for nine-core registry
+
+- **Control plane:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS
+- **Trigger:** GitOps follow-through after merging the nine-core desired-state registry.
+- **Observation:** Direct GitHub repository metadata reads verified all nine designated repositories are owned by TRTT-VOYAGE, accessible with admin/maintain/push/pull/triage permissions, not archived, and currently use `main` as the default branch. Seven are public and two are private.
+- **Drift found:** The desired-state registry named all nine repositories but omitted their verified default-branch contract.
+- **Change proposed:** Add `default_branch: main` to each registry entry and add a regression test requiring all nine entries to declare that observed branch contract.
+- **Scope:** Registry and test only; no target repository source changes, no runtime enrollment, no branch-protection change.
+- **Validation:** Live metadata reads PASS (9/9). GitHub Actions for the proposed change: pending. Local tests in this chat runtime: NOT TESTED.
+- **Safety:** Feature branch and PR only; no default-branch writes, merge, deploy, publish, deletion, secret access, or production setting changes.
+- **Status:** PROPOSED; Owner review required.
