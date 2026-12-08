@@ -78,7 +78,7 @@ def main() -> int:
             print(finding)
         return 1
     print(f"PASS: scanned {len(paths)} tracked path(s); no configured credential patterns found.")
-    print("LIMITATION: heuristic scan only; skipped oversized/binary files and cannot prove zero secrets.")
+    print("LIMITATION: heuristic scan only; rejects oversized files, skips binary/undecodable files, and cannot prove zero secrets.")
     return 0
 
 
