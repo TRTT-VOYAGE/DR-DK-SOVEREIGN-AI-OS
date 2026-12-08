@@ -96,6 +96,22 @@ def collect_checks(root: Path) -> dict[str, Any]:
             item.name for item in workflows_dir.iterdir()
             if item.is_file() and item.suffix.lower() in {".yml", ".yaml"}
         )
+    workflow_names = [name.lower() for name in workflow_files]
+    security_workflow_signals = {
+        "codeql_workflow_files": [name for name in workflow_files if "codeql" in name.lower()],
+        "secret_scanning_workflow_files": [
+            name for name in workflow_files
+            if any(token in name.lower() for token in ("gitleaks", "secret", "trufflehog"))
+        ],
+        "dependency_scanning_workflow_files": [
+            name for name in workflow_files
+            if any(token in name.lower() for token in ("dependabot", "dependency", "osv", "snyk"))
+        ],
+        "container_scanning_workflow_files": [
+            name for name in workflow_files
+            if any(token in name.lower() for token in ("trivy", "grype", "container-scan"))
+        ],
+    }
     manifests = [name for name in SOURCE_MANIFESTS if (root / name).is_file()]
     github_dir = root / ".github"
     governance_files = {
@@ -124,6 +140,14 @@ def collect_checks(root: Path) -> dict[str, Any]:
         warnings.append("NO_ROOT_LOCKFILE_DETECTED")
     if not workflow_files:
         warnings.append("GITHUB_ACTIONS_WORKFLOWS_MISSING")
+    if not security_workflow_signals["codeql_workflow_files"]:
+        warnings.append("CODEQL_WORKFLOW_NOT_DETECTED")
+    if not security_workflow_signals["secret_scanning_workflow_files"]:
+        warnings.append("SECRET_SCANNING_WORKFLOW_NOT_DETECTED")
+    if not security_workflow_signals["dependency_scanning_workflow_files"]:
+        warnings.append("DEPENDENCY_SCANNING_WORKFLOW_NOT_DETECTED")
+    if not security_workflow_signals["container_scanning_workflow_files"]:
+        warnings.append("CONTAINER_SCANNING_WORKFLOW_NOT_DETECTED")
     return {
         "readme_present": readme,
         "code_overview_present": code_overview_present,
@@ -134,6 +158,11 @@ def collect_checks(root: Path) -> dict[str, Any]:
         "licenses_directory_present": license_directory,
         "github_actions_workflow_count": len(workflow_files),
         "github_actions_workflows": workflow_files[:50],
+        "security_workflow_signals": security_workflow_signals,
+        "security_workflow_signal_note": (
+            "Filename-based workflow inventory only; it does not prove that a scanner is enabled, "
+            "configured correctly, or has completed a successful scan."
+        ),
         "project_manifests": manifests,
         "root_lockfiles": lockfiles[:50],
         "governance": governance_files,
