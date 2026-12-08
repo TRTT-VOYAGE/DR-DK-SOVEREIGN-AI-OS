@@ -4,17 +4,23 @@ on:
   workflow_dispatch:
     inputs:
       target_scope:
-        description: Install on all owned forks, or run one canary repository first
+        description: Install on one canary, one bounded batch of ten, or all enrolled owned forks
         required: true
         default: SINGLE_REPO
         type: choice
         options:
-          - ALL_OWNED_FORKS
           - SINGLE_REPO
+          - BATCH_10
+          - ALL_OWNED_FORKS
       repo_name:
         description: Exact repository name when SINGLE_REPO is selected
         required: false
         default: opencv
+        type: string
+      batch_index:
+        description: Zero-based deterministic batch number when BATCH_10 is selected
+        required: false
+        default: '0'
         type: string
 
 permissions:
@@ -41,4 +47,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.OS_AI_FLEET_TOKEN }}
           TARGET_SCOPE: ${{ inputs.target_scope }}
           TARGET_REPO: ${{ inputs.repo_name }}
+          TARGET_BATCH_INDEX: ${{ inputs.batch_index }}
         run: python3 scripts/rollout_worker_receivers.py
