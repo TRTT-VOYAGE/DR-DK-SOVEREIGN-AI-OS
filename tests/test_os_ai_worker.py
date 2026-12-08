@@ -1,0 +1,114 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from scripts.os_ai_worker import build_artifacts
+
+
+def valid_event():
+    return {
+        "sender": {"login": "TRTT-VOYAGE"},
+        "client_payload": {
+            "origin": "DR-DK-SOVEREIGN-AI-OS",
+            "command": "os-ai-health-and-rules-sync",
+            "note": "Owner-approved fleet health check",
+        },
+        "repository": {
+            "full_name": "TRTT-VOYAGE/opencv",
+            "owner": {"login": "TRTT-VOYAGE"},
+            "fork": True,
+            "archived": False,
+            "default_branch": "5.x",
+            "visibility": "public",
+            "parent": {"full_name": "opencv/opencv"},
+        },
+    }
+
+
+class OsAiWorkerTests(unittest.TestCase):
+    def test_builds_manifest_and_report_with_repository_checks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# Project\n", encoding="utf-8")
+            (root / "LICENSE").write_text("License text\n", encoding="utf-8")
+            (root / "package.json").write_text('{"name":"sample"}\n', encoding="utf-8")
+            workflow_dir = root / ".github" / "workflows"
+            workflow_dir.mkdir(parents=True)
+            (workflow_dir / "ci.yml").write_text("name: CI\n", encoding="utf-8")
+
+            manifest, report, manifest_path, report_path = build_artifacts(
+                valid_event(), "123456", "1",
+                root=root,
+                now=datetime(2026, 12, 8, tzinfo=timezone.utc),
+            )
+
+            self.assertEqual(manifest_path, ".github/os-ai/manifest.json")
+            self.assertEqual(report_path, ".github/os-ai/reports/health-123456-1.json")
+            self.assertEqual(manifest["repository"], "TRTT-VOYAGE/opencv")
+            self.assertEqual(manifest["upstream"], "opencv/opencv")
+            self.assertFalse(manifest["production_runtime_verified"])
+            self.assertEqual(report["result"], "HEALTH_REPORT_GENERATED")
+            self.assertTrue(report["checks"]["readme_present"])
+            self.assertTrue(report["checks"]["license_file_present"])
+            self.assertEqual(report["checks"]["github_actions_workflows"], ["ci.yml"])
+            self.assertEqual(report["checks"]["project_manifests"], ["package.json"])
+
+    def test_preserves_existing_manifest_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_dir = root / ".github" / "os-ai"
+            manifest_dir.mkdir(parents=True)
+            (manifest_dir / "manifest.json").write_text(
+                json.dumps({"owner_note": "keep this", "custom": {"enabled": True}}),
+                encoding="utf-8",
+            )
+            manifest, _, _, _ = build_artifacts(valid_event(), "123", "1", root=root)
+            self.assertEqual(manifest["owner_note"], "keep this")
+            self.assertEqual(manifest["custom"], {"enabled": True})
+
+    def test_rejects_non_owner_sender(self):
+        event = valid_event()
+        event["sender"]["login"] = "someone-else"
+        with self.assertRaisesRegex(ValueError, "sender"):
+            build_artifacts(event, "123", "1")
+
+    def test_rejects_unknown_command_even_when_slug_is_valid(self):
+        event = valid_event()
+        event["client_payload"]["command"] = "run-arbitrary-code"
+        with self.assertRaisesRegex(ValueError, "allowlist"):
+            build_artifacts(event, "123", "1")
+
+    def test_rejects_non_fork_or_wrong_owner(self):
+        event = valid_event()
+        event["repository"]["fork"] = False
+        with self.assertRaisesRegex(ValueError, "owned fork"):
+            build_artifacts(event, "123", "1")
+        event = valid_event()
+        event["repository"]["owner"]["login"] = "upstream-owner"
+        with self.assertRaisesRegex(ValueError, "owned fork"):
+            build_artifacts(event, "123", "1")
+
+    def test_rejects_archived_repositories(self):
+        event = valid_event()
+        event["repository"]["archived"] = True
+        with self.assertRaisesRegex(ValueError, "archived"):
+            build_artifacts(event, "123", "1")
+
+    def test_rejects_path_like_run_ids(self):
+        with self.assertRaisesRegex(ValueError, "numeric"):
+            build_artifacts(valid_event(), "../escape", "1")
+
+    def test_refuses_to_overwrite_unreadable_existing_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest_dir = root / ".github" / "os-ai"
+            manifest_dir.mkdir(parents=True)
+            (manifest_dir / "manifest.json").write_text("{invalid", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unreadable"):
+                build_artifacts(valid_event(), "123", "1", root=root)
+
+
+if __name__ == "__main__":
+    unittest.main()
