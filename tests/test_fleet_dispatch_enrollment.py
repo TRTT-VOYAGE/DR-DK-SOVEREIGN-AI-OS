@@ -1,6 +1,7 @@
 import unittest
 
-from scripts.dispatch_owned_forks import validate_registry_enrollment
+from scripts.dispatch_owned_forks import DEFAULT_TARGET_SCOPE as DISPATCH_DEFAULT_SCOPE, validate_registry_enrollment
+from scripts.rollout_worker_receivers import DEFAULT_TARGET_SCOPE as ROLLOUT_DEFAULT_SCOPE
 
 
 def approved_record(name="TRTT-VOYAGE/opencv"):
@@ -18,6 +19,10 @@ def approved_record(name="TRTT-VOYAGE/opencv"):
 
 
 class FleetDispatchEnrollmentTests(unittest.TestCase):
+    def test_both_dispatch_entrypoints_default_to_single_repo(self):
+        self.assertEqual(DISPATCH_DEFAULT_SCOPE, "SINGLE_REPO")
+        self.assertEqual(ROLLOUT_DEFAULT_SCOPE, "SINGLE_REPO")
+
     def test_allows_a_single_explicitly_reviewed_canary(self):
         registry = {"inventory_complete": False, "repository_records": [approved_record()]}
         validate_registry_enrollment(
