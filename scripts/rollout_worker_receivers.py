@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Open one review PR per owned fork to install the governed OS-AI receipt worker.
+
+The rollout never writes to a default branch and never merges a pull request.
+It uses only the GitHub REST API and a repository-scoped token supplied by
+GitHub Actions. No token value is printed.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+OWNER = "TRTT-VOYAGE"
+API = "https://api.github.com"
+RECEIVER_PATH = ".github/workflows/os-ai-worker-receiver.yml"
+BRANCH = "chore/os-ai-worker-receiver-v1"
+TEMPLATE_PATH = Path(__file__).resolve().parents[1] / ".github" / "templates" / "os-ai-worker-receiver.yml"
+
+
+class GitHubAPIError(RuntimeError):
+    def __init__(self, status: int, message: str):
+        super().__init__(message)
+        self.status = status
+
+
+class GitHubAPI:
+    def __init__(self, token: str):
+        if not token:
+            raise ValueError("GITHUB_TOKEN is required; configure OS_AI_FLEET_TOKEN in Actions secrets.")
+        self.token = token
+
+    def request(self, method: str, path: str, payload: dict[str, Any] | None = None) -> Any:
+        data = None if payload is None else json.dumps(payload).encode("utf-8")
+        request = urllib.request.Request(
+            API + path,
+            data=data,
+            method=method,
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {self.token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "Content-Type": "application/json",
+                "User-Agent": "DR-DK-Sovereign-AI-OS-Fleet-Rollout",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                raw = response.read()
+                return json.loads(raw.decode("utf-8")) if raw else None
+        except urllib.error.HTTPError as error:
+            raw = error.read().decode("utf-8", errors="replace")
+            try:
+                message = json.loads(raw).get("message", raw)
+            except json.JSONDecodeError:
+                message = raw
+            raise GitHubAPIError(error.code, str(message)) from error
+        except urllib.error.URLError as error:
+            raise RuntimeError(f"GitHub API network error: {error.reason}") from error
+
+
+def is_owned_active_fork(repo: dict[str, Any]) -> bool:
+    owner = (repo.get("owner") or {}).get("login")
+    permissions = repo.get("permissions") or {}
+    return (
+        owner == OWNER
+        and repo.get("fork") is True
+        and repo.get("archived") is False
+        and permissions.get("admin") is True
+    )
+
+
+def select_targets(repos: list[dict[str, Any]], scope: str, repo_name: str = "") -> list[dict[str, Any]]:
+    eligible = [repo for repo in repos if is_owned_active_fork(repo)]
+    if scope == "ALL_OWNED_FORKS":
+        return eligible
+    if scope == "SINGLE_REPO":
+        if not repo_name:
+            raise ValueError("repo_name is required when target_scope is SINGLE_REPO.")
+        matches = [repo for repo in eligible if repo.get("name") == repo_name]
+        if len(matches) != 1:
+            raise ValueError("SINGLE_REPO target must match exactly one active, admin-accessible TRTT-VOYAGE fork.")
+        return matches
+    raise ValueError("Unsupported target_scope.")
+
+
+def validate_receiver_template(content: str) -> None:
+    required = (
+        "repository_dispatch:",
+        "types: [drdk-os-command]",
+        "github.event.sender.login == 'TRTT-VOYAGE'",
+        "RECEIPT_ONLY_NOT_EXECUTED",
+        "Owner review and merge are required.",
+    )
+    if any(marker not in content for marker in required):
+        raise ValueError("Receiver template is missing a required governance marker.")
+    if "gh pr merge" in content or "--auto" in content or "eval " in content:
+        raise ValueError("Receiver template contains a forbidden auto-merge or dynamic execution pattern.")
+
+
+def list_owned_repositories(api: GitHubAPI) -> list[dict[str, Any]]:
+    repos: list[dict[str, Any]] = []
+    for page in range(1, 21):
+        batch = api.request("GET", f"/user/repos?affiliation=owner&per_page=100&page={page}&sort=full_name")
+        if not isinstance(batch, list):
+            raise RuntimeError("Unexpected GitHub repository-list response.")
+        repos.extend(batch)
+        if len(batch) < 100:
+            break
+    return repos
+
+
+def install_receiver(api: GitHubAPI, repo: dict[str, Any], template: str) -> str:
+    name = repo.get("name", "")
+    full_name = repo.get("full_name", f"{OWNER}/{name}")
+    base = repo.get("default_branch")
+    if not base or int(repo.get("size") or 0) == 0:
+        return "BLOCKED_EMPTY_OR_NO_DEFAULT_BRANCH"
+
+    encoded_path = urllib.parse.quote(RECEIVER_PATH, safe="/")
+    encoded_base = urllib.parse.quote(base, safe="")
+    content_path = f"/repos/{full_name}/contents/{encoded_path}?ref={encoded_base}"
+    try:
+        api.request("GET", content_path)
+        return "ALREADY_INSTALLED"
+    except GitHubAPIError as error:
+        if error.status != 404:
+            raise
+
+    branch_ref = urllib.parse.quote(BRANCH, safe="")
+    ref_path = f"/repos/{full_name}/git/ref/heads/{branch_ref}"
+    try:
+        api.request("GET", ref_path)
+        query = urllib.parse.urlencode({"state": "open", "head": f"{OWNER}:{BRANCH}", "base": base})
+        open_prs = api.request("GET", f"/repos/{full_name}/pulls?{query}")
+        if open_prs:
+            return f"PR_ALREADY_OPEN:{open_prs[0].get('html_url', '')}"
+        return "BLOCKED_BRANCH_EXISTS_WITHOUT_OPEN_PR"
+    except GitHubAPIError as error:
+        if error.status != 404:
+            raise
+
+    base_ref = urllib.parse.quote(base, safe="")
+    base_data = api.request("GET", f"/repos/{full_name}/git/ref/heads/{base_ref}")
+    base_sha = base_data["object"]["sha"]
+    api.request("POST", f"/repos/{full_name}/git/refs", {"ref": f"refs/heads/{BRANCH}", "sha": base_sha})
+
+    encoded = base64.b64encode(template.encode("utf-8")).decode("ascii")
+    api.request(
+        "PUT",
+        f"/repos/{full_name}/contents/{encoded_path}",
+        {
+            "message": "chore(os-ai): add governed dispatch receipt worker",
+            "content": encoded,
+            "branch": BRANCH,
+        },
+    )
+    body = (
+        "## OS-AI Worker Receiver\n"
+        "Adds an owner-signed repository_dispatch receiver that validates the event envelope, "
+        "records a JSON receipt, and opens this PR.\n\n"
+        "**Safety:** this worker records the command only. It does not execute arbitrary commands, "
+        "approve itself, enable auto-merge, or merge. Owner review and merge are required.\n"
+    )
+    try:
+        pr = api.request(
+            "POST",
+            f"/repos/{full_name}/pulls",
+            {"title": "OS-AI: add governed worker receipt", "head": BRANCH, "base": base, "body": body, "draft": False},
+        )
+        return f"PR_CREATED:{pr.get('html_url', '')}"
+    except GitHubAPIError as error:
+        if error.status == 422:
+            query = urllib.parse.urlencode({"state": "open", "head": f"{OWNER}:{BRANCH}", "base": base})
+            open_prs = api.request("GET", f"/repos/{full_name}/pulls?{query}")
+            if open_prs:
+                return f"PR_ALREADY_OPEN:{open_prs[0].get('html_url', '')}"
+        raise
+
+
+def main() -> int:
+    token = os.environ.get("GITHUB_TOKEN", "")
+    scope = os.environ.get("TARGET_SCOPE", "ALL_OWNED_FORKS")
+    repo_name = os.environ.get("TARGET_REPO", "").strip()
+    api = GitHubAPI(token)
+    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    validate_receiver_template(template)
+
+    repos = list_owned_repositories(api)
+    targets = select_targets(repos, scope, repo_name)
+    if scope == "ALL_OWNED_FORKS" and not targets:
+        print("BLOCKED: no active, admin-accessible owned forks were returned by GitHub.")
+        return 2
+
+    counts: dict[str, int] = {}
+    failures = 0
+    print(f"Inventory: {len(repos)} repositories visible to token; {len(targets)} eligible fork target(s).")
+    for index, repo in enumerate(targets, start=1):
+        full_name = repo.get("full_name", repo.get("name", "unknown"))
+        try:
+            status = install_receiver(api, repo, template)
+        except Exception as error:  # continue so one inaccessible fork does not hide the rest
+            status = f"FAIL:{type(error).__name__}:{error}"
+            failures += 1
+        key = status.split(":", 1)[0]
+        counts[key] = counts.get(key, 0) + 1
+        print(f"[{index}/{len(targets)}] {full_name}: {status}")
+        time.sleep(0.15)
+
+    print("SUMMARY: " + json.dumps({"eligible": len(targets), "failures": failures, "statuses": counts}, sort_keys=True))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
