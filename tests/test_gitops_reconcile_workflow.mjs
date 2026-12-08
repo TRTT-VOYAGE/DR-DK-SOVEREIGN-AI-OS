@@ -50,3 +50,9 @@ test("README distinguishes nine designated core repositories from broader fleet 
   assert.match(readme, /NINE DESIGNATED CORE REPOSITORIES/);
   assert.doesNotMatch(readme, /ELEVEN CORE REPOSITORIES/);
 });
+
+test("workflow runs desired-state reconciliation and includes its report in the PR", () => {
+  assert.match(workflow, /node scripts\/drdk_desired_state_reconcile\.mjs/);
+  assert.match(workflow, /inventory\/core-repository-reconciliation\.json/);
+  assert.match(workflow, /tests\/test_drdk_desired_state_reconcile\.mjs/);
+});
