@@ -31,3 +31,11 @@
 **Activation dependency:** an Owner/maintainer must configure DRDK_REPOSITORY_READ_TOKEN in repository Actions secrets with read-only access to the intended repositories. Do not paste the token into chat or commit it to source.
 
 **Not claimed:** this workflow does not yet reconcile application source code across all nine repositories, and it does not prove end-to-end runtime integration. It establishes a repeatable, review-gated metadata reconciliation loop as the first GitOps control-plane slice.
+
+## Nine-repository desired state
+
+The machine-readable target is `registry/desired-state-nine-core-repositories.json`. It declares the nine core repositories, their intended roles, logical dependency edges, reconciliation stages, and non-negotiable safety settings.
+
+The dependency edges describe intended architecture only. They are **not** evidence that repositories currently call one another or share a working runtime. Each edge must be promoted only after the relevant repository contract, least-privilege permissions, CI checks, and an end-to-end test are available.
+
+Reconciliation is repository-scoped: a detected drift creates a proposal in the affected repository. The control plane does not copy code into every repository, bulk-enroll repositories, or merge/deploy changes automatically. The registry itself is validated for exactly nine unique repositories, safe defaults, and resolvable dependency references.
