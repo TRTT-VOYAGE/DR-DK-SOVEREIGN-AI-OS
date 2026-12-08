@@ -55,6 +55,8 @@ class OsAiWorkerTests(unittest.TestCase):
             (root / "SECURITY.md").write_text("# Security\n", encoding="utf-8")
             (root / ".github" / "dependabot.yml").write_text("version: 2\n", encoding="utf-8")
             (workflow_dir / "ci.yml").write_text("name: CI\n", encoding="utf-8")
+            for workflow in ("codeql-analysis.yml", "gitleaks.yml", "dependency-review.yml", "trivy-container.yml"):
+                (workflow_dir / workflow).write_text("name: security check\n", encoding="utf-8")
 
             manifest, report, manifest_path, report_path = build_artifacts(
                 valid_event(), "123456", "1",
@@ -79,7 +81,16 @@ class OsAiWorkerTests(unittest.TestCase):
             self.assertTrue(report["checks"]["upstream_provenance"]["fork_spdx_matches_upstream"])
             self.assertTrue(all(report["checks"]["upstream_provenance"]["attribution_evidence"].values()))
             self.assertFalse(report["checks"]["upstream_provenance"]["legal_compatibility_reviewed"])
-            self.assertEqual(report["checks"]["github_actions_workflows"], ["ci.yml"])
+            self.assertEqual(
+                report["checks"]["security_workflow_signals"],
+                {
+                    "codeql_workflow_files": ["codeql-analysis.yml"],
+                    "secret_scanning_workflow_files": ["gitleaks.yml"],
+                    "dependency_scanning_workflow_files": ["dependency-review.yml"],
+                    "container_scanning_workflow_files": ["trivy-container.yml"],
+                },
+            )
+            self.assertIn("Filename-based workflow inventory only", report["checks"]["security_workflow_signal_note"])
             self.assertEqual(report["checks"]["project_manifests"], ["package.json"])
             self.assertEqual(report["checks"]["root_lockfiles"], ["package-lock.json"])
             self.assertEqual(report["checks"]["governance"], {
