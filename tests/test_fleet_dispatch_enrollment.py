@@ -1,7 +1,11 @@
 import unittest
 
 from scripts.dispatch_owned_forks import DEFAULT_TARGET_SCOPE as DISPATCH_DEFAULT_SCOPE, validate_registry_enrollment
-from scripts.rollout_worker_receivers import DEFAULT_TARGET_SCOPE as ROLLOUT_DEFAULT_SCOPE
+from scripts.rollout_worker_receivers import (
+    DEFAULT_TARGET_SCOPE as ROLLOUT_DEFAULT_SCOPE,
+    validate_registry_enrollment as ROLLOUT_VALIDATE_REGISTRY_ENROLLMENT,
+)
+from scripts.dispatch_owned_forks import validate_registry_enrollment as DISPATCH_VALIDATE_REGISTRY_ENROLLMENT
 
 
 def approved_record(name="TRTT-VOYAGE/opencv"):
@@ -22,6 +26,19 @@ class FleetDispatchEnrollmentTests(unittest.TestCase):
     def test_both_dispatch_entrypoints_default_to_single_repo(self):
         self.assertEqual(DISPATCH_DEFAULT_SCOPE, "SINGLE_REPO")
         self.assertEqual(ROLLOUT_DEFAULT_SCOPE, "SINGLE_REPO")
+
+    def test_dispatch_and_rollout_share_the_same_enrollment_gate(self):
+        self.assertIs(DISPATCH_VALIDATE_REGISTRY_ENROLLMENT, ROLLOUT_VALIDATE_REGISTRY_ENROLLMENT)
+
+    def test_blocks_receiver_rollout_for_discovered_repository(self):
+        record = approved_record()
+        record["integration_status"] = "discovered_not_enrolled"
+        with self.assertRaisesRegex(ValueError, "not explicitly enrolled"):
+            ROLLOUT_VALIDATE_REGISTRY_ENROLLMENT(
+                "SINGLE_REPO",
+                [{"full_name": "TRTT-VOYAGE/opencv"}],
+                {"repository_records": [record]},
+            )
 
     def test_allows_a_single_explicitly_reviewed_canary(self):
         registry = {"inventory_complete": False, "repository_records": [approved_record()]}

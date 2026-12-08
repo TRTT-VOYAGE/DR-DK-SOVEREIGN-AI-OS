@@ -95,6 +95,69 @@ def select_targets(repos: list[dict[str, Any]], scope: str, repo_name: str = "")
     raise ValueError("Unsupported target_scope.")
 
 
+REGISTRY_PATH = Path(__file__).resolve().parents[1] / "registry" / "repositories.json"
+
+
+def validate_registry_enrollment(
+    scope: str,
+    targets: list[dict[str, Any]],
+    registry: dict[str, Any],
+) -> None:
+    """Fail closed before installing a receiver unless every target is reviewed and enrolled."""
+    records = registry.get("repository_records")
+    if not isinstance(records, list):
+        raise ValueError("BLOCKED: repository registry has no valid repository_records list.")
+
+    by_name: dict[str, dict[str, Any]] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("BLOCKED: repository registry contains a malformed record.")
+        name = record.get("repository")
+        if not isinstance(name, str) or not name.startswith(OWNER + "/"):
+            continue
+        if name in by_name:
+            raise ValueError(f"BLOCKED: duplicate registry record for {name}.")
+        by_name[name] = record
+
+    target_names = {
+        repo.get("full_name", f"{OWNER}/{repo.get('name', '')}")
+        for repo in targets
+    }
+    if scope == "ALL_OWNED_FORKS":
+        if registry.get("inventory_complete") is not True:
+            raise ValueError("BLOCKED: fleet rollout requires inventory_complete=true.")
+        if registry.get("inventory_count") != len(records):
+            raise ValueError("BLOCKED: fleet rollout requires inventory_count to match registry records.")
+        registered_forks = {
+            name for name, record in by_name.items()
+            if record.get("is_fork") is True
+        }
+        if target_names != registered_forks:
+            raise ValueError("BLOCKED: selected rollout targets do not exactly match the complete registered fork inventory.")
+    elif scope != "SINGLE_REPO":
+        raise ValueError("BLOCKED: unsupported rollout scope.")
+
+    required_reviews = (
+        "origin_and_license_review",
+        "permissions_review",
+        "security_review",
+        "capability_contract",
+    )
+    for name in sorted(target_names):
+        record = by_name.get(name)
+        if record is None:
+            raise ValueError(f"BLOCKED: {name} has no explicit registry enrollment.")
+        if record.get("is_fork") is not True:
+            raise ValueError(f"BLOCKED: {name} is not recorded as an owned fork.")
+        if record.get("integration_status") != "enrolled" or record.get("runtime_enabled") is not True:
+            raise ValueError(f"BLOCKED: {name} is not explicitly enrolled with runtime_enabled=true.")
+        if "health_audit_pr" not in (record.get("allowed_operations") or []):
+            raise ValueError(f"BLOCKED: {name} does not allow the health_audit_pr operation.")
+        for field in required_reviews:
+            if record.get(field) != "passed":
+                raise ValueError(f"BLOCKED: {name} requires {field}=passed before rollout.")
+
+
 def validate_receiver_template(content: str) -> None:
     required = (
         "repository_dispatch:",
@@ -228,6 +291,8 @@ def main() -> int:
 
     repos = list_owned_repositories(api)
     targets = select_targets(repos, scope, repo_name)
+    registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    validate_registry_enrollment(scope, targets, registry)
     if scope == "ALL_OWNED_FORKS" and not targets:
         print("BLOCKED: no active, admin-accessible owned forks were returned by GitHub.")
         return 2
