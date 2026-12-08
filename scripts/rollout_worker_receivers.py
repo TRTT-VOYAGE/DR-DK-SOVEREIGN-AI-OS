@@ -118,7 +118,7 @@ def validate_worker_template(content: str) -> None:
     )
     if any(marker not in content for marker in required):
         raise ValueError("OS-AI worker template is missing an allowlisted health-audit marker.")
-    if any(marker in content for marker in ("subprocess.", "os.system(", "eval(", "exec(")):
+    if any(marker in content for marker in ("import subprocess", "from subprocess", "subprocess.", "os.system(", "eval(", "exec(")):
         raise ValueError("OS-AI worker template contains a forbidden dynamic execution primitive.")
 
 
