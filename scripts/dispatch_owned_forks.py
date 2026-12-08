@@ -22,6 +22,7 @@ RECEIVER_PATH = ".github/workflows/os-ai-worker-receiver.yml"
 WORKER_PATH = ".github/os-ai/worker.py"
 COMMAND_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}
+DEFAULT_TARGET_SCOPE = "SINGLE_REPO"
 REGISTRY_PATH = Path(__file__).resolve().parents[1] / "registry" / "repositories.json"
 
 
@@ -128,7 +129,7 @@ def dispatch_one(api: GitHubAPI, repo: dict[str, Any], payload: dict[str, Any]) 
 def main() -> int:
     command = os.environ.get("TASK_COMMAND", "")
     note = os.environ.get("EVIDENCE_NOTE", "")
-    scope = os.environ.get("TARGET_SCOPE", "ALL_OWNED_FORKS")
+    scope = os.environ.get("TARGET_SCOPE", DEFAULT_TARGET_SCOPE)
     repo_name = os.environ.get("TARGET_REPO", "").strip()
     token = os.environ.get("GITHUB_TOKEN", "")
     payload = validate_envelope(command, note)
