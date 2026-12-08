@@ -32,6 +32,7 @@ jobs:
           node --test tests/test_drdk_repository_network_inventory.mjs
           node --test tests/test_gitops_reconcile_workflow.mjs
           node --test tests/test_drdk_desired_state_reconcile.mjs
+          node --test tests/test_drdk_reconcile_cli_output.mjs
       - name: Require owner-approved read-only fleet credential
         env:
           DRDK_REPOSITORY_READ_TOKEN: ${{ secrets.DRDK_REPOSITORY_READ_TOKEN }}
