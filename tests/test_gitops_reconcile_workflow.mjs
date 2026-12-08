@@ -25,3 +25,22 @@ test("operating contract documents approval and non-destructive boundaries", () 
   assert.match(docs, /no auto-merge/i);
   assert.match(docs, /not proof of authorship/);
 });
+
+const desiredState = JSON.parse(await readFile(new URL("../registry/desired-state-nine-core-repositories.json", import.meta.url), "utf8"));
+test("desired-state registry contains exactly nine unique, safe core repositories", () => {
+  assert.equal(desiredState.repositories.length, 9);
+  const names = desiredState.repositories.map((item) => item.repository);
+  assert.equal(new Set(names).size, 9);
+  assert.ok(names.includes("TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"));
+  assert.ok(names.includes("TRTT-VOYAGE/DK-IDEAS-GODOWN"));
+  assert.ok(desiredState.repositories.every((item) => item.runtime_enabled === false));
+  assert.equal(desiredState.global_safety.direct_default_branch_writes, false);
+  assert.equal(desiredState.global_safety.auto_merge, false);
+  assert.equal(desiredState.global_safety.auto_deploy, false);
+});
+test("desired-state dependency references resolve within the nine-repository registry", () => {
+  const names = new Set(desiredState.repositories.map((item) => item.repository));
+  for (const item of desiredState.repositories) {
+    for (const dependency of item.depends_on) assert.ok(names.has(dependency), `${item.repository} -> ${dependency}`);
+  }
+});
