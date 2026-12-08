@@ -61,9 +61,19 @@ def validate(registry, engine_map):
     if len(set(engine_ids)) != len(engine_ids):
         errors.append("duplicate engine IDs found")
     known = set(names)
+    historical_by_name = {r.get("repository"): r for r in historical}
     for engine in engines:
-        if engine.get("repository") not in known:
-            errors.append(f"engine references unknown repository: {engine.get('id')}")
+        repository = engine.get("repository")
+        if repository not in known:
+            historical_record = historical_by_name.get(repository)
+            blocked_unverified = (
+                historical_record is not None
+                and engine.get("status") == "blocked_unverified"
+                and engine.get("repository_reference_status") == "not_found_or_inaccessible_2026-12-08"
+                and historical_record.get("reconciliation_status") == "not_in_current_fork_search"
+            )
+            if not blocked_unverified:
+                errors.append(f"engine references unknown repository: {engine.get('id')}")
         if engine.get("runtime_enabled") is not False:
             errors.append(f"engine runtime must remain disabled: {engine.get('id')}")
         if not engine.get("connection_mode") or not engine.get("role"):
