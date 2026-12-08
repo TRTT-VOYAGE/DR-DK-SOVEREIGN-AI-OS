@@ -1,4 +1,5 @@
 import unittest
+from urllib.parse import parse_qs, urlsplit
 
 from tools.repository_auditor import classify_link, extract_links, redact_url
 
@@ -22,8 +23,10 @@ class AuditorTests(unittest.TestCase):
         value = redact_url("https://example.com/path?token=abc&lang=bn&api_key=xyz")
         self.assertNotIn("abc", value)
         self.assertNotIn("xyz", value)
-        self.assertIn("[REDACTED]", value)
-        self.assertIn("lang=bn", value)
+        query = parse_qs(urlsplit(value).query)
+        self.assertEqual(query["token"], ["[REDACTED]"])
+        self.assertEqual(query["api_key"], ["[REDACTED]"])
+        self.assertEqual(query["lang"], ["bn"])
 
     def test_strips_url_userinfo(self):
         value = redact_url("https://user:pass@example.com/path")
