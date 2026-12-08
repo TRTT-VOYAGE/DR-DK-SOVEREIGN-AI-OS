@@ -5559,3 +5559,11 @@ Security and Quality Remediation — The-Rules and TRTT-Python-100 — 2026-12-0
 - PR state at follow-up: OPEN, mergeable=true, merged=false. Owner review/merge remains required.
 - Master Trigger run 47970142382: still IN_PROGRESS with no final conclusion/artifact visible at the last check; audit outcome remains NOT VERIFIED.
 - This follow-up records validation evidence without altering earlier memory entries.
+
+## 2026-12-08 — 251-repository inventory pagination correction
+
+- Follow-up discovery: the installed-repository search API returned pages 1–3 with 100 + 100 + 51 = 251 unique TRTT-VOYAGE repositories.
+- All 251 results reported owner login TRTT-VOYAGE and explicit admin=true, maintain=true, push=true, pull=true, triage=true; 247 public, 4 private, 0 archived; all had a default branch.
+- The earlier list_repositories call exposed only the first 100 and did not paginate successfully. The three-page installed-repository search resolves the inventory count to 251; the earlier 100-only limitation is superseded for inventory discovery.
+- Important limitation: installed-repository search results do not include fork, parent, or source metadata. Direct repository metadata reads confirmed fork=false for all nine designated repositories, but fork/upstream/license reconciliation for the remaining 242 repositories is NOT VERIFIED.
+- This correction is appended without changing prior evidence.
