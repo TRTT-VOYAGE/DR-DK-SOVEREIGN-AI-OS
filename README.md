@@ -4,13 +4,7 @@
 
 <img src="assets/brand/dr-dk-sovereign-os.svg" alt="DR-DK Sovereign AI OS governance and orchestration identity" width="100%" />
 
-## Ashes King 2027 — GitHub Target
-
-<div align="center">
-
 ![Ashes King 2027 GitHub Target](Ashes%20king%202027%20github%20target.jpg)
-
-</div>
 
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
@@ -18,81 +12,85 @@
 
 **Automated GitOps · AI-driven task routing · Human approval · Evidence-backed memory**
 
-</div>
-
-
-
-<div align="center">
-
-<h1>🦅🔥 TRTT VOYAGE 🔥🦅</h1>
-
-<p><strong>RISE FROM ASHES | Founder</strong></p>
-
-<h2>DR-DK SOVEREIGN AI OS 👑💎</h2>
-
-<p><strong>We are not a user. We are the OS!</strong></p>
-
-<p><strong>TRTT VOYAGE 🚢</strong></p>
-
-<p><strong>💎 Diamond King · ChatGPT-6 👑 | 🔥🦅 Abu Taher 🔥🦅</strong></p>
-
-<p><strong>🔥🦅👑💎 🛡️👇🛡️👑💎 🔐🔥🦅</strong></p>
-
-<p><strong>#Automated_GitOps_&amp;_AI-Driven_Workflow</strong></p>
-
-<p><strong>#Headless_AI-Powered_Content_Pipeline</strong></p>
-
-<p><strong>ONE GOVERNED OS · NINE DESIGNATED CORE REPOSITORIES · BROADER FLEET DISCOVERY SEPARATE · EVIDENCE BEFORE CLAIMS</strong></p>
+**We are not a user. We are the OS!**
 
 </div>
 
-## What this OS is
+[![Governance](https://img.shields.io/badge/Governance-documented-4169E1)](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md)
+[![GitOps](https://img.shields.io/badge/GitOps-PR--first-2F855A)](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
+[![Python%20%2F%20JavaScript](https://img.shields.io/badge/Python%20%2F%20JavaScript-present-6B7280)](scripts/)
+[![Evidence-led](https://img.shields.io/badge/Evidence--led-required-805AD5)](docs/CAPABILITY-EVIDENCE-LEDGER.md)
 
-- [Unified Operating Contract — rules, memory and triggers](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md)
-- [11-Repository Security & Quality Blueprint](docs/11-REPOSITORY-SECURITY-QUALITY-BLUEPRINT.md)
-- [11-Repository Security Baseline Audit — 2026-12-07](docs/11-REPOSITORY-SECURITY-BASELINE-AUDIT-2026-12-07.md)
-- [11-Repository Open-Source Licensing Blueprint](docs/11-REPOSITORY-OPEN-SOURCE-LICENSE-BLUEPRINT.md)
-- [Master Rules & Deduplicated Trigger Ledger (2026-12-07)](docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md)
-- [Manual Live Ingress Smoke Test](.github/workflows/live-runtime-smoke-test.yml)
+> **Truth boundary:** badges describe repository documentation or source presence; they are not live service-health checks. Architecture and workflow files do not prove end-to-end integrations.
+
+## Layer 1 — Hero & quick status
 
 DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control plane. It maintains repository identity, policy, task routing, scoped execution, verification, approval boundaries and evidence-backed memory across distinct workspaces. It is not a general-purpose computer operating system or kernel.
 
-## Architecture at a glance
-
-Founder intent → identity & policy → task routing → feature branch & PR → tests & read-back → approval → governed integration → append-only memory.
+**Current scope:** one governed control plane for nine designated core repositories, with broader repository discovery kept separate. The long-term target of coordinating up to 1,000 repositories is a roadmap objective—not a verified capacity claim.
 
 - **Identity & registry:** exact repository owner/name and immutable ID; no fuzzy aliases.
 - **Orchestration:** route one clearly scoped task to its authorized repository; no silent cross-repository writes.
-- **GitOps:** feature branches and pull requests; never write directly to main.
+- **GitOps:** feature branches and pull requests; never write directly to `main`.
 - **Verification:** tests, diffs, read-back and PASS / FAIL / NOT TESTED / BLOCKED evidence.
 - **Human governance:** Owner authority remains final; publishing, deployment, secrets and destructive actions are separately gated.
 - **Headless content pipeline:** research, draft, validation and editorial handoff are separate from code deployment.
 
-## Capability truth
+## Layer 2 — Core navigation
+
+| Destination | Start here |
+|---|---|
+| **Governance** | [Unified Operating Contract](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md) · [Identity & Operating Principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core Contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
+| **Registry** | [Audited Repository Scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository Registry](registry/repositories.json) · [Provenance Registry](registry/repository-provenance.json) |
+| **Trigger Console** | [Open mobile-first console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) · [Trigger architecture](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
+| **Workspaces** | [30 Godown resource modules](integrations/godown-resource-modules/README.md) · [World Racing](products/trtt-world-racing/README.md) · [Video Studio](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
+
+Additional architecture and audit references:
+- [11-Repository Security & Quality Blueprint](docs/11-REPOSITORY-SECURITY-QUALITY-BLUEPRINT.md)
+- [11-Repository Security Baseline Audit — 2026-12-07](docs/11-REPOSITORY-SECURITY-BASELINE-AUDIT-2026-12-07.md)
+- [11-Repository Open-Source Licensing Blueprint](docs/11-REPOSITORY-OPEN-SOURCE-LICENSE-BLUEPRINT.md)
+- [Master Rules & Deduplicated Trigger Ledger — 2026-12-07](docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md)
+- [T-40 Capability Evidence Ledger](docs/CAPABILITY-EVIDENCE-LEDGER.md)
+- [Manual Live Ingress Smoke Test workflow](.github/workflows/live-runtime-smoke-test.yml)
+
+## Layer 3 — Six-step governed workflow
+
+```text
+Founder intent
+    ↓
+Identity & policy
+    ↓
+Scoped feature branch + pull request
+    ↓
+Automated tests, diff inspection & read-back
+    ↓
+Owner approval
+    ↓
+Append-only evidence memory
+```
+
+This is the documented governance flow. It does not claim that every repository, external service, or production workflow is currently connected or automatically executing.
+
+## Layer 4 — Detailed specifications
+
+<details>
+<summary><strong>Capability truth, status labels & scale boundary</strong></summary>
 
 The architecture, registries, documentation and selected GitHub workflows exist in this repository. A documented target or workflow file is not proof of end-to-end runtime integration. Each connected service, cross-repository action and production operation must be independently tested before it is described as live.
 
-> **Scale target:** coordinate up to 1,000 registered repositories. This is a roadmap objective, not a current verified capacity claim; registration, permissions, approvals, CI and audit must be implemented and load-tested before that capacity is claimed.
+**Scale target:** coordinate up to 1,000 registered repositories. This is a roadmap objective, not a current verified capacity claim; registration, permissions, approvals, CI and audit must be implemented and load-tested before that capacity is claimed.
 
-![JavaScript](https://img.shields.io/badge/JavaScript-implemented-F7DF1E?logo=javascript&logoColor=111111) ![Python](https://img.shields.io/badge/Python-implemented-3776AB?logo=python&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-implemented-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-implemented-1572B6?logo=css3&logoColor=white)
+- **PASS** — the named check ran and passed.
+- **FAIL** — the named check ran and failed.
+- **NOT TESTED** — no test was run.
+- **NOT VERIFIED** — evidence is insufficient.
+- **BLOCKED** — a required permission, dependency or owner decision is missing.
 
-[TRTT Voyage](https://trttvoyage.com) · [GitHub Organisation](https://github.com/TRTT-VOYAGE) · [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-) · [Website & Publishing Source](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE)
+A queued task, trigger selection, workflow dispatch or successful routing receipt must not be described as completed domain work unless the worker's actual output is independently verified. A README link is documentation, not a runtime health check.
+
+</details>
 
 ---
-
-## Start here
-
-DR-DK SOVEREIGN AI OS coordinates work across independent TRTT repositories through documented rules, scoped workflows, provenance checks and evidence-based verification. Each repository remains its own source of truth.
-
-| Area | Open |
-|---|---|
-| **Governance** | [Operating principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
-| **Repository map** | [Audited scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository registry](registry/repositories.json) · [Provenance registry](registry/repository-provenance.json) |
-| **Ideas & intake** | [Godown → OS-AI promotion workflow](docs/T4-GODOWN-TO-OSAI-IDEA-PROMOTION.md) · [30 categorized resource modules](integrations/godown-resource-modules/README.md) |
-| **Capability evidence** | [T-40 Capability Evidence Ledger](docs/CAPABILITY-EVIDENCE-LEDGER.md) · [Triggers](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
-| **Triggers** | [Trigger Console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) |
-| **Products** | [TRTT World Racing workspace](products/trtt-world-racing/README.md) · [Video Studio workspace](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
-| **Navigation** | [Flat navigation contract](apps/diamond-king-hub/NAVIGATION-CONTRACT.md) |
 
 ## One simple Diamond King menu
 
@@ -119,6 +117,9 @@ Open the [Bangla 30-resource usage dashboard](navigation/godown-resource-usage.h
 This is a GitHub-centred, human-governed workflow and policy control plane built from repository documentation, registries, GitHub workflows, interfaces and software workspaces. “SOVEREIGN AI OS” is the project identity and long-term vision; this repository is **not** a general-purpose computer operating system or kernel.
 
 The OS coordinates independent repositories; it does not flatten them into one codebase or grant itself unrestricted authority over other platforms.
+
+<details>
+<summary><strong>Original delivery, evidence & release policies</strong></summary>
 
 ## Delivery and safety rules
 
@@ -149,6 +150,9 @@ A queued task, trigger selection, workflow dispatch or successful routing receip
 - Do not deploy, publish, alter DNS, rotate secrets, or change production configuration as part of a documentation task.
 - Preserve source ownership, license notices, repository provenance and private/public boundaries.
 - Record what was actually changed, tested, read back and left unverified.
+
+
+</details>
 
 This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It coordinates only repositories owned or controlled by TRTT-VOYAGE through reviewed registry entries, capability contracts, scoped GitHub Actions triggers, PR-first changes and evidence-based verification. Repositories owned by other people or organizations are out of scope.
 
