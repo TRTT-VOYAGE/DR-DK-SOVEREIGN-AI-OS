@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dispatch a validated receipt-only command envelope to installed owned forks."""
+"""Dispatch the single allowlisted OS-AI repository health task to installed forks."""
 from __future__ import annotations
 
 import json
@@ -18,12 +18,16 @@ from scripts.rollout_worker_receivers import (
 )
 
 RECEIVER_PATH = ".github/workflows/os-ai-worker-receiver.yml"
+WORKER_PATH = ".github/os-ai/worker.py"
 COMMAND_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
+SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}
 
 
 def validate_envelope(command: str, note: str) -> dict[str, Any]:
     if not COMMAND_PATTERN.fullmatch(command or ""):
         raise ValueError("task_command must be a lowercase 1-64 character slug.")
+    if command not in SUPPORTED_COMMANDS:
+        raise ValueError("task_command is not in the OS-AI worker allowlist.")
     if not isinstance(note, str) or len(note) > 500:
         raise ValueError("evidence_note must be a string of at most 500 characters.")
     return {
@@ -39,20 +43,21 @@ def validate_envelope(command: str, note: str) -> dict[str, Any]:
 def receiver_is_installed(api: GitHubAPI, repo: dict[str, Any]) -> bool:
     full_name = repo.get("full_name", f"TRTT-VOYAGE/{repo.get('name', '')}")
     base = urllib.parse.quote(repo.get("default_branch", ""), safe="")
-    path = urllib.parse.quote(RECEIVER_PATH, safe="/")
-    try:
-        api.request("GET", f"/repos/{full_name}/contents/{path}?ref={base}")
-        return True
-    except GitHubAPIError as error:
-        if error.status == 404:
-            return False
-        raise
+    for path in (RECEIVER_PATH, WORKER_PATH):
+        encoded_path = urllib.parse.quote(path, safe="/")
+        try:
+            api.request("GET", f"/repos/{full_name}/contents/{encoded_path}?ref={base}")
+        except GitHubAPIError as error:
+            if error.status == 404:
+                return False
+            raise
+    return True
 
 
 def dispatch_one(api: GitHubAPI, repo: dict[str, Any], payload: dict[str, Any]) -> str:
     full_name = repo.get("full_name", f"TRTT-VOYAGE/{repo.get('name', '')}")
     if not receiver_is_installed(api, repo):
-        return "SKIPPED_RECEIVER_NOT_INSTALLED"
+        return "SKIPPED_RECEIVER_OR_WORKER_NOT_INSTALLED"
     api.request("POST", f"/repos/{full_name}/dispatches", payload)
     return "PASS_HTTP_204_ACCEPTED"
 
@@ -84,7 +89,7 @@ def main() -> int:
         time.sleep(0.15)
 
     print("SUMMARY: " + json.dumps({"targets": len(targets), "failures": failures, "statuses": counts}, sort_keys=True))
-    print("NOTE: HTTP 204 confirms event acceptance only, not receiver workflow completion.")
+    print("NOTE: HTTP 204 confirms event acceptance only; each target workflow and health-report PR must be verified separately.")
     return 1 if failures else 0
 
 
