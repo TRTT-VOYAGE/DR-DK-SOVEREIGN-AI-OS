@@ -17,7 +17,7 @@ from typing import Any
 
 OWNER = "TRTT-VOYAGE"
 CONTROL_PLANE = "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
-WORKER_VERSION = "1.0.0"
+WORKER_VERSION = "1.1.0"
 SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}
 RUN_ID_PATTERN = re.compile(r"[0-9]{1,24}")
 SOURCE_MANIFESTS = (
@@ -62,6 +62,7 @@ def validate_dispatch_event(event: dict[str, Any]) -> tuple[dict[str, Any], dict
 
 
 def collect_checks(root: Path) -> dict[str, Any]:
+    """Collect deterministic repository-contract signals without executing project code."""
     readme = any((root / name).is_file() for name in ("README.md", "README.rst", "README"))
     license_file = any((root / name).is_file() for name in ("LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"))
     workflows_dir = root / ".github" / "workflows"
@@ -72,12 +73,38 @@ def collect_checks(root: Path) -> dict[str, Any]:
             if item.is_file() and item.suffix.lower() in {".yml", ".yaml"}
         )
     manifests = [name for name in SOURCE_MANIFESTS if (root / name).is_file()]
+    github_dir = root / ".github"
+    governance_files = {
+        "codeowners_present": (root / "CODEOWNERS").is_file() or (github_dir / "CODEOWNERS").is_file(),
+        "security_policy_present": (root / "SECURITY.md").is_file() or (github_dir / "SECURITY.md").is_file(),
+        "dependabot_config_present": (github_dir / "dependabot.yml").is_file() or (github_dir / "dependabot.yaml").is_file(),
+    }
+    lockfiles = sorted(
+        path.name for path in root.iterdir()
+        if path.is_file() and (
+            path.name in {"package-lock.json", "pnpm-lock.yaml", "yarn.lock", "poetry.lock",
+                          "Pipfile.lock", "Cargo.lock", "go.sum", "Gemfile.lock"}
+            or path.name.endswith(".lock")
+        )
+    )
+    warnings = []
+    if not readme:
+        warnings.append("README_MISSING")
+    if not license_file:
+        warnings.append("LICENSE_FILE_MISSING")
+    if manifests and not lockfiles:
+        warnings.append("NO_ROOT_LOCKFILE_DETECTED")
+    if not workflow_files:
+        warnings.append("GITHUB_ACTIONS_WORKFLOWS_MISSING")
     return {
         "readme_present": readme,
         "license_file_present": license_file,
         "github_actions_workflow_count": len(workflow_files),
         "github_actions_workflows": workflow_files[:50],
         "project_manifests": manifests,
+        "root_lockfiles": lockfiles[:50],
+        "governance": governance_files,
+        "warnings": warnings,
         "os_ai_manifest_previously_present": (root / ".github" / "os-ai" / "manifest.json").is_file(),
     }
 
