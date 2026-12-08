@@ -2,6 +2,7 @@ import unittest
 
 from scripts.rollout_worker_receivers import (
     is_owned_active_fork,
+    render_receiver_template,
     select_targets,
     validate_receiver_template,
     validate_worker_template,
@@ -54,6 +55,18 @@ Owner review and merge are required.
         validate_receiver_template(template)
         with self.assertRaises(ValueError):
             validate_receiver_template(template + "gh pr merge --auto")
+
+    def test_renderer_unescapes_actions_expressions_before_receiver_install(self):
+        source = "run: echo \\${{ github.repository }}\\n"
+        rendered = render_receiver_template(source)
+        self.assertIn("${{ github.repository }}", rendered)
+        self.assertNotIn("\\${{", rendered)
+        validate_receiver_template(
+            "repository_dispatch:\\ntypes: [drdk-os-command]\\n"
+            "if: github.event.sender.login == 'TRTT-VOYAGE'\\n"
+            "python3 .github/os-ai/worker.py\\ngh pr create\\n"
+            "Owner review and merge are required.\\n" + rendered
+        )
 
     def test_worker_template_has_one_allowlisted_health_task(self):
         worker = """SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}
