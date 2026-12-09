@@ -1,10 +1,9 @@
 # GitHub SEO Spider Web — Blueprint v1
-**Project:** DR-DK SOVEREIGN AI OS  
-**Status:** OWNER-APPROVED BLUEPRINT · IMPLEMENTATION NOT STARTED  
-**Version:** 1.0  
-**Governance:** AI audits and proposes; Abu Taher reviews and merges.  
-**Delivery model:** read-only first, evidence-led, free-first, PR-first.
-
+- **Project:** DR-DK SOVEREIGN AI OS
+- **Status:** OWNER-APPROVED BLUEPRINT · IMPLEMENTATION NOT STARTED
+- **Version:** 1.0
+- **Governance:** AI audits and proposes; Abu Taher reviews and merges.
+- **Delivery model:** read-only first, evidence-led, free-first, PR-first.
 > **Purpose:** Build a governed SEO crawler and audit workflow for public TRTT Voyage websites and explicitly authorized public web properties. The first release inspects and reports; it does not change a target website.
 
 ## 1. Product vision
