@@ -308,16 +308,23 @@ async function start() {
   $("memory-form").addEventListener("submit", submitMemory);
   $("clear-editor").addEventListener("click", clearEditor);
 
-  supabase.auth.onAuthStateChange(async (_event, session) => {
-    const user = await ownerFromSession(session);
-    if (!user) {
-      state.user = null;
-      setApiStatus(false, "NOT TESTED");
-      showLogin("Sign in with the authorized owner account to unlock the vault.");
-      return;
-    }
-    showConsole(user);
-    await refreshRecords();
+  // Keep the auth event callback synchronous; Supabase warns against awaiting
+  // other Supabase calls inside onAuthStateChange because it can deadlock the auth lock.
+  supabase.auth.onAuthStateChange((_event, session) => {
+    Promise.resolve().then(async () => {
+      const user = await ownerFromSession(session);
+      if (!user) {
+        state.user = null;
+        setApiStatus(false, "NOT TESTED");
+        showLogin("Sign in with the authorized owner account to unlock the vault.");
+        return;
+      }
+      showConsole(user);
+      await refreshRecords();
+    }).catch((error) => {
+      setApiStatus(false, "BLOCKED");
+      showLogin("Authentication check failed: " + error.message);
+    });
   });
   const { data: sessionData } = await supabase.auth.getSession();
   const user = await ownerFromSession(sessionData.session);
