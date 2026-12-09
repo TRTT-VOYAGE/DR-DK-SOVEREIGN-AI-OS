@@ -5,6 +5,7 @@ on:
     paths:
       - "index.html"
       - "app.jsx"
+      - "apps/sovereign-cloud-memory/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 permissions:
