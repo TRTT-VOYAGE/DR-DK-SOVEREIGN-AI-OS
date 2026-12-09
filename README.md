@@ -370,11 +370,50 @@ See [FORKING.md](FORKING.md) for the safe onboarding model.
 - [License](LICENSE)
 - [Repository metadata and Topics proposal](REPOSITORY-METADATA.md)
 
-## Language and implementation policy
+## TRTT Voyage technology standard — Web, SaaS, ERP/EPM & CRM
 
-Use Python for governance and validation tools, JavaScript/TypeScript for web interfaces and workflow utilities, CSS for presentation, JSON/YAML for configuration, and Markdown for policy and architecture. Add languages only when they provide tested functionality; never add filler code to manipulate GitHub language statistics.
+**Default application language: TypeScript.** For new web and SaaS products, TypeScript is the preferred shared language for browser interfaces, server-side application logic and API contracts. This is a default for new product work—not a mandate to rewrite existing repositories.
 
+| Area | Preferred baseline | Boundary |
+|---|---|---|
+| New web applications | TypeScript + the repository-approved React/Next.js stack | Choose the framework per product; do not migrate an existing site by default. |
+| SaaS application logic and APIs | TypeScript on a supported Node.js runtime | Keep authorization, validation and business rules server-side. |
+| ERP / EPM / CRM modules | TypeScript domain and service layers | Separate modules by business domain; document interfaces and permissions. |
+| Database | PostgreSQL with reviewed SQL migrations | Enforce tenant and record access at the database/API boundary; test isolation. |
+| Auth / data platform | Supabase may be evaluated as an optional PostgreSQL-backed service | Free-first; verify current limits, privacy, security and cost before adoption. |
+| Static sites and lightweight tools | Semantic HTML, CSS and JavaScript | Keep no-build projects simple when they already meet requirements. |
+| AI, data and governance automation | Python | Use for scripts, data processing, model integration and validation where it is the better fit. |
+| Configuration and documentation | JSON / YAML / Markdown | Validate schemas and keep secrets out of the repository. |
 
+### Architecture rules
+
+1. **TypeScript is the preferred default for new full-stack product applications**, not the only permitted language in the ecosystem.
+2. Keep Python for AI/data/automation workloads; connect services through documented, versioned APIs rather than duplicating business logic.
+3. Prefer PostgreSQL for structured business data. Design tenant boundaries, roles, audit history, backups and migrations before handling real customer data.
+4. Use Node.js as the TypeScript server runtime where appropriate. Pin supported runtime and dependency versions and test upgrades.
+5. React/Next.js is a preferred option for new complex web applications—not a requirement for every website or repository.
+6. Mobile and desktop wrappers (for example React Native or Tauri/Electron) are optional future choices, selected only when a real product requirement justifies their maintenance cost.
+7. Reuse an existing repository's working stack unless the Owner approves a migration plan. **TheRules is an explicit exception and remains Vanilla HTML + CSS + JavaScript** under its own constitution.
+8. Free/no-cost first. No paid service, hosted database, commercial license or usage commitment without explicit Owner approval.
+9. Security, privacy, licensing, accessibility, maintainability and evidence-backed tests are release gates—not optional polish.
+
+### Suggested product architecture
+
+```text
+Web / SaaS UI (TypeScript)
+          |
+          v
+Application API & domain services (TypeScript / Node.js)
+          |
+          +------ PostgreSQL (business records, migrations, audit)
+          |
+          +------ Python services (AI, data, specialist automation)
+          |
+          v
+GitHub PR + CI + Owner review
+```
+
+This is the recommended architecture direction, not a claim that all components are already deployed or connected. Each product must have its own approved blueprint, threat/privacy review, acceptance tests and deployment evidence.
 ## 👑💎 TRTT Network Navigation
 
 Use this network index to move between verified public TRTT Voyage destinations. Private repositories and backup stores are intentionally not linked here.
