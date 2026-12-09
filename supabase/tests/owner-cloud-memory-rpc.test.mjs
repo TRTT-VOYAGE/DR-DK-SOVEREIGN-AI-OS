@@ -42,11 +42,11 @@ test("Edge Function uses public RPC wrappers and never exposes the memory schema
   for (const name of rpcNames) {
     assert.ok(edgeFunction.includes(`"${name}"`), `Edge Function must call ${name}`);
   }
-  assert.doesNotMatch(edgeFunction, /\\.schema\\(["']memory["']\\)/);
-  assert.match(edgeFunction, /auth\\.getUser\\(token\\)/);
+  assert.doesNotMatch(edgeFunction, /\.schema\(["']memory["']\)/);
+  assert.match(edgeFunction, /auth\.getUser\(token\)/);
 });
 
 test("migration does not grant direct table access or expose the private schema", () => {
-  assert.doesNotMatch(migration, /grant\\s+(select|insert|update|delete|all)\\s+on\\s+(table\\s+)?memory\\./i);
-  assert.doesNotMatch(migration, /alter\\s+schema\\s+memory\\s+.*expose/i);
+  assert.doesNotMatch(migration, /grant\s+(select|insert|update|delete|all)\s+on\s+(table\s+)?memory\./i);
+  assert.doesNotMatch(migration, /alter\s+schema\s+memory\s+.*expose/i);
 });
