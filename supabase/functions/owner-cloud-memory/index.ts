@@ -52,35 +52,38 @@ Deno.serve(async (req: Request) => {
     const admin = createClient(url, secretKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
-    const { data: owner, error: ownerError } = await admin
-      .schema("memory").from("owner_allowlist")
-      .select("email").eq("email", email).eq("enabled", true).maybeSingle();
 
-    if (ownerError || !owner) return reply({ error: "Owner access denied" }, 403);
+    // The memory schema stays private. These public RPC wrappers are
+    // SECURITY INVOKER and EXECUTE is granted only to service_role.
+    const { data: isOwner, error: ownerError } = await admin.rpc(
+      "owner_cloud_memory_is_owner",
+      { p_email: email },
+    );
+    if (ownerError) throw ownerError;
+    if (isOwner !== true) return reply({ error: "Owner access denied" }, 403);
 
     const body = await req.json();
     const action = body?.action;
-    const db = admin.schema("memory");
 
     if (action === "list") {
-      let query = db.from("records").select("id,namespace,record_key,summary,classification,status,version,created_at,updated_at").order("updated_at", { ascending: false }).limit(200);
-      if (body.namespace) query = query.eq("namespace", String(body.namespace));
-      const { data, error } = await query;
+      const { data, error } = await admin.rpc("owner_cloud_memory_list", {
+        p_namespace: body.namespace ? String(body.namespace) : null,
+      });
       if (error) throw error;
-      return reply({ ok: true, owner: email, records: data });
+      return reply({ ok: true, owner: email, records: data ?? [] });
     }
 
     if (action === "get") {
-      if (!body.namespace || !body.record_key) return reply({ error: "namespace and record_key are required" }, 400);
-      const { data, error } = await db.from("records").select("*")
-        .eq("namespace", String(body.namespace)).eq("record_key", String(body.record_key)).maybeSingle();
+      if (!body.namespace || !body.record_key) {
+        return reply({ error: "namespace and record_key are required" }, 400);
+      }
+      const { data, error } = await admin.rpc("owner_cloud_memory_get", {
+        p_namespace: String(body.namespace),
+        p_record_key: String(body.record_key),
+      });
       if (error) throw error;
       if (!data) return reply({ error: "Record not found" }, 404);
-      const { data: versions, error: versionError } = await db.from("record_versions")
-        .select("version,summary,content,change_reason,created_at").eq("record_id", data.id)
-        .order("version", { ascending: true });
-      if (versionError) throw versionError;
-      return reply({ ok: true, owner: email, record: data, versions });
+      return reply({ ok: true, owner: email, record: data.record, versions: data.versions });
     }
 
     if (action === "upsert") {
@@ -93,7 +96,7 @@ Deno.serve(async (req: Request) => {
       if (namespace.length > 120 || record_key.length > 200 || summary.length > 1000) {
         return reply({ error: "Input exceeds allowed length" }, 400);
       }
-      const { data, error } = await db.rpc("owner_upsert_record", {
+      const { data, error } = await admin.rpc("owner_cloud_memory_upsert", {
         p_namespace: namespace,
         p_record_key: record_key,
         p_summary: summary,
@@ -110,23 +113,28 @@ Deno.serve(async (req: Request) => {
     if (action === "archive") {
       const namespace = String(body.namespace ?? "").trim();
       const record_key = String(body.record_key ?? "").trim();
-      if (!namespace || !record_key) return reply({ error: "namespace and record_key are required" }, 400);
-      const { data, error } = await db.rpc("owner_archive_record", {
-        p_namespace: namespace, p_record_key: record_key, p_actor: email,
+      if (!namespace || !record_key) {
+        return reply({ error: "namespace and record_key are required" }, 400);
+      }
+      const { data, error } = await admin.rpc("owner_cloud_memory_archive", {
+        p_namespace: namespace,
+        p_record_key: record_key,
+        p_actor: email,
       });
       if (error) throw error;
       return reply({ ok: true, owner: email, record: data });
     }
 
     if (action === "audit") {
-      const { data, error } = await db.from("audit_events").select("*")
-        .order("created_at", { ascending: false }).limit(100);
+      const { data, error } = await admin.rpc("owner_cloud_memory_audit");
       if (error) throw error;
-      return reply({ ok: true, owner: email, events: data });
+      return reply({ ok: true, owner: email, events: data ?? [] });
     }
 
     return reply({ error: "Unsupported action. Use list, get, upsert, archive or audit." }, 400);
-  } catch (_error) {
-    return reply({ error: "Request failed. Check input and service logs; no secret details are exposed." }, 400);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown service error";
+    console.error("owner-cloud-memory request failed", { message });
+    return reply({ error: "Memory service request failed. Check the service logs." }, 500);
   }
 });
