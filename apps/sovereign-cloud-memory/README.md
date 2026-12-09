@@ -2,6 +2,14 @@
 
 A static, mobile-first owner control panel for the existing Supabase-backed memory API.
 
+## Console URL and GitHub Pages deployment
+
+The intended project-site URL is:
+
+`https://trtt-voyage.github.io/DR-DK-SOVEREIGN-AI-OS/apps/sovereign-cloud-memory/`
+
+This URL is **not live until GitHub Pages is enabled for this repository and the Pages deployment workflow succeeds**. The repository Pages workflow now watches this app directory so a merge to `main` triggers publication.
+
 ## Security model
 
 - Only the exact owner identity `engrtaher2017@gmail.com` is accepted by the UI.
@@ -14,12 +22,13 @@ A static, mobile-first owner control panel for the existing Supabase-backed memo
 
 ## Configure Supabase Auth before sign-in
 
-1. Host this directory over HTTPS (or localhost during development).
-2. Open Supabase Dashboard → Authentication → URL Configuration.
-3. Set **Site URL** to the deployed app origin.
-4. Add the exact app origin (and any required callback path) to **Redirect URLs**.
-5. Confirm the owner Auth user exists and has a verified email matching the configured owner allowlist.
-6. Keep the Edge Function `owner-cloud-memory` JWT verification enabled.
+After Pages is enabled and the site is deployed:
+
+1. Open [Supabase Authentication URL Configuration](https://supabase.com/dashboard/project/iqmnjkjswzwovuastvet/auth/url-configuration).
+2. Set **Site URL** to `https://trtt-voyage.github.io`.
+3. Add this exact URL to **Redirect URLs**: `https://trtt-voyage.github.io/DR-DK-SOVEREIGN-AI-OS/apps/sovereign-cloud-memory/`.
+4. Confirm the owner Auth user exists and has a verified email matching the configured owner allowlist.
+5. Keep the Edge Function `owner-cloud-memory` JWT verification enabled.
 
 The app displays its current origin in **Security & Status**. A sign-in request will not auto-create a missing account.
 
@@ -43,4 +52,4 @@ node --test memory-client.test.mjs
 
 ## Current verification boundary
 
-The source includes automated unit tests for owner-email gating, JSON parsing, action mapping, and Edge Function response handling. A real authenticated end-to-end request still requires a verified owner Auth session and an allowed redirect origin. Do not mark the API connected until the console receives a successful authenticated response.
+The source includes automated unit tests for owner-email gating, JSON parsing, action mapping, and Edge Function response handling. A real authenticated end-to-end request still requires the deployed console, the allowed redirect URL, and an owner browser session. Do not mark the API connected until the console receives a successful authenticated response.
