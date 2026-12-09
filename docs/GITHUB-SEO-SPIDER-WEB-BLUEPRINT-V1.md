@@ -1,5 +1,4 @@
 # GitHub SEO Spider Web — Blueprint v1
-
 **Project:** DR-DK SOVEREIGN AI OS  
 **Status:** OWNER-APPROVED BLUEPRINT · IMPLEMENTATION NOT STARTED  
 **Version:** 1.0  
