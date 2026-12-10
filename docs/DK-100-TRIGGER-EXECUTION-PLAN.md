@@ -1,4 +1,4 @@
-# DR-DK OS-AI — 100 Trigger Execution Programme
+# DR-DK OS-AI — 50 Trigger Execution Programme
 
 **Repository:** TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS  
 **Canonical registry:** config/dk-100-trigger-registry.json  
@@ -14,14 +14,14 @@ Every trigger requires a stable ID, task identity/idempotency for mutations, exp
 
 The following values are read from the canonical JSON and validated by scripts/validate_drdk_operating_contract.mjs:
 
-- Registered: **100**
-- Status implemented: **68** (all use deterministic_ci)
-- Status planned / not implemented: **32**
+- Registered: **50**
+- Status implemented: **50** (all use deterministic_ci)
+- Status planned / not implemented: **0**
 - Explicitly listed in active_trigger_ids: **12** — IDs 1–8, 37, 40, 41 and 42
-- Implemented but not listed active: **56**
+- Implemented but not listed active: **38**
 - Production-live / hosted model-runtime triggers proven by this registry: **0**
 
-The 68 implemented entries mean deterministic code/contracts exist under their declared execution mode. They do not mean 68 production services or AI agents are live. The 56 implemented-but-not-listed-active entries are not silently promoted by this document.
+The 50 implemented entries mean deterministic code/contracts exist under their declared execution mode. They do not mean 68 production services or AI agents are live. The 38 implemented-but-not-listed-active entries are not silently promoted by this document.
 
 ## Dispatch coverage
 
@@ -40,7 +40,7 @@ The GitHub Actions worker has explicit manual-dispatch contract paths for T-1–
 A previous CI test that composes handlers with in-memory bindings is a contract test, not a production health check. An HTTP 202 is accepted/queued, not completed. A receipt must truthfully state whether a model runtime was invoked.
 
 ## Activation policy
-A trigger remains planned until its code, security boundary, tests and operational evidence are complete. An implemented deterministic contract remains non-production until its actual runtime path, credentials, service bindings, persistence, acceptance checks and terminal evidence are tested. Planned triggers fail closed. Never mark all 100 active merely because they are registered.
+A trigger remains planned until its code, security boundary, tests and operational evidence are complete. An implemented deterministic contract remains non-production until its actual runtime path, credentials, service bindings, persistence, acceptance checks and terminal evidence are tested. Planned triggers fail closed. Never mark all 50 active merely because they are registered.
 
 ## Live ingress smoke test
 
@@ -72,3 +72,8 @@ A real read-only request from GitHub Actions reached the configured Worker origi
 ## Status labels
 
 Use PASS only for exact executed evidence; FAIL for an executed failure; NOT TESTED when no test ran; NOT VERIFIED when code exists but live behavior is unproven; BLOCKED for a concrete missing dependency/permission; WAITING_FOR_OWNER when approval is required.
+
+
+## Owner scope correction — 2026-12-10
+
+The Owner has fixed the canonical programme boundary at **T-1 through T-50 (50 total)**. The original 100-record registry is preserved at `archive/dk-100-trigger-registry-2026-12-10.json`; records T-51–T-100 are historical only and are not accepted by current execution, queue, schema or validation paths. Registry status `implemented` does not mean every ID has a manual dispatch/receipt contract: only explicitly wired IDs may execute.
