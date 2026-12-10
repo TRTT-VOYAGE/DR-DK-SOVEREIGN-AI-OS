@@ -47,7 +47,7 @@ export function validateTaskLifecycle(input) {
   const x = record(input, "task");
   const statuses = new Set(["proposed","queued","in_progress","blocked","verification_pending","pr_open","completed","rejected","cancelled"]);
   if (!/^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$/.test(x.task_id || "")) throw new Error("invalid task_id");
-  if (!Number.isInteger(x.trigger_id) || x.trigger_id < 1 || x.trigger_id > 100) throw new Error("invalid trigger_id");
+  if (!Number.isInteger(x.trigger_id) || x.trigger_id < 1 || x.trigger_id > 50) throw new Error("invalid trigger_id");
   if (!statuses.has(x.status)) throw new Error("invalid task status");
   if (!/^TRTT-VOYAGE\/[A-Za-z0-9_.-]+$/.test(x.repository || "")) throw new Error("repository is outside the owner scope");
   if (!isoDate(x.created_at) || !isoDate(x.updated_at) || Date.parse(x.updated_at) < Date.parse(x.created_at)) throw new Error("invalid task timestamps");
@@ -81,18 +81,18 @@ export function buildExecutionEvidence(input) {
 
 export function countTriggerStates(registry) {
   const x = record(registry, "registry");
-  if (!Array.isArray(x.triggers) || x.triggers.length !== 100) throw new Error("registry must contain exactly 100 triggers");
+  if (!Array.isArray(x.triggers) || x.triggers.length !== 50) throw new Error("registry must contain exactly 100 triggers");
   const ids = x.triggers.map(t => t?.id);
-  if (new Set(ids).size !== 100 || ids.some((id,i) => id !== i + 1)) throw new Error("trigger IDs must be unique and contiguous");
+  if (new Set(ids).size !== 50 || ids.some((id,i) => id !== i + 1)) throw new Error("trigger IDs must be unique and contiguous");
   const implemented = x.triggers.filter(t => t.status === "implemented").length;
   const planned = x.triggers.filter(t => t.status === "planned").length;
-  if (implemented + planned !== 100) throw new Error("unsupported trigger status");
-  return {total:100,implemented,planned,consistent:x.implemented_trigger_count===implemented};
+  if (implemented + planned !== 50) throw new Error("unsupported trigger status");
+  return {total:50,implemented,planned,consistent:x.implemented_trigger_count===implemented};
 }
 
 export function generateTaskId(date, triggerId, sequence = 1) {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date+"T00:00:00Z"))) throw new Error("date must be YYYY-MM-DD");
-  if (!Number.isInteger(triggerId) || triggerId < 1 || triggerId > 100) throw new Error("triggerId must be 1–100");
+  if (!Number.isInteger(triggerId) || triggerId < 1 || triggerId > 50) throw new Error("triggerId must be 1–50");
   if (!Number.isInteger(sequence) || sequence < 1 || sequence > 999999) throw new Error("sequence must be 1–999999");
   return "TRTT-" + date.replaceAll("-","") + "-T" + String(triggerId).padStart(3,"0") + "-R" + sequence;
 }
