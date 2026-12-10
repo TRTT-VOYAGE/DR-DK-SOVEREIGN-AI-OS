@@ -1,4 +1,4 @@
-"""Contract tests for the T-44 Plan Generator blueprint (no runtime planner)."""
+"""Contract tests for the T-44 plan contract and deterministic local library."""
 import json
 import re
 import unittest
