@@ -488,7 +488,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   title TEXT NOT NULL CHECK (length(title) BETWEEN 1 AND 160),
   owner_brief TEXT NOT NULL CHECK (length(owner_brief) BETWEEN 1 AND 4000),
   macro_stage INTEGER NOT NULL CHECK (macro_stage BETWEEN 1 AND 6),
-  trigger_id INTEGER NOT NULL CHECK (trigger_id BETWEEN 1 AND 100),
+  trigger_id INTEGER NOT NULL CHECK (trigger_id BETWEEN 1 AND 50),
   status TEXT NOT NULL CHECK (status IN ('proposed','queued','in_progress','checkpoint_pending','waiting_for_owner','blocked','pr_open','completed','cancelled')),
   risk_tier TEXT NOT NULL CHECK (risk_tier IN ('low','moderate','high')),
   requested_action TEXT NOT NULL CHECK (requested_action IN ('inspect','dry_run','write_scoped_files','create_branch','create_pull_request','merge','delete','force_push','production_deploy','live_publish','dns_change','security_account_change','account_access_change','billing_payment','external_distribution')),
