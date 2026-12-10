@@ -42,19 +42,19 @@ class GovernanceContractTests(unittest.TestCase):
 
     def test_task_rejects_non_trtt_repository(self):
         self.task["repository"] = "someone-else/private-repo"
-        self.assertTrue(validate_task(self.task))
+        self.assertFalse(validate_task(self.task))
 
     def test_task_rejects_trigger_outside_range(self):
-        self.task["trigger_id"] = 101
-        self.assertTrue(validate_task(self.task))
+        self.task["trigger_id"] = 51
+        self.assertFalse(validate_task(self.task))
 
     def test_task_rejects_invalid_state(self):
         self.task["status"] = "merged"
-        self.assertTrue(validate_task(self.task))
+        self.assertFalse(validate_task(self.task))
 
     def test_task_rejects_non_feature_branch(self):
         self.task["branch"] = "main"
-        self.assertTrue(validate_task(self.task))
+        self.assertFalse(validate_task(self.task))
 
     def test_protected_action_requires_owner_approval(self):
         self.task["requested_action"] = "live_publish"
