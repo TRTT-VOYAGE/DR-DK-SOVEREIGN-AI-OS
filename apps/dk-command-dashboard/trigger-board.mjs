@@ -2,15 +2,18 @@ export const REPOSITORY="TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS";
 export const REGISTRY_URL="https://api.github.com/repos/"+REPOSITORY+"/contents/config/dk-100-trigger-registry.json?ref=main";
 export const EXECUTION_URL="https://github.com/"+REPOSITORY+"/actions/workflows/dk-os-ai-execution-worker.yml";
 export const ROUTER_URL="https://github.com/"+REPOSITORY+"/actions/workflows/dk-os-ai-execution-worker.yml";
+export const DISPATCHABLE_IDS=new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,43,49]);
 export const INTAKE_URL="https://github.com/"+REPOSITORY+"/actions/workflows/trtt-sovereign-trigger.yml";
 
 export function buildTriggerBoardModel(registry){
   if(!registry||!Array.isArray(registry.triggers)||registry.total_triggers!==50) throw new Error("Canonical trigger registry is missing or invalid.");
   const triggers=registry.triggers.map(item=>{
     const implemented=item.status==="implemented";
-    return {id:item.id,key:item.key,title:item.title,status:item.status,implemented,mode:item.execution_mode,
-      actionUrl:implemented?EXECUTION_URL:ROUTER_URL,
-      actionLabel:implemented?"Open execution workflow":"Open read-only route"};
+    const dispatchable=DISPATCHABLE_IDS.has(item.id);
+    const canDispatch=implemented&&dispatchable;
+    return {id:item.id,key:item.key,title:item.title,status:item.status,implemented,dispatchable,mode:item.execution_mode,
+      actionUrl:canDispatch?EXECUTION_URL:ROUTER_URL,
+      actionLabel:canDispatch?"Open execution workflow":"Open read-only route"};
   }).sort((a,b)=>a.id-b.id);
   if(triggers.length!==50||new Set(triggers.map(t=>t.id)).size!==50) throw new Error("Registry must contain exactly 50 unique trigger IDs.");
   return {triggers,implemented:triggers.filter(t=>t.implemented).length,planned:triggers.filter(t=>!t.implemented).length};

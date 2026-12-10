@@ -26,6 +26,15 @@ test("simple counter has one bounded increment control and browser persistence",
  assert.match(html,/count\+=1/);
  assert.match(html,/localStorage\.setItem\(KEY,String\(count\)\)/);
  assert.match(html,/localStorage\.removeItem\(KEY\)/);
- assert.match(html,/100\/100 COMPLETE/);
+ assert.match(html,/50\/50 COMPLETE/);
  assert.match(html,/কোনো GitHub কাজ চালায় না/);
+});
+
+test("only the 40 explicitly contracted IDs open the execution workflow",()=>{
+ const registry={total_triggers:50,triggers:Array.from({length:50},(_,i)=>({id:i+1,key:"trigger-"+(i+1),title:"Trigger "+(i+1),status:"implemented",execution_mode:"deterministic_ci"}))};
+ const model=buildTriggerBoardModel(registry);
+ assert.equal(model.triggers.filter(x=>x.dispatchable).length,40);
+ assert.equal(model.triggers[0].actionUrl,EXECUTION_URL);
+ assert.equal(model.triggers[36].actionUrl,ROUTER_URL);
+ assert.equal(model.triggers[49].dispatchable,false);
 });
