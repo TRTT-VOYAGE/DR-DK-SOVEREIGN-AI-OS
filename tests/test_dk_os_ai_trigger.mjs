@@ -11,7 +11,8 @@ test("registry contains exactly 50 unique triggers with stable IDs",async()=>{
 });
 test("only explicit dispatch contracts execute; other IDs fail closed",async()=>{
  const r=await loadRegistry();
- for(const id of [1,8])assert.equal(resolveTrigger(id,r).status,"implemented");\n for(const id of [2,3,4,5,6,7])assert.throws(()=>resolveTrigger(id,r),/no explicit deterministic dispatch\/receipt contract/);
+ for(const id of [1,8])assert.equal(resolveTrigger(id,r).status,"implemented");
+ for(const id of [2,3,4,5,6,7])assert.throws(()=>resolveTrigger(id,r),/no explicit deterministic dispatch\/receipt contract/);
  assert.throws(()=>resolveTrigger(51,r),/1 through 50/);
  for(const id of [0,101,"abc","1.5"])assert.throws(()=>resolveTrigger(id,r),/trigger_id/);
 });
