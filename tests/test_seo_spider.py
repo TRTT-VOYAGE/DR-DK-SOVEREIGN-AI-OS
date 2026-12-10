@@ -44,6 +44,10 @@ class UrlPolicyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_url("https://example.com/TRTTVOYAGE/%2e%2e/private/", "example.com", "/TRTTVOYAGE/")
 
+    def test_root_resource_exception_only_allows_robots_and_sitemap(self):
+        with self.assertRaises(ValueError):
+            validate_url("https://example.com/private/other.xml", "example.com", "/TRTTVOYAGE/", allow_root_resource=True)
+
     def test_public_address_classification(self):
         self.assertTrue(is_public_address("8.8.8.8"))
         self.assertTrue(is_public_address("2606:4700:4700::1111"))
@@ -158,6 +162,10 @@ class HtmlAndSitemapTests(unittest.TestCase):
         self.assertEqual(query["token"], ["[REDACTED]"])
         self.assertEqual(query["api_key"], ["[REDACTED]"])
         self.assertEqual(query["lang"], ["bn"])
+
+    def test_sitemap_rejects_dtd_and_entity_declarations(self):
+        with self.assertRaises(ValueError):
+            parse_sitemap("<!DOCTYPE urlset [<!ENTITY x SYSTEM 'file:///etc/passwd'>]><urlset>&x;</urlset>", "example.com", "/TRTTVOYAGE/")
 
 
 class CrawlerTests(unittest.TestCase):
