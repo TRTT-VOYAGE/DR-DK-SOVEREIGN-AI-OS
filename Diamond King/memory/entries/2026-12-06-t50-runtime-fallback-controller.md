@@ -18,15 +18,23 @@
 
 ## Pull request and CI evidence
 
-- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/409 — OPEN, UNMERGED.
-- Final code under review at the time of this record: `5a234079e5514d50aa94a957e80ade395894c582`.
+- PR: https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/409 — CLOSED, MERGED on 2026-12-06.
+- Final PR head: `36e838c29d9c4267ddd2887bba0eb8ead375c916`; merge commit: `16951f193b72800a480694a7b015b4c08d684a84`.
 - Exact-head GitHub Actions: **5/5 workflows PASS**.
 - Local Brain Starter CI: **371 Python tests PASS**; browser-client JavaScript syntax check PASS.
 - DR-DK Sovereign Command Router: PASS.
 - Native Core Platform Matrix: PASS — Linux Python/C ABI integration, Windows CMake, Ubuntu CMake, Android NDK arm64 cross-build.
 - Documentation Build: PASS.
 - T-40 Capability Evidence Ledger Validation: PASS.
-- PR metadata read-back: `mergeable=true`, state OPEN, `merged=false`.
-- All seven changed files read back; registry JSON parses and reports 13 implemented entries, T-50 implemented/deterministic_ci, owner approval required, and active trigger IDs unchanged.
-- The 371-test suite includes the T-50 controller and Diamond Brain integration tests. No live Ollama request was made.
+- PR metadata read-back: state CLOSED, `merged=true`; GitHub reports merge commit `16951f193b72800a480694a7b015b4c08d684a84`.
+- All seven changed files were read back before merge; current main read-back confirms `runtime_fallback.py`, its tests and documentation exist. Current registry marks T-50 `implemented` / `deterministic_ci`, owner approval required, and T-50 is not active.
+- PR-head checks: 11/11 check-runs SUCCESS and 6/6 PR workflow runs SUCCESS; the 371-test suite includes the T-50 controller and Diamond Brain integration tests. No live Ollama request was made.
 - Live model availability, real failover, device behavior, latency and production operation remain NOT TESTED.
+
+
+## 2026-12-10 — Merge and post-merge CI reconciliation
+
+- Main-branch read-back confirms `runtime_fallback.py`, `docs/T-50-RUNTIME-FALLBACK-CONTROLLER.md`, and `tests/test_runtime_fallback.py` are present.
+- The merged commit's push-event CI later reported 5/7 workflow runs SUCCESS and 2 FAILURE: `DR-DK Governance Contract Validation` and `👑💎 DR-DK OS-AI — 100 Trigger Execution Worker`.
+- Both failures include stale expectations in `tests/test_dk_os_ai_trigger.mjs`: the test expected 12 implemented triggers but observed 13, and an expected exception was missing. These are repository-wide trigger-contract baseline failures; they do not establish a T-50 runtime-controller test failure. They must not be described as a fully green post-merge main CI.
+- PR-head checks and PR workflows were green; post-merge main push CI was not fully green. Live Ollama and production failover remain NOT TESTED.
