@@ -122,12 +122,12 @@ The command creates its local output directory automatically. `.seo-spider-repor
 - PR: [#536](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/536)
 - Branch: `feature/seo-spider-phase1-2026-12-10`
 - Base SHA: `ed661efee74b012571cf61748b6066580765b550`
-- Head SHA at verification: `c33b6edf0268923c0dff512eb5019d71d764a90f`
-- Focused SEO Spider workflow run `48647817096`: PASS — 20 tests.
-- Full Repository Auditor Tests run `48647816985`: PASS — 508 tests, 1 skipped.
-- Regression runner `48647816958`: PASS.
-- Strict MkDocs build `48647816952`: PASS.
+- Code and workflow SHA verified: `18b0f6cc3d52bdb28766ee9d22aa8bb80067a548`
+- Focused SEO Spider workflow run `48648238474`: PASS — 23 tests; CLI `--help` validation PASS.
+- Full Repository Auditor Tests run `48648238705`: PASS — 511 tests, 1 skipped.
+- Regression runner `48648238399`: PASS.
+- Strict MkDocs build `48648238352`: PASS.
 - Other PR workflows at the verified head: completed successfully.
-- Independent review gate `48647816970`: workflow completed in **NOT REQUIRED — SOLO OWNER MODE**; no independent human approval is claimed.
-- Local CLI help and Python compilation checks were run; the full target scan was not run because this execution environment could not access the public target.
+- Independent review gate `48648238323`: workflow completed in **NOT REQUIRED — SOLO OWNER MODE**; no independent human approval is claimed.
+- Local CLI help and Python compilation checks were run. The later evidence-only plan commit does not change crawler, tests or workflow code; all implementation checks above ran against the recorded code/workflow SHA.
 - Target live crawl: **NOT TESTED**. No live website mutation, deployment, DNS change or publication was performed.
