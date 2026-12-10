@@ -87,6 +87,22 @@
 - [x] Run the focused tests and full repository unittest suite.
 - [x] Read back every changed file, inspect the complete diff, and open one focused PR.
 
+## Owner Run Command
+
+Run from the repository root after the PR is merged or the branch is checked out locally:
+
+```bash
+python scripts/seo_spider.py \
+  --url "https://trtt-voyage.github.io/TRTTVOYAGE/" \
+  --allow-host "trtt-voyage.github.io" \
+  --allow-prefix "/TRTTVOYAGE/" \
+  --max-pages 100 \
+  --json-out "artifacts/trttvoyage-seo-spider.json" \
+  --markdown-out "artifacts/trttvoyage-seo-spider.md"
+```
+
+The command writes only local report files. It does not publish or modify the target website. Ensure the `artifacts/` directory exists before running.
+
 ## Verification Commands
 
 - Focused: `python -m unittest discover -s tests -p "test_seo_spider.py" -v`
