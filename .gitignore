@@ -24,3 +24,6 @@ dist/
 build/
 coverage/
 *.log
+
+# Local SEO Spider reports (never commit crawl output)
+.seo-spider-reports/
