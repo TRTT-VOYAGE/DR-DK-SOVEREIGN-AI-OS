@@ -3,9 +3,8 @@
 
 from __future__ import annotations
 
-import json
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Iterable
 
 
@@ -20,6 +19,42 @@ class PolicyDecision:
 
     def to_dict(self) -> dict:
         return {"decision": self.decision, "reasons": self.reasons}
+
+
+def _validate_scope(scope: object) -> list[str]:
+    """Accept explicit repository-relative POSIX paths without normalizing traversal."""
+    if not isinstance(scope, list) or not scope:
+        raise ValueError("Scope must be a non-empty explicit path list")
+
+    normalized: list[str] = []
+    seen: set[str] = set()
+    for entry in scope:
+        if not isinstance(entry, str) or not entry or len(entry) > 240:
+            raise ValueError("Each scope entry must be a non-empty path of at most 240 characters")
+        if (
+            "\\" in entry
+            or "\x00" in entry
+            or entry.startswith("/")
+            or ":" in entry
+            or "//" in entry
+        ):
+            raise ValueError("Scope paths must be safe repository-relative POSIX paths")
+
+        parts = entry.split("/")
+        if parts[-1] == "":
+            parts = parts[:-1]  # A trailing slash denotes a directory scope.
+        if not parts or any(part in {"", ".", ".."} for part in parts):
+            raise ValueError("Scope paths cannot contain empty, dot or parent-directory segments")
+
+        path = PurePosixPath(entry)
+        if path.is_absolute() or path.as_posix() in {"", "."}:
+            raise ValueError("Scope paths must be repository-relative")
+        canonical = path.as_posix().rstrip("/")
+        if canonical in seen:
+            raise ValueError("Scope paths must not contain duplicates")
+        seen.add(canonical)
+        normalized.append(entry)
+    return normalized
 
 
 class ControlPlanePolicy:
@@ -42,6 +77,9 @@ class ControlPlanePolicy:
 
     def evaluate(self, envelope: dict) -> PolicyDecision:
         reasons = []
+        if not isinstance(envelope, dict):
+            return PolicyDecision("REJECTED", ["Task envelope must be an object"])
+
         unsafe = self.validate_global_safety()
         if unsafe:
             reasons.append("Global safety gates are not all false: " + ", ".join(unsafe))
@@ -88,9 +126,10 @@ class ControlPlanePolicy:
                 if invalid_ref:
                     reasons.append("Feature branch must be a safe, distinct feature/* ref; protected or path-like refs are forbidden")
         elif feature_branch:
-            parts = feature_branch.split("/")
+            parts = feature_branch.split("/") if isinstance(feature_branch, str) else []
             if (
-                not feature_branch.startswith("feature/")
+                not isinstance(feature_branch, str)
+                or not feature_branch.startswith("feature/")
                 or any(part in {"", ".", ".."} for part in parts)
                 or any(part.endswith(".lock") for part in parts)
                 or feature_branch.endswith(("/", "."))
@@ -107,23 +146,24 @@ class ControlPlanePolicy:
             record = matches[0]
             if record.get("runtime_enabled") is not False:
                 reasons.append("Target repository runtime must remain disabled")
-            allowed = set(record.get("allowed_operations", []))
-            if task_type not in allowed:
+            allowed = record.get("allowed_operations", [])
+            if not isinstance(allowed, list) or task_type not in allowed:
                 reasons.append("Task type is not allowed for target repository")
 
-        scope = envelope.get("scope")
-        if not isinstance(scope, list) or not scope:
-            reasons.append("Scope must be a non-empty explicit path list")
+        try:
+            _validate_scope(envelope.get("scope"))
+        except ValueError as exc:
+            reasons.append(str(exc))
 
         criteria = envelope.get("acceptance_criteria")
-        if not isinstance(criteria, list) or not criteria:
-            reasons.append("Acceptance criteria must be a non-empty testable list")
+        if not isinstance(criteria, list) or not criteria or any(not isinstance(item, str) or not item.strip() for item in criteria):
+            reasons.append("Acceptance criteria must be a non-empty testable string list")
 
         requested_at = envelope.get("requested_at")
         if requested_at:
             try:
                 datetime.strptime(requested_at, "%Y-%m-%dT%H:%M:%SZ")
-            except ValueError:
+            except (TypeError, ValueError):
                 reasons.append("requested_at must be UTC ISO 8601 YYYY-MM-DDTHH:MM:SSZ")
 
         source_refs = envelope.get("source_refs", [])
