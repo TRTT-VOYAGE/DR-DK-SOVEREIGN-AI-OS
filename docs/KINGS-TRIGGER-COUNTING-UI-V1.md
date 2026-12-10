@@ -10,7 +10,7 @@ Provide one clear, mobile-first intake and checkpoint interface while preserving
 
 ## UI behavior
 
-- Capture one owner task brief, six-stage roadmap stage and 100-trigger ID.
+- Capture one owner task brief, six-stage roadmap stage and 50-trigger ID.
 - Create a stable task ID and a local draft matching the Phase 1 task-state v1 contract.
 - Record a verified checkpoint and one next unfinished step.
 - Generate a NEXT STEP prompt that includes the same task ID, checkpoint and next step.
