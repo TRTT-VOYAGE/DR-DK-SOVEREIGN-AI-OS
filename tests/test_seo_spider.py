@@ -2,7 +2,7 @@ import unittest
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import patch
 
-from tools.seo_spider import Crawler, FetchError, FetchResponse, SafeFetcher, is_public_address, normalize_url, parse_html, parse_sitemap, redact_url, validate_url
+from tools.seo_spider import Crawler, FetchError, FetchResponse, SafeFetcher, is_public_address, normalize_url, parse_html, parse_sitemap, redact_url, render_markdown_report, validate_url
 
 
 class FakeFetcher:
@@ -203,6 +203,31 @@ class CrawlerTests(unittest.TestCase):
         self.assertEqual(len(result["pages"]), 1)
         self.assertIn(private, [item["url"] for item in result["skipped"]])
         self.assertFalse(any(url == private for url, _ in fetcher.calls))
+
+
+    def test_crawler_fails_closed_when_robots_is_unavailable(self):
+        base = "https://example.com/TRTTVOYAGE/"
+        fetcher = FakeFetcher({"https://example.com/robots.txt": response("https://example.com/robots.txt", 503, "")})
+        result = Crawler(base, "example.com", "/TRTTVOYAGE/", max_pages=5, min_delay=0,
+                         fetcher=fetcher, sleeper=lambda _: None).run()
+        self.assertEqual(result["crawl_status"], "BLOCKED")
+        self.assertEqual(result["pages_crawled"], 0)
+        self.assertEqual(len(fetcher.calls), 1)
+
+    def test_crawler_rejects_page_budget_above_blueprint_limit(self):
+        with self.assertRaises(ValueError):
+            Crawler("https://example.com/TRTTVOYAGE/", "example.com", max_pages=101)
+
+    def test_markdown_report_contains_scope_and_crawl_status(self):
+        report = render_markdown_report({
+            "scan_id": "fixture", "target": {"start_url": "https://example.com/TRTTVOYAGE/", "host": "example.com", "path_prefix": "/TRTTVOYAGE/"},
+            "started_at": "2026-12-10T00:00:00+00:00", "finished_at": "2026-12-10T00:00:01+00:00",
+            "crawl_status": "COMPLETED", "robots_status": "FETCHED", "pages_crawled": 1,
+            "limits": {"max_pages": 1}, "pages": [{"url": "https://example.com/TRTTVOYAGE/", "http_status": 200, "title": "Home", "lang": "en", "h1": ["Home"]}], "skipped": [],
+        })
+        self.assertIn("COMPLETED", report)
+        self.assertIn("Home", report)
+        self.assertIn("Read-only", report)
 
 
 if __name__ == "__main__":
