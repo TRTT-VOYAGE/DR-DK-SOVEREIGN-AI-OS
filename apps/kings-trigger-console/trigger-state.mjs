@@ -10,7 +10,7 @@ export function createTaskRecord(input, options = {}) {
   if (!title || title.length > 160) throw new Error("Task title must contain 1–160 characters.");
   if (!ownerBrief || ownerBrief.length > 4000) throw new Error("Task brief must contain 1–4000 characters.");
   if (!Number.isInteger(macroStage) || macroStage < 1 || macroStage > 6) throw new Error("Choose a roadmap stage from 1 to 6.");
-  if (!Number.isInteger(triggerId) || triggerId < 1 || triggerId > 100) throw new Error("Choose a trigger ID from 1 to 100.");
+  if (!Number.isInteger(triggerId) || triggerId < 1 || triggerId > 50) throw new Error("Choose a trigger ID from 1 to 50.");
   if (!/^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$/.test(taskId)) throw new Error("A valid generated task ID is required.");
   return {
     schema_version:"1.0", task_id:taskId, title, owner_brief:ownerBrief,
