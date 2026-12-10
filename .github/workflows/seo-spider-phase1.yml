@@ -30,3 +30,5 @@ jobs:
           python-version: "3.11"
       - name: Run SEO Spider fixture tests
         run: python -m unittest discover -s tests -p "test_seo_spider.py" -v
+      - name: Validate CLI entry point
+        run: python scripts/seo_spider.py --help
