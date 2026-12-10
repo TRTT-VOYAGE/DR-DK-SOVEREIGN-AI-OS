@@ -81,14 +81,17 @@ No plan field grants permission. A generated step is a proposal, not an instruct
 - T-42 Prompt Policy Gateway is merged on main (PR #393; merge `080b82c67375f2dcde1527e019218bf30f4f543b`).
 - T-43 Context Builder is a merged design contract (PR #394; merge `23448b0209ef80925734cf0d7f27bf9746ffcd2c`); its runtime is not implemented.
 - Existing Project Spawner is a local browser product for product-startup artefacts and is not the T-44 task planner.
-- This checkpoint defines the contract only. Runtime implementation and integration require a separate scoped change with tests and evidence.
+- The contract blueprint (PR #396), deterministic local library (PR #397) and final evidence record (PR #398) are merged on `main`.
+- The local library is implemented and covered by behavior tests. It remains a pure-local proposal generator; it does not activate the OS trigger or connect to Diamond Brain.
+- Any future engine/trigger integration is a separate checkpoint requiring explicit scope, T-42 policy enforcement before provider creation, validated caller-supplied T-43 context where used, tests and owner review.
 
 ## Truth labels
 
-- T-44 contract and versioned request/output schemas: documented and tested.
-- Deterministic local plan-generation library: IMPLEMENTED.
-- Diamond Brain/OS trigger integration: NOT IMPLEMENTED; trigger activation remains disabled.
-- Context retrieval: NOT IMPLEMENTED.
-- Model-assisted planning: NOT IMPLEMENTED.
-- Executor integration / GitHub writes: NOT IMPLEMENTED.
+- T-44 blueprint, implementation and final evidence: MERGED (PRs #396, #397 and #398).
+- Versioned request/output schemas and deterministic local plan-generation library: IMPLEMENTED on `main`.
+- Planner behavior tests: PRESENT; latest repository CI includes successful Python test execution.
+- Diamond Brain/OS trigger integration: NOT IMPLEMENTED; T-44 is not in the active trigger set.
+- Automatic context retrieval: NOT IMPLEMENTED; T-43 context is caller-supplied only when separately validated.
+- Model-assisted planning: NOT IMPLEMENTED; T-42 remains mandatory before any future provider creation.
+- Executor integration / GitHub writes from generated plans: NOT IMPLEMENTED.
 - Live inference / production operation: NOT TESTED.
