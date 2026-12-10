@@ -97,11 +97,11 @@ python scripts/seo_spider.py \
   --allow-host "trtt-voyage.github.io" \
   --allow-prefix "/TRTTVOYAGE/" \
   --max-pages 100 \
-  --json-out "artifacts/trttvoyage-seo-spider.json" \
-  --markdown-out "artifacts/trttvoyage-seo-spider.md"
+  --json-out ".seo-spider-reports/trttvoyage-seo-spider.json" \
+  --markdown-out ".seo-spider-reports/trttvoyage-seo-spider.md"
 ```
 
-The command writes only local report files. It does not publish or modify the target website. Ensure the `artifacts/` directory exists before running.
+The command creates its local output directory automatically. `.seo-spider-reports/` is gitignored, so generated crawl output is not committed accidentally. The command does not publish or modify the target website.
 
 ## Verification Commands
 
