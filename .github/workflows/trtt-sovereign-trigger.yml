@@ -33,7 +33,7 @@ on:
         type: choice
         options: ["1", "2", "3", "4", "5", "6"]
       trigger_id:
-        description: "Trigger ID 1–100"
+        description: "Trigger ID 1–50"
         required: false
         type: string
       task_details:
