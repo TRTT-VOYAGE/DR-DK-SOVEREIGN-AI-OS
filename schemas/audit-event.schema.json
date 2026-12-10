@@ -9,7 +9,7 @@
     "schema_version": {"const": "1.0"},
     "event_id": {"type": "string", "pattern": "^DRDK-EVT-[A-Z0-9-]{6,48}$"},
     "occurred_at": {"type": "string", "format": "date-time"},
-    "trigger_id": {"type": "integer", "minimum": 1, "maximum": 100},
+    "trigger_id": {"type": "integer", "minimum": 1, "maximum": 50},
     "task_id": {"type": "string", "pattern": "^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$"},
     "event_type": {"enum": ["trigger_started", "decision_recorded", "branch_created", "files_changed", "tests_completed", "read_back_completed", "pull_request_opened", "blocked", "trigger_stopped"]},
     "actor_role": {"enum": ["owner", "ai_agent", "github_actions"]},
