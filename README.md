@@ -42,7 +42,7 @@ DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control p
 |---|---|
 | **Governance** | [Unified Operating Contract](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md) · [Identity & Operating Principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core Contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
 | **Registry** | [Audited Repository Scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository Registry](registry/repositories.json) · [Provenance Registry](registry/repository-provenance.json) |
-| **Trigger Console** | [Open mobile-first console](apps/kings-trigger-console/index.html) · [100-trigger contract](docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md) · [Trigger architecture](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
+| **Trigger Console** | [Open mobile-first console](apps/kings-trigger-console/index.html) · [50-trigger scope and execution plan](docs/DK-100-TRIGGER-EXECUTION-PLAN.md) · [Trigger architecture](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
 | **Workspaces** | [30 Godown resource modules](integrations/godown-resource-modules/README.md) · [World Racing](products/trtt-world-racing/README.md) · [Video Studio](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
 | **SEO Spider Web** | [GitHub SEO Spider Web — Blueprint v1](docs/GITHUB-SEO-SPIDER-WEB-BLUEPRINT-V1.md) · Read-only-first SEO and ten-language audit specification |
 
@@ -162,7 +162,7 @@ This repository is the central control plane for the DR–DK SOVEREIGN AI OS. It
 - [Multi-Repository Integration Architecture](docs/REPOSITORY_INTEGRATION_ARCHITECTURE.md)
 - [Autonomous Product Factory Architecture](docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md)
 - [Six-Trigger Delivery Roadmap](docs/DR-DK-SIX-TRIGGER-ROADMAP.md)
-- [100-Trigger Architecture Blueprint](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md)
+- [Historical 100-Trigger Architecture Blueprint](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md)
 - [Governance and Core Contracts v1](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md)
 - [Engine Connection Matrix](docs/ENGINE-CONNECTION-MATRIX.md)
 - [Engine Integration Map](registry/engine-map.json)
@@ -328,7 +328,7 @@ The first Racing SaaS build is staged inside the OS-AI product factory before pr
 - This communication rule never overrides security, owner approval, repository boundaries, or truthful status reporting.
 
 
-## 👑💎 Clickable 100-Trigger Control Panel
+## 👑💎 Historical Clickable 100-Trigger Control Panel (Retired)
 
 ## Platform boundaries
 
@@ -447,3 +447,8 @@ Cloudflare public destination URL is not listed yet. Blogger, Vercel and Cloudfl
 ## T-42 — Prompt Policy Gateway
 
 Diamond Brain now runs a deterministic local prompt preflight before provider construction. It rejects malformed/oversized inputs and selected instruction-override, prompt-extraction and credential-exposure patterns. This is a narrow defense-in-depth check, not a complete prompt-injection solution or a guarantee of model behavior. See [Prompt Policy Gateway](docs/PROMPT-POLICY-GATEWAY.md). Tests use local fixtures only; live inference and production effectiveness remain NOT TESTED.
+
+
+## Current canonical trigger boundary
+
+The Owner-set scope is **T-1 through T-50 (50 total)**. T-51–T-100 are retained only in the dated archive; current queue, schema and execution guards reject them. Historical control-panel routing is retired.
