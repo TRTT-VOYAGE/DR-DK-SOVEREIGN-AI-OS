@@ -1,18 +1,18 @@
 export const REPOSITORY="TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS";
 export const REGISTRY_URL="https://api.github.com/repos/"+REPOSITORY+"/contents/config/dk-100-trigger-registry.json?ref=main";
 export const EXECUTION_URL="https://github.com/"+REPOSITORY+"/actions/workflows/dk-os-ai-execution-worker.yml";
-export const ROUTER_URL="https://github.com/"+REPOSITORY+"/actions/workflows/dk-100-trigger-control-panel.yml";
+export const ROUTER_URL="https://github.com/"+REPOSITORY+"/actions/workflows/dk-os-ai-execution-worker.yml";
 export const INTAKE_URL="https://github.com/"+REPOSITORY+"/actions/workflows/trtt-sovereign-trigger.yml";
 
 export function buildTriggerBoardModel(registry){
-  if(!registry||!Array.isArray(registry.triggers)||registry.total_triggers!==100) throw new Error("Canonical trigger registry is missing or invalid.");
+  if(!registry||!Array.isArray(registry.triggers)||registry.total_triggers!==50) throw new Error("Canonical trigger registry is missing or invalid.");
   const triggers=registry.triggers.map(item=>{
     const implemented=item.status==="implemented";
     return {id:item.id,key:item.key,title:item.title,status:item.status,implemented,mode:item.execution_mode,
       actionUrl:implemented?EXECUTION_URL:ROUTER_URL,
       actionLabel:implemented?"Open execution workflow":"Open read-only route"};
   }).sort((a,b)=>a.id-b.id);
-  if(triggers.length!==100||new Set(triggers.map(t=>t.id)).size!==100) throw new Error("Registry must contain exactly 100 unique trigger IDs.");
+  if(triggers.length!==50||new Set(triggers.map(t=>t.id)).size!==100) throw new Error("Registry must contain exactly 50 unique trigger IDs.");
   return {triggers,implemented:triggers.filter(t=>t.implemented).length,planned:triggers.filter(t=>!t.implemented).length};
 }
 
@@ -52,6 +52,6 @@ function applyFilters(){
 if(typeof document!=="undefined"){
   document.getElementById("search").addEventListener("input",applyFilters);
   document.getElementById("filter").addEventListener("change",applyFilters);
-  loadRegistry().then(registry=>{const model=buildTriggerBoardModel(registry);render(model);const status=document.getElementById("load-state");status.dataset.loaded="yes";status.textContent="Canonical main registry loaded · "+model.implemented+"/100 implemented · "+model.planned+" fail-closed.";})
+  loadRegistry().then(registry=>{const model=buildTriggerBoardModel(registry);render(model);const status=document.getElementById("load-state");status.dataset.loaded="yes";status.textContent="Canonical main registry loaded · "+model.implemented+"/50 registered implemented · "+model.planned+" fail-closed.";})
     .catch(error=>{document.getElementById("load-state").textContent="Registry unavailable: "+String(error.message||error)+" · No trigger status assumed.";document.getElementById("triggers").replaceChildren(node("p","muted","Unable to load canonical registry. Refresh later; do not treat cached status as current."));});
 }
