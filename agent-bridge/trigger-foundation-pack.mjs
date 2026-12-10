@@ -396,12 +396,12 @@ export function buildContextEnvelope(input) {
     if(!isoDate(capturedAt)||!Number.isInteger(item.priority)||item.priority<0||item.priority>100) throw new Error("invalid context metadata");
     const content=nonEmpty(item.content,"content",8000);
     if(hasSecret(content)) throw new Error("secret-shaped context rejected");
-    if(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]/.test(content)) throw new Error("context contains disallowed control characters");
+    if(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(content)) throw new Error("context contains disallowed control characters");
     const bytes=Buffer.byteLength(content,"utf8");
     if(bytes>8000) throw new Error("context item exceeds 8000 UTF-8 bytes");
     return {item_id:id,source_type:item.source_type,source_ref:sourceRef,captured_at:capturedAt,trust_class:item.trust_class,priority:item.priority,content,bytes,content_sha256:hash(content)};
   }).sort((a,b)=>b.priority-a.priority||Date.parse(a.captured_at)-Date.parse(b.captured_at)||a.item_id.localeCompare(b.item_id));
-  const rendered=items.map(item=>item.trust_class==="untrusted_reference"?"[UNTRUSTED DATA "+item.item_id+"]\\n"+item.content+"\\n[/UNTRUSTED DATA]":item.content).join("\\n\\n");
+  const rendered=items.map(item=>item.trust_class==="untrusted_reference"?"[UNTRUSTED DATA "+item.item_id+"]\n"+item.content+"\n[/UNTRUSTED DATA]":item.content).join("\n\n");
   const contentBytes=items.reduce((sum,item)=>sum+item.bytes,0);
   const renderedBytes=Buffer.byteLength(rendered,"utf8");
   if(renderedBytes>48000) throw new Error("rendered context exceeds 48000 UTF-8 bytes");
