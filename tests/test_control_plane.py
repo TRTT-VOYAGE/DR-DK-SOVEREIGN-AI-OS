@@ -1,7 +1,5 @@
 import json
-import tempfile
 import unittest
-from pathlib import Path
 
 from control_plane.policy_engine import ControlPlanePolicy
 
@@ -41,7 +39,7 @@ class ControlPlanePolicyTests(unittest.TestCase):
 
     def test_read_only_dry_run_allowed(self):
         decision = ControlPlanePolicy(self.registry).evaluate(self.envelope)
-        self.assertNotEqual(decision.decision, "REJECTED")
+        self.assertEqual(decision.decision, "ALLOWED_READ_ONLY")
 
     def test_main_is_valid_pull_request_base_for_feature_branch_work(self):
         envelope = dict(self.envelope)
@@ -88,6 +86,39 @@ class ControlPlanePolicyTests(unittest.TestCase):
         registry = json.loads(json.dumps(self.registry))
         registry["global_safety"]["live_publishing_enabled"] = True
         decision = ControlPlanePolicy(registry).evaluate(self.envelope)
+        self.assertEqual(decision.decision, "REJECTED")
+
+    def test_scope_rejects_absolute_posix_path(self):
+        envelope = dict(self.envelope, scope=["/etc/passwd"])
+        decision = ControlPlanePolicy(self.registry).evaluate(envelope)
+        self.assertEqual(decision.decision, "REJECTED")
+
+    def test_scope_rejects_windows_separator_and_drive(self):
+        for unsafe_path in (r"control_plane\\policy.py", "C:/Windows/system.ini"):
+            with self.subTest(path=unsafe_path):
+                envelope = dict(self.envelope, scope=[unsafe_path])
+                self.assertEqual(ControlPlanePolicy(self.registry).evaluate(envelope).decision, "REJECTED")
+
+    def test_scope_rejects_parent_and_dot_segments(self):
+        for unsafe_path in ("../secrets.txt", "control_plane/../secrets.txt", "./control_plane", "control_plane/."):
+            with self.subTest(path=unsafe_path):
+                envelope = dict(self.envelope, scope=[unsafe_path])
+                self.assertEqual(ControlPlanePolicy(self.registry).evaluate(envelope).decision, "REJECTED")
+
+    def test_scope_rejects_empty_or_non_string_entries(self):
+        for unsafe_scope in ([], [""], [None], [7], ["control_plane//policy.py"], ["control_plane/"] * 2):
+            with self.subTest(scope=unsafe_scope):
+                envelope = dict(self.envelope, scope=unsafe_scope)
+                self.assertEqual(ControlPlanePolicy(self.registry).evaluate(envelope).decision, "REJECTED")
+
+    def test_scope_accepts_repository_relative_directory_and_file_paths(self):
+        for safe_scope in (["control_plane/"], ["control_plane/policy_engine.py"], ["docs", "tests/test_control_plane.py"]):
+            with self.subTest(scope=safe_scope):
+                envelope = dict(self.envelope, scope=safe_scope)
+                self.assertEqual(ControlPlanePolicy(self.registry).evaluate(envelope).decision, "ALLOWED_READ_ONLY")
+
+    def test_non_object_envelope_is_rejected(self):
+        decision = ControlPlanePolicy(self.registry).evaluate(["not", "an", "object"])
         self.assertEqual(decision.decision, "REJECTED")
 
 
