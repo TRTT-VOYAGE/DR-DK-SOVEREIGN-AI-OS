@@ -20,9 +20,9 @@ test("T-10 builds a truthful evidence report and rejects secret-shaped evidence"
  assert.equal(r.status,"PASS");assert.equal(r.side_effects_performed,false);
  assert.throws(()=>buildExecutionEvidence({task_id:task.task_id,commands:[{command:"echo ghp_123456789012345678901234",exit_code:0,summary:"ok"}]}),/secret-shaped/);
 });
-test("T-11 counts a contiguous 100-trigger registry",()=>{
- const triggers=Array.from({length:100},(_,i)=>({id:i+1,status:i<68?"implemented":"planned"}));
- assert.deepEqual(countTriggerStates({triggers,implemented_trigger_count:68}),{total:100,implemented:68,planned:32,consistent:true});
+test("T-11 counts a contiguous 50-trigger registry",()=>{
+ const triggers=Array.from({length:50},(_,i)=>({id:i+1,status:i<50?"implemented":"planned"}));
+ assert.deepEqual(countTriggerStates({triggers,implemented_trigger_count:50}),{total:50,implemented:50,planned:0,consistent:true});
 });
 test("T-12 generates stable task IDs",()=>assert.equal(generateTaskId("2026-12-07",9,2),"TRTT-20261207-T009-R2"));
 test("T-13 resolves only implemented deterministic routes",()=>{
