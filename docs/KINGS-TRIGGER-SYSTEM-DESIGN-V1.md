@@ -15,7 +15,7 @@ The trigger system exists to reduce repeated explanations and phone interactions
 
 ## 2. Reuse existing OS-AI architecture
 
-This design extends existing assets; it does not create a second OS or replace the established six-trigger roadmap and 100-trigger blueprint.
+This design extends existing assets; it does not create a second OS or replace the established six-trigger roadmap and 50-trigger blueprint.
 
 Existing assets inspected on `main`:
 - `docs/DR-DK-SIX-TRIGGER-ROADMAP.md`
@@ -56,7 +56,7 @@ A task must have a stable identifier and a single source of truth. Proposed fiel
 - `task_id`: stable unique identifier.
 - `title` and `owner_brief`: original intent, preserved without reinterpretation.
 - `scope`: exact TRTT-VOYAGE repository and permitted paths.
-- `macro_stage` and `trigger_id`: link to the six-stage and 100-trigger plans where relevant.
+- `macro_stage` and `trigger_id`: link to the six-stage and 50-trigger plans where relevant.
 - `status`: one of `proposed`, `queued`, `in_progress`, `checkpoint_pending`, `waiting_for_owner`, `blocked`, `pr_open`, `completed`, `cancelled`.
 - `branch`, `head_sha`, `commit_urls`, `pr_url`: verified GitHub evidence.
 - `completed_steps`, `next_step`, `acceptance_checks`: resumable progress.
