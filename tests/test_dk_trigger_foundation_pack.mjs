@@ -155,7 +155,7 @@ test("T-43 rejects malformed identity, duplicate IDs, unknown classes and extra 
 });
 test("T-43 rejects secret-shaped, control-character and oversized content without echoing it",()=>{
  assert.throws(()=>buildContextEnvelope({schema_version:"1.0",items:[contextItem({content:"api_key=12345678901234567890"})]}),/secret-shaped/);
- assert.throws(()=>buildContextEnvelope({schema_version:"1.0",items:[contextItem({content:"bad\\u0000text"})]}),/control characters/);
+ assert.throws(()=>buildContextEnvelope({schema_version:"1.0",items:[contextItem({content:"bad\u0000text"})]}),/control characters/);
  assert.throws(()=>buildContextEnvelope({schema_version:"1.0",items:[contextItem({content:"é".repeat(4001)})]}),/8000 UTF-8 bytes/);
 });
 test("T-43 enforces item-count and rendered-context budgets",()=>{
