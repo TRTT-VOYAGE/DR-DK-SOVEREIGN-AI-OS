@@ -12,7 +12,7 @@ export function buildTriggerBoardModel(registry){
       actionUrl:implemented?EXECUTION_URL:ROUTER_URL,
       actionLabel:implemented?"Open execution workflow":"Open read-only route"};
   }).sort((a,b)=>a.id-b.id);
-  if(triggers.length!==50||new Set(triggers.map(t=>t.id)).size!==100) throw new Error("Registry must contain exactly 50 unique trigger IDs.");
+  if(triggers.length!==50||new Set(triggers.map(t=>t.id)).size!==50) throw new Error("Registry must contain exactly 50 unique trigger IDs.");
   return {triggers,implemented:triggers.filter(t=>t.implemented).length,planned:triggers.filter(t=>!t.implemented).length};
 }
 
