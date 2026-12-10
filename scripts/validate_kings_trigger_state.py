@@ -63,8 +63,8 @@ def validate_record(record: Any) -> list[str]:
         errors.append("repository must be a canonical TRTT-VOYAGE repository")
     if type(record.get("macro_stage")) is not int or not 1 <= record["macro_stage"] <= 6:
         errors.append("macro_stage must be an integer from 1 to 6")
-    if type(record.get("trigger_id")) is not int or not 1 <= record["trigger_id"] <= 100:
-        errors.append("trigger_id must be an integer from 1 to 100")
+    if type(record.get("trigger_id")) is not int or not 1 <= record["trigger_id"] <= 50:
+        errors.append("trigger_id must be an integer from 1 to 50")
     if record.get("status") not in STATUSES:
         errors.append("unsupported task status")
     if record.get("risk_tier") not in {"low", "moderate", "high"}:

@@ -22,11 +22,11 @@ class TriggerCatalogTests(unittest.TestCase):
                 self.assertTrue(spec["test"])
                 self.assertEqual(spec["execution_mode"], "read-only-contract")
 
-    def test_workflow_exposes_exact_canonical_trigger_ids(self):
+    def test_legacy_100_choice_workflow_is_retired_from_manual_dispatch(self):
         workflow = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "dk-100-trigger-control-panel.yml"
         content = workflow.read_text(encoding="utf-8")
-        options = re.findall(r"^\s+- (DK-TRIGGER-\d{3}-[A-Z0-9-]+)$", content, re.MULTILINE)
-        self.assertEqual(options, list(TASKS))
+        self.assertNotIn("workflow_dispatch:", content)
+        self.assertIn("pull_request:", content)
 
     def test_all_100_routes_generate_auditable_not_executed_receipts(self):
         for key, spec in TASKS.items():

@@ -8,7 +8,7 @@
   "properties": {
     "schema_version": {"const": "1.0"},
     "task_id": {"type": "string", "pattern": "^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$"},
-    "trigger_id": {"type": "integer", "minimum": 1, "maximum": 100},
+    "trigger_id": {"type": "integer", "minimum": 1, "maximum": 50},
     "status": {"enum": ["proposed", "queued", "in_progress", "blocked", "verification_pending", "pr_open", "completed", "rejected", "cancelled"]},
     "created_at": {"type": "string", "format": "date-time"},
     "updated_at": {"type": "string", "format": "date-time"},

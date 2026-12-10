@@ -16,7 +16,7 @@ const base=async()=>{
 test("canonical contract matches registry, rules, memory and real workflow source",async()=>{
  const result=await loadAndValidate(root);
  assert.equal(result.ok,true,result.errors.join("\n"));
- assert.deepEqual(result.summary,{registered:100,implemented:68,planned:32,active:12,implementedButNotListedActive:56,implementedExecutionModes:["deterministic_ci"],manualDispatchContractIds:40,productionRuntime:"NOT_VERIFIED"});
+ assert.deepEqual(result.summary,{registered:50,implemented:50,planned:0,active:12,implementedButNotListedActive:38,implementedExecutionModes:["deterministic_ci"],manualDispatchContractIds:40,productionRuntime:"NOT_VERIFIED"});
 });
 
 test("registry count drift fails closed",async()=>{

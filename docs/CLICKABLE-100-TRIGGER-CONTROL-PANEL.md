@@ -1,3 +1,5 @@
+> **RETIRED — 2026-12-10.** This former 100-choice panel is historical/read-only and is no longer manually dispatchable. The current canonical scope is T-1 through T-50; use the 50-trigger board and OS-AI execution worker instead.
+
 # 👑💎 DR-DK Clickable 100-Trigger Control Panel
 
 ## Run a trigger

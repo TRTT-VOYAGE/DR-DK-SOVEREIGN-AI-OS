@@ -45,7 +45,7 @@ class GovernanceContractTests(unittest.TestCase):
         self.assertTrue(validate_task(self.task))
 
     def test_task_rejects_trigger_outside_range(self):
-        self.task["trigger_id"] = 101
+        self.task["trigger_id"] = 51
         self.assertTrue(validate_task(self.task))
 
     def test_task_rejects_invalid_state(self):

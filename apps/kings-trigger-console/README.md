@@ -9,7 +9,7 @@ Open the index.html file in a modern browser. No build step, package installatio
 ## Included
 
 - One-task intake with a stable task ID and the existing Phase 1 task-state v1 shape.
-- Six-stage roadmap and 100-trigger ID fields.
+- Six-stage roadmap and 50-trigger ID fields.
 - One verified checkpoint and one next unfinished step.
 - Contextual NEXT STEP prompt tied to the task ID and latest checkpoint.
 - Copyable `QUEUE_TASK` workflow inputs (stable task ID, title, roadmap stage, trigger ID and owner brief) and a direct link to GitHub Actions.

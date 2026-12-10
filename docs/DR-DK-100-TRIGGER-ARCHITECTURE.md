@@ -1,3 +1,5 @@
+> **Historical blueprint — superseded 2026-12-10.** The Owner's current canonical trigger scope is T-1 through T-50. Preserve this former 100-ID architecture as historical context only; the active registry and enforcement limit are 50. See `docs/DK-100-TRIGGER-EXECUTION-PLAN.md` and `archive/dk-100-trigger-registry-2026-12-10.json`.
+
 # DR-DK SOVEREIGN AI OS — 100-Trigger Architecture Blueprint
 
 **Project:** DR-TRTT-OPS-001 | **Human authority:** Diamond Raja (Abu Taher) | **AI agent:** Diamond King  

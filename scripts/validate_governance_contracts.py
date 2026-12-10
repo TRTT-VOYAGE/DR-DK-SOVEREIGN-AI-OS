@@ -136,8 +136,8 @@ def validate_task(record: dict[str, Any]) -> list[str]:
         errors.append("task: unsupported schema version")
     if not isinstance(record.get("task_id"), str) or not re.fullmatch(r"TRTT-[0-9]{8}-[A-Z0-9-]{3,48}", record["task_id"]):
         errors.append("task: invalid task_id")
-    if type(record.get("trigger_id")) is not int or not 1 <= record["trigger_id"] <= 100:
-        errors.append("task: trigger_id must be an integer from 1 to 100")
+    if type(record.get("trigger_id")) is not int or not 1 <= record["trigger_id"] <= 50:
+        errors.append("task: trigger_id must be an integer from 1 to 50")
     if record.get("status") not in TASK_STATUSES:
         errors.append("task: invalid lifecycle status")
     for field in ("created_at", "updated_at"):
@@ -219,8 +219,8 @@ def validate_audit_event(record: dict[str, Any]) -> list[str]:
         errors.append("audit event: unsupported schema version")
     if not _valid_datetime(record.get("occurred_at")):
         errors.append("audit event: occurred_at must be an ISO-8601 date-time")
-    if type(record.get("trigger_id")) is not int or not 1 <= record["trigger_id"] <= 100:
-        errors.append("audit event: trigger_id must be an integer from 1 to 100")
+    if type(record.get("trigger_id")) is not int or not 1 <= record["trigger_id"] <= 50:
+        errors.append("audit event: trigger_id must be an integer from 1 to 50")
     if record.get("event_type") not in {"trigger_started", "decision_recorded", "branch_created", "files_changed", "tests_completed", "read_back_completed", "pull_request_opened", "blocked", "trigger_stopped"}:
         errors.append("audit event: invalid event_type")
     if record.get("actor_role") not in {"owner", "ai_agent", "github_actions"}:

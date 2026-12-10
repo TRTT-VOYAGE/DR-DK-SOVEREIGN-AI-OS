@@ -25,7 +25,7 @@ This file is the navigation and consistency contract for operating rules, memory
 | Branch, PR, merge and production gates | [Governance Wiki](../wiki/Governance.md) and [GitOps Policy](DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md) | Feature branch, tests, read-back, PR; no default-branch direct writes |
 | Security, secrets, licensing and provenance | [Security Baseline](SECURITY-BASELINE.md), [License & Provenance](LICENSE-AND-PROVENANCE.md) | Least privilege; no secret values in Git; third-party attribution |
 | Memory, durable task state and recovery | [Core Capability Pillars](DR-DK-CORE-CAPABILITY-PILLARS.md) | Append-only log, stable task ID, idempotency, schema validation and read-back |
-| Trigger definitions and acceptance | [100-Trigger Architecture](DR-DK-100-TRIGGER-ARCHITECTURE.md) and [Execution Plan](DK-100-TRIGGER-EXECUTION-PLAN.md) | Machine-readable registry and enforced worker contracts |
+| Trigger definitions and acceptance | [Historical 100-Trigger Architecture](DR-DK-100-TRIGGER-ARCHITECTURE.md) and [50-Trigger Execution Plan](DK-100-TRIGGER-EXECUTION-PLAN.md) | Machine-readable registry and enforced worker contracts |
 
 ## 3. Memory contract
 
@@ -39,24 +39,24 @@ This file is the navigation and consistency contract for operating rules, memory
 
 ## 4. Trigger registry snapshot (read from JSON by CI)
 
-The only machine-readable trigger registry in this programme is config/dk-100-trigger-registry.json.
+The canonical machine-readable registry is config/dk-100-trigger-registry.json and is limited to T-1 through T-50. The superseded 100-record snapshot is preserved in archive/dk-100-trigger-registry-2026-12-10.json.
 
 | Measure | Current main evidence |
 |---|---:|
-| Registered trigger IDs | 100 |
-| Registry status = implemented | 68 |
-| Registry status = planned | 32 |
+| Registered trigger IDs | 50 |
+| Registry status = implemented | 50 |
+| Registry status = planned | 0 |
 | IDs explicitly listed in active_trigger_ids | 12 |
-| Implemented but not listed active | 56 |
-| Execution mode of implemented entries | deterministic_ci (68) |
+| Implemented but not listed active | 38 |
+| Execution mode of implemented entries | deterministic_ci (50) |
 | Production AI/runtime integration proven by this registry | 0 |
 
-The figures are computed and validated against the JSON; they are not manually promoted by this document. The separate historical 220-trigger Command Center programme, 250 Tiger count, 300 qualifying-task target, 420-numbered individual task and 500-tool idea list are not additional IDs in this 100-trigger registry and must not be added together.
+The figures are computed and validated against the JSON; they are not manually promoted by this document. The separate historical 220-trigger Command Center programme, 250 Tiger count, 300 qualifying-task target, 420-numbered individual task and 500-tool idea list are not additional IDs in this 50-trigger registry and must not be added together.
 
 ## 5. Real execution versus demo / CI evidence
 
 - GitHub Actions runs on GitHub are real CI execution. They prove only the commands and fixtures that actually ran.
-- The 68 registry entries use deterministic_ci; they do not prove model invocation or production service integration.
+- The 50 registry entries use deterministic_ci; they do not prove model invocation or production service integration.
 - The execution worker has explicit manual-dispatch contract paths for T-1–T-8 and the 32-trigger foundation pack. The remaining implemented entries must not be assumed to have identical dispatch/receipt coverage.
 - A queue item, UI click, workflow dispatch acceptance, HTTP 202, local fixture, mock binding or uploaded synthetic receipt is not completed domain work.
 - Production/live status requires an actual deployed endpoint/service, authenticated real request, durable state read-back, terminal callback/result, and independently inspectable run evidence.
@@ -108,3 +108,8 @@ See [MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md](MASTER-RULES-AND-TRIGGER-LED
 - The memory log remains append-only and includes this task marker.
 - Workflow source invokes the contract validator and negative tests.
 - CI must fail on registry drift, stale execution-plan counts, missing canonical policy references, missing memory marker or a false claim that deterministic CI is production runtime.
+
+
+## Owner-set trigger boundary — 2026-12-10
+
+The current canonical scope is exactly **T-1…T-50**. T-51…T-100 remain preserved in the dated archive and are not valid current task IDs. A registered/implemented status is not equivalent to a wired manual dispatch contract; unsupported IDs fail closed.

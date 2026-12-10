@@ -28,7 +28,7 @@ class KingsTriggerStateTests(unittest.TestCase):
         self.assertTrue(any("canonical TRTT-VOYAGE" in error for error in validate_record(record)))
 
     def test_rejects_invalid_trigger_and_macro_stage(self):
-        record = dict(self.record, trigger_id=101, macro_stage=7)
+        record = dict(self.record, trigger_id=51, macro_stage=7)
         errors = validate_record(record)
         self.assertTrue(any("trigger_id" in error for error in errors))
         self.assertTrue(any("macro_stage" in error for error in errors))

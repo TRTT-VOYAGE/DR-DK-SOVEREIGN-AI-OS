@@ -120,3 +120,8 @@ A real read-only GitHub Actions request reached the configured Worker: `/healthz
 - The Command Center governance file says the Command Center is the canonical home for shared OS rules and memory. The OS-AI master prompt says `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` is the canonical home for master rules, append-only memory, registry, orchestration contracts and cross-repository status. These authority statements conflict. This PR indexes both but does not silently choose or overwrite either.
 - Command Center PR #285 is verified MERGED with merge commit `78b14a7273e2ad7134dc7945e22d615eed108b11`, establishing the live-trigger governance document on main. However, the current governance document header still says “Proposed by Pull Request; becomes repository policy when Owner merges.” That status line is stale and should be corrected additively in a separate reviewed edit.
 - The Command Center's canonical 220 counter and the OS-AI 100-ID registry remain distinct until one authoritative, owner-approved crosswalk assigns every ID and resolves duplicates.
+
+
+## Owner correction — 2026-12-10: canonical OS-AI trigger scope
+
+The Owner has superseded the former OS-AI 100-ID programme with a fixed **T-1…T-50 (50 total)** boundary. The canonical `config/dk-100-trigger-registry.json` now contains only IDs 1–50. The original 100-record registry is preserved unchanged inside `archive/dk-100-trigger-registry-2026-12-10.json`; IDs 51–100 are historical only and are not accepted by active execution, queue, schema or validation paths. This correction does not alter the separate historical Command Center trigger numbering programmes. Registry `implemented` status is not proof of dispatch coverage: the worker's explicit dispatch contract remains a narrower subset.

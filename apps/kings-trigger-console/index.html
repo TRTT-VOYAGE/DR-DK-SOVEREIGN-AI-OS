@@ -19,7 +19,7 @@ header,main,footer{max-width:1080px;margin:auto;padding:20px}header{padding-top:
 <div class="field"><label for="title">Task title *</label><input id="title" maxlength="160" placeholder="One clear task" autocomplete="off"></div>
 <div class="field"><label for="brief">Owner brief *</label><textarea id="brief" maxlength="4000" placeholder="What should DIAMOND KING inspect, build or fix? Keep this to one task."></textarea></div>
 <div class="field"><label for="stage">Six-stage roadmap</label><select id="stage"><option value="1">1 — Build the Factory Core</option><option value="2">2 — Connect the Engines</option><option value="3">3 — Rebuild the Blog</option><option value="4">4 — Build the Factory Pipeline</option><option value="5">5 — Commerce & Distribution</option><option value="6">6 — Scale & Sovereign Operations</option></select></div>
-<div class="field"><label for="trigger">100-trigger blueprint ID</label><input id="trigger" type="number" min="1" max="100" step="1" value="10"></div>
+<div class="field"><label for="trigger">100-trigger blueprint ID</label><input id="trigger" type="number" min="1" max="50" step="1" value="10"></div>
 <div class="actions"><button id="prepare">Prepare one task</button><button id="reset" class="secondary" type="button">Clear draft</button></div>
 <p class="hint">* Required. This screen creates a local draft and prepares QUEUE_TASK inputs. You must submit the GitHub workflow yourself to create the durable issue; no API token is stored here.</p></section>
 <section class="panel" aria-labelledby="task-title"><h2 id="task-title">02 / Current task checkpoint</h2>

@@ -81,7 +81,7 @@ function taskValues(task) {
   if (typeof task.title !== "string" || !task.title.trim() || task.title.length > 160) throw new Error("task title is invalid");
   if (typeof task.owner_brief !== "string" || !task.owner_brief.trim() || task.owner_brief.length > 4000) throw new Error("task owner_brief is invalid");
   if (!Number.isSafeInteger(task.macro_stage) || task.macro_stage < 1 || task.macro_stage > 6) throw new Error("task macro_stage is invalid");
-  if (!Number.isSafeInteger(task.trigger_id) || task.trigger_id < 1 || task.trigger_id > 100) throw new Error("task trigger_id is invalid");
+  if (!Number.isSafeInteger(task.trigger_id) || task.trigger_id < 1 || task.trigger_id > 50) throw new Error("task trigger_id is invalid");
   if (!TASK_STATUSES.has(task.status) || !RISK_TIERS.has(task.risk_tier) || !ACTIONS.has(task.requested_action)) throw new Error("task lifecycle or action fields are invalid");
   if (typeof task.approval_required !== "boolean" || !APPROVAL_STATUSES.has(task.approval_status)) throw new Error("task approval fields are invalid");
   if (task.approval_required === false && task.approval_status !== "not_required") throw new Error("task approval status is inconsistent");

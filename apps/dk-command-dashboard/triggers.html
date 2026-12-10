@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11152D"><meta name="description" content="DR-DK governed 100-trigger board.">
+<meta name="theme-color" content="#11152D"><meta name="description" content="DR-DK governed 50-trigger board.">
 <title>DR-DK One-Tap Trigger Board 👑💎</title>
 <style>
 :root{color-scheme:dark;--bg:#11152D;--pink:#E98BAF;--rose:#B77991;--gold:#D6A542;--white:#fff;--cyan:#67E8F9;--line:#39405d;--muted:#c9cbd6}
@@ -25,12 +25,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <h1>One-Tap Trigger Board</h1>
 <p>Choose one bounded trigger. GitHub opens the relevant workflow form; inspect its inputs and press <strong>Run workflow</strong> to dispatch.</p>
 <p id="load-state" class="status" role="status" aria-live="polite">Loading canonical main registry…</p>
-<div class="toolbar"><input id="search" type="search" placeholder="Search trigger ID or task…" aria-label="Search triggers"><select id="filter" aria-label="Filter triggers"><option value="all">All 100 triggers</option><option value="active">Implemented only</option><option value="planned">Planned / blocked</option></select></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search trigger ID or task…" aria-label="Search triggers"><select id="filter" aria-label="Filter triggers"><option value="all">All 50 triggers</option><option value="active">Implemented only</option><option value="planned">Planned / blocked</option></select></div>
 <div class="metrics"><div class="metric"><strong id="total">—</strong><small>Catalogued</small></div><div class="metric"><strong id="active">—</strong><small>Implemented</small></div><div class="metric"><strong id="planned">—</strong><small>Not active</small></div></div>
 </header>
-<section class="panel"><h2>Quick 1–100 counter</h2><p>আপনি শুধু কাউন্ট করতে চাইলে এই সরল Trigger Button ব্যবহার করুন।</p><p><a class="action" href="./counter.html">👑💎 Open 1–100 Counter</a></p></section><section class="panel"><h2>Before you trigger</h2><p class="notice">Honest boundary: buttons open GitHub Actions; a static GitHub Pages page cannot securely dispatch a workflow by itself. You must press Run workflow in GitHub. Triggers 001–007 have bounded deterministic CI tasks. Triggers 008–100 remain fail-closed until implemented. The 100-trigger control-panel route is read-only and returns ROUTED_NOT_EXECUTED. No button wakes ChatGPT automatically yet; Agent Bridge activation is NOT VERIFIED.</p>
+<section class="panel"><h2>Quick 1–50 counter</h2><p>আপনি শুধু কাউন্ট করতে চাইলে এই সরল Trigger Button ব্যবহার করুন।</p><p><a class="action" href="./counter.html">👑💎 Open 1–50 Counter</a></p></section><section class="panel"><h2>Before you trigger</h2><p class="notice">Honest boundary: buttons open GitHub Actions; a static GitHub Pages page cannot securely dispatch a workflow by itself. You must press Run workflow in GitHub. Triggers 001–007 have bounded deterministic CI tasks. Triggers 008–050 remain fail-closed until implemented. The legacy control-panel route (retired) is read-only and returns ROUTED_NOT_EXECUTED. No button wakes ChatGPT automatically yet; Agent Bridge activation is NOT VERIFIED.</p>
 <p><a class="action secondary" href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/actions/workflows/trtt-sovereign-trigger.yml">Open task intake — write your own prompt</a></p>
 </section>
 <section class="panel"><h2>Trigger catalogue</h2><div id="triggers" class="grid"><p class="muted">Fetching registry…</p></div></section>
-<footer class="muted">Source: config/dk-100-trigger-registry.json on main · Status is taken from the canonical registry, not inferred from UI clicks.</footer>
+<footer class="muted">Source: config/dk-100-trigger-registry.json on main (50-ID owner scope; older records archived) · Status is taken from the canonical registry, not inferred from UI clicks.</footer>
 </main><script type="module" src="./trigger-board.mjs"></script></body></html>
