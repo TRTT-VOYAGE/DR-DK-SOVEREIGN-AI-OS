@@ -50,10 +50,10 @@
 **Interfaces:**
 - Produces: `normalize_url(url) -> str`, `validate_url(url, allowed_host, allowed_prefix, allow_root_resource=False) -> str`, `is_public_address(value) -> bool`, `FetchResponse`, `SafeFetcher.fetch(url, allow_root_resource=False) -> FetchResponse`.
 
-- [ ] Write tests for URL normalization, credentials/scheme/port rejection, public/private IP classification, mixed DNS answers, redirect host/prefix enforcement, redirect loops and response-size caps.
-- [ ] Run the focused unittest command and observe the expected import/behavior failures.
-- [ ] Implement the minimal policy and pinned-IP GET fetcher using the standard library only.
-- [ ] Re-run the focused tests and inspect all results.
+- [x] Write tests for URL normalization, credentials/scheme/port rejection, public/private IP classification, mixed DNS answers, redirect host/prefix enforcement, redirect loops and response-size caps.
+- [x] Run the focused unittest command and observe the expected import/behavior failures.
+- [x] Implement the minimal policy and pinned-IP GET fetcher using the standard library only.
+- [x] Re-run the focused tests and inspect all results.
 
 ### Task 2: Robots, sitemap and HTML discovery
 
@@ -65,11 +65,11 @@
 - Consumes: Task 1 `SafeFetcher` and `FetchResponse`.
 - Produces: `parse_html(html) -> dict`, `parse_sitemap(xml_text, allowed_host, allowed_prefix) -> dict`, `Crawler.run() -> dict`.
 
-- [ ] Add fixture tests for title/description/lang/canonical/headings/links/images/JSON-LD extraction.
-- [ ] Add sitemap URL-set and sitemap-index tests; reject external and out-of-prefix entries.
-- [ ] Add fake-fetcher tests for robots disallow, same-host traversal, external-link exclusion and page limits.
-- [ ] Implement robots-aware, sequential bounded discovery and metadata extraction.
-- [ ] Run the focused tests and inspect all results.
+- [x] Add fixture tests for title/description/lang/canonical/headings/links/images/JSON-LD extraction.
+- [x] Add sitemap URL-set and sitemap-index tests; reject external and out-of-prefix entries.
+- [x] Add fake-fetcher tests for robots disallow, same-host traversal, external-link exclusion and page limits.
+- [x] Implement robots-aware, sequential bounded discovery and metadata extraction.
+- [x] Run the focused tests and inspect all results.
 
 ### Task 3: Reports and CLI
 
@@ -82,10 +82,10 @@
 - Consumes: `Crawler.run()`.
 - Produces: `render_markdown_report(result) -> str` and CLI flags `--url`, `--allow-host`, optional `--allow-prefix`, `--max-pages`, `--json-out`, `--markdown-out`.
 
-- [ ] Test report redaction and stable fields without network access.
-- [ ] Implement JSON and Markdown report output; keep reports local and do not upload them.
-- [ ] Run the focused tests and full repository unittest suite.
-- [ ] Read back every changed file, inspect the complete diff, and open one focused PR.
+- [x] Test report redaction and stable fields without network access.
+- [x] Implement JSON and Markdown report output; keep reports local and do not upload them.
+- [x] Run the focused tests and full repository unittest suite.
+- [x] Read back every changed file, inspect the complete diff, and open one focused PR.
 
 ## Verification Commands
 
@@ -99,3 +99,19 @@
 - No changes to `TRTTVOYAGE` website source or GitHub Pages configuration.
 - No GitHub PR planner, SEO rule engine, multilingual quality judgement, dashboard or automatic fixes.
 - No claim that the Owner's target has been live-crawled; the runtime environment may not have outbound network access.
+
+
+## Execution Evidence
+
+- PR: [#536](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/pull/536)
+- Branch: `feature/seo-spider-phase1-2026-12-10`
+- Base SHA: `ed661efee74b012571cf61748b6066580765b550`
+- Head SHA at verification: `c33b6edf0268923c0dff512eb5019d71d764a90f`
+- Focused SEO Spider workflow run `48647817096`: PASS — 20 tests.
+- Full Repository Auditor Tests run `48647816985`: PASS — 508 tests, 1 skipped.
+- Regression runner `48647816958`: PASS.
+- Strict MkDocs build `48647816952`: PASS.
+- Other PR workflows at the verified head: completed successfully.
+- Independent review gate `48647816970`: workflow completed in **NOT REQUIRED — SOLO OWNER MODE**; no independent human approval is claimed.
+- Local CLI help and Python compilation checks were run; the full target scan was not run because this execution environment could not access the public target.
+- Target live crawl: **NOT TESTED**. No live website mutation, deployment, DNS change or publication was performed.
