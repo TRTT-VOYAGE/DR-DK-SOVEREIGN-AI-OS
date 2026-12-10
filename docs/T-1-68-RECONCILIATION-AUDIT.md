@@ -90,3 +90,8 @@ This correction preserves the historical audit above and records the verified po
 - Production Cloudflare ingress, D1, private runtime, Agent Executor, hosted model invocation, ChatGPT wake-up and cross-repository fan-out remain NOT VERIFIED by this read-back.
 - This corrected snapshot supersedes the earlier branch-only count of 36 implemented / 32 planned above for the current main branch. The historical branch snapshot is retained unchanged for audit history.
 - Unified contract marker: drdk-unified-operating-contract-20261207.
+
+
+## Superseding owner scope decision — 2026-12-10
+
+The earlier 100-record/68-implemented read-back above is retained as historical evidence. The Owner has since fixed the canonical OS-AI trigger scope at **T-1 through T-50**. Current registry: 50 records, 50 marked implemented, 12 listed active; 38 implemented entries are not listed active. Original 100-record registry is preserved at `archive/dk-100-trigger-registry-2026-12-10.json`. T-51…T-100 are historical only and are rejected by current runtime/task/schema guards. This does not imply all 50 have explicit worker dispatch/receipt contracts.
