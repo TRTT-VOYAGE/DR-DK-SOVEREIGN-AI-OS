@@ -30,4 +30,11 @@ test("simple counter has one bounded increment control and browser persistence",
  assert.match(html,/কোনো GitHub কাজ চালায় না/);
 });
 
-test("only the 40 explicitly contracted IDs open the execution workflow",()=>{\n const registry={total_triggers:50,triggers:Array.from({length:50},(_,i)=>({id:i+1,key:"trigger-"+(i+1),title:"Trigger "+(i+1),status:"implemented",execution_mode:"deterministic_ci"}))};\n const model=buildTriggerBoardModel(registry);\n assert.equal(model.triggers.filter(x=>x.dispatchable).length,40);\n assert.equal(model.triggers[0].actionUrl,EXECUTION_URL);\n assert.equal(model.triggers[36].actionUrl,ROUTER_URL);\n assert.equal(model.triggers[49].dispatchable,false);\n});\n
+test("only the 40 explicitly contracted IDs open the execution workflow",()=>{
+ const registry={total_triggers:50,triggers:Array.from({length:50},(_,i)=>({id:i+1,key:"trigger-"+(i+1),title:"Trigger "+(i+1),status:"implemented",execution_mode:"deterministic_ci"}))};
+ const model=buildTriggerBoardModel(registry);
+ assert.equal(model.triggers.filter(x=>x.dispatchable).length,40);
+ assert.equal(model.triggers[0].actionUrl,EXECUTION_URL);
+ assert.equal(model.triggers[36].actionUrl,ROUTER_URL);
+ assert.equal(model.triggers[49].dispatchable,false);
+});
