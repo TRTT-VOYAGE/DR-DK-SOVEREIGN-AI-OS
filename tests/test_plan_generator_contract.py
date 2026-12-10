@@ -60,7 +60,7 @@ class PlanGeneratorContractTests(unittest.TestCase):
     def test_runtime_and_execution_are_not_claimed(self):
         for phrase in ("NOT IMPLEMENTED", "NOT TESTED", "execution disabled"):
             self.assertIn(phrase, self.doc)
-        self.assertIn("Deterministic local plan-generation library: IMPLEMENTED", self.doc)
+        self.assertIn("local plan-generation library: IMPLEMENTED on `main`", self.doc)
         self.assertIn("NOT IMPLEMENTED; T-44 is not in the active trigger set", self.doc)
         self.assertNotIn("This checkpoint defines the contract only", self.doc)
 
