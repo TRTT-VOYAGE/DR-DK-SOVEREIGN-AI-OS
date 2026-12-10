@@ -1,9 +1,9 @@
-name: "👑💎 DR-DK OS-AI — 100 Trigger Execution Worker"
+name: "👑💎 DR-DK OS-AI — 50 Trigger Execution Worker"
 on:
   workflow_dispatch:
     inputs:
       trigger_id:
-        description: "Implemented trigger ID (1–68 have deterministic CI contracts; external operations remain separately gated)"
+        description: "Trigger ID 1–50; only explicitly wired contracts are dispatchable; external operations remain separately gated"
         required: true
         default: "1"
         type: string
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate 100-trigger registry and fail-closed routing
+      - name: Validate 50-trigger registry and fail-closed routing
         run: node --test tests/test_dk_os_ai_trigger.mjs
       - name: Validate T-32 workflow and repository-map contracts
         run: python -m unittest discover -s tests -p "test_t32_workflow_contracts.py" -v
