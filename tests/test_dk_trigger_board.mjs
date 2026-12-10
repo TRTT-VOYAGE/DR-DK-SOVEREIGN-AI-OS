@@ -26,7 +26,7 @@ test("simple counter has one bounded increment control and browser persistence",
  assert.match(html,/count\+=1/);
  assert.match(html,/localStorage\.setItem\(KEY,String\(count\)\)/);
  assert.match(html,/localStorage\.removeItem\(KEY\)/);
- assert.match(html,/100\/100 COMPLETE/);
+ assert.match(html,/50\/50 COMPLETE/);
  assert.match(html,/কোনো GitHub কাজ চালায় না/);
 });
 
