@@ -1,4 +1,4 @@
-"""Contract tests for the T-44 Plan Generator blueprint (no runtime planner)."""
+"""Contract tests for the T-44 plan contract and deterministic local library."""
 import json
 import re
 import unittest
@@ -60,6 +60,9 @@ class PlanGeneratorContractTests(unittest.TestCase):
     def test_runtime_and_execution_are_not_claimed(self):
         for phrase in ("NOT IMPLEMENTED", "NOT TESTED", "execution disabled"):
             self.assertIn(phrase, self.doc)
+        self.assertIn("local plan-generation library: IMPLEMENTED on `main`", self.doc)
+        self.assertIn("NOT IMPLEMENTED; T-44 is not in the active trigger set", self.doc)
+        self.assertNotIn("This checkpoint defines the contract only", self.doc)
 
 
 if __name__ == "__main__":
