@@ -3,7 +3,7 @@
 **Programme:** DR-TRTT-OPS-001  
 **Component:** DR-DK SOVEREIGN AI OS / AI Runtime  
 **Registry key:** `context-builder`  
-**Status:** DESIGN BLUEPRINT — implementation not started; runtime disabled.
+**Status:** DETERMINISTIC CI CONTRACT IMPLEMENTED — runtime and provider integration disabled.
 
 ## Purpose
 
@@ -16,7 +16,7 @@ Define a deterministic, auditable builder that assembles only explicitly supplie
 - Deterministic ordering, duplicate-ID rejection, maximum item count, per-item and total UTF-8 byte budgets.
 - Explicit exclusion of secret-shaped content and unsupported/unknown source types.
 - Untrusted context remains data, not instructions. The renderer must wrap it in clearly marked untrusted-data delimiters and must not promote it to system/developer instructions.
-- Output reports included item IDs, omitted item IDs and reason codes; it does not silently truncate or discard content.
+- Output reports included item IDs, source/trust provenance, per-item content hashes, deterministic build ID and byte counts. The current bounded contract rejects over-budget envelopes rather than silently truncating or discarding content.
 - Caller remains responsible for authorization and supplying the content. Provenance metadata is not proof of truth or legal rights.
 
 ## Context source classes
@@ -43,7 +43,7 @@ The builder is not an authorization system, truth verifier, prompt-injection det
 
 - Maximum 32 items per envelope.
 - Maximum 8,000 UTF-8 bytes per item.
-- Maximum 48,000 UTF-8 bytes in rendered context.
+- Maximum 48,000 UTF-8 bytes in rendered context, including trust delimiters and separators.
 - Stable ordering: explicit caller priority descending, then source capture time ascending, then item ID lexical order.
 - Duplicate item IDs, unknown source/trust classes, malformed metadata, control characters, secret-shaped values and budget overflow are rejected or explicitly reported as omitted; no silent truncation.
 

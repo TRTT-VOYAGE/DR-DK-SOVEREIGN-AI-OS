@@ -381,25 +381,33 @@ export function registerToolVersion(toolId, version, knownVersions = []) {
 
 export function buildContextEnvelope(input) {
   const x=record(input,"context envelope");
-  if(x.schema_version!=="1.0"||!Array.isArray(x.items)||x.items.length>32) throw new Error("invalid context envelope identity or item count");
+  if(Object.keys(x).some(key=>!["schema_version","items"].includes(key))||x.schema_version!=="1.0"||!Array.isArray(x.items)||x.items.length>32) throw new Error("invalid context envelope identity or item count");
   const ids=new Set();
   const items=x.items.map(item=>{
     record(item,"context item");
+    const allowed=["item_id","source_type","source_ref","captured_at","trust_class","priority","content"];
+    if(Object.keys(item).some(key=>!allowed.includes(key))||allowed.some(key=>!(key in item))) throw new Error("context item fields do not match schema");
     const id=nonEmpty(item.item_id,"item_id",128);
     if(ids.has(id)) throw new Error("duplicate context item id");
     ids.add(id);
     if(!SOURCES.has(item.source_type)||!TRUST.has(item.trust_class)) throw new Error("unknown context source or trust class");
+    const sourceRef=nonEmpty(item.source_ref,"source_ref",512);
+    const capturedAt=nonEmpty(item.captured_at,"captured_at",64);
+    if(!isoDate(capturedAt)||!Number.isInteger(item.priority)||item.priority<0||item.priority>100) throw new Error("invalid context metadata");
     const content=nonEmpty(item.content,"content",8000);
     if(hasSecret(content)) throw new Error("secret-shaped context rejected");
-    if(!isoDate(item.captured_at)||!Number.isInteger(item.priority)||item.priority<0||item.priority>100) throw new Error("invalid context metadata");
+    if(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(content)) throw new Error("context contains disallowed control characters");
     const bytes=Buffer.byteLength(content,"utf8");
     if(bytes>8000) throw new Error("context item exceeds 8000 UTF-8 bytes");
-    return {...item,item_id:id,content,bytes};
+    return {item_id:id,source_type:item.source_type,source_ref:sourceRef,captured_at:capturedAt,trust_class:item.trust_class,priority:item.priority,content,bytes,content_sha256:hash(content)};
   }).sort((a,b)=>b.priority-a.priority||Date.parse(a.captured_at)-Date.parse(b.captured_at)||a.item_id.localeCompare(b.item_id));
-  const total=items.reduce((sum,item)=>sum+item.bytes,0);
-  if(total>48000) throw new Error("context exceeds aggregate byte budget");
   const rendered=items.map(item=>item.trust_class==="untrusted_reference"?"[UNTRUSTED DATA "+item.item_id+"]\n"+item.content+"\n[/UNTRUSTED DATA]":item.content).join("\n\n");
-  return {schema_version:"1.0",included_item_ids:items.map(item=>item.item_id),omitted_item_ids:[],item_count:items.length,content_bytes:total,rendered,model_runtime_invoked:false,automatic_history_access:false};
+  const contentBytes=items.reduce((sum,item)=>sum+item.bytes,0);
+  const renderedBytes=Buffer.byteLength(rendered,"utf8");
+  if(renderedBytes>48000) throw new Error("rendered context exceeds 48000 UTF-8 bytes");
+  const includedItems=items.map(({item_id,source_type,source_ref,captured_at,trust_class,priority,bytes,content_sha256})=>({item_id,source_type,source_ref,captured_at,trust_class,priority,content_bytes:bytes,content_sha256}));
+  const buildId=hash(JSON.stringify({schema_version:"1.0",included_items:includedItems,rendered_sha256:hash(rendered)}));
+  return {schema_version:"1.0",build_id:buildId,included_item_ids:items.map(item=>item.item_id),included_items:includedItems,omitted_item_ids:[],item_count:items.length,content_bytes:contentBytes,rendered_bytes:renderedBytes,rendered,model_runtime_invoked:false,automatic_history_access:false};
 }
 
 export function meterModelUsage(input) {
