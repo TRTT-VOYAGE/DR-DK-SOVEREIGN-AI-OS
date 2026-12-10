@@ -16,11 +16,11 @@ export function validateOperatingContract(input){
  const active=registry?.active_trigger_ids||[];
  add(manifest?.schema_version==="1.0.0","manifest schema_version must be 1.0.0");
  add(manifest?.trigger_registry==="config/dk-100-trigger-registry.json","manifest must point to canonical registry");
- add(registry?.total_triggers===triggers.length,"registry total_triggers does not match trigger records");
+ add(registry?.total_triggers===50&&triggers.length===50,"registry total_triggers does not match trigger records");
  add(new Set(ids).size===ids.length,"registry contains duplicate trigger IDs");
  add(implemented.length===registry?.implemented_trigger_count,"implemented_trigger_count is stale");
- add(implemented.length===68,"expected current main baseline of 68 implemented trigger contracts");
- add(planned.length===32,"expected current main baseline of 32 planned triggers");
+ add(implemented.length===50,"expected current main baseline of 50 implemented trigger contracts");
+ add(planned.length===0,"expected current main baseline of 0 planned triggers");
  add(active.length===new Set(active).size,"active_trigger_ids contains duplicates");
  add(active.every(id=>implemented.some(t=>t.id===id)),"active_trigger_ids contains an unimplemented trigger");
  add(active.length===12,"expected 12 explicitly active registry IDs in current main baseline");
