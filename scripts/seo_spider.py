@@ -31,8 +31,11 @@ def main(argv=None):
     except (ValueError, RuntimeError) as exc:
         print(f"SEO Spider blocked: {exc}", file=sys.stderr)
         return 2
-    Path(args.json_out).write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    Path(args.markdown_out).write_text(render_markdown_report(result), encoding="utf-8")
+    json_path, markdown_path = Path(args.json_out), Path(args.markdown_out)
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    markdown_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    markdown_path.write_text(render_markdown_report(result), encoding="utf-8")
     print(f"Crawl status: {result['crawl_status']}")
     print(f"Pages crawled: {result['pages_crawled']}")
     print(f"JSON report: {args.json_out}")
