@@ -4,6 +4,7 @@ from __future__ import annotations
 import http.client
 import ipaddress
 import json
+import re
 import socket
 import ssl
 import time
@@ -90,7 +91,9 @@ def validate_url(url: str, allowed_host: str, allowed_prefix: str, allow_root_re
     prefix = _prefix(allowed_prefix)
     path = parts.path or "/"
     in_scope = path == prefix[:-1] or path.startswith(prefix)
-    root_resource = allow_root_resource and (path == "/robots.txt" or path.lower().endswith(".xml"))
+    root_resource = allow_root_resource and (
+        path == "/robots.txt" or (path.count("/") == 1 and path.lower().startswith("/sitemap") and path.lower().endswith(".xml"))
+    )
     if not in_scope and not root_resource:
         raise ValueError("URL path is outside the approved path prefix")
     return value
@@ -250,6 +253,8 @@ def parse_html(html: str) -> dict:
 
 
 def parse_sitemap(xml_text: str, allowed_host: str, allowed_prefix: str) -> dict:
+    if re.search(r"<!\s*(DOCTYPE|ENTITY)\b", xml_text, re.IGNORECASE):
+        raise ValueError("DTD and entity declarations are not allowed in sitemaps")
     try:
         root = ET.fromstring(xml_text)
     except ET.ParseError as exc:
@@ -296,7 +301,9 @@ class Crawler:
         if timeout <= 0 or max_bytes <= 0 or min_delay < 0:
             raise ValueError("timeout and max_bytes must be positive; min_delay cannot be negative")
         normalized = normalize_url(start_url)
-        prefix = _prefix(allowed_prefix or (urlsplit(normalized).path or "/"))
+        path = urlsplit(normalized).path or "/"
+        default_prefix = path if path.endswith("/") else path.rsplit("/", 1)[0] + "/"
+        prefix = _prefix(allowed_prefix or default_prefix)
         self.start_url = validate_url(normalized, allowed_host, prefix)
         self.allowed_host, self.allowed_prefix = allowed_host.lower().rstrip("."), prefix
         self.max_pages, self.timeout, self.max_bytes, self.min_delay = int(max_pages), timeout, max_bytes, float(min_delay)
@@ -396,8 +403,8 @@ class Crawler:
                 for key in ("title", "description", "lang", "robots", "h1", "json_ld_count"):
                     page[key] = data[key]
                 page["canonical"] = redact_url(urljoin(response.url, data["canonical"])) if data["canonical"] else ""
-                page["links"] = [redact_url(urljoin(response.url, href)) for href in data["links"]]
-                page["images"] = [{"src": redact_url(urljoin(response.url, item["src"])) if item["src"] else "", "alt": item["alt"]} for item in data["images"]]
+                page["links"] = [redact_url(urljoin(response.url, href)) for href in data["links"] if urlsplit(urljoin(response.url, href)).scheme in {"http", "https"}]
+                page["images"] = [{"src": redact_url(urljoin(response.url, item["src"])) if item["src"] and urlsplit(urljoin(response.url, item["src"])).scheme in {"http", "https"} else "", "alt": item["alt"]} for item in data["images"]]
                 for href in data["links"]:
                     try:
                         candidate = validate_url(urljoin(response.url, href), self.allowed_host, self.allowed_prefix)
