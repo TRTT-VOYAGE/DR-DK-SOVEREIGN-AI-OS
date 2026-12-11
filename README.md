@@ -452,3 +452,9 @@ Diamond Brain now runs a deterministic local prompt preflight before provider co
 ## Current canonical trigger boundary
 
 The Owner-set scope is **T-1 through T-50 (50 total)**. T-51–T-100 are retained only in the dated archive; current queue, schema and execution guards reject them. Historical control-panel routing is retired.
+
+---
+
+## Copyright — 2027
+
+© 2027 TRTT VOYAGE. All rights reserved for original TRTT Voyage materials in this repository. Third-party materials remain subject to their respective copyrights, licences, and attribution requirements.
