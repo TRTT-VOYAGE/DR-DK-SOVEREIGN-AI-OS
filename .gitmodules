@@ -1,3 +1,6 @@
+[submodule "wp-erp"]
+	path = marketplace/2027-launch/TRTT-BUSINESS-OS/sources/wp-erp
+	url = https://github.com/TRTT-VOYAGE/wp-erp.git
 [submodule "erp-pdf-invoice"]
 	path = marketplace/2027-launch/TRTT-BUSINESS-OS/sources/erp-pdf-invoice
 	url = https://github.com/TRTT-VOYAGE/erp-pdf-invoice.git
