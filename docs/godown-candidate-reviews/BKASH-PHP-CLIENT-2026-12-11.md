@@ -3,10 +3,10 @@
 - Review date: 2026-12-11
 - Candidate: `TRTT-VOYAGE/bkash`
 - Upstream: `Shipu/bkash`
-- OS-AI destination: this decision record only
+- OS-AI destination: preserved upstream snapshot at `integrations/payment-adapters/bkash-upstream-snapshot/` plus this decision record
 - Intake authorization: Owner comment on [Godown PR #70](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/70#issuecomment-7635919692): “done. এবার Ai-Os এ নিবার ব্যবস্থা করো”
 - Decision: **IN REVIEW / HOLD**
-- Source-code transfer to OS-AI: **NOT AUTHORIZED / NOT TRANSFERRED**
+- Source snapshot transfer to OS-AI: **COPIED AS AN UNMODIFIED REFERENCE SNAPSHOT**
 - Runtime integration: **DISABLED**
 - Product/revenue status: **HYPOTHESIS ONLY**
 
@@ -14,7 +14,7 @@
 
 Register the Owner-directed bKash candidate in the DR-DK SOVEREIGN AI OS governance plane and define the next review gates.
 
-This promotion is a decision/specification record, not a source-code import or product approval. The complete third-party snapshot remains in the private Godown. The 30-resource catalog and its count are unchanged; this bKash candidate is tracked separately and is not represented as one of those 30 entries.
+This promotion includes an unmodified, provenance-labelled copy of the third-party source snapshot for inspection only. It is not a product implementation, source modification, or production approval. The canonical intake snapshot remains preserved in Godown. The 30-resource catalog and its count are unchanged; this bKash candidate is tracked separately and is not represented as one of those 30 entries.
 
 ## 2. Source identity and preservation evidence
 
@@ -76,8 +76,8 @@ See the [Godown technical review](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN
 | PHP syntax and automated tests | NOT TESTED | PHP lint, unit and integration tests not run |
 | Current official bKash API compatibility | NOT TESTED | Requires current official docs and authorized sandbox verification |
 | Duplicate/product-value review | NOT TESTED | Exact OS-AI bKash destination was absent at intake; broader product overlap and demand remain unverified |
-| Owner approval for source-code reuse | NOT GRANTED | Owner comment authorizes this OS-AI intake record, not third-party code adoption |
-| OS-AI source-code transfer | NOT TRANSFERRED | No upstream source files copied into this repository |
+| Owner approval for implementation/runtime reuse | NOT GRANTED | Owner direction authorizes preserving the upstream snapshot in OS-AI, not modifying, deploying, or processing payments with it |
+| OS-AI source snapshot transfer | PASS | 42 preserved text files copied; exact blob SHA values match the Godown snapshot |
 | Production readiness | BLOCKED | All required release gates remain incomplete |
 
 ## 6. Bounded next-step plan
@@ -94,9 +94,9 @@ Any implementation should be a TRTT-owned adapter in the correct product reposit
 ## 7. Truth statement
 
 **OS-AI candidate record: CREATED by this PR.**  
-**Third-party source code copied into OS-AI: NO.**  
+**Third-party source snapshot copied into OS-AI: YES, unmodified and read-only by policy.**  
 **Payment integration implemented or enabled: NO.**  
 **Tests/security/API validation: NOT TESTED.**  
 **Production use: BLOCKED.**
 
-This record follows the T-4 Godown → OS-AI promotion boundary: OS-AI records a scoped decision and plan; code adoption and implementation remain separately gated.
+This record follows the T-4 Godown → OS-AI promotion boundary: OS-AI records a scoped decision and plan; code modification, runtime adoption and implementation remain separately gated.
