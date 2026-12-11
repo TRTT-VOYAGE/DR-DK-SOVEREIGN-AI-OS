@@ -4,19 +4,19 @@
 **Product group:** ERP / HRM / CRM / Accounting extensions  
 **Source of record:** [Godown PR #72](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/72), merged.
 
-## Source code
+## Source code — inside this Marketplace folder
 
-The canonical source code is pinned as six Git submodules in the AI-OS workspace. The Marketplace points to those exact source trees; it does not duplicate their content.
+The six canonical source repositories are pinned as Git submodules directly below `sources/`. Their full source trees and original histories are retrieved when cloning AI-OS with `--recurse-submodules`.
 
-| Repository | Code location in AI-OS | Current gate |
+| Repository | Code location | Current gate |
 |---|---|---|
 | [wp-erp](https://github.com/TRTT-VOYAGE/wp-erp) | Direct link only | **SECURITY HOLD** — tracked `.env` |
-| [erp-pdf-invoice](https://github.com/TRTT-VOYAGE/erp-pdf-invoice) | [source tree](../../../integrations/TRTT-BUSINESS-OS/sources/erp-pdf-invoice/) | REVIEW REQUIRED |
-| [seeder](https://github.com/TRTT-VOYAGE/seeder) | [source tree](../../../integrations/TRTT-BUSINESS-OS/sources/seeder/) | **LICENSE HOLD** |
-| [erp-cleaner](https://github.com/TRTT-VOYAGE/erp-cleaner) | [source tree](../../../integrations/TRTT-BUSINESS-OS/sources/erp-cleaner/) | **LICENSE + DESTRUCTIVE HOLD** |
-| [erp-api](https://github.com/TRTT-VOYAGE/erp-api) | [source tree](../../../integrations/TRTT-BUSINESS-OS/sources/erp-api/) | REVIEW REQUIRED |
-| [employee-switching](https://github.com/TRTT-VOYAGE/employee-switching) | [source tree](../../../integrations/TRTT-BUSINESS-OS/sources/employee-switching/) | REVIEW REQUIRED |
-| [erp-utils](https://github.com/TRTT-VOYAGE/erp-utils) | [source tree](../../../integrations/TRTT-BUSINESS-OS/sources/erp-utils/) | ADD-ON BOUNDARY REVIEW |
+| [erp-pdf-invoice](https://github.com/TRTT-VOYAGE/erp-pdf-invoice) | [source tree](./sources/erp-pdf-invoice/) | REVIEW REQUIRED |
+| [seeder](https://github.com/TRTT-VOYAGE/seeder) | [source tree](./sources/seeder/) | **LICENSE HOLD** |
+| [erp-cleaner](https://github.com/TRTT-VOYAGE/erp-cleaner) | [source tree](./sources/erp-cleaner/) | **LICENSE + DESTRUCTIVE HOLD** |
+| [erp-api](https://github.com/TRTT-VOYAGE/erp-api) | [source tree](./sources/erp-api/) | REVIEW REQUIRED |
+| [employee-switching](https://github.com/TRTT-VOYAGE/employee-switching) | [source tree](./sources/employee-switching/) | REVIEW REQUIRED |
+| [erp-utils](https://github.com/TRTT-VOYAGE/erp-utils) | [source tree](./sources/erp-utils/) | ADD-ON BOUNDARY REVIEW |
 
 ## Safety and launch gates
 
@@ -35,4 +35,4 @@ From the AI-OS repository root:
 git clone --recurse-submodules https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS.git
 ```
 
-This checks out the six pinned source repositories at their exact commits.
+The six source trees will be populated at `marketplace/2027-launch/TRTT-BUSINESS-OS/sources/` at their pinned commits.

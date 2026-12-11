@@ -4,7 +4,7 @@
   "scope": "ERP repositories only",
   "intake_date": "2026-12-12",
   "source_of_record": "TRTT-VOYAGE/DK-IDEAS-GODOWN PR #72 merge commit 9ea726ce703911a2f09fad2852b971ef6bb83715",
-  "policy": "Six repositories are linked as pinned Git submodules. wp-erp remains direct-link only because its source tree contains a tracked .env. No source files or secrets are copied.",
+  "policy": "Six repositories are linked as pinned Git submodules directly inside marketplace/2027-launch/TRTT-BUSINESS-OS/sources/. wp-erp remains direct-link only because its source tree contains a tracked .env. No source files or secrets are copied.",
   "repositories": [
     {
       "repo": "wp-erp",
@@ -28,7 +28,7 @@
       "license": "GPL-2.0-or-later (readme.txt)",
       "role": "WP ERP PDF invoice/payment export extension",
       "source_mode": "GIT_SUBMODULE",
-      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-pdf-invoice",
+      "submodule_path": "marketplace/2027-launch/TRTT-BUSINESS-OS/sources/erp-pdf-invoice",
       "status": "REVIEW_REQUIRED",
       "notes": [
         "README changelog reports v1.2.2 (2026-11-03), PHP 7.4+ and tested PHP 7.4–8.4 / WordPress 7.1.",
@@ -43,7 +43,7 @@
       "license": "NOT_DECLARED",
       "role": "Dummy data generator and WP-CLI seed/truncate commands",
       "source_mode": "GIT_SUBMODULE",
-      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/seeder",
+      "submodule_path": "marketplace/2027-launch/TRTT-BUSINESS-OS/sources/seeder",
       "status": "HOLD_LICENSE_REVIEW",
       "notes": [
         "README warns seed/truncate operations can delete employee, department and designation data.",
@@ -58,7 +58,7 @@
       "license": "NOT_DECLARED",
       "role": "WP ERP uninstall/database cleanup plugin",
       "source_mode": "GIT_SUBMODULE",
-      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-cleaner",
+      "submodule_path": "marketplace/2027-launch/TRTT-BUSINESS-OS/sources/erp-cleaner",
       "status": "HOLD_DESTRUCTIVE_BEHAVIOR",
       "notes": [
         "Activation is documented to delete WP ERP-created tables, roles and options. Never enable on a live site without isolated testing, backup and explicit approval."
@@ -72,7 +72,7 @@
       "license": "GPL-2.0 (LICENSE); package.json separately labels docs tooling MIT",
       "role": "WP ERP API Blueprint documentation; not an API server implementation",
       "source_mode": "GIT_SUBMODULE",
-      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-api",
+      "submodule_path": "marketplace/2027-launch/TRTT-BUSINESS-OS/sources/erp-api",
       "status": "REVIEW_REQUIRED",
       "notes": [
         "docs.apib is the primary API specification."
@@ -86,7 +86,7 @@
       "license": "GPL-2.0-or-later",
       "role": "WordPress account/employee switching plugin",
       "source_mode": "GIT_SUBMODULE",
-      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/employee-switching",
+      "submodule_path": "marketplace/2027-launch/TRTT-BUSINESS-OS/sources/employee-switching",
       "status": "REVIEW_REQUIRED",
       "notes": [
         "Legacy PHPUnit ^5 and older WordPress coding standards; compatibility review pending."
@@ -100,7 +100,7 @@
       "license": "GPL-2.0",
       "role": "WP ERP / WP ERP Pro utility metadata, changelog, extension/promotion JSON",
       "source_mode": "GIT_SUBMODULE",
-      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-utils",
+      "submodule_path": "marketplace/2027-launch/TRTT-BUSINESS-OS/sources/erp-utils",
       "status": "REVIEW_REQUIRED",
       "notes": [
         "Inspect proprietary/add-on boundaries before redistribution or product bundling."
