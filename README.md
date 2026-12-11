@@ -44,6 +44,7 @@ DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control p
 | **Registry** | [Audited Repository Scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository Registry](registry/repositories.json) · [Provenance Registry](registry/repository-provenance.json) |
 | **Trigger Console** | [Open mobile-first console](apps/kings-trigger-console/index.html) · [50-trigger scope and execution plan](docs/DK-100-TRIGGER-EXECUTION-PLAN.md) · [Trigger architecture](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
 | **Workspaces** | [30 Godown resource modules](integrations/godown-resource-modules/README.md) · [World Racing](products/trtt-world-racing/README.md) · [Video Studio](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
+| **TRTT-BUSINESS-OS** | [ERP Suite: six pinned source repositories, one security-held direct link](integrations/TRTT-BUSINESS-OS/README.md) |
 | **Godown Master Catalog** | [All SaaS, tools, integrations, modules & workflows](docs/GODOWN-MASTER-CATALOG.md) |
 | **SEO Spider Web** | [GitHub SEO Spider Web — Blueprint v1](docs/GITHUB-SEO-SPIDER-WEB-BLUEPRINT-V1.md) · Read-only-first SEO and ten-language audit specification |
 

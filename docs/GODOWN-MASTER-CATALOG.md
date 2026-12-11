@@ -16,6 +16,7 @@
 | Godown resource categories | 10 | [Module README](../integrations/godown-resource-modules/README.md) |
 | Godown resource task router | 1 planning-only router | [Router specification](GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md) |
 | bKash payment reference snapshot | 1 candidate; 42 source/snapshot files preserved | [bKash snapshot](../integrations/payment-adapters/bkash-upstream-snapshot/) |
+| TRTT-BUSINESS-OS ERP suite | 7 repositories; 6 pinned submodules + 1 security-held direct link | [ERP suite intake](../integrations/TRTT-BUSINESS-OS/README.md) |
 | Product/workspace surfaces | Several documented; see section 3 | Individual product/app paths below |
 
 Counts describe the records currently present in the cited inventories. They are not a count of live SaaS deployments.
@@ -61,6 +62,18 @@ These are documented product/workspace surfaces found in the OS-AI README and di
 - [DR-DK-SAAS-NEW](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW)
 
 These remain separate repositories and systems of record. This file does not consolidate or copy their code.
+
+## 3A. TRTT-BUSINESS-OS — ERP source suite
+
+The ERP-only suite is registered at [integrations/TRTT-BUSINESS-OS/](../integrations/TRTT-BUSINESS-OS/README.md). It groups seven repositories for the planned 2027 TRTT Voyage Master Website.
+
+- **Six pinned Git submodules:** `erp-pdf-invoice`, `seeder`, `erp-cleaner`, `erp-api`, `employee-switching`, and `erp-utils`.
+- **One security-held direct link:** `wp-erp` remains excluded from recursive source retrieval because its pinned source tree contains a tracked `.env`.
+- **No runtime integration:** submodule pointers preserve canonical remotes and exact commits; they do not prove compatibility or production readiness.
+- **License/safety holds:** `seeder` and `erp-cleaner` have no clear root license declaration; `erp-cleaner` documents destructive activation behavior.
+- **Checks:** dependency install, PHP lint, security scan, WordPress integration tests, API tests and runtime tests are **NOT TESTED**. Production readiness is **BLOCKED / NOT VERIFIED**.
+
+Machine-readable pins: [ERP repositories registry](../integrations/TRTT-BUSINESS-OS/repositories.json). Detailed provenance and gate record: [SOURCE-CODE-IMPORT.md](../integrations/TRTT-BUSINESS-OS/SOURCE-CODE-IMPORT.md).
 
 ## 4. Godown 30-resource catalogue
 

@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "suite": "TRTT-BUSINESS-OS",
+  "scope": "ERP repositories only",
+  "intake_date": "2026-12-12",
+  "source_of_record": "TRTT-VOYAGE/DK-IDEAS-GODOWN PR #72 merge commit 9ea726ce703911a2f09fad2852b971ef6bb83715",
+  "policy": "Six repositories are linked as pinned Git submodules. wp-erp remains direct-link only because its source tree contains a tracked .env. No source files or secrets are copied.",
+  "repositories": [
+    {
+      "repo": "wp-erp",
+      "url": "https://github.com/TRTT-VOYAGE/wp-erp",
+      "branch": "develop",
+      "commit": "71cf5c206c1beaf15014ffd13eb8f4b0464f4e2c",
+      "license": "GPL-3.0 (composer.json)",
+      "role": "Core WordPress ERP: HRM, CRM, double-entry accounting",
+      "source_mode": "DIRECT_LINK_ONLY",
+      "status": "HOLD_TRACKED_ENV",
+      "notes": [
+        "Tracked .env exists in public source tree; deliberately excluded from submodules. Treat reused values as exposed and rotate reused credentials.",
+        "Large repository; canonical source remains separate."
+      ]
+    },
+    {
+      "repo": "erp-pdf-invoice",
+      "url": "https://github.com/TRTT-VOYAGE/erp-pdf-invoice",
+      "branch": "master",
+      "commit": "7378df515daf934a8249664a50e1da9ed8f9c3ba",
+      "license": "GPL-2.0-or-later (readme.txt)",
+      "role": "WP ERP PDF invoice/payment export extension",
+      "source_mode": "GIT_SUBMODULE",
+      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-pdf-invoice",
+      "status": "REVIEW_REQUIRED",
+      "notes": [
+        "README changelog reports v1.2.2 (2026-11-03), PHP 7.4+ and tested PHP 7.4–8.4 / WordPress 7.1.",
+        "Large assets footprint; source is not duplicated."
+      ]
+    },
+    {
+      "repo": "seeder",
+      "url": "https://github.com/TRTT-VOYAGE/seeder",
+      "branch": "master",
+      "commit": "005458284a3460077b4793ebcd8f11647237d310",
+      "license": "NOT_DECLARED",
+      "role": "Dummy data generator and WP-CLI seed/truncate commands",
+      "source_mode": "GIT_SUBMODULE",
+      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/seeder",
+      "status": "HOLD_LICENSE_REVIEW",
+      "notes": [
+        "README warns seed/truncate operations can delete employee, department and designation data.",
+        "fzaninotto/faker ^1.5 dependency; compatibility/security review pending."
+      ]
+    },
+    {
+      "repo": "erp-cleaner",
+      "url": "https://github.com/TRTT-VOYAGE/erp-cleaner",
+      "branch": "master",
+      "commit": "e461db1cc360485eb88429a6a04c923b13bd9ce0",
+      "license": "NOT_DECLARED",
+      "role": "WP ERP uninstall/database cleanup plugin",
+      "source_mode": "GIT_SUBMODULE",
+      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-cleaner",
+      "status": "HOLD_DESTRUCTIVE_BEHAVIOR",
+      "notes": [
+        "Activation is documented to delete WP ERP-created tables, roles and options. Never enable on a live site without isolated testing, backup and explicit approval."
+      ]
+    },
+    {
+      "repo": "erp-api",
+      "url": "https://github.com/TRTT-VOYAGE/erp-api",
+      "branch": "master",
+      "commit": "d86b3fd4f62d66dbee087a653a6e73b912e0c7c4",
+      "license": "GPL-2.0 (LICENSE); package.json separately labels docs tooling MIT",
+      "role": "WP ERP API Blueprint documentation; not an API server implementation",
+      "source_mode": "GIT_SUBMODULE",
+      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-api",
+      "status": "REVIEW_REQUIRED",
+      "notes": [
+        "docs.apib is the primary API specification."
+      ]
+    },
+    {
+      "repo": "employee-switching",
+      "url": "https://github.com/TRTT-VOYAGE/employee-switching",
+      "branch": "master",
+      "commit": "ed515b7988bf30ff059ecdb7c778432632a9a0e0",
+      "license": "GPL-2.0-or-later",
+      "role": "WordPress account/employee switching plugin",
+      "source_mode": "GIT_SUBMODULE",
+      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/employee-switching",
+      "status": "REVIEW_REQUIRED",
+      "notes": [
+        "Legacy PHPUnit ^5 and older WordPress coding standards; compatibility review pending."
+      ]
+    },
+    {
+      "repo": "erp-utils",
+      "url": "https://github.com/TRTT-VOYAGE/erp-utils",
+      "branch": "main",
+      "commit": "47574d25569439865d21d59fbe2e18fc70a6a41d",
+      "license": "GPL-2.0",
+      "role": "WP ERP / WP ERP Pro utility metadata, changelog, extension/promotion JSON",
+      "source_mode": "GIT_SUBMODULE",
+      "submodule_path": "integrations/TRTT-BUSINESS-OS/sources/erp-utils",
+      "status": "REVIEW_REQUIRED",
+      "notes": [
+        "Inspect proprietary/add-on boundaries before redistribution or product bundling."
+      ]
+    }
+  ]
+}
