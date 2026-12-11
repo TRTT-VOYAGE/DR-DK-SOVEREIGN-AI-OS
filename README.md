@@ -107,6 +107,8 @@ See the [Diamond King Hub](apps/diamond-king-hub/) and [Unified Hub Navigation C
 
 The [Godown 30 Resource Capability Router](docs/GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md) registers all 30 candidates by capability, category, language evidence and rights boundary. Run `python scripts/godown_resource_router.py "your task description"` to get ranked planning-only resource suggestions. The router cannot execute a source project or external service; every candidate remains HOLD until its source, license, dependencies, security and privacy are reviewed and separately approved.
 
+
+A separate bKash PHP client candidate is now recorded in the [OS-AI bKash candidate review](docs/godown-candidate-reviews/BKASH-PHP-CLIENT-2026-12-11.md). The preserved 42-file upstream snapshot is stored at `integrations/payment-adapters/bkash-upstream-snapshot/` with MIT attribution and provenance. It is an inspection-only reference, not an enabled payment integration; the candidate remains **IN REVIEW / HOLD** pending rights, dependency, security, current API and implementation gates.
 ### Browse the complete OS-AI folder menu
 
 Open the [searchable OS-AI Folder Directory](navigation/os-ai-directory.html) to browse all 34 top-level folders grouped into eight working categories, plus all 30 Godown resource modules grouped into their ten capability categories. The menu is an index over existing paths; it deliberately does not move folders or change import/runtime paths. Resource module links open their individual module READMEs and retain the HOLD / NOT_TRANSFERRED governance boundary.
