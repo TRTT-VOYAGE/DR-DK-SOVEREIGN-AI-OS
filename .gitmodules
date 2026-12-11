@@ -1,0 +1,18 @@
+[submodule "erp-pdf-invoice"]
+	path = integrations/TRTT-BUSINESS-OS/sources/erp-pdf-invoice
+	url = https://github.com/TRTT-VOYAGE/erp-pdf-invoice.git
+[submodule "seeder"]
+	path = integrations/TRTT-BUSINESS-OS/sources/seeder
+	url = https://github.com/TRTT-VOYAGE/seeder.git
+[submodule "erp-cleaner"]
+	path = integrations/TRTT-BUSINESS-OS/sources/erp-cleaner
+	url = https://github.com/TRTT-VOYAGE/erp-cleaner.git
+[submodule "erp-api"]
+	path = integrations/TRTT-BUSINESS-OS/sources/erp-api
+	url = https://github.com/TRTT-VOYAGE/erp-api.git
+[submodule "employee-switching"]
+	path = integrations/TRTT-BUSINESS-OS/sources/employee-switching
+	url = https://github.com/TRTT-VOYAGE/employee-switching.git
+[submodule "erp-utils"]
+	path = integrations/TRTT-BUSINESS-OS/sources/erp-utils
+	url = https://github.com/TRTT-VOYAGE/erp-utils.git
