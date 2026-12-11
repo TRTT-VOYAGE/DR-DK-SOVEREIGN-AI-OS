@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": "TRTT Voyage 2027 Master Marketplace",
+  "notice": "Catalogue preview only. Listings are not checkout-ready or production-approved unless a future verified launch gate explicitly says so.",
+  "listings": [
+    {
+      "id": "trtt-business-os",
+      "name": "TRTT-BUSINESS-OS — ERP Suite",
+      "category": "erp",
+      "categoryLabel": "ERP & BUSINESS",
+      "status": "TECHNICAL REVIEW",
+      "summary": "A curated WordPress ERP collection covering HRM, CRM, accounting extensions, PDF invoices, API documentation and supporting tools.",
+      "detail": "7 source repositories · 6 pinned submodules · 1 security-held direct link. Runtime integration NOT TESTED; commercial redistribution gates remain.",
+      "tags": [
+        "erp",
+        "hrm",
+        "crm",
+        "accounting",
+        "invoice",
+        "api"
+      ],
+      "detailsUrl": "./TRTT-BUSINESS-OS/README.md",
+      "sourceUrl": "../../integrations/TRTT-BUSINESS-OS/README.md",
+      "workspaceUrl": "../../integrations/TRTT-BUSINESS-OS/repositories.json"
+    },
+    {
+      "id": "bkash-candidate",
+      "name": "bKash Integration Candidate",
+      "category": "payments",
+      "categoryLabel": "PAYMENTS",
+      "status": "HOLD · NOT LIVE",
+      "summary": "Preserved MIT-licensed upstream PHP client snapshot for technical evaluation of a Bangladesh payment integration.",
+      "detail": "Reference snapshot only · API compatibility, sandbox, security and merchant authorization NOT TESTED.",
+      "tags": [
+        "bkash",
+        "bangladesh",
+        "payment",
+        "gateway"
+      ],
+      "detailsUrl": "./b-kash/README.md",
+      "sourceUrl": "../../integrations/payment-adapters/bkash-upstream-snapshot/",
+      "workspaceUrl": "https://github.com/TRTT-VOYAGE/bkash"
+    }
+  ]
+}
