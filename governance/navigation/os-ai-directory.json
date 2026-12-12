@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "source_ref": "main",
+  "scope": "All 34 top-level directories observed in the OS-AI main tree; grouped for navigation without moving source paths.",
+  "categories": [
+    {
+      "id": "governance-identity",
+      "name": "Governance & Identity",
+      "name_bn": "গভর্ন্যান্স ও পরিচয়",
+      "icon": "👑",
+      "folders": [
+        ".github",
+        "Diamond King",
+        "brain",
+        "config",
+        "contracts",
+        "control_plane",
+        "core",
+        "memory",
+        "registry",
+        "schemas",
+        "types"
+      ]
+    },
+    {
+      "id": "agents-runtime",
+      "name": "Agents & Runtime",
+      "name_bn": "এজেন্ট ও রানটাইম",
+      "icon": "🤖",
+      "folders": [
+        "agent-bridge",
+        "app",
+        "apps",
+        "platform",
+        "src"
+      ]
+    },
+    {
+      "id": "integrations-resources",
+      "name": "Integrations & Resources",
+      "name_bn": "ইন্টিগ্রেশন ও রিসোর্স",
+      "icon": "🔌",
+      "folders": [
+        "integrations",
+        "inventory"
+      ]
+    },
+    {
+      "id": "products-saas",
+      "name": "Products & SaaS",
+      "name_bn": "প্রোডাক্ট ও SaaS",
+      "icon": "💎",
+      "folders": [
+        "apps",
+        "templates"
+      ]
+    },
+    {
+      "id": "content-publishing",
+      "name": "Content & Publishing",
+      "name_bn": "কনটেন্ট ও প্রকাশনা",
+      "icon": "📰",
+      "folders": [
+        "content",
+        "editorial"
+      ]
+    },
+    {
+      "id": "research-planning",
+      "name": "Research & Planning",
+      "name_bn": "রিসার্চ ও পরিকল্পনা",
+      "icon": "🧭",
+      "folders": [
+        "benchmarks",
+        "docs",
+        "examples",
+        "proposals",
+        "wiki"
+      ]
+    },
+    {
+      "id": "engineering-quality",
+      "name": "Engineering & Quality",
+      "name_bn": "ইঞ্জিনিয়ারিং ও QA",
+      "icon": "🧪",
+      "folders": [
+        ".kings-trigger-probes",
+        "migrations",
+        "scripts",
+        "tests"
+      ]
+    },
+    {
+      "id": "navigation-assets",
+      "name": "Navigation & Assets",
+      "name_bn": "নেভিগেশন ও অ্যাসেট",
+      "icon": "🗂️",
+      "folders": [
+        "assets",
+        "navigation"
+      ]
+    }
+  ]
+}

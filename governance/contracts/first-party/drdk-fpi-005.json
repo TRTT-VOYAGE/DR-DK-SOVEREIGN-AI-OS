@@ -1,0 +1,45 @@
+{
+  "contract_id": "DRDK-FPI-005",
+  "repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+  "repository_id": 1475402329,
+  "visibility": "private",
+  "inspected_main_sha": "d15cde155fcdbd9fd4b47e07be3bcaf87526b166",
+  "integration_mode": "metadata_adapter_candidate",
+  "data_boundary": "internal",
+  "rights_boundary": "Scoped MIT applies only to eligible first-party code. Keep modules in their owning repository; inspect dependencies, local/network data flows and third-party assets before any adapter.",
+  "schema_version": "1.0",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "project_code": "DR-TRTT-OPS-001",
+  "default_branch": "main",
+  "source_access": "metadata_reference_only",
+  "enrollment_status": "not_enrolled",
+  "runtime_enabled": false,
+  "allowed_operations": [
+    "registry_reference"
+  ],
+  "denied_operations": [
+    "code_copy",
+    "source_sync",
+    "secret_read",
+    "private_data_transfer",
+    "publish",
+    "deploy",
+    "delete",
+    "force_push",
+    "write_dispatch",
+    "asset_copy",
+    "memory_export"
+  ],
+  "allowed_api_methods": [],
+  "allowed_endpoints": [],
+  "owner_approval_required_for": [
+    "source_code_copy",
+    "asset_copy",
+    "cross_repository_write",
+    "execution",
+    "publishing",
+    "deployment",
+    "secret_or_access_change"
+  ],
+  "evidence_status": "identity_and_selected_document_review_only"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TRTT-20261201-TRIGGER-003",
+  "trigger_id": 3,
+  "status": "pr_open",
+  "created_at": "2026-12-01T20:00:00Z",
+  "updated_at": "2026-12-01T20:00:00Z",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "task_kind": "governance_core_contracts",
+  "risk_tier": "low",
+  "requested_action": "write_scoped_files",
+  "read_scope": ["schemas/", "contracts/", "tests/", ".github/workflows/"],
+  "write_scope": ["schemas/governance-policy.schema.json", "schemas/task-lifecycle.schema.json", "schemas/approval-gate.schema.json", "schemas/audit-event.schema.json", "scripts/validate_governance_contracts.py", "tests/test_governance_contracts.py"],
+  "branch": "feature/trigger-3-governance-core-contracts-20261201",
+  "pull_request_url": null,
+  "approval_required": false,
+  "approval_status": "not_required",
+  "acceptance_criteria": ["Governance and core contract schemas are strict and versioned", "Unsafe actions require explicit owner approval", "Lifecycle transitions reject invalid moves", "Standard-library validation tests pass", "Files are read back and a PR remains open"],
+  "stop_condition": "Stop after the pull request and append-only memory read-back; do not merge."
+}

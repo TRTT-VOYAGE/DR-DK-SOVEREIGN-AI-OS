@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "registry_id": "drdk-nine-core-repositories",
+  "owner": "TRTT-VOYAGE",
+  "control_plane": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "reconciliation_mode": "observe_compare_validate_propose_owner_approve",
+  "default_branch_policy": "pull_request_only",
+  "global_safety": {
+    "direct_default_branch_writes": false,
+    "auto_merge": false,
+    "auto_deploy": false,
+    "auto_publish": false,
+    "delete_operations": false,
+    "force_push": false,
+    "secret_values_accessed": false,
+    "runtime_enrollment_by_discovery": false
+  },
+  "readiness_rule": "A repository is not integrated until its contract, CI, permissions, source provenance, and cross-repository runtime behavior are independently verified.",
+  "repositories": [
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "role": "governance_control_plane",
+      "desired_state": "policy_registry_orchestration_and_evidence",
+      "depends_on": [
+        "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+      ],
+      "integration_stage": "control_plane",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "role": "operator_command_center",
+      "desired_state": "human_operated_status_and_approval_interface",
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
+      "integration_stage": "contract_required",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+      "role": "ideas_and_resource_intake",
+      "desired_state": "provenance_tagged_candidate_catalog",
+      "depends_on": [],
+      "integration_stage": "intake_only",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "role": "saas_product_workspace",
+      "desired_state": "reusable_product_and_erp_crm_build_workspace",
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+        "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub"
+      ],
+      "integration_stage": "contract_required",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "role": "publishing_and_content_pipeline",
+      "desired_state": "draft_validate_and_owner_approve_content",
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
+      "integration_stage": "approval_gated",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "role": "learning_and_documentation",
+      "desired_state": "versioned_learning_guides_and_operating_docs",
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
+      "integration_stage": "documentation",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/ABU-TAHER",
+      "role": "founder_identity_and_portfolio",
+      "desired_state": "verified_owner_profile_and_public_portfolio",
+      "depends_on": [],
+      "integration_stage": "identity_reference",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+      "role": "protected_private_memory",
+      "desired_state": "restricted_sensitive_project_records",
+      "depends_on": [
+        "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+      ],
+      "integration_stage": "restricted_manual_review",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    },
+    {
+      "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+      "role": "offline_utility_library",
+      "desired_state": "tested_reusable_offline_utilities",
+      "depends_on": [],
+      "integration_stage": "contract_required",
+      "runtime_enabled": false,
+      "default_branch": "main"
+    }
+  ],
+  "dependency_edges_are": "logical target relationships only; they do not assert a tested runtime connection",
+  "reconciliation": {
+    "observe": "Read live repository metadata and each repository's declared contract.",
+    "compare": "Report missing, stale, or conflicting desired-state fields without overwriting source.",
+    "validate": "Run repository-local tests and policy checks on a feature branch.",
+    "propose": "Open one scoped pull request in the affected repository.",
+    "approve": "Wait for the Owner to merge; publishing and deployment require separate approval.",
+    "record": "Append evidence and exact commit/check results to the OS memory log."
+  }
+}

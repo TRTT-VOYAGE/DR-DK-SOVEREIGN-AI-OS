@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11152D">
+<meta name="description" content="DR-DK Project Spawner creates governed project blueprints, capability contracts and acceptance checklists locally in your browser.">
+<title>DR-DK Project Spawner</title>
+<style>
+:root{color-scheme:dark;--midnight:#11152D;--pink:#E98BAF;--piyaji:#B77991;--gold:#D6A542;--white:#fff;--cyan:#67E8F9;--muted:#c8c8d4;--panel:#1a203b;--line:#39405d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#34304a 0,transparent 42%),var(--midnight);color:var(--white);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{padding-top:38px}.eyebrow{color:var(--gold);font-size:.78rem;letter-spacing:.16em;font-weight:800}.brand{color:var(--pink);font-weight:800;letter-spacing:.08em}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.5rem 0}h2{font-size:1.2rem;margin:0 0 16px}.sub{color:var(--muted);max-width:720px}.layout{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr);gap:18px}.panel{background:linear-gradient(145deg,#202744,#171c34);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 55px #0003}.field{margin:0 0 15px}label{display:block;font-size:.88rem;color:#f5dce6;margin-bottom:6px;font-weight:700}input,textarea,select{width:100%;border:1px solid #59617e;border-radius:10px;background:#10162c;color:white;padding:12px;font:inherit}textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}.hint,.muted{color:var(--muted);font-size:.82rem}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}button{border:0;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--gold);color:#17172a}button.secondary{background:#343c5c;color:white;border:1px solid #626b8a}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.outputs{display:grid;gap:12px}.output{border:1px solid var(--line);border-radius:12px;overflow:hidden}.output-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;background:#252d4a}.output-head strong{font-size:.9rem}.output-head button{padding:7px 12px;font-size:.78rem}.output pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;padding:14px;margin:0;color:#e8e9f2;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.status{border-left:3px solid var(--cyan);padding:10px 13px;background:#18263a;color:#d9faff;border-radius:6px;font-size:.85rem}.pill{display:inline-block;border:1px solid var(--piyaji);border-radius:999px;padding:3px 9px;color:#ffdce9;font-size:.75rem}.footer-note{margin-top:18px;color:var(--muted);font-size:.82rem}footer{color:var(--muted);font-size:.8rem;padding-bottom:38px}@media(max-width:780px){.layout{grid-template-columns:1fr}header,main,footer{padding:18px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">DR–DK SOVEREIGN AI OS 👑💎 · PRODUCT FACTORY</div>
+<h1>Project <span style="color:var(--pink)">Spawner</span></h1>
+<p class="sub">Turn one clear idea into a governed project starter. Generate a project brief, capability contract and acceptance checklist—locally, with no account, API key or external service.</p>
+<p class="brand">TRTT VOYAGE · ONE TEAM. ONE VISION. ONE JOURNEY.</p>
+</header>
+<main>
+<div class="layout">
+<section class="panel" aria-labelledby="brief-title">
+<h2 id="brief-title">01 / Project intake</h2>
+<div class="field"><label for="name">Project name *</label><input id="name" maxlength="70" placeholder="e.g. TRTT Travel Planner" required></div>
+<div class="field"><label for="idea">What should it do? *</label><textarea id="idea" maxlength="1200" placeholder="Describe the problem and the useful outcome." required></textarea></div>
+<div class="field"><label for="audience">Who will use it?</label><input id="audience" maxlength="180" placeholder="e.g. independent travellers"></div>
+<div class="field"><label for="kind">Product type</label><select id="kind"><option>Web app</option><option>Mobile-first web tool</option><option>SaaS</option><option>AI assistant</option><option>Automation</option><option>Website</option><option>Developer tool</option><option>Content product</option></select></div>
+<div class="field"><label for="data">Data boundary</label><select id="data"><option value="local">Local browser data only</option><option value="public">Public, non-personal data</option><option value="personal">Personal or account data</option><option value="sensitive">Sensitive or regulated data</option></select></div>
+<div class="field"><label for="risk">Initial risk tier</label><select id="risk"><option value="low">Low — reversible, local-only</option><option value="medium">Medium — external integrations or user data</option><option value="high">High — security, financial, legal, health or production impact</option></select></div>
+<div class="actions"><button id="generate">Generate project pack</button><button class="secondary" id="sample" type="button">Load sample</button><button class="secondary" id="reset" type="button">Reset</button></div>
+<p class="hint">* Required. Generation is deterministic and happens inside this browser tab. It does not call an AI model or create a GitHub repository.</p>
+</section>
+<section class="panel" aria-labelledby="pack-title">
+<h2 id="pack-title">02 / Generated project pack</h2>
+<div class="status" id="status" role="status" aria-live="polite">Ready. Enter a project idea and generate its starter pack.</div>
+<div class="outputs" style="margin-top:14px">
+<div class="output"><div class="output-head"><strong>Project brief · Markdown</strong><button class="secondary" data-copy="brief">Copy</button></div><pre id="brief">Your project brief will appear here.</pre></div>
+<div class="output"><div class="output-head"><strong>Capability contract · JSON</strong><button class="secondary" data-copy="contract">Copy</button></div><pre id="contract">{}</pre></div>
+<div class="output"><div class="output-head"><strong>Acceptance checklist · Markdown</strong><button class="secondary" data-copy="checklist">Copy</button></div><pre id="checklist">Your acceptance checklist will appear here.</pre></div>
+</div>
+<div class="actions"><button id="download" class="secondary">Download all files (.zip not required)</button></div>
+<p class="footer-note"><span class="pill">SAFE DEFAULT</span> Generated contracts begin in <code>inspect</code> and <code>dry_run</code> mode. Cross-repository writes, secrets, publishing and production deployment stay disabled.</p>
+</section>
+</div>
+</main>
+<footer>DR-TRTT-OPS-001 · DR-DK Project Spawner MVP v0.1.0 · No telemetry · No network calls · Review generated files before use.</footer>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const state = {brief:"",contract:"",checklist:""};
+const clean = value => String(value||"").trim();
+const slug = value => clean(value).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48) || "new-project";
+const esc = value => clean(value).replace(/[<>]/g,"");
+function generate(){
+ const name=esc($("name").value), idea=esc($("idea").value), audience=esc($("audience").value)||"To be validated", kind=$("kind").value, data=$("data").value, risk=$("risk").value;
+ if(!name||!idea){$("status").textContent="Add a project name and a clear outcome first.";return;}
+ const id="DRDK-"+slug(name).toUpperCase().replace(/-/g,"_");
+ const date=new Date().toISOString().slice(0,10);
+ const gates=risk==="high"||data==="sensitive"?["Founder review before implementation","Privacy and threat-model review","Qualified domain review where applicable","Security review before any integration","Explicit approval before production or external actions"]:risk==="medium"||data==="personal"?["Data-flow and privacy review","Integration scope review","Security and permission review","Explicit approval before production or external actions"]:["Keep data local by default","Use deterministic tests","Review dependencies and licence before adding packages","Explicit approval before production or external actions"];
+ state.brief="# "+name+"\n\n- **Project ID:** "+id+"\n- **System:** DR-DK SOVEREIGN AI OS\n- **Project code:** DR-TRTT-OPS-001\n- **Version:** 0.1.0 (proposal)\n- **Date:** "+date+"\n- **Product type:** "+kind+"\n- **Audience:** "+audience+"\n- **Initial risk:** "+risk.toUpperCase()+"\n\n## Problem and intended outcome\n\n"+idea+"\n\n## MVP scope\n\n1. Deliver one narrow, demonstrable core workflow.\n2. Provide clear empty, success and error states.\n3. Keep the interface responsive and accessible.\n4. Document setup, data handling, limitations and verification.\n\n## Out of scope until separately approved\n\n- Production deployment or live publication.\n- Billing, payments, legal commitments or account/security changes.\n- Unreviewed cross-repository writes or automatic repository enrollment.\n- Secret collection, storage or export.\n\n## Definition of done\n\n- Acceptance checklist passes with recorded evidence.\n- No unresolved high-risk issue is hidden.\n- Source, licence, tests and operating limits are documented.\n- Changes are delivered on a feature branch through a pull request.\n";
+ const contract={schema_version:"1.0",project_id:id,project_name:name,system:"DR-DK-SOVEREIGN-AI-OS",project_code:"DR-TRTT-OPS-001",product_type:kind.toLowerCase(),audience,data_boundary:data,risk_tier:risk,version:"0.1.0",enrollment_status:"proposal_not_enrolled",runtime_enabled:false,allowed_operations:["inspect","dry_run"],denied_operations:["delete","force_push","direct_default_branch_write","secret_read_or_export","unreviewed_cross_repository_write","live_publish","production_deploy"],approval_gates:gates,required_evidence:["requirements_and_acceptance_criteria","automated_tests_or_documented_manual_test","dependency_and_license_review","secret_scan_or_explicit_not_applicable","privacy_and_data_flow_review","feature_branch_and_pull_request","read_back_verification"],owner_approval_required_for:["security_or_access_changes","credentials","billing_or_legal_commitments","destructive_operations","production_deployment","live_publication"],created_date:date};
+ state.contract=JSON.stringify(contract,null,2);
+ state.checklist="# "+name+" — MVP acceptance checklist\n\n## Product\n- [ ] The primary user and problem are validated.\n- [ ] One core workflow works end to end.\n- [ ] Empty, invalid-input, success and failure states are handled.\n- [ ] Mobile and desktop layouts are usable.\n- [ ] Keyboard navigation and accessible labels are checked.\n\n## Engineering\n- [ ] No secrets are committed or logged.\n- [ ] Dependencies and licences are reviewed.\n- [ ] Tests cover the critical workflow.\n- [ ] Data boundary is enforced: "+data+".\n- [ ] No unapproved network or cross-repository action exists.\n\n## Governance\n"+gates.map(x=>"- [ ] "+x).join("\n")+"\n- [ ] Changes are on a feature branch and submitted as a PR.\n- [ ] Modified files are read back and verified.\n- [ ] Release status is evidence-based; untested items are marked NOT TESTED.\n";
+ $("brief").textContent=state.brief;$("contract").textContent=state.contract;$("checklist").textContent=state.checklist;$("status").textContent="Project pack generated locally. No repository, network or production changes were made.";
+}
+function download(name,text){const blob=new Blob([text],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+$("generate").addEventListener("click",generate);
+$("sample").addEventListener("click",()=>{$("name").value="TRTT Local Trip Planner";$("idea").value="Help travellers organise a trip itinerary, daily notes and a practical packing checklist without sending personal trip data to a server.";$("audience").value="Independent travellers";$("kind").value="Mobile-first web tool";$("data").value="local";$("risk").value="low";generate();});
+$("reset").addEventListener("click",()=>{["name","idea","audience"].forEach(id=>$(id).value="");$("kind").selectedIndex=0;$("data").selectedIndex=0;$("risk").selectedIndex=0;state.brief=state.contract=state.checklist="";$("brief").textContent="Your project brief will appear here.";$("contract").textContent="{}";$("checklist").textContent="Your acceptance checklist will appear here.";$("status").textContent="Form reset. No data was stored."});
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{const key=button.dataset.copy;try{await navigator.clipboard.writeText(state[key]);$("status").textContent=key+" copied to clipboard.";}catch(e){$("status").textContent="Clipboard unavailable. Select and copy the output manually."}}));
+$("download").addEventListener("click",()=>{if(!state.brief){$("status").textContent="Generate a project pack before downloading.";return;}download("project-spawner-pack.md",state.brief+"\n\n---\n\n"+state.checklist);download("project-capability-contract.json",state.contract);});
+})();
+</script>
+</body>
+</html>

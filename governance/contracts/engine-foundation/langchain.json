@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "project_code": "DR-TRTT-OPS-001",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "repository": "TRTT-VOYAGE/langchain",
+  "repository_id": 1475921272,
+  "default_branch": "master",
+  "visibility": "public",
+  "contract_status": "provisional_read_only",
+  "enrollment_status": "not_enrolled",
+  "runtime_enabled": false,
+  "allowed_operations": [
+    "inspect_metadata",
+    "dry_run"
+  ],
+  "allowed_api_methods": [
+    "GET"
+  ],
+  "allowed_endpoints": [
+    "/repos/TRTT-VOYAGE/langchain"
+  ],
+  "evidence": {
+    "checked_on": "2026-11-28",
+    "repository_metadata_fetched": true,
+    "source_contents_reviewed": false,
+    "upstream_repository": "langchain-ai/langchain",
+    "license_metadata": "MIT",
+    "identity_provenance_license_and_platform_security_review": "not_complete"
+  },
+  "safety": {
+    "writes": false,
+    "secrets": false,
+    "publishing": false,
+    "deployment": false,
+    "deletion": false,
+    "force_push": false
+  },
+  "notes": "Metadata-only engine foundation contract. Optional Python orchestration adapter; dependency pinning and security review required. No source execution, write, secrets, publishing, deployment or enrollment is authorized."
+}

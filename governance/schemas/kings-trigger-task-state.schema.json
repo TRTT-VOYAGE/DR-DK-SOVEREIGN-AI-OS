@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/kings-trigger-task-state.schema.json",
+  "title": "DR-DK KING's Trigger Durable Task State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "title",
+    "owner_brief",
+    "repository",
+    "macro_stage",
+    "trigger_id",
+    "status",
+    "risk_tier",
+    "requested_action",
+    "read_scope",
+    "write_scope",
+    "approval_required",
+    "approval_status",
+    "completed_steps",
+    "next_step",
+    "acceptance_checks",
+    "stop_condition",
+    "idempotency_key",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^TRTT-[0-9]{8}-[A-Z0-9-]{3,48}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "owner_brief": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+    },
+    "macro_stage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "trigger_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "queued",
+        "in_progress",
+        "checkpoint_pending",
+        "waiting_for_owner",
+        "blocked",
+        "pr_open",
+        "completed",
+        "cancelled"
+      ]
+    },
+    "risk_tier": {
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ]
+    },
+    "requested_action": {
+      "enum": [
+        "inspect",
+        "dry_run",
+        "write_scoped_files",
+        "create_branch",
+        "create_pull_request",
+        "merge",
+        "delete",
+        "force_push",
+        "production_deploy",
+        "live_publish",
+        "dns_change",
+        "security_account_change",
+        "account_access_change",
+        "billing_payment",
+        "external_distribution"
+      ]
+    },
+    "read_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "write_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "branch": {
+      "type": "string",
+      "pattern": "^feature/[A-Za-z0-9._/-]+$"
+    },
+    "head_sha": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "commit_urls": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true
+    },
+    "pull_request_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "approval_required": {
+      "type": "boolean"
+    },
+    "approval_status": {
+      "enum": [
+        "not_required",
+        "pending",
+        "approved",
+        "rejected",
+        "expired",
+        "revoked"
+      ]
+    },
+    "approval_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "completed_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "next_step": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "acceptance_checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "check_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "not_tested",
+              "not_verified",
+              "blocked"
+            ]
+          },
+          "evidence_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "stop_condition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_verified_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "execution_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "branch",
+        "files",
+        "pull_request"
+      ],
+      "properties": {
+        "branch": {
+          "type": "string",
+          "pattern": "^feature/[A-Za-z0-9._/-]+$"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "content",
+              "message"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "content": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
+          }
+        },
+        "pull_request": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "body"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 12000
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "requested_action": {
+            "enum": [
+              "merge",
+              "delete",
+              "force_push",
+              "production_deploy",
+              "live_publish",
+              "dns_change",
+              "security_account_change",
+              "account_access_change",
+              "billing_payment",
+              "external_distribution"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_required": {
+            "const": true
+          },
+          "approval_status": {
+            "enum": [
+              "pending",
+              "approved",
+              "rejected",
+              "expired",
+              "revoked"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "risk_tier": {
+            "const": "high"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_required": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval_required": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_status": {
+            "const": "not_required"
+          }
+        }
+      }
+    }
+  ]
+}

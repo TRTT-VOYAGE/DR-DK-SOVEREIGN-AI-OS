@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "DRDK-GOVERNANCE-CORE-V1",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "project_code": "DR-TRTT-OPS-001",
+  "human_authority": {"display_name": "DIAMOND RAJA", "role": "owner"},
+  "execution_agent": {"display_name": "DIAMOND KING", "role": "ai_agent"},
+  "repository_scope": {"allowed_owner": "TRTT-VOYAGE", "external_repositories_allowed": false},
+  "branch_policy": {"feature_branch_prefix": "feature/", "direct_default_branch_writes": false, "force_push": false},
+  "change_policy": {"pull_request_required": true, "tests_required": true, "read_back_required": true, "merge_by_agent": false},
+  "approval_required_for": ["merge", "delete", "force_push", "production_deploy", "live_publish", "dns_change", "security_account_change", "account_access_change", "billing_payment", "external_distribution"],
+  "security_policy": {"secret_values_allowed": false, "secret_reference_names_only": true, "append_only_memory": true, "sensitive_actions_default_denied": true}
+}

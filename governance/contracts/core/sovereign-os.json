@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_code": "DR-TRTT-OPS-001",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "repository_id": 1475803227,
+  "default_branch": "main",
+  "visibility": "public",
+  "contract_status": "provisional_read_only",
+  "enrollment_status": "not_enrolled",
+  "runtime_enabled": false,
+  "allowed_operations": ["inspect_metadata", "dry_run"],
+  "allowed_api_methods": ["GET"],
+  "allowed_endpoints": ["/repos/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"],
+  "evidence": {
+    "checked_on": "2026-11-28",
+    "repository_metadata_fetched": true,
+    "source_files_reviewed": ["README.md", "registry/repositories.json", "docs/CENTRAL_COMMAND_ROUTER.md", "scripts/sovereign_router.py", "tests/test_sovereign_router.py"],
+    "identity_provenance_license_and_platform_security_review": "not_complete"
+  },
+  "safety": {
+    "writes": false,
+    "secrets": false,
+    "publishing": false,
+    "deployment": false,
+    "deletion": false,
+    "force_push": false
+  },
+  "notes": "Control-plane contract only. This contract does not authorize remote execution or enrollment."
+}

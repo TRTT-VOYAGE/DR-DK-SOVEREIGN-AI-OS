@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Blog-to-Social &amp; Affiliate Content Engine — DR-TRTT-OPS-001</title>
+  <style>
+    :root {
+      --bg: #11152D;
+      --panel: #192042;
+      --gold: #D6A542;
+      --bright-gold: #FFD700;
+      --pink: #E98BAF;
+      --piyaji: #B77991;
+      --text: #FFFFFF;
+      --muted: #CBD5E1;
+      --border: #334175;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 20px;
+    }
+    .app {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .top h1 {
+      font-size: 1.45rem;
+      color: var(--bright-gold);
+    }
+    .tag {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .box h2 {
+      font-size: 1.05rem;
+      color: var(--pink);
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    button {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--bright-gold);
+      border: 1px solid var(--gold);
+    }
+    .out-area {
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--bright-gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <h1>AI Blog-to-Social &amp; Affiliate Content Engine</h1>
+        <div style="font-size:0.86rem;color:var(--muted);">Micro-SaaS MVP · Project DR-TRTT-OPS-001 · TRTT Voyage</div>
+      </div>
+      <span class="tag">TRIGGER 1 · MVP v0.1</span>
+    </header>
+
+    <div class="layout">
+      <section class="box">
+        <h2>1. Campaign &amp; Source Input</h2>
+        <label for="titleInput">Article / Guide Title</label>
+        <input id="titleInput" type="text" value="Winter Border Walk From Tornio to Haparanda: Travel &amp; Gear Guide">
+
+        <label for="marketSelect">Target High-Value Market</label>
+        <select id="marketSelect">
+          <option value="United States &amp; Europe (USD / EUR)">United States &amp; Europe (USD / EUR)</option>
+          <option value="United Kingdom &amp; Australia (GBP / AUD)">United Kingdom &amp; Australia (GBP / AUD)</option>
+          <option value="Germany &amp; Nordics (EUR / SEK)">Germany &amp; Nordics (EUR / SEK)</option>
+          <option value="APAC Growth Market (USD)">APAC Growth Market (USD)</option>
+        </select>
+
+        <label for="urlInput">Canonical / Blog URL</label>
+        <input id="urlInput" type="url" value="https://trttvoyage.com/tornio-haparanda-winter-guide">
+
+        <label for="affUrlInput">Affiliate / Partner URL</label>
+        <input id="affUrlInput" type="url" value="https://trttvoyage.com/partner?ref=trtt">
+
+        <label for="channelInput">Telegram Channel Handle</label>
+        <input id="channelInput" type="text" value="@trttnews24bd">
+
+        <label for="pointsInput">Key Takeaways / Gear Notes (one per line)</label>
+        <textarea id="pointsInput">Cross the frozen River Torne border safely in sub-zero conditions
+Pack thermal layers, insulated boots, and offline map backups
+Compare travel insurance and winter gear options before departure</textarea>
+
+        <div class="actions">
+          <button type="button" id="generateBtn">Generate Assets</button>
+          <button type="button" class="secondary" id="copyBtn">Copy Output</button>
+          <button type="button" class="secondary" id="downloadBtn">Download .HTML</button>
+        </div>
+        <div class="status" id="statusMsg">Ready to generate blog HTML + social + affiliate bundle.</div>
+      </section>
+
+      <section class="box">
+        <h2>2. Generated Multi-Channel Bundle</h2>
+        <label for="formatSelect">Preview Format</label>
+        <select id="formatSelect">
+          <option value="all">Full Bundle (HTML + Telegram + Disclosure)</option>
+          <option value="html">Blogger / Web HTML Snippet</option>
+          <option value="telegram">Telegram Channel Post</option>
+        </select>
+
+        <label for="outputArea">Output</label>
+        <textarea id="outputArea" class="out-area"></textarea>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const titleInput = document.getElementById("titleInput");
+      const marketSelect = document.getElementById("marketSelect");
+      const urlInput = document.getElementById("urlInput");
+      const affUrlInput = document.getElementById("affUrlInput");
+      const channelInput = document.getElementById("channelInput");
+      const pointsInput = document.getElementById("pointsInput");
+      const formatSelect = document.getElementById("formatSelect");
+      const outputArea = document.getElementById("outputArea");
+      const statusMsg = document.getElementById("statusMsg");
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildBundle() {
+        const title = titleInput.value.trim() || "Untitled Guide";
+        const market = marketSelect.value;
+        const pageUrl = urlInput.value.trim() || "https://trttvoyage.com";
+        const affUrl = affUrlInput.value.trim() || pageUrl;
+        const channel = channelInput.value.trim() || "@trttnews24bd";
+        const points = pointsInput.value
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const listItemsHtml = points
+          .map((pt) => "  <li>" + escapeHtml(pt) + "</li>")
+          .join("\n");
+
+        const htmlSnippet = [
+          "<article class=\"trtt-guide\" data-market=\"" + escapeHtml(market) + "\">",
+          "  <h2>" + escapeHtml(title) + "</h2>",
+          "  <p><strong>Target Market:</strong> " + escapeHtml(market) + "</p>",
+          "  <ul>",
+          listItemsHtml || "  <li>Firsthand field notes and practical checklist.</li>",
+          "  </ul>",
+          "  <p><strong>Disclosure:</strong> This guide may contain sponsored or affiliate links; we may earn a commission at no extra cost to you.</p>",
+          "  <p><a href=\"" + escapeHtml(affUrl) + "\" target=\"_blank\" rel=\"nofollow sponsored noopener\">Explore Recommended Gear &amp; Offers</a> | <a href=\"" + escapeHtml(pageUrl) + "\" target=\"_blank\" rel=\"noopener\">Read Full Guide</a></p>",
+          "</article>"
+        ].join("\n");
+
+        const listItemsText = points.map((pt) => "• " + pt).join("\n");
+
+        const telegramPost = [
+          "🌍 " + title,
+          "🎯 Market: " + market,
+          "",
+          listItemsText || "• Practical guide and updates.",
+          "",
+          "🔗 Full Guide: " + pageUrl,
+          "💼 Partner Link (Sponsored/Affiliate): " + affUrl,
+          "📣 Channel: " + channel
+        ].join("\n");
+
+        const mode = formatSelect.value;
+        if (mode === "html") {
+          outputArea.value = htmlSnippet;
+        } else if (mode === "telegram") {
+          outputArea.value = telegramPost;
+        } else {
+          outputArea.value =
+            "=== BLOGGER / WEB HTML ===\n" +
+            htmlSnippet +
+            "\n\n=== TELEGRAM POST ===\n" +
+            telegramPost;
+        }
+        statusMsg.textContent = "Bundle generated (" + points.length + " key points).";
+      }
+
+      document.getElementById("generateBtn").addEventListener("click", buildBundle);
+      formatSelect.addEventListener("change", buildBundle);
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        if (!outputArea.value) buildBundle();
+        outputArea.select();
+        document.execCommand("copy");
+        statusMsg.textContent = "Copied generated output to clipboard.";
+      });
+
+      document.getElementById("downloadBtn").addEventListener("click", function () {
+        if (!outputArea.value) buildBundle();
+        const blob = new Blob([outputArea.value], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "trtt_content_bundle.html";
+        a.click();
+        URL.revokeObjectURL(url);
+        statusMsg.textContent = "Downloaded trtt_content_bundle.html.";
+      });
+
+      buildBundle();
+    })();
+  </script>
+</body>
+</html>

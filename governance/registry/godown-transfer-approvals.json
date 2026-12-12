@@ -1,0 +1,720 @@
+{
+  "schema_version": "1.0.0",
+  "project": "DR-TRTT-OPS-001",
+  "purpose": "Per-resource, evidence-gated source-file promotion from the private Ideas Godown into OS-AI. This manifest is the only transfer authorization source.",
+  "source_registry": {
+    "repository": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+    "main_commit": "2fbab54d1c32673c68c2014b641aac180011d508",
+    "registry_blob_sha": "207483dcb1773c83c6c5b7d688c36083834d373b"
+  },
+  "policy": {
+    "default_decision": "HOLD",
+    "default_transfer_status": "NOT_TRANSFERRED",
+    "owner_approval_required": true,
+    "per_resource_approval_required": true,
+    "source_commit_pin_required": true,
+    "source_blob_sha_pin_required": true,
+    "explicit_file_allowlist_required": true,
+    "preserve_license_and_notice": true,
+    "text_files_only": true,
+    "overwrite_existing_files": false,
+    "automatic_bulk_transfer": false
+  },
+  "summary": {
+    "candidate_count": 30,
+    "approved_count": 0,
+    "transferred_count": 0
+  },
+  "candidates": [
+    {
+      "repository_id": "1475803227",
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "source_class": "first_party",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1471727658",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "source_class": "first_party",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1471738231",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+      "source_class": "first_party",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1397728099",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "source_class": "first_party",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1475402329",
+      "repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "source_class": "first_party",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1475053245",
+      "repository": "TRTT-VOYAGE/Premium-blogger-templates",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473786347",
+      "repository": "TRTT-VOYAGE/firecrawl",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473787884",
+      "repository": "TRTT-VOYAGE/last30days-skill",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473801307",
+      "repository": "TRTT-VOYAGE/agent-browser",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1475084179",
+      "repository": "TRTT-VOYAGE/n8n",
+      "source_class": "fork",
+      "source_branch": "master",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1475052464",
+      "repository": "TRTT-VOYAGE/openclaw",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473784251",
+      "repository": "TRTT-VOYAGE/superpowers",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473785838",
+      "repository": "TRTT-VOYAGE/plugins",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473787296",
+      "repository": "TRTT-VOYAGE/diagram-design",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473788248",
+      "repository": "TRTT-VOYAGE/stitch-skills",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473788973",
+      "repository": "TRTT-VOYAGE/opensre",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473786703",
+      "repository": "TRTT-VOYAGE/nginx",
+      "source_class": "fork",
+      "source_branch": "master",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473793668",
+      "repository": "TRTT-VOYAGE/security-audit-skill",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473784618",
+      "repository": "TRTT-VOYAGE/CLI-Anything",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473787037",
+      "repository": "TRTT-VOYAGE/openvino",
+      "source_class": "fork",
+      "source_branch": "master",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473790592",
+      "repository": "TRTT-VOYAGE/autoclip",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473794433",
+      "repository": "TRTT-VOYAGE/t3code",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473794999",
+      "repository": "TRTT-VOYAGE/claude-mem",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473795681",
+      "repository": "TRTT-VOYAGE/plannotator",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473796982",
+      "repository": "TRTT-VOYAGE/DeepTutor",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473799836",
+      "repository": "TRTT-VOYAGE/impeccable",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473803640",
+      "repository": "TRTT-VOYAGE/gatherpress",
+      "source_class": "fork",
+      "source_branch": "develop",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473785392",
+      "repository": "TRTT-VOYAGE/minimind",
+      "source_class": "fork",
+      "source_branch": "master",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473794065",
+      "repository": "TRTT-VOYAGE/OpenMausBot",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    },
+    {
+      "repository_id": "1473795335",
+      "repository": "TRTT-VOYAGE/instagram-agent-skill",
+      "source_class": "fork",
+      "source_branch": "main",
+      "source_commit_sha": null,
+      "files": [],
+      "reviews": {
+        "license": "NOT_TESTED",
+        "provenance": "NOT_TESTED",
+        "dependencies": "NOT_TESTED",
+        "security_privacy": "NOT_TESTED",
+        "duplicate_destination": "NOT_TESTED"
+      },
+      "owner_approval": {
+        "approved": false,
+        "approved_by": null,
+        "approval_reference": null,
+        "approved_at": null
+      },
+      "decision": "HOLD",
+      "transfer_status": "NOT_TRANSFERRED"
+    }
+  ]
+}

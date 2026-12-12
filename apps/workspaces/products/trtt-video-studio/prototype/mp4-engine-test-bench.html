@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11152D">
+<title>TRTT Video Studio — MP4 Engine Test Bench</title>
+<style>
+:root{color-scheme:dark;--bg:#11152D;--panel:#191f3d;--pink:#E98BAF;--gold:#D6A542;--white:#fff;--cyan:#67E8F9;--muted:#b9bfd4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,sans-serif}
+main{width:min(900px,calc(100% - 24px));margin:20px auto}
+section{background:var(--panel);border:1px solid #B7799166;border-radius:16px;padding:16px;margin-bottom:14px}
+h1{color:var(--pink);margin:0}h2{font-size:1rem;color:var(--gold)}
+button{border:1px solid var(--gold);background:#292c4b;color:white;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}button.cancel{border-color:#E98BAF;color:#E98BAF}
+button:disabled{opacity:.5;cursor:not-allowed}.status{color:var(--cyan);min-height:1.5em}
+canvas,video{display:block;width:100%;max-width:640px;aspect-ratio:16/9;background:#080b19;border-radius:10px;margin:12px auto}
+.muted{color:var(--muted);font-size:.9rem}.notice{border-left:3px solid var(--gold);padding:10px;background:#ffffff08}
+</style>
+</head>
+<body><main>
+<section>
+<div class="muted">👑💎 DR-DK PRODUCT FACTORY · ENGINEERING TEST BENCH</div>
+<h1>TRTT Video Studio — MP4 Engine</h1>
+<p class="muted">A controlled synthetic-media test for the separate MP4 encoder/muxer. This does not yet export editor projects.</p>
+<div class="notice">This test creates a short generated video, a generated audio track and Bengali text. It does not upload media. MP4 encoding requires browser WebCodecs support for the exact H.264 and AAC configurations.</div>
+</section>
+<section>
+<h2>1. Deterministic canvas frame source</h2>
+<canvas id="source" width="1280" height="720"></canvas>
+<button id="run" type="button">Generate test MP4</button> <button id="cancel" class="cancel" type="button" disabled>Cancel export</button>
+<p id="status" class="status" role="status" aria-live="polite">Ready. Export is not yet tested on this browser.</p>
+<p id="details" class="muted"></p>
+</section>
+<section>
+<h2>2. Finalized MP4 playback</h2>
+<video id="result" controls playsinline></video>
+<p class="muted">After export, play the file here and listen for the test tone. Download the same MP4 for independent inspection on another device.</p>
+<a id="download" hidden>Download generated MP4</a>
+</section>
+</main>
+<script type="module">
+import { renderCanvasToMp4 } from './mp4-export-engine.mjs';
+const $=id=>document.getElementById(id);
+const canvas=$('source'),ctx=canvas.getContext('2d');
+let resultUrl=null,activeController=null;
+function drawFrame(timestamp){
+  const progress=timestamp/3;
+  ctx.fillStyle='#11152D';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const x=160+progress*850;
+  ctx.fillStyle='#E98BAF';ctx.beginPath();ctx.arc(x,270,82,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#D6A542';ctx.fillRect(0,500,canvas.width,220);
+  ctx.fillStyle='#FFFFFF';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='700 76px "Noto Sans Bengali", "Noto Sans", sans-serif';
+  ctx.fillText('বাংলা ঠিকভাবে দেখা যাচ্ছে?',640,410,1120);
+  ctx.font='600 28px system-ui';ctx.fillText('TRTT Video Studio · '+timestamp.toFixed(2)+'s',640,590);
+}
+function makeAudioBuffer(){
+  const AudioContextClass=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!AudioContextClass)throw new Error('OfflineAudioContext is unavailable; synthetic audio test cannot run.');
+  const sampleRate=48000,duration=3,offline=new AudioContextClass(2,sampleRate*duration,sampleRate);
+  const oscillator=offline.createOscillator(),gain=offline.createGain();
+  oscillator.type='sine';oscillator.frequency.value=440;gain.gain.value=.08;
+  oscillator.connect(gain);gain.connect(offline.destination);oscillator.start(0);oscillator.stop(duration);
+  return offline.startRendering();
+}
+$('run').addEventListener('click',async()=>{
+  const button=$('run');button.disabled=true;$('cancel').disabled=false;activeController=new AbortController();$('status').textContent='Checking exact H.264/AAC encoder support…';$('details').textContent='';
+  try{
+    await document.fonts.ready;
+    const audioBuffer=await makeAudioBuffer();
+    const blob=await renderCanvasToMp4({
+      canvas,durationSeconds:3,audioBuffer,frameRate:30,
+      drawFrame,signal:activeController.signal,onProgress:({completed,total})=>{$('status').textContent='Encoding frame '+completed+' / '+total+'…'}
+    });
+    if(!blob.size)throw new Error('The engine returned an empty MP4 Blob.');
+    if(resultUrl)URL.revokeObjectURL(resultUrl);
+    resultUrl=URL.createObjectURL(blob);$('result').src=resultUrl;
+    const bytes=new Uint8Array(await blob.slice(0,16).arrayBuffer());
+    const signature=String.fromCharCode(...bytes.slice(4,8));
+    if(signature!=='ftyp')throw new Error('The file does not have the MP4 ftyp signature.');
+    const link=$('download');link.href=resultUrl;link.download='trtt-mp4-engine-test.mp4';link.hidden=false;link.textContent='Download generated MP4';
+    $('details').textContent='MIME: '+blob.type+' · Size: '+blob.size+' bytes · Header: '+signature+' · Expected tracks: H.264 video + AAC audio · Duration: 3 seconds';
+    $('status').textContent='MP4 generated and basic container signature checked. Playback/audio still require manual verification.';
+  }catch(error){$('status').textContent='MP4 test blocked/failed: '+error.message}
+  finally{button.disabled=false;$('cancel').disabled=true;activeController=null}
+});
+$('cancel').addEventListener('click',()=>{if(activeController){activeController.abort();$('status').textContent='Cancellation requested…'}});
+window.addEventListener('beforeunload',()=>{if(resultUrl)URL.revokeObjectURL(resultUrl)});
+drawFrame(0);
+</script>
+</body></html>

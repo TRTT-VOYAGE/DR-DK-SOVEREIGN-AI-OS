@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "TRTT World Racing",
+  "short_name": "TRTT Racing",
+  "description": "A family-friendly browser racing simulator with optional driver accounts and cloud progress.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#11152D",
+  "theme_color": "#11152D",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

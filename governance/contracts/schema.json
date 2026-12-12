@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/contracts/schema.json",
+  "title": "DR-DK Repository Capability Contract",
+  "type": "object",
+  "required": ["schema_version", "project_code", "repository", "contract_status", "enrollment_status", "runtime_enabled", "allowed_operations", "allowed_api_methods", "safety"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_code": {"const": "DR-TRTT-OPS-001"},
+    "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+    "contract_status": {"enum": ["provisional_read_only", "reviewed"]},
+    "enrollment_status": {"enum": ["not_enrolled", "owner_approved"]},
+    "runtime_enabled": {"const": false},
+    "allowed_operations": {"type": "array", "items": {"enum": ["inspect_metadata", "dry_run"]}, "uniqueItems": true},
+    "allowed_api_methods": {"type": "array", "items": {"const": "GET"}, "minItems": 1, "uniqueItems": true},
+    "safety": {
+      "type": "object",
+      "required": ["writes", "secrets", "publishing", "deployment", "deletion", "force_push"],
+      "properties": {
+        "writes": {"const": false},
+        "secrets": {"const": false},
+        "publishing": {"const": false},
+        "deployment": {"const": false},
+        "deletion": {"const": false},
+        "force_push": {"const": false}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}
