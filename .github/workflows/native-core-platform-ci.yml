@@ -30,7 +30,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake -S core/native/c -B build -DBUILD_TESTING=ON
       - name: Build
@@ -41,7 +41,7 @@ jobs:
     name: Python to compiled C ABI integration (Linux)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure native library
         run: cmake -S core/native/c -B build -DBUILD_TESTING=ON
       - name: Build native library
@@ -54,7 +54,7 @@ jobs:
     name: Android NDK arm64-v8a cross-build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: android-actions/setup-android@v3
         with:
           packages: platform-tools

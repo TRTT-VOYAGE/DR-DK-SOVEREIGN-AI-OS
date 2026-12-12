@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout Sovereign OS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Run router and adapter unit tests
         run: python -m unittest discover -s tests -v
       - name: Validate requested route

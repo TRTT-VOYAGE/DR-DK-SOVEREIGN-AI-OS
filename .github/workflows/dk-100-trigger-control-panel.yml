@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate preserved legacy catalogue (no manual dispatch)
         run: python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
       - name: Confirm read-only routing selection

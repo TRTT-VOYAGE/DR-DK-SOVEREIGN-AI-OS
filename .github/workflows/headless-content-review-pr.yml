@@ -20,7 +20,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted default branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
       - name: Set up Python
@@ -50,7 +50,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout trusted default branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
       - name: Download generated review packages

@@ -96,7 +96,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Checkout trusted repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
 

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run governed router tests
         run: python -m unittest discover -s tests -v
   public-metadata:
@@ -39,7 +39,7 @@ jobs:
           - TRTT-VOYAGE/AutoGPT
           - TRTT-VOYAGE/NextChat
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fetch allowlisted public metadata (GET only)
         env:
           TARGET_REPOSITORY: ${{ matrix.repository }}

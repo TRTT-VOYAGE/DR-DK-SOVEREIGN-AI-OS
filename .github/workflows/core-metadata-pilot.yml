@@ -29,7 +29,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout Sovereign OS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
 
@@ -48,7 +48,7 @@ jobs:
           - TRTT-VOYAGE/abu-taher
     steps:
       - name: Checkout Sovereign OS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Inspect public repository metadata (GET only)
         env:
           TARGET_REPOSITORY: ${{ matrix.repository }}

@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout Sovereign OS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -58,7 +58,7 @@ jobs:
           - TRTT-VOYAGE/newspaper-bot-tg
     steps:
       - name: Checkout Sovereign OS
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Inspect public repository metadata (GET only)
         env:
           TARGET_REPOSITORY: ${{ matrix.repository }}

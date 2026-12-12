@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Validate owner map and readiness math
         run: |
           python -m py_compile scripts/validate_nine_repository_owner_map.py

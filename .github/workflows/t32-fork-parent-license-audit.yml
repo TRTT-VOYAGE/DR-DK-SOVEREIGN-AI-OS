@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Checkout T-32 feature branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: feature/t32-fork-parent-license-audit-20261205
           token: ${{ github.token }}
