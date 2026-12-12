@@ -14,7 +14,7 @@ Convert a short product idea into three reusable artefacts:
 
 ## User flow
 
-1. Open `apps/project-spawner/index.html` in a modern browser.
+1. Open `apps/workspaces/core-os/project-spawner/index.html` in a modern browser.
 2. Enter a project name and intended outcome.
 3. Choose product type, audience, data boundary and initial risk tier.
 4. Generate the pack locally in the browser.
@@ -32,7 +32,7 @@ Convert a short product idea into three reusable artefacts:
 
 ## File map
 
-- `apps/project-spawner/index.html` — standalone responsive MVP.
+- `apps/workspaces/core-os/project-spawner/index.html` — standalone responsive MVP.
 - `schemas/project-capability-contract.schema.json` — contract validation schema.
 - `docs/PROJECT-SPAWNER-MVP.md` — scope, operation and verification boundary.
 
