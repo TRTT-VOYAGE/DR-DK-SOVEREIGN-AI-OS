@@ -43,16 +43,16 @@ jobs:
           if "./racing/" not in html:
               page.write_text(html.replace("</body>", link + "</body>"))
           PY
-          cp apps/products/trtt-world-racing/index.html \
-             apps/products/trtt-world-racing/app.js \
-             apps/products/trtt-world-racing/styles.css \
-             apps/products/trtt-world-racing/cloud.js \
-             apps/products/trtt-world-racing/cloud.css \
-             apps/products/trtt-world-racing/pwa.js \
-             apps/products/trtt-world-racing/sw.js \
-             apps/products/trtt-world-racing/manifest.webmanifest \
-             apps/products/trtt-world-racing/offline.html \
-             apps/products/trtt-world-racing/icon.svg \
+          cp apps/workspaces/games-simulation/trtt-world-racing/index.html \
+             apps/workspaces/games-simulation/trtt-world-racing/app.js \
+             apps/workspaces/games-simulation/trtt-world-racing/styles.css \
+             apps/workspaces/games-simulation/trtt-world-racing/cloud.js \
+             apps/workspaces/games-simulation/trtt-world-racing/cloud.css \
+             apps/workspaces/games-simulation/trtt-world-racing/pwa.js \
+             apps/workspaces/games-simulation/trtt-world-racing/sw.js \
+             apps/workspaces/games-simulation/trtt-world-racing/manifest.webmanifest \
+             apps/workspaces/games-simulation/trtt-world-racing/offline.html \
+             apps/workspaces/games-simulation/trtt-world-racing/icon.svg \
              _site/racing/
           touch _site/.nojekyll
       - name: Upload Pages artifact

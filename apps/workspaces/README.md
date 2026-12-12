@@ -1,25 +1,21 @@
 # OS-AI App Center
 
-Central home for first-party application and product workspaces in DR-DK SOVEREIGN AI OS.
+All first-party workspaces are organized into six domain folders. Each product remains isolated inside its own directory.
 
-## Core OS and owner-control workspaces
-
-| Workspace | Purpose |
+| Domain | Workspaces |
 |---|---|
-| [Diamond King Hub](diamond-king-hub/) | OS entry point and ecosystem navigation |
-| [DK Command Dashboard](dk-command-dashboard/) | Owner-facing command and status dashboard |
-| [Kings Trigger Console](kings-trigger-console/) | Local-first trigger task intake and checkpoint UI |
-| [Project Spawner](project-spawner/) | Project/workspace starter |
-| [Sovereign Cloud Memory](sovereign-cloud-memory/) | Owner memory console |
+| [Core OS](core-os/) | Diamond King Hub, DK Command Dashboard, Kings Trigger Console, Project Spawner, Sovereign Cloud Memory |
+| [Developer Tools](developer-tools/) | Bug Repro Lab, Test Generator, TRTT Issue Radar |
+| [Creator & Media](creator-media/) | TRTT Video Studio |
+| [Travel & Commerce](travel-commerce/) | TRTT Travel Affiliate Catalog |
+| [Games & Simulation](games-simulation/) | TRTT World Racing |
+| [SaaS MVP](saas-mvp/) | AI Content Engine |
 
-## Product workspaces
+## Architecture boundaries
 
-See the [product workspace index](products/README.md) for the six product areas and their source locations.
-
-## SaaS MVP
-
-- [AI Content Engine](saas-mvp/ai_content_engine.html) — MVP workspace entry page.
-
-## Architecture boundary
-
-This is a source-code organization map, not a production-readiness claim. Preserve app-specific tests, licences, copyright notices, provenance and security boundaries. Shared OS core, integrations and reference resources remain in their dedicated architectural folders. Product repositories remain canonical where separately established.
+- `engine/` owns shared runtime, control plane and common modules.
+- `integrations/` owns external provider adapters.
+- `governance/` owns policies, registries, navigation and schemas.
+- `resources/` owns reusable assets and reference materials.
+- `operations/` owns scripts, probes and tests.
+- This layout does not imply a workspace is complete, deployed or production-ready. Preserve source provenance, licences, security boundaries and owner approval.

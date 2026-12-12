@@ -35,13 +35,13 @@ jobs:
         run: |
           if [ -n "$BASE_REF" ]; then
             git fetch --no-tags origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
-            python3 scripts/verify_rules.py --base "origin/$BASE_REF"
+            python3 operations/scripts/verify_rules.py --base "origin/$BASE_REF"
           else
-            python3 scripts/verify_rules.py
+            python3 operations/scripts/verify_rules.py
           fi
 
       - name: Run project unit tests
-        run: python3 -m unittest discover -s tests -v
+        run: python3 -m unittest discover -s operations/tests -v
 
       - name: Owner review remains required
         if: success()

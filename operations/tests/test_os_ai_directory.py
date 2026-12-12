@@ -2,19 +2,12 @@ import json
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / "navigation" / "os-ai-directory.json"
+ROOT = Path(__file__).resolve().parents[2]
+DIRECTORY = ROOT / "governance" / "navigation" / "os-ai-directory.json"
 MENU = ROOT / "navigation" / "os-ai-directory.html"
-CATALOG = ROOT / "registry" / "godown-resource-module-catalog.json"
+CATALOG = ROOT / "governance" / "registry" / "godown-resource-module-catalog.json"
 
-EXPECTED_ROOT_FOLDERS = {
-    ".github", ".kings-trigger-probes", "Diamond King", "agent-bridge", "app",
-    "apps", "assets", "benchmarks", "brain", "config", "content", "contracts",
-    "control_plane", "core", "docs", "editorial", "examples", "integrations",
-    "inventory", "memory", "migrations", "navigation", "platform", 
-    "proposals", "registry",  "schemas", "scripts", "src", "templates",
-    "tests", "types", "wiki",
-}
+EXPECTED_ROOT_FOLDERS = {"apps", "engine", "integrations", "resources", "governance", "operations"}
 
 class OsAiDirectoryTests(unittest.TestCase):
     @classmethod
@@ -29,7 +22,7 @@ class OsAiDirectoryTests(unittest.TestCase):
         actual = [folder for category in self.directory["categories"] for folder in category["folders"]]
         self.assertEqual(set(actual), EXPECTED_ROOT_FOLDERS)
         self.assertEqual(len(actual), len(set(actual)))
-        self.assertEqual(len(self.directory["categories"]), 8)
+        self.assertEqual(len(self.directory["categories"]), 6)
 
     def test_menu_links_to_each_category_folder(self):
         self.assertIn('a.href=BASE+(path.endsWith(".md")?"blob/main/":"tree/main/")+path;', self.html)
@@ -44,7 +37,7 @@ class OsAiDirectoryTests(unittest.TestCase):
 
     def test_menu_is_linked_from_live_os_navigation_and_readme(self):
         self.assertIn("./navigation/os-ai-directory.html", self.app)
-        self.assertIn("navigation/os-ai-directory.html", self.readme)
+        self.assertIn("governance/navigation/os-ai-directory.html", self.readme)
 
     def test_module_governance_is_not_bypassed(self):
         self.assertTrue(all(row["decision"] == "HOLD" for row in self.catalog["candidates"]))

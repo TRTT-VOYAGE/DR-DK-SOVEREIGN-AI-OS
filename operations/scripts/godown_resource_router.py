@@ -8,8 +8,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-REGISTRY_PATH = ROOT / "registry" / "godown-resource-capabilities.json"
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY_PATH = ROOT / "governance" / "registry" / "godown-resource-capabilities.json"
 
 
 def load_registry(path: Path = REGISTRY_PATH) -> dict[str, Any]:

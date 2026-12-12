@@ -2,21 +2,21 @@ name: Native Core Platform Matrix
 on:
   pull_request:
     paths:
-      - "core/native/c/**"
+      - "engine/engine/core/native/c/**"
       - "native_core.py"
       - "diamond_brain.py"
-      - "tests/test_native_core.py"
-      - "tests/test_diamond_brain.py"
+      - "operations/tests/test_native_core.py"
+      - "operations/tests/test_diamond_brain.py"
       - ".github/workflows/native-core-platform-ci.yml"
       - "docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md"
   push:
     branches: [main]
     paths:
-      - "core/native/c/**"
+      - "engine/engine/core/native/c/**"
       - "native_core.py"
       - "diamond_brain.py"
-      - "tests/test_native_core.py"
-      - "tests/test_diamond_brain.py"
+      - "operations/tests/test_native_core.py"
+      - "operations/tests/test_diamond_brain.py"
       - ".github/workflows/native-core-platform-ci.yml"
       - "docs/DR-DK-NATIVE-CORE-C-ARCHITECTURE.md"
 permissions:
@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -S core/native/c -B build -DBUILD_TESTING=ON
+        run: cmake -S engine/core/native/c -B build -DBUILD_TESTING=ON
       - name: Build
         run: cmake --build build --config Release --parallel
       - name: Test
@@ -43,13 +43,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure native library
-        run: cmake -S core/native/c -B build -DBUILD_TESTING=ON
+        run: cmake -S engine/core/native/c -B build -DBUILD_TESTING=ON
       - name: Build native library
         run: cmake --build build --config Release --parallel
       - name: Run C ABI integration tests
         env:
           DRDK_C_CORE_LIBRARY: ${{ github.workspace }}/build/libdrdk_native_core.so
-        run: python -m unittest tests.test_native_core tests.test_diamond_brain -v
+        run: python -m unittest discover -s operations/tests -p 'test_native_core.py' -v && python -m unittest discover -s operations/tests -p 'test_diamond_brain.py' -v
   android-ndk:
     name: Android NDK arm64-v8a cross-build
     runs-on: ubuntu-latest
@@ -62,7 +62,7 @@ jobs:
         run: sdkmanager "ndk;27.2.12479018"
       - name: Configure Android arm64 build
         run: |
-          cmake -S core/native/c -B build-android \
+          cmake -S engine/core/native/c -B build-android \
             -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM=android-24 \
