@@ -4,7 +4,7 @@ These directories preserve upstream source files for review. They are not integr
 
 | Component | Source snapshot | Source files | License evidence / boundary |
 |---|---|---:|---|
-| WP ERP | [wp-erp](./wp-erp/) | 1,953 of 1,954 | composer.json says GPL-3.0 while wp-erp.php says GPL-2.0-or-later. Resolve this declaration mismatch before redistribution or product bundling. .env excluded; example templates retained. |
+| WP ERP | [wp-erp](./wp-erp/) | 1,950 exact + 1 sanitized template | composer.json says GPL-3.0 while wp-erp.php says GPL-2.0-or-later. Resolve this declaration mismatch before redistribution or product bundling. Root .env.example is placeholder-only; .env, tests/pw/.env.example and tests/_data/dump.sql are excluded. |
 | PDF Invoice | [erp-pdf-invoice](./erp-pdf-invoice/) | 80 | Plugin/readme declare GPLv2 or later; bundled font notices retained. |
 | ERP API | [erp-api](./erp-api/) | 47 | GPL-2.0 license file retained. This is API documentation/specification, not a running API server. |
 | ERP Utilities | [erp-utils](./erp-utils/) | 6 | GPL-2.0 license file retained. |
@@ -19,7 +19,7 @@ The bKash PHP client is already preserved separately at [integrations/payment-ad
 ## Import boundaries
 
 - Source files are preserved from the pinned commits listed in VENDOR-SOURCE-MIGRATION-RECORD.md.
-- WP ERP's tracked .env file is excluded. Non-secret .env.example templates are retained. SQL test-data dumps and Git metadata are not copied.
+- WP ERP's local .env is excluded. Its root .env.example is replaced with a placeholder-only template; tests/pw/.env.example and tests/_data/dump.sql are excluded.
 - Upstream copyright headers, license files and third-party notices are retained.
 - No source project is activated, executed, or represented as a TRTT-original product.
 - PHP lint, Composer validation/install, dependency/security scanning, WordPress integration tests, API tests and runtime tests: NOT TESTED.

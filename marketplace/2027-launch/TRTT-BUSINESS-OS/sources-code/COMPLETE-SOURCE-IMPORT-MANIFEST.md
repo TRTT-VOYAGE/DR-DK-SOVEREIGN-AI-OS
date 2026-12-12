@@ -7,7 +7,7 @@ The sources-code folder contains earlier partial/full copies. Do not use this ta
 
 | Repository | Upstream files at pinned source | Exact source files present here | Result |
 |---|---:|---:|---|
-| wp-erp | 1,954 | 1,951 | 3 environment-template/config files absent from this earlier copy; no .env copied |
+| wp-erp | 1,954 | 1,951 | 3 environment-template/config files absent from this earlier copy |
 | erp-pdf-invoice | 80 | 80 | Complete source-file snapshot |
 | erp-api | 47 | 47 | Complete source-file snapshot |
 | erp-utils | 6 | 6 | Complete source-file snapshot |
@@ -17,6 +17,6 @@ The sources-code folder contains earlier partial/full copies. Do not use this ta
 
 The separate bKash source snapshot is already present at integrations/payment-adapters/bkash-upstream-snapshot/ (41 source files, MIT).
 
-The canonical vendor snapshot includes all seven WP ERP-related repositories as ordinary files, excluding only the tracked WP ERP .env file. Example templates are retained there. See the migration record for exact commits and license boundaries.
+The canonical vendor snapshot includes all seven WP ERP-related repositories as ordinary files. For WP ERP, 1,950 source blobs match exactly and the root .env.example is sanitized; .env, tests/pw/.env.example and tests/_data/dump.sql are excluded. See the vendor migration record for exact commits and license boundaries.
 
 PHP lint, Composer validation/install, dependency/security scanning, WordPress integration and runtime tests remain NOT TESTED. Production readiness remains NOT VERIFIED.

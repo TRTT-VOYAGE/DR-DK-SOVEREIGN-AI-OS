@@ -10,7 +10,7 @@ The marketplace contains seven WP ERP-related source snapshots as ordinary files
 
 | Repository | Preserved source location | Current gate |
 |---|---|---|
-| [wp-erp](https://github.com/TRTT-VOYAGE/wp-erp) | [vendor/wp-erp](./vendor/wp-erp/) | License declaration review; .env excluded |
+| [wp-erp](https://github.com/TRTT-VOYAGE/wp-erp) | [vendor/wp-erp](./vendor/wp-erp/) | License declaration review; .env excluded and root example sanitized |
 | [erp-pdf-invoice](https://github.com/TRTT-VOYAGE/erp-pdf-invoice) | [vendor/erp-pdf-invoice](./vendor/erp-pdf-invoice/) | License / bundled-font review |
 | [erp-api](https://github.com/TRTT-VOYAGE/erp-api) | [vendor/erp-api](./vendor/erp-api/) | Documentation/specification only |
 | [erp-utils](https://github.com/TRTT-VOYAGE/erp-utils) | [vendor/erp-utils](./vendor/erp-utils/) | GPL-2.0 notices retained |
@@ -27,7 +27,7 @@ The bKash PHP client is preserved separately at [integrations/payment-adapters/b
 ## Safety and launch gates
 
 - No source project is installed, activated, or executed by this catalogue.
-- WP ERP's tracked .env file is excluded; example templates are retained. The source fork itself must be treated as sensitive until its tracked environment file and history are reviewed.
+- WP ERP's tracked .env file is excluded. The root .env.example is replaced with a placeholder-only template; tests/pw/.env.example and tests/_data/dump.sql are excluded.
 - WP ERP's Composer metadata declares GPL-3.0 while its main plugin header declares GPL-2.0-or-later. Resolve the mismatch before redistribution or product bundling.
 - Seeder can create/truncate data. ERP Cleaner can delete WP ERP tables, roles and options. Never run either against production.
 - Preserve upstream copyright and license notices, including bundled font and other third-party notices.

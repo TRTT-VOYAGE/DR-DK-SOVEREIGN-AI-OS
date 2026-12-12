@@ -6,7 +6,7 @@ The bKash PHP client is already preserved separately at integrations/payment-ada
 
 ## Earlier source-code folder state
 
-- wp-erp — 1,951 of 1,954 source files in this folder. The three omitted paths are environment templates/configuration; the tracked .env is never copied.
+- wp-erp — 1,951 of 1,954 source files in this folder. The three omitted paths are environment templates/configuration.
 - erp-pdf-invoice — 80/80 source files.
 - erp-api — 47/47 source files.
 - erp-utils — 6/6 source files.
@@ -16,6 +16,6 @@ The bKash PHP client is already preserved separately at integrations/payment-ada
 
 ## Safety and validation
 
-Seeder includes seed/truncate operations. ERP Cleaner can delete WP ERP-created tables, roles and options. Never run either against production data.
+The canonical vendor snapshot excludes WP ERP's local .env, tests/pw/.env.example and tests/_data/dump.sql; its root .env.example is replaced by a placeholder-only template. Seeder includes seed/truncate operations. ERP Cleaner can delete WP ERP-created tables, roles and options. Never run either against production data.
 
 No source plugin was installed, activated, or executed. PHP lint, Composer validation/install, dependency/security scans, WordPress integration and runtime tests remain NOT TESTED. Commercial readiness is NOT VERIFIED.
