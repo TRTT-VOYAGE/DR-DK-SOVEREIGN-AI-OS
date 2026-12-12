@@ -36,7 +36,7 @@ class OsAiDirectoryTests(unittest.TestCase):
         self.assertIn("m.module_path", self.html)
 
     def test_menu_is_linked_from_live_os_navigation_and_readme(self):
-        self.assertIn("./navigation/os-ai-directory.html", self.app)
+        self.assertIn("./governance/navigation/os-ai-directory.html", self.app)
         self.assertIn("governance/navigation/os-ai-directory.html", self.readme)
 
     def test_module_governance_is_not_bypassed(self):
