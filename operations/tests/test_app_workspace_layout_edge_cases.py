@@ -11,16 +11,16 @@ def make_valid_layout(root: Path) -> Path:
     app_root = root / "apps"
     workspaces = app_root / "workspaces"
     workspaces.mkdir(parents=True)
-    (app_root / "README.md").write_text("# Apps\\n", encoding="utf-8")
-    (workspaces / "README.md").write_text("# Workspaces\\n", encoding="utf-8")
+    (app_root / "README.md").write_text("# Apps\n", encoding="utf-8")
+    (workspaces / "README.md").write_text("# Workspaces\n", encoding="utf-8")
 
     for domain in EXPECTED_DOMAINS:
         folder = workspaces / domain
         folder.mkdir()
-        (folder / "README.md").write_text("# Domain\\n", encoding="utf-8")
+        (folder / "README.md").write_text("# Domain\n", encoding="utf-8")
         product = folder / "sample-app"
         product.mkdir()
-        (product / "index.html").write_text("<!doctype html>\\n", encoding="utf-8")
+        (product / "index.html").write_text("<!doctype html>\n", encoding="utf-8")
 
     for relative in (
         "core-os/app-shell/index.html",
@@ -28,7 +28,7 @@ def make_valid_layout(root: Path) -> Path:
     ):
         entrypoint = workspaces / relative
         entrypoint.parent.mkdir(parents=True, exist_ok=True)
-        entrypoint.write_text("<!doctype html>\\n", encoding="utf-8")
+        entrypoint.write_text("<!doctype html>\n", encoding="utf-8")
     return workspaces
 
 
