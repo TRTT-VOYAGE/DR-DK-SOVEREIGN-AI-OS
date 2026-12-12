@@ -3,18 +3,18 @@ name: Cloud Memory Owner Console
 on:
   pull_request:
     paths:
-      - "apps/sovereign-cloud-memory/**"
-      - "supabase/functions/owner-cloud-memory/**"
-      - "supabase/migrations/**"
-      - "supabase/tests/**"
+      - "apps/workspaces/core-os/sovereign-cloud-memory/**"
+      - "engine/supabase/functions/owner-cloud-memory/**"
+      - "engine/supabase/migrations/**"
+      - "engine/supabase/tests/**"
       - ".github/workflows/cloud-memory-owner-console.yml"
   push:
     branches: [main]
     paths:
-      - "apps/sovereign-cloud-memory/**"
-      - "supabase/functions/owner-cloud-memory/**"
-      - "supabase/migrations/**"
-      - "supabase/tests/**"
+      - "apps/workspaces/core-os/sovereign-cloud-memory/**"
+      - "engine/supabase/functions/owner-cloud-memory/**"
+      - "engine/supabase/migrations/**"
+      - "engine/supabase/tests/**"
       - ".github/workflows/cloud-memory-owner-console.yml"
 
 permissions:
@@ -31,13 +31,13 @@ jobs:
         with:
           node-version: 22
       - name: Run owner-console contract tests
-        working-directory: apps/sovereign-cloud-memory
+        working-directory: apps/workspaces/core-os/sovereign-cloud-memory
         run: node --test memory-client.test.mjs
       - name: Run Cloud Memory backend security contract tests
-        run: node --test supabase/tests/owner-cloud-memory-rpc.test.mjs
+        run: node --test engine/supabase/tests/owner-cloud-memory-rpc.test.mjs
       - name: Check required app files
         run: |
-          test -s apps/sovereign-cloud-memory/index.html
-          test -s apps/sovereign-cloud-memory/app.js
-          test -s apps/sovereign-cloud-memory/styles.css
-          test -s apps/sovereign-cloud-memory/README.md
+          test -s apps/workspaces/core-os/sovereign-cloud-memory/index.html
+          test -s apps/workspaces/core-os/sovereign-cloud-memory/app.js
+          test -s apps/workspaces/core-os/sovereign-cloud-memory/styles.css
+          test -s apps/workspaces/core-os/sovereign-cloud-memory/README.md

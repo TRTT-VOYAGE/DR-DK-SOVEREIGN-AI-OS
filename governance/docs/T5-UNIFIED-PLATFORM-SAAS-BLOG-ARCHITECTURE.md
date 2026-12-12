@@ -49,7 +49,7 @@ The unified experience is one design system and navigation contract, not one sha
 
 The source repository currently contains:
 - **29 standalone HTML tool pages** documented in `TOOLS-CATALOG.md`.
-- **11 additional `saas_mvp/` HTML workspaces/prototypes**: AI Content Engine, Case Study Builder, Demo Proposal Builder, Lead Outreach Tracker, Offer Page Builder, Quote/Invoice Tool, Scope Checklist Builder, SEO Snippet Builder, Social Hook Studio, Sovereign AI-OS Dashboard and Travel Budget Planner.
+- **11 additional `apps/workspaces/saas-mvp/` HTML workspaces/prototypes**: AI Content Engine, Case Study Builder, Demo Proposal Builder, Lead Outreach Tracker, Offer Page Builder, Quote/Invoice Tool, Scope Checklist Builder, SEO Snippet Builder, Social Hook Studio, Sovereign AI-OS Dashboard and Travel Budget Planner.
 - `index.html`, catalogue, validation scripts and repository governance.
 
 The 29 catalogue entries span:

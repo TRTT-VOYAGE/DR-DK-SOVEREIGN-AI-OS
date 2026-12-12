@@ -2,9 +2,9 @@ import json
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-REGISTRY_PATH = ROOT / "platform" / "navigation" / "owned-properties.registry.json"
-CATALOG_PATH = ROOT / "apps" / "diamond-king-hub" / "products.json"
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY_PATH = ROOT / "governance" / "platform" / "navigation" / "owned-properties.registry.json"
+CATALOG_PATH = ROOT / "apps" / "workspaces" / "core-os" / "diamond-king-hub" / "products.json"
 
 
 class NavigationRegistryIntegrationTests(unittest.TestCase):

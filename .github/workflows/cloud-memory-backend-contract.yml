@@ -3,9 +3,9 @@ name: Cloud Memory Backend Contract
 on:
   pull_request:
     paths:
-      - "supabase/functions/owner-cloud-memory/**"
-      - "supabase/migrations/**"
-      - "supabase/tests/**"
+      - "engine/supabase/functions/owner-cloud-memory/**"
+      - "engine/supabase/migrations/**"
+      - "engine/supabase/tests/**"
       - ".github/workflows/cloud-memory-backend-contract.yml"
 
 permissions:
@@ -22,4 +22,4 @@ jobs:
         with:
           node-version: 22
       - name: Run Cloud Memory backend security contract tests
-        run: node --test supabase/tests/owner-cloud-memory-rpc.test.mjs
+        run: node --test engine/supabase/tests/owner-cloud-memory-rpc.test.mjs

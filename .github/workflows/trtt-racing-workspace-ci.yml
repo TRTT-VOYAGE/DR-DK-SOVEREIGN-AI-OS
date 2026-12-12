@@ -3,12 +3,12 @@ name: TRTT Racing OS-AI Workspace CI
 on:
   pull_request:
     paths:
-      - "apps/products/trtt-world-racing/**"
+      - "apps/workspaces/games-simulation/trtt-world-racing/**"
       - ".github/workflows/trtt-racing-workspace-ci.yml"
   push:
     branches: [main, "feature/**"]
     paths:
-      - "apps/products/trtt-world-racing/**"
+      - "apps/workspaces/games-simulation/trtt-world-racing/**"
       - ".github/workflows/trtt-racing-workspace-ci.yml"
 
 permissions:
@@ -24,8 +24,8 @@ jobs:
         with:
           node-version: "20"
       - name: Check JavaScript syntax
-        working-directory: apps/products/trtt-world-racing
+        working-directory: apps/workspaces/games-simulation/trtt-world-racing
         run: npm run check
       - name: Run API tests
-        working-directory: apps/products/trtt-world-racing
+        working-directory: apps/workspaces/games-simulation/trtt-world-racing
         run: npm test

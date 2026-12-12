@@ -20,3 +20,7 @@ Keep the root limited to GitHub-required files, repository entrypoints, and conf
 ## Truth boundary
 
 This change is structural organization only. It does not claim that every app or service is live or production-ready. Preserve source provenance, licences, tests and owner approval boundaries.
+
+## App and folder navigation
+
+Browse the [six-domain application workspace index](apps/workspaces/README.md) or open the [OS-AI folder directory](governance/navigation/os-ai-directory.html).

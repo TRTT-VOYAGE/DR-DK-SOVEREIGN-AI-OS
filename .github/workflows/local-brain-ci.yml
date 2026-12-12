@@ -11,23 +11,23 @@ on:
       - "model_provider.py"
       - "prompt_policy.py"
       - "native_core.py"
-      - "core/native/c/**"
-      - "core/README.md"
+      - "engine/core/native/c/**"
+      - "engine/README.md"
       - "README.md"
       - "app.js"
       - "index.html"
-      - "tests/**"
-      - "schemas/plan-envelope.schema.json"
-      - "schemas/plan-request.schema.json"
-      - "schemas/plan-validation-report.schema.json"
-      - "schemas/tool-call-authorization-report.schema.json"
-      - "schemas/bounded-agent-execution-report.schema.json"
-      - "examples/plan-envelope.example.json"
-      - "docs/PLAN-GENERATOR.md"
-      - "docs/PLAN-VALIDATOR.md"
-      - "docs/TOOL-CALL-AUTHORIZER.md"
-      - "docs/BOUNDED-AGENT-EXECUTOR.md"
-      - "config/dk-100-trigger-registry.json"
+      - "operations/tests/**"
+      - "governance/schemas/plan-envelope.schema.json"
+      - "governance/schemas/plan-request.schema.json"
+      - "governance/schemas/plan-validation-report.schema.json"
+      - "governance/schemas/tool-call-authorization-report.schema.json"
+      - "governance/schemas/bounded-agent-execution-report.schema.json"
+      - "resources/examples/plan-envelope.example.json"
+      - "governance/docs/PLAN-GENERATOR.md"
+      - "governance/docs/PLAN-VALIDATOR.md"
+      - "governance/docs/TOOL-CALL-AUTHORIZER.md"
+      - "governance/docs/BOUNDED-AGENT-EXECUTOR.md"
+      - "governance/config/dk-100-trigger-registry.json"
       - ".github/workflows/local-brain-ci.yml"
   push:
     branches: [main]
@@ -38,19 +38,19 @@ on:
       - "diamond_brain.py"
       - "model_provider.py"
       - "native_core.py"
-      - "core/native/c/**"
-      - "core/README.md"
+      - "engine/core/native/c/**"
+      - "engine/README.md"
       - "README.md"
       - "app.js"
       - "index.html"
-      - "tests/**"
-      - "schemas/plan-envelope.schema.json"
-      - "schemas/plan-request.schema.json"
-      - "schemas/plan-validation-report.schema.json"
-      - "examples/plan-envelope.example.json"
-      - "docs/PLAN-GENERATOR.md"
-      - "docs/PLAN-VALIDATOR.md"
-      - "config/dk-100-trigger-registry.json"
+      - "operations/tests/**"
+      - "governance/schemas/plan-envelope.schema.json"
+      - "governance/schemas/plan-request.schema.json"
+      - "governance/schemas/plan-validation-report.schema.json"
+      - "resources/examples/plan-envelope.example.json"
+      - "governance/docs/PLAN-GENERATOR.md"
+      - "governance/docs/PLAN-VALIDATOR.md"
+      - "governance/config/dk-100-trigger-registry.json"
       - ".github/workflows/local-brain-ci.yml"
 permissions:
   contents: read
@@ -65,17 +65,18 @@ jobs:
       - name: Build C native shared library
         run: |
           mkdir -p /tmp/drdk-native-core
-          cc -std=c11 -Wall -Wextra -Werror -pedantic -fPIC -shared -DDRDK_NATIVE_CORE_BUILD=1 core/native/c/drdk_native_core.c -o /tmp/drdk-native-core/libdrdk_native_core.so
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -fPIC -shared -DDRDK_NATIVE_CORE_BUILD=1 engine/core/native/c/drdk_native_core.c -o /tmp/drdk-native-core/libdrdk_native_core.so
       - name: Run C native core tests with sanitizers
         run: |
-          cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer core/native/c/drdk_native_core.c core/native/c/test_drdk_native_core.c -o /tmp/drdk-native-core/test-native-core
+          cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer engine/core/native/c/drdk_native_core.c engine/core/native/c/test_drdk_native_core.c -o /tmp/drdk-native-core/test-native-core
           ASAN_OPTIONS=detect_leaks=1 /tmp/drdk-native-core/test-native-core
       - name: Compile Python sources
         run: python -m py_compile main.py plan_generator.py plan_validator.py tool_call_authorizer.py bounded_agent_executor.py diamond_brain.py model_provider.py prompt_policy.py native_core.py
       - name: Run unit tests with C native core enabled
         env:
           DRDK_C_CORE_LIBRARY: /tmp/drdk-native-core/libdrdk_native_core.so
-        run: python -m unittest discover -s tests -v
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -v
   browser-client-syntax:
     runs-on: ubuntu-latest
     steps:

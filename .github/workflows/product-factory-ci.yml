@@ -3,34 +3,34 @@ name: DR-DK Product Factory CI
 on:
   pull_request:
     paths:
-      - "scripts/product_factory.py"
-      - "tests/test_product_factory.py"
-      - "scripts/test_generator.py"
-      - "tests/test_test_generator.py"
-      - "examples/test-generator.account.json"
-      - "apps/products/test-generator/**"
-      - "docs/T-53-TEST-GENERATOR.md"
-      - "tests/test_issue_radar.mjs"
-      - "tests/test_bug_reproduction.mjs"
-      - "apps/products/bug-repro-lab/**"
-      - "apps/products/trtt-issue-radar/**"
-      - "apps/products/trtt-video-studio/**"
-      - "apps/products/trtt-video-studio/tests/test-prototype.mjs"
-      - "schemas/product-brief.schema.json"
-      - "examples/product-brief.static-web.json"
-      - "docs/PRODUCT-FACTORY-PIPELINE-V1.md"
+      - "operations/scripts/product_factory.py"
+      - "operations/tests/test_product_factory.py"
+      - "operations/scripts/test_generator.py"
+      - "operations/tests/test_test_generator.py"
+      - "resources/examples/test-generator.account.json"
+      - "apps/workspaces/developer-tools/test-generator/**"
+      - "governance/docs/T-53-TEST-GENERATOR.md"
+      - "operations/tests/test_issue_radar.mjs"
+      - "operations/tests/test_bug_reproduction.mjs"
+      - "apps/workspaces/developer-tools/bug-repro-lab/**"
+      - "apps/workspaces/developer-tools/trtt-issue-radar/**"
+      - "apps/workspaces/creator-media/trtt-video-studio/**"
+      - "apps/workspaces/creator-media/trtt-video-studio/tests/test-prototype.mjs"
+      - "governance/schemas/product-brief.schema.json"
+      - "resources/examples/product-brief.static-web.json"
+      - "governance/docs/PRODUCT-FACTORY-PIPELINE-V1.md"
       - ".github/workflows/product-factory-ci.yml"
-      - "schemas/governance-policy.schema.json"
-      - "schemas/task-lifecycle.schema.json"
-      - "schemas/approval-gate.schema.json"
-      - "schemas/audit-event.schema.json"
-      - "examples/governance-policy.json"
-      - "examples/task-lifecycle.json"
-      - "examples/approval-gate.pending.json"
-      - "examples/audit-event.json"
-      - "scripts/validate_governance_contracts.py"
-      - "tests/test_governance_contracts.py"
-      - "docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md"
+      - "governance/schemas/governance-policy.schema.json"
+      - "governance/schemas/task-lifecycle.schema.json"
+      - "governance/schemas/approval-gate.schema.json"
+      - "governance/schemas/audit-event.schema.json"
+      - "resources/examples/governance-policy.json"
+      - "resources/examples/task-lifecycle.json"
+      - "resources/examples/approval-gate.pending.json"
+      - "resources/examples/audit-event.json"
+      - "operations/scripts/validate_governance_contracts.py"
+      - "operations/tests/test_governance_contracts.py"
+      - "governance/docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md"
   workflow_dispatch:
 
 permissions:
@@ -53,21 +53,23 @@ jobs:
         with:
           node-version: "20"
       - name: Compile factory
-        run: python -m py_compile scripts/product_factory.py
+        run: python -m py_compile operations/scripts/product_factory.py
       - name: Validate governance schemas and examples
-        run: python scripts/validate_governance_contracts.py
+        run: python operations/scripts/validate_governance_contracts.py
       - name: Run full test suite
-        run: python -m unittest discover -s tests -v
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -v
       - name: Validate generated test example
-        run: python scripts/test_generator.py --spec examples/test-generator.account.json --output "$RUNNER_TEMP/test_account_contract.py"
+        run: python operations/scripts/test_generator.py --spec resources/examples/test-generator.account.json --output "$RUNNER_TEMP/test_account_contract.py"
       - name: Run generated contract test
         run: python "$RUNNER_TEMP/test_account_contract.py"
       - name: Test TRTT Issue Radar MVP
-        run: node --test tests/test_issue_radar.mjs
+        run: node --test operations/tests/test_issue_radar.mjs
       - name: Test DR-DK Bug Repro Lab
-        run: node --test tests/test_bug_reproduction.mjs
+        run: node --test operations/tests/test_bug_reproduction.mjs
       # Includes the local editor assertions, deterministic MP4 engine tests and browser test-bench contract.
       - name: Test TRTT Video Studio local prototype
-        run: node --test apps/products/trtt-video-studio/tests/*.mjs
+        run: node --test apps/workspaces/creator-media/trtt-video-studio/tests/*.mjs
       - name: Validate example plan
-        run: python scripts/product_factory.py plan --brief examples/product-brief.static-web.json
+        run: python operations/scripts/product_factory.py plan --brief resources/examples/product-brief.static-web.json

@@ -1,29 +1,22 @@
 # Applications
 
-All first-party application code in this repository belongs under this directory. The repository's shared runtime, provider integrations, governance and operations remain in their own top-level operating folders.
+First-party applications are grouped into six business and engineering domains under `workspaces/`.
 
-## Application layout
+| Domain | Contains |
+|---|---|
+| [Core OS](workspaces/core-os/) | Five OS and owner-control workspaces |
+| [Developer Tools](workspaces/developer-tools/) | Bug Repro Lab, Test Generator, Issue Radar |
+| [Creator & Media](workspaces/creator-media/) | TRTT Video Studio |
+| [Travel & Commerce](workspaces/travel-commerce/) | Travel Affiliate Catalog |
+| [Games & Simulation](workspaces/games-simulation/) | TRTT World Racing |
+| [SaaS MVP](workspaces/saas-mvp/) | AI Content Engine |
 
-| Area | Purpose | Entry point |
-|---|---|---|
-| `app-shell/` | Lightweight app-shell page | [app-shell](app-shell/) |
-| `workspaces/` | First-party product and OS workspaces | [Workspace index](workspaces/README.md) |
+The lightweight [app shell](app-shell/) remains separate from product workspaces.
 
-## Workspace groups
+## Boundaries
 
-1. **Core OS & owner control** — Diamond King Hub, DK Command Dashboard, Kings Trigger Console, Project Spawner and Sovereign Cloud Memory.
-2. **Developer quality tools** — Bug Repro Lab, Test Generator and TRTT Issue Radar.
-3. **Creator & media** — TRTT Video Studio.
-4. **Travel & commerce** — TRTT Travel Affiliate Catalog.
-5. **Games & simulation** — TRTT World Racing.
-6. **SaaS MVP** — AI Content Engine.
-
-Start with the [workspace index](workspaces/README.md) and [product workspace index](workspaces/products/README.md).
-
-## Placement rules
-
-- Put new first-party user-facing applications under `apps/workspaces/`.
-- Keep each independently deployable product in its own named workspace directory.
-- Keep shared libraries and orchestration in `engine/`; external provider adapters in `integrations/`.
-- Do not move root entrypoints or deployment configuration until every consumer is updated and verified.
-- A directory or README is not proof of a complete, deployed or production-ready product.
+- Shared runtime and orchestration stay in `engine/`.
+- External service adapters stay in `integrations/`.
+- Governance, resources and operations stay in their respective top-level folders.
+- Each product keeps its own source, tests, migrations, licence notices and deployment configuration together.
+- Root entrypoints and deployment configs are not moved unless every consumer is updated and verified.

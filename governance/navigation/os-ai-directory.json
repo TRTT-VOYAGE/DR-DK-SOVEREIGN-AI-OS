@@ -2,103 +2,60 @@
   "schema_version": 1,
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "source_ref": "main",
-  "scope": "All 34 top-level directories observed in the OS-AI main tree; grouped for navigation without moving source paths.",
+  "scope": "Six canonical operating folders and six application workspace domains; root runtime entrypoints and deployment configuration remain at repository root where consumers require those paths.",
   "categories": [
     {
-      "id": "governance-identity",
-      "name": "Governance & Identity",
-      "name_bn": "গভর্ন্যান্স ও পরিচয়",
-      "icon": "👑",
-      "folders": [
-        ".github",
-        "Diamond King",
-        "brain",
-        "config",
-        "contracts",
-        "control_plane",
-        "core",
-        "memory",
-        "registry",
-        "schemas",
-        "types"
-      ]
-    },
-    {
-      "id": "agents-runtime",
-      "name": "Agents & Runtime",
-      "name_bn": "এজেন্ট ও রানটাইম",
-      "icon": "🤖",
-      "folders": [
-        "agent-bridge",
-        "app",
-        "apps",
-        "platform",
-        "src"
-      ]
-    },
-    {
-      "id": "integrations-resources",
-      "name": "Integrations & Resources",
-      "name_bn": "ইন্টিগ্রেশন ও রিসোর্স",
-      "icon": "🔌",
-      "folders": [
-        "integrations",
-        "inventory"
-      ]
-    },
-    {
-      "id": "products-saas",
-      "name": "Products & SaaS",
-      "name_bn": "প্রোডাক্ট ও SaaS",
+      "id": "apps",
+      "name": "Applications",
+      "name_bn": "অ্যাপ্লিকেশন",
       "icon": "💎",
       "folders": [
-        "apps",
-        "templates"
+        "apps"
       ]
     },
     {
-      "id": "content-publishing",
-      "name": "Content & Publishing",
-      "name_bn": "কনটেন্ট ও প্রকাশনা",
-      "icon": "📰",
+      "id": "engine",
+      "name": "Engine",
+      "name_bn": "ইঞ্জিন ও কোর রানটাইম",
+      "icon": "⚙️",
       "folders": [
-        "content",
-        "editorial"
+        "engine"
       ]
     },
     {
-      "id": "research-planning",
-      "name": "Research & Planning",
-      "name_bn": "রিসার্চ ও পরিকল্পনা",
-      "icon": "🧭",
+      "id": "integrations",
+      "name": "Integrations",
+      "name_bn": "ইন্টিগ্রেশন",
+      "icon": "🔌",
       "folders": [
-        "benchmarks",
-        "docs",
-        "examples",
-        "proposals",
-        "wiki"
+        "integrations"
       ]
     },
     {
-      "id": "engineering-quality",
-      "name": "Engineering & Quality",
-      "name_bn": "ইঞ্জিনিয়ারিং ও QA",
+      "id": "resources",
+      "name": "Resources",
+      "name_bn": "রিসোর্স ও অ্যাসেট",
+      "icon": "📦",
+      "folders": [
+        "resources"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Governance",
+      "name_bn": "গভর্ন্যান্স",
+      "icon": "👑",
+      "folders": [
+        "governance"
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "name_bn": "অপারেশন ও QA",
       "icon": "🧪",
       "folders": [
-        ".kings-trigger-probes",
-        "migrations",
-        "scripts",
-        "tests"
-      ]
-    },
-    {
-      "id": "navigation-assets",
-      "name": "Navigation & Assets",
-      "name_bn": "নেভিগেশন ও অ্যাসেট",
-      "icon": "🗂️",
-      "folders": [
-        "assets",
-        "navigation"
+        "operations"
       ]
     }
   ]

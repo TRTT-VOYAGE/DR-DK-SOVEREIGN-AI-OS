@@ -1,6 +1,6 @@
 import unittest
 from pathlib import Path
-from scripts.godown_resource_router import load_registry, route_task
+from operations.scripts.godown_resource_router import load_registry, route_task
 
 class GodownResourceRouterTests(unittest.TestCase):
     @classmethod
