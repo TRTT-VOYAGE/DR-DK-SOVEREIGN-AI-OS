@@ -52,8 +52,7 @@
       "name_bn": "প্রোডাক্ট ও SaaS",
       "icon": "💎",
       "folders": [
-        "products",
-        "saas_mvp",
+        "apps",
         "templates"
       ]
     },

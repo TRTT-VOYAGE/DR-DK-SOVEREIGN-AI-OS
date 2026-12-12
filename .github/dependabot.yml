@@ -25,7 +25,7 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: "npm"
-    directory: "/products/trtt-world-racing"
+    directory: "/apps/products/trtt-world-racing"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5

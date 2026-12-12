@@ -8,14 +8,14 @@ on:
       - "scripts/test_generator.py"
       - "tests/test_test_generator.py"
       - "examples/test-generator.account.json"
-      - "products/test-generator/**"
+      - "apps/products/test-generator/**"
       - "docs/T-53-TEST-GENERATOR.md"
       - "tests/test_issue_radar.mjs"
       - "tests/test_bug_reproduction.mjs"
-      - "products/bug-repro-lab/**"
-      - "products/trtt-issue-radar/**"
-      - "products/trtt-video-studio/**"
-      - "products/trtt-video-studio/tests/test-prototype.mjs"
+      - "apps/products/bug-repro-lab/**"
+      - "apps/products/trtt-issue-radar/**"
+      - "apps/products/trtt-video-studio/**"
+      - "apps/products/trtt-video-studio/tests/test-prototype.mjs"
       - "schemas/product-brief.schema.json"
       - "examples/product-brief.static-web.json"
       - "docs/PRODUCT-FACTORY-PIPELINE-V1.md"
@@ -68,6 +68,6 @@ jobs:
         run: node --test tests/test_bug_reproduction.mjs
       # Includes the local editor assertions, deterministic MP4 engine tests and browser test-bench contract.
       - name: Test TRTT Video Studio local prototype
-        run: node --test products/trtt-video-studio/tests/*.mjs
+        run: node --test apps/products/trtt-video-studio/tests/*.mjs
       - name: Validate example plan
         run: python scripts/product_factory.py plan --brief examples/product-brief.static-web.json

@@ -43,7 +43,7 @@ DR-DK SOVEREIGN AI OS is a GitHub-centred governance and orchestration control p
 | **Governance** | [Unified Operating Contract](docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md) · [Identity & Operating Principles](docs/OS-IDENTITY-AND-OPERATING-PRINCIPLES.md) · [Core Contracts](docs/DR-DK-GOVERNANCE-CORE-CONTRACTS-V1.md) |
 | **Registry** | [Audited Repository Scope](docs/AUDITED-REPOSITORY-SCOPE.md) · [Repository Registry](registry/repositories.json) · [Provenance Registry](registry/repository-provenance.json) |
 | **Trigger Console** | [Open mobile-first console](apps/kings-trigger-console/index.html) · [50-trigger scope and execution plan](docs/DK-100-TRIGGER-EXECUTION-PLAN.md) · [Trigger architecture](docs/DR-DK-100-TRIGGER-ARCHITECTURE.md) |
-| **Workspaces** | [30 Godown resource modules](integrations/godown-resource-modules/README.md) · [World Racing](products/trtt-world-racing/README.md) · [Video Studio](products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
+| **Workspaces** | [30 Godown resource modules](integrations/godown-resource-modules/README.md) · [World Racing](apps/products/trtt-world-racing/README.md) · [Video Studio](apps/products/trtt-video-studio/README.md) · [Project Spawner](apps/project-spawner/index.html) |
 | **TRTT-BUSINESS-OS** | [ERP Suite: six pinned source repositories, one security-held direct link](integrations/TRTT-BUSINESS-OS/README.md) |
 | **Godown Master Catalog** | [All SaaS, tools, integrations, modules & workflows](docs/GODOWN-MASTER-CATALOG.md) |
 | **SEO Spider Web** | [GitHub SEO Spider Web — Blueprint v1](docs/GITHUB-SEO-SPIDER-WEB-BLUEPRINT-V1.md) · Read-only-first SEO and ten-language audit specification |
@@ -270,9 +270,9 @@ The first governed spawned product is a local-first project starter generator. I
 
 The first Racing SaaS build is staged inside the OS-AI product factory before promotion to its dedicated repository. The workspace includes the browser racing game/PWA, account API, cloud-save routes, community leaderboard, PostgreSQL schema, local Node host, and automated API tests. It remains a staging workspace; the dedicated Racing repository is the canonical product source after owner-reviewed promotion.
 
-- [Open Racing workspace](products/trtt-world-racing/README.md)
-- [Racing application](products/trtt-world-racing/index.html)
-- [Database schema](products/trtt-world-racing/database/schema.sql)
+- [Open Racing workspace](apps/products/trtt-world-racing/README.md)
+- [Racing application](apps/products/trtt-world-racing/index.html)
+- [Database schema](apps/products/trtt-world-racing/database/schema.sql)
 
 ## KING's Trigger — durable task state v1
 
@@ -346,8 +346,8 @@ No external connection, mirror, deployment or publication is implied by the pres
 
 ## Current workspaces
 
-- [TRTT World Racing](products/trtt-world-racing/README.md) — staged product workspace; verify its dedicated repository and release status separately.
-- [TRTT Video Studio](products/trtt-video-studio/README.md) — product workspace and local subtitle prototype; no cloud rendering or production-service claim.
+- [TRTT World Racing](apps/products/trtt-world-racing/README.md) — staged product workspace; verify its dedicated repository and release status separately.
+- [TRTT Video Studio](apps/products/trtt-video-studio/README.md) — product workspace and local subtitle prototype; no cloud rendering or production-service claim.
 - [Project Spawner](docs/PROJECT-SPAWNER-MVP.md) — local-first project starter specification and MVP.
 
 ## How to contribute safely
