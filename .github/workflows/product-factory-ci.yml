@@ -15,7 +15,7 @@ on:
       - "apps/workspaces/developer-tools/bug-repro-lab/**"
       - "apps/workspaces/developer-tools/trtt-issue-radar/**"
       - "apps/workspaces/creator-media/trtt-video-studio/**"
-      - "apps/products/trtt-video-studio/tests/test-prototype.mjs"
+      - "apps/workspaces/creator-media/trtt-video-studio/tests/test-prototype.mjs"
       - "governance/schemas/product-brief.schema.json"
       - "resources/examples/product-brief.static-web.json"
       - "governance/docs/PRODUCT-FACTORY-PIPELINE-V1.md"
@@ -61,7 +61,7 @@ jobs:
           PYTHONPATH: operations
         run: python -m unittest discover -s operations/tests -v
       - name: Validate generated test example
-        run: python operations/scripts/test_generator.py --spec examples/test-generator.account.json --output "$RUNNER_TEMP/test_account_contract.py"
+        run: python operations/scripts/test_generator.py --spec resources/examples/test-generator.account.json --output "$RUNNER_TEMP/test_account_contract.py"
       - name: Run generated contract test
         run: python "$RUNNER_TEMP/test_account_contract.py"
       - name: Test TRTT Issue Radar MVP
@@ -72,4 +72,4 @@ jobs:
       - name: Test TRTT Video Studio local prototype
         run: node --test apps/workspaces/creator-media/trtt-video-studio/tests/*.mjs
       - name: Validate example plan
-        run: python operations/scripts/product_factory.py plan --brief examples/product-brief.static-web.json
+        run: python operations/scripts/product_factory.py plan --brief resources/examples/product-brief.static-web.json

@@ -4,17 +4,17 @@ on:
   pull_request:
     paths:
       - "apps/workspaces/core-os/sovereign-cloud-memory/**"
-      - "supabase/functions/owner-cloud-memory/**"
-      - "supabase/migrations/**"
-      - "supabase/tests/**"
+      - "engine/supabase/functions/owner-cloud-memory/**"
+      - "engine/supabase/migrations/**"
+      - "engine/supabase/tests/**"
       - ".github/workflows/cloud-memory-owner-console.yml"
   push:
     branches: [main]
     paths:
       - "apps/workspaces/core-os/sovereign-cloud-memory/**"
-      - "supabase/functions/owner-cloud-memory/**"
-      - "supabase/migrations/**"
-      - "supabase/tests/**"
+      - "engine/supabase/functions/owner-cloud-memory/**"
+      - "engine/supabase/migrations/**"
+      - "engine/supabase/tests/**"
       - ".github/workflows/cloud-memory-owner-console.yml"
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
         working-directory: apps/workspaces/core-os/sovereign-cloud-memory
         run: node --test memory-client.test.mjs
       - name: Run Cloud Memory backend security contract tests
-        run: node --test supabase/tests/owner-cloud-memory-rpc.test.mjs
+        run: node --test engine/supabase/tests/owner-cloud-memory-rpc.test.mjs
       - name: Check required app files
         run: |
           test -s apps/workspaces/core-os/sovereign-cloud-memory/index.html
