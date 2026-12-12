@@ -1,9 +1,0 @@
-{
-  "feeds": [],
-  "instructions": {
-    "allowed_categories": ["general_news", "travel_news"],
-    "permission_status_required": "owner_confirmed",
-    "required_fields_for_each_feed": ["publisher", "category", "feed_url", "terms_url", "permission_status"],
-    "note": "Add only feeds whose terms explicitly permit your intended commercial/editorial use. Do not treat public RSS accessibility as a licence."
-  }
-}

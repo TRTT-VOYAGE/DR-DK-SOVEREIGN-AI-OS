@@ -1,8 +1,0 @@
-{
-  "name": "dr-dk-sovereign-cloud-memory-console",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "test": "node --test memory-client.test.mjs"
-  }
-}
