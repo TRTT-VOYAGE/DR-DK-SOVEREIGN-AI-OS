@@ -1,30 +1,22 @@
-# Complete ERP source import manifest
+# Earlier source-code snapshot inventory
 
-All seven ERP repositories are vendored as ordinary files in this directory.
-Each directory was copied from the exact pinned Git commit below.
+**Status:** Historical snapshot inventory; not the canonical complete vendor copy.  
+**Canonical ordinary-file snapshots:** [../vendor/](../vendor/) with pinned commits in [VENDOR-SOURCE-MIGRATION-RECORD.md](../vendor/VENDOR-SOURCE-MIGRATION-RECORD.md).
 
-| Repository | Pinned commit | License/source note |
-|---|---|---|
-| wp-erp | 71cf5c206c1beaf15014ffd13eb8f4b0464f4e2c | Upstream declares GPL; original notices retained |
-| erp-pdf-invoice | 7378df515daf934a8249664a50e1da9ed8f9c3ba | README declares GPL-2.0-or-later |
-| seeder | a7bd05558327077c329b3a037646bbf0f876c52d | GPL-2.0-or-later license file added in TRTT fork; plugin header declares GPL2 |
-| erp-cleaner | 576b668b942cd6f3e4ddf25a7d2724cee2c79271 | GPL-2.0-or-later license file added in TRTT fork; plugin header declares GPL2 |
-| erp-api | d86b3fd4f62d66dbee087a653a6e73b912e0c7c4 | API Blueprint documentation/specification, not a server implementation |
-| employee-switching | ed515b7988bf30ff059ecdb7c778432632a9a0e0 | GPL-2.0-or-later |
-| erp-utils | 47574d25569439865d21d59fbe2e18fc70a6a41d | GPL-2.0 |
+The sources-code folder contains earlier partial/full copies. Do not use this table to claim that all seven repositories were fully copied here.
 
-The separate bKash snapshot is already vendored at
-`marketplace/2027-launch/payment-gateways/bkash/` (41/41 files, MIT).
+| Repository | Upstream files at pinned source | Exact source files present here | Result |
+|---|---:|---:|---|
+| wp-erp | 1,954 | 1,951 | 3 environment-template/config files absent from this earlier copy; no .env copied |
+| erp-pdf-invoice | 80 | 80 | Complete source-file snapshot |
+| erp-api | 47 | 47 | Complete source-file snapshot |
+| erp-utils | 6 | 6 | Complete source-file snapshot |
+| employee-switching | 4 | 4 | Complete source-file snapshot |
+| seeder | 9 | 0 | Not copied in this earlier folder |
+| erp-cleaner | 2 | 2 | Complete source-file snapshot; an additional license notice is present |
 
-## Exclusions
-Environment files (`.env*`) and private-key-like files (`*.pem`, `*.key`,
-`id_rsa*`, `id_ed25519*`) are excluded. Git metadata is not copied.
-No source plugin is activated or executed by this import.
+The separate bKash source snapshot is already present at integrations/payment-adapters/bkash-upstream-snapshot/ (41 source files, MIT).
 
-## Safety and validation
-Seeder includes seed/truncate operations. ERP Cleaner is destructive and can
-remove WP ERP data, tables, roles, and options. Never run either against live
-production data. This is source preservation, not a production-ready product.
-PHP lint, Composer validation/install, dependency/security scanning, WordPress
-integration tests, and runtime/payment tests must be reported separately and
-remain NOT TESTED until actually run.
+The canonical vendor snapshot includes all seven WP ERP-related repositories as ordinary files, excluding only the tracked WP ERP .env file. Example templates are retained there. See the migration record for exact commits and license boundaries.
+
+PHP lint, Composer validation/install, dependency/security scanning, WordPress integration and runtime tests remain NOT TESTED. Production readiness remains NOT VERIFIED.
