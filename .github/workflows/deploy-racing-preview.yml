@@ -65,4 +65,4 @@ jobs:
         run: sleep 15
       - name: Deploy Racing preview
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
