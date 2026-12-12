@@ -1,7 +1,7 @@
 # Marketplace source-code intake manifest
 
 **Snapshot date:** 2026-12-12  
-**Full verification:** [bKash + WP ERP source snapshot verification](../../../docs/BKASH-WP-ERP-SOURCE-SNAPSHOT-VERIFICATION-2026-12-12.md)
+**Full verification:** [bKash + WP ERP source snapshot verification](../../../../docs/BKASH-WP-ERP-SOURCE-SNAPSHOT-VERIFICATION-2026-12-12.md)
 
 ## Imported source snapshots
 
