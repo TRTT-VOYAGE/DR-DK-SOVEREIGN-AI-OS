@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {normalizeExport,summarize,filterRecords} from "../products/trtt-issue-radar/issue-radar.mjs";
+import {normalizeExport,summarize,filterRecords} from "../apps/products/trtt-issue-radar/issue-radar.mjs";
 const sample=[
  {number:4,title:"Fix login",state:"open",labels:[{name:"bug"}],updated_at:"2026-12-03T10:00:00Z",html_url:"https://github.com/x/y/issues/4"},
  {number:5,title:"Add export",state:"open",pull_request:{url:"https://api.github.com/pulls/5"},labels:["enhancement"],updated_at:"2026-12-02T10:00:00Z"},

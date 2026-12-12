@@ -11,8 +11,8 @@ EXPECTED_ROOT_FOLDERS = {
     ".github", ".kings-trigger-probes", "Diamond King", "agent-bridge", "app",
     "apps", "assets", "benchmarks", "brain", "config", "content", "contracts",
     "control_plane", "core", "docs", "editorial", "examples", "integrations",
-    "inventory", "memory", "migrations", "navigation", "platform", "products",
-    "proposals", "registry", "saas_mvp", "schemas", "scripts", "src", "templates",
+    "inventory", "memory", "migrations", "navigation", "platform", 
+    "proposals", "registry",  "schemas", "scripts", "src", "templates",
     "tests", "types", "wiki",
 }
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateReproduction, reproduce } from "../products/bug-repro-lab/bug-repro.mjs";
+import { validateReproduction, reproduce } from "../apps/products/bug-repro-lab/bug-repro.mjs";
 
 const spec = {
   schema_version: 1,

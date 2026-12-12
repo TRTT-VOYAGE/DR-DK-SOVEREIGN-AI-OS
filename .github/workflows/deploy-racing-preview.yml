@@ -43,16 +43,16 @@ jobs:
           if "./racing/" not in html:
               page.write_text(html.replace("</body>", link + "</body>"))
           PY
-          cp products/trtt-world-racing/index.html \
-             products/trtt-world-racing/app.js \
-             products/trtt-world-racing/styles.css \
-             products/trtt-world-racing/cloud.js \
-             products/trtt-world-racing/cloud.css \
-             products/trtt-world-racing/pwa.js \
-             products/trtt-world-racing/sw.js \
-             products/trtt-world-racing/manifest.webmanifest \
-             products/trtt-world-racing/offline.html \
-             products/trtt-world-racing/icon.svg \
+          cp apps/products/trtt-world-racing/index.html \
+             apps/products/trtt-world-racing/app.js \
+             apps/products/trtt-world-racing/styles.css \
+             apps/products/trtt-world-racing/cloud.js \
+             apps/products/trtt-world-racing/cloud.css \
+             apps/products/trtt-world-racing/pwa.js \
+             apps/products/trtt-world-racing/sw.js \
+             apps/products/trtt-world-racing/manifest.webmanifest \
+             apps/products/trtt-world-racing/offline.html \
+             apps/products/trtt-world-racing/icon.svg \
              _site/racing/
           touch _site/.nojekyll
       - name: Upload Pages artifact
