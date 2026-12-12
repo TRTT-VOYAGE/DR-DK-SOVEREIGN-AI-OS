@@ -13,7 +13,10 @@
 | `governance/` | Policies, contracts, documentation, navigation, registries, schemas and platform configuration |
 | `operations/` | Archives, benchmarks, memory, migrations, scripts, tests and probes |
 
-GitHub's required `.github/` directory and repository entrypoint/metadata files remain at the root so Actions, Pages and repository governance continue to work. Runtime entrypoint files remain at root until deployment/import paths are migrated and tested.
+## Root policy
+
+Keep the root limited to GitHub-required files, repository entrypoints, and configuration files whose consumers require root-level paths. Repository policy documents live in `governance/repository-docs/`; shared brand imagery lives in `resources/brand/`. Deployment and runtime configuration files remain at root until their consumers are migrated and verified.
 
 ## Truth boundary
-This is structural organization, not proof that every app or service is live or production-ready. Preserve source provenance, licences, tests and owner approval boundaries.
+
+This change is structural organization only. It does not claim that every app or service is live or production-ready. Preserve source provenance, licences, tests and owner approval boundaries.
