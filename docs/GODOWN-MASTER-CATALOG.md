@@ -30,7 +30,7 @@ The folder names below are taken from `navigation/os-ai-directory.json`. This is
 | Governance & Identity | `.github/`, `Diamond King/`, `brain/`, `config/`, `contracts/`, `control_plane/`, `core/`, `memory/`, `registry/`, `schemas/`, `types/` |
 | Agents & Runtime | `agent-bridge/`, `app/`, `apps/`, `platform/`, `src/` |
 | Integrations & Resources | `integrations/`, `inventory/` |
-| Products & SaaS | `apps/products/`, `apps/saas-mvp/`, `templates/` |
+| Products & SaaS | `products/`, `saas_mvp/`, `templates/` |
 | Content & Publishing | `content/`, `editorial/` |
 | Research & Planning | `benchmarks/`, `docs/`, `examples/`, `proposals/`, `wiki/` |
 | Engineering & Quality | `.kings-trigger-probes/`, `migrations/`, `scripts/`, `tests/` |
@@ -48,9 +48,9 @@ These are documented product/workspace surfaces found in the OS-AI README and di
 | Diamond King Hub | `apps/diamond-king-hub/` | Unified navigation and destination hub | UI/source presence; external destinations need separate verification |
 | Kings Trigger Console | `apps/kings-trigger-console/` | Mobile-first trigger console | UI presence is not proof of completed backend execution |
 | Project Spawner | `apps/project-spawner/` | Project creation/workflow surface | Inspect implementation and tests before claiming live operation |
-| TRTT World Racing | `apps/products/trtt-world-racing/` | Product workspace | Product folder; deployment status not established here |
-| TRTT Video Studio | `apps/products/trtt-video-studio/` | Video creation/editing product workspace | Product folder; export/runtime evidence required |
-| SaaS MVP workspace | `apps/saas-mvp/` | SaaS MVP planning/implementation area | Inspect subfolders and acceptance tests |
+| TRTT World Racing | `products/trtt-world-racing/` | Product workspace | Product folder; deployment status not established here |
+| TRTT Video Studio | `products/trtt-video-studio/` | Video creation/editing product workspace | Product folder; export/runtime evidence required |
+| SaaS MVP workspace | `saas_mvp/` | SaaS MVP planning/implementation area | Inspect subfolders and acceptance tests |
 | Templates | `templates/` | Reusable project/product templates | Template presence is not a running service |
 | Godown resource dashboard | `navigation/godown-resource-usage.html` | Browse the 30 resource candidates in Bangla | Catalogue UI; planning only |
 | OS-AI Folder Directory | `navigation/os-ai-directory.html` | Search all recorded OS-AI folders and resource modules | Navigation index only |
