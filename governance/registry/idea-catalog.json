@@ -259,7 +259,7 @@
       "problem": "Research-to-draft content flow with evidence, editorial checks and human publish gate.",
       "source": {
         "type": "os-workspace",
-        "path": "OS docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md"
+        "path": "governance/docs/DR-DK-PRODUCT-FACTORY-ARCHITECTURE.md"
       },
       "target_repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "lifecycle_status": "MAPPED",
