@@ -2,7 +2,7 @@ name: Native Core Platform Matrix
 on:
   pull_request:
     paths:
-      - "engine/engine/core/native/c/**"
+      - "engine/core/native/c/**"
       - "native_core.py"
       - "diamond_brain.py"
       - "operations/tests/test_native_core.py"
@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "engine/engine/core/native/c/**"
+      - "engine/core/native/c/**"
       - "native_core.py"
       - "diamond_brain.py"
       - "operations/tests/test_native_core.py"

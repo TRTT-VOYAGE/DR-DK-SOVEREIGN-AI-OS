@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DIRECTORY = ROOT / "governance" / "navigation" / "os-ai-directory.json"
-MENU = ROOT / "navigation" / "os-ai-directory.html"
+MENU = ROOT / "governance" / "navigation" / "os-ai-directory.html"
 CATALOG = ROOT / "governance" / "registry" / "godown-resource-module-catalog.json"
 
 EXPECTED_ROOT_FOLDERS = {"apps", "engine", "integrations", "resources", "governance", "operations"}
