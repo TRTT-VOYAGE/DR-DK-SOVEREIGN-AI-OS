@@ -75,6 +75,7 @@ jobs:
       - name: Run unit tests with C native core enabled
         env:
           DRDK_C_CORE_LIBRARY: /tmp/drdk-native-core/libdrdk_native_core.so
+          PYTHONPATH: operations
         run: python -m unittest discover -s operations/tests -v
   browser-client-syntax:
     runs-on: ubuntu-latest

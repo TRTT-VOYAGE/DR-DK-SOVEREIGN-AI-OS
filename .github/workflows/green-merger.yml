@@ -41,6 +41,8 @@ jobs:
           fi
 
       - name: Run project unit tests
+        env:
+          PYTHONPATH: operations
         run: python3 -m unittest discover -s operations/tests -v
 
       - name: Owner review remains required

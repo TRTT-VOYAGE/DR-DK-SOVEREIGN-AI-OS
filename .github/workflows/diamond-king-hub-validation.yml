@@ -49,12 +49,20 @@ jobs:
         with:
           node-version: "22"
       - name: Validate navigation catalogue
+        env:
+          PYTHONPATH: operations
         run: python -m unittest discover -s apps/workspaces/core-os/diamond-king-hub -p "test_navigation.py" -v
       - name: Validate OS-AI folder directory and 30-resource menu
+        env:
+          PYTHONPATH: operations
         run: python -m unittest discover -s operations/tests -p "test_os_ai_directory.py" -v
       - name: Validate 30-resource capability router
+        env:
+          PYTHONPATH: operations
         run: python -m unittest discover -s operations/tests -p "test_godown_resource_router.py" -v
       - name: Validate registry-to-hub navigation links
+        env:
+          PYTHONPATH: operations
         run: python -m unittest discover -s operations/tests -p 'test_navigation_registry.py' -v
       - name: Check JavaScript syntax
         run: node --check resources/assets/diamond-king-hub.js
