@@ -1,0 +1,66 @@
+name: Vendor complete Marketplace ERP source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vendor-marketplace-erp-sources.yml"
+      - "scripts/vendor-marketplace-erp-sources.sh"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: vendor-marketplace-erp-source-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  vendor-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main and create an owner-review branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Create isolated source-import branch
+        id: branch
+        shell: bash
+        run: |
+          BRANCH="automation/vendor-marketplace-erp-${GITHUB_SHA::7}"
+          git switch -c "$BRANCH"
+          echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Import all pinned ERP repositories
+        shell: bash
+        run: bash scripts/vendor-marketplace-erp-sources.sh
+
+      - name: Commit imported source files to the review branch
+        shell: bash
+        env:
+          HEAD_REF: ${{ steps.branch.outputs.name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketplace/2027-launch/TRTT-BUSINESS-OS/sources-code
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "Vendor complete pinned ERP source repositories"
+          git push origin "HEAD:refs/heads/${HEAD_REF}"
+
+      - name: Open owner-review pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_REF: ${{ steps.branch.outputs.name }}
+        run: |
+          gh pr create \
+            --repo "${GITHUB_REPOSITORY}" \
+            --base main \
+            --head "${HEAD_REF}" \
+            --title "Vendor complete source code for all Marketplace ERP repositories" \
+            --body "Automated full source import from the pinned commits listed in marketplace/2027-launch/TRTT-BUSINESS-OS/sources-code/COMPLETE-SOURCE-IMPORT-MANIFEST.md. Environment and private-key-like files are excluded. Seeder and ERP Cleaner are preserved as source only and must not be executed against production. PHP, Composer, dependency/security, WordPress integration and runtime tests remain NOT TESTED. Owner merge required."
