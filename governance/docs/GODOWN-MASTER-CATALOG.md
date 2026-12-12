@@ -11,7 +11,7 @@
 
 | Area | Recorded scope | Evidence / location |
 |---|---:|---|
-| OS-AI top-level folders | 34 | [Folder directory data](../navigation/os-ai-directory.json) |
+| OS-AI operating folders | 6 | [Folder directory data](../navigation/os-ai-directory.json) |
 | Godown capability resources | 30 | [Resource module catalog](../registry/godown-resource-module-catalog.json) |
 | Godown resource categories | 10 | [Module README](../integrations/godown-resource-modules/README.md) |
 | Godown resource task router | 1 planning-only router | [Router specification](GODOWN-30-RESOURCE-CAPABILITY-ROUTER.md) |
@@ -21,20 +21,18 @@
 
 Counts describe the records currently present in the cited inventories. They are not a count of live SaaS deployments.
 
-## 2. OS-AI folder map — all 34 recorded top-level folders
+## 2. OS-AI folder map — six operating folders and six app domains
 
-The folder names below are taken from `navigation/os-ai-directory.json`. This is a navigation map; it does not move folders.
+The six operating folder names below are taken from `../navigation/os-ai-directory.json`. Application workspaces are physically grouped under `apps/workspaces/` into six domain folders.
 
 | Category | Folders |
 |---|---|
-| Governance & Identity | `.github/`, `Diamond King/`, `brain/`, `config/`, `contracts/`, `control_plane/`, `core/`, `memory/`, `registry/`, `schemas/`, `types/` |
-| Agents & Runtime | `agent-bridge/`, `app/`, `apps/`, `platform/`, `src/` |
-| Integrations & Resources | `integrations/`, `inventory/` |
-| Products & SaaS | `products/`, `saas_mvp/`, `templates/` |
-| Content & Publishing | `content/`, `editorial/` |
-| Research & Planning | `benchmarks/`, `docs/`, `examples/`, `proposals/`, `wiki/` |
-| Engineering & Quality | `.kings-trigger-probes/`, `migrations/`, `scripts/`, `tests/` |
-| Navigation & Assets | `assets/`, `navigation/` |
+| Applications | `apps/` — six workspace domains under `apps/workspaces/` |
+| Engine | `engine/` — AI brain, runtime, control plane and shared modules |
+| Integrations | `integrations/` — external adapters and source boundaries |
+| Resources | `resources/` — reusable assets, content, templates and wiki |
+| Governance | `governance/` — policies, docs, registries, navigation and schemas |
+| Operations | `operations/` — scripts, tests, probes and migrations |
 
 For exact live links and grouped navigation, use the [searchable OS-AI Folder Directory](../navigation/os-ai-directory.html).
 
@@ -45,15 +43,15 @@ These are documented product/workspace surfaces found in the OS-AI README and di
 | Product / surface | Repository path | Documented purpose | Status boundary |
 |---|---|---|---|
 | DR-DK Sovereign AI OS | repository root | Governance, orchestration, registries, approvals and evidence | Control-plane project; not a general-purpose computer OS |
-| Diamond King Hub | `apps/diamond-king-hub/` | Unified navigation and destination hub | UI/source presence; external destinations need separate verification |
-| Kings Trigger Console | `apps/kings-trigger-console/` | Mobile-first trigger console | UI presence is not proof of completed backend execution |
-| Project Spawner | `apps/project-spawner/` | Project creation/workflow surface | Inspect implementation and tests before claiming live operation |
-| TRTT World Racing | `products/trtt-world-racing/` | Product workspace | Product folder; deployment status not established here |
-| TRTT Video Studio | `products/trtt-video-studio/` | Video creation/editing product workspace | Product folder; export/runtime evidence required |
-| SaaS MVP workspace | `saas_mvp/` | SaaS MVP planning/implementation area | Inspect subfolders and acceptance tests |
+| Diamond King Hub | `apps/workspaces/core-os/diamond-king-hub/` | Unified navigation and destination hub | UI/source presence; external destinations need separate verification |
+| Kings Trigger Console | `apps/workspaces/core-os/kings-trigger-console/` | Mobile-first trigger console | UI presence is not proof of completed backend execution |
+| Project Spawner | `apps/workspaces/core-os/project-spawner/` | Project creation/workflow surface | Inspect implementation and tests before claiming live operation |
+| TRTT World Racing | `apps/workspaces/games-simulation/trtt-world-racing/` | Product workspace | Product folder; deployment status not established here |
+| TRTT Video Studio | `apps/workspaces/creator-media/trtt-video-studio/` | Video creation/editing product workspace | Product folder; export/runtime evidence required |
+| SaaS MVP workspace | `apps/workspaces/saas-mvp/` | SaaS MVP planning/implementation area | Inspect subfolders and acceptance tests |
 | Templates | `templates/` | Reusable project/product templates | Template presence is not a running service |
 | Godown resource dashboard | `navigation/godown-resource-usage.html` | Browse the 30 resource candidates in Bangla | Catalogue UI; planning only |
-| OS-AI Folder Directory | `navigation/os-ai-directory.html` | Search all recorded OS-AI folders and resource modules | Navigation index only |
+| OS-AI Folder Directory | `governance/navigation/os-ai-directory.html` | Search all recorded OS-AI folders and resource modules | Navigation index only |
 
 **Related first-party repositories already referenced by the 30-resource register:**  
 - [Command Center](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-)  
@@ -137,13 +135,13 @@ This bKash candidate is separate from the 30-resource register and must not sile
 
 | Tool / workflow surface | Location | Role | Truth boundary |
 |---|---|---|---|
-| Godown task router | `scripts/godown_resource_router.py` | Ranks resource references for a task | Planning-only; never executes a candidate |
-| Router tests | `tests/test_godown_resource_router.py` | Tests routing logic | Test result must be read from CI/test run |
+| Godown task router | `operations/scripts/godown_resource_router.py` | Ranks resource references for a task | Planning-only; never executes a candidate |
+| Router tests | `operations/tests/test_godown_resource_router.py` | Tests routing logic | Test result must be read from CI/test run |
 | Repository registry | `registry/repositories.json` | Repository identity and policy inventory | Inventory records do not grant permissions |
 | Provenance registry | `registry/repository-provenance.json` | Source and origin tracking | Keep source and fork status explicit |
-| Godown capability registry | `registry/godown-resource-capabilities.json` | Capability metadata for 30 candidates | All candidates default HOLD |
-| Godown usage map | `registry/godown-resource-usage-map.json` | Source pins, use descriptions and rights state | Reference routing only |
-| OS-AI folder directory | `navigation/os-ai-directory.json` + `navigation/os-ai-directory.html` | Folder discovery UI | Navigation only |
+| Godown capability registry | `governance/registry/godown-resource-capabilities.json` | Capability metadata for 30 candidates | All candidates default HOLD |
+| Godown usage map | `governance/registry/godown-resource-usage-map.json` | Source pins, use descriptions and rights state | Reference routing only |
+| OS-AI folder directory | `governance/navigation/os-ai-directory.json` + `governance/navigation/os-ai-directory.html` | Folder discovery UI | Navigation only |
 | Resource usage dashboard | `navigation/godown-resource-usage.html` | Bangla resource browser | Catalogue only |
 | Manual live-runtime smoke workflow | `.github/workflows/live-runtime-smoke-test.yml` | Explicit smoke-test workflow | Workflow file is not proof of a successful live test |
 | GitHub Actions | `.github/workflows/` | CI and governance checks | Check each commit's actual run result |

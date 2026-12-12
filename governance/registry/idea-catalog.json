@@ -208,7 +208,7 @@
       "problem": "Media ingest, timeline editing, MP4 export and render-job workspace.",
       "source": {
         "type": "os-workspace",
-        "path": "OS products/trtt-video-studio/README.md"
+        "path": "apps/workspaces/creator-media/trtt-video-studio/README.md"
       },
       "target_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
       "lifecycle_status": "BUILDING",
@@ -225,7 +225,7 @@
       "problem": "Racing and simulation game/product workspace.",
       "source": {
         "type": "os-workspace",
-        "path": "OS products/trtt-world-racing/README.md"
+        "path": "apps/workspaces/games-simulation/trtt-world-racing/README.md"
       },
       "target_repository": "TRTT-VOYAGE/TRTT-WORLD-RACING",
       "lifecycle_status": "BUILDING",
@@ -242,7 +242,7 @@
       "problem": "Governed project scaffolding and task/repository creation capability.",
       "source": {
         "type": "os-workspace",
-        "path": "OS apps/project-spawner/index.html"
+        "path": "apps/workspaces/core-os/project-spawner/index.html"
       },
       "target_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
       "lifecycle_status": "MAPPED",
@@ -327,7 +327,7 @@
       "problem": "Structured catalogue of travel affiliate tools and destinations.",
       "source": {
         "type": "os-workspace",
-        "path": "OS products/trtt-travel-affiliate-catalog/README.md"
+        "path": "apps/workspaces/travel-commerce/trtt-travel-affiliate-catalog/README.md"
       },
       "target_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
       "lifecycle_status": "BUILDING",
@@ -429,7 +429,7 @@
       "problem": "Issue discovery and triage surface for tracked repositories.",
       "source": {
         "type": "os-workspace",
-        "path": "OS products/trtt-issue-radar/README.md"
+        "path": "apps/workspaces/developer-tools/trtt-issue-radar/README.md"
       },
       "target_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
       "lifecycle_status": "BUILDING",
@@ -446,7 +446,7 @@
       "problem": "Reproducible bug-report and test-case generation workspace.",
       "source": {
         "type": "os-workspace",
-        "path": "OS products/bug-repro-lab/README.md"
+        "path": "apps/workspaces/developer-tools/bug-repro-lab/README.md"
       },
       "target_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
       "lifecycle_status": "BUILDING",
@@ -548,7 +548,7 @@
       "problem": "Owner-declared showroom MVP using existing tools as EPM and CRM workflow surface.",
       "source": {
         "type": "os-workspace",
-        "path": "OS apps/diamond-king-hub/products.json"
+        "path": "apps/workspaces/core-os/diamond-king-hub/products.json"
       },
       "target_repository": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
       "lifecycle_status": "OWNER_DECLARED_LIVE",
