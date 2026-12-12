@@ -63,7 +63,7 @@ jobs:
           DRDK_CORE_RECONCILIATION_OUTPUT: inventory/core-repository-reconciliation.json
         run: node scripts/drdk_desired_state_reconcile.mjs
       - name: Create or update a reviewable GitOps pull request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/gitops-repository-network-reconcile
