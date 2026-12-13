@@ -1,4 +1,30 @@
-undefined
+# DR-DK SOVEREIGN AI OS 👑💎
+
+**The governed control plane for the TRTT Voyage digital ecosystem.**
+
+## Six operating folders
+
+| Folder | Responsibility |
+|---|---|
+| `apps/` | Application shells and product workspaces |
+| `engine/` | AI brain, runtime, control plane, core modules, shared tools and types |
+| `integrations/` | External services, adapters and third-party source boundaries |
+| `resources/` | Brand assets, content, editorial, examples, templates and wiki |
+| `governance/` | Policies, contracts, documentation, navigation, registries, schemas and platform configuration |
+| `operations/` | Archives, benchmarks, memory, migrations, scripts, tests and probes |
+
+## Root policy
+
+Keep the root limited to GitHub-required files, repository entrypoints, and configuration files whose consumers require root-level paths. Repository policy documents live in `governance/repository-docs/`; shared brand imagery lives in `resources/brand/`. Deployment and runtime configuration files remain at root until their consumers are migrated and verified.
+
+## Truth boundary
+
+This change is structural organization only. It does not claim that every app or service is live or production-ready. Preserve source provenance, licences, tests and owner approval boundaries.
+
+## App and folder navigation
+
+Browse the [six-domain application workspace index](apps/workspaces/README.md) or open the [OS-AI folder directory](governance/navigation/os-ai-directory.html).
+
 
 ## Automated GitOps & AI-Driven Workflow
 
@@ -15,9 +41,9 @@ undefined
 8. Wait for Owner review and merge; verify the merged commit afterward.
 
 ### AI-OS input and output contract
-- **Inputs:** Owner-authorized task, repository metadata, source files, dependency information, test commands and applicable governance rules.
-- **Outputs:** inventory, scoped plan, change proposal, test/evidence report, PR and post-merge verification record.
-- **Not implied:** repository-wide write permission, automatic merge, production deployment, secret access or live external integrations.
+- Inputs: Owner-authorized task, repository metadata, source files, dependency information, test commands and applicable governance rules.
+- Outputs: inventory, scoped plan, change proposal, test/evidence report, PR and post-merge verification record.
+- Not implied: repository-wide write permission, automatic merge, production deployment, secret access or live external integrations.
 
 ### Quality and evidence gates
 Record each relevant capability as IMPLEMENTED, PARTIAL, PLANNED, NOT TESTED or BLOCKED. Report checks as PASS, FAIL, NOT TESTED, NOT VERIFIED or BLOCKED. A README or workflow definition is not proof of a working runtime. Include branch, commit SHA, changed paths, exact test commands/results, PR URL and remaining blockers.
