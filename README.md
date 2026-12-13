@@ -13,6 +13,24 @@
 
 </div>
 
+## Six Operational Hubs — TRTT Voyage Network
+
+This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs share one brand and governance system while keeping separate technical responsibilities.
+
+| Hub | Canonical repository | Responsibility |
+|---|---|---|
+| Factory | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Factory |
+| CRM Product | [TRTT CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM Product |
+| Publishing | [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Publishing |
+| Presentation | [TRTT Voyage Blogger Theme Design Center](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Presentation |
+| Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Discovery |
+| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Governance |
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
+[Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
+
+
+
 ## Cosmic GitOps Crown — 104-Repository Universe
 
 This artwork expresses the intended TRTT Voyage portfolio architecture: 104 repositories connected through six operating responsibilities, with the crown and diamond at the centre and fire-surrounded hawks as the visual guardians. The artwork is an architectural vision, not a live inventory or proof that every repository is integrated, tested or deployed.
