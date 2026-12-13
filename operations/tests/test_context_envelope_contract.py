@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = json.loads((ROOT / "schemas/context-envelope.schema.json").read_text(encoding="utf-8"))
-EXAMPLE = json.loads((ROOT / "examples/context-envelope.example.json").read_text(encoding="utf-8"))
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA = json.loads((ROOT / "governance/schemas/context-envelope.schema.json").read_text(encoding="utf-8"))
+EXAMPLE = json.loads((ROOT / "resources/examples/context-envelope.example.json").read_text(encoding="utf-8"))
 
 
 class ContextEnvelopeContractTests(unittest.TestCase):
@@ -38,7 +38,7 @@ class ContextEnvelopeContractTests(unittest.TestCase):
         self.assertEqual(SCHEMA["properties"]["items"]["items"]["properties"]["content"]["maxLength"], 8000)
 
     def test_contract_excludes_automatic_private_history_and_runtime_claims(self):
-        doc = (ROOT / "docs/CONTEXT-BUILDER.md").read_text(encoding="utf-8")
+        doc = (ROOT / "governance/docs/CONTEXT-BUILDER.md").read_text(encoding="utf-8")
         self.assertIn("Automatic access to ChatGPT conversation history", doc)
         self.assertIn("T-42 Prompt Policy Gateway PR #393", doc)
         self.assertIn("NOT IMPLEMENTED", doc)

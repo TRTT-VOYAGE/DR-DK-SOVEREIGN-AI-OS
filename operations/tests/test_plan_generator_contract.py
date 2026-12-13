@@ -4,10 +4,10 @@ import re
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "schemas/plan-envelope.schema.json"
-EXAMPLE_PATH = ROOT / "examples/plan-envelope.example.json"
-DOC_PATH = ROOT / "docs/PLAN-GENERATOR.md"
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA_PATH = ROOT / "governance/schemas/plan-envelope.schema.json"
+EXAMPLE_PATH = ROOT / "resources/examples/plan-envelope.example.json"
+DOC_PATH = ROOT / "governance/docs/PLAN-GENERATOR.md"
 
 
 class PlanGeneratorContractTests(unittest.TestCase):

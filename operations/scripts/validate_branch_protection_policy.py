@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-POLICY_PATH = Path("config/branch-protection/main.json")
+POLICY_PATH = Path("governance/config/branch-protection/main.json")
 EXPECTED_CONTEXTS = {
     "Independent code review",
     "Truth, Rules & Syntax Verification",

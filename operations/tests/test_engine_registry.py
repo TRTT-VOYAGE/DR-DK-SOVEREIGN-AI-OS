@@ -2,12 +2,12 @@ import json
 import unittest
 from pathlib import Path
 from scripts.validate_engine_registry import validate
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 class EngineRegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.registry = json.loads((ROOT / "registry/repositories.json").read_text(encoding="utf-8"))
-        cls.engine_map = json.loads((ROOT / "registry/engine-map.json").read_text(encoding="utf-8"))
+        cls.registry = json.loads((ROOT / "governance/registry/repositories.json").read_text(encoding="utf-8"))
+        cls.engine_map = json.loads((ROOT / "governance/registry/engine-map.json").read_text(encoding="utf-8"))
     def test_committed_inventory_and_engine_map_validate(self):
         self.assertEqual(validate(self.registry, self.engine_map), [])
     def test_rejects_runtime_enabled_engine(self):

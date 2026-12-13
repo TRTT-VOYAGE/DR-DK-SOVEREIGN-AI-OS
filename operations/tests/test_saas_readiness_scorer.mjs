@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scoreSaasReadiness } from "../agent-bridge/saas-readiness-scorer.mjs";
+import { scoreSaasReadiness } from "../../engine/agent-bridge/saas-readiness-scorer.mjs";
 
 const evidence = [
   { id: "req-1", kind: "requirements_review", provenance: "human_review", finding: "Product requirements and intended user workflows were reviewed.", observedAt: "2026-12-01", artifactRef: "docs/product-requirements.md" },

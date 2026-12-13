@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-PLAN = ROOT / "registry" / "godown-30-resource-promotion-plan.json"
+ROOT = Path(__file__).resolve().parents[2]
+PLAN = ROOT / "governance" / "registry" / "godown-30-resource-promotion-plan.json"
 
 
 def validate() -> list[str]:

@@ -6,9 +6,9 @@ import re
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-CATALOG_PATH = ROOT / "registry" / "godown-resource-module-catalog.json"
-PLAN_PATH = ROOT / "registry" / "godown-30-resource-promotion-plan.json"
+ROOT = Path(__file__).resolve().parents[2]
+CATALOG_PATH = ROOT / "governance" / "registry" / "godown-resource-module-catalog.json"
+PLAN_PATH = ROOT / "governance" / "registry" / "godown-30-resource-promotion-plan.json"
 MODULE_ROOT = "integrations/godown-resource-modules/"
 ALLOWED_CATEGORIES = {"governance-and-first-party","content-and-publishing","research-and-retrieval","agent-and-automation","developer-tooling","design-and-approval","security-and-infrastructure","ai-inference-and-models","media-processing","memory-and-privacy"}
 

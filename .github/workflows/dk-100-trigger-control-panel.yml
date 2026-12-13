@@ -4,8 +4,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/dk-100-trigger-control-panel.yml"
-      - "scripts/dk_trigger_catalog.py"
-      - "tests/test_dk_trigger_catalog.py"
+      - "operations/scripts/dk_trigger_catalog.py"
+      - "operations/tests/test_dk_trigger_catalog.py"
       - "docs/CLICKABLE-100-TRIGGER-CONTROL-PANEL.md"
       - "README.md"
       - "Diamond King/memory/trtt_memory_log.md"
@@ -26,7 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate preserved legacy catalogue (no manual dispatch)
-        run: python -m unittest discover -s tests -p 'test_dk_trigger_catalog.py' -v
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p 'test_dk_trigger_catalog.py' -v
       - name: Confirm read-only routing selection
         if: github.event_name == 'workflow_dispatch'
         env:

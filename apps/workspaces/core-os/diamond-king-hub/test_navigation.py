@@ -34,7 +34,7 @@ class NavigationCatalogTests(unittest.TestCase):
     def test_each_destination_has_original_svg_art(self):
         for product in self.products:
             self.assertTrue(product["image"].endswith(".svg"))
-            image_path = ROOT.parent.parent / product["image"].replace("../../", "")
+            image_path = (ROOT / product["image"]).resolve()
             self.assertTrue(image_path.is_file(), product["id"])
 
     def test_no_fake_one_click_claim(self):

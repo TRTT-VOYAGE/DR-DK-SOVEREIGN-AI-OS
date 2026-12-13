@@ -8,9 +8,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_DIR = ROOT / "schemas"
-EXAMPLES = ROOT / "examples"
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA_DIR = ROOT / "governance" / "schemas"
+EXAMPLES = ROOT / "resources" / "examples"
 
 PROTECTED_ACTIONS = {
     "merge", "delete", "force_push", "production_deploy", "live_publish",

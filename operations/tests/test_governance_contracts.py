@@ -11,11 +11,11 @@ from scripts.validate_governance_contracts import (
     validate_transition,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_example(name):
-    return json.loads((ROOT / "examples" / name).read_text(encoding="utf-8"))
+    return json.loads((ROOT / "resources" / "examples" / name).read_text(encoding="utf-8"))
 
 
 class GovernanceContractTests(unittest.TestCase):

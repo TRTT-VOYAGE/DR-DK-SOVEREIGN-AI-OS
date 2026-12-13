@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from control_plane.policy_engine import ControlPlanePolicy
+from policy_engine import ControlPlanePolicy
 
 
 class ControlPlanePolicyTests(unittest.TestCase):

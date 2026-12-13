@@ -6,8 +6,8 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_PATH = ROOT / "registry" / "nine-repository-owner-map.json"
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_PATH = ROOT / "governance" / "registry" / "nine-repository-owner-map.json"
 EXPECTED = {
     "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
     "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",

@@ -1,6 +1,6 @@
 import {readFile,mkdir,writeFile} from "node:fs/promises";
 import {dirname,resolve} from "node:path";
-const registryPath=new URL("../config/dk-100-trigger-registry.json",import.meta.url);
+const registryPath=new URL("../../governance/config/dk-100-trigger-registry.json",import.meta.url);
 const FOUNDATION_IDS=new Set([9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,43,49]);
 export async function loadRegistry(){return JSON.parse(await readFile(registryPath,"utf8"));}
 export function resolveTrigger(triggerId,registry){

@@ -19,7 +19,7 @@
         "bn": "মূল OS · repository যাচাইকৃত"
       },
       "href": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
-      "image": "../../assets/hub-cards/sovereign-ai-os.svg"
+      "image": "../../../../resources/assets/hub-cards/sovereign-ai-os.svg"
     },
     {
       "id": "command-center",
@@ -39,7 +39,7 @@
         "bn": "Repository যাচাইকৃত"
       },
       "href": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
-      "image": "../../assets/hub-cards/command-center.svg"
+      "image": "../../../../resources/assets/hub-cards/command-center.svg"
     },
     {
       "id": "learning-journey",
@@ -59,7 +59,7 @@
         "bn": "Repository যাচাইকৃত"
       },
       "href": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
-      "image": "../../assets/hub-cards/learning-journey.svg"
+      "image": "../../../../resources/assets/hub-cards/learning-journey.svg"
     },
     {
       "id": "ideas-godown",
@@ -78,7 +78,7 @@
         "en": "Private · access-controlled",
         "bn": "প্রাইভেট · অনুমতি-নিয়ন্ত্রিত"
       },
-      "image": "../../assets/hub-cards/ideas-godown.svg"
+      "image": "../../../../resources/assets/hub-cards/ideas-godown.svg"
     },
     {
       "id": "private-vault",
@@ -97,7 +97,7 @@
         "en": "Private · secure integration pending",
         "bn": "প্রাইভেট · নিরাপদ integration বাকি"
       },
-      "image": "../../assets/hub-cards/private-vault.svg"
+      "image": "../../../../resources/assets/hub-cards/private-vault.svg"
     },
     {
       "id": "video-studio",
@@ -116,7 +116,7 @@
         "en": "Route pending verification",
         "bn": "Route যাচাই বাকি"
       },
-      "image": "../../assets/hub-cards/video-studio.svg"
+      "image": "../../../../resources/assets/hub-cards/video-studio.svg"
     },
     {
       "id": "news-blog",
@@ -136,7 +136,7 @@
         "bn": "Repository যাচাইকৃত · live site যাচাই হয়নি"
       },
       "href": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
-      "image": "../../assets/hub-cards/news-blog.svg"
+      "image": "../../../../resources/assets/hub-cards/news-blog.svg"
     },
     {
       "id": "dk-shop",
@@ -155,7 +155,7 @@
         "en": "Product route pending",
         "bn": "Product route বাকি"
       },
-      "image": "../../assets/hub-cards/dk-shop.svg"
+      "image": "../../../../resources/assets/hub-cards/dk-shop.svg"
     },
     {
       "id": "voyage",
@@ -175,7 +175,7 @@
         "bn": "মালিকের দেওয়া domain · deployment যাচাই হয়নি"
       },
       "href": "https://trttvoyage.com",
-      "image": "../../assets/hub-cards/voyage.svg"
+      "image": "../../../../resources/assets/hub-cards/voyage.svg"
     }
   ]
 }

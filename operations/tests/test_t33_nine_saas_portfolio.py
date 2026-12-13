@@ -2,8 +2,8 @@ import json
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "registry" / "t33-nine-saas-portfolio.json"
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY = ROOT / "governance" / "registry" / "t33-nine-saas-portfolio.json"
 
 
 class T33PortfolioContracts(unittest.TestCase):

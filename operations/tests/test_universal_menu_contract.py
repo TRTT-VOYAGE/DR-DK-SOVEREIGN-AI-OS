@@ -2,9 +2,9 @@ import json
 import pathlib
 import unittest
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "navigation" / "menu-catalog.json"
-SCRIPT = ROOT / "navigation" / "dr-dk-universal-menu.js"
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+CATALOG = ROOT / "governance" / "navigation" / "menu-catalog.json"
+SCRIPT = ROOT / "governance" / "navigation" / "dr-dk-universal-menu.js"
 
 class UniversalMenuContractTests(unittest.TestCase):
     """Guard the shared navigation catalogue and renderer contract."""

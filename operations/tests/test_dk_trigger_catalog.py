@@ -23,7 +23,7 @@ class TriggerCatalogTests(unittest.TestCase):
                 self.assertEqual(spec["execution_mode"], "read-only-contract")
 
     def test_legacy_100_choice_workflow_is_retired_from_manual_dispatch(self):
-        workflow = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "dk-100-trigger-control-panel.yml"
+        workflow = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "dk-100-trigger-control-panel.yml"
         content = workflow.read_text(encoding="utf-8")
         self.assertNotIn("workflow_dispatch:", content)
         self.assertIn("pull_request:", content)

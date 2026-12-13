@@ -45,14 +45,14 @@ class LocalGatewayAPITests(unittest.TestCase):
                     self.assertIn(expected, response.headers.get("Content-Type", ""))
 
     def test_html_uses_local_dependency_free_browser_bundle(self):
-        html = (Path(__file__).resolve().parents[1] / "index.html").read_text(encoding="utf-8")
+        html = (Path(__file__).resolve().parents[2] / "index.html").read_text(encoding="utf-8")
         self.assertIn('src="./app.js"', html)
         self.assertNotIn("unpkg.com", html)
         self.assertNotIn("babel/standalone", html)
         self.assertNotIn("text/babel", html)
 
     def test_browser_bundle_uses_safe_dom_and_validated_links(self):
-        source = (Path(__file__).resolve().parents[1] / "app.js").read_text(encoding="utf-8")
+        source = (Path(__file__).resolve().parents[2] / "app.js").read_text(encoding="utf-8")
         self.assertIn("textContent", source)
         self.assertNotIn("innerHTML", source)
         self.assertIn('new URL(href,location.href)', source)
