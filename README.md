@@ -71,3 +71,31 @@ Record each relevant capability as IMPLEMENTED, PARTIAL, PLANNED, NOT TESTED or 
 
 ### Owner approval boundary
 The Owner retains merge, deployment, repository-setting, secret, destructive-operation and external-service approval. Never claim an operation succeeded without a verifiable GitHub or service result.
+
+---
+
+## TRTT Voyage Diamond Hub Gallery
+
+Five coordinated visual identities for the TRTT Voyage operating hubs:
+
+### DR-DK SOVEREIGN AI OS — FACTORY
+
+![DR-DK SOVEREIGN AI OS — FACTORY](assets/brand/hub-identities/01-sovereign-ai-os.svg)
+
+### TRTT CLIENTFLOW — PRODUCT
+
+![TRTT CLIENTFLOW — PRODUCT](assets/brand/hub-identities/02-clientflow.svg)
+
+### TRTT VOYAGE PUBLISHING — EDITORIAL
+
+![TRTT VOYAGE PUBLISHING — EDITORIAL](assets/brand/hub-identities/03-publishing.svg)
+
+### BLOGGER THEME DESIGN — PRESENTATION
+
+![BLOGGER THEME DESIGN — PRESENTATION](assets/brand/hub-identities/04-blogger-theme.svg)
+
+### GITHUB SEO SPIDER WEB — DISCOVERY
+
+![GITHUB SEO SPIDER WEB — DISCOVERY](assets/brand/hub-identities/05-github-seo-spider-web.svg)
+
+> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
