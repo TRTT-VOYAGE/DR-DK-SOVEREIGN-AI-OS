@@ -1,8 +1,8 @@
 # DR-DK SOVEREIGN AI OS — Integrated ClientFlow + OS-AI Master Blueprint
 
-**Program:** 100,000-trigger integrated delivery program  
-**Scope:** TRTT-CLIENTFLOW product engineering and DR-DK SOVEREIGN AI OS engineering, developed together  
-**Role:** Governed software factory, GitOps control plane, quality/evidence system  
+**Program:** 100,000-trigger integrated delivery program
+**Scope:** TRTT-CLIENTFLOW product engineering and DR-DK SOVEREIGN AI OS engineering, developed together
+**Role:** Governed software factory, GitOps control plane, quality/evidence system
 **Status:** Blueprint only; no automatic execution, production integration, deployment or customer-data processing is implied.
 
 ## Mission
@@ -54,5 +54,5 @@ AI may inspect, plan, implement within the authorized scope, test, document and 
 
 Use only: PASS, FAIL, NOT TESTED, NOT VERIFIED, BLOCKED, TODO and WAITING FOR OWNER. A successful API write is not a test; a PR is not a merge; a merge is not a deployment; a plan is not a live integration.
 
-**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 **TRUTH BEFORE HYPE · OWNER MERGES.**
