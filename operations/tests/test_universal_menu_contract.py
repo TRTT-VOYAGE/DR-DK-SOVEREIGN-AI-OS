@@ -3,7 +3,7 @@ import pathlib
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CATALOG = ROOT / "navigation" / "menu-catalog.json"
+CATALOG = ROOT / "governance" / "navigation" / "menu-catalog.json"
 SCRIPT = ROOT / "navigation" / "dr-dk-universal-menu.js"
 
 class UniversalMenuContractTests(unittest.TestCase):

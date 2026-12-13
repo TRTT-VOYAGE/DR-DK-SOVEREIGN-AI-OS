@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTRACT_DIR = ROOT / "contracts" / "first-party"
-SCHEMA_PATH = ROOT / "schemas" / "first-party-integration-contract.schema.json"
-OBSERVATION_PATH = ROOT / "registry" / "metadata-observations" / "drdk-api-001-command-center.json"
+CONTRACT_DIR = ROOT / "governance" / "contracts" / "first-party"
+SCHEMA_PATH = ROOT / "governance" / "schemas" / "first-party-integration-contract.schema.json"
+OBSERVATION_PATH = ROOT / "governance" / "registry" / "metadata-observations" / "drdk-api-001-command-center.json"
 REQUIRED = {
     "schema_version", "contract_id", "system", "project_code", "repository",
     "repository_id", "default_branch", "visibility", "inspected_main_sha",

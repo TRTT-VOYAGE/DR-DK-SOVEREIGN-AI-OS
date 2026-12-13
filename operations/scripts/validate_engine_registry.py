@@ -91,7 +91,7 @@ def validate(registry, engine_map):
         errors.append("Founder approval gate for live publishing/deployment must remain enabled")
     return errors
 def main():
-    registry = load(ROOT / "registry/repositories.json")
+    registry = load(ROOT / "governance/registry/repositories.json")
     engine_map = load(ROOT / "registry/engine-map.json")
     errors = validate(registry, engine_map)
     if errors:

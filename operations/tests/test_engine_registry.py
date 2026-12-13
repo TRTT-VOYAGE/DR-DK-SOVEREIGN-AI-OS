@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class EngineRegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.registry = json.loads((ROOT / "registry/repositories.json").read_text(encoding="utf-8"))
+        cls.registry = json.loads((ROOT / "governance/registry/repositories.json").read_text(encoding="utf-8"))
         cls.engine_map = json.loads((ROOT / "registry/engine-map.json").read_text(encoding="utf-8"))
     def test_committed_inventory_and_engine_map_validate(self):
         self.assertEqual(validate(self.registry, self.engine_map), [])

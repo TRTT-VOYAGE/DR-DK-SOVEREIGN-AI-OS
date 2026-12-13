@@ -20,7 +20,7 @@ class T32WorkflowContracts(unittest.TestCase):
         self.assertIn('python -m unittest discover -s tests', source)
 
     def test_pilot_registry_is_fail_closed(self):
-        registry = json.loads((ROOT / "registry/t32-control-plane-pilot.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "governance/registry/t32-control-plane-pilot.json").read_text(encoding="utf-8"))
         self.assertIs(registry["runtime_enabled"], False)
         for value in registry["global_safety"].values():
             self.assertIs(value, False)
@@ -30,13 +30,13 @@ class T32WorkflowContracts(unittest.TestCase):
         self.assertIs(record["runtime_enabled"], False)
 
     def test_control_plane_example_avoids_protected_base_branch(self):
-        envelope = json.loads((ROOT / "examples/control-plane-dry-run.json").read_text(encoding="utf-8"))
+        envelope = json.loads((ROOT / "resources/examples/control-plane-dry-run.json").read_text(encoding="utf-8"))
         self.assertTrue(envelope["base_branch"].startswith("feature/"))
         self.assertEqual(envelope["task_type"], "dry_run")
         self.assertEqual(envelope["approval_level"], "read_only")
 
     def test_fork_map_has_all_226_discovery_rows_without_false_claims(self):
-        mapping = json.loads((ROOT / "inventory/t32-fork-parent-license-map-2026-12-05.json").read_text(encoding="utf-8"))
+        mapping = json.loads((ROOT / "governance/inventory/t32-fork-parent-license-map-2026-12-05.json").read_text(encoding="utf-8"))
         rows = mapping["repositories"]
         self.assertEqual(len(rows), 226)
         self.assertEqual(len({row["repository"] for row in rows}), 226)

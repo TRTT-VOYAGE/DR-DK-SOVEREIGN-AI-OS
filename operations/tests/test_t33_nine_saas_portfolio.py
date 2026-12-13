@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REGISTRY = ROOT / "registry" / "t33-nine-saas-portfolio.json"
+REGISTRY = ROOT / "governance" / "registry" / "t33-nine-saas-portfolio.json"
 
 
 class T33PortfolioContracts(unittest.TestCase):

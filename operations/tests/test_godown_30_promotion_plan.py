@@ -11,7 +11,7 @@ class GodownThirtyPromotionPlanTests(unittest.TestCase):
         import json
         from pathlib import Path
 
-        plan = json.loads((Path(__file__).resolve().parents[2] / "registry/godown-30-resource-promotion-plan.json").read_text())
+        plan = json.loads((Path(__file__).resolve().parents[2] / "governance/registry/godown-30-resource-promotion-plan.json").read_text())
         self.assertEqual(len(plan["candidates"]), 30)
         self.assertEqual(plan["summary"]["approved_count"], 0)
         self.assertEqual(plan["summary"]["transferred_count"], 0)
