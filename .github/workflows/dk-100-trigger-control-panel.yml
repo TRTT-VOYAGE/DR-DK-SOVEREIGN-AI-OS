@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate preserved legacy catalogue (no manual dispatch)
+        env:
+          PYTHONPATH: operations
         run: python -m unittest discover -s operations/tests -p 'test_dk_trigger_catalog.py' -v
       - name: Confirm read-only routing selection
         if: github.event_name == 'workflow_dispatch'
