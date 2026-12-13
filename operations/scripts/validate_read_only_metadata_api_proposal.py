@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-PROPOSAL = Path(__file__).resolve().parents[1] / "proposals" / "read-only-github-metadata-api.json"
+PROPOSAL = Path(__file__).resolve().parents[2] / "proposals" / "read-only-github-metadata-api.json"
 REPOSITORY = "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-"
 REPOSITORY_ID = 1471727658
 DENIED_METHODS = {"POST", "PUT", "PATCH", "DELETE"}

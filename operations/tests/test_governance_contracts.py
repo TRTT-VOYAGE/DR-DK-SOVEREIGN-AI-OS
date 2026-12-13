@@ -11,7 +11,7 @@ from scripts.validate_governance_contracts import (
     validate_transition,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_example(name):

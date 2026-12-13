@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from scripts.validate_engine_registry import validate
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 class EngineRegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

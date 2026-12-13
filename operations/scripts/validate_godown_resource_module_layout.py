@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CATALOG_PATH = ROOT / "registry" / "godown-resource-module-catalog.json"
 PLAN_PATH = ROOT / "registry" / "godown-30-resource-promotion-plan.json"
 MODULE_ROOT = "integrations/godown-resource-modules/"

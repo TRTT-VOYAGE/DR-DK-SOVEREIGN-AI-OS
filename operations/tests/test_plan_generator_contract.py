@@ -4,7 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "schemas/plan-envelope.schema.json"
 EXAMPLE_PATH = ROOT / "examples/plan-envelope.example.json"
 DOC_PATH = ROOT / "docs/PLAN-GENERATOR.md"

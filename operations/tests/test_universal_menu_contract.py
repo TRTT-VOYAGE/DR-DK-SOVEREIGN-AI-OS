@@ -2,7 +2,7 @@ import json
 import pathlib
 import unittest
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "navigation" / "menu-catalog.json"
 SCRIPT = ROOT / "navigation" / "dr-dk-universal-menu.js"
 

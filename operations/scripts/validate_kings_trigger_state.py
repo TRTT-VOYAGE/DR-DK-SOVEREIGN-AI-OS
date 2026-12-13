@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "schemas" / "kings-trigger-task-state.schema.json"
 EXAMPLE = ROOT / "examples" / "kings-trigger-task-state.example.json"
 STATUSES = {

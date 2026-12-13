@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-BATCH_PATH = Path(__file__).resolve().parents[1] / "registry" / "godown-promotion-batch-01.json"
+BATCH_PATH = Path(__file__).resolve().parents[2] / "registry" / "godown-promotion-batch-01.json"
 EXPECTED_REPOSITORIES = [
     "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
     "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",

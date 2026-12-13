@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 CONTRACT_DIR = ROOT / "contracts" / "first-party"
 SCHEMA_PATH = ROOT / "schemas" / "first-party-integration-contract.schema.json"
 OBSERVATION_PATH = ROOT / "registry" / "metadata-observations" / "drdk-api-001-command-center.json"

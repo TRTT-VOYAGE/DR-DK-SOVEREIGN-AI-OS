@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = json.loads((ROOT / "schemas/context-envelope.schema.json").read_text(encoding="utf-8"))
 EXAMPLE = json.loads((ROOT / "examples/context-envelope.example.json").read_text(encoding="utf-8"))
 

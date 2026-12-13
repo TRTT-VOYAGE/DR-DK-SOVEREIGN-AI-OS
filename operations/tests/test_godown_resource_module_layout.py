@@ -14,7 +14,7 @@ class GodownResourceModuleLayoutTests(unittest.TestCase):
     def test_thirty_distinct_module_readmes_exist(self):
         rows=self.catalog["candidates"]; paths=[x["module_path"] for x in rows]
         self.assertEqual(len(rows),30); self.assertEqual(len(paths),len(set(paths)))
-        self.assertTrue(all((Path(__file__).resolve().parents[1]/p).is_file() for p in paths))
+        self.assertTrue(all((Path(__file__).resolve().parents[2]/p).is_file() for p in paths))
     def test_ten_categories_are_used(self):
         self.assertEqual(len({x["category"] for x in self.catalog["candidates"]}),10)
     def test_all_candidates_remain_held_and_untransferred(self):
