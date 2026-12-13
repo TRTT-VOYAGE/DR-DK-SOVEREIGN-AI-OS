@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildProductSpecification } from "../agent-bridge/product-specification-builder.mjs";
+import { buildProductSpecification } from "../../engine/agent-bridge/product-specification-builder.mjs";
 
 const valid = {
   productName: "Offline Team Planner",
