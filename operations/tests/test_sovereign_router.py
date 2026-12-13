@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 from scripts.sovereign_router import RouterError, route
 
-REGISTRY = json.loads(Path("registry/repositories.json").read_text(encoding="utf-8"))
+REGISTRY = json.loads(Path("governance/registry/repositories.json").read_text(encoding="utf-8"))
 KNOWN = "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-"
 
 

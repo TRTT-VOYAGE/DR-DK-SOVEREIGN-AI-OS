@@ -58,7 +58,7 @@ jobs:
         run: python operations/scripts/validate_governance_contracts.py
       - name: Run full test suite
         env:
-          PYTHONPATH: operations
+          PYTHONPATH: operations:engine:engine/control-plane
         run: python -m unittest discover -s operations/tests -v
       - name: Validate generated test example
         run: python operations/scripts/test_generator.py --spec resources/examples/test-generator.account.json --output "$RUNNER_TEMP/test_account_contract.py"

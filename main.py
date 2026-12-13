@@ -76,7 +76,7 @@ class DRDKHandler(SimpleHTTPRequestHandler):
             "/index.html": ("index.html", "text/html; charset=utf-8"),
             "/styles.css": ("styles.css", "text/css; charset=utf-8"),
             "/app.js": ("app.js", "application/javascript; charset=utf-8"),
-            "/platform/navigation/saas-workspaces.json": ("platform/navigation/saas-workspaces.json", "application/json; charset=utf-8"),
+            "/platform/navigation/saas-workspaces.json": ("governance/platform/navigation/saas-workspaces.json", "application/json; charset=utf-8"),
         }
         entry = public_files.get(route)
         if entry is None:

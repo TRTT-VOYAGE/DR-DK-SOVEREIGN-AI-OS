@@ -42,7 +42,7 @@ jobs:
 
       - name: Run project unit tests
         env:
-          PYTHONPATH: operations
+          PYTHONPATH: operations:engine:engine/control-plane
         run: python3 -m unittest discover -s operations/tests -v
 
       - name: Owner review remains required
