@@ -21,7 +21,7 @@ class GodownThirtyPromotionPlanTests(unittest.TestCase):
         import json
         from pathlib import Path
 
-        plan = json.loads((Path(__file__).resolve().parents[2] / "registry/godown-30-resource-promotion-plan.json").read_text())
+        plan = json.loads((Path(__file__).resolve().parents[2] / "governance/registry/godown-30-resource-promotion-plan.json").read_text())
         self.assertEqual([sum(x["batch"] == b for x in plan["candidates"]) for b in (1, 2, 3)], [10, 10, 10])
 
 

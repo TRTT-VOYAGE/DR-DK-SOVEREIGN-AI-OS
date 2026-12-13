@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PATH = ROOT / "governance" / "registry / "nine-repository-owner-map.json"
+DEFAULT_PATH = ROOT / "governance" / "registry" / "nine-repository-owner-map.json
 EXPECTED = {
     "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
     "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",

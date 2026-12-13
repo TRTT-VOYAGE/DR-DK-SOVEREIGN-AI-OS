@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PLAN = ROOT / "governance" / "registry / "godown-30-resource-promotion-plan.json"
+PLAN = ROOT / "governance" / "registry" / "godown-30-resource-promotion-plan.json"
 
 
 def validate() -> list[str]:

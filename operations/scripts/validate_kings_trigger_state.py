@@ -10,7 +10,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "governance" / "schemas" / "kings-trigger-task-state.schema.json"
-EXAMPLE = ROOT / "resources" / "examples / "kings-trigger-task-state.example.json"
+EXAMPLE = ROOT / "resources" / "examples" / "kings-trigger-task-state.example.json"
 STATUSES = {
     "proposed", "queued", "in_progress", "checkpoint_pending",
     "waiting_for_owner", "blocked", "pr_open", "completed", "cancelled",

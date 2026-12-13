@@ -92,7 +92,7 @@ def validate(registry, engine_map):
     return errors
 def main():
     registry = load(ROOT / "governance/registry/repositories.json")
-    engine_map = load(ROOT / "registry/engine-map.json")
+    engine_map = load(ROOT / "governance/registry/engine-map.json")
     errors = validate(registry, engine_map)
     if errors:
         print(json.dumps({"decision": "REJECTED", "errors": errors}, indent=2))
