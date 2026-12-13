@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateArchitecture } from "../agent-bridge/architecture-generator.mjs";
+import { generateArchitecture } from "../../engine/agent-bridge/architecture-generator.mjs";
 
 const valid = {
   systemName: "TRTT Sample Workspace",
