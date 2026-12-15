@@ -1,0 +1,64 @@
+name: D1 Readiness CI
+
+on:
+  pull_request:
+    paths:
+      - ".github/SECURITY.md"
+      - ".github/dependabot.yml"
+      - ".github/workflows/security-automation-config-validation.yml"
+      - ".github/workflows/d1-readiness-ci.yml"
+      - "governance/registry/**"
+      - "governance/contracts/**"
+      - "governance/docs/D1-OPERATIONS-AND-COST-READINESS.md"
+      - "operations/scripts/validate_engine_registry.py"
+      - "operations/scripts/validate_trigger_execution_contract.py"
+      - "operations/tests/test_validate_engine_registry.py"
+      - "operations/tests/test_trigger_execution_contract.py"
+      - "operations/tests/test_os_ai_worker.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-readiness-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-d1-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: operations
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Check patch whitespace
+        run: git diff --check "origin/${GITHUB_BASE_REF}...HEAD"
+
+      - name: Check Python availability
+        run: python --version
+
+      - name: Validate JSON syntax
+        run: |
+          python -m json.tool governance/registry/repositories.json > /dev/null
+          python -m json.tool governance/registry/engine-map.json > /dev/null
+          python -m json.tool governance/contracts/engine-integration.schema.json > /dev/null
+          python -m json.tool governance/contracts/trigger-execution-reliability.contract.json > /dev/null
+
+      - name: Validate repository registry and engine contracts
+        run: python operations/scripts/validate_engine_registry.py
+
+      - name: Validate trigger execution reliability contract
+        run: python operations/scripts/validate_trigger_execution_contract.py
+
+      - name: Run trigger execution contract tests
+        run: python -m unittest discover -s operations/tests -p "test_trigger_execution_contract.py" -v
+
+      - name: Run registry contract tests
+        run: python -m unittest discover -s operations/tests -p "test_validate_engine_registry.py" -v
+
+      - name: Run allowlisted worker tests
+        run: python -m unittest discover -s operations/tests -p "test_os_ai_worker.py" -v

@@ -4,7 +4,8 @@ on:
   pull_request:
     paths:
       - "LICENSE"
-      - "SECURITY.md"
+      - ".github/SECURITY.md"
+      - "governance/repository-docs/SECURITY.md"
       - ".github/CODEOWNERS"
       - ".github/dependabot.yml"
       - ".github/workflows/security-automation-config-validation.yml"
@@ -28,16 +29,17 @@ jobs:
         run: |
           ruby <<'RUBY'
           require "yaml"
+          require "json"
 
           abort "LICENSE must exist" unless File.file?("LICENSE") && File.size("LICENSE") > 0
-          abort "SECURITY.md must exist" unless File.file?("SECURITY.md") && File.size("SECURITY.md") > 0
+          abort ".github/SECURITY.md must exist" unless File.file?(".github/SECURITY.md") && File.size(".github/SECURITY.md") > 0
           config = YAML.load_file(".github/dependabot.yml")
           expected = [
             ["github-actions", "/"],
             ["cargo", "/core"],
             ["gradle", "/core/native/android/jni-harness"],
             ["gradle", "/core/native/android/jni-harness/app"],
-            ["npm", "/products/trtt-world-racing"]
+            ["npm", "/apps/workspaces/games-simulation/trtt-world-racing"]
           ]
           actual = config.fetch("updates").map do |entry|
             [entry.fetch("package-ecosystem"), entry.fetch("directory")]
@@ -45,6 +47,15 @@ jobs:
 
           abort "Dependabot schema version must be 2" unless config.fetch("version") == 2
           abort "Dependabot ecosystem paths do not match inspected manifests" unless actual == expected
+          racing_directory = "apps/workspaces/games-simulation/trtt-world-racing"
+          racing_manifest = File.join(racing_directory, "package.json")
+          racing_lockfile = File.join(racing_directory, "package-lock.json")
+          abort "Racing npm directory must contain package.json" unless File.file?(racing_manifest)
+          abort "Racing npm directory must contain package-lock.json" unless File.file?(racing_lockfile)
+          manifest_data = JSON.parse(File.read(racing_manifest))
+          lock_data = JSON.parse(File.read(racing_lockfile))
+          abort "Racing package-lock.json must use lockfileVersion 3" unless lock_data["lockfileVersion"] == 3
+          abort "Racing package-lock.json root package identity must match package.json" unless lock_data.dig("packages", "", "name") == manifest_data["name"] && lock_data.dig("packages", "", "version") == manifest_data["version"]
           config.fetch("updates").each do |entry|
             abort "Every ecosystem must use weekly updates" unless entry.dig("schedule", "interval") == "weekly"
             abort "Every ecosystem must cap open PRs at five" unless entry.fetch("open-pull-requests-limit") == 5

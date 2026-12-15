@@ -23,21 +23,190 @@
       "const": "DR-DK-SOVEREIGN-AI-OS"
     },
     "policy": {
-      "type": "object"
+      "type": "object",
+      "required": [
+        "default_runtime_enabled",
+        "default_enrollment_status",
+        "default_allowed_operations",
+        "no_secret_values_in_registry",
+        "all_cross_repo_writes_require_scoped_contract_and_pr",
+        "live_publish_and_production_deploy_require_founder_approval"
+      ],
+      "properties": {
+        "default_runtime_enabled": {
+          "const": false
+        },
+        "default_enrollment_status": {
+          "const": "not_enrolled"
+        },
+        "default_allowed_operations": {
+          "const": [
+            "inspect",
+            "dry_run"
+          ]
+        },
+        "no_secret_values_in_registry": {
+          "const": true
+        },
+        "all_cross_repo_writes_require_scoped_contract_and_pr": {
+          "const": true
+        },
+        "live_publish_and_production_deploy_require_founder_approval": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
     },
     "interfaces": {
       "type": "array",
-      "minItems": 1
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "purpose"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "engines": {
       "type": "array",
-      "minItems": 1
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "repository",
+          "role",
+          "connection_mode",
+          "status",
+          "runtime_enabled",
+          "inputs",
+          "outputs",
+          "allowed_operations",
+          "next_gate"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^TRTT-VOYAGE/"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "connection_mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "metadata_only",
+              "candidate",
+              "isolated",
+              "blocked_unverified"
+            ]
+          },
+          "runtime_enabled": {
+            "const": false
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowed_operations": {
+            "const": [
+              "inspect",
+              "dry_run"
+            ]
+          },
+          "next_gate": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "repository_reference_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "relationships": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "interface",
+          "mode"
+        ],
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "interface": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "not_connected_yet": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false
