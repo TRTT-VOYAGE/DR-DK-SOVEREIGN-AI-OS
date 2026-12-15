@@ -4,7 +4,8 @@ on:
   pull_request:
     paths:
       - "LICENSE"
-      - "SECURITY.md"
+      - ".github/SECURITY.md"
+      - "governance/repository-docs/SECURITY.md"
       - ".github/CODEOWNERS"
       - ".github/dependabot.yml"
       - ".github/workflows/security-automation-config-validation.yml"
@@ -30,14 +31,14 @@ jobs:
           require "yaml"
 
           abort "LICENSE must exist" unless File.file?("LICENSE") && File.size("LICENSE") > 0
-          abort "SECURITY.md must exist" unless File.file?("SECURITY.md") && File.size("SECURITY.md") > 0
+          abort ".github/SECURITY.md must exist" unless File.file?(".github/SECURITY.md") && File.size(".github/SECURITY.md") > 0
           config = YAML.load_file(".github/dependabot.yml")
           expected = [
             ["github-actions", "/"],
             ["cargo", "/core"],
             ["gradle", "/core/native/android/jni-harness"],
             ["gradle", "/core/native/android/jni-harness/app"],
-            ["npm", "/products/trtt-world-racing"]
+            ["npm", "/apps/workspaces/games-simulation/trtt-world-racing"]
           ]
           actual = config.fetch("updates").map do |entry|
             [entry.fetch("package-ecosystem"), entry.fetch("directory")]
@@ -45,6 +46,8 @@ jobs:
 
           abort "Dependabot schema version must be 2" unless config.fetch("version") == 2
           abort "Dependabot ecosystem paths do not match inspected manifests" unless actual == expected
+          racing_manifest = "apps/workspaces/games-simulation/trtt-world-racing/package.json"
+          abort "Racing npm directory must contain package.json" unless File.file?(racing_manifest)
           config.fetch("updates").each do |entry|
             abort "Every ecosystem must use weekly updates" unless entry.dig("schedule", "interval") == "weekly"
             abort "Every ecosystem must cap open PRs at five" unless entry.fetch("open-pull-requests-limit") == 5
