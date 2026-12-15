@@ -32,6 +32,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Check patch whitespace
+        run: git diff --check "origin/${GITHUB_BASE_REF}...HEAD"
 
       - name: Check Python availability
         run: python --version
