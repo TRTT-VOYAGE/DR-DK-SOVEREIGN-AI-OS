@@ -58,6 +58,37 @@ def validate(contract: dict[str, Any]) -> list[str]:
         errors.append("lease and heartbeat are required")
     if not isinstance(claims.get("maximum_lease_seconds"), int) or claims["maximum_lease_seconds"] <= 0:
         errors.append("maximum lease duration must be a positive integer")
+    ordering = contract.get("dependency_ordering", {})
+    if ordering.get("requires_dag") is not True or ordering.get("cycle_detection_required") is not True:
+        errors.append("dependency graph must be acyclic and cycle detection required")
+    if ordering.get("unknown_dependency_policy") != "block_work_unit":
+        errors.append("unknown dependencies must block the work unit")
+    if ordering.get("readiness_rule") != "all_dependencies_verified" or ordering.get("deterministic_topological_order") is not True:
+        errors.append("dependency readiness and deterministic order are required")
+
+    pause_cancel = contract.get("pause_cancel", {})
+    if pause_cancel.get("pause_supported") is not True or pause_cancel.get("pause_requires_checkpoint") is not True:
+        errors.append("pause must be supported and checkpointed")
+    if pause_cancel.get("resume_requires_head_sha_and_evidence_revalidation") is not True:
+        errors.append("resume must revalidate head SHA and prior evidence")
+    if pause_cancel.get("cancel_is_terminal") is not True or pause_cancel.get("cancel_requires_owner_approval") is not True:
+        errors.append("cancellation must be terminal and Owner-approved")
+    if pause_cancel.get("no_cancel_after_merged") is not True:
+        errors.append("merged work units cannot be retroactively cancelled")
+
+    dead_letter = contract.get("dead_letter", {})
+    required_dead_letter = {"work_unit_id", "repository", "action", "payload_sha256", "attempts", "last_error_class", "evidence_refs", "created_at_utc"}
+    if dead_letter.get("enabled") is not False:
+        errors.append("dead-letter runtime must remain disabled")
+    if dead_letter.get("on_retry_exhaustion") != "append_dead_letter_record_and_block":
+        errors.append("retry exhaustion must append a dead-letter record and block")
+    if not required_dead_letter.issubset(set(dead_letter.get("required_fields", []))):
+        errors.append("dead-letter evidence fields are incomplete")
+    if dead_letter.get("requeue_requires_owner_approval") is not True or dead_letter.get("automatic_requeue") is not False:
+        errors.append("dead-letter requeue must be manual and Owner-approved")
+    if dead_letter.get("requeue_creates_new_work_unit_attempt") is not True:
+        errors.append("dead-letter requeue must create a new work-unit attempt")
+
     checkpoint = contract.get("checkpoint", {})
     required_checkpoint = {"work_unit_id", "repository", "branch", "base_sha", "head_sha", "completed_step", "next_step", "attempt", "lease_version", "evidence_refs", "updated_at_utc"}
     if not required_checkpoint.issubset(set(checkpoint.get("required_fields", []))):
