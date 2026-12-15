@@ -37,6 +37,21 @@ class TriggerExecutionContractTests(unittest.TestCase):
         contract["checkpoint"]["required_fields"].remove("head_sha")
         self.assertTrue(any("checkpoint fields" in error for error in validate(contract)))
 
+    def test_rejects_dependency_graph_without_cycle_detection(self):
+        contract = contract_fixture()
+        contract["dependency_ordering"]["cycle_detection_required"] = False
+        self.assertTrue(any("acyclic" in error for error in validate(contract)))
+
+    def test_rejects_automatic_dead_letter_requeue(self):
+        contract = contract_fixture()
+        contract["dead_letter"]["automatic_requeue"] = True
+        self.assertTrue(any("manual and Owner-approved" in error for error in validate(contract)))
+
+    def test_rejects_resume_without_evidence_revalidation(self):
+        contract = contract_fixture()
+        contract["pause_cancel"]["resume_requires_head_sha_and_evidence_revalidation"] = False
+        self.assertTrue(any("resume must revalidate" in error for error in validate(contract)))
+
 
 if __name__ == "__main__":
     unittest.main()
