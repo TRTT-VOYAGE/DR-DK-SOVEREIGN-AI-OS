@@ -292,10 +292,10 @@
     },
     {
       "id": "private-vault",
-      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING--PRIVATE-VAULT",
+      "repository": null,
       "role": "private knowledge and backup vault",
       "connection_mode": "restricted-reference",
-      "status": "isolated",
+      "status": "blocked_unverified",
       "runtime_enabled": false,
       "inputs": [
         "approved-memory-record"
@@ -307,7 +307,8 @@
         "inspect",
         "dry_run"
       ],
-      "next_gate": "Private visibility confirmed; content access and writes remain restricted."
+      "next_gate": "Private repository identity and content are intentionally omitted from this public map. Any future integration requires separate Owner authorization and a private-safe contract.",
+      "repository_reference_status": "private_identity_redacted"
     }
   ],
   "relationships": [
