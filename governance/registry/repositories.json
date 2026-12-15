@@ -11141,10 +11141,9 @@
       ],
       "repository_id": 1474891277,
       "inventory_verified_at": "2026-11-28",
-      "reconciliation_status": "renamed_alias",
-      "renamed_to": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
-      "reconciliation_checked_at": "2026-12-08",
-      "reconciliation_note": "GitHub repository ID matches the current name; preserved as a rename alias."
+      "reconciliation_status": "not_in_current_fork_search",
+      "reconciliation_checked_at": "2026-12-15",
+      "reconciliation_note": "A previous snapshot labelled this as a rename alias to TRTT-VOYAGE/DK-IDEAS-GODOWN. The current owner-scoped search does not confirm the same repository ID under that name; preserve the old identity as historical and do not infer a rename."
     }
   ],
   "public_registry_privacy": {
