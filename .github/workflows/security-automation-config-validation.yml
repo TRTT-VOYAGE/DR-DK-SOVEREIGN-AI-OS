@@ -55,9 +55,7 @@ jobs:
           manifest_data = JSON.parse(File.read(racing_manifest))
           lock_data = JSON.parse(File.read(racing_lockfile))
           abort "Racing package-lock.json must use lockfileVersion 3" unless lock_data["lockfileVersion"] == 3
-          abort "Racing package-lock.json root package identity must match package.json" unless
-            lock_data.dig("packages", "", "name") == manifest_data["name"] &&
-            lock_data.dig("packages", "", "version") == manifest_data["version"]
+          abort "Racing package-lock.json root package identity must match package.json" unless lock_data.dig("packages", "", "name") == manifest_data["name"] && lock_data.dig("packages", "", "version") == manifest_data["version"]
           config.fetch("updates").each do |entry|
             abort "Every ecosystem must use weekly updates" unless entry.dig("schedule", "interval") == "weekly"
             abort "Every ecosystem must cap open PRs at five" unless entry.fetch("open-pull-requests-limit") == 5
