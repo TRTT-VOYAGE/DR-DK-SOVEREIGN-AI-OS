@@ -21,8 +21,10 @@ def validate(registry: dict[str, Any], engine_map: dict[str, Any]) -> list[str]:
         return ["engine_map must be an object"]
 
     records = registry.get("repository_records")
-    if not isinstance(records, list) or any(not isinstance(item, dict) for item in records):
-        return ["repository_records must be an array of objects"]
+    if not isinstance(records, list):
+        return ["repository_records must be an array"]
+    if any(not isinstance(item, dict) for item in records):
+        return ["repository_records must contain only objects"]
 
     reconciliation = registry.get("inventory_reconciliation")
     if not isinstance(reconciliation, dict):
@@ -36,7 +38,7 @@ def validate(registry: dict[str, Any], engine_map: dict[str, Any]) -> list[str]:
     if not isinstance(public_count, int) or public_count < 0:
         errors.append("public_record_count must be a non-negative integer")
     elif len(records) != public_count or registry.get("inventory_count") != public_count:
-        errors.append("public registry count must match public_record_count and inventory_count")
+        errors.append("active inventory count must match public_record_count and inventory_count")
     if not isinstance(private_count, int) or private_count < 0:
         errors.append("private_repository_count must be a non-negative aggregate integer")
     if isinstance(public_count, int) and isinstance(private_count, int):
@@ -149,7 +151,7 @@ def validate(registry: dict[str, Any], engine_map: dict[str, Any]) -> list[str]:
                 and engine.get("repository_reference_status") == "private_identity_redacted"
             )
             if not (blocked_historical or private_redacted):
-                errors.append(f"engine references unknown or unverified repository: {engine_id}")
+                errors.append(f"engine references unknown repository or unverified repository: {engine_id}")
         if engine.get("runtime_enabled") is not False:
             errors.append(f"engine runtime must remain disabled: {engine_id}")
         if not isinstance(engine.get("connection_mode"), str) or not engine["connection_mode"].strip():
