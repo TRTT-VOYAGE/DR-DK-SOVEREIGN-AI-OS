@@ -151,7 +151,7 @@ def validate(registry: dict[str, Any], engine_map: dict[str, Any]) -> list[str]:
                 and engine.get("repository_reference_status") == "private_identity_redacted"
             )
             if not (blocked_historical or private_redacted):
-                errors.append(f"engine references unknown repository or unverified repository: {engine_id}")
+                errors.append(f"engine references unknown repository (unknown or unverified repository): {engine_id}")
         if engine.get("runtime_enabled") is not False:
             errors.append(f"engine runtime must remain disabled: {engine_id}")
         if not isinstance(engine.get("connection_mode"), str) or not engine["connection_mode"].strip():
