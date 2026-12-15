@@ -9,8 +9,11 @@ on:
       - ".github/workflows/d1-readiness-ci.yml"
       - "governance/registry/**"
       - "governance/contracts/**"
+      - "governance/docs/D1-OPERATIONS-AND-COST-READINESS.md"
       - "operations/scripts/validate_engine_registry.py"
+      - "operations/scripts/validate_trigger_execution_contract.py"
       - "operations/tests/test_validate_engine_registry.py"
+      - "operations/tests/test_trigger_execution_contract.py"
       - "operations/tests/test_os_ai_worker.py"
 
 permissions:
@@ -38,9 +41,16 @@ jobs:
           python -m json.tool governance/registry/repositories.json > /dev/null
           python -m json.tool governance/registry/engine-map.json > /dev/null
           python -m json.tool governance/contracts/engine-integration.schema.json > /dev/null
+          python -m json.tool governance/contracts/trigger-execution-reliability.contract.json > /dev/null
 
       - name: Validate repository registry and engine contracts
         run: python operations/scripts/validate_engine_registry.py
+
+      - name: Validate trigger execution reliability contract
+        run: python operations/scripts/validate_trigger_execution_contract.py
+
+      - name: Run trigger execution contract tests
+        run: python -m unittest discover -s operations/tests -p "test_trigger_execution_contract.py" -v
 
       - name: Run registry contract tests
         run: python -m unittest discover -s operations/tests -p "test_validate_engine_registry.py" -v
