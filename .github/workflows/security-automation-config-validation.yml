@@ -46,8 +46,11 @@ jobs:
 
           abort "Dependabot schema version must be 2" unless config.fetch("version") == 2
           abort "Dependabot ecosystem paths do not match inspected manifests" unless actual == expected
-          racing_manifest = "apps/workspaces/games-simulation/trtt-world-racing/package.json"
+          racing_directory = "apps/workspaces/games-simulation/trtt-world-racing"
+          racing_manifest = File.join(racing_directory, "package.json")
+          racing_lockfile = File.join(racing_directory, "package-lock.json")
           abort "Racing npm directory must contain package.json" unless File.file?(racing_manifest)
+          abort "Racing npm directory must contain package-lock.json" unless File.file?(racing_lockfile)
           config.fetch("updates").each do |entry|
             abort "Every ecosystem must use weekly updates" unless entry.dig("schedule", "interval") == "weekly"
             abort "Every ecosystem must cap open PRs at five" unless entry.fetch("open-pull-requests-limit") == 5
