@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DR-DK Provider Result Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "provider_id", "model_id", "status", "latency_ms", "failure_code"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "provider_id": {"type": "string", "minLength": 1},
+    "model_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["success", "unavailable", "rejected", "invalid_response", "timeout"]},
+    "latency_ms": {"type": ["integer", "null"], "minimum": 0},
+    "failure_code": {"type": ["string", "null"]},
+    "usage": {"type": ["object", "null"], "additionalProperties": false, "properties": {"input_tokens": {"type": ["integer", "null"], "minimum": 0}, "output_tokens": {"type": ["integer", "null"], "minimum": 0}}}
+  }
+}

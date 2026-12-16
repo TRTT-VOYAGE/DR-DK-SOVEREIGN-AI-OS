@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DR-DK Model Provider Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "system", "default_runtime_enabled", "default_route", "providers", "cloud_api_providers", "cloud_gpu_providers", "policy"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "registry_id": {"const": "DRDK-MODEL-PROVIDERS"},
+    "system": {"const": "DR-DK-SOVEREIGN-AI-OS"},
+    "default_runtime_enabled": {"const": false},
+    "default_route": {"const": "blocked_until_explicit_activation"},
+    "providers": {"type": "array", "items": {"$ref": "#/$defs/provider"}},
+    "cloud_api_providers": {"type": "array", "maxItems": 0},
+    "cloud_gpu_providers": {"type": "array", "maxItems": 0},
+    "policy": {"type": "object", "additionalProperties": false, "required": ["unknown_provider", "automatic_external_fallback", "private_or_restricted_external_transfer", "paid_resources_without_owner_approval", "secret_values_in_registry"], "properties": {
+      "unknown_provider": {"const": "reject"},
+      "automatic_external_fallback": {"const": false},
+      "private_or_restricted_external_transfer": {"const": "deny"},
+      "paid_resources_without_owner_approval": {"const": "deny"},
+      "secret_values_in_registry": {"const": false}
+    }}
+  },
+  "$defs": {
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider_id", "service_type", "adapter", "status", "runtime_enabled", "endpoint_policy", "allowed_hosts", "allowed_schemes", "allowed_data_classes", "secrets_required", "paid_resource", "region", "approval_reference", "notes"],
+      "properties": {
+        "provider_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "service_type": {"const": "local_model_runtime"},
+        "adapter": {"type": "string", "minLength": 1},
+        "status": {"enum": ["candidate", "review_required", "approved_disabled", "active", "suspended", "retired"]},
+        "runtime_enabled": {"const": false},
+        "endpoint_policy": {"const": "loopback_only"},
+        "allowed_hosts": {"type": "array", "const": ["127.0.0.1", "localhost", "::1"]},
+        "allowed_schemes": {"type": "array", "const": ["http"]},
+        "allowed_data_classes": {"type": "array", "items": {"enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"]}, "uniqueItems": true},
+        "secrets_required": {"const": false},
+        "paid_resource": {"const": false},
+        "region": {"type": ["string", "null"]},
+        "approval_reference": {"type": "string", "minLength": 1},
+        "notes": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
