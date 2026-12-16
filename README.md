@@ -150,6 +150,17 @@ Browse the [six-domain application workspace index](apps/workspaces/README.md) o
 
 ## Automated GitOps & AI-Driven Workflow
 
+<div align="center">
+
+<a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/Flow.jpeg">
+  <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/Flow.jpeg" alt="DR-DK SOVEREIGN AI OS — Governed Workflow Flowchart" width="100%" />
+</a>
+
+<sub>Canonical workflow artwork · Source: DR-DK SOVEREIGN AI OS / Flow.jpeg</sub>
+
+</div>
+
+
 **Repository role:** governed software factory and orchestration control plane. Product-specific CRM runtime belongs in ClientFlow; editorial production belongs in Publishing Website; this repository coordinates, verifies and prepares changes.
 
 ### Operating lifecycle
