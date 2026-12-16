@@ -87,7 +87,7 @@ Browse the [six-domain application workspace index](apps/workspaces/README.md) o
 - Not implied: repository-wide write permission, automatic merge, production deployment, secret access or live external integrations.
 
 ### Quality and evidence gates
-Record each relevant capability as IMPLEMENTED, PARTIAL, PLANNED, NOT TESTED or BLOCKED. Report checks as PASS, FAIL, NOT TESTED, NOT VERIFIED or BLOCKED. A README or workflow definition is not proof of a working runtime. Include branch, commit SHA, changed paths, exact test commands/results, workflow links/status, PR URL and remaining blockers.
+Record each relevant capability as IMPLEMENTED, PARTIAL, PLANNED, NOT TESTED or BLOCKED. Report checks as PASS, FAIL, NOT TESTED, NOT VERIFIED or BLOCKED. A README or workflow definition is not proof of a working runtime. Include branch, commit SHA, changed paths, exact test commands/results, PR URL and remaining blockers.
 
 ### Owner approval boundary
 The Owner retains merge, deployment, repository-setting, secret, destructive-operation and external-service approval. Never claim an operation succeeded without a verifiable GitHub or service result.
