@@ -3,12 +3,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.compute_readiness_probe import (
-    _linux_drm_gpus,
-    _memory_bytes,
-    build_report,
-    parse_nvidia_smi_csv,
-)
+try:
+    from scripts.compute_readiness_probe import (
+        _linux_drm_gpus, _memory_bytes, build_report, parse_nvidia_smi_csv,
+    )
+except ModuleNotFoundError:
+    from operations.scripts.compute_readiness_probe import (
+        _linux_drm_gpus, _memory_bytes, build_report, parse_nvidia_smi_csv,
+    )
 
 
 class ComputeReadinessProbeTests(unittest.TestCase):
