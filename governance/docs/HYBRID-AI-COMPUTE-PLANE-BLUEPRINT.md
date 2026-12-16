@@ -1,11 +1,11 @@
 # Hybrid AI Compute Plane — Architecture Blueprint
 
-**Project:** DR-TRTT-OPS-001  
-**System:** DR-DK SOVEREIGN AI OS  
-**Owner:** Abu Taher  
-**AI execution role:** Diamond King — scoped worker under Owner direction  
-**Status:** Proposed architecture; implementation and activation require separate Owner approval  
-**Runtime default:** `runtime_enabled = false`
+- **Project:** DR-TRTT-OPS-001
+- **System:** DR-DK SOVEREIGN AI OS
+- **Owner:** Abu Taher
+- **AI execution role:** Diamond King — scoped worker under Owner direction
+- **Status:** Proposed architecture; implementation and activation require separate Owner approval
+- **Runtime default:** `runtime_enabled = false`
 
 > **HUMAN-GOVERNED · AI-EXECUTED · GITHUB-VERIFIED**
 
