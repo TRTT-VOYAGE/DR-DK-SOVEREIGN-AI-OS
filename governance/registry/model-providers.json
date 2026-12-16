@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "registry_id": "DRDK-MODEL-PROVIDERS",
+  "system": "DR-DK-SOVEREIGN-AI-OS",
+  "default_runtime_enabled": false,
+  "default_route": "blocked_until_explicit_activation",
+  "providers": [
+    {
+      "provider_id": "ollama-local",
+      "service_type": "local_model_runtime",
+      "adapter": "model_provider.OllamaProvider",
+      "status": "approved_disabled",
+      "runtime_enabled": false,
+      "endpoint_policy": "loopback_only",
+      "allowed_hosts": ["127.0.0.1", "localhost", "::1"],
+      "allowed_schemes": ["http"],
+      "allowed_data_classes": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"],
+      "secrets_required": false,
+      "paid_resource": false,
+      "region": null,
+      "approval_reference": "governance/docs/T-41-MODEL-PROVIDER-ADAPTER.md",
+      "notes": "Existing local Ollama adapter only. Registry presence does not enable runtime."
+    }
+  ],
+  "cloud_api_providers": [],
+  "cloud_gpu_providers": [],
+  "policy": {
+    "unknown_provider": "reject",
+    "automatic_external_fallback": false,
+    "private_or_restricted_external_transfer": "deny",
+    "paid_resources_without_owner_approval": "deny",
+    "secret_values_in_registry": false
+  }
+}

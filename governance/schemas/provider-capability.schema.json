@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DR-DK Provider Capability Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "provider_id", "compute_mode", "accelerator_vendor", "accelerator_runtime", "vram_bytes", "system_memory_bytes", "context_limit", "max_request_bytes", "region", "data_residency", "estimated_cost", "currency", "provider_status"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "provider_id": {"type": "string", "minLength": 1},
+    "compute_mode": {"enum": ["cpu", "local_gpu", "hosted_api", "cloud_gpu"]},
+    "accelerator_vendor": {"type": ["string", "null"]},
+    "accelerator_runtime": {"type": ["string", "null"]},
+    "vram_bytes": {"type": ["integer", "null"], "minimum": 0},
+    "system_memory_bytes": {"type": ["integer", "null"], "minimum": 0},
+    "context_limit": {"type": ["integer", "null"], "minimum": 1},
+    "max_request_bytes": {"type": ["integer", "null"], "minimum": 1},
+    "region": {"type": ["string", "null"]},
+    "data_residency": {"type": ["string", "null"]},
+    "estimated_cost": {"type": ["number", "null"], "minimum": 0},
+    "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+    "provider_status": {"enum": ["candidate", "review_required", "approved_disabled", "active", "suspended", "retired"]}
+  }
+}
