@@ -1,15 +1,17 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 try:
     from scripts.compute_readiness_probe import (
-        _linux_drm_gpus, _memory_bytes, build_report, parse_nvidia_smi_csv,
+        _android_vendor, _linux_drm_gpus, _memory_bytes, build_report, collect_android_gpu_devices, collect_android_metadata, parse_nvidia_smi_csv,
     )
 except ModuleNotFoundError:
     from operations.scripts.compute_readiness_probe import (
-        _linux_drm_gpus, _memory_bytes, build_report, parse_nvidia_smi_csv,
+        _android_vendor, _linux_drm_gpus, _memory_bytes, build_report,
+        collect_android_gpu_devices, collect_android_metadata, parse_nvidia_smi_csv,
     )
 
 
@@ -43,6 +45,41 @@ class ComputeReadinessProbeTests(unittest.TestCase):
         self.assertEqual(devices[0]["vendor"], "AMD")
         self.assertEqual(devices[0]["name"], "AMD Test Adapter")
         self.assertEqual(devices[0]["vram_bytes"], 4 * 1024**3)
+
+
+    def test_android_vendor_mapping_is_conservative(self):
+        self.assertEqual(_android_vendor("Adreno 740"), "Qualcomm")
+        self.assertEqual(_android_vendor("Mali-G710"), "ARM")
+        self.assertEqual(_android_vendor("PowerVR Rogue"), "Imagination")
+        self.assertEqual(_android_vendor("unknown renderer"), "UNKNOWN")
+
+    def test_android_sysfs_gpu_model_does_not_invent_vram(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            gpu_model = root / "sys/class/kgsl/kgsl-3d0/gpu_model"
+            gpu_model.parent.mkdir(parents=True)
+            gpu_model.write_text("Adreno (TM) 740", encoding="utf-8")
+            devices = collect_android_gpu_devices(root=root)
+        self.assertEqual(len(devices), 1)
+        self.assertEqual(devices[0]["vendor"], "Qualcomm")
+        self.assertIsNone(devices[0]["vram_bytes"])
+        self.assertEqual(devices[0]["source"], "android-sysfs")
+
+    def test_android_metadata_reads_only_allowlisted_properties(self):
+        values = {
+            "ro.build.version.release": "15",
+            "ro.build.version.sdk": "35",
+            "ro.product.cpu.abi": "arm64-v8a",
+            "ro.soc.model": "Example SoC",
+            "ro.board.platform": "example-platform",
+        }
+        def fake_runner(command, timeout):
+            return values.get(command[1], "")
+        with patch.dict("os.environ", {"ANDROID_ROOT": "/system"}, clear=False):
+            metadata = collect_android_metadata(runner=fake_runner)
+        self.assertEqual(metadata["android_version"], "15")
+        self.assertEqual(metadata["cpu_abi"], "arm64-v8a")
+        self.assertNotIn("serial", json.dumps(metadata).lower())
 
     def test_missing_gpu_is_unknown_not_reported_as_absent(self):
         report = build_report(system="UnsupportedOS", cpu_count=4, memory_bytes=0, gpus=[])

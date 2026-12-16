@@ -21,13 +21,26 @@ python operations/scripts/compute_readiness_probe.py --json
 
 The script uses Python's standard library only. It does not require installation of packages, drivers or models.
 
-## Detection sources
+## Android / Termux support
 
-- CPU: Python/platform metadata and logical processor count.
+The probe detects Android when standard Android environment markers or the read-only `getprop` utility are present. On Termux, run it from the repository root with Python available:
+
+```bash
+python operations/scripts/compute_readiness_probe.py
+python operations/scripts/compute_readiness_probe.py --json
+```
+
+Android metadata is restricted to an allowlist: Android release / SDK, CPU ABI, SoC model and board platform. It does not read serial numbers, Android ID, IMEI, phone number, contacts or installed-app lists. GPU model detection checks a small set of known KGSL / Mali sysfs nodes and, if unavailable, limited EGL / Vulkan implementation properties. Qualcomm Adreno, ARM Mali, Imagination PowerVR and Samsung Xclipse families may be identified when the device exposes them.
+
+Most Android phones use unified/shared memory. The probe deliberately reports dedicated VRAM as `null` unless a supported source exposes an explicit dedicated-memory value; it does not mistake system RAM for VRAM. GPU model / memory may remain `UNKNOWN` on vendor builds that hide these interfaces.
+
+
+- CPU: Python/platform metadata and logical processor count; Android CPU ABI and SoC metadata where exposed.
 - System RAM: Linux `/proc/meminfo`, with a POSIX `sysconf` fallback.
 - NVIDIA: fixed read-only `nvidia-smi` query for GPU name, total memory and driver version.
 - Linux AMD / Intel / NVIDIA fallback: DRM sysfs device metadata, including dedicated VRAM only when the kernel exposes it.
 - macOS: `system_profiler SPDisplaysDataType -json` when available.
+- Android / Termux: allowlisted `getprop` metadata and known KGSL / Mali GPU nodes, with conservative EGL / Vulkan fallback.
 - Other platforms: CPU/RAM may be reported; GPU status remains `UNKNOWN` when no supported source is available.
 
 The probe does not equate shared system memory with dedicated VRAM. It does not query serial numbers, GPU UUIDs, hostnames, usernames or filesystem paths. It does not enumerate network devices or contact external endpoints.
