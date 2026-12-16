@@ -5,6 +5,8 @@
 
 <img src="TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png" alt="TRTT Voyage Cosmic GitOps Crown — the 104-repository universe, with the Diamond King crown at the centre and a human-governed GitOps workflow" width="100%" />
 
+**YOU BRING THE VISION. I HANDLE THE EXECUTION. GITHUB PROVIDES THE PROOF.**
+
 ### 🔥🦅👑💎 TRTT VOYAGE — COSMIC GITOPS CROWN
 
 **104 REPOSITORIES · ONE UNIVERSE · SIX OPERATING HUBS · TRUTH BEFORE HYPE**
