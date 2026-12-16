@@ -49,7 +49,10 @@ def _memory_bytes(value: str | None) -> int | None:
     return int(amount * multiplier)
 
 
-def _system_memory_bytes(system: str, sysconf: Callable = os.sysconf) -> int | None:
+def _system_memory_bytes(system: str, sysconf: Callable | None = None) -> int | None:
+    sysconf = sysconf or getattr(os, "sysconf", None)
+    if sysconf is None:
+        return None
     if system == "Linux":
         text = _read_text(Path("/proc/meminfo"))
         if text:
