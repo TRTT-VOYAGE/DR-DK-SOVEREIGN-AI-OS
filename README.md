@@ -206,3 +206,10 @@ These six official hub artwork previews link directly to the corresponding hub's
 </div>
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+
+## Repository System Map
+
+![DR-DK SOVEREIGN AI OS system map](assets/diagrams/sovereign-os.svg)
+
+This repository-specific diagram summarizes intended responsibilities and governance boundaries. It is conceptual documentation only; it does not claim that external integrations, security controls, tests, or production deployment are live or verified.
