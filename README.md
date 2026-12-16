@@ -48,6 +48,12 @@ The central directory provides a public discovery path to this repository. This 
 
 [Inspect the public Spider Web registry](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
 
+### Spider Web System Map
+
+[![TRTT Voyage Spider Web system map]( https://raw.githubusercontent.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/main/SYSTEM%20MAP.jpeg )](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-/blob/main/SYSTEM%20MAP.jpeg)
+
+This visual is an ecosystem/discovery reference. It does not assert runtime integration, shared data, deployment coupling or technical dependency between repositories.
+
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
 [Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
