@@ -10,7 +10,8 @@ try:
     )
 except ModuleNotFoundError:
     from operations.scripts.compute_readiness_probe import (
-        _linux_drm_gpus, _memory_bytes, build_report, parse_nvidia_smi_csv,
+        _android_vendor, _linux_drm_gpus, _memory_bytes, build_report,
+        collect_android_gpu_devices, collect_android_metadata, parse_nvidia_smi_csv,
     )
 
 
