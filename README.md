@@ -34,6 +34,66 @@ This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs sha
 | Discovery | [GitHub SEO Spider Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Discovery |
 | Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Governance |
 
+
+## Canonical Layered System Map — Owner Governance
+
+This section is the operational orientation reference for AI-assisted work in the TRTT Voyage repository network. It describes authority, hub responsibilities and workflow boundaries; it is not proof that every listed repository is technically integrated or operational.
+
+### Layer 0 — Human Owner
+
+**Owner: Abu Taher (TRTTVOYAGE).**
+
+- The Owner sets priorities, authorizes scoped work, reviews pull requests and alone approves merges.
+- No AI agent or automation may merge a pull request on the Owner's behalf.
+- Deployment, publishing, repository settings, secrets, destructive actions and external-service changes require the applicable explicit Owner authorization.
+- If scope, ownership, dependency or authorization is unclear, stop and request clarification.
+
+### Layer 1 — Six Operating Hubs
+
+| Hub | Canonical repository | Primary responsibility |
+|---|---|---|
+| Factory / OS | [DR-DK SOVEREIGN AI OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | AI-OS coordination, governed GitOps workflow, shared operating architecture and evidence |
+| Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner authority, AI execution boundaries, policies, schemas and governance contracts |
+| CRM Product | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | Client and sales workflows, invoices, and business reports |
+| Discovery | [GitHub-SEO-Spider-Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Public repository discovery, navigation and SEO-oriented presentation |
+| Publishing | [TRTT Voyage Publishing Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Public website and editorial publishing experience |
+| Presentation | [TRTT Voyage Blogger Theme Design Center](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Blogger theme and presentation design work |
+
+These are portfolio operating roles. A hub relationship or directory link does not by itself establish an API, runtime, shared-data, package, deployment or workflow dependency.
+
+### Layer 2 — Supporting Repositories
+
+The public Spider Web registry records **104 non-fork repository records returned on 2026-12-16**, with **89 public records included**. Private repository identifiers and metadata are intentionally excluded from the public registry. The six hub roles are part of this portfolio, not six additional repositories. Treat these figures as a dated registry observation, not a permanent live count.
+
+- Each repository must have a documented primary purpose, owner boundary and evidence source.
+- Keep each repository focused on its own responsibility; do not move another repository's core product logic into this repository.
+- Cross-repository collaboration is allowed only through an explicitly documented interface, API, workflow, schema or other approved contract.
+- Classify unknown repositories only after inspecting their own README and relevant source. Do not infer technical dependencies from names, diagrams or directory links.
+- Example: ClientFlow owns its CRM and invoice product logic. DR-DK may coordinate or govern work, but must not silently become the ClientFlow product runtime.
+
+### Layer 3 — Governed GitOps Pipeline
+
+`Human Idea → AI Inspect & Plan → Owner Authorization → Feature Branch → Implement → Test → Pull Request + Evidence → Abu Taher Review → Owner Merge → Authorized Deploy → Post-Deploy Verify`
+
+- AI may inspect, plan, implement within authorization, test, document and prepare pull requests.
+- The Owner reviews and merges. AI must never merge.
+- Deployment happens only when explicitly authorized and available; a merged PR does not automatically prove a successful deployment.
+- Record exact repository, branch, commit SHA, changed paths, checks, PR URL and verification results.
+- Use evidence labels such as `PASS`, `FAIL`, `NOT TESTED`, `NOT VERIFIED`, `BLOCKED` and `TODO`. Never claim completion without evidence.
+
+### Mandatory AI Routing Instruction
+
+Before changing any repository:
+
+1. Identify its repository name, default branch and applicable local instructions (including `AGENTS.md` and governance files).
+2. Determine its hub role, primary responsibility and relevant dependencies from verified repository evidence.
+3. Confirm the requested change belongs to that repository and is authorized.
+4. Inspect existing work and open pull requests to avoid duplicate or conflicting changes.
+5. If the correct layer, ownership, dependency or authorization cannot be verified, stop and ask the Owner.
+6. Make only the scoped change, preserve unrelated content, test what can be tested, read back the result and report limitations honestly.
+
+**Governing principle: HUMAN LEADS. AI EXECUTES WITHIN AUTHORIZATION. GITHUB PROVIDES THE EVIDENCE.**
+
 ## Public Spider Web Connection
 
 [Explore DR-DK SOVEREIGN AI OS in the public TRTT Voyage Spider Web directory](https://trtt-voyage.github.io/TRTT-Voyage-Publishing-Website/spider-web.html).
