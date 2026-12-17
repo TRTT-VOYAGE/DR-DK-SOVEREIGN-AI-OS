@@ -1,4 +1,7 @@
+import sqlite3
+import tempfile
 import unittest
+from pathlib import Path
 
 from engine.compute.contracts import (
     ComputeCapabilities, ComputePolicy, ComputeRequest, DataClass, WorkUnit, WorkerLane,
@@ -6,7 +9,7 @@ from engine.compute.contracts import (
 from engine.compute.orchestrator import ComputeOrchestrator
 from engine.compute.router import decide_route
 from engine.compute.scheduler import TaskScheduler
-from engine.compute.telemetry import EvidenceLedger, EvidenceRecord
+from engine.compute.telemetry import EvidenceLedger, EvidenceRecord, SQLiteEvidenceLedger
 from engine.compute.contracts import WorkStatus
 
 
@@ -27,40 +30,31 @@ class ComputeRouterTests(unittest.TestCase):
         )
 
     def test_default_policy_blocks_runtime(self):
-        decision = decide_route(
-            ComputeRequest("req-1", DataClass.PUBLIC),
-            self.capabilities,
-        )
+        decision = decide_route(ComputeRequest("req-1", DataClass.PUBLIC), self.capabilities)
         self.assertFalse(decision.allowed)
         self.assertEqual(decision.reason_code, "RUNTIME_DISABLED")
         self.assertEqual(decision.route, "blocked")
 
     def test_provider_must_be_explicitly_active(self):
         decision = decide_route(
-            ComputeRequest("req-2", DataClass.PUBLIC),
-            self.capabilities,
-            self.enabled_policy,
-            provider_status="approved_disabled",
+            ComputeRequest("req-2", DataClass.PUBLIC), self.capabilities,
+            self.enabled_policy, provider_status="approved_disabled",
         )
         self.assertFalse(decision.allowed)
         self.assertEqual(decision.reason_code, "LOCAL_PROVIDER_NOT_ACTIVE")
 
     def test_restricted_data_is_blocked(self):
         decision = decide_route(
-            ComputeRequest("req-3", DataClass.RESTRICTED),
-            self.capabilities,
-            self.enabled_policy,
-            provider_status="active",
+            ComputeRequest("req-3", DataClass.RESTRICTED), self.capabilities,
+            self.enabled_policy, provider_status="active",
         )
         self.assertFalse(decision.allowed)
         self.assertEqual(decision.reason_code, "RESTRICTED_DATA_BLOCKED")
 
     def test_confidential_data_is_not_allowed_by_default_policy(self):
         decision = decide_route(
-            ComputeRequest("req-4", DataClass.CONFIDENTIAL),
-            self.capabilities,
-            self.enabled_policy,
-            provider_status="active",
+            ComputeRequest("req-4", DataClass.CONFIDENTIAL), self.capabilities,
+            self.enabled_policy, provider_status="active",
         )
         self.assertFalse(decision.allowed)
         self.assertEqual(decision.reason_code, "DATA_CLASS_NOT_ALLOWED")
@@ -68,8 +62,7 @@ class ComputeRouterTests(unittest.TestCase):
     def test_gpu_required_blocks_when_gpu_not_detected(self):
         decision = decide_route(
             ComputeRequest("req-5", DataClass.PUBLIC, requires_gpu=True),
-            ComputeCapabilities(logical_cpu_cores=4),
-            self.enabled_policy,
+            ComputeCapabilities(logical_cpu_cores=4), self.enabled_policy,
             provider_status="active",
         )
         self.assertFalse(decision.allowed)
@@ -78,9 +71,7 @@ class ComputeRouterTests(unittest.TestCase):
     def test_gpu_hint_never_claims_actual_accelerator_usage(self):
         decision = decide_route(
             ComputeRequest("req-6", DataClass.PUBLIC, requires_gpu=True),
-            self.capabilities,
-            self.enabled_policy,
-            provider_status="active",
+            self.capabilities, self.enabled_policy, provider_status="active",
         )
         self.assertTrue(decision.allowed)
         self.assertEqual(decision.accelerator_hint, "GPU_AVAILABLE_USAGE_NOT_VERIFIED")
@@ -88,9 +79,7 @@ class ComputeRouterTests(unittest.TestCase):
     def test_cost_limit_is_enforced(self):
         decision = decide_route(
             ComputeRequest("req-7", DataClass.PUBLIC, estimated_cost_usd=0.01),
-            self.capabilities,
-            self.enabled_policy,
-            provider_status="active",
+            self.capabilities, self.enabled_policy, provider_status="active",
         )
         self.assertFalse(decision.allowed)
         self.assertEqual(decision.reason_code, "COST_LIMIT_EXCEEDED")
@@ -152,23 +141,58 @@ class TaskSchedulerTests(unittest.TestCase):
 
 
 class EvidenceAndOrchestratorTests(unittest.TestCase):
+    def make_record(self, event_id="evt-1"):
+        return EvidenceRecord(
+            event_id=event_id, request_id="req-1", policy_version="1.0",
+            route="blocked", status="BLOCKED", reason_code="RUNTIME_DISABLED",
+            timestamp_utc="2026-12-17T00:00:00Z",
+        )
+
     def test_evidence_export_contains_only_redacted_metadata(self):
         ledger = EvidenceLedger()
-        ledger.append(EvidenceRecord(
-            event_id="evt-1",
-            request_id="req-1",
-            policy_version="1.0",
-            route="blocked",
-            status="BLOCKED",
-            reason_code="RUNTIME_DISABLED",
-            timestamp_utc="2026-12-17T00:00:00Z",
-        ))
+        ledger.append(self.make_record())
         exported = ledger.export()
         self.assertEqual(len(exported), 1)
         self.assertNotIn("prompt", exported[0])
         self.assertNotIn("completion", exported[0])
         self.assertNotIn("secret", exported[0])
         self.assertEqual(len(ledger.records), 1)
+
+    def test_sqlite_evidence_survives_reopen(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "evidence.sqlite3"
+            with SQLiteEvidenceLedger(database) as ledger:
+                ledger.append(self.make_record())
+            with SQLiteEvidenceLedger(database) as reopened:
+                self.assertEqual(reopened.records, (self.make_record(),))
+                self.assertNotIn("prompt", reopened.export()[0])
+                self.assertNotIn("completion", reopened.export()[0])
+
+    def test_sqlite_evidence_rejects_update_and_delete(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "evidence.sqlite3"
+            with SQLiteEvidenceLedger(database) as ledger:
+                ledger.append(self.make_record())
+                with self.assertRaisesRegex(sqlite3.IntegrityError, "append-only"):
+                    ledger._connection.execute(
+                        "UPDATE compute_evidence SET status='CHANGED' WHERE event_id='evt-1'"
+                    )
+                with self.assertRaisesRegex(sqlite3.IntegrityError, "append-only"):
+                    ledger._connection.execute(
+                        "DELETE FROM compute_evidence WHERE event_id='evt-1'"
+                    )
+                self.assertEqual(len(ledger.records), 1)
+
+    def test_sqlite_evidence_rejects_duplicate_event_ids(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with SQLiteEvidenceLedger(Path(directory) / "evidence.sqlite3") as ledger:
+                ledger.append(self.make_record())
+                with self.assertRaises(sqlite3.IntegrityError):
+                    ledger.append(self.make_record())
+
+    def test_sqlite_evidence_requires_a_durable_path(self):
+        with self.assertRaisesRegex(ValueError, "filesystem"):
+            SQLiteEvidenceLedger(":memory:")
 
     def test_orchestrator_keeps_runtime_disabled_by_default(self):
         orchestrator = ComputeOrchestrator(ComputeCapabilities(logical_cpu_cores=4))
@@ -178,8 +202,7 @@ class EvidenceAndOrchestratorTests(unittest.TestCase):
 
     def test_orchestrator_can_run_only_registered_local_handlers(self):
         orchestrator = ComputeOrchestrator(
-            ComputeCapabilities(logical_cpu_cores=4),
-            ComputePolicy(max_concurrency=2),
+            ComputeCapabilities(logical_cpu_cores=4), ComputePolicy(max_concurrency=2),
         )
         units = (WorkUnit("work-1", WorkerLane.EVIDENCE, "safe-handler"),)
         outcomes = orchestrator.run_work_units(units, {"safe-handler": lambda _payload: "recorded"})
