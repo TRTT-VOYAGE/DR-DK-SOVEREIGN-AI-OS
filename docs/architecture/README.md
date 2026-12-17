@@ -4,9 +4,9 @@ This page is the architecture reference for the repository's human-governed, AI-
 
 ## Workflow map
 
-![DR-DK SOVEREIGN AI OS — Governed Workflow Flowchart](../../Flow.jpeg)
+![DR-DK SOVEREIGN AI OS — Governed Workflow Flowchart](https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/Flow.jpeg)
 
-**Canonical artwork:** [Flow.jpeg](../../Flow.jpeg)  
+**Canonical artwork:** [Flow.jpeg](https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/Flow.jpeg)  
 **Source file:** [Open the image on GitHub](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/Flow.jpeg)
 
 ## Delivery lifecycle
@@ -34,9 +34,9 @@ Use **PASS**, **FAIL**, **NOT TESTED**, **NOT VERIFIED**, **BLOCKED** and **TODO
 
 ## Related entry points
 
-- [Repository README](../../README.md)
-- [Repository instructions](../../AGENTS.md)
-- [Canonical workflow artwork](../../Flow.jpeg)
+- [Repository README](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/README.md)
+- [Repository instructions](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/AGENTS.md)
+- [Canonical workflow artwork](https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/Flow.jpeg)
 
 ---
 
