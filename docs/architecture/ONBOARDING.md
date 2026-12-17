@@ -1,8 +1,8 @@
 # Contributor Onboarding — Governed GitOps Workflow
 
-![DR-DK SOVEREIGN AI OS — Governed Workflow Flowchart](../../Flow.jpeg)
+![DR-DK SOVEREIGN AI OS — Governed Workflow Flowchart](https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/Flow.jpeg)
 
-**Canonical artwork:** [Flow.jpeg](../../Flow.jpeg)
+**Canonical artwork:** [Flow.jpeg](https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/Flow.jpeg)
 
 ## Start with the authority boundary
 
