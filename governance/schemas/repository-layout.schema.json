@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/governance/schemas/repository-layout.schema.json",
+  "title": "DR-DK Repository Layout Manifest",
+  "description": "Validates the public-safe directory placement manifest for DR-DK SOVEREIGN AI OS.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_id",
+    "repository",
+    "owner",
+    "ai_engineering_partner",
+    "status",
+    "canonical_references",
+    "root_policy",
+    "cross_cutting_roots",
+    "domains",
+    "documentation_placement",
+    "conceptual_roles",
+    "private_boundary",
+    "future_public_fleet_plan",
+    "evidence_states"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "document_id": {
+      "const": "DRDK-ARCH-LAYOUT-001"
+    },
+    "repository": {
+      "const": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+    },
+    "owner": {
+      "const": "ABU TAHER"
+    },
+    "ai_engineering_partner": {
+      "const": "DIAMOND KING"
+    },
+    "status": {
+      "const": "DOCUMENTED_TARGET_LAYOUT_NOT_RUNTIME_PROOF"
+    },
+    "canonical_references": {
+      "type": "object",
+      "required": [
+        "constitution",
+        "repository_instructions",
+        "placement_contract",
+        "layout_schema",
+        "visual_map"
+      ],
+      "properties": {
+        "constitution": {
+          "type": "string",
+          "format": "uri"
+        },
+        "repository_instructions": {
+          "type": "string"
+        },
+        "placement_contract": {
+          "type": "string"
+        },
+        "layout_schema": {
+          "type": "string"
+        },
+        "visual_map": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "root_policy": {
+      "type": "object",
+      "required": [
+        "no_new_arbitrary_root_files",
+        "preserve_consumer_required_entrypoints",
+        "move_existing_paths_only_with_consumer_audit_and_tested_migration",
+        "root_site_docs_surface",
+        "canonical_governance_docs"
+      ],
+      "properties": {
+        "no_new_arbitrary_root_files": {
+          "type": "boolean"
+        },
+        "preserve_consumer_required_entrypoints": {
+          "type": "boolean"
+        },
+        "move_existing_paths_only_with_consumer_audit_and_tested_migration": {
+          "type": "boolean"
+        },
+        "root_site_docs_surface": {
+          "type": "string"
+        },
+        "canonical_governance_docs": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cross_cutting_roots": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/pathPurpose"
+      }
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "purpose",
+          "children",
+          "keep_out"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "apps",
+              "engine",
+              "integrations",
+              "resources",
+              "governance",
+              "operations"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[a-z-]+/$"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 20
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keep_out": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "documentation_placement": {
+      "type": "object",
+      "required": [
+        "root_readme",
+        "canonical_policies_and_architecture",
+        "machine_readable_instances",
+        "machine_readable_schemas",
+        "site_facing_docs",
+        "dated_execution_evidence"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "conceptual_roles": {
+      "type": "object",
+      "required": [
+        "gup",
+        "spider_web",
+        "gpu_style",
+        "king_npu"
+      ],
+      "properties": {
+        "gup": {
+          "$ref": "#/$defs/role"
+        },
+        "spider_web": {
+          "$ref": "#/$defs/role"
+        },
+        "gpu_style": {
+          "$ref": "#/$defs/role"
+        },
+        "king_npu": {
+          "$ref": "#/$defs/role"
+        }
+      },
+      "additionalProperties": false
+    },
+    "private_boundary": {
+      "type": "object",
+      "required": [
+        "private_vault_is_separate",
+        "private_vault_source_may_be_copied_here",
+        "private_repository_inventory_may_be_published_here",
+        "secret_values_may_be_committed",
+        "public_engine_brain_is_a_private_vault_mirror"
+      ],
+      "properties": {
+        "private_vault_is_separate": {
+          "const": true
+        },
+        "private_vault_source_may_be_copied_here": {
+          "const": false
+        },
+        "private_repository_inventory_may_be_published_here": {
+          "const": false
+        },
+        "secret_values_may_be_committed": {
+          "const": false
+        },
+        "public_engine_brain_is_a_private_vault_mirror": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "future_public_fleet_plan": {
+      "type": "object",
+      "required": [
+        "owner_stated_public_target",
+        "inventory_status",
+        "private_repositories_in_public_scope",
+        "master_pr_location",
+        "master_controller_workflow_updates_per_master_pr",
+        "first_run",
+        "child_pr_policy",
+        "direct_default_branch_writes",
+        "owner_merges",
+        "live_status_requires_runtime_evidence",
+        "implementation_status"
+      ],
+      "properties": {
+        "owner_stated_public_target": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inventory_status": {
+          "type": "string"
+        },
+        "private_repositories_in_public_scope": {
+          "const": false
+        },
+        "master_pr_location": {
+          "const": "PRIVATE_VAULT_ONLY"
+        },
+        "master_controller_workflow_updates_per_master_pr": {
+          "const": 1
+        },
+        "first_run": {
+          "const": "READ_ONLY_DRY_AUDIT"
+        },
+        "child_pr_policy": {
+          "type": "string"
+        },
+        "direct_default_branch_writes": {
+          "const": false
+        },
+        "owner_merges": {
+          "const": true
+        },
+        "live_status_requires_runtime_evidence": {
+          "const": true
+        },
+        "implementation_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_states": {
+      "type": "array",
+      "minItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "pathPurpose": {
+      "type": "object",
+      "required": [
+        "path",
+        "purpose"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "role": {
+      "type": "object",
+      "required": [
+        "responsibility",
+        "status"
+      ],
+      "properties": {
+        "responsibility": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

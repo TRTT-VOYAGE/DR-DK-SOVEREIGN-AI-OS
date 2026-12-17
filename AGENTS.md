@@ -1,6 +1,6 @@
 # AGENTS.md — DR-DK SOVEREIGN AI OS
 
-Read `docs/OWNER-MEMORY-AND-GITHUB-RULES.md` and relevant architecture/security rules before work.
+Read `governance/docs/OWNER-MEMORY-AND-GITHUB-RULES.md` and relevant architecture/security rules before work.
 
 - This repository is the governed engineering factory and GitOps/control-plane layer for TRTT-CLIENTFLOW; the product repository remains the source of truth for product runtime, customer data and behavior.
 - Abu Taher is the human Owner. AI prepares scoped changes and PRs; the Owner reviews and merges.

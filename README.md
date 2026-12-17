@@ -147,6 +147,17 @@ This artwork expresses the intended TRTT Voyage portfolio architecture: 104 repo
 
 Keep the root limited to GitHub-required files, repository entrypoints, and configuration files whose consumers require root-level paths. Repository policy documents live in `governance/repository-docs/`; shared brand imagery lives in `resources/brand/`. Deployment and runtime configuration files remain at root until their consumers are migrated and verified.
 
+## Repository Layout & KING-NPU Architecture
+
+The canonical placement contract, machine-readable manifest and original folder map are maintained together:
+
+- [Repository Layout & KING-NPU Architecture](governance/docs/DR-DK-REPOSITORY-LAYOUT-AND-KING-NPU-ARCHITECTURE.md)
+- [Machine-readable layout manifest](governance/config/repository-layout.manifest.json)
+- [Layout manifest schema](governance/schemas/repository-layout.schema.json)
+- [Original repository folder map](assets/diagrams/dr-dk-repository-layout.svg)
+
+This documents the existing six-domain structure. It does not claim that planned GUP, KING-NPU or public-fleet automation is already live.
+
 ## Truth boundary
 
 This change is structural organization only. It does not claim that every app or service is live or production-ready. Preserve source provenance, licences, tests and owner approval boundaries.

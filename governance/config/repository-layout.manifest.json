@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "DRDK-ARCH-LAYOUT-001",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "owner": "ABU TAHER",
+  "ai_engineering_partner": "DIAMOND KING",
+  "status": "DOCUMENTED_TARGET_LAYOUT_NOT_RUNTIME_PROOF",
+  "canonical_references": {
+    "constitution": "https://github.com/TRTT-VOYAGE/TheRules",
+    "repository_instructions": "AGENTS.md",
+    "placement_contract": "governance/docs/DR-DK-REPOSITORY-LAYOUT-AND-KING-NPU-ARCHITECTURE.md",
+    "layout_schema": "governance/schemas/repository-layout.schema.json",
+    "visual_map": "assets/diagrams/dr-dk-repository-layout.svg"
+  },
+  "root_policy": {
+    "no_new_arbitrary_root_files": true,
+    "preserve_consumer_required_entrypoints": true,
+    "move_existing_paths_only_with_consumer_audit_and_tested_migration": true,
+    "root_site_docs_surface": "docs/",
+    "canonical_governance_docs": "governance/docs/"
+  },
+  "cross_cutting_roots": [
+    {
+      "path": ".github/",
+      "purpose": "GitHub workflows, CODEOWNERS, templates and repository automation configuration."
+    },
+    {
+      "path": "docs/",
+      "purpose": "Site-facing and MkDocs documentation surface; canonical policies remain under governance/docs/."
+    },
+    {
+      "path": "assets/",
+      "purpose": "Original repository-owned brand assets and architecture diagrams."
+    }
+  ],
+  "domains": [
+    {
+      "id": "apps",
+      "path": "apps/",
+      "purpose": "First-party application workspaces and product-facing interfaces.",
+      "children": [
+        "workspaces/core-os/",
+        "workspaces/developer-tools/",
+        "workspaces/creator-media/",
+        "workspaces/travel-commerce/",
+        "workspaces/games-simulation/",
+        "workspaces/saas-mvp/"
+      ],
+      "keep_out": [
+        "shared runtime services",
+        "provider credentials",
+        "unrelated product source"
+      ]
+    },
+    {
+      "id": "engine",
+      "path": "engine/",
+      "purpose": "Shared runtime, AI agent bridge, brain components, compute, control plane, core, modules and developer infrastructure.",
+      "children": [
+        "agent-bridge/",
+        "brain/",
+        "compute/",
+        "control-plane/",
+        "core/",
+        "modules/",
+        "src/",
+        "supabase/",
+        "tools/",
+        "types/"
+      ],
+      "keep_out": [
+        "product-only UI",
+        "unreviewed upstream snapshots",
+        "private Vault source mirrors"
+      ]
+    },
+    {
+      "id": "integrations",
+      "path": "integrations/",
+      "purpose": "External service adapters, approved resource bridges and third-party provenance boundaries.",
+      "children": [
+        "TRTT-BUSINESS-OS/",
+        "godown-resource-modules/",
+        "payment-adapters/",
+        "third-party/"
+      ],
+      "keep_out": [
+        "unattributed copied code",
+        "secret values"
+      ]
+    },
+    {
+      "id": "resources",
+      "path": "resources/",
+      "purpose": "Shared non-runtime assets, brand, content, editorial material, templates, examples and knowledge.",
+      "children": [
+        "assets/",
+        "brand/",
+        "content/",
+        "diamond-king/",
+        "editorial/",
+        "examples/",
+        "templates/",
+        "wiki/"
+      ],
+      "keep_out": [
+        "executable runtime services",
+        "private personal memory"
+      ]
+    },
+    {
+      "id": "governance",
+      "path": "governance/",
+      "purpose": "Canonical policies, contracts, machine-readable configuration, schemas, inventories, registries and navigation.",
+      "children": [
+        "config/",
+        "contracts/",
+        "docs/",
+        "inventory/",
+        "navigation/",
+        "platform/",
+        "proposals/",
+        "registry/",
+        "repository-docs/",
+        "schemas/"
+      ],
+      "keep_out": [
+        "customer records",
+        "secret values",
+        "private Vault source"
+      ]
+    },
+    {
+      "id": "operations",
+      "path": "operations/",
+      "purpose": "Append-only operational memory, evidence, archives, benchmarks, probes, migrations, scripts and tests.",
+      "children": [
+        "archive/",
+        "benchmarks/",
+        "kings-trigger-probes/",
+        "memory/",
+        "migrations/",
+        "scripts/",
+        "tests/"
+      ],
+      "keep_out": [
+        "credentials",
+        "unredacted private data",
+        "disposable scratch files"
+      ]
+    }
+  ],
+  "documentation_placement": {
+    "root_readme": "README.md",
+    "canonical_policies_and_architecture": "governance/docs/",
+    "machine_readable_instances": "governance/config/",
+    "machine_readable_schemas": "governance/schemas/",
+    "site_facing_docs": "docs/",
+    "dated_execution_evidence": "operations/memory/"
+  },
+  "conceptual_roles": {
+    "gup": {
+      "responsibility": "Proposed scheduler and Master Controller coordination layer.",
+      "status": "PROPOSED"
+    },
+    "spider_web": {
+      "responsibility": "Repository and work-item registry graph with evidence-backed relationships.",
+      "status": "REGISTRY_AND_DESIGN; RUNTIME_INTEGRATION_NOT_IMPLIED"
+    },
+    "gpu_style": {
+      "responsibility": "Parallel-work design principle with bounded batches and concurrency.",
+      "status": "DESIGN_PRINCIPLE; PHYSICAL_GPU_NOT_ASSERTED"
+    },
+    "king_npu": {
+      "responsibility": "Fast evidence triage, pattern checks and next-check recommendations.",
+      "status": "CONCEPTUAL_REASONING_ROLE; HARDWARE_NOT_ASSERTED"
+    }
+  },
+  "private_boundary": {
+    "private_vault_is_separate": true,
+    "private_vault_source_may_be_copied_here": false,
+    "private_repository_inventory_may_be_published_here": false,
+    "secret_values_may_be_committed": false,
+    "public_engine_brain_is_a_private_vault_mirror": false
+  },
+  "future_public_fleet_plan": {
+    "owner_stated_public_target": 87,
+    "inventory_status": "NOT_RECONCILED_AT_EXECUTION_TIME",
+    "private_repositories_in_public_scope": false,
+    "master_pr_location": "PRIVATE_VAULT_ONLY",
+    "master_controller_workflow_updates_per_master_pr": 1,
+    "first_run": "READ_ONLY_DRY_AUDIT",
+    "child_pr_policy": "AT_MOST_ONE_OPEN_CHILD_PR_PER_ELIGIBLE_REPOSITORY_AND_TASK",
+    "direct_default_branch_writes": false,
+    "owner_merges": true,
+    "live_status_requires_runtime_evidence": true,
+    "implementation_status": "NOT_IMPLEMENTED_BY_THIS_DOCUMENTATION_CHANGE"
+  },
+  "evidence_states": [
+    "PASS",
+    "FAIL",
+    "NOT TESTED",
+    "NOT VERIFIED",
+    "BLOCKED",
+    "TODO",
+    "WAITING FOR OWNER",
+    "LIVE_VERIFIED",
+    "BUILD_PASS",
+    "PAGES_CONFIGURED",
+    "LIVE_CHECK_FAILED",
+    "NOT_CONFIGURED",
+    "OWNER_REVIEW_REQUIRED"
+  ]
+}
