@@ -1,6 +1,6 @@
 # DIAMOND KING Compute Engine — Local-First Foundation
 
-**Status:** merged software foundation; local GPU verification utility proposed in a separate PR  
+**Status:** merged software foundation; local GPU verification utility is under Owner review in PR #605  
 **Owner:** Abu Taher  
 **Policy:** Human-governed, AI-assisted, GitHub-verified  
 **Runtime default:** `runtime_enabled = false`
