@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="title desc">
+<title id="title">DR-DK SOVEREIGN AI OS — repository layout and KING-NPU architecture</title>
+<desc id="desc">Original directory architecture map. The six operating domains are Apps, Engine, Integrations, Resources, Governance and Operations. Cross-cutting GitHub, documentation and visual asset folders are shown separately. Abu Taher is Owner; Diamond King is AI Engineering Partner. GUP, Spider Web, GPU Style and KING-NPU are conceptual roles. The Private Vault remains separate from this public repository.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11152D"/><stop offset="1" stop-color="#0B0E1C"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#D6A542"/><stop offset="1" stop-color="#FFD700"/></linearGradient>
+  <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#67E8F9"/><stop offset="1" stop-color="#87CEEB"/></linearGradient>
+  <style>
+    .eyebrow{font:700 17px Arial,sans-serif;letter-spacing:3px;fill:#E98BAF}
+    .title{font:800 42px Arial,sans-serif;fill:#FFFFFF}
+    .sub{font:18px Arial,sans-serif;fill:#CBD5E1}
+    .cardTitle{font:700 25px Arial,sans-serif;fill:#FFFFFF}
+    .path{font:700 17px 'Courier New',monospace;fill:#67E8F9}
+    .body{font:16px Arial,sans-serif;fill:#CBD5E1}
+    .small{font:14px Arial,sans-serif;fill:#94A3B8}
+    .gold{fill:#D6A542}
+    .panel{fill:#151B38;stroke:#3A4268;stroke-width:2}
+    .line{stroke:#D6A542;stroke-width:2.5;fill:none;opacity:.85}
+    .chip{fill:#1B2345;stroke:#4B557D;stroke-width:1.5}
+  </style>
+</defs>
+<rect width="1800" height="1180" rx="30" fill="url(#bg)"/>
+<circle cx="1580" cy="130" r="220" fill="#7851A9" opacity=".10"/>
+<circle cx="140" cy="1020" r="230" fill="#E98BAF" opacity=".07"/>
+<text x="76" y="72" class="eyebrow">TRTT VOYAGE · REPOSITORY ENGINEERING BLUEPRINT</text>
+<text x="76" y="132" class="title">DR-DK SOVEREIGN AI OS</text>
+<text x="76" y="169" class="sub">One governed home · Six operating domains · Clear placement boundaries</text>
+<rect x="76" y="205" width="1648" height="112" rx="20" fill="#171E3B" stroke="url(#gold)" stroke-width="2.5"/>
+<text x="108" y="247" class="eyebrow">OWNER AUTHORITY</text>
+<text x="108" y="286" class="cardTitle">ABU TAHER</text>
+<path d="M470 230 V292" stroke="#3A4268" stroke-width="2"/>
+<text x="510" y="247" class="eyebrow">AI ENGINEERING PARTNER</text>
+<text x="510" y="286" class="cardTitle">DIAMOND KING</text>
+<path d="M940 230 V292" stroke="#3A4268" stroke-width="2"/>
+<text x="980" y="247" class="eyebrow">COORDINATION CONCEPTS</text>
+<text x="980" y="282" class="body">GUP · Spider Web · GPU Style · KING-NPU</text>
+<text x="980" y="303" class="small">Design roles only — no hardware/runtime claim</text>
+<path d="M900 317 V350 M350 350 H1450 M350 350 V380 M900 350 V380 M1450 350 V380" class="line"/>
+<!-- six domain cards -->
+<g>
+  <rect x="76" y="380" width="520" height="270" rx="20" class="panel"/>
+  <rect x="76" y="380" width="520" height="8" rx="4" fill="#67E8F9"/>
+  <text x="110" y="430" class="cardTitle">01 · APPLICATIONS</text>
+  <text x="110" y="465" class="path">apps/workspaces/</text>
+  <text x="110" y="510" class="body">core-os/ · developer-tools/</text>
+  <text x="110" y="540" class="body">creator-media/ · travel-commerce/</text>
+  <text x="110" y="570" class="body">games-simulation/ · saas-mvp/</text>
+  <text x="110" y="620" class="small">Product UI · app-local tests · migrations</text>
+</g>
+<g>
+  <rect x="640" y="380" width="520" height="270" rx="20" class="panel"/>
+  <rect x="640" y="380" width="520" height="8" rx="4" fill="#D6A542"/>
+  <text x="674" y="430" class="cardTitle">02 · ENGINE</text>
+  <text x="674" y="465" class="path">engine/</text>
+  <text x="674" y="510" class="body">agent-bridge/ · brain/ · compute/</text>
+  <text x="674" y="540" class="body">control-plane/ · core/ · modules/</text>
+  <text x="674" y="570" class="body">src/ · supabase/ · tools/ · types/</text>
+  <text x="674" y="620" class="small">Shared runtime · orchestration · core</text>
+</g>
+<g>
+  <rect x="1204" y="380" width="520" height="270" rx="20" class="panel"/>
+  <rect x="1204" y="380" width="520" height="8" rx="4" fill="#E98BAF"/>
+  <text x="1238" y="430" class="cardTitle">03 · INTEGRATIONS</text>
+  <text x="1238" y="465" class="path">integrations/</text>
+  <text x="1238" y="510" class="body">TRTT-BUSINESS-OS/</text>
+  <text x="1238" y="540" class="body">godown-resource-modules/</text>
+  <text x="1238" y="570" class="body">payment-adapters/ · third-party/</text>
+  <text x="1238" y="620" class="small">Provider adapters · provenance · licences</text>
+</g>
+<g>
+  <rect x="76" y="680" width="520" height="270" rx="20" class="panel"/>
+  <rect x="76" y="680" width="520" height="8" rx="4" fill="#B77991"/>
+  <text x="110" y="730" class="cardTitle">04 · RESOURCES</text>
+  <text x="110" y="765" class="path">resources/</text>
+  <text x="110" y="810" class="body">assets/ · brand/ · content/ · editorial/</text>
+  <text x="110" y="840" class="body">diamond-king/ · examples/ · templates/</text>
+  <text x="110" y="870" class="body">wiki/</text>
+  <text x="110" y="920" class="small">Shared non-runtime assets and knowledge</text>
+</g>
+<g>
+  <rect x="640" y="680" width="520" height="270" rx="20" class="panel"/>
+  <rect x="640" y="680" width="520" height="8" rx="4" fill="#D6A542"/>
+  <text x="674" y="730" class="cardTitle">05 · GOVERNANCE</text>
+  <text x="674" y="765" class="path">governance/</text>
+  <text x="674" y="810" class="body">config/ · contracts/ · docs/ · inventory/</text>
+  <text x="674" y="840" class="body">navigation/ · platform/ · proposals/</text>
+  <text x="674" y="870" class="body">registry/ · repository-docs/ · schemas/</text>
+  <text x="674" y="920" class="small">Policies · contracts · schemas · registries</text>
+</g>
+<g>
+  <rect x="1204" y="680" width="520" height="270" rx="20" class="panel"/>
+  <rect x="1204" y="680" width="520" height="8" rx="4" fill="#67E8F9"/>
+  <text x="1238" y="730" class="cardTitle">06 · OPERATIONS</text>
+  <text x="1238" y="765" class="path">operations/</text>
+  <text x="1238" y="810" class="body">archive/ · benchmarks/ · probes/</text>
+  <text x="1238" y="840" class="body">memory/ · migrations/ · scripts/</text>
+  <text x="1238" y="870" class="body">tests/</text>
+  <text x="1238" y="920" class="small">Runbooks · append-only evidence · QA</text>
+</g>
+<rect x="76" y="985" width="1648" height="120" rx="18" fill="#10182A" stroke="#D6A542" stroke-width="1.5"/>
+<text x="108" y="1024" class="eyebrow">CROSS-CUTTING ROOTS</text>
+<text x="108" y="1064" class="body">.github/ · docs/ · assets/ · root entrypoints retained for existing consumers</text>
+<path d="M930 1007 V1083" stroke="#3A4268" stroke-width="2"/>
+<text x="970" y="1024" class="eyebrow">PRIVATE VAULT BOUNDARY</text>
+<text x="970" y="1057" class="body">Separate private repository · source and secrets never mirrored here</text>
+<text x="76" y="1147" class="small">DOCUMENTED LAYOUT · NOT PROOF OF LIVE RUNTIME · OWNER REVIEWS AND MERGES</text>
+</svg>
