@@ -7,6 +7,7 @@ Policies, contracts, inventories, registries, schemas and repository documentati
 - [config/](config/) — governance and policy configuration.
 - [contracts/](contracts/) — machine-readable operating and integration contracts.
 - [docs/](docs/) — governance documentation, handbooks and proposals.
+- [Owner-Governed Six-Step GitOps Execution](docs/OWNER-GOVERNED-SIX-STEP-GITOPS-EXECUTION.md) — maps the Owner's six stages to the existing DR-DK GitOps lifecycle and mandatory review/authorization gates.
 - [inventory/](inventory/) — repository and capability inventories.
 - [navigation/](navigation/) and [platform/](platform/) — navigation and platform metadata.
 - [proposals/](proposals/) — proposed changes awaiting validation or approval.
