@@ -23,6 +23,18 @@
 
 </div>
 
+## Master Architecture — DR-DK SOVEREIGN AI OS
+
+<div align="center">
+
+<a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/DR-DK%20Master%20Architecture.jpeg">
+  <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/DR-DK%20Master%20Architecture.jpeg" alt="DR-DK Master Architecture — Owner-governed sovereign AI OS architecture" width="100%" />
+</a>
+
+<sub>Owner-provided Master Architecture artwork · Visual reference only; implementation and live status require separate evidence.</sub>
+
+</div>
+
 ## Six Operational Hubs — TRTT Voyage Network
 
 This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs share one brand and governance system while keeping separate technical responsibilities.
