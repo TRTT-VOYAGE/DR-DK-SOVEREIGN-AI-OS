@@ -6,7 +6,7 @@ Shared runtime, AI, orchestration, control-plane and developer infrastructure li
 
 - [agent-bridge/](agent-bridge/) — agent and workflow bridge services.
 - [brain/](brain/) — AI brain implementation.
-- [compute/](compute/) — proposed provider-neutral compute routing, capability policy and redacted telemetry. See the [Hybrid AI Compute Plane Blueprint](../governance/docs/HYBRID-AI-COMPUTE-PLANE-BLUEPRINT.md); implementation is not yet authorized or active.
+- [compute/](compute/) — implemented local-first contracts, read-only capability adaptation, fail-closed routing, bounded DAG scheduling and redacted in-memory evidence. Runtime and provider activation remain disabled; see the [Hybrid AI Compute Plane Blueprint](../governance/docs/HYBRID-AI-COMPUTE-PLANE-BLUEPRINT.md).
 - [control-plane/](control-plane/) — policy and audit control plane.
 - [core/](core/) — shared core and native implementations.
 - [modules/](modules/) — reusable skills and tools.
