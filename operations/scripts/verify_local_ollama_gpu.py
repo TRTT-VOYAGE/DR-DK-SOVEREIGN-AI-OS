@@ -55,6 +55,8 @@ class OllamaGPUVerifier:
         return value
 
     def verify(self, *, run_inference: bool = False, model: str | None = None) -> dict[str, Any]:
+        if run_inference and (not isinstance(model, str) or not model.strip()):
+            raise VerificationError("--model is required together with --run-inference.")
         version = self._request("/api/version")
         version_value = version.get("version")
         if not isinstance(version_value, str) or not version_value:
