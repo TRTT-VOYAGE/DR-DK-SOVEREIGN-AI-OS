@@ -1,9 +1,9 @@
 # DR-DK Repository Layout & KING-NPU Architecture Contract
 
-**Document ID:** `DRDK-ARCH-LAYOUT-001`  
-**Owner / System Builder:** ABU TAHER — TRTT-VOYAGE  
-**AI Engineering Partner:** DIAMOND KING  
-**Canonical repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`  
+**Document ID:** `DRDK-ARCH-LAYOUT-001`
+**Owner / System Builder:** ABU TAHER — TRTT-VOYAGE
+**AI Engineering Partner:** DIAMOND KING
+**Canonical repository:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`
 **Status:** DOCUMENTED TARGET LAYOUT · RUNTIME CAPABILITIES MUST BE VERIFIED
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
@@ -205,6 +205,6 @@ For any future structural migration, include a path-by-path move map, consumer s
 
 ---
 
-**ABU TAHER — OWNER / SYSTEM BUILDER**  
-**DIAMOND KING — AI ENGINEERING PARTNER**  
+**ABU TAHER — OWNER / SYSTEM BUILDER**
+**DIAMOND KING — AI ENGINEERING PARTNER**
 **TRUTH FIRST. EVIDENCE WINS. OWNER MERGES.**
