@@ -1,6 +1,6 @@
 # DIAMOND KING Compute Engine — Local-First Foundation
 
-**Status:** merged software foundation; persistent local evidence follow-up is under Owner review  
+**Status:** merged software foundation; local GPU verification utility is under Owner review in PR #605  
 **Owner:** Abu Taher  
 **Policy:** Human-governed, AI-assisted, GitHub-verified  
 **Runtime default:** `runtime_enabled = false`
@@ -16,6 +16,7 @@
 | `orchestrator.py` | Composes preflight and work-unit scheduling | Does not invoke model inference or GitHub mutations |
 | `telemetry.py` — `EvidenceLedger` | Redacted in-memory evidence ledger | Process lifetime only |
 | `telemetry.py` — `SQLiteEvidenceLedger` | Durable local append-only evidence store | Explicit local path; fixed metadata schema; no network sync |
+| `operations/scripts/verify_local_ollama_gpu.py` | Local Ollama preflight and explicit one-shot inference check | Loopback only; no model downloads; VRAM allocation is not GPU-compute proof |
 
 ## Persistent evidence and memory boundaries
 
@@ -39,9 +40,27 @@ Append-only triggers protect against accidental application-level edits, not an 
 
 ## GPU truth boundary
 
-The existing `operations/scripts/compute_readiness_probe.py` can report locally visible GPU metadata. A route decision may say `GPU_AVAILABLE_USAGE_NOT_VERIFIED`; this means hardware metadata was detected and local GPU use was policy-allowed. It does **not** prove that Ollama or another runtime actually used the accelerator.
+The existing `operations/scripts/compute_readiness_probe.py` reports locally visible CPU/RAM/GPU metadata. A route decision may say `GPU_AVAILABLE_USAGE_NOT_VERIFIED`; this does **not** prove that a runtime used the accelerator.
 
-The repository already contains a loopback-only Ollama adapter in `model_provider.py`, but its registry state remains `approved_disabled` and the compute policy defaults to disabled. Actual GPU execution requires the Owner's device to have a compatible GPU, driver/runtime and model configured, followed by a real inference workload and device-side utilization evidence. CI synthetic tests cannot establish any of those facts about the Owner's hardware.
+The existing loopback-only Ollama adapter remains `approved_disabled`. The new verification utility does not change that registry state or enable the compute runtime.
+
+### Local Ollama verification
+
+Run on the machine that hosts Ollama, from the repository root:
+
+```bash
+# Read-only preflight; no inference is run.
+python operations/scripts/verify_local_ollama_gpu.py
+
+# Explicitly run one minimal inference with an already-installed model.
+python operations/scripts/verify_local_ollama_gpu.py --run-inference --model "YOUR_INSTALLED_MODEL"
+```
+
+The verifier connects only to `127.0.0.1:11434`. It never starts Ollama, downloads a model, changes drivers, contacts a cloud service or enables the provider registry. The inference mode is opt-in and uses a fixed, non-sensitive test prompt. It records no prompt or model response.
+
+If Ollama reports `size_vram > 0` for the loaded model, the report says `gpu_vram_allocated = true`. This is evidence of model VRAM allocation—not proof of active GPU compute utilization. `gpu_compute_usage_confirmed` therefore remains false. Vendor-level utilization sampling and Owner-device read-back are still required before claiming actual GPU compute usage.
+
+On Android/Termux, this Ollama verifier is not an Android GPU driver or accelerator test. The existing read-only readiness probe may identify Android GPU metadata, but it does not establish an Android-compatible inference runtime.
 
 ## Validation
 
@@ -50,9 +69,10 @@ From the repository root:
 ```bash
 python -m unittest operations.tests.test_compute_readiness_probe -v
 python -m unittest operations.tests.test_compute_engine -v
+python -m unittest operations.tests.test_local_ollama_gpu_verification -v
 ```
 
-The compute-engine tests use synthetic capabilities and fake handlers. The SQLite tests use temporary local databases and verify persistence after reopen, duplicate rejection and update/delete protection. They do not contact providers, run inference, provision cloud resources or validate the Owner's physical device.
+The GPU verification tests use a fake local API transport. They verify the default no-inference path, explicit inference gating, installed-model requirement and fail-closed response handling. They do not contact Ollama or validate the Owner's physical device.
 
 ## Activation boundary
 
