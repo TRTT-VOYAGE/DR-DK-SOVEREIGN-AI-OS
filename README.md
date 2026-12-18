@@ -194,7 +194,7 @@ The central directory provides a public discovery path to this repository. This 
 This visual is an ecosystem/discovery reference. It does not assert runtime integration, shared data, deployment coupling or technical dependency between repositories.
 
 
-**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 [Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
 
 
