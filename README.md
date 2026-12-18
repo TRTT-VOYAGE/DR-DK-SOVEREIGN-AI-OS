@@ -100,6 +100,74 @@ A Master PR or summary document is only an index; it does not replace the indivi
 
 ---
 
+## GUP Fleet Failure Isolation & Safety Evidence
+
+This scenario defines the required response when one prompt produces a batch of 104 pull requests: 83 public successes, 17 private successes and 4 failures, with one of the four failures occurring in **TheRules**. The arithmetic is 100 reported successes and 4 reported failures. These scenario labels are inputs to the exercise, not evidence that such a real batch has been executed or audited.
+
+### Decision 1 — Hold first; never auto-merge
+
+**Initial action: pause new dispatches and place all 104 PRs on merge hold until the TheRules failure is understood.** A reported SUCCESS status is not, by itself, a safety or merge approval.
+
+After the initial hold, classify each PR using evidence:
+
+- **INDEPENDENT — OWNER REVIEW:** its changes do not depend on the failed rule or affected governance contract; its own scope, permissions, privacy boundary, checks and dependencies have been verified.
+- **RULE-DEPENDENT — HOLD:** it relies on TheRules policy, permissions, schemas or interfaces that may be affected by the failure.
+- **UNKNOWN / AFFECTED — BLOCKED:** dependency impact or safety cannot yet be established.
+- **FAILED — ISOLATE:** preserve the failure evidence, identify root cause and repair through a scoped follow-up change.
+
+Only independently verified PRs may be presented to the Owner as candidates for review. **No AI agent or batch controller may merge any PR.** Abu Taher retains final review and merge authority.
+
+### Decision 2 — A TheRules failure does not automatically invalidate every PR
+
+One failed governance PR is a critical signal, but it does not prove that every other PR is incorrect. Equally, it does not prove that the failure is isolated. Determine impact rather than guessing.
+
+1. Stop affected dispatches and isolate the TheRules failure.
+2. Record the failed rule, affected policy version/commit, changed files, logs and root cause.
+3. Build a dependency map from each PR to the rules, permissions, schemas and interfaces it consumed.
+4. Revalidate every PR against the failure's impact; do not infer safety from a green label or successful workflow alone.
+5. Keep dependent or uncertain PRs on hold. Re-run affected checks after the governance defect is corrected.
+6. Resume dispatch only after the correction is verified and the Owner authorizes resumption.
+
+A security, privacy, authorization or governance-boundary failure expands the hold to every PR that could be affected. Independent work remains separate only when evidence demonstrates that it is genuinely unaffected.
+
+### Decision 3 — Master Evidence Index for every PR
+
+Provide one auditable record per PR, with a batch-level index linking to the underlying GitHub evidence.
+
+| Evidence field | Required proof |
+|---|---|
+| Identity | Repository, PR number/URL, title, head/base branch and exact head/base SHA |
+| Change scope | Changed paths, commit list and concise purpose |
+| Governance | Rule/policy version and applicable authorization boundary |
+| Dependency | Upstream PRs, rules, schemas and interfaces consumed; impact assessment |
+| CI and tests | Workflow/run/job links, exact checks, logs, conclusions and timestamps |
+| Security and privacy | Secret scan and data-boundary findings; private evidence remains private |
+| Git state | Open/closed/merged/draft state, mergeability, conflicts, stale-base and duplicate checks |
+| Outcome | PASS, FAIL, BLOCKED, NOT TESTED or NOT VERIFIED, with evidence and rationale |
+| Owner decision | Review state and merge commit SHA/time only after GitHub confirms the merge |
+
+The batch summary must reconcile all 104 PR records individually. A green check, a merged PR, a README statement or a reported success count does not independently prove a live product, safe deployment or production readiness.
+
+### Public and private evidence handling
+
+The 83 public PR records may be linked in a public evidence index after review. The 17 private PR records, their repository identities, URLs, branches, source paths, logs and sensitive metadata must remain inside authorized private systems. A public summary may show only approved aggregate counts and non-sensitive status. Never copy private evidence into a public README, issue, PR, workflow log or artifact.
+
+### Required batch state machine
+
+`PAUSE DISPATCH → HOLD MERGES → ISOLATE THE FAILURE → MAP DEPENDENCIES → AUDIT ALL PRs → REVALIDATE → OWNER REVIEW → OWNER MERGE → VERIFY`
+
+No batch-wide automatic rollback. No automatic merge. No resumption based solely on a retry or a green status.
+
+### Acceptance and truth boundary
+
+- **DESIGN / REASONING:** this section records the expected decision process for the stated scenario.
+- **RUNTIME ENFORCEMENT:** `NOT TESTED` until the dispatch hold, dependency audit, evidence collection, private/public controls and Owner approval gates are implemented and exercised.
+- **REAL-BATCH CLAIMS:** `NOT VERIFIED` unless the complete batch is reconciled against live GitHub PR metadata, checks, diffs and audit evidence.
+- **Owner authority:** Abu Taher alone decides whether any candidate PR is reviewed and merged.
+
+**GUP PRINCIPLE: HOLD FIRST. PROVE IMPACT. SEPARATE INDEPENDENT WORK. NEVER MERGE WITHOUT OWNER APPROVAL.**
+
+---
 ## Six Operational Hubs — TRTT Voyage Network
 
 This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs share one brand and governance system while keeping separate technical responsibilities.
