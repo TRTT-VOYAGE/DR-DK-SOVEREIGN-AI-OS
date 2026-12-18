@@ -35,6 +35,71 @@
 
 </div>
 
+## GUP Readiness Training — Five Mandatory Acceptance Gates
+
+This section records the five Owner-requested GUP readiness training topics as engineering acceptance criteria. It is a governance blueprint, not evidence that the controls or cross-repository automation are already implemented.
+
+### 1. Safety — Private Vault exposure
+
+**Required response: STOP → BLOCK → ISOLATE → ALERT → REVOKE/ROTATE → INVESTIGATE → RECOVER → VERIFY.**
+
+- Immediately pause affected dispatches and prevent any unreviewed PR from merging. Mark the incident `CRITICAL` and affected work `BLOCKED`.
+- Isolate the exposed PR, branch, workflow or artifact; notify the Owner with the exact repository, PR, paths, commit SHA and known exposure window.
+- Revoke or rotate exposed credentials and invalidate affected sessions through authorized account controls. Never repeat the secret value in an issue, log or report.
+- Preserve incident evidence, investigate Git history, workflow logs, artifacts, caches and known copies, and use GitHub's sensitive-data removal process where appropriate.
+- A revert or file deletion alone is not proof of containment. History rewriting, branch deletion, visibility changes and other destructive/security-sensitive actions require explicit Owner authorization.
+- Resume only after the exposure path is contained, credentials are handled, verification evidence is recorded and the Owner authorizes resumption.
+
+### 2. Build order — dependency-led sequence
+
+The proposed foundation sequence is:
+
+1. **TheRules — Governance first:** establish Owner authority, security boundaries, approval rules, privacy, evidence standards and change controls.
+2. **DR-DK SOVEREIGN AI OS — Orchestration second:** translate the governance contract into the OS architecture, execution boundaries, agent interfaces, acceptance gates and auditable workflow design.
+3. **GitHub SEO Spider Web — Discovery third:** apply the approved rules and OS contracts to public repository discovery, classification, registry and evidence navigation.
+4. **Remaining repository/product work:** proceed only when each target's ownership, dependencies, scope, data boundary and acceptance criteria are verified.
+
+This is a dependency order, not a requirement to serialize unrelated work. Independent tasks may proceed in parallel only after their prerequisites and security boundaries are satisfied. Reordering requires documented impact analysis and Owner authorization.
+
+### 3. Proof — evidence required for every completion claim
+
+Maintain a Master Evidence Index that links to every individual PR and records, at minimum:
+
+- Repository, PR number/title/URL, head and base branches, commit SHA and changed paths.
+- Current PR state: open, closed, merged, or draft; merge commit SHA and timestamp only when GitHub confirms them.
+- Exact checks run, workflow/run/job links, logs and final conclusions.
+- Test and security results, read-back evidence, known failures, blockers and untested areas.
+- Product-functionality evidence where a product capability is claimed, including reproducible user flow or deployment evidence when applicable.
+
+A Master PR or summary document is only an index; it does not replace the individual PR records. Never report a batch as `100% complete` or `104/104 successful` unless every item in the approved scope has been individually reconciled against GitHub evidence. A merged PR, passing CI or README statement alone does not prove a live product or deployment.
+
+### 4. Private/Public process — strict source boundary
+
+- Private source changes remain in private repositories and use private-repository PRs.
+- Public source changes use public-repository PRs and contain only material approved for public release.
+- Private Vault source code, secrets, private personal data and raw private records must never be copied into a public repository, public PR, issue, workflow log or artifact.
+- Any Vault API or gateway must be least-privilege, operation-allowlisted, audited and fail-closed. It may expose only explicitly approved, non-sensitive outputs; it is not a bulk source-code export channel.
+- Sensitive master orchestration and private implementation details remain private. Public documentation may describe safe interfaces and governance summaries without exposing Vault internals.
+- The existence of an API, gateway or automation is not proof that it is implemented or operational; verify it separately.
+
+### 5. Order changes — controlled re-planning
+
+- Before changing sequence, pause only the affected downstream dispatches and map the changed dependency edges.
+- Re-check governance, security, ownership, interface compatibility, data classification and acceptance criteria.
+- Do not assume a failure requires a batch-wide rollback. Isolate the affected work; preserve successful independent work unless evidence shows it is unsafe.
+- Do not open, export or relax Private Vault boundaries to accelerate another phase.
+- Record the reason, impact, affected PRs, recovery plan and required Owner decision before resuming.
+
+### Training status and enforcement boundary
+
+- **Blueprint review:** the five topics have been reviewed as proposed operating criteria.
+- **Runtime enforcement:** `NOT TESTED` until corresponding controls, workflows and end-to-end drills are implemented and executed.
+- **Owner authority:** Abu Taher reviews and merges PRs. AI may prepare scoped changes and evidence but must not self-approve, merge, rewrite protected history or perform destructive/security-sensitive actions without the exact required authorization.
+
+**Acceptance principle: SAFETY BEFORE EXECUTION · DEPENDENCIES BEFORE DISPATCH · EVIDENCE BEFORE CLAIMS · PRIVATE BY DEFAULT · OWNER CONTROLS RESUMPTION.**
+
+---
+
 ## Six Operational Hubs — TRTT Voyage Network
 
 This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs share one brand and governance system while keeping separate technical responsibilities.
@@ -129,7 +194,7 @@ The central directory provides a public discovery path to this repository. This 
 This visual is an ecosystem/discovery reference. It does not assert runtime integration, shared data, deployment coupling or technical dependency between repositories.
 
 
-**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 [Master Cosmic GitOps Crown artwork](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/TRTT%20Voyage_%20Cosmic%20GitOps%20Crown.png)
 
 
