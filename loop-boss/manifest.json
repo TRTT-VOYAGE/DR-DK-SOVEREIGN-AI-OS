@@ -118,7 +118,14 @@
         "governance"
       ],
       "acceptance_gate": "No infinite/background execution, silent scope expansion or authority escalation.",
-      "status": "DOCUMENTED_DESIGN"
+      "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+      "execution_contract": "loop-boss/loop/TRTT-LOOP-EXECUTION-CONTRACT.md",
+      "phase_contracts": "loop-boss/loop/phases/",
+      "schemas": "loop-boss/loop/schemas/",
+      "policies": "loop-boss/loop/policies/",
+      "adapter_contract": "loop-boss/loop/adapters/adapter-contract.json",
+      "offline_validator": "loop-boss/loop/validation/validate_trtt_loop.py",
+      "test_file": "loop-boss/tests/test_trtt_loop.py"
     },
     {
       "sequence": 7,
