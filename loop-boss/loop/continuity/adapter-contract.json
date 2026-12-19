@@ -6,9 +6,9 @@
   "controller": "LOOP BOSS",
   "executor": "TRTT LOOP",
   "continuity_engine": "ONE CONTINUOUS WORK CYCLE",
-  "continuity_contract": "../../../continuous-work-cycle/contract.json",
-  "checkpoint_schema": "../../../continuous-work-cycle/schemas/checkpoint.schema.json",
-  "recovery_policy": "../../../continuous-work-cycle/policies/recovery-policy.json",
+  "continuity_contract": "../../continuous-work-cycle/contract.json",
+  "checkpoint_schema": "../../continuous-work-cycle/schemas/checkpoint.schema.json",
+  "recovery_policy": "../../continuous-work-cycle/policies/recovery-policy.json",
   "flow": [
     "TRTT_PHASE_START",
     "PHASE_RESULT_EMITTED",
