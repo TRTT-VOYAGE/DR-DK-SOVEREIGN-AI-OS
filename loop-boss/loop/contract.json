@@ -1,14 +1,43 @@
 {
-  "contract_version": "1.0.0",
+  "contract_version": "1.1.0",
   "part_number": 6,
   "id": "loop",
-  "name": "LOOP",
-  "primary_responsibility": "Coordinate CONNECT → GUP → LOOP → CHECK → BUILD → VERIFY with bounded retries.",
+  "name": "LOOP / TRTT LOOP",
+  "primary_responsibility": "TRTT LOOP executes the bounded CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT → REPEAT cycle under LOOP BOSS control.",
+  "controller": "control-plane",
+  "execution_contract": "loop-boss/loop/TRTT-LOOP-EXECUTION-CONTRACT.md",
   "dependencies": [
     "control-plane",
-    "gup"
+    "gup",
+    "spider-web",
+    "checks",
+    "build",
+    "evidence",
+    "governance"
   ],
-  "acceptance_gate": "No infinite/background execution or silent scope expansion.",
+  "handoff_required_fields": [
+    "task_id",
+    "idempotency_key",
+    "authorization_ref",
+    "repository",
+    "base_branch",
+    "allowed_paths",
+    "acceptance_criteria",
+    "expected_checks",
+    "evidence_refs",
+    "stop_conditions"
+  ],
+  "phase_outputs": [
+    "task_id",
+    "phase",
+    "status",
+    "input_refs",
+    "output_refs",
+    "head_sha",
+    "evidence_refs",
+    "blocker"
+  ],
+  "acceptance_gate": "No infinite/background execution, silent scope expansion, authority escalation or unbounded retries.",
   "authority": {
     "human_owner": "ABU TAHER",
     "ai_partner": "DIAMOND KING ASSISTANT",
