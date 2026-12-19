@@ -9,13 +9,16 @@
 
 This directory is the single additive home for the 12-part LOOP BOSS structure. Existing `governance/`, `integrations/`, `engine/` and `operations/` remain canonical; this design references their records instead of duplicating registries or moving established code.
 
-## LOOP BOSS ↔ TRTT LOOP
+## DIAMOND KING ASSISTANT ↔ LOOP BOSS ↔ TRTT LOOP
 
-**LOOP BOSS is the controller/orchestrator. TRTT LOOP is the bounded execution cycle operating under that control.** The control plane authorizes and routes a task; TRTT LOOP performs the approved phases and returns evidence. TRTT LOOP is not a second control plane and cannot grant itself authority.
+- **DIAMOND KING ASSISTANT** receives the Owner's request, prepares one bounded task envelope and reports verified outcomes.
+- **LOOP BOSS** is the control plane: it validates authorization/scope, routes work and owns lifecycle plus STOP/HOLD decisions.
+- **TRTT LOOP** executes the accepted seven-phase cycle: CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT → REPEAT.
+- Results and evidence return through LOOP BOSS to the assistant and then to ABU TAHER.
 
-Execution contract: [TRTT LOOP Execution Contract](./loop/TRTT-LOOP-EXECUTION-CONTRACT.md).
+The `♾️` Master Work Trigger starts one bounded, user-invoked work session under TheRules. It does not grant permissions or start background/unbounded work.
 
-`CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT → REPEAT`
+Formal interface: [DIAMOND KING ASSISTANT bridge](./integrations/diamond-king-assistant-bridge.json). **Status: CONTRACT ONLY — NOT RUNTIME CONNECTED.**
 
 ## Twelve parts
 
@@ -45,7 +48,6 @@ The factory-level route above remains the overall hub workflow. Part 06's TRTT L
 - [12-part responsibility charter](../governance/docs/LOOP-BOSS-12-PART-RESPONSIBILITY-CHARTER.md)
 - [Repository inventory](../governance/registry/repositories.json)
 - [Task envelope schema](../governance/schemas/control-plane-task.schema.json)
-- [AGENTS.md](../AGENTS.md)
 - [TheRules](https://github.com/TRTT-VOYAGE/TheRules)
 
 ## Validate
@@ -53,7 +55,7 @@ The factory-level route above remains the overall hub workflow. Part 06's TRTT L
 python loop-boss/validation/validate_structure.py
 python -m unittest discover -s loop-boss/tests -v
 ```
-The validator checks this structure and its contracts only. It does not test GitHub permissions, external APIs, runtime dispatch, deployment or production readiness.
+The validators check structure and contracts only. They do not test GitHub permissions, external APIs, runtime dispatch, deployment or production readiness.
 
 ## Safety
 One bounded task, one authorized target and one coherent Child PR plan. No direct main writes, self-approval, merge, force-push or branch deletion. Owner reviews and merges. Private Vault and excluded repositories remain out of scope. Unknown authority or evidence means HOLD.
