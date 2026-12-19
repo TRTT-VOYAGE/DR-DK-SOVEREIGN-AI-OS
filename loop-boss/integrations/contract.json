@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 10,
+  "id": "integrations",
+  "name": "Integrations",
+  "primary_responsibility": "Define cross-hub interfaces, ownership, payload, failure behavior and tests.",
+  "dependencies": [
+    "architecture",
+    "governance"
+  ],
+  "acceptance_gate": "A link or directory edge is not a live integration.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "CONTRACT_DESIGN_ONLY",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

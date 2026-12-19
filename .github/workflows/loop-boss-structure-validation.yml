@@ -1,0 +1,24 @@
+name: LOOP BOSS Structure Validation
+on:
+  pull_request:
+    branches: ["main"]
+    paths: ["loop-boss/**", ".github/workflows/loop-boss-structure-validation.yml"]
+  push:
+    branches: ["feature/**", "docs/**"]
+    paths: ["loop-boss/**", ".github/workflows/loop-boss-structure-validation.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: loop-boss-structure-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate twelve-part structure
+        run: python loop-boss/validation/validate_structure.py
+      - name: Run deterministic structure tests
+        run: python -m unittest discover -s loop-boss/tests -v

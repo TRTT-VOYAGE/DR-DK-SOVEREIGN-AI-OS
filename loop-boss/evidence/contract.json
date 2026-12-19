@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 9,
+  "id": "evidence",
+  "name": "Evidence",
+  "primary_responsibility": "Append-only provenance for authorization, task, SHAs, checks, reviews and outcome.",
+  "dependencies": [
+    "checks",
+    "build"
+  ],
+  "acceptance_gate": "Evidence records facts; it cannot manufacture PASS or runtime proof.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

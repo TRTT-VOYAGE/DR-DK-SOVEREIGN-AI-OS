@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 1,
+  "id": "architecture",
+  "name": "Architecture",
+  "primary_responsibility": "System boundaries, six-hub topology and decision records.",
+  "dependencies": [
+    "governance"
+  ],
+  "acceptance_gate": "No hub may claim another hub's source, data or runtime.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

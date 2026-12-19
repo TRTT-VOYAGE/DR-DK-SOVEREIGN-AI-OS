@@ -1,0 +1,20 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 11,
+  "id": "governance",
+  "name": "Governance",
+  "primary_responsibility": "Apply TheRules, Owner authority, privacy, licence, provenance and approval boundaries.",
+  "dependencies": [],
+  "acceptance_gate": "ABU TAHER retains final authority; assistant does not self-approve or merge.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "REFERENCE_BINDING_ONLY",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

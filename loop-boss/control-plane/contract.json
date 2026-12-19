@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 2,
+  "id": "control-plane",
+  "name": "Control Plane",
+  "primary_responsibility": "Bounded task intake, routing, lifecycle state and stop/hold decisions.",
+  "dependencies": [
+    "architecture",
+    "registry",
+    "governance"
+  ],
+  "acceptance_gate": "A trigger or task record does not grant write authority.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

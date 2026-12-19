@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "structure_id": "TRTT-LOOP-BOSS-STRUCTURE-001",
+  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "owner": {
+    "human": "ABU TAHER",
+    "final_authority": true,
+    "assistant": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "STRUCTURE_SPECIFICATION_NOT_RUNTIME_PROOF",
+  "canonical_references": {
+    "operating_contract": "governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md",
+    "responsibility_charter": "governance/docs/LOOP-BOSS-12-PART-RESPONSIBILITY-CHARTER.md",
+    "repository_registry": "governance/registry/repositories.json",
+    "task_schema": "governance/schemas/control-plane-task.schema.json",
+    "constitution": "https://github.com/TRTT-VOYAGE/TheRules"
+  },
+  "operating_cycle": [
+    "spider-web-connect",
+    "gup-child-pr",
+    "loop",
+    "check",
+    "build",
+    "verify",
+    "repeat"
+  ],
+  "modules": [
+    {
+      "sequence": 1,
+      "id": "architecture",
+      "name": "Architecture",
+      "path": "loop-boss/architecture",
+      "readme": "loop-boss/architecture/README.md",
+      "contract": "loop-boss/architecture/contract.json",
+      "responsibility": "System boundaries, six-hub topology and decision records.",
+      "dependencies": [
+        "governance"
+      ],
+      "acceptance_gate": "No hub may claim another hub's source, data or runtime.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 2,
+      "id": "control-plane",
+      "name": "Control Plane",
+      "path": "loop-boss/control-plane",
+      "readme": "loop-boss/control-plane/README.md",
+      "contract": "loop-boss/control-plane/contract.json",
+      "responsibility": "Bounded task intake, routing, lifecycle state and stop/hold decisions.",
+      "dependencies": [
+        "architecture",
+        "registry",
+        "governance"
+      ],
+      "acceptance_gate": "A trigger or task record does not grant write authority.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 3,
+      "id": "registry",
+      "name": "Registry",
+      "path": "loop-boss/registry",
+      "readme": "loop-boss/registry/README.md",
+      "contract": "loop-boss/registry/contract.json",
+      "responsibility": "Bind to the canonical public inventory without copying or silently changing it.",
+      "dependencies": [
+        "governance"
+      ],
+      "acceptance_gate": "Discovery does not enroll repositories or grant write permission.",
+      "status": "REFERENCE_BINDING_ONLY"
+    },
+    {
+      "sequence": 4,
+      "id": "spider-web",
+      "name": "Spider Web",
+      "path": "loop-boss/spider-web",
+      "readme": "loop-boss/spider-web/README.md",
+      "contract": "loop-boss/spider-web/contract.json",
+      "responsibility": "Evidence-labelled repository relationships and graph snapshots.",
+      "dependencies": [
+        "registry"
+      ],
+      "acceptance_gate": "Navigation, dependency, API and runtime edges are distinct.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 5,
+      "id": "gup",
+      "name": "GUP",
+      "path": "loop-boss/gup",
+      "readme": "loop-boss/gup/README.md",
+      "contract": "loop-boss/gup/contract.json",
+      "responsibility": "Plan one small, authorized, non-duplicate Child PR for one eligible repository.",
+      "dependencies": [
+        "registry",
+        "spider-web",
+        "governance"
+      ],
+      "acceptance_gate": "Excluded, private, external or unverified targets are HOLD.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 6,
+      "id": "loop",
+      "name": "LOOP",
+      "path": "loop-boss/loop",
+      "readme": "loop-boss/loop/README.md",
+      "contract": "loop-boss/loop/contract.json",
+      "responsibility": "Coordinate CONNECT → GUP → LOOP → CHECK → BUILD → VERIFY with bounded retries.",
+      "dependencies": [
+        "control-plane",
+        "gup"
+      ],
+      "acceptance_gate": "No infinite/background execution or silent scope expansion.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 7,
+      "id": "checks",
+      "name": "Checks",
+      "path": "loop-boss/checks",
+      "readme": "loop-boss/checks/README.md",
+      "contract": "loop-boss/checks/contract.json",
+      "responsibility": "Independently validate exact SHAs, scope, policy, CI, tests and review state.",
+      "dependencies": [
+        "governance",
+        "build"
+      ],
+      "acceptance_gate": "Missing, stale, pending or skipped-required checks are never PASS.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 8,
+      "id": "build",
+      "name": "Build",
+      "path": "loop-boss/build",
+      "readme": "loop-boss/build/README.md",
+      "contract": "loop-boss/build/contract.json",
+      "responsibility": "Implement only approved scope in a feature branch of the owning repository.",
+      "dependencies": [
+        "gup",
+        "checks"
+      ],
+      "acceptance_gate": "No direct main write, force-push, branch deletion, self-approval or merge.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 9,
+      "id": "evidence",
+      "name": "Evidence",
+      "path": "loop-boss/evidence",
+      "readme": "loop-boss/evidence/README.md",
+      "contract": "loop-boss/evidence/contract.json",
+      "responsibility": "Append-only provenance for authorization, task, SHAs, checks, reviews and outcome.",
+      "dependencies": [
+        "checks",
+        "build"
+      ],
+      "acceptance_gate": "Evidence records facts; it cannot manufacture PASS or runtime proof.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 10,
+      "id": "integrations",
+      "name": "Integrations",
+      "path": "loop-boss/integrations",
+      "readme": "loop-boss/integrations/README.md",
+      "contract": "loop-boss/integrations/contract.json",
+      "responsibility": "Define cross-hub interfaces, ownership, payload, failure behavior and tests.",
+      "dependencies": [
+        "architecture",
+        "governance"
+      ],
+      "acceptance_gate": "A link or directory edge is not a live integration.",
+      "status": "CONTRACT_DESIGN_ONLY"
+    },
+    {
+      "sequence": 11,
+      "id": "governance",
+      "name": "Governance",
+      "path": "loop-boss/governance",
+      "readme": "loop-boss/governance/README.md",
+      "contract": "loop-boss/governance/contract.json",
+      "responsibility": "Apply TheRules, Owner authority, privacy, licence, provenance and approval boundaries.",
+      "dependencies": [],
+      "acceptance_gate": "ABU TAHER retains final authority; assistant does not self-approve or merge.",
+      "status": "REFERENCE_BINDING_ONLY"
+    },
+    {
+      "sequence": 12,
+      "id": "tests",
+      "name": "Tests",
+      "path": "loop-boss/tests",
+      "readme": "loop-boss/tests/README.md",
+      "contract": "loop-boss/tests/contract.json",
+      "responsibility": "Validate modules and end-to-end handoffs with deterministic synthetic fixtures.",
+      "dependencies": [
+        "architecture",
+        "control-plane",
+        "registry",
+        "spider-web",
+        "gup",
+        "loop",
+        "checks",
+        "build",
+        "evidence",
+        "integrations",
+        "governance"
+      ],
+      "acceptance_gate": "A test definition is not a test result.",
+      "status": "STRUCTURE_VALIDATION_IMPLEMENTED"
+    }
+  ],
+  "exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "authority": {
+    "owner_reviews_and_merges": true,
+    "assistant_self_approval": false,
+    "assistant_merge": false,
+    "direct_default_branch_writes": false,
+    "force_push": false,
+    "branch_deletion": false,
+    "production_deployment": false
+  },
+  "readiness": {
+    "structure_specification": "IMPLEMENTED_IN_THIS_PR",
+    "structure_validator": "IMPLEMENTED_IN_THIS_PR",
+    "module_runtime": "NOT_IMPLEMENTED",
+    "cross_repository_dispatch": "NOT_IMPLEMENTED",
+    "live_integrations": "NOT_VERIFIED",
+    "production_readiness": "NOT_CLAIMED"
+  },
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "NOT TESTED",
+    "NOT VERIFIED",
+    "BLOCKED",
+    "TODO",
+    "HOLD",
+    "WAITING FOR OWNER"
+  ],
+  "notes": [
+    "Discovery hub identity conflicts between existing architecture docs; reconcile before dispatch.",
+    "Existing governance and integration registries remain canonical; this structure binds to them, not duplicates.",
+    "Structure validation is not runtime or production proof."
+  ]
+}

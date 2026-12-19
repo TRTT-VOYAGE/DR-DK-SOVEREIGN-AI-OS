@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 8,
+  "id": "build",
+  "name": "Build",
+  "primary_responsibility": "Implement only approved scope in a feature branch of the owning repository.",
+  "dependencies": [
+    "gup",
+    "checks"
+  ],
+  "acceptance_gate": "No direct main write, force-push, branch deletion, self-approval or merge.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

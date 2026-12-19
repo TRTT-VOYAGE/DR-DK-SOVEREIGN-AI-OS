@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 6,
+  "id": "loop",
+  "name": "LOOP",
+  "primary_responsibility": "Coordinate CONNECT → GUP → LOOP → CHECK → BUILD → VERIFY with bounded retries.",
+  "dependencies": [
+    "control-plane",
+    "gup"
+  ],
+  "acceptance_gate": "No infinite/background execution or silent scope expansion.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

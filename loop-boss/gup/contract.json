@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 5,
+  "id": "gup",
+  "name": "GUP",
+  "primary_responsibility": "Plan one small, authorized, non-duplicate Child PR for one eligible repository.",
+  "dependencies": [
+    "registry",
+    "spider-web",
+    "governance"
+  ],
+  "acceptance_gate": "Excluded, private, external or unverified targets are HOLD.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

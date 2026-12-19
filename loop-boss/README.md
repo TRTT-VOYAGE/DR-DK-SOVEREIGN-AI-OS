@@ -1,0 +1,49 @@
+# LOOP BOSS — DIAMOND KING LOOP
+
+**Structure ID:** `TRTT-LOOP-BOSS-STRUCTURE-001`  
+**Human Owner:** ABU TAHER  
+**AI execution partner:** DIAMOND KING ASSISTANT  
+**Status:** STRUCTURE SPECIFICATION + LOCAL VALIDATOR; runtime dispatch and integrations are not claimed.
+
+> HUMAN LEADS. AI ASSISTS. GITHUB PROVES.
+
+This directory is the single additive home for the 12-part LOOP BOSS structure. Existing `governance/`, `integrations/`, `engine/` and `operations/` remain canonical; this design references their records instead of duplicating registries or moving established code.
+
+## Twelve parts
+
+| # | Part | Directory |
+|---:|---|---|
+| 1 | [Architecture](./architecture/README.md) | `architecture/` |
+| 2 | [Control Plane](./control-plane/README.md) | `control-plane/` |
+| 3 | [Registry](./registry/README.md) | `registry/` |
+| 4 | [Spider Web](./spider-web/README.md) | `spider-web/` |
+| 5 | [GUP](./gup/README.md) | `gup/` |
+| 6 | [LOOP](./loop/README.md) | `loop/` |
+| 7 | [Checks](./checks/README.md) | `checks/` |
+| 8 | [Build](./build/README.md) | `build/` |
+| 9 | [Evidence](./evidence/README.md) | `evidence/` |
+| 10 | [Integrations](./integrations/README.md) | `integrations/` |
+| 11 | [Governance](./governance/README.md) | `governance/` |
+| 12 | [Tests](./tests/README.md) | `tests/` |
+
+## Operating cycle
+
+`SPIDER WEB CONNECT → GUP CHILD PR → LOOP → CHECK → BUILD → VERIFY → REPEAT`
+
+## Canonical references
+- [Operating contract](../governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md)
+- [12-part responsibility charter](../governance/docs/LOOP-BOSS-12-PART-RESPONSIBILITY-CHARTER.md)
+- [Repository inventory](../governance/registry/repositories.json)
+- [Task envelope schema](../governance/schemas/control-plane-task.schema.json)
+- [AGENTS.md](../AGENTS.md)
+- [TheRules](https://github.com/TRTT-VOYAGE/TheRules)
+
+## Validate
+```bash
+python loop-boss/validation/validate_structure.py
+python -m unittest discover -s loop-boss/tests -v
+```
+The validator checks this structure and its contracts only. It does not test GitHub permissions, external APIs, runtime dispatch, deployment or production readiness.
+
+## Safety
+One bounded task, one authorized target and one coherent Child PR plan. No direct main writes, self-approval, merge, force-push or branch deletion. Owner reviews and merges. Private Vault and excluded repositories remain out of scope. Unknown authority or evidence means HOLD.
