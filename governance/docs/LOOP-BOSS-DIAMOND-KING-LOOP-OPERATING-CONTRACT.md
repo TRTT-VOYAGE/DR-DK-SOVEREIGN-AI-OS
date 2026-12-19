@@ -82,3 +82,8 @@ This document establishes a routing and operating contract. It does **not** prov
 **DIAMOND KING ASSISTANT — AI EXECUTION PARTNER**
 
 **YOU ASSIST, I LEAD. GITHUB PROVES.**
+
+
+## 8. Twelve-part responsibility charter
+
+The detailed responsibility, hand-off, gate-ownership and stop-condition matrix is maintained in the [LOOP BOSS Twelve-Part Responsibility Charter](./LOOP-BOSS-12-PART-RESPONSIBILITY-CHARTER.md). That charter assigns duties without claiming runtime implementation or weakening the Owner's authority.
