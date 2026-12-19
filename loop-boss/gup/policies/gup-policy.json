@@ -56,5 +56,23 @@
   ],
   "execution_gate": "A GUP plan is a proposal only. LOOP BOSS must independently accept the task envelope before TRTT LOOP starts.",
   "evidence_rule": "Record source URLs or exact GitHub references, observation time, exact base SHA and scan scope. Unknown evidence is NOT VERIFIED, never PASS.",
-  "status": "DOCUMENTED_POLICY_ONLY"
+  "status": "DOCUMENTED_POLICY_ONLY",
+  "responsibility_allocation": {
+    "charter_id": "TRTT-GUP-RESPONSIBILITY-ALLOCATION-001",
+    "required_roles": [
+      "intake_task_coordinator",
+      "authorization_evidence_clerk",
+      "candidate_provenance_analyst",
+      "hub_identity_resolver",
+      "repository_policy_auditor",
+      "dependency_duplicate_analyst",
+      "scope_acceptance_architect",
+      "evidence_handoff_registrar",
+      "plan_completeness_reviewer"
+    ],
+    "roles_are_logical_seats_not_named_people": true,
+    "acceptance_authority": "LOOP BOSS ONLY",
+    "final_authority": "ABU TAHER",
+    "runtime": "NOT_IMPLEMENTED"
+  }
 }

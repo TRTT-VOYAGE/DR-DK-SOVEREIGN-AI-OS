@@ -44,3 +44,7 @@ Unknown or conflicting identity, missing authority, excluded/private/unverified 
 - ABU TAHER retains final authority; GUP cannot authorize TRTT LOOP itself.
 
 **Status:** STRUCTURED DESIGN + OFFLINE VALIDATOR. Runtime dispatch, cross-repository writes and production readiness are NOT IMPLEMENTED / NOT CLAIMED.
+
+## Responsibility allocation
+
+See [responsibility-allocation.md](responsibility-allocation.md) and [responsibility-allocation.json](responsibility-allocation.json) for the nine logical GUP responsibility seats, RACI, hand-off contract, decision boundaries and escalation rules. These are documented roles, not named human appointments or live agents. GUP cannot authorize, self-accept, dispatch directly or merge.

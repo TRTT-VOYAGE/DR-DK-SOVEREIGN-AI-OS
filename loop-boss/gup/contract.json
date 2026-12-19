@@ -112,5 +112,26 @@
     "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
     "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
     "TRTT-VOYAGE/DK-IDEAS-GODOWN"
-  ]
+  ],
+  "responsibility_allocation": {
+    "charter_id": "TRTT-GUP-RESPONSIBILITY-ALLOCATION-001",
+    "human_readable": "loop-boss/gup/responsibility-allocation.md",
+    "machine_readable": "loop-boss/gup/responsibility-allocation.json",
+    "logical_seats": 9,
+    "named_maintainers": "NOT_ASSIGNED",
+    "runtime": "NOT_IMPLEMENTED",
+    "permission_transfer": false
+  },
+  "governance": {
+    "owner": "ABU TAHER",
+    "planner": "GUP",
+    "execution_gate": "LOOP BOSS",
+    "executor": "TRTT LOOP",
+    "source_accountability": "Owning Hub",
+    "candidate_evidence_source": "Spider Web",
+    "gup_can_authorize": false,
+    "gup_can_self_accept": false,
+    "gup_can_dispatch_directly": false,
+    "gup_can_merge": false
+  }
 }

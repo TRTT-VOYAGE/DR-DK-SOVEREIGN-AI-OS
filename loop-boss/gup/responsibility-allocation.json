@@ -1,0 +1,392 @@
+{
+  "charter_id": "TRTT-GUP-RESPONSIBILITY-ALLOCATION-001",
+  "version": "1.0.0",
+  "status": "DOCUMENTED_ROLE_ALLOCATION_ONLY",
+  "purpose": "Allocate GUP's internal planning and preflight responsibilities and clarify the interfaces with Spider Web, LOOP BOSS, TRTT LOOP, the owning Hub, DIAMOND KING ASSISTANT and ABU TAHER.",
+  "governing_principles": [
+    "GUP is one shared planning engine, not a seventh operating Hub.",
+    "Functional roles below are logical responsibility seats, not named human appointments or autonomous agents.",
+    "One task, one candidate, one canonical repository, one owning Hub and one Child PR plan per bounded session.",
+    "GUP may recommend and document; LOOP BOSS alone accepts the execution envelope.",
+    "ABU TAHER remains Human Owner and final authority."
+  ],
+  "responsibility_seats": [
+    {
+      "id": "GUP-01",
+      "role": "Intake & Task Coordinator",
+      "accountable_component": "GUP",
+      "responsibilities": [
+        "Record one task request, task ID, authorization reference and one candidate reference.",
+        "Check required intake fields are present.",
+        "Reject multi-task or multi-repository fan-out by splitting only after fresh Owner direction; otherwise HOLD."
+      ],
+      "outputs": [
+        "normalized_task_intake"
+      ],
+      "must_not": [
+        "grant authorization",
+        "start execution",
+        "expand the request scope"
+      ]
+    },
+    {
+      "id": "GUP-02",
+      "role": "Authorization Evidence Clerk",
+      "accountable_component": "GUP",
+      "responsibilities": [
+        "Record the supplied authorization reference and its stated scope, expiry/session boundary and permitted action.",
+        "Mark authorization evidence NOT VERIFIED when the source cannot be inspected."
+      ],
+      "outputs": [
+        "authorization_evidence_record"
+      ],
+      "must_not": [
+        "issue, renew or broaden permissions",
+        "interpret missing approval as consent"
+      ],
+      "decision_limit": "Verification and recording only; authorization authority remains ABU TAHER and LOOP BOSS policy."
+    },
+    {
+      "id": "GUP-03",
+      "role": "Candidate & Provenance Analyst",
+      "accountable_component": "GUP using Spider Web evidence",
+      "responsibilities": [
+        "Check one Spider Web candidate's source reference, observation time, graph snapshot and evidence freshness.",
+        "Separate observed facts from name-based assumptions and recommendations."
+      ],
+      "outputs": [
+        "candidate_evidence_summary"
+      ],
+      "must_not": [
+        "invent repository facts",
+        "treat a graph edge as proof of runtime integration",
+        "change Spider Web source data"
+      ]
+    },
+    {
+      "id": "GUP-04",
+      "role": "Hub & Canonical Identity Resolver",
+      "accountable_component": "GUP with LOOP BOSS gate",
+      "responsibilities": [
+        "Map the task to exactly one of the six canonical operating Hubs.",
+        "Resolve the exact repository owner/name and verify public eligibility and exclusion status.",
+        "Escalate conflicting canonical identities to HOLD."
+      ],
+      "outputs": [
+        "single_hub_repository_binding"
+      ],
+      "must_not": [
+        "create a seventh Hub",
+        "select multiple Hubs",
+        "route Discovery while its canonical identity is unresolved"
+      ]
+    },
+    {
+      "id": "GUP-05",
+      "role": "Repository & Policy Auditor",
+      "accountable_component": "GUP",
+      "responsibilities": [
+        "Inspect repository instructions, contribution rules, licence, provenance and relevant ownership boundaries.",
+        "Record the base branch and exact base SHA."
+      ],
+      "outputs": [
+        "repository_preflight_record"
+      ],
+      "must_not": [
+        "change repository settings",
+        "infer licence or permissions",
+        "touch permanently excluded repositories"
+      ]
+    },
+    {
+      "id": "GUP-06",
+      "role": "Dependency & Duplicate Analyst",
+      "accountable_component": "GUP",
+      "responsibilities": [
+        "Identify required dependencies and evidence for each dependency.",
+        "Scan the declared scope for overlapping open PRs/issues and stale or superseded work.",
+        "Mark unknown results NOT VERIFIED and duplicates HOLD."
+      ],
+      "outputs": [
+        "dependency_and_duplicate_report"
+      ],
+      "must_not": [
+        "close or edit existing PRs/issues",
+        "assume a missing search result proves no duplicate"
+      ]
+    },
+    {
+      "id": "GUP-07",
+      "role": "Scope & Acceptance Architect",
+      "accountable_component": "GUP",
+      "responsibilities": [
+        "Define one bounded purpose and minimal allowed paths.",
+        "Write testable acceptance criteria, expected checks, stop conditions and rollback/hold triggers."
+      ],
+      "outputs": [
+        "single_repository_child_pr_plan"
+      ],
+      "must_not": [
+        "include unapproved security, Mother PR, deployment, settings or destructive work",
+        "widen scope beyond the authorization"
+      ]
+    },
+    {
+      "id": "GUP-08",
+      "role": "Evidence & Handoff Registrar",
+      "accountable_component": "GUP",
+      "responsibilities": [
+        "Attach source references, timestamps, exact base SHA, scan scope and explicit PASS/FAIL/NOT TESTED/NOT VERIFIED/HOLD states.",
+        "Return the complete plan and unresolved risks to LOOP BOSS.",
+        "Record TRTT LOOP results when returned; never infer completion."
+      ],
+      "outputs": [
+        "preflight_evidence_bundle",
+        "loop_boss_handoff",
+        "execution_result_record"
+      ],
+      "must_not": [
+        "self-accept the plan",
+        "mark pending checks PASS",
+        "claim merge without independent GitHub evidence"
+      ]
+    },
+    {
+      "id": "GUP-09",
+      "role": "Plan Completeness Reviewer",
+      "accountable_component": "GUP; acceptance remains LOOP BOSS",
+      "responsibilities": [
+        "Cross-check all required gates, one-repository cardinality, permitted paths, acceptance criteria, checks and stop conditions.",
+        "Return incomplete plans for correction or HOLD."
+      ],
+      "outputs": [
+        "plan_completeness_result"
+      ],
+      "must_not": [
+        "replace independent LOOP BOSS acceptance",
+        "approve own execution or merge"
+      ]
+    }
+  ],
+  "external_accountability": [
+    {
+      "component": "ABU TAHER",
+      "relationship": "Human Owner / final authority",
+      "accountability": [
+        "Set direction and grant task-specific authorization.",
+        "Resolve Owner-only identity or governance decisions.",
+        "Review and merge where governance requires Owner action."
+      ],
+      "not_delegated": [
+        "final authority",
+        "governance changes",
+        "unapproved permission changes"
+      ]
+    },
+    {
+      "component": "DIAMOND KING ASSISTANT",
+      "relationship": "AI work partner",
+      "accountability": [
+        "Translate the Owner request into a bounded task proposal.",
+        "Coordinate permitted tool work and report exact evidence and blockers."
+      ],
+      "not_delegated": [
+        "Owner authority",
+        "self-approval",
+        "automatic merge"
+      ]
+    },
+    {
+      "component": "Spider Web",
+      "relationship": "Candidate/evidence source",
+      "accountability": [
+        "Supply one evidence-backed repository/task candidate and graph provenance."
+      ],
+      "not_delegated": [
+        "authorization",
+        "GUP planning",
+        "execution"
+      ]
+    },
+    {
+      "component": "LOOP BOSS",
+      "relationship": "Control plane and execution gate",
+      "accountability": [
+        "Validate authority, eligibility, exclusions, canonical identity, scope and duplicate state.",
+        "Accept or HOLD the task envelope and route it to TRTT LOOP."
+      ],
+      "not_delegated": [
+        "repository source ownership",
+        "GUP evidence fabrication"
+      ]
+    },
+    {
+      "component": "TRTT LOOP",
+      "relationship": "Bounded execution engine",
+      "accountability": [
+        "Execute only the accepted task envelope and return phase/check/test evidence."
+      ],
+      "not_delegated": [
+        "task authorization",
+        "scope expansion",
+        "self-approval or merge"
+      ]
+    },
+    {
+      "component": "Owning Hub",
+      "relationship": "Repository/product accountability",
+      "accountability": [
+        "Own source, data, licence, product semantics, local quality and release decisions for its repository."
+      ],
+      "not_delegated": [
+        "Owner's global authority",
+        "cross-Hub data access by implication"
+      ]
+    }
+  ],
+  "raci": [
+    {
+      "activity": "Provide task direction and authorization",
+      "R": "ABU TAHER",
+      "A": "ABU TAHER",
+      "C": "DIAMOND KING ASSISTANT, LOOP BOSS",
+      "I": "GUP"
+    },
+    {
+      "activity": "Supply candidate and graph provenance",
+      "R": "Spider Web",
+      "A": "Spider Web source owner",
+      "C": "GUP",
+      "I": "LOOP BOSS"
+    },
+    {
+      "activity": "Normalize intake and prepare preflight",
+      "R": "GUP",
+      "A": "GUP planning function",
+      "C": "DIAMOND KING ASSISTANT, owning Hub",
+      "I": "LOOP BOSS"
+    },
+    {
+      "activity": "Resolve canonical repository and exclusions",
+      "R": "GUP prepares evidence",
+      "A": "LOOP BOSS",
+      "C": "ABU TAHER, owning Hub",
+      "I": "TRTT LOOP"
+    },
+    {
+      "activity": "Accept execution envelope",
+      "R": "LOOP BOSS",
+      "A": "LOOP BOSS under Owner authorization",
+      "C": "GUP, DIAMOND KING ASSISTANT",
+      "I": "TRTT LOOP"
+    },
+    {
+      "activity": "Execute accepted bounded task",
+      "R": "TRTT LOOP",
+      "A": "LOOP BOSS for envelope compliance; owning Hub for source accountability",
+      "C": "GUP, DIAMOND KING ASSISTANT",
+      "I": "ABU TAHER"
+    },
+    {
+      "activity": "Verify result and return evidence",
+      "R": "TRTT LOOP; GUP records",
+      "A": "LOOP BOSS",
+      "C": "Owning Hub",
+      "I": "ABU TAHER"
+    },
+    {
+      "activity": "Review and merge where Owner-only",
+      "R": "ABU TAHER",
+      "A": "ABU TAHER",
+      "C": "Owning Hub, LOOP BOSS",
+      "I": "GUP"
+    }
+  ],
+  "handoff_contract": {
+    "gup_to_loop_boss": [
+      "task_id",
+      "authorization_ref",
+      "candidate_ref",
+      "owning_hub_id",
+      "canonical_repository",
+      "base_branch",
+      "base_sha",
+      "allowed_paths",
+      "purpose",
+      "acceptance_criteria",
+      "expected_checks",
+      "stop_conditions",
+      "duplicate_scan",
+      "licence_provenance",
+      "dependencies",
+      "evidence_refs",
+      "open_risks",
+      "plan_status"
+    ],
+    "loop_boss_to_trtt_loop": [
+      "accepted_task_envelope_id",
+      "accepted_plan_ref",
+      "authorization_ref",
+      "canonical_repository",
+      "base_branch",
+      "base_sha",
+      "allowed_paths",
+      "acceptance_criteria",
+      "expected_checks",
+      "stop_conditions"
+    ],
+    "trtt_loop_to_gup": [
+      "task_id",
+      "actual_changed_paths",
+      "execution_phase_results",
+      "test_results",
+      "exact_head_sha",
+      "verification_evidence",
+      "blocked_or_failed_reason"
+    ],
+    "gup_to_owner_report": [
+      "plan_status",
+      "execution_status",
+      "evidence_refs",
+      "unresolved_risks",
+      "owner_decision_required"
+    ]
+  },
+  "stop_and_escalation": {
+    "HOLD": [
+      "missing or out-of-scope authorization",
+      "canonical identity conflict",
+      "private/excluded/unverified repository",
+      "stale or missing candidate evidence",
+      "duplicate work",
+      "unknown licence/provenance",
+      "unresolved dependency",
+      "missing exact base SHA",
+      "unbounded paths",
+      "missing checks or acceptance criteria",
+      "Discovery identity discrepancy"
+    ],
+    "STOP": [
+      "scope drift",
+      "unauthorized write or permission request",
+      "secret exposure",
+      "unexpected destructive action",
+      "repository ownership/provenance conflict"
+    ],
+    "escalate_to": "LOOP BOSS; Owner-only decisions to ABU TAHER",
+    "unknown_status_rule": "Unknown is NOT VERIFIED, never PASS."
+  },
+  "permanent_exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "not_assigned_yet": [
+    "Named human maintainers for GUP functional seats",
+    "Live runtime worker identities",
+    "Production service ownership"
+  ],
+  "runtime_status": "NOT_IMPLEMENTED",
+  "permission_status": "NO_PERMISSION_TRANSFER",
+  "production_readiness": "NOT_CLAIMED"
+}
