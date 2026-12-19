@@ -239,5 +239,11 @@
     ],
     "excluded_unverified_candidate": "TRTT-VOYAGE/TRTT-Repo-Standards",
     "excluded_unverified_reason": "GitHub API returned 404 during repository existence verification; do not add or route until its canonical identity and access are verified."
+  },
+  "responsibility_charter": {
+    "charter_id": "TRTT-SIX-HUB-RESPONSIBILITY-CHARTER-001",
+    "human_readable": "loop-boss/architecture/six-hub-responsibility-charter.md",
+    "machine_readable": "loop-boss/architecture/six-hub-responsibility-charter.json",
+    "status": "DOCUMENTED_RESPONSIBILITY_MODEL_NOT_RUNTIME_AUTHORITY"
   }
 }

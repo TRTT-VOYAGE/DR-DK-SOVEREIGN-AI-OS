@@ -1,6 +1,6 @@
 # Architecture — Part 01
 
-Own the LOOP BOSS component map, six-hub topology, supporting repository references, source-of-truth boundaries and decision records. Keep the 12 internal LOOP BOSS parts distinct from the six operating hubs and the supporting repository layer.
+Own the LOOP BOSS component map, six-hub topology, responsibility charter, supporting repository references, source-of-truth boundaries and decision records. Keep the 12 internal LOOP BOSS parts distinct from the six operating hubs and the supporting repository layer.
 
 ## Six operating hubs
 
@@ -11,7 +11,14 @@ Own the LOOP BOSS component map, six-hub topology, supporting repository referen
 | CRM Product | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | CRM product logic and workflows |
 | Discovery | `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` | Public discovery and navigation |
 | Publishing | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | Editorial and publishing product |
-| Presentation | `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Theme and visual presentation |
+| Presentation | `TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Theme and visual presentation |
+
+## Six-hub responsibility charter
+
+- [Human-readable responsibility charter](./six-hub-responsibility-charter.md)
+- [Machine-readable responsibility charter](./six-hub-responsibility-charter.json)
+
+ABU TAHER remains Human Owner and final authority. LOOP BOSS coordinates and gates tasks; each hub owns its own repository, data, licence, runtime and releases. Hand-offs do not transfer permissions or ownership. Discovery remains HOLD until its canonical repository identity is reconciled. The charter documents responsibilities only; it does not appoint maintainers or enable runtime integration.
 
 ## Supporting repository layer
 

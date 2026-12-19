@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "charter_id": "TRTT-SIX-HUB-RESPONSIBILITY-CHARTER-001",
+  "status": "DOCUMENTED_RESPONSIBILITY_MODEL_NOT_RUNTIME_AUTHORITY",
+  "owner": {
+    "human": "ABU TAHER",
+    "final_authority": true
+  },
+  "coordinator": "LOOP BOSS",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "execution_engine": "TRTT LOOP",
+  "principles": [
+    "Each hub is accountable for its own repository source, data, licence, runtime and releases.",
+    "LOOP BOSS coordinates tasks but does not acquire product ownership or repository permissions.",
+    "ABU TAHER retains final authority for governance changes, scope expansion, protected actions and merge decisions unless a separately merged governance contract explicitly delegates a narrow action.",
+    "A task envelope authorizes only its stated repository, branch, paths, actions, time-bounded session and acceptance criteria.",
+    "A hub hand-off transfers only the declared payload; it does not transfer ownership, credentials or write authority.",
+    "Unknown repository identity, stale evidence, missing approval, scope conflict or duplicate work causes HOLD."
+  ],
+  "hubs": [
+    {
+      "id": "factory",
+      "name": "Factory / LOOP BOSS",
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "accountability": "End-to-end task coordination and control-plane integrity.",
+      "responsibilities": [
+        "Accept a bounded task request and record its authorization reference.",
+        "Validate canonical repository identity, eligibility, exclusions, duplicate status and allowed paths.",
+        "Route one task to one eligible hub/repository at a time through an explicit task envelope.",
+        "Set acceptance criteria, stop conditions, evidence requirements and HOLD reasons.",
+        "Collect exact-head PR, check, review and merge evidence; never infer completion."
+      ],
+      "inputs": [
+        "Owner-approved request or narrowly delegated authority",
+        "Governance policy references",
+        "Verified repository and task evidence"
+      ],
+      "outputs": [
+        "Accepted or HOLD task envelope",
+        "Routing decision and stop conditions",
+        "Evidence-backed status report"
+      ],
+      "must_not": [
+        "Own another hub's source, data or release",
+        "Grant repository permissions",
+        "Bypass governance or required checks",
+        "Self-approve or merge under this master contract"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Governance",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "accountability": "Authoritative policy and authorization reference.",
+      "responsibilities": [
+        "Maintain the governance rules and approval boundaries.",
+        "Define permitted delegation, review, privacy, licensing and provenance requirements.",
+        "Publish versioned policy references for Factory to consume.",
+        "Record Owner decisions through the repository's approved process."
+      ],
+      "inputs": [
+        "Owner decisions",
+        "Proposed policy changes",
+        "Audit and compliance evidence"
+      ],
+      "outputs": [
+        "Versioned governance rules",
+        "Authorization and delegation references",
+        "Policy change evidence"
+      ],
+      "must_not": [
+        "Execute product changes on behalf of product hubs",
+        "Grant authority through an informal link or undocumented message",
+        "Override ABU TAHER's final authority"
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM Product",
+      "repository": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "accountability": "CRM product functionality and its own customer/business domain.",
+      "responsibilities": [
+        "Own CRM requirements, application code and product architecture.",
+        "Own CRM-specific data models, access rules and data quality.",
+        "Build and test client workflows, billing/invoice features and business reporting within approved scope.",
+        "Return PR, test, security/privacy and release evidence to Factory."
+      ],
+      "inputs": [
+        "Accepted CRM task envelope",
+        "Owner-approved product requirements",
+        "CRM-owned data and specifications"
+      ],
+      "outputs": [
+        "Scoped CRM changes",
+        "Tests and product evidence",
+        "PR and release notes"
+      ],
+      "must_not": [
+        "Expose customer data to unrelated hubs without an approved data contract",
+        "Change global governance or Factory routing rules",
+        "Modify another hub's repository"
+      ]
+    },
+    {
+      "id": "discovery",
+      "name": "Discovery / Spider Web",
+      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "accountability": "Evidence-backed public repository discovery and relationship catalogue.",
+      "responsibilities": [
+        "Discover and catalogue public repository metadata within approved scope.",
+        "Label graph relationships as navigation, ownership, dependency, API contract or runtime integration only when evidence supports the classification.",
+        "Record source, observation time, confidence and freshness for graph edges.",
+        "Submit candidate references to Factory; never self-authorize downstream work."
+      ],
+      "inputs": [
+        "Public metadata",
+        "Approved discovery scope",
+        "Supporting-engine outputs only after source and licence inspection"
+      ],
+      "outputs": [
+        "Provenance-labelled repository candidates",
+        "Graph snapshots and freshness metadata",
+        "Evidence references and uncertainty flags"
+      ],
+      "must_not": [
+        "Infer runtime integration from names, links or README text alone",
+        "Write to candidate repositories or grant permissions",
+        "Dispatch tasks while canonical identity is unresolved"
+      ],
+      "status": "HOLD_IDENTITY_RECONCILIATION"
+    },
+    {
+      "id": "publishing",
+      "name": "Publishing",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "accountability": "Public website and editorial/publishing product.",
+      "responsibilities": [
+        "Own website source, information architecture and publishing workflow.",
+        "Manage editorial content structures and publishing quality within approved policy.",
+        "Test accessibility, responsive behavior, links, metadata and build output for scoped changes.",
+        "Return PR, content provenance and release evidence to Factory."
+      ],
+      "inputs": [
+        "Accepted Publishing task envelope",
+        "Approved editorial requirements and assets",
+        "Publishing-owned source/content"
+      ],
+      "outputs": [
+        "Website/editorial improvements",
+        "Build and quality evidence",
+        "PR and release notes"
+      ],
+      "must_not": [
+        "Publish unapproved claims or content",
+        "Read or export CRM customer data without a separately approved contract",
+        "Change presentation theme repository directly"
+      ]
+    },
+    {
+      "id": "presentation",
+      "name": "Presentation",
+      "repository": "TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "accountability": "Blog theme, design system implementation and visual presentation.",
+      "responsibilities": [
+        "Own theme source, templates, visual tokens and presentation behavior.",
+        "Implement responsive layouts and accessibility-conscious visual components.",
+        "Validate theme rendering, navigation, performance-sensitive assets and supported breakpoints.",
+        "Return visual/test evidence and PR details to Factory."
+      ],
+      "inputs": [
+        "Accepted Presentation task envelope",
+        "Approved design direction and content contracts",
+        "Presentation-owned source"
+      ],
+      "outputs": [
+        "Theme/UI changes",
+        "Visual and responsive test evidence",
+        "PR and release notes"
+      ],
+      "must_not": [
+        "Own editorial publishing decisions or CRM application data",
+        "Change Factory or Governance policy",
+        "Write directly to Publishing source without a separate task authorization"
+      ]
+    }
+  ],
+  "decision_rights": [
+    {
+      "decision": "Global governance, permissions, exclusions, protected settings, scope expansion",
+      "accountable": "ABU TAHER",
+      "responsible": "Governance prepares policy evidence; Factory enforces the gate",
+      "approval": "Owner approval required"
+    },
+    {
+      "decision": "Task intake, eligibility, routing, duplicate check, STOP/HOLD",
+      "accountable": "LOOP BOSS",
+      "responsible": "DIAMOND KING ASSISTANT frames request; TRTT LOOP executes only after acceptance",
+      "approval": "Existing task authorization required"
+    },
+    {
+      "decision": "Repository-local implementation and technical design",
+      "accountable": "Owning Hub",
+      "responsible": "Authorized contributor/agent in that repository",
+      "approval": "Repository-required review and checks"
+    },
+    {
+      "decision": "Merge of Master PR #616 and any other Owner-only change",
+      "accountable": "ABU TAHER",
+      "responsible": "Owner",
+      "approval": "Owner review and merge"
+    },
+    {
+      "decision": "Release/deployment or production data change",
+      "accountable": "ABU TAHER unless a separately merged narrow delegation says otherwise",
+      "responsible": "Owning Hub prepares evidence",
+      "approval": "Explicit authorization required"
+    }
+  ],
+  "handoff_contract": {
+    "required_fields": [
+      "task_id",
+      "authorization_ref",
+      "source_hub",
+      "target_hub",
+      "canonical_repository",
+      "branch",
+      "allowed_paths",
+      "purpose",
+      "inputs_and_data_classification",
+      "acceptance_criteria",
+      "stop_conditions",
+      "evidence_required",
+      "expiry_or_session_boundary"
+    ],
+    "return_fields": [
+      "task_id",
+      "repository",
+      "branch",
+      "exact_head_sha",
+      "pr_url",
+      "changed_paths",
+      "checks_with_status",
+      "review_state",
+      "known_risks",
+      "merge_state_if_confirmed"
+    ],
+    "rule": "Handoffs are documented interfaces only; runtime transport is NOT_IMPLEMENTED."
+  },
+  "escalation": [
+    "Unknown or conflicting repository identity -> HOLD and Owner reconciliation.",
+    "Policy conflict or missing authorization -> HOLD; Governance reference does not substitute for Owner approval.",
+    "Cross-hub data request -> STOP until a separate data contract and Owner approval exist.",
+    "Scope drift, duplicate PR, stale head or missing required check -> HOLD.",
+    "Security, privacy, licensing or provenance concern -> STOP and escalate to Owner."
+  ],
+  "exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "readiness": {
+    "responsibility_model": "DOCUMENTED",
+    "named_hub_maintainers": "NOT_ASSIGNED",
+    "runtime_enforcement": "NOT_IMPLEMENTED",
+    "cross_hub_transport": "NOT_IMPLEMENTED",
+    "production_authority": "NOT_GRANTED"
+  },
+  "discovery_identity": "NOT_VERIFIED_HOLD"
+}
