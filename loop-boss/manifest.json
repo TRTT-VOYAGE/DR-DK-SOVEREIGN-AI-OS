@@ -110,9 +110,14 @@
       "responsibility": "Coordinate CONNECT → GUP → LOOP → CHECK → BUILD → VERIFY with bounded retries.",
       "dependencies": [
         "control-plane",
-        "gup"
+        "gup",
+        "spider-web",
+        "checks",
+        "build",
+        "evidence",
+        "governance"
       ],
-      "acceptance_gate": "No infinite/background execution or silent scope expansion.",
+      "acceptance_gate": "No infinite/background execution, silent scope expansion or authority escalation.",
       "status": "DOCUMENTED_DESIGN"
     },
     {
