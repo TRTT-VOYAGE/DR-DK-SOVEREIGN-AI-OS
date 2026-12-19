@@ -71,7 +71,7 @@
   "checkpoint_rules": [
     "Emit a checkpoint after every completed phase and at every session boundary.",
     "Only a VERIFY-confirmed checkpoint can be used as a resume point.",
-    "Bind checkpoint to exact repository, branch, task ID, idempotency key and head SHA.",
+    "Bind checkpoint to exact repository, branch, task ID, idempotency key and exact head SHA.",
     "Changed head SHA, stale evidence, missing checkpoint or identity mismatch causes HOLD.",
     "Do not replay completed idempotency keys."
   ],
