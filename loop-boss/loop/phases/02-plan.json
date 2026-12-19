@@ -1,0 +1,25 @@
+{
+  "sequence": 2,
+  "id": "PLAN",
+  "purpose": "Obtain one bounded, meaningful, non-duplicate GUP Child PR plan.",
+  "inputs": [
+    "connect_evidence",
+    "task_envelope",
+    "acceptance_criteria"
+  ],
+  "outputs": [
+    "gup_plan_ref",
+    "allowed_paths",
+    "planned_checks",
+    "dependency_map"
+  ],
+  "success_gate": "Plan is authorized, single-repository, coherent, non-duplicate and testable.",
+  "stop_conditions": [
+    "gup_plan_missing",
+    "duplicate_pr",
+    "scope_not_coherent",
+    "dependency_impact_unknown",
+    "approval_missing"
+  ],
+  "owner_action_required_on_hold": true
+}
