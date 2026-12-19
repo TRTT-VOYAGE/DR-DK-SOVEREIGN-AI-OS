@@ -54,7 +54,8 @@
         "governance"
       ],
       "acceptance_gate": "A trigger or task record does not grant write authority.",
-      "status": "DOCUMENTED_DESIGN"
+      "status": "DOCUMENTED_DESIGN",
+      "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json"
     },
     {
       "sequence": 3,
@@ -125,7 +126,8 @@
       "policies": "loop-boss/loop/policies/",
       "adapter_contract": "loop-boss/loop/adapters/adapter-contract.json",
       "offline_validator": "loop-boss/loop/validation/validate_trtt_loop.py",
-      "test_file": "loop-boss/tests/test_trtt_loop.py"
+      "test_file": "loop-boss/tests/test_trtt_loop.py",
+      "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json"
     },
     {
       "sequence": 7,
@@ -185,7 +187,10 @@
         "governance"
       ],
       "acceptance_gate": "A link or directory edge is not a live integration.",
-      "status": "CONTRACT_DESIGN_ONLY"
+      "status": "CONTRACT_DESIGN_ONLY",
+      "interfaces": [
+        "loop-boss/integrations/diamond-king-assistant-bridge.json"
+      ]
     },
     {
       "sequence": 11,
@@ -244,7 +249,10 @@
     "module_runtime": "NOT_IMPLEMENTED",
     "cross_repository_dispatch": "NOT_IMPLEMENTED",
     "live_integrations": "NOT_VERIFIED",
-    "production_readiness": "NOT_CLAIMED"
+    "production_readiness": "NOT_CLAIMED",
+    "assistant_bridge_contract": "DEFINED_IN_THIS_PR",
+    "assistant_to_loop_boss_runtime": "NOT_IMPLEMENTED",
+    "loop_boss_to_trtt_loop_runtime": "NOT_IMPLEMENTED"
   },
   "status_vocabulary": [
     "PASS",
