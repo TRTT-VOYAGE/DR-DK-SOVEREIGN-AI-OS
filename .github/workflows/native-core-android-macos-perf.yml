@@ -16,6 +16,21 @@ on:
 permissions:
   contents: read
 jobs:
+  gradle-v6-smoke:
+    name: Gradle Actions v6 basic-cache smoke test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.10.2"
+          cache-provider: basic
+      - name: Verify provisioned Gradle
+        run: gradle --version
+
   android-emulator:
     name: Android JNI instrumented emulator test
     runs-on: ubuntu-24.04
