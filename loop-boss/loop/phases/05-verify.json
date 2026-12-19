@@ -1,0 +1,24 @@
+{
+  "sequence": 5,
+  "id": "VERIFY",
+  "purpose": "Independently read back GitHub state and evidence for the current head.",
+  "inputs": [
+    "head_sha",
+    "check_evidence",
+    "pr_ref"
+  ],
+  "outputs": [
+    "verified_pr_state",
+    "verified_head_sha",
+    "evidence_index",
+    "verification_status"
+  ],
+  "success_gate": "Observed head matches intended head; state and evidence are linked; unknowns remain explicitly unverified.",
+  "stop_conditions": [
+    "head_mismatch",
+    "pr_state_unavailable",
+    "evidence_missing",
+    "repository_state_changed"
+  ],
+  "owner_action_required_on_hold": true
+}
