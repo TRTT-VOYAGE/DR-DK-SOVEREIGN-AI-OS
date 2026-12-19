@@ -1,19 +1,29 @@
 {
-  "contract_version": "1.0.0",
+  "contract_version": "1.1.0",
   "part_number": 2,
   "id": "control-plane",
   "name": "Control Plane",
-  "primary_responsibility": "Bounded task intake, routing, lifecycle state and stop/hold decisions.",
+  "primary_responsibility": "Accept DIAMOND KING ASSISTANT task envelopes, validate authority and scope, route approved tasks to TRTT LOOP and own lifecycle/STOP/HOLD decisions.",
   "dependencies": [
     "architecture",
     "registry",
-    "governance"
+    "governance",
+    "integrations",
+    "loop"
   ],
-  "acceptance_gate": "A trigger or task record does not grant write authority.",
+  "acceptance_gate": "A trigger or task record does not grant write authority; only LOOP BOSS may authorize and route a bounded execution envelope.",
   "authority": {
     "human_owner": "ABU TAHER",
     "ai_partner": "DIAMOND KING ASSISTANT",
     "assistant_may_merge": false
+  },
+  "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json",
+  "executor": "TRTT LOOP",
+  "trigger_contract": {
+    "symbol": "♾️",
+    "scope": "ONE_BOUNDED_USER_INVOKED_SESSION",
+    "background_execution": false,
+    "permission_escalation": false
   },
   "status": "DOCUMENTED_DESIGN",
   "not_claimed": [
