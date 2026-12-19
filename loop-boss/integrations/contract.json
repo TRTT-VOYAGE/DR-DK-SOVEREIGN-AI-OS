@@ -6,9 +6,7 @@
   "primary_responsibility": "Define cross-hub interfaces, ownership, payload, failure behavior and tests, including the DIAMOND KING ASSISTANT to LOOP BOSS to TRTT LOOP hand-off.",
   "dependencies": [
     "architecture",
-    "governance",
-    "control-plane",
-    "loop"
+    "governance"
   ],
   "acceptance_gate": "A link or directory edge is not a live integration; every interface must declare its contract and runtime evidence status.",
   "authority": {
