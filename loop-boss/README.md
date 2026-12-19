@@ -9,6 +9,14 @@
 
 This directory is the single additive home for the 12-part LOOP BOSS structure. Existing `governance/`, `integrations/`, `engine/` and `operations/` remain canonical; this design references their records instead of duplicating registries or moving established code.
 
+## LOOP BOSS ↔ TRTT LOOP
+
+**LOOP BOSS is the controller/orchestrator. TRTT LOOP is the bounded execution cycle operating under that control.** The control plane authorizes and routes a task; TRTT LOOP performs the approved phases and returns evidence. TRTT LOOP is not a second control plane and cannot grant itself authority.
+
+Execution contract: [TRTT LOOP Execution Contract](./loop/TRTT-LOOP-EXECUTION-CONTRACT.md).
+
+`CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT → REPEAT`
+
 ## Twelve parts
 
 | # | Part | Directory |
@@ -18,7 +26,7 @@ This directory is the single additive home for the 12-part LOOP BOSS structure. 
 | 3 | [Registry](./registry/README.md) | `registry/` |
 | 4 | [Spider Web](./spider-web/README.md) | `spider-web/` |
 | 5 | [GUP](./gup/README.md) | `gup/` |
-| 6 | [LOOP](./loop/README.md) | `loop/` |
+| 6 | [LOOP / TRTT LOOP](./loop/README.md) | `loop/` |
 | 7 | [Checks](./checks/README.md) | `checks/` |
 | 8 | [Build](./build/README.md) | `build/` |
 | 9 | [Evidence](./evidence/README.md) | `evidence/` |
@@ -26,9 +34,11 @@ This directory is the single additive home for the 12-part LOOP BOSS structure. 
 | 11 | [Governance](./governance/README.md) | `governance/` |
 | 12 | [Tests](./tests/README.md) | `tests/` |
 
-## Operating cycle
+## Factory-level operating route
 
 `SPIDER WEB CONNECT → GUP CHILD PR → LOOP → CHECK → BUILD → VERIFY → REPEAT`
+
+The factory-level route above remains the overall hub workflow. Part 06's TRTT LOOP contract defines the detailed execution phases inside the LOOP stage.
 
 ## Canonical references
 - [Operating contract](../governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md)
