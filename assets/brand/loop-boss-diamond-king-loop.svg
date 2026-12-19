@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120" role="img" aria-labelledby="title desc">
+  <title id="title">LOOP BOSS — DIAMOND KING LOOP</title>
+  <desc id="desc">ABU TAHER leads. DIAMOND KING ASSISTANT coordinates the unified LOOP BOSS workflow: Spider Web Loop selects a bounded Child PR task, GUP Loop plans and checks it, and an eligible merge returns the cycle to Spider Web.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11152D"/><stop offset="1" stop-color="#20284B"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD700"/><stop offset="1" stop-color="#D6A542"/></linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E98BAF"/><stop offset="1" stop-color="#B77991"/></linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#67E8F9"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+    <marker id="arrowGold" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#FFD700"/></marker>
+    <marker id="arrowPink" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#E98BAF"/></marker>
+    <marker id="arrowCyan" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#67E8F9"/></marker>
+    <filter id="glow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1440" height="1120" rx="34" fill="url(#bg)"/>
+  <g opacity=".18" stroke="#67E8F9"><path d="M80 120H1360M80 1000H1360M160 60V1060M1280 60V1060" stroke-dasharray="4 14"/></g>
+  <text x="720" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="22" letter-spacing="6">TRTT VOYAGE · UNIFIED OPERATING SYSTEM</text>
+  <text x="720" y="118" text-anchor="middle" fill="#FFD700" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="800">LOOP BOSS</text>
+  <text x="720" y="158" text-anchor="middle" fill="#E98BAF" font-family="Inter,Arial,sans-serif" font-size="31" font-weight="800">DIAMOND KING LOOP</text>
+  <rect x="250" y="190" width="940" height="100" rx="24" fill="#171D3A" stroke="url(#gold)" stroke-width="3"/>
+  <text x="720" y="230" text-anchor="middle" fill="#FFD700" font-family="Inter,Arial,sans-serif" font-size="31" font-weight="800">TRTT LOOP</text>
+  <text x="720" y="265" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="22">THINKING · ROKSANA · TRUTH · TRAVEL</text>
+  <path d="M720 290V330" stroke="#FFD700" stroke-width="4" marker-end="url(#arrowGold)"/>
+  <rect x="250" y="338" width="940" height="112" rx="24" fill="#171D3A" stroke="url(#pink)" stroke-width="3"/>
+  <text x="720" y="382" text-anchor="middle" fill="#E98BAF" font-family="Inter,Arial,sans-serif" font-size="31" font-weight="800">DIAMOND KING ASSISTANT</text>
+  <text x="720" y="420" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="21">AI COORDINATION · BUILD · EVIDENCE · ROUTING · REPORTING</text>
+  <path d="M720 450V500" stroke="#E98BAF" stroke-width="4" marker-end="url(#arrowPink)"/>
+  <text x="720" y="540" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="700">ONE CONTINUOUS WORK CYCLE</text>
+  <rect x="105" y="590" width="500" height="180" rx="28" fill="#111D39" stroke="url(#cyan)" stroke-width="4"/>
+  <circle cx="168" cy="650" r="28" fill="#67E8F9" opacity=".16" stroke="#67E8F9" stroke-width="2"/>
+  <text x="168" y="659" text-anchor="middle" fill="#67E8F9" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800">1</text>
+  <text x="355" y="650" text-anchor="middle" fill="#67E8F9" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="800">SPIDER WEB LOOP</text>
+  <text x="355" y="694" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="20">Select next authorized work unit</text>
+  <text x="355" y="730" text-anchor="middle" fill="#AFC6E8" font-family="Inter,Arial,sans-serif" font-size="18">One task · One repository · One Child PR</text>
+  <rect x="835" y="590" width="500" height="180" rx="28" fill="#24172F" stroke="url(#pink)" stroke-width="4"/>
+  <circle cx="898" cy="650" r="28" fill="#E98BAF" opacity=".16" stroke="#E98BAF" stroke-width="2"/>
+  <text x="898" y="659" text-anchor="middle" fill="#E98BAF" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800">2</text>
+  <text x="1085" y="650" text-anchor="middle" fill="#E98BAF" font-family="Inter,Arial,sans-serif" font-size="36" font-weight="800">GUP LOOP</text>
+  <text x="1085" y="694" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="20">Plan · Check · Validate · Eligible Merge</text>
+  <text x="1085" y="730" text-anchor="middle" fill="#D9B6C7" font-family="Inter,Arial,sans-serif" font-size="18">Exact-head checks · Review · GitHub permission</text>
+  <path d="M605 680H825" stroke="#67E8F9" stroke-width="5" marker-end="url(#arrowCyan)"/>
+  <text x="715" y="656" text-anchor="middle" fill="#67E8F9" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700">CHILD PR → CHECKS</text>
+  <path d="M1085 770V850H355V770" fill="none" stroke="#FFD700" stroke-width="5" marker-end="url(#arrowGold)" filter="url(#glow)"/>
+  <text x="720" y="835" text-anchor="middle" fill="#FFD700" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800">PASS + MERGE → BACK TO SPIDER WEB → NEXT CHILD PR</text>
+  <path d="M355 590V560H1085V590" fill="none" stroke="#E98BAF" stroke-width="3" stroke-dasharray="10 10" marker-end="url(#arrowPink)"/>
+  <text x="720" y="554" text-anchor="middle" fill="#E98BAF" font-family="Inter,Arial,sans-serif" font-size="16">CONTINUOUS HANDOFF</text>
+  <rect x="150" y="900" width="1140" height="112" rx="22" fill="#0C132A" stroke="#536184" stroke-width="2"/>
+  <text x="720" y="940" text-anchor="middle" fill="#FFFFFF" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800">ABU TAHER | DIAMOND KING · HUMAN LEADER</text>
+  <text x="720" y="976" text-anchor="middle" fill="#67E8F9" font-family="Inter,Arial,sans-serif" font-size="21">DIAMOND KING ASSISTANT · AI ASSISTANT</text>
+  <text x="720" y="1062" text-anchor="middle" fill="#AFC6E8" font-family="Inter,Arial,sans-serif" font-size="16">YOU ASSIST, I LEAD. GITHUB PROVES. · Repeatable workflow, not an always-on service.</text>
+</svg>
