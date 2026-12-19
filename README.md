@@ -377,3 +377,28 @@ These six official hub artwork previews link directly to the corresponding hub's
 ![DR-DK SOVEREIGN AI OS system map](assets/diagrams/sovereign-os.svg)
 
 This repository-specific diagram summarizes intended responsibilities and governance boundaries. It is conceptual documentation only; it does not claim that external integrations, security controls, tests, or production deployment are live or verified.
+
+
+---
+
+## LOOP BOSS — DIAMOND KING LOOP
+
+<div align="center">
+
+<a href="https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/blob/main/assets/brand/hub-identities/diamond_king_5_loop_map.png">
+<img src="https://raw.githubusercontent.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS/main/assets/brand/hub-identities/diamond_king_5_loop_map.png" alt="Diamond King five-loop map — TRTT Voyage operating loop map" width="100%" />
+</a>
+
+<sub>Diamond King five-loop map · Existing repository artwork</sub>
+
+<img src="assets/brand/loop-boss-diamond-king-loop.svg" alt="LOOP BOSS — DIAMOND KING LOOP: ABU TAHER leads; DIAMOND KING ASSISTANT assists across the Spider Web and GUP cycle." width="100%" />
+
+**ABU TAHER — HUMAN LEADER · DIAMOND KING ASSISTANT — AI ASSISTANT**
+
+*Spider Web Loop → GUP Loop → repeat. Only Child PR. No Mother PR.*
+
+**YOU ASSIST, I LEAD. GITHUB PROVES.**
+
+</div>
+
+The canonical artwork is maintained in [TRTT-Spider-Web-Framework](https://github.com/TRTT-VOYAGE/TRTT-Spider-Web-Framework/blob/main/assets/diamond-king-infinite-loop.svg). This repository carries a synchronized copy for a self-contained README render. The diagram describes a repeatable workflow; it does not claim an always-on service or automatic runtime integration.
