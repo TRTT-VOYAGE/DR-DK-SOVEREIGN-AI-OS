@@ -48,5 +48,7 @@
     "autonomous_runtime",
     "cross_repository_write",
     "production_readiness"
-  ]
+  ],
+  "spider_loop_contract": "loop-boss/loop/spider-loop/contract.json",
+  "spider_loop_status": "DOCUMENTED_INTERFACE_ONLY"
 }

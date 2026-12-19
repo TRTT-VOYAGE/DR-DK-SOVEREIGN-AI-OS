@@ -131,7 +131,13 @@
       "continuity_adapter": "loop-boss/loop/continuity/adapter-contract.json",
       "state_machine": "loop-boss/loop/architecture/execution-state-machine.json",
       "continuity_engine": "loop-boss/continuous-work-cycle/",
-      "continuity_status": "DOCUMENTED_INTERFACE_ONLY"
+      "continuity_status": "DOCUMENTED_INTERFACE_ONLY",
+      "spider_loop_contract": "loop-boss/loop/spider-loop/contract.json",
+      "spider_loop_readme": "loop-boss/loop/spider-loop/README.md",
+      "spider_loop_schema": "loop-boss/loop/spider-loop/schemas/spider-task.schema.json",
+      "spider_loop_policy": "loop-boss/loop/spider-loop/policies/loop-policy.json",
+      "spider_loop_validator": "loop-boss/loop/spider-loop/validation/validate_spider_loop.py",
+      "spider_loop_tests": "loop-boss/tests/test_spider_loop.py"
     },
     {
       "sequence": 7,
@@ -260,7 +266,11 @@
     "continuous_work_cycle": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
     "continuous_work_cycle_runtime": "NOT_IMPLEMENTED",
     "trtt_loop_continuity_adapter": "DOCUMENTED_INTERFACE_ONLY",
-    "trtt_loop_runtime": "NOT_IMPLEMENTED"
+    "trtt_loop_runtime": "NOT_IMPLEMENTED",
+    "spider_web_gup_loop": "DOCUMENTED_INTERFACE_ONLY",
+    "spider_web_candidate_ingestion": "NOT_IMPLEMENTED",
+    "gup_dispatch": "NOT_IMPLEMENTED",
+    "spider_loop_runtime": "NOT_IMPLEMENTED"
   },
   "status_vocabulary": [
     "PASS",
@@ -310,7 +320,8 @@
     "connected_to": [
       "DIAMOND KING ASSISTANT",
       "LOOP BOSS",
-      "TRTT LOOP"
+      "TRTT LOOP",
+      "SPIDER WEB LOOP"
     ],
     "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
     "runtime_status": "NOT_IMPLEMENTED"

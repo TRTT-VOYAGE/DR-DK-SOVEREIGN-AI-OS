@@ -150,5 +150,22 @@
       "No automatic merge"
     ],
     "adapter": "loop-boss/loop/continuity/adapter-contract.json"
+  },
+  "spider_loop": {
+    "name": "Spider Web Loop ↔ GUP Loop",
+    "contract": "loop-boss/loop/spider-loop/contract.json",
+    "sequence": [
+      "SPIDER_WEB_SELECT",
+      "LOOP_BOSS_GATE",
+      "GUP_PLAN_PREFLIGHT",
+      "TRTT_LOOP_EXECUTE",
+      "OWNER_REVIEW_MERGE",
+      "VERIFY_MERGE",
+      "RETURN_TO_SPIDER_WEB"
+    ],
+    "status": "DOCUMENTED_INTERFACE_ONLY",
+    "runtime": "NOT_IMPLEMENTED",
+    "owner_merge_required": true,
+    "assistant_merge": false
   }
 }

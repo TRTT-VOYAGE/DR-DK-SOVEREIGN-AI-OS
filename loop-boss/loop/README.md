@@ -55,7 +55,7 @@ Offline tests live in `loop-boss/tests/test_trtt_loop.py` and are included in th
 
 The formal logical bridge is [DIAMOND KING ASSISTANT ↔ LOOP BOSS ↔ TRTT LOOP](../integrations/diamond-king-assistant-bridge.json).
 
-## Continuous Work Cycle connection
+## Spider Web Loop ↔ GUP Loop\n\nThe [Spider Web Loop](./spider-loop/README.md) selects one evidence-backed candidate, passes it through LOOP BOSS authorization, GUP preflight and the TRTT LOOP phases, then returns to Spider Web only after Owner-reviewed merge is independently verified. One Child PR per task; no automatic merge or permission renewal. This is a documented interface, not a live dispatcher.\n\n## Continuous Work Cycle connection
 
 The [TRTT LOOP continuity adapter](./continuity/README.md) maps each phase result into a checkpoint request for the [ONE CONTINUOUS WORK CYCLE](../continuous-work-cycle/README.md). Only a VERIFY-confirmed checkpoint with matching task identity and exact head SHA can be resumed. The adapter is a documented interface, not a live persistence or dispatch service. A new task requires fresh LOOP BOSS acceptance.
 
