@@ -392,7 +392,6 @@ This repository-specific diagram summarizes intended responsibilities and govern
 <sub>Diamond King five-loop map · Existing repository artwork</sub>
 
 <img src="assets/brand/loop-boss-diamond-king-loop.svg" alt="LOOP BOSS — DIAMOND KING LOOP: ABU TAHER leads; DIAMOND KING ASSISTANT assists across the Spider Web and GUP cycle." width="100%" />
-<img src="assets/brand/loop-boss-diamond-king-loop.svg" alt="LOOP BOSS — DIAMOND KING LOOP: ABU TAHER leads; DIAMOND KING ASSISTANT assists across the Spider Web and GUP cycle." width="100%" />
 
 **ABU TAHER — HUMAN LEADER · DIAMOND KING ASSISTANT — AI ASSISTANT**
 
