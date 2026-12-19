@@ -1,6 +1,6 @@
 # TRTT LOOP — Structure Map
 
-TRTT LOOP is the bounded execution subsystem controlled by LOOP BOSS. This folder defines its contracts, phases, lifecycle, policy gates, adapter boundaries, examples and offline tests. It is a documented reference structure, not an always-on runtime.
+TRTT LOOP is the bounded execution subsystem controlled by LOOP BOSS. DIAMOND KING ASSISTANT is the AI execution partner that submits the Owner's bounded task request to LOOP BOSS and receives the verified result back. This folder defines TRTT LOOP's contracts, phases, lifecycle, policy gates, adapter boundaries, examples and offline tests. It is a documented reference structure, not an always-on runtime.
 
 ## Directory map
 
@@ -33,28 +33,29 @@ loop-boss/loop/
 ├── adapters/
 │   ├── README.md
 │   └── adapter-contract.json
-├── examples/
-│   ├── task-envelope.example.json
-│   └── completed-session.example.json
-└── validation/
-    └── validate_trtt_loop.py
+└── examples/
+    ├── task-envelope.example.json
+    └── completed-session.example.json
 ```
 
 Offline tests live in `loop-boss/tests/test_trtt_loop.py` and are included in the repository's existing unittest discovery.
 
-## Responsibilities
+## Responsibilities and hand-off
 
-- **LOOP BOSS Control Plane:** authorizes, routes, owns lifecycle state and decides STOP/HOLD.
-- **TRTT LOOP:** executes the approved seven-phase sequence and returns evidence.
+- **DIAMOND KING ASSISTANT:** receives the Owner's request, prepares the bounded task envelope, uses only approved tools and reports verified outcomes.
+- **LOOP BOSS Control Plane:** validates authority and scope, routes the task, owns lifecycle state and decides STOP/HOLD.
+- **TRTT LOOP:** executes the accepted seven-phase sequence and returns evidence.
 - **GUP:** supplies the bounded Child PR plan during PLAN.
 - **Spider Web:** supplies approved repository identity/relationship evidence during CONNECT.
 - **CHECKS / BUILD / EVIDENCE:** provide their own contracts; TRTT LOOP does not bypass them.
+
+The formal logical bridge is [DIAMOND KING ASSISTANT ↔ LOOP BOSS ↔ TRTT LOOP](../integrations/diamond-king-assistant-bridge.json).
 
 ## Phase order
 
 `CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT → REPEAT`
 
-Every session has one task ID, one idempotency key and one authorized repository target. REPEAT may enqueue only a separately authorized bounded task; it is not an unbounded loop.
+Every session has one task ID, one idempotency key and one authorized repository target. REPEAT may enqueue only a separately authorized bounded task; it is not an unbounded loop. The `♾️` symbol starts one bounded user-invoked session, not a background process.
 
 ## Validation
 
@@ -65,4 +66,4 @@ python -m unittest loop-boss/tests/test_trtt_loop.py -v
 
 The validator is offline and checks contract consistency. Passing it does not prove GitHub access, cross-repository dispatch, an active worker, integration health or production readiness.
 
-**LOOP BOSS CONTROLS. TRTT LOOP EXECUTES. ABU TAHER LEADS.**
+**DIAMOND KING ASSISTANT HANDS OFF. LOOP BOSS CONTROLS. TRTT LOOP EXECUTES. ABU TAHER LEADS.**
