@@ -22,15 +22,15 @@ ABU TAHER remains Human Owner and final authority. LOOP BOSS coordinates and gat
 
 ## Supporting repository layer
 
-These are supporting candidates, **not additional hubs**. GitHub API existence was verified for each; source code, current purpose, licence, ownership details and technical fit have not yet been inspected. No routing or write permission is granted.
+These are supporting candidates, **not additional hubs**. README and selected source/contract files were inspected on each default branch. The five repos expose offline structural validators or identity assets, not live integrations. GitHub licence metadata/root licence declarations were not verified; full licence/provenance review and test execution remain pending. No routing or write permission is granted.
 
 | Supporting repository | Proposed responsibility (name-based; pending source inspection) |
 |---|---|
-| `TRTT-VOYAGE/TRTT-Spider-Agent-Engine` | Discovery-agent processing and candidate enrichment |
-| `TRTT-VOYAGE/TRTT-Spider-Graph-Engine` | Relationship graph processing |
-| `TRTT-VOYAGE/TRTT-Spider-GitHub-Insights` | GitHub metadata and insight extraction |
-| `TRTT-VOYAGE/TRTT-Spider-Web-Framework` | Reusable Spider Web framework components |
-| `TRTT-VOYAGE/TRTT-Spider-Project-Directory` | Repository catalogue and project-directory presentation |
+| `TRTT-VOYAGE/TRTT-Spider-Agent-Engine` | PLAN_ONLY task-envelope structural validation; no execution |
+| `TRTT-VOYAGE/TRTT-Spider-Graph-Engine` | Offline graph topology/DAG validation and caller-supplied registry snapshot mapping |
+| `TRTT-VOYAGE/TRTT-Spider-GitHub-Insights` | Offline structural validation of caller-supplied GitHub evidence snapshots |
+| `TRTT-VOYAGE/TRTT-Spider-Web-Framework` | LOOP BOSS identity SVG and asset-placement documentation; no framework code found in inspected tree |
+| `TRTT-VOYAGE/TRTT-Spider-Project-Directory` | Offline single-entry project-directory structural validation; not a fleet registry or crawler |
 
 `TRTT-VOYAGE/TRTT-Repo-Standards` was not added: GitHub returned 404 during existence verification. Recheck its canonical name/access before including it.
 
@@ -44,7 +44,17 @@ DIAMOND KING ASSISTANT, GUP, TRTT LOOP, Spider Web and ONE CONTINUOUS WORK CYCLE
 
 **Unresolved Discovery identity discrepancy:** Discovery routing remains HOLD until ABU TAHER reconciles the canonical repository name. Permanently excluded repositories remain outside this map.
 
-**Status:** DOCUMENTED CANDIDATE REFERENCES ONLY. Supporting source inspection and technical-fit validation NOT DONE; cross-repository runtime NOT IMPLEMENTED; production readiness NOT CLAIMED.
+**Status:** SELECTED SOURCE/CONTRACT REVIEW COMPLETE; full code audit, test execution, licence/provenance verification and runtime integration NOT DONE. Cross-repository runtime NOT IMPLEMENTED; production readiness NOT CLAIMED.
+
+## Blueprint readiness package
+
+- [Blueprint readiness matrix](./blueprint-readiness-matrix.md)
+- [Owner decision register](./owner-decision-register.md)
+- [Dependency and hand-off matrix](./dependency-handoff-matrix.json)
+- [Supporting repository assessment](./supporting-repository-assessment.json)
+- [Offline readiness validator](./validate_blueprint_readiness.py)
+
+The readiness package distinguishes completed documentation work from Owner-only decisions, unexecuted tests, licence/provenance checks and runtime work. It does not convert an unresolved gate into PASS.
 
 ## GUP Loop responsibility connection
 

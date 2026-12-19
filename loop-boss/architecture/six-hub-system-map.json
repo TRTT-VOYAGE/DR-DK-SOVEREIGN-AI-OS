@@ -153,37 +153,37 @@
     "layer_id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
     "purpose": "Optional support components for the six operating hubs; not additional hubs.",
     "count": 5,
-    "status": "CANDIDATE_REFERENCE_ONLY",
+    "status": "SOURCE_SAMPLED_REVIEWED_LICENSE_UNVERIFIED_NO_ROUTING",
     "repositories": [
       {
         "id": "spider-agent-engine",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
-        "proposed_role": "Discovery-agent processing and candidate enrichment, subject to source inspection.",
-        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+        "proposed_role": "Optional bounded task-envelope validation component; must not replace GUP or execute work.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
       },
       {
         "id": "spider-graph-engine",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
-        "proposed_role": "Repository relationship graph processing, subject to source inspection.",
-        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+        "proposed_role": "Candidate graph-snapshot structural validation support for Spider Web; not a live graph ingestion service or second registry.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
       },
       {
         "id": "spider-github-insights",
         "repository": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
-        "proposed_role": "GitHub metadata and insight extraction, subject to source inspection.",
-        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+        "proposed_role": "Candidate evidence-envelope validation support; not a GitHub crawler, trusted attestation service or source-of-truth registry.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
       },
       {
         "id": "spider-web-framework",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
-        "proposed_role": "Reusable Spider Web interface/framework components, subject to source inspection.",
-        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+        "proposed_role": "Brand/architecture SVG asset source and placement guide only; remove the assumption that this is a runtime Spider Web framework engine.",
+        "status": "DOCS_AND_ASSET_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
       },
       {
         "id": "spider-project-directory",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
-        "proposed_role": "Repository catalogue and project-directory presentation, subject to source inspection.",
-        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+        "proposed_role": "Candidate single-entry catalogue schema validation support only.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
       }
     ],
     "handoffs": [
@@ -238,7 +238,8 @@
       }
     ],
     "excluded_unverified_candidate": "TRTT-VOYAGE/TRTT-Repo-Standards",
-    "excluded_unverified_reason": "GitHub API returned 404 during repository existence verification; do not add or route until its canonical identity and access are verified."
+    "excluded_unverified_reason": "GitHub API returned 404 during repository existence verification; do not add or route until its canonical identity and access are verified.",
+    "review_boundary": "README and selected source/contracts inspected on default branch; tests were not executed as part of this review; licence metadata/root licence file not found; no write authority or runtime connection granted."
   },
   "responsibility_charter": {
     "charter_id": "TRTT-SIX-HUB-RESPONSIBILITY-CHARTER-001",

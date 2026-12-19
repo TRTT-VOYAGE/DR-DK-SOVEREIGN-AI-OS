@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0.0",
+  "matrix_id": "TRTT-LOOP-BOSS-DEPENDENCY-HANDOFF-MATRIX-001",
+  "owner": "ABU TAHER",
+  "coordinator": "LOOP BOSS",
+  "status": "DOCUMENTED_CONTRACT_ONLY",
+  "runtime_status": "NOT_IMPLEMENTED",
+  "hubs": [
+    {
+      "id": "factory",
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "owns": "control plane, routing, acceptance, evidence index"
+    },
+    {
+      "id": "governance",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "owns": "policy and authorization references"
+    },
+    {
+      "id": "crm",
+      "repository": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "owns": "CRM product source and data"
+    },
+    {
+      "id": "discovery",
+      "repository": "OWNER_DECISION_REQUIRED",
+      "owns": "public discovery and graph evidence; routing HOLD"
+    },
+    {
+      "id": "publishing",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "owns": "website/editorial source"
+    },
+    {
+      "id": "presentation",
+      "repository": "TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "owns": "theme and presentation source"
+    }
+  ],
+  "internal_components": [
+    {
+      "id": "diamond-king-assistant",
+      "role": "task framing, permitted coordination, evidence report",
+      "authority": "no self-approval; no merge"
+    },
+    {
+      "id": "spider-web",
+      "role": "one provenance-labelled candidate and graph snapshot",
+      "authority": "candidate source only"
+    },
+    {
+      "id": "gup",
+      "role": "one-repository Child PR plan and preflight",
+      "authority": "cannot authorize or accept own plan"
+    },
+    {
+      "id": "loop-boss",
+      "role": "authorization, identity, scope, exclusion and duplicate gate",
+      "authority": "sole task-envelope acceptance gate"
+    },
+    {
+      "id": "trtt-loop",
+      "role": "bounded CONNECT/PLAN/BUILD/CHECK/VERIFY/REPORT/REPEAT execution",
+      "authority": "accepted envelope only"
+    },
+    {
+      "id": "continuous-work-cycle",
+      "role": "checkpoint/recovery and next-task proposal",
+      "authority": "no automatic authorization renewal"
+    }
+  ],
+  "handoffs": [
+    {
+      "from": "governance",
+      "to": "factory",
+      "payload": [
+        "versioned policy reference",
+        "Owner authorization evidence"
+      ],
+      "preconditions": [
+        "policy source verified",
+        "authorization scope exact"
+      ],
+      "status": "REFERENCE_ONLY"
+    },
+    {
+      "from": "discovery",
+      "to": "factory",
+      "payload": [
+        "canonical repository identity",
+        "graph snapshot ref",
+        "edge evidence",
+        "observed_at",
+        "freshness"
+      ],
+      "preconditions": [
+        "D-001 resolved",
+        "public provenance verified",
+        "freshness acceptable"
+      ],
+      "status": "OWNER_HOLD"
+    },
+    {
+      "from": "factory",
+      "to": "crm",
+      "payload": [
+        "accepted task envelope",
+        "allowed paths",
+        "acceptance criteria",
+        "stop conditions"
+      ],
+      "preconditions": [
+        "one task",
+        "one repo",
+        "authorization verified",
+        "duplicate scan complete"
+      ],
+      "status": "CONTRACT_ONLY"
+    },
+    {
+      "from": "crm",
+      "to": "factory",
+      "payload": [
+        "PR URL",
+        "exact head SHA",
+        "check conclusions",
+        "review state",
+        "merge evidence if merged"
+      ],
+      "preconditions": [
+        "source-owned tests complete",
+        "evidence exact-head"
+      ],
+      "status": "CONTRACT_ONLY"
+    },
+    {
+      "from": "factory",
+      "to": "publishing",
+      "payload": [
+        "accepted task envelope",
+        "allowed paths",
+        "acceptance criteria",
+        "stop conditions"
+      ],
+      "preconditions": [
+        "one task",
+        "one repo",
+        "authorization verified",
+        "duplicate scan complete"
+      ],
+      "status": "CONTRACT_ONLY"
+    },
+    {
+      "from": "publishing",
+      "to": "factory",
+      "payload": [
+        "PR URL",
+        "exact head SHA",
+        "check conclusions",
+        "review state",
+        "merge evidence if merged"
+      ],
+      "preconditions": [
+        "content provenance reviewed",
+        "source-owned tests complete"
+      ],
+      "status": "CONTRACT_ONLY"
+    },
+    {
+      "from": "factory",
+      "to": "presentation",
+      "payload": [
+        "accepted task envelope",
+        "allowed paths",
+        "acceptance criteria",
+        "stop conditions"
+      ],
+      "preconditions": [
+        "one task",
+        "one repo",
+        "authorization verified",
+        "duplicate scan complete"
+      ],
+      "status": "CONTRACT_ONLY"
+    },
+    {
+      "from": "presentation",
+      "to": "factory",
+      "payload": [
+        "PR URL",
+        "exact head SHA",
+        "check conclusions",
+        "review state",
+        "merge evidence if merged"
+      ],
+      "preconditions": [
+        "visual/responsive evidence complete",
+        "source-owned tests complete"
+      ],
+      "status": "CONTRACT_ONLY"
+    },
+    {
+      "from": "spider-web",
+      "to": "gup",
+      "payload": [
+        "one candidate",
+        "source ref",
+        "graph snapshot",
+        "freshness metadata"
+      ],
+      "preconditions": [
+        "D-001 resolved",
+        "candidate not excluded"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "gup",
+      "to": "loop-boss",
+      "payload": [
+        "one-repo plan",
+        "base SHA",
+        "allowed paths",
+        "acceptance criteria",
+        "checks",
+        "stop conditions",
+        "duplicate/licence/provenance scan"
+      ],
+      "preconditions": [
+        "authorization verified",
+        "one owning Hub resolved"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "loop-boss",
+      "to": "trtt-loop",
+      "payload": [
+        "accepted task envelope"
+      ],
+      "preconditions": [
+        "LOOP BOSS acceptance PASS"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "trtt-loop",
+      "to": "continuous-work-cycle",
+      "payload": [
+        "phase results",
+        "changed paths",
+        "exact head SHA",
+        "verification evidence"
+      ],
+      "preconditions": [
+        "current task authorization valid"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "continuous-work-cycle",
+      "to": "loop-boss",
+      "payload": [
+        "checkpoint",
+        "recovery decision",
+        "next-task proposal"
+      ],
+      "preconditions": [
+        "exact SHA match for resume",
+        "fresh authorization for next task"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "loop-boss",
+      "to": "owner",
+      "payload": [
+        "status",
+        "evidence",
+        "unresolved risks",
+        "Owner decision request"
+      ],
+      "preconditions": [
+        "evidence exact and truthful"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    }
+  ],
+  "invariants": [
+    "Exactly six operating hubs; internal components are not hubs.",
+    "No direct product-to-product data flow is implied.",
+    "All cross-hub edges are documentation only and NOT_CONNECTED.",
+    "Discovery routing stays HOLD until D-001 is resolved.",
+    "Supporting repositories do not receive authority, routing or write permission from this matrix.",
+    "No excluded repository may be inspected or modified.",
+    "No assistant self-approval, unauthorized merge, default-branch write, force-push, branch deletion or deployment."
+  ]
+}
