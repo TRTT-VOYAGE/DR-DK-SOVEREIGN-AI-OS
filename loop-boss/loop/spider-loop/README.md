@@ -13,13 +13,15 @@ Connect the Spider Web's evidence-backed repository/task discovery to GUP's one-
 
 ## Operating cycle
 
-`SPIDER WEB SELECT → LOOP BOSS GATE → GUP PLAN & PREFLIGHT → TRTT LOOP BUILD → CHECK → VERIFY → REPORT → OWNER REVIEW / MERGE → VERIFY MERGE → SPIDER WEB SELECT`
+`SPIDER WEB SELECT → LOOP BOSS GATE → GUP PLAN & PREFLIGHT → RESOLVE SINGLE OWNING HUB → LOOP BOSS ACCEPT TASK ENVELOPE → TRTT LOOP CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT → OWNER REVIEW / MERGE → VERIFY MERGE → RETURN TO SPIDER WEB`
 
 - **Spider Web SELECT:** produce one candidate with canonical repository identity, graph/evidence references, task rationale and observed freshness.
 - **LOOP BOSS GATE:** verify Owner authorization, eligible public repository, exclusions, canonical identity, scope, duplicate state and current branch/base evidence. Missing or conflicting evidence means HOLD.
 - **GUP PLAN & PREFLIGHT:** define one small, non-security, non-duplicate Child PR for one repository, exact allowed paths, acceptance criteria, dependencies and expected checks.
+- **RESOLVE SINGLE OWNING HUB:** identify exactly one accountable Hub and its canonical repository; ambiguity means HOLD.
+- **LOOP BOSS ACCEPT TASK ENVELOPE:** independently validate authorization, identity, scope, preflight evidence and stop conditions before execution.
 - **TRTT LOOP:** execute the accepted task through CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT. CHECK covers the exact current head; stale or missing checks are not PASS.
-- **OWNER REVIEW / MERGE:** ABU TAHER retains review and merge authority. DIAMOND KING ASSISTANT does not merge or self-approve.
+- **OWNER REVIEW / MERGE:** ABU TAHER retains review and merge authority, subject to explicit delegated Child-PR authorization where applicable. DIAMOND KING ASSISTANT cannot self-approve or bypass merge gates.
 - **VERIFY MERGE:** confirm the PR is actually merged and capture merge commit SHA. A closed-unmerged PR, pending review, failed check or unknown merge state is HOLD/BLOCKED, not a return signal.
 - **RETURN:** only a verified terminal result may close the current cycle and propose a new Spider Web selection. The next task requires a fresh authorization/task envelope.
 
@@ -42,7 +44,7 @@ If the owning hub, repository identity, authorization or evidence cannot be esta
 - One bounded session, one authorized repository, one focused Child PR.
 - Never access or modify permanently excluded repositories.
 - Discovery identity conflict, unknown ownership, stale graph, duplicate PR, changed base/head, unsupported dependency or missing authorization => HOLD.
-- No Mother PR, security PR, silent fan-out, background execution, infinite retry, automatic permission renewal, self-approval, assistant merge, direct default-branch write, force-push or branch deletion.
+- No Mother PR, security PR, silent fan-out, background execution, infinite retry, automatic permission renewal, self-approval, unauthorized merge, direct default-branch write, force-push or branch deletion.
 - A graph edge or repository link is not proof of API/runtime integration.
 - The cycle does not dispatch work across repositories; it defines the hand-off contract only.
 
