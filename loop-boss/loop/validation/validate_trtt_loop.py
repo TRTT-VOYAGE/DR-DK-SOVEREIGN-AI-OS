@@ -13,6 +13,7 @@ REQUIRED = [
     "schemas/execution-state.schema.json", "policies/stop-hold-policy.json",
     "policies/retry-policy.json", "adapters/adapter-contract.json",
     "examples/task-envelope.example.json", "examples/completed-session.example.json",
+    "../integrations/diamond-king-assistant-bridge.json",
 ]
 def load(path):
     with path.open(encoding="utf-8") as handle:
@@ -57,6 +58,19 @@ def validate():
         errors.append("assistant merge authority must remain false")
     if contract.get("status") != "DOCUMENTED_DESIGN":
         errors.append("TRTT LOOP must remain documented design until runtime evidence exists")
+    bridge = load(ROOT / "../integrations/diamond-king-assistant-bridge.json")
+    if bridge.get("status") != "CONTRACT_ONLY_NOT_RUNTIME_CONNECTED":
+        errors.append("assistant bridge must not claim live runtime connection")
+    if bridge.get("trigger", {}).get("starts_background_work") is not False:
+        errors.append("master trigger must not start background work")
+    if bridge.get("trigger", {}).get("grants_new_permissions") is not False:
+        errors.append("master trigger must not grant new permissions")
+    if bridge.get("safety", {}).get("assistant_merge") is not False:
+        errors.append("assistant bridge must forbid assistant merge")
+    if bridge.get("actors", {}).get("controller", {}).get("id") != "LOOP BOSS":
+        errors.append("LOOP BOSS must remain the controller")
+    if bridge.get("actors", {}).get("executor", {}).get("id") != "TRTT LOOP":
+        errors.append("TRTT LOOP must remain the executor")
     return errors
 if __name__ == "__main__":
     problems = validate()
@@ -66,4 +80,4 @@ if __name__ == "__main__":
             print(f"- {problem}")
         sys.exit(1)
     print("TRTT LOOP STRUCTURE: PASS")
-    print("7 phases, schemas, policies, adapters and examples validated (offline).")
+    print("7 phases, schemas, policies, adapters, assistant bridge and examples validated (offline).")
