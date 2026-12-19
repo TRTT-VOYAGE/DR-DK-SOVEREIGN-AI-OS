@@ -157,7 +157,7 @@
     "layer_id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
     "purpose": "Optional support components for the six operating hubs; not additional hubs.",
     "count": 5,
-    "status": "SOURCE_SAMPLED_REVIEWED_LICENSE_UNVERIFIED_NO_ROUTING",
+    "status": "CANDIDATE_REFERENCE_ONLY",
     "repositories": [
       {
         "id": "spider-agent-engine",
@@ -243,7 +243,8 @@
     ],
     "excluded_unverified_candidate": "TRTT-VOYAGE/TRTT-Repo-Standards",
     "excluded_unverified_reason": "GitHub API returned 404 during repository existence verification; do not add or route until its canonical identity and access are verified.",
-    "review_boundary": "README and selected source/contracts inspected on default branch; tests were not executed as part of this review; licence metadata/root licence file not found; no write authority or runtime connection granted."
+    "review_boundary": "README and selected source/contracts inspected on default branch; tests were not executed as part of this review; licence metadata/root licence file not found; no write authority or runtime connection granted.",
+    "assessment_status": "SOURCE_SAMPLED_REVIEWED_LICENSE_UNVERIFIED_NO_ROUTING"
   },
   "responsibility_charter": {
     "charter_id": "TRTT-SIX-HUB-RESPONSIBILITY-CHARTER-001",

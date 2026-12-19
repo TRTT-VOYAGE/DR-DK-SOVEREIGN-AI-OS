@@ -72,7 +72,7 @@
       "observed_fit": "Repository currently exposes identity SVG artwork and placement documentation; inspected tree contains no software framework source or tests.",
       "blueprint_role": "Brand/architecture SVG asset source and placement guide only; remove the assumption that this is a runtime Spider Web framework engine.",
       "boundary": "Asset reuse requires attribution/path checks; no executable integration or framework runtime evidenced.",
-      "routing_status": "ASSET_REFERENCE_ONLY_NO_RUNTIME_CONNECTION"
+      "routing_status": "ASSET_REFERENCE_ONLY_NOT_CONNECTED"
     },
     "spider-project-directory": {
       "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
