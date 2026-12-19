@@ -33,6 +33,16 @@ class TRTTLoopStructureTests(unittest.TestCase):
         forbidden = set(load(ROOT / "adapters/adapter-contract.json")["forbidden_capabilities"])
         self.assertTrue({"merge", "self_approval", "force_push", "branch_delete", "default_branch_write", "deployment"}.issubset(forbidden))
 
+    def test_assistant_bridge_is_bounded_and_governed(self):
+        bridge = load(ROOT / "../integrations/diamond-king-assistant-bridge.json")
+        self.assertEqual(bridge["actors"]["assistant"]["id"], "DIAMOND KING ASSISTANT")
+        self.assertEqual(bridge["actors"]["controller"]["id"], "LOOP BOSS")
+        self.assertEqual(bridge["actors"]["executor"]["id"], "TRTT LOOP")
+        self.assertFalse(bridge["trigger"]["starts_background_work"])
+        self.assertFalse(bridge["trigger"]["grants_new_permissions"])
+        self.assertFalse(bridge["safety"]["assistant_merge"])
+        self.assertEqual(bridge["status"], "CONTRACT_ONLY_NOT_RUNTIME_CONNECTED")
+
     def test_full_validator(self):
         self.assertEqual(validate(), [])
 
