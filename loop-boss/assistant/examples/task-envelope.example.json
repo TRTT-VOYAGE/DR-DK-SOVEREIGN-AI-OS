@@ -1,0 +1,28 @@
+{
+  "task_id": "SYNTHETIC-DKA-001",
+  "idempotency_key": "SYNTHETIC-DKA-001-ONCE",
+  "requested_by": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "authorization_ref": "SYNTHETIC-ONLY-NOT-A-REAL-AUTHORIZATION",
+  "repository": "TRTT-VOYAGE/EXAMPLE-PUBLIC-REPOSITORY",
+  "base_branch": "main",
+  "allowed_paths": [
+    "docs/example.md"
+  ],
+  "purpose": "Demonstrate the assistant-to-controller task hand-off.",
+  "acceptance_criteria": [
+    "Change remains within docs/example.md",
+    "Exact diff is reviewed",
+    "Required checks are recorded"
+  ],
+  "expected_checks": [
+    "markdown-lint",
+    "repository-required-checks"
+  ],
+  "stop_conditions": [
+    "Repository eligibility is unverified",
+    "A duplicate PR exists",
+    "A required check is missing or failing"
+  ],
+  "evidence_refs": []
+}

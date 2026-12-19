@@ -268,5 +268,23 @@
     "Discovery hub identity conflicts between existing architecture docs; reconcile before dispatch.",
     "Existing governance and integration registries remain canonical; this structure binds to them, not duplicates.",
     "Structure validation is not runtime or production proof."
-  ]
+  ],
+  "assistant_component": {
+    "id": "DIAMOND-KING-ASSISTANT-001",
+    "name": "DIAMOND KING ASSISTANT",
+    "path": "loop-boss/assistant/",
+    "readme": "loop-boss/assistant/README.md",
+    "contract": "loop-boss/assistant/contract.json",
+    "responsibilities": "loop-boss/assistant/responsibilities/decision-boundaries.md",
+    "task_envelope_schema": "loop-boss/assistant/interfaces/task-envelope.schema.json",
+    "operating_policy": "loop-boss/assistant/policies/operating-policy.json",
+    "example": "loop-boss/assistant/examples/task-envelope.example.json",
+    "validator": "loop-boss/assistant/validation/validate_assistant.py",
+    "tests": "loop-boss/tests/test_assistant.py",
+    "integration_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json",
+    "controller": "LOOP BOSS",
+    "executor": "TRTT LOOP",
+    "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "runtime_status": "NOT_IMPLEMENTED"
+  }
 }

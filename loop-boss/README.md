@@ -3,7 +3,7 @@
 **Structure ID:** `TRTT-LOOP-BOSS-STRUCTURE-001`  
 **Human Owner:** ABU TAHER  
 **AI execution partner:** DIAMOND KING ASSISTANT  
-**Status:** STRUCTURE SPECIFICATION + LOCAL VALIDATOR; runtime dispatch and integrations are not claimed.
+**Status:** STRUCTURE SPECIFICATION + LOCAL VALIDATORS; runtime dispatch and integrations are not claimed.
 
 > HUMAN LEADS. AI ASSISTS. GITHUB PROVES.
 
@@ -20,7 +20,11 @@ The `♾️` Master Work Trigger starts one bounded, user-invoked work session u
 
 Formal interface: [DIAMOND KING ASSISTANT bridge](./integrations/diamond-king-assistant-bridge.json). **Status: CONTRACT ONLY — NOT RUNTIME CONNECTED.**
 
-## Twelve parts
+## DIAMOND KING ASSISTANT module
+
+The dedicated Assistant structure is defined in [assistant/](./assistant/README.md), with a role contract, decision boundaries, task-envelope schema, operating policy, example and offline validator/tests. It is an AI execution-partner specification—not a second controller or permission authority.
+
+## Twelve LOOP BOSS parts
 
 | # | Part | Directory |
 |---:|---|---|
@@ -41,7 +45,7 @@ Formal interface: [DIAMOND KING ASSISTANT bridge](./integrations/diamond-king-as
 
 `SPIDER WEB CONNECT → GUP CHILD PR → LOOP → CHECK → BUILD → VERIFY → REPEAT`
 
-The factory-level route above remains the overall hub workflow. Part 06's TRTT LOOP contract defines the detailed execution phases inside the LOOP stage.
+Part 06's TRTT LOOP contract defines the detailed execution phases inside the LOOP stage.
 
 ## Canonical references
 - [Operating contract](../governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md)
@@ -53,6 +57,7 @@ The factory-level route above remains the overall hub workflow. Part 06's TRTT L
 ## Validate
 ```bash
 python loop-boss/validation/validate_structure.py
+python loop-boss/assistant/validation/validate_assistant.py
 python -m unittest discover -s loop-boss/tests -v
 ```
 The validators check structure and contracts only. They do not test GitHub permissions, external APIs, runtime dispatch, deployment or production readiness.
