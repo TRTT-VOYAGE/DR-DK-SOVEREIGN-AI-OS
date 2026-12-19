@@ -1,0 +1,25 @@
+{
+  "sequence": 3,
+  "id": "BUILD",
+  "purpose": "Implement only the approved plan on an isolated feature branch.",
+  "inputs": [
+    "gup_plan_ref",
+    "allowed_paths",
+    "base_sha"
+  ],
+  "outputs": [
+    "branch_ref",
+    "commit_refs",
+    "changed_paths",
+    "build_log_ref"
+  ],
+  "success_gate": "Diff stays within approved paths and no default-branch write occurs.",
+  "stop_conditions": [
+    "scope_drift",
+    "base_branch_changed",
+    "unexpected_sensitive_data",
+    "destructive_change_required",
+    "build_failure"
+  ],
+  "owner_action_required_on_hold": true
+}
