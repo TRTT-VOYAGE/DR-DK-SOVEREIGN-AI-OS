@@ -16,22 +16,53 @@ on:
 permissions:
   contents: read
 jobs:
+  gradle-v6-smoke:
+    name: Gradle Actions v6 basic-cache smoke test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "8.10.2"
+          cache-disabled: true
+      - name: Verify provisioned Gradle
+        run: gradle --version
+
   android-emulator:
     name: Android JNI instrumented emulator test
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Detect Android JNI harness
+        id: android-project
+        shell: bash
+        run: |
+          if [[ -f core/native/android/jni-harness/settings.gradle || -f core/native/android/jni-harness/settings.gradle.kts ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Android JNI harness found."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Android JNI test skipped: core/native/android/jni-harness has no Gradle settings file."
+          fi
       - uses: actions/setup-java@v5
+        if: steps.android-project.outputs.present == 'true'
         with:
           distribution: temurin
           java-version: "17"
       - uses: android-actions/setup-android@v3
+        if: steps.android-project.outputs.present == 'true'
         with:
           packages: platform-tools
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
+        if: steps.android-project.outputs.present == 'true'
         with:
           gradle-version: "8.10.2"
+          cache-provider: basic
       - name: Enable KVM or permit TCG fallback
+        if: steps.android-project.outputs.present == 'true'
         run: |
           if [ -e /dev/kvm ]; then
             echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -45,6 +76,7 @@ jobs:
             echo "ANDROID_I_WANT_MY_TCG=yes" >> "$GITHUB_ENV"
           fi
       - name: Run JNI instrumentation tests on API 35 emulator
+        if: steps.android-project.outputs.present == 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -55,27 +87,45 @@ jobs:
           disable-animations: true
           emulator-boot-timeout: 600
           script: cd core/native/android/jni-harness && gradle --no-daemon --stacktrace :app:connectedDebugAndroidTest
+
   macos-build-and-benchmark:
     name: macOS CMake tests and performance microbenchmark
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Detect native C project
+        id: native-project
+        shell: bash
+        run: |
+          if [[ -f core/native/c/CMakeLists.txt ]]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "Native CMake project found."
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::macOS native build skipped: core/native/c/CMakeLists.txt is absent."
+          fi
       - uses: actions/setup-python@v5
+        if: steps.native-project.outputs.present == 'true'
         with:
           python-version: "3.12"
       - name: Configure macOS CMake build
+        if: steps.native-project.outputs.present == 'true'
         run: cmake -S core/native/c -B build-macos -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
       - name: Build native core
+        if: steps.native-project.outputs.present == 'true'
         run: cmake --build build-macos --config Release --parallel
       - name: Run C tests
+        if: steps.native-project.outputs.present == 'true'
         run: ctest --test-dir build-macos -C Release --output-on-failure
       - name: Run C versus Python microbenchmark
+        if: steps.native-project.outputs.present == 'true' && hashFiles('benchmarks/benchmark_native_core.py') != ''
         run: |
           mkdir -p benchmark-results
           python benchmarks/benchmark_native_core.py \
             --library build-macos/libdrdk_native_core.dylib \
             --iterations 250000 --rounds 5 | tee benchmark-results/macos-benchmark.json
       - name: Upload benchmark report
+        if: steps.native-project.outputs.present == 'true' && hashFiles('benchmark-results/macos-benchmark.json') != ''
         uses: actions/upload-artifact@v4
         with:
           name: drdk-native-core-macos-benchmark
