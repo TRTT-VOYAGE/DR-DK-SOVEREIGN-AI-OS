@@ -1,0 +1,28 @@
+{
+  "sequence": 4,
+  "id": "CHECK",
+  "purpose": "Evaluate exact-head code, tests, workflows, policies and required reviews.",
+  "inputs": [
+    "head_sha",
+    "diff_ref",
+    "planned_checks",
+    "repository_rules_ref"
+  ],
+  "outputs": [
+    "check_results",
+    "review_state",
+    "policy_result",
+    "check_evidence"
+  ],
+  "success_gate": "All applicable required checks pass on the exact current head and required reviews are satisfied.",
+  "stop_conditions": [
+    "required_check_missing",
+    "required_check_pending",
+    "required_check_skipped",
+    "required_check_failed",
+    "required_review_missing",
+    "stale_head",
+    "merge_conflict"
+  ],
+  "owner_action_required_on_hold": true
+}
