@@ -34,10 +34,14 @@
     {
       "id": "discovery",
       "name": "Discovery",
-      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "repository": null,
       "role": "Public repository discovery, catalogue presentation and navigation.",
       "authority": "Supplies provenance-labelled public candidate references only.",
-      "status": "HOLD_IDENTITY_RECONCILIATION"
+      "status": "HOLD_IDENTITY_RECONCILIATION",
+      "repository_candidates": [
+        "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+        "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB"
+      ]
     },
     {
       "id": "publishing",

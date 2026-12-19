@@ -19,7 +19,7 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 | Factory / LOOP BOSS | `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` | Task intake, eligibility, routing, STOP/HOLD, evidence coordination | Accepted task envelope, routing decision, evidence report |
 | Governance | `TRTT-VOYAGE/TheRules` | Policy, authorization, privacy, licensing and approval boundaries | Versioned rules and authorization references |
 | CRM Product | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | CRM product, client workflows, billing and business reporting | CRM changes, tests and release evidence |
-| Discovery | `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` | Public repository discovery, catalogue and provenance-labelled graph | Candidate references, graph snapshots and freshness evidence |
+| Discovery | **OWNER DECISION REQUIRED** — see [decision register](./owner-decision-register.md) | Public repository discovery, catalogue and provenance-labelled graph | Candidate references, graph snapshots and freshness evidence |
 | Publishing | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | Website and editorial/publishing workflow | Website/content changes, build and quality evidence |
 | Presentation | `TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Blog theme, templates, responsive visual presentation | Theme/UI changes and visual test evidence |
 

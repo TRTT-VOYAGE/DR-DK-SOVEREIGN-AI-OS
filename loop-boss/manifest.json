@@ -44,7 +44,12 @@
       "six_hub_validator": "loop-boss/architecture/validate_six_hub_map.py",
       "six_hub_tests": "loop-boss/tests/test_six_hub_map.py",
       "supporting_repository_layer": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
-      "supporting_repository_count": 5
+      "supporting_repository_count": 5,
+      "blueprint_readiness_matrix": "loop-boss/architecture/blueprint-readiness-matrix.md",
+      "owner_decision_register": "loop-boss/architecture/owner-decision-register.md",
+      "dependency_handoff_matrix": "loop-boss/architecture/dependency-handoff-matrix.json",
+      "supporting_repository_assessment": "loop-boss/architecture/supporting-repository-assessment.json",
+      "blueprint_readiness_test": "loop-boss/tests/test_blueprint_readiness.py"
     },
     {
       "sequence": 2,
