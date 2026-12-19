@@ -105,7 +105,14 @@
         "governance"
       ],
       "acceptance_gate": "Excluded, private, external or unverified targets are HOLD.",
-      "status": "DOCUMENTED_DESIGN"
+      "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+      "lifecycle": "loop-boss/gup/lifecycle/state-machine.json",
+      "task_plan_schema": "loop-boss/gup/schemas/gup-task-plan.schema.json",
+      "preflight_evidence_schema": "loop-boss/gup/schemas/preflight-evidence.schema.json",
+      "policy": "loop-boss/gup/policies/gup-policy.json",
+      "synthetic_example": "loop-boss/gup/examples/task-plan.example.json",
+      "offline_validator": "loop-boss/gup/validation/validate_gup.py",
+      "deterministic_tests": "loop-boss/tests/test_gup.py"
     },
     {
       "sequence": 6,
@@ -299,7 +306,10 @@
     "cross_hub_transport": "NOT_IMPLEMENTED",
     "discovery_hub_route": "HOLD_IDENTITY_RECONCILIATION",
     "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_ONLY",
-    "supporting_repository_runtime": "NOT_IMPLEMENTED"
+    "supporting_repository_runtime": "NOT_IMPLEMENTED",
+    "gup_structure": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "gup_runtime_dispatch": "NOT_IMPLEMENTED",
+    "gup_production_readiness": "NOT_CLAIMED"
   },
   "status_vocabulary": [
     "PASS",

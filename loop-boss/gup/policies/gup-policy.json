@@ -1,0 +1,60 @@
+{
+  "policy_version": "1.0.0",
+  "id": "TRTT-GUP-OPERATING-POLICY-001",
+  "governing_rule": "GUP plans; LOOP BOSS authorizes execution; the owning Hub retains repository accountability; ABU TAHER retains final authority.",
+  "cardinality": {
+    "max_candidates_per_plan": 1,
+    "max_repositories_per_plan": 1,
+    "max_child_prs_per_plan": 1,
+    "max_active_task_envelopes_per_session": 1
+  },
+  "required_gates": [
+    "authorization",
+    "canonical_identity",
+    "owning_hub",
+    "public_eligibility",
+    "exclusions",
+    "repo_instructions",
+    "licence_provenance",
+    "dependencies",
+    "duplicate_scan",
+    "base_sha",
+    "allowed_paths",
+    "acceptance_criteria",
+    "checks",
+    "stop_conditions"
+  ],
+  "forbidden": [
+    "assistant_self_approval",
+    "assistant_merge",
+    "direct_default_branch_write",
+    "force_push",
+    "branch_deletion",
+    "security_prs_in_routine_flow",
+    "mother_prs_in_routine_flow",
+    "background_dispatch",
+    "unbounded_repeat",
+    "silent_fanout",
+    "automatic_permission_renewal",
+    "implicit_cross_hub_data_access"
+  ],
+  "hold_conditions": [
+    "missing_authorization",
+    "unknown_or_conflicting_repository_identity",
+    "excluded_or_private_repository",
+    "external_or_unverified_target",
+    "stale_candidate_evidence",
+    "duplicate_open_pr_or_issue",
+    "missing_repository_instructions",
+    "unknown_licence_or_provenance",
+    "unresolved_dependency",
+    "missing_base_sha",
+    "unbounded_allowed_paths",
+    "missing_acceptance_criteria",
+    "missing_expected_checks",
+    "discovery_identity_unreconciled"
+  ],
+  "execution_gate": "A GUP plan is a proposal only. LOOP BOSS must independently accept the task envelope before TRTT LOOP starts.",
+  "evidence_rule": "Record source URLs or exact GitHub references, observation time, exact base SHA and scan scope. Unknown evidence is NOT VERIFIED, never PASS.",
+  "status": "DOCUMENTED_POLICY_ONLY"
+}
