@@ -14,6 +14,22 @@ class LoopBossStructureTests(unittest.TestCase):
     def test_dependencies_resolve(self):
         manifest = read_json(ROOT / "manifest.json"); known = {m["id"] for m in manifest["modules"]}
         for m in manifest["modules"]: self.assertTrue(set(m["dependencies"]).issubset(known))
+    def test_dependency_graph_is_acyclic(self):
+        manifest = read_json(ROOT / "manifest.json")
+        graph = {m["id"]: m.get("dependencies", []) for m in manifest["modules"]}
+        visiting, visited = set(), set()
+        def visit(node):
+            self.assertNotIn(node, visiting, f"dependency cycle at {node}")
+            if node in visited:
+                return
+            visiting.add(node)
+            for dep in graph[node]:
+                visit(dep)
+            visiting.remove(node)
+            visited.add(node)
+        for node in graph:
+            visit(node)
+
     def test_owner_retains_merge_authority(self):
         manifest = read_json(ROOT / "manifest.json")
         self.assertTrue(manifest["authority"]["owner_reviews_and_merges"])

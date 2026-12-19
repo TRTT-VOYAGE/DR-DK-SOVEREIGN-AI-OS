@@ -125,7 +125,7 @@
       "responsibility": "Independently validate exact SHAs, scope, policy, CI, tests and review state.",
       "dependencies": [
         "governance",
-        "build"
+        "gup"
       ],
       "acceptance_gate": "Missing, stale, pending or skipped-required checks are never PASS.",
       "status": "DOCUMENTED_DESIGN"

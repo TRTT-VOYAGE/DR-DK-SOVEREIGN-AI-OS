@@ -33,6 +33,22 @@ def validate():
             if c.get("id") != mid: errors.append(f"{mid}: contract ID mismatch")
             if c.get("dependencies") != m.get("dependencies"): errors.append(f"{mid}: dependency mismatch")
             if c.get("status") in {"PASS", "LIVE", "PRODUCTION_READY"}: errors.append(f"{mid}: unsupported runtime/pass claim")
+    # Dependency graph must be acyclic so the hand-off order is executable.
+    graph = {m["id"]: m.get("dependencies", []) for m in modules}
+    visiting, visited = set(), set()
+    def visit(node):
+        if node in visiting:
+            errors.append(f"dependency cycle detected at {node}")
+            return
+        if node in visited:
+            return
+        visiting.add(node)
+        for dependency in graph.get(node, []):
+            visit(dependency)
+        visiting.remove(node)
+        visited.add(node)
+    for node in graph:
+        visit(node)
     authority = manifest.get("authority", {})
     for key, value in FORBIDDEN.items():
         if authority.get(key) is not value: errors.append(f"authority.{key} must be {value}")
