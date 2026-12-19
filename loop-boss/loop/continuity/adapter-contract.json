@@ -1,0 +1,84 @@
+{
+  "contract_version": "1.0.0",
+  "id": "TRTT-LOOP-CONTINUITY-ADAPTER-001",
+  "status": "DOCUMENTED_INTERFACE_ONLY",
+  "purpose": "Connect TRTT LOOP phase results to ONE CONTINUOUS WORK CYCLE checkpoint and recovery contract.",
+  "controller": "LOOP BOSS",
+  "executor": "TRTT LOOP",
+  "continuity_engine": "ONE CONTINUOUS WORK CYCLE",
+  "continuity_contract": "../../../continuous-work-cycle/contract.json",
+  "checkpoint_schema": "../../../continuous-work-cycle/schemas/checkpoint.schema.json",
+  "recovery_policy": "../../../continuous-work-cycle/policies/recovery-policy.json",
+  "flow": [
+    "TRTT_PHASE_START",
+    "PHASE_RESULT_EMITTED",
+    "CHECKPOINT_CAPTURE_REQUESTED",
+    "CHECKPOINT_VERIFIED",
+    "LOOP_BOSS_RECONCILES_STATE",
+    "NEXT_TASK_PROPOSED_OR_HOLD"
+  ],
+  "phase_checkpoint_mapping": {
+    "CONNECT": [
+      "task_id",
+      "idempotency_key",
+      "repository",
+      "branch",
+      "base_sha",
+      "authorization_ref",
+      "connect_evidence"
+    ],
+    "PLAN": [
+      "task_id",
+      "gup_plan_ref",
+      "allowed_paths",
+      "planned_checks",
+      "dependency_map"
+    ],
+    "BUILD": [
+      "task_id",
+      "branch",
+      "head_sha",
+      "changed_paths",
+      "commit_refs"
+    ],
+    "CHECK": [
+      "task_id",
+      "head_sha",
+      "check_results",
+      "review_state",
+      "policy_result"
+    ],
+    "VERIFY": [
+      "task_id",
+      "head_sha",
+      "verified_pr_state",
+      "evidence_index",
+      "verification_status"
+    ],
+    "REPORT": [
+      "task_id",
+      "session_report_ref",
+      "terminal_recommendation",
+      "owner_actions"
+    ],
+    "REPEAT": [
+      "task_id",
+      "closed_session_ref",
+      "next_task_ref",
+      "new_authorization_ref"
+    ]
+  },
+  "checkpoint_rules": [
+    "Emit a checkpoint after every completed phase and at every session boundary.",
+    "Only a VERIFY-confirmed checkpoint can be used as a resume point.",
+    "Bind checkpoint to exact repository, branch, task ID, idempotency key and head SHA.",
+    "Changed head SHA, stale evidence, missing checkpoint or identity mismatch causes HOLD.",
+    "Do not replay completed idempotency keys."
+  ],
+  "authority_rules": [
+    "The adapter cannot authorize tasks or renew permissions.",
+    "The adapter cannot dispatch a new task; LOOP BOSS must independently accept it.",
+    "The adapter cannot merge, self-approve, write to the default branch, force-push or delete branches."
+  ],
+  "runtime": "NOT_IMPLEMENTED"
+}

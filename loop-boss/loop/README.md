@@ -12,7 +12,8 @@ loop-boss/loop/
 ├── architecture/
 │   ├── README.md
 │   ├── lifecycle.md
-│   └── state-machine.mmd
+│   ├── state-machine.mmd
+│   └── execution-state-machine.json
 ├── phases/
 │   ├── README.md
 │   ├── 01-connect.json
@@ -33,6 +34,9 @@ loop-boss/loop/
 ├── adapters/
 │   ├── README.md
 │   └── adapter-contract.json
+├── continuity/
+│   ├── README.md
+│   └── adapter-contract.json
 └── examples/
     ├── task-envelope.example.json
     └── completed-session.example.json
@@ -50,6 +54,12 @@ Offline tests live in `loop-boss/tests/test_trtt_loop.py` and are included in th
 - **CHECKS / BUILD / EVIDENCE:** provide their own contracts; TRTT LOOP does not bypass them.
 
 The formal logical bridge is [DIAMOND KING ASSISTANT ↔ LOOP BOSS ↔ TRTT LOOP](../integrations/diamond-king-assistant-bridge.json).
+
+## Continuous Work Cycle connection
+
+The [TRTT LOOP continuity adapter](./continuity/README.md) maps each phase result into a checkpoint request for the [ONE CONTINUOUS WORK CYCLE](../continuous-work-cycle/README.md). Only a VERIFY-confirmed checkpoint with matching task identity and exact head SHA can be resumed. The adapter is a documented interface, not a live persistence or dispatch service. A new task requires fresh LOOP BOSS acceptance.
+
+Machine-readable transitions: [execution-state-machine.json](./architecture/execution-state-machine.json).
 
 ## Phase order
 

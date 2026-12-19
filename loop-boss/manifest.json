@@ -127,7 +127,11 @@
       "adapter_contract": "loop-boss/loop/adapters/adapter-contract.json",
       "offline_validator": "loop-boss/loop/validation/validate_trtt_loop.py",
       "test_file": "loop-boss/tests/test_trtt_loop.py",
-      "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json"
+      "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json",
+      "continuity_adapter": "loop-boss/loop/continuity/adapter-contract.json",
+      "state_machine": "loop-boss/loop/architecture/execution-state-machine.json",
+      "continuity_engine": "loop-boss/continuous-work-cycle/",
+      "continuity_status": "DOCUMENTED_INTERFACE_ONLY"
     },
     {
       "sequence": 7,
@@ -254,7 +258,9 @@
     "assistant_to_loop_boss_runtime": "NOT_IMPLEMENTED",
     "loop_boss_to_trtt_loop_runtime": "NOT_IMPLEMENTED",
     "continuous_work_cycle": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
-    "continuous_work_cycle_runtime": "NOT_IMPLEMENTED"
+    "continuous_work_cycle_runtime": "NOT_IMPLEMENTED",
+    "trtt_loop_continuity_adapter": "DOCUMENTED_INTERFACE_ONLY",
+    "trtt_loop_runtime": "NOT_IMPLEMENTED"
   },
   "status_vocabulary": [
     "PASS",
