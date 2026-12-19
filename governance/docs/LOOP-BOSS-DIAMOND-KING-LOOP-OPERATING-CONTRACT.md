@@ -42,6 +42,30 @@ Supporting components such as [TRTT-Spider-Graph-Engine](https://github.com/TRTT
 6. **VERIFY:** Record the current GitHub PR state, head SHA, check results, review state, blockers and links to evidence. A merged PR or passing CI does not by itself prove deployment or production readiness.
 7. **REPEAT:** Continue only with another independently authorized and eligible task. Each `♾️` work session is bounded; it does not create background execution.
 
+### 3.1 LOOP BOSS ↔ TRTT LOOP connection
+
+**LOOP BOSS is the controller/orchestrator; TRTT LOOP is the bounded execution cycle inside Part 06 (LOOP).** The Control Plane validates authorization, selects the target hub/repository, owns lifecycle state and makes stop/HOLD decisions. TRTT LOOP executes only the approved task and returns phase outputs and evidence to LOOP BOSS. TRTT LOOP is not a second control plane and cannot grant itself authority.
+
+TRTT LOOP phases:
+
+`CONNECT → PLAN → BUILD → CHECK → VERIFY → REPORT → REPEAT`
+
+- **CONNECT:** confirm approved Spider Web registry entry, repository identity, instructions, exclusions, ownership and existing PRs.
+- **PLAN:** GUP prepares one authorized, meaningful, non-duplicate Child PR plan with allowed paths and acceptance criteria.
+- **BUILD:** implement only the approved scope on a feature branch.
+- **CHECK:** validate exact head SHA, diff, tests, required checks, review requirements and policy gates.
+- **VERIFY:** read back GitHub state and distinguish PASS from NOT TESTED / NOT VERIFIED.
+- **REPORT:** return PR URL, changed paths, commit/head SHA, check evidence, blockers and required Owner action.
+- **REPEAT:** begin another bounded task only when independently authorized and eligible.
+
+The factory-level route above remains the overall hub workflow. The TRTT LOOP sequence is the detailed execution protocol within its LOOP stage; it does not override the factory route or governance gates.
+
+Every handoff must carry a unique task ID and idempotency key, authorization reference, one repository/base branch, allowed paths, acceptance criteria, expected checks, evidence references and stop conditions. Each phase returns task ID, phase, status, input/output references, head SHA when applicable, evidence references and any blocker.
+
+Stop and return control to LOOP BOSS on missing authority, excluded/private/externally governed targets, duplicates, scope drift, stale heads, failed or missing required checks, unmet review requirements, or privacy/licensing/provenance/dependency concerns. Retries are bounded and idempotent.
+
+See the [TRTT LOOP Execution Contract](../../loop-boss/loop/TRTT-LOOP-EXECUTION-CONTRACT.md) for the phase and handoff contract.
+
 ## 4. Owner authority and merge boundary
 
 - ABU TAHER is the human Owner and final authority.
@@ -76,13 +100,12 @@ Use evidence labels consistently: `PASS`, `FAIL`, `NOT TESTED`, `NOT VERIFIED`, 
 
 ## 7. Acceptance boundary
 
-This document establishes a routing and operating contract. It does **not** prove that cross-repository APIs, automated dispatch, live graph synchronization, always-on agents, deployment pipelines or runtime integrations are implemented or operational. Those capabilities remain **NOT TESTED / NOT VERIFIED** until separately implemented, authorized and evidenced.
+This document establishes a routing, handoff and execution contract. It does **not** prove that cross-repository APIs, automated dispatch, live graph synchronization, always-on agents, deployment pipelines or runtime integrations are implemented or operational. Those capabilities remain **NOT TESTED / NOT VERIFIED** until separately implemented, authorized and evidenced.
 
 **ABU TAHER — HUMAN OWNER / FINAL AUTHORITY**  
 **DIAMOND KING ASSISTANT — AI EXECUTION PARTNER**
 
 **YOU ASSIST, I LEAD. GITHUB PROVES.**
-
 
 ## 8. Twelve-part responsibility charter
 
