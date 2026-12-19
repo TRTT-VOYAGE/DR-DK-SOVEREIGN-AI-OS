@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "map_id": "TRTT-SIX-OPERATING-HUB-TOPOLOGY-001",
+  "owner": "ABU TAHER",
+  "coordinator": "LOOP BOSS",
+  "status": "DOCUMENTED_ROUTE_ONLY",
+  "runtime_status": "NOT_IMPLEMENTED",
+  "hub_count": 6,
+  "hubs": [
+    {
+      "id": "factory",
+      "name": "Factory / LOOP BOSS",
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "role": "Central orchestration, bounded task routing, acceptance gates and evidence index.",
+      "authority": "Coordinates; does not own product source or grant repository permissions.",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "governance",
+      "name": "Governance",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "role": "Owner authority, policies, authorization contracts, privacy and governance evidence.",
+      "authority": "Defines governing rules; ABU TAHER retains final approval.",
+      "status": "REFERENCE_ONLY"
+    },
+    {
+      "id": "crm",
+      "name": "CRM Product",
+      "repository": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "role": "CRM product logic, client workflows, invoices and business reporting.",
+      "authority": "Owns its application source, data and releases.",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "discovery",
+      "name": "Discovery",
+      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "role": "Public repository discovery, catalogue presentation and navigation.",
+      "authority": "Supplies provenance-labelled public candidate references only.",
+      "status": "HOLD_IDENTITY_RECONCILIATION"
+    },
+    {
+      "id": "publishing",
+      "name": "Publishing",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "role": "Public website, editorial workflow and publishing experience.",
+      "authority": "Owns its website source, content workflow and releases.",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "presentation",
+      "name": "Presentation",
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "role": "Blogger theme, visual presentation and responsive design.",
+      "authority": "Owns its theme source and presentation releases.",
+      "status": "DOCUMENTED"
+    }
+  ],
+  "edges": [
+    {
+      "from": "governance",
+      "to": "factory",
+      "purpose": "Policy and authorization reference",
+      "payload": "versioned policy references and Owner authorization evidence",
+      "status": "REFERENCE_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "discovery",
+      "to": "factory",
+      "purpose": "Candidate discovery hand-off",
+      "payload": "public repository identity, graph snapshot, edge evidence and freshness metadata",
+      "status": "HOLD",
+      "hold_reason": "Canonical Discovery identity conflicts with the Six-Hub Factory Interface; Owner reconciliation is required before routing.",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "factory",
+      "to": "crm",
+      "purpose": "Bounded task routing",
+      "payload": "authorized task envelope, allowed paths, acceptance criteria and stop conditions",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "crm",
+      "to": "factory",
+      "purpose": "Engineering evidence return",
+      "payload": "PR URL, exact head SHA, checks, review state and merge evidence when confirmed",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "factory",
+      "to": "publishing",
+      "purpose": "Bounded task routing",
+      "payload": "authorized task envelope, allowed paths, acceptance criteria and stop conditions",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "publishing",
+      "to": "factory",
+      "purpose": "Engineering evidence return",
+      "payload": "PR URL, exact head SHA, checks, review state and merge evidence when confirmed",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "factory",
+      "to": "presentation",
+      "purpose": "Bounded task routing",
+      "payload": "authorized task envelope, allowed paths, acceptance criteria and stop conditions",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "presentation",
+      "to": "factory",
+      "purpose": "Engineering evidence return",
+      "payload": "PR URL, exact head SHA, checks, review state and merge evidence when confirmed",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    }
+  ],
+  "routing_rules": [
+    "ABU TAHER is the human Owner and final authority.",
+    "LOOP BOSS coordinates; each product hub retains its own source, data, runtime, licence and release responsibility.",
+    "GUP plans one authorized, non-duplicate Child PR in one eligible repository per bounded task.",
+    "TRTT LOOP executes the accepted task; CHECK and VERIFY return evidence to LOOP BOSS.",
+    "ONE CONTINUOUS WORK CYCLE preserves verified checkpoints and proposes a next task; LOOP BOSS must independently accept it.",
+    "DIAMOND KING ASSISTANT frames tasks and reports evidence but cannot grant authority, self-approve or merge.",
+    "No direct product-to-product data flow is implied; any such interface requires a separate Owner-approved contract.",
+    "A repository link, graph edge, PR or passing structure test is not proof of live runtime integration."
+  ],
+  "exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "readiness": {
+    "topology": "DOCUMENTED",
+    "cross_hub_transport": "NOT_IMPLEMENTED",
+    "discovery_routing": "HOLD",
+    "live_integrations": "NOT_VERIFIED",
+    "production_readiness": "NOT_CLAIMED"
+  }
+}

@@ -38,7 +38,11 @@
         "governance"
       ],
       "acceptance_gate": "No hub may claim another hub's source, data or runtime.",
-      "status": "DOCUMENTED_DESIGN"
+      "status": "DOCUMENTED_DESIGN",
+      "six_hub_map": "loop-boss/architecture/six-hub-system-map.mmd",
+      "six_hub_contract": "loop-boss/architecture/six-hub-system-map.json",
+      "six_hub_validator": "loop-boss/architecture/validate_six_hub_map.py",
+      "six_hub_tests": "loop-boss/tests/test_six_hub_map.py"
     },
     {
       "sequence": 2,
@@ -199,7 +203,13 @@
       "acceptance_gate": "A link or directory edge is not a live integration.",
       "status": "CONTRACT_DESIGN_ONLY",
       "interfaces": [
-        "loop-boss/integrations/diamond-king-assistant-bridge.json"
+        "loop-boss/integrations/diamond-king-assistant-bridge.json",
+        {
+          "id": "TRTT-SIX-OPERATING-HUB-TOPOLOGY-001",
+          "contract": "loop-boss/architecture/six-hub-system-map.json",
+          "status": "DOCUMENTED_ROUTE_ONLY",
+          "runtime_status": "NOT_IMPLEMENTED"
+        }
       ]
     },
     {
@@ -270,7 +280,10 @@
     "spider_web_gup_loop": "DOCUMENTED_INTERFACE_ONLY",
     "spider_web_candidate_ingestion": "NOT_IMPLEMENTED",
     "gup_dispatch": "NOT_IMPLEMENTED",
-    "spider_loop_runtime": "NOT_IMPLEMENTED"
+    "spider_loop_runtime": "NOT_IMPLEMENTED",
+    "six_operating_hub_topology": "DOCUMENTED",
+    "cross_hub_transport": "NOT_IMPLEMENTED",
+    "discovery_hub_route": "HOLD_IDENTITY_RECONCILIATION"
   },
   "status_vocabulary": [
     "PASS",
@@ -285,7 +298,8 @@
   "notes": [
     "Discovery hub identity conflicts between existing architecture docs; reconcile before dispatch.",
     "Existing governance and integration registries remain canonical; this structure binds to them, not duplicates.",
-    "Structure validation is not runtime or production proof."
+    "Structure validation is not runtime or production proof.",
+    "Six operating hubs are distinct from internal LOOP BOSS execution roles; documented edges do not prove runtime integration."
   ],
   "assistant_component": {
     "id": "DIAMOND-KING-ASSISTANT-001",

@@ -13,3 +13,16 @@ The [Assistant bridge contract](./diamond-king-assistant-bridge.json) defines th
 The `♾️` trigger starts one bounded user-invoked session only. It does not grant permission, start background work or authorize unlimited repetition.
 
 Default status is PROPOSED until both sides' contracts and reproducible integration tests exist. The bridge is currently **CONTRACT ONLY — NOT RUNTIME CONNECTED**. No live transport, automatic dispatch or end-to-end runtime is claimed. Never include secret values. A hyperlink or graph edge does not prove a live API, shared database, event bus or runtime integration.
+
+
+## Six operating-hub hand-offs
+
+The [six-hub topology](../architecture/six-hub-system-map.json) defines the documented routing relationships among Factory / LOOP BOSS, Governance, CRM Product, Discovery, Publishing and Presentation.
+
+- Governance → Factory: policy and Owner-authorization references.
+- Discovery → Factory: public candidate metadata with graph provenance; currently **HOLD** until canonical Discovery identity is reconciled.
+- Factory → CRM / Publishing / Presentation: one bounded, authorized task envelope at a time.
+- Each product hub → Factory: PR URL, exact head SHA, check/review state and merge evidence only when GitHub confirms it.
+- Product hubs do not exchange customer, editorial or application data directly under this contract.
+
+These are documentation-level hand-offs. No live transport, API, shared database, event bus or cross-repository dispatcher is implemented or claimed.

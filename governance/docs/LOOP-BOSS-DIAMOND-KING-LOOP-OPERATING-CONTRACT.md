@@ -30,6 +30,20 @@ This is an orchestration responsibility, not ownership of every product or servi
 
 Supporting components such as [TRTT-Spider-Graph-Engine](https://github.com/TRTT-VOYAGE/TRTT-Spider-Graph-Engine), Spider Agent Engine, Spider GitHub Insights, Spider Project Directory, Repo Standards and Spider Web Framework may provide bounded capabilities when separately authorized. They do not become additional operating hubs or acquire control-plane authority merely by being linked.
 
+### 2.1 Connected six-hub hand-off contract
+
+The [six-hub topology](../../loop-boss/architecture/six-hub-system-map.json) defines the operating connections without transferring source ownership or granting blanket write permission:
+
+- **Governance → Factory:** TheRules supplies policy and Owner-authorization references; ABU TAHER remains final authority.
+- **Discovery → Factory:** public candidate metadata must include canonical identity, graph snapshot, edge provenance and freshness. This edge is **HOLD** until the conflicting Discovery repository names are reconciled by the Owner.
+- **Factory → CRM / Publishing / Presentation:** LOOP BOSS/GUP may route one bounded task envelope to one eligible product repository only after repository-specific authorization and duplicate/scope checks.
+- **CRM / Publishing / Presentation → Factory:** return PR URL, exact head SHA, CI/check evidence, review state and merge evidence only when confirmed by GitHub.
+- **No direct product-to-product data flow** is implied between CRM, Publishing and Presentation. Any future data/API integration requires a separate interface contract, data classification, Owner authorization and tests.
+
+DIAMOND KING ASSISTANT, GUP, TRTT LOOP, Spider Web and ONE CONTINUOUS WORK CYCLE are internal roles/components supporting the Factory workflow; they are not extra operating hubs. Each product hub retains its own source, data, runtime, licence and release responsibility.
+
+All edges are documented hand-offs only. Cross-hub transport, automatic dispatch, shared databases and production integration remain NOT IMPLEMENTED / NOT VERIFIED. See the architecture validator and deterministic test added with the topology.
+
 ## 3. Unified operating cycle
 
 `SPIDER WEB CONNECT → GUP CHILD PR → LOOP → CHECK → BUILD → VERIFY → REPEAT`

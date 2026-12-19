@@ -14,3 +14,11 @@ Own the LOOP BOSS component map, six-hub topology, source-of-truth boundaries an
 **Unresolved source discrepancy:** `docs/architecture/SIX-HUB-FACTORY-INTERFACE-2026-12-18.md` names `TRTT-VOYAGE-DISCOVERY-HUB` for Discovery, while the parent LOOP BOSS contract names `GitHub-SEO-Spider-Web-`. This identity remains NOT VERIFIED; reconcile before dispatch. The table follows the parent contract only.
 
 Product repositories own their own code, data, runtime and releases. A portfolio link is not a technical dependency.
+
+## Connected topology artifacts
+- [Six-hub machine-readable map](./six-hub-system-map.json)
+- [Six-hub Mermaid map](./six-hub-system-map.mmd)
+- [Offline validator](./validate_six_hub_map.py)
+- [Deterministic test](../tests/test_six_hub_map.py)
+
+The six operating hubs are distinct from the internal LOOP BOSS execution components. Discovery routing remains HOLD until the canonical repository discrepancy is resolved by the Owner.
