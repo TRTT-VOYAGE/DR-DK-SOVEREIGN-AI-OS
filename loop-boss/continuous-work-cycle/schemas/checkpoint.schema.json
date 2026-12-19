@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/continuous-work-cycle-checkpoint.schema.json",
+  "title": "Continuous Work Cycle Checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cycle_id",
+    "task_id",
+    "idempotency_key",
+    "repository",
+    "branch",
+    "head_sha",
+    "last_verified_phase",
+    "status",
+    "completed_items",
+    "pending_items",
+    "evidence_refs",
+    "next_task_state"
+  ],
+  "properties": {
+    "cycle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "last_verified_phase": {
+      "enum": [
+        "CONNECT",
+        "PLAN",
+        "BUILD",
+        "CHECK",
+        "VERIFY",
+        "REPORT",
+        "REPEAT",
+        "NONE"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT TESTED",
+        "NOT VERIFIED",
+        "BLOCKED",
+        "TODO",
+        "HOLD",
+        "WAITING FOR OWNER"
+      ]
+    },
+    "completed_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pending_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocker": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "next_task_state": {
+      "enum": [
+        "NONE",
+        "PROPOSED",
+        "AWAITING_LOOP_BOSS_ACCEPTANCE",
+        "ACCEPTED_AS_NEW_TASK"
+      ]
+    }
+  }
+}

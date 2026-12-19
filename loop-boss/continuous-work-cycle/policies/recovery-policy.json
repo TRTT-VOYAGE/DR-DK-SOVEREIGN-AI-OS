@@ -1,0 +1,39 @@
+{
+  "policy_version": "1.0.0",
+  "resume": {
+    "requires_latest_verified_checkpoint": true,
+    "exact_head_sha_match": true,
+    "task_id_match": true,
+    "idempotency_key_match": true,
+    "repository_and_branch_match": true
+  },
+  "stale_evidence": "HOLD",
+  "missing_checkpoint": "HOLD",
+  "duplicate_idempotency_key": "DO_NOT_REPLAY",
+  "retries": {
+    "inherit_trtt_loop_policy": true,
+    "unbounded": false
+  },
+  "next_task": {
+    "proposal_only": true,
+    "requires_new_loop_boss_acceptance": true,
+    "authorization_auto_renewal": false
+  },
+  "stop_conditions": [
+    "Owner requests stop",
+    "Authorization is missing or expired",
+    "Repository is excluded or ineligible",
+    "Unexpected head SHA or stale evidence",
+    "Duplicate task or PR detected",
+    "Required checks/reviews are missing or failing",
+    "Scope or policy conflict"
+  ],
+  "forbidden": [
+    "background_daemon",
+    "timer_or_scheduler",
+    "silent_fanout",
+    "infinite_loop",
+    "automatic_merge",
+    "automatic_permission_escalation"
+  ]
+}

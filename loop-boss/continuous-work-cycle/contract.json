@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CONTINUOUS-WORK-CYCLE-ENGINE-001",
+  "name": "ONE CONTINUOUS WORK CYCLE",
+  "status": "DOCUMENTED_DESIGN",
+  "runtime": "NOT_IMPLEMENTED",
+  "purpose": "Maintain evidence-backed continuity and safe next-task hand-off across bounded user-invoked sessions.",
+  "owner": {
+    "human": "ABU TAHER",
+    "final_authority": true
+  },
+  "actors": {
+    "assistant": "DIAMOND KING ASSISTANT",
+    "controller": "LOOP BOSS",
+    "executor": "TRTT LOOP"
+  },
+  "inputs": [
+    "accepted_task_envelope",
+    "latest_verified_checkpoint",
+    "phase_results",
+    "evidence_refs"
+  ],
+  "outputs": [
+    "checkpoint_record",
+    "recovery_decision",
+    "next_task_proposal",
+    "owner_continuity_report"
+  ],
+  "lifecycle": [
+    "START",
+    "EXECUTE",
+    "CHECKPOINT",
+    "VERIFY",
+    "REPORT",
+    "NEXT_TASK_READY"
+  ],
+  "terminal_states": [
+    "COMPLETED",
+    "HOLD",
+    "STOPPED"
+  ],
+  "responsibilities": [
+    "CHECKPOINT_CAPTURE",
+    "PROGRESS_RECONCILIATION",
+    "DUPLICATE_REPLAY_PREVENTION",
+    "STALE_EVIDENCE_DETECTION",
+    "BOUNDED_RECOVERY",
+    "NEXT_TASK_PROPOSAL"
+  ],
+  "next_task_gate": "A next task is only a proposal; LOOP BOSS must independently validate authorization, scope, repository eligibility, exclusions and duplication.",
+  "resume_gate": "Resume only from latest verified checkpoint with matching task ID, idempotency key, repository, branch and exact head SHA.",
+  "safety": {
+    "background_execution": false,
+    "unbounded_repeat": false,
+    "automatic_authorization_renewal": false,
+    "duplicate_replay": false,
+    "automatic_merge": false,
+    "branch_deletion": false,
+    "force_push": false,
+    "secret_export": false
+  },
+  "evidence_status": [
+    "PASS",
+    "FAIL",
+    "NOT TESTED",
+    "NOT VERIFIED",
+    "BLOCKED",
+    "TODO",
+    "HOLD",
+    "WAITING FOR OWNER"
+  ]
+}

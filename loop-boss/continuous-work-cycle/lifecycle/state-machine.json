@@ -1,0 +1,62 @@
+{
+  "initial": "START",
+  "states": [
+    "START",
+    "EXECUTE",
+    "CHECKPOINT",
+    "VERIFY",
+    "REPORT",
+    "NEXT_TASK_READY",
+    "HOLD",
+    "STOPPED",
+    "COMPLETED"
+  ],
+  "transitions": [
+    {
+      "from": "START",
+      "to": "EXECUTE",
+      "when": "LOOP BOSS accepts a bounded task envelope"
+    },
+    {
+      "from": "EXECUTE",
+      "to": "CHECKPOINT",
+      "when": "TRTT LOOP returns a phase result or session boundary is reached"
+    },
+    {
+      "from": "CHECKPOINT",
+      "to": "VERIFY",
+      "when": "Checkpoint fields and exact head SHA are recorded"
+    },
+    {
+      "from": "VERIFY",
+      "to": "REPORT",
+      "when": "Evidence freshness and task identity are checked"
+    },
+    {
+      "from": "REPORT",
+      "to": "NEXT_TASK_READY",
+      "when": "Current task outcome is reported and no blocker remains"
+    },
+    {
+      "from": "NEXT_TASK_READY",
+      "to": "START",
+      "when": "LOOP BOSS separately accepts a new task envelope"
+    },
+    {
+      "from": "*",
+      "to": "HOLD",
+      "when": "Authority, scope, identity, freshness or required evidence is uncertain"
+    },
+    {
+      "from": "*",
+      "to": "STOPPED",
+      "when": "Owner or policy requires termination"
+    },
+    {
+      "from": "REPORT",
+      "to": "COMPLETED",
+      "when": "No further task is requested"
+    }
+  ],
+  "invariant": "A transition to START requires a newly accepted task; previous authorization never auto-renews."
+}

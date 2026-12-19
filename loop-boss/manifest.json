@@ -252,7 +252,9 @@
     "production_readiness": "NOT_CLAIMED",
     "assistant_bridge_contract": "DEFINED_IN_THIS_PR",
     "assistant_to_loop_boss_runtime": "NOT_IMPLEMENTED",
-    "loop_boss_to_trtt_loop_runtime": "NOT_IMPLEMENTED"
+    "loop_boss_to_trtt_loop_runtime": "NOT_IMPLEMENTED",
+    "continuous_work_cycle": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "continuous_work_cycle_runtime": "NOT_IMPLEMENTED"
   },
   "status_vocabulary": [
     "PASS",
@@ -284,6 +286,26 @@
     "integration_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json",
     "controller": "LOOP BOSS",
     "executor": "TRTT LOOP",
+    "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "runtime_status": "NOT_IMPLEMENTED"
+  },
+  "continuous_work_cycle": {
+    "id": "CONTINUOUS-WORK-CYCLE-ENGINE-001",
+    "name": "ONE CONTINUOUS WORK CYCLE",
+    "path": "loop-boss/continuous-work-cycle/",
+    "readme": "loop-boss/continuous-work-cycle/README.md",
+    "contract": "loop-boss/continuous-work-cycle/contract.json",
+    "lifecycle": "loop-boss/continuous-work-cycle/lifecycle/state-machine.json",
+    "checkpoint_schema": "loop-boss/continuous-work-cycle/schemas/checkpoint.schema.json",
+    "recovery_policy": "loop-boss/continuous-work-cycle/policies/recovery-policy.json",
+    "example": "loop-boss/continuous-work-cycle/examples/checkpoint.example.json",
+    "validator": "loop-boss/continuous-work-cycle/validation/validate_cycle.py",
+    "tests": "loop-boss/tests/test_continuous_work_cycle.py",
+    "connected_to": [
+      "DIAMOND KING ASSISTANT",
+      "LOOP BOSS",
+      "TRTT LOOP"
+    ],
     "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
     "runtime_status": "NOT_IMPLEMENTED"
   }

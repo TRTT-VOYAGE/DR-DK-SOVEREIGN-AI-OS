@@ -81,7 +81,8 @@
       "TODO",
       "HOLD",
       "WAITING FOR OWNER"
-    ]
+    ],
+    "continuity_engine": "TRTT LOOP -> CONTINUOUS WORK CYCLE -> LOOP BOSS -> DIAMOND KING ASSISTANT -> ABU TAHER"
   },
   "responsibilities": {
     "assistant": [
@@ -125,5 +126,28 @@
     "LOOP BOSS controls authorization and lifecycle; TRTT LOOP executes the bounded phases.",
     "A prompt, repository link or documented contract is not proof of a live integration.",
     "Each ♾️ invocation starts at most one bounded session; REPEAT requires a separately authorized task."
-  ]
+  ],
+  "continuity": {
+    "engine": "ONE CONTINUOUS WORK CYCLE",
+    "contract": "../continuous-work-cycle/contract.json",
+    "responsibility": "Persist task/session checkpoints, detect incomplete work, prevent duplicate replay and prepare the next bounded task.",
+    "lifecycle": [
+      "START",
+      "EXECUTE",
+      "CHECKPOINT",
+      "VERIFY",
+      "REPORT",
+      "NEXT_TASK_READY",
+      "HOLD_OR_STOP"
+    ],
+    "connection_status": "DOCUMENTED_CONTRACT_ONLY",
+    "runtime_status": "NOT_IMPLEMENTED",
+    "constraints": [
+      "No background execution",
+      "No unbounded repeat",
+      "No automatic permission renewal",
+      "No duplicate task replay",
+      "No automatic merge"
+    ]
+  }
 }

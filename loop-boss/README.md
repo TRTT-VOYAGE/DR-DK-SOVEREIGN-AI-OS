@@ -20,6 +20,10 @@ The `♾️` Master Work Trigger starts one bounded, user-invoked work session u
 
 Formal interface: [DIAMOND KING ASSISTANT bridge](./integrations/diamond-king-assistant-bridge.json). **Status: CONTRACT ONLY — NOT RUNTIME CONNECTED.**
 
+## ONE CONTINUOUS WORK CYCLE
+
+The [Continuous Work Cycle engine](./continuous-work-cycle/README.md) preserves verified checkpoints, blocks duplicate replay and prepares one next-task proposal. It sits between TRTT LOOP results and LOOP BOSS lifecycle control. Every new task requires fresh LOOP BOSS acceptance; no background or unbounded execution is enabled.
+
 ## DIAMOND KING ASSISTANT module
 
 The dedicated Assistant structure is defined in [assistant/](./assistant/README.md), with a role contract, decision boundaries, task-envelope schema, operating policy, example and offline validator/tests. It is an AI execution-partner specification—not a second controller or permission authority.
@@ -58,6 +62,7 @@ Part 06's TRTT LOOP contract defines the detailed execution phases inside the LO
 ```bash
 python loop-boss/validation/validate_structure.py
 python loop-boss/assistant/validation/validate_assistant.py
+python loop-boss/continuous-work-cycle/validation/validate_cycle.py
 python -m unittest discover -s loop-boss/tests -v
 ```
 The validators check structure and contracts only. They do not test GitHub permissions, external APIs, runtime dispatch, deployment or production readiness.
