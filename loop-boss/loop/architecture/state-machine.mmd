@@ -1,0 +1,20 @@
+stateDiagram-v2
+    [*] --> CONNECT
+    CONNECT --> PLAN: scope and authorization valid
+    CONNECT --> HOLD: missing or excluded target
+    PLAN --> BUILD: GUP plan approved
+    PLAN --> HOLD: duplicate or scope ambiguity
+    BUILD --> CHECK: scoped change prepared
+    BUILD --> BLOCKED: implementation blocker
+    CHECK --> VERIFY: required checks pass
+    CHECK --> HOLD: checks pending, missing or review unmet
+    CHECK --> FAILED: required check fails
+    VERIFY --> REPORT: exact head and evidence confirmed
+    VERIFY --> HOLD: state or evidence not verified
+    REPORT --> COMPLETED: report recorded
+    REPORT --> CANCELLED: owner/control-plane cancel
+    COMPLETED --> [*]
+    HOLD --> [*]
+    BLOCKED --> [*]
+    FAILED --> [*]
+    CANCELLED --> [*]
