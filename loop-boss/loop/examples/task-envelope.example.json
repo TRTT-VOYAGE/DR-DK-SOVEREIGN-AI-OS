@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "TRTT-LOOP-EXAMPLE-0001",
+  "idempotency_key": "example-idempotency-0001",
+  "authorization_ref": "OWNER_APPROVED_SCOPE_REFERENCE",
+  "repository": "TRTT-VOYAGE/EXAMPLE-PUBLIC-REPO",
+  "base_branch": "main",
+  "allowed_paths": [
+    "docs/"
+  ],
+  "purpose": "Make one small documentation correction supported by repository evidence.",
+  "acceptance_criteria": [
+    "Only approved documentation paths change.",
+    "Diff contains no secrets or private data.",
+    "Applicable checks are read back on the exact PR head."
+  ],
+  "expected_checks": [
+    "markdown-lint"
+  ],
+  "stop_conditions": [
+    "authorization_missing",
+    "duplicate_pr",
+    "scope_drift",
+    "required_check_missing"
+  ],
+  "requested_by": "LOOP_BOSS",
+  "owner_approval_ref": null
+}
