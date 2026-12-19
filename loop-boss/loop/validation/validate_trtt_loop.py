@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PHASES = ["CONNECT", "PLAN", "BUILD", "CHECK", "VERIFY", "REPORT", "REPEAT"]
 REQUIRED = [
     "architecture/README.md", "architecture/lifecycle.md", "architecture/state-machine.mmd",
+    "architecture/execution-state-machine.json", "continuity/README.md", "continuity/adapter-contract.json",
     "phases/README.md", *[f"phases/{i:02d}-{name.lower()}.json" for i, name in enumerate(PHASES, 1)],
     "schemas/task-envelope.schema.json", "schemas/phase-result.schema.json",
     "schemas/execution-state.schema.json", "policies/stop-hold-policy.json",
@@ -58,6 +59,20 @@ def validate():
         errors.append("assistant merge authority must remain false")
     if contract.get("status") != "DOCUMENTED_DESIGN":
         errors.append("TRTT LOOP must remain documented design until runtime evidence exists")
+    machine = load(ROOT / "architecture/execution-state-machine.json")
+    if machine.get("initial_state") != "CONNECT":
+        errors.append("execution state machine initial state mismatch")
+    if not any(t.get("from") == "NEXT_TASK_READY" and t.get("to") == "CONNECT" for t in machine.get("transitions", [])):
+        errors.append("new task must return through CONNECT")
+    continuity = load(ROOT / "continuity/adapter-contract.json")
+    if continuity.get("continuity_engine") != "ONE CONTINUOUS WORK CYCLE":
+        errors.append("continuity engine connection missing")
+    if continuity.get("runtime") != "NOT_IMPLEMENTED":
+        errors.append("continuity adapter must not claim runtime")
+    if set(continuity.get("phase_checkpoint_mapping", {})) != set(PHASES):
+        errors.append("continuity adapter must map all seven phases")
+    if not any("exact head SHA" in rule for rule in continuity.get("checkpoint_rules", [])):
+        errors.append("exact head SHA checkpoint rule missing")
     bridge = load(ROOT / "../integrations/diamond-king-assistant-bridge.json")
     if bridge.get("status") != "CONTRACT_ONLY_NOT_RUNTIME_CONNECTED":
         errors.append("assistant bridge must not claim live runtime connection")

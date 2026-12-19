@@ -20,6 +20,10 @@ The `♾️` Master Work Trigger starts one bounded, user-invoked work session u
 
 Formal interface: [DIAMOND KING ASSISTANT bridge](./integrations/diamond-king-assistant-bridge.json). **Status: CONTRACT ONLY — NOT RUNTIME CONNECTED.**
 
+## TRTT LOOP ↔ CONTINUOUS WORK CYCLE
+
+TRTT LOOP now has a dedicated [continuity adapter](./loop/continuity/README.md) mapping all seven phase results into checkpoint requests. The [machine-readable execution state machine](./loop/architecture/execution-state-machine.json) defines the next-task acceptance gate. This is a documented interface only; runtime persistence and dispatch remain NOT IMPLEMENTED.
+
 ## ONE CONTINUOUS WORK CYCLE
 
 The [Continuous Work Cycle engine](./continuous-work-cycle/README.md) preserves verified checkpoints, blocks duplicate replay and prepares one next-task proposal. It sits between TRTT LOOP results and LOOP BOSS lifecycle control. Every new task requires fresh LOOP BOSS acceptance; no background or unbounded execution is enabled.

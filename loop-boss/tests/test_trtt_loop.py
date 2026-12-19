@@ -43,6 +43,17 @@ class TRTTLoopStructureTests(unittest.TestCase):
         self.assertFalse(bridge["safety"]["assistant_merge"])
         self.assertEqual(bridge["status"], "CONTRACT_ONLY_NOT_RUNTIME_CONNECTED")
 
+    def test_continuity_adapter_maps_all_seven_phases(self):
+        adapter = load(ROOT / "continuity/adapter-contract.json")
+        self.assertEqual(set(adapter["phase_checkpoint_mapping"]), set(PHASES))
+        self.assertEqual(adapter["continuity_engine"], "ONE CONTINUOUS WORK CYCLE")
+        self.assertEqual(adapter["runtime"], "NOT_IMPLEMENTED")
+
+    def test_state_machine_requires_fresh_task_acceptance(self):
+        machine = load(ROOT / "architecture/execution-state-machine.json")
+        self.assertTrue(any(x["from"] == "NEXT_TASK_READY" and x["to"] == "CONNECT" for x in machine["transitions"]))
+        self.assertIn("No previous authorization is automatically renewed.", machine["invariants"])
+
     def test_full_validator(self):
         self.assertEqual(validate(), [])
 

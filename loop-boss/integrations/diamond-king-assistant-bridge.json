@@ -148,6 +148,7 @@
       "No automatic permission renewal",
       "No duplicate task replay",
       "No automatic merge"
-    ]
+    ],
+    "adapter": "loop-boss/loop/continuity/adapter-contract.json"
   }
 }
