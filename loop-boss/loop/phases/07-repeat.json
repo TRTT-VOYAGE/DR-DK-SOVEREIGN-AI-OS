@@ -1,0 +1,20 @@
+{
+  "sequence": 7,
+  "id": "REPEAT",
+  "purpose": "Close the current session and optionally accept a new independently authorized task.",
+  "inputs": [
+    "terminal_session_report",
+    "new_authorization_ref"
+  ],
+  "outputs": [
+    "closed_session_ref",
+    "next_task_ref"
+  ],
+  "success_gate": "Current session is terminal; any next task has a new task ID and independent authorization.",
+  "stop_conditions": [
+    "current_session_not_terminal",
+    "new_authorization_missing",
+    "retry_budget_exhausted"
+  ],
+  "owner_action_required_on_hold": true
+}
