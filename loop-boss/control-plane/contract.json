@@ -7,9 +7,7 @@
   "dependencies": [
     "architecture",
     "registry",
-    "governance",
-    "integrations",
-    "loop"
+    "governance"
   ],
   "acceptance_gate": "A trigger or task record does not grant write authority; only LOOP BOSS may authorize and route a bounded execution envelope.",
   "authority": {
