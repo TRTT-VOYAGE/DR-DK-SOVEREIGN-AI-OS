@@ -1,0 +1,28 @@
+{
+  "sequence": 1,
+  "id": "CONNECT",
+  "purpose": "Establish trusted task and repository context before any change.",
+  "inputs": [
+    "task_envelope",
+    "authorization_ref",
+    "registry_ref",
+    "repository_instructions_ref"
+  ],
+  "outputs": [
+    "repository_identity",
+    "base_branch",
+    "scope_snapshot",
+    "existing_pr_snapshot",
+    "connect_evidence"
+  ],
+  "success_gate": "Repository is public, Owner-controlled, eligible, not excluded, and instructions/scope are understood.",
+  "stop_conditions": [
+    "authorization_missing",
+    "repository_excluded",
+    "repository_private_or_external",
+    "identity_unverified",
+    "existing_conflicting_pr",
+    "instructions_unavailable"
+  ],
+  "owner_action_required_on_hold": true
+}
