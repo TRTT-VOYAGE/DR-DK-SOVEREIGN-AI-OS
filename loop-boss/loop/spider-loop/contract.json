@@ -12,6 +12,8 @@
     "SPIDER_WEB_SELECT",
     "LOOP_BOSS_GATE",
     "GUP_PLAN_PREFLIGHT",
+    "RESOLVE_SINGLE_OWNING_HUB",
+    "LOOP_BOSS_ACCEPT_TASK_ENVELOPE",
     "TRTT_LOOP_CONNECT",
     "TRTT_LOOP_PLAN",
     "TRTT_LOOP_BUILD",
@@ -42,7 +44,11 @@
     "expected_checks",
     "duplicate_scan_ref",
     "dependency_evidence_refs",
-    "stop_conditions"
+    "stop_conditions",
+    "owning_hub_id",
+    "hub_responsibility_ref",
+    "inputs_and_data_classification",
+    "licence_and_provenance_evidence_refs"
   ],
   "merge_return_required_fields": [
     "task_id",
@@ -110,5 +116,22 @@
     "Repository links and graph edges do not prove runtime integration.",
     "A next candidate is a proposal only and requires a fresh LOOP BOSS authorization decision.",
     "Discovery repository identity discrepancy remains HOLD until ABU TAHER reconciles it."
-  ]
+  ],
+  "gup_responsibility_bridge": {
+    "charter_ref": "loop-boss/architecture/six-hub-responsibility-charter.json",
+    "gup_contract_ref": "loop-boss/gup/contract.json",
+    "role": "Shared planner/preflight component, not a seventh hub.",
+    "owning_hub_resolution": "GUP must resolve exactly one owning_hub_id and canonical repository from the six-hub charter before producing a plan.",
+    "required_hub_context": [
+      "owning_hub_id",
+      "canonical_repository",
+      "hub_accountability",
+      "allowed_paths",
+      "data_classification",
+      "acceptance_criteria",
+      "return_evidence_contract"
+    ],
+    "acceptance": "No GUP plan may proceed to TRTT LOOP until LOOP BOSS accepts the task envelope.",
+    "unresolved_discovery": "HOLD_IDENTITY_RECONCILIATION"
+  }
 }

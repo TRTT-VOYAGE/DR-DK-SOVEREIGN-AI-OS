@@ -7,7 +7,9 @@
   "dependencies": [
     "registry",
     "spider-web",
-    "governance"
+    "governance",
+    "architecture/six-hub-responsibility-charter",
+    "control-plane"
   ],
   "acceptance_gate": "Excluded, private, external or unverified targets are HOLD.",
   "authority": {
@@ -15,10 +17,61 @@
     "ai_partner": "DIAMOND KING ASSISTANT",
     "assistant_may_merge": false
   },
-  "status": "DOCUMENTED_DESIGN",
+  "status": "DOCUMENTED_DESIGN_WITH_SIX_HUB_RESPONSIBILITY_BRIDGE",
   "not_claimed": [
     "autonomous_runtime",
     "cross_repository_write",
     "production_readiness"
-  ]
+  ],
+  "responsibility_bridge": {
+    "contract_id": "TRTT-GUP-SIX-HUB-RESPONSIBILITY-BRIDGE-001",
+    "source_of_truth": "loop-boss/architecture/six-hub-responsibility-charter.json",
+    "candidate_source": "spider-web",
+    "controller": "LOOP BOSS",
+    "execution_engine": "TRTT LOOP",
+    "target_hubs": [
+      "factory",
+      "governance",
+      "crm",
+      "discovery",
+      "publishing",
+      "presentation"
+    ],
+    "target_selection": "Resolve exactly one owning hub and canonical repository from the accepted task; no multi-repository fan-out.",
+    "required_preflight": [
+      "authorization_ref",
+      "canonical_repository_identity",
+      "owning_hub_id",
+      "public_and_eligible_status",
+      "exclusion_check",
+      "repository_instructions",
+      "licence_and_provenance",
+      "dependency_evidence",
+      "open_pr_issue_duplicate_scan",
+      "base_branch",
+      "exact_base_sha",
+      "allowed_paths",
+      "acceptance_criteria",
+      "expected_checks",
+      "stop_conditions"
+    ],
+    "outputs": [
+      "single_repository_child_pr_plan",
+      "preflight_evidence",
+      "hold_reason_if_blocked"
+    ],
+    "next_handoff": "LOOP BOSS accepts the task envelope before TRTT LOOP may execute.",
+    "limits": [
+      "no_permission_grant",
+      "no_default_branch_write",
+      "no_self_approval",
+      "no_merge",
+      "no_security_or_mother_pr_in_routine_flow",
+      "no_cross_hub_data_access_by_implication",
+      "no_background_dispatch",
+      "no_automatic_permission_renewal"
+    ],
+    "status": "DOCUMENTED_INTERFACE_ONLY",
+    "runtime": "NOT_IMPLEMENTED"
+  }
 }

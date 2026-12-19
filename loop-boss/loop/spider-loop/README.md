@@ -23,6 +23,12 @@ Connect the Spider Web's evidence-backed repository/task discovery to GUP's one-
 - **VERIFY MERGE:** confirm the PR is actually merged and capture merge commit SHA. A closed-unmerged PR, pending review, failed check or unknown merge state is HOLD/BLOCKED, not a return signal.
 - **RETURN:** only a verified terminal result may close the current cycle and propose a new Spider Web selection. The next task requires a fresh authorization/task envelope.
 
+## Six-Hub GUP responsibility bridge
+
+GUP is the shared planner/preflight component, not a seventh hub. After LOOP BOSS validates the candidate, GUP must resolve exactly one owning hub from the [six-hub responsibility charter](../../architecture/six-hub-responsibility-charter.md), confirm the canonical repository and capture the hub's responsibility/data boundary. It returns one scoped plan to LOOP BOSS; TRTT LOOP starts only after LOOP BOSS accepts the task envelope.
+
+If the owning hub, repository identity, authorization or evidence cannot be established, the task is HOLD. No multi-hub fan-out or implied cross-hub data access is permitted.
+
 ## Interfaces
 
 - Candidate input: `schemas/spider-task.schema.json`

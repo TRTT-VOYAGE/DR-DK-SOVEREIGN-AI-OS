@@ -265,5 +265,51 @@
     "cross_hub_transport": "NOT_IMPLEMENTED",
     "production_authority": "NOT_GRANTED"
   },
-  "discovery_identity": "NOT_VERIFIED_HOLD"
+  "discovery_identity": "NOT_VERIFIED_HOLD",
+  "gup_integration": {
+    "id": "TRTT-GUP-SIX-HUB-RESPONSIBILITY-BRIDGE-001",
+    "role": "Cross-hub task planner and Child PR preflight gate; not a hub owner or permission authority.",
+    "controller": "LOOP BOSS",
+    "execution_engine": "TRTT LOOP",
+    "human_authority": "ABU TAHER",
+    "candidate_source": "Discovery / Spider Web",
+    "target_rule": "Exactly one eligible owning hub and canonical repository per accepted task envelope.",
+    "target_hubs": [
+      "factory",
+      "governance",
+      "crm",
+      "discovery",
+      "publishing",
+      "presentation"
+    ],
+    "gates": [
+      "Owner authorization reference present",
+      "canonical repository identity resolved",
+      "owning hub and repository confirmed",
+      "repository public and eligible",
+      "permanent exclusions enforced",
+      "duplicate PR/issue scan completed",
+      "base branch and exact base SHA captured",
+      "allowed paths and acceptance criteria bounded",
+      "dependencies, provenance and licence evidence checked",
+      "required checks and stop conditions defined"
+    ],
+    "outputs": [
+      "GUP task plan",
+      "preflight evidence bundle",
+      "one-repository Child PR proposal",
+      "HOLD reason when any gate fails"
+    ],
+    "handoff": "GUP returns an accepted plan to LOOP BOSS; TRTT LOOP may execute only after LOOP BOSS accepts the envelope.",
+    "authority_limits": [
+      "No repository permission grants",
+      "No direct default-branch writes",
+      "No self-approval or merge",
+      "No security/Mother PR under routine workflow",
+      "No cross-hub data access by implication",
+      "No automatic fan-out or permission renewal"
+    ],
+    "readiness": "DOCUMENTED_INTERFACE_ONLY",
+    "runtime": "NOT_IMPLEMENTED"
+  }
 }

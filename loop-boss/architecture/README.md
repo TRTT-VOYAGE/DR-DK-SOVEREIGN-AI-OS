@@ -45,3 +45,13 @@ DIAMOND KING ASSISTANT, GUP, TRTT LOOP, Spider Web and ONE CONTINUOUS WORK CYCLE
 **Unresolved Discovery identity discrepancy:** Discovery routing remains HOLD until ABU TAHER reconciles the canonical repository name. Permanently excluded repositories remain outside this map.
 
 **Status:** DOCUMENTED CANDIDATE REFERENCES ONLY. Supporting source inspection and technical-fit validation NOT DONE; cross-repository runtime NOT IMPLEMENTED; production readiness NOT CLAIMED.
+
+## GUP Loop responsibility connection
+
+GUP is the shared cross-hub task planner and Child PR preflight gate. It is an internal component, not a seventh operating hub. It resolves one owning hub, confirms the canonical repository and its responsibility/data boundary, then returns one bounded Child PR plan to LOOP BOSS. TRTT LOOP starts only after LOOP BOSS accepts the task envelope.
+
+- [GUP responsibility contract](../gup/contract.json)
+- [GUP operating guide](../gup/README.md)
+- [Spider Web ↔ GUP Loop contract](../loop/spider-loop/contract.json)
+
+No permission transfer, cross-hub data access, multi-repository fan-out, automatic merge or runtime dispatch is implied. Discovery remains HOLD pending canonical identity reconciliation.

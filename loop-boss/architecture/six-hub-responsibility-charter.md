@@ -62,7 +62,20 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 - Validate rendering, navigation, assets and supported breakpoints.
 - Return visual/test evidence and PR details; does not own editorial approval or CRM data.
 
-## 3. Decision rights
+## 3. GUP Loop — cross-hub task planning responsibility
+
+GUP is the shared task-planning and Child PR preflight function across the six hubs. It is an internal LOOP BOSS component, **not a seventh hub** and not the owner of any target repository.
+
+- Receive one candidate from Spider Web and one bounded authorization context from LOOP BOSS.
+- Identify exactly one owning Hub and verify its canonical repository before planning.
+- Check repository eligibility, exclusions, instructions, licence/provenance, dependencies, open PRs/issues, default branch and exact base SHA.
+- Define one focused Child PR: allowed paths, acceptance criteria, expected checks, risks, stop conditions and evidence requirements.
+- Return the plan and preflight evidence to LOOP BOSS. Only LOOP BOSS may accept the task envelope for TRTT LOOP execution.
+- If repository identity, owner hub, authorization, duplicate state or evidence is missing/conflicting, return **HOLD** rather than guessing.
+
+GUP cannot grant permissions, change another hub's ownership, access cross-hub customer data, self-approve, merge, write directly to a default branch, silently fan out or renew authorization.
+
+## 4. Decision rights
 
 | Decision | Accountable authority | Required gate |
 |---|---|---|
@@ -72,7 +85,7 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 | Master PR #616 and other Owner-only changes | ABU TAHER | Owner review and merge |
 | Production release/deployment or production data change | ABU TAHER unless separately delegated | Explicit authorization and release evidence |
 
-## 4. Mandatory hand-off contract
+## 5. Mandatory hand-off contract
 
 Every cross-hub task proposal must identify:
 - Task ID and authorization reference
@@ -87,7 +100,7 @@ A result returned to Factory must include repository, branch, exact head SHA, PR
 
 **No implicit hand-off:** a repository link, graph edge, PR or task mention does not transfer ownership, credentials, permissions or data access.
 
-## 5. Escalation and STOP/HOLD
+## 6. Escalation and STOP/HOLD
 
 - Unknown or conflicting repository identity → **HOLD**.
 - Missing authorization or policy conflict → **HOLD**.
@@ -95,7 +108,7 @@ A result returned to Factory must include repository, branch, exact head SHA, PR
 - Scope drift, duplicate PR, stale head or missing required check → **HOLD**.
 - Security, privacy, licensing or provenance concern → **STOP and escalate to ABU TAHER**.
 
-## 6. Boundaries and readiness
+## 7. Boundaries and readiness
 
 Permanently excluded repositories remain outside this charter:
 - `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT`
