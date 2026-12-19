@@ -24,7 +24,11 @@ The `♾️` Master Work Trigger starts one bounded, user-invoked work session u
 
 Formal interface: [DIAMOND KING ASSISTANT bridge](./integrations/diamond-king-assistant-bridge.json). **Status: CONTRACT ONLY — NOT RUNTIME CONNECTED.**
 
-## SPIDER WEB LOOP ↔ GUP LOOP ↔ TRTT LOOP\n\nThe [Spider Web Loop contract](./loop/spider-loop/README.md) connects evidence-backed candidate selection to LOOP BOSS authorization, GUP single-Child-PR planning and TRTT LOOP execution. The cycle returns to Spider Web only after Owner-reviewed merge is independently verified. Contract only; no live cross-repository dispatcher is claimed.\n\n## TRTT LOOP ↔ CONTINUOUS WORK CYCLE
+## SPIDER WEB LOOP ↔ GUP LOOP ↔ TRTT LOOP
+
+The [Spider Web Loop contract](./loop/spider-loop/README.md) connects evidence-backed candidate selection to LOOP BOSS authorization, GUP single-Child-PR planning and TRTT LOOP execution. The cycle returns to Spider Web only after Owner-reviewed merge is independently verified. Contract only; no live cross-repository dispatcher is claimed.
+
+## TRTT LOOP ↔ CONTINUOUS WORK CYCLE
 
 TRTT LOOP now has a dedicated [continuity adapter](./loop/continuity/README.md) mapping all seven phase results into checkpoint requests. The [machine-readable execution state machine](./loop/architecture/execution-state-machine.json) defines the next-task acceptance gate. This is a documented interface only; runtime persistence and dispatch remain NOT IMPLEMENTED.
 

@@ -224,12 +224,6 @@
           "contract": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
           "status": "CANDIDATE_REFERENCE_ONLY",
           "runtime_status": "NOT_IMPLEMENTED"
-        },
-        {
-          "id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
-          "contract": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
-          "status": "CANDIDATE_REFERENCE_ONLY",
-          "runtime_status": "NOT_IMPLEMENTED"
         }
       ]
     },
