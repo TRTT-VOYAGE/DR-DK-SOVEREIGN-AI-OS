@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRTT LOOP Execution State",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "controller",
+    "current_phase",
+    "completed_phases",
+    "session_status",
+    "attempt",
+    "attempt_limit",
+    "owner"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "controller": {
+      "const": "LOOP_BOSS"
+    },
+    "current_phase": {
+      "enum": [
+        "CONNECT",
+        "PLAN",
+        "BUILD",
+        "CHECK",
+        "VERIFY",
+        "REPORT",
+        "REPEAT",
+        null
+      ]
+    },
+    "completed_phases": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "CONNECT",
+          "PLAN",
+          "BUILD",
+          "CHECK",
+          "VERIFY",
+          "REPORT",
+          "REPEAT"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "session_status": {
+      "enum": [
+        "ACTIVE",
+        "COMPLETED",
+        "HOLD",
+        "BLOCKED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "attempt_limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "owner": {
+      "const": "ABU TAHER"
+    }
+  }
+}
