@@ -7,11 +7,13 @@
 **AI execution partner:** DIAMOND KING ASSISTANT  
 **Status:** DOCUMENTED EXECUTION CONTRACT — runtime automation is not claimed.
 
-## 1. Relationship
+## 1. Relationship and assistant connection
 
-**LOOP BOSS is the controller; TRTT LOOP is its bounded execution cycle.**
+**DIAMOND KING ASSISTANT is the AI execution partner. LOOP BOSS is the controller. TRTT LOOP is the bounded execution cycle.**
 
-LOOP BOSS owns task intake, authorization, repository/hub routing, lifecycle state, stop/hold decisions and evidence requirements. TRTT LOOP carries out the approved task through explicit hand-offs. TRTT LOOP is not a second control plane and cannot grant itself authority.
+The assistant receives ABU TAHER's request and prepares a scoped task envelope. LOOP BOSS validates authority, repository identity, exclusions, duplication and allowed paths; it owns routing, lifecycle state and STOP/HOLD decisions. Only an accepted envelope is passed to TRTT LOOP. TRTT LOOP returns phase results and evidence to LOOP BOSS, which returns the outcome to the assistant for reporting to ABU TAHER.
+
+The `♾️` trigger means one user-invoked, bounded work session under TheRules. It does not create permissions, run in the background or authorize unbounded repetition. The formal logical interface is [DIAMOND KING ASSISTANT bridge](../integrations/diamond-king-assistant-bridge.json).
 
 ## 2. Execution sequence
 
@@ -52,4 +54,4 @@ ABU TAHER remains Human Owner and final authority. The assistant may prepare and
 
 This document defines the interface and sequence only. Runtime orchestration, cross-repository dispatch, live integrations and production readiness remain `NOT IMPLEMENTED` / `NOT VERIFIED` until separately implemented, authorized and evidenced.
 
-**LOOP BOSS CONTROLS. TRTT LOOP EXECUTES. ABU TAHER LEADS. GITHUB PROVES.**
+**DIAMOND KING ASSISTANT HANDS OFF. LOOP BOSS CONTROLS. TRTT LOOP EXECUTES. ABU TAHER LEADS. GITHUB PROVES.**
