@@ -131,7 +131,9 @@
     "ONE CONTINUOUS WORK CYCLE preserves verified checkpoints and proposes a next task; LOOP BOSS must independently accept it.",
     "DIAMOND KING ASSISTANT frames tasks and reports evidence but cannot grant authority, self-approve or merge.",
     "No direct product-to-product data flow is implied; any such interface requires a separate Owner-approved contract.",
-    "A repository link, graph edge, PR or passing structure test is not proof of live runtime integration."
+    "A repository link, graph edge, PR or passing structure test is not proof of live runtime integration.",
+    "Supporting repositories are candidate references, not extra hubs; source content, ownership, licence, status and fit must be inspected before any task routing.",
+    "A supporting-repository reference grants no write permission; one repository-specific authorization and duplicate/scope preflight is required per task."
   ],
   "exclusions": [
     "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
@@ -143,6 +145,99 @@
     "cross_hub_transport": "NOT_IMPLEMENTED",
     "discovery_routing": "HOLD",
     "live_integrations": "NOT_VERIFIED",
-    "production_readiness": "NOT_CLAIMED"
+    "production_readiness": "NOT_CLAIMED",
+    "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_ONLY",
+    "supporting_repository_runtime": "NOT_IMPLEMENTED"
+  },
+  "supporting_repository_layer": {
+    "layer_id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
+    "purpose": "Optional support components for the six operating hubs; not additional hubs.",
+    "count": 5,
+    "status": "CANDIDATE_REFERENCE_ONLY",
+    "repositories": [
+      {
+        "id": "spider-agent-engine",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+        "proposed_role": "Discovery-agent processing and candidate enrichment, subject to source inspection.",
+        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+      },
+      {
+        "id": "spider-graph-engine",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
+        "proposed_role": "Repository relationship graph processing, subject to source inspection.",
+        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+      },
+      {
+        "id": "spider-github-insights",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
+        "proposed_role": "GitHub metadata and insight extraction, subject to source inspection.",
+        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+      },
+      {
+        "id": "spider-web-framework",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
+        "proposed_role": "Reusable Spider Web interface/framework components, subject to source inspection.",
+        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+      },
+      {
+        "id": "spider-project-directory",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
+        "proposed_role": "Repository catalogue and project-directory presentation, subject to source inspection.",
+        "status": "REPOSITORY_EXISTENCE_VERIFIED_SOURCE_NOT_INSPECTED"
+      }
+    ],
+    "handoffs": [
+      {
+        "from": "spider-agent-engine",
+        "to": "discovery",
+        "purpose": "Candidate enrichment",
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-graph-engine",
+        "to": "discovery",
+        "purpose": "Relationship graph processing",
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-github-insights",
+        "to": "discovery",
+        "purpose": "GitHub metadata and insight evidence",
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-web-framework",
+        "to": "discovery",
+        "purpose": "Discovery presentation/framework support",
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-project-directory",
+        "to": "discovery",
+        "purpose": "Repository catalogue and directory support",
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-graph-engine",
+        "to": "factory",
+        "purpose": "Evidence-labelled graph snapshot reference",
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-github-insights",
+        "to": "factory",
+        "purpose": "Metadata evidence reference",
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      }
+    ],
+    "excluded_unverified_candidate": "TRTT-VOYAGE/TRTT-Repo-Standards",
+    "excluded_unverified_reason": "GitHub API returned 404 during repository existence verification; do not add or route until its canonical identity and access are verified."
   }
 }

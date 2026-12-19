@@ -26,3 +26,8 @@ The [six-hub topology](../architecture/six-hub-system-map.json) defines the docu
 - Product hubs do not exchange customer, editorial or application data directly under this contract.
 
 These are documentation-level hand-offs. No live transport, API, shared database, event bus or cross-repository dispatcher is implemented or claimed.
+
+
+## Supporting repository layer
+
+The six-hub map lists five public supporting-repository candidates. Their repository existence was checked, but their source contents, licence, ownership details and technical fit have not been inspected. Their proposed edges are candidate hand-offs only; no live integration, dispatch, shared data or write permission is implied. The `TRTT-Repo-Standards` candidate returned 404 and is excluded pending canonical-name/access verification.

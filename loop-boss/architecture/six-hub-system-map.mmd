@@ -15,6 +15,20 @@ flowchart TB
   PUB -->|"PR + checks + evidence"| FACTORY
   FACTORY -->|"bounded task envelope"| PRES
   PRES -->|"PR + checks + evidence"| FACTORY
+  subgraph SUPPORT["Supporting repository layer — not additional hubs; candidate references only"]
+    AGENT["TRTT-Spider-Agent-Engine"]
+    GRAPH["TRTT-Spider-Graph-Engine"]
+    INSIGHTS["TRTT-Spider-GitHub-Insights"]
+    FRAME["TRTT-Spider-Web-Framework"]
+    DIRECTORY["TRTT-Spider-Project-Directory"]
+  end
+  AGENT -. "proposed candidate enrichment" .-> DISC
+  GRAPH -. "proposed graph evidence" .-> DISC
+  INSIGHTS -. "proposed GitHub metadata" .-> DISC
+  FRAME -. "proposed framework support" .-> DISC
+  DIRECTORY -. "proposed repository catalogue" .-> DISC
+  GRAPH -. "proposed graph snapshot" .-> FACTORY
+  INSIGHTS -. "proposed metadata evidence" .-> FACTORY
   subgraph ENGINE["Internal LOOP BOSS execution engines — not additional operating hubs"]
     ASSIST["DIAMOND KING ASSISTANT"]
     GUP["GUP"]
@@ -28,5 +42,3 @@ flowchart TB
   GUP --> TRTT
   TRTT --> CWC
   CWC --> FACTORY
-  classDef hold stroke-dasharray: 5 5;
-  class DISC hold;

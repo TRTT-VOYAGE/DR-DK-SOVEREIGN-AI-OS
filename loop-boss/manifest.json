@@ -42,7 +42,9 @@
       "six_hub_map": "loop-boss/architecture/six-hub-system-map.mmd",
       "six_hub_contract": "loop-boss/architecture/six-hub-system-map.json",
       "six_hub_validator": "loop-boss/architecture/validate_six_hub_map.py",
-      "six_hub_tests": "loop-boss/tests/test_six_hub_map.py"
+      "six_hub_tests": "loop-boss/tests/test_six_hub_map.py",
+      "supporting_repository_layer": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
+      "supporting_repository_count": 5
     },
     {
       "sequence": 2,
@@ -209,6 +211,18 @@
           "contract": "loop-boss/architecture/six-hub-system-map.json",
           "status": "DOCUMENTED_ROUTE_ONLY",
           "runtime_status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
+          "contract": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
+          "status": "CANDIDATE_REFERENCE_ONLY",
+          "runtime_status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
+          "contract": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
+          "status": "CANDIDATE_REFERENCE_ONLY",
+          "runtime_status": "NOT_IMPLEMENTED"
         }
       ]
     },
@@ -283,7 +297,9 @@
     "spider_loop_runtime": "NOT_IMPLEMENTED",
     "six_operating_hub_topology": "DOCUMENTED",
     "cross_hub_transport": "NOT_IMPLEMENTED",
-    "discovery_hub_route": "HOLD_IDENTITY_RECONCILIATION"
+    "discovery_hub_route": "HOLD_IDENTITY_RECONCILIATION",
+    "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_ONLY",
+    "supporting_repository_runtime": "NOT_IMPLEMENTED"
   },
   "status_vocabulary": [
     "PASS",
@@ -299,7 +315,9 @@
     "Discovery hub identity conflicts between existing architecture docs; reconcile before dispatch.",
     "Existing governance and integration registries remain canonical; this structure binds to them, not duplicates.",
     "Structure validation is not runtime or production proof.",
-    "Six operating hubs are distinct from internal LOOP BOSS execution roles; documented edges do not prove runtime integration."
+    "Six operating hubs are distinct from internal LOOP BOSS execution roles; documented edges do not prove runtime integration.",
+    "Five supporting repositories have existence verified; their source contents and technical fit remain NOT INSPECTED. TRTT-Repo-Standards returned 404 and is excluded pending verification.",
+    "Five supporting repositories have existence verified; source contents and technical fit remain NOT INSPECTED. TRTT-Repo-Standards returned 404 and is excluded pending verification."
   ],
   "assistant_component": {
     "id": "DIAMOND-KING-ASSISTANT-001",
