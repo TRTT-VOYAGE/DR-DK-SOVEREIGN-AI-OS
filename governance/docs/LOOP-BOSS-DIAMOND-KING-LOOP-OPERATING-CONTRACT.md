@@ -2,7 +2,7 @@
 ## Operating Contract and Six-Hub Routing
 
 **Contract ID:** `TRTT-LOOP-BOSS-001`  
-**System of record:** `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS`  
+**System of record:** `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`  
 **Human Owner / final authority:** ABU TAHER  
 **AI execution partner:** DIAMOND KING ASSISTANT  
 **Status:** DOCUMENTED OPERATING DESIGN — runtime automation and cross-repository integrations are not implied.
@@ -21,10 +21,10 @@ This is an orchestration responsibility, not ownership of every product or servi
 
 | Hub | Canonical repository | LOOP responsibility |
 |---|---|---|
-| Factory / LOOP BOSS | [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS) | Orchestration, task routing, execution boundaries, quality gates, PR preparation and evidence index |
+| Factory / LOOP BOSS | [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | Orchestration, task routing, execution boundaries, quality gates, PR preparation and evidence index |
 | Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner authority, policies, authorization contracts, privacy and governance evidence |
-| CRM Product | [TRTT-CLIENTFLOW](https://github.com/TRTT-VOYAGE/TRTT-CLIENTFLOW) | CRM product logic, client workflows, invoices and business reporting |
-| Discovery | [GitHub-SEO-Spider-Web](https://github.com/TRTT-VOYAGE/GitHub-SEO-Spider-Web-) | Public repository discovery, catalogue presentation and navigation |
+| CRM Product | [TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | CRM product logic, client workflows, invoices and business reporting |
+| Discovery | [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | Public repository discovery, catalogue presentation and navigation |
 | Publishing | [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Public website, editorial workflow and publishing experience |
 | Presentation | [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Blogger theme, visual presentation and responsive design |
 
@@ -35,7 +35,7 @@ Supporting components such as [TRTT-Spider-Graph-Engine](https://github.com/TRTT
 The [six-hub topology](../../loop-boss/architecture/six-hub-system-map.json) defines the operating connections without transferring source ownership or granting blanket write permission:
 
 - **Governance → Factory:** TheRules supplies policy and Owner-authorization references; ABU TAHER remains final authority.
-- **Discovery → Factory:** public candidate metadata must include canonical identity, graph snapshot, edge provenance and freshness. The canonical public Discovery identity is `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`. Every task still requires fresh provenance, task-specific Owner authorization, GUP preflight and LOOP BOSS acceptance.
+- **Discovery → Factory:** public candidate metadata must include canonical identity, graph snapshot, edge provenance and freshness. The canonical public Discovery identity is `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` (repository ID `1491147427`). Every task still requires fresh provenance, task-specific Owner authorization, GUP preflight and LOOP BOSS acceptance.
 - **Factory → CRM / Publishing / Presentation:** LOOP BOSS/GUP may route one bounded task envelope to one eligible product repository only after repository-specific authorization and duplicate/scope checks.
 - **CRM / Publishing / Presentation → Factory:** return PR URL, exact head SHA, CI/check evidence, review state and merge evidence only when confirmed by GitHub.
 - **No direct product-to-product data flow** is implied between CRM, Publishing and Presentation. Any future data/API integration requires a separate interface contract, data classification, Owner authorization and tests.
@@ -84,7 +84,7 @@ See the [TRTT LOOP Execution Contract](../../loop-boss/loop/TRTT-LOOP-EXECUTION-
 
 - ABU TAHER is the human Owner and final authority.
 - The assistant may inspect, plan, implement within authorization, test, document and prepare Child PRs.
-- **The Owner reviews and merges PRs. The assistant must not self-approve, impersonate the Owner, merge, bypass protections, or treat a verbal workflow trigger as a substitute for repository authorization.**
+- **ABU TAHER retains final authority.** The assistant never self-approves or merges Mother PR #616. A narrow exception permits the assistant to merge eligible GUP Child PRs only under TheRules PR #246, within its exact seven-repository scope and only when exact-head/current-diff, required checks, required human reviews, repository policy, mergeability and GitHub integration permission all pass. No other merge authority is implied.
 - The applicable TheRules authorization, repository rules, required human reviews, exact-head required checks and GitHub permissions control every action.
 - Governance changes, Mother PRs, repository settings, branch protection, rulesets, secrets, deployments, destructive actions and external-service changes remain Owner-controlled.
 - If scope, authorization, dependency impact or required evidence is unknown, HOLD and report the blocker.

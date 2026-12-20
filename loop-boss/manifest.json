@@ -11,10 +11,11 @@
   "status": "STRUCTURE_SPECIFICATION_NOT_RUNTIME_PROOF",
   "canonical_references": {
     "operating_contract": "governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md",
-    "responsibility_charter": "governance/docs/LOOP-BOSS-12-PART-RESPONSIBILITY-CHARTER.md",
+    "responsibility_charter": "loop-boss/architecture/six-hub-responsibility-charter.md",
     "repository_registry": "governance/registry/repositories.json",
     "task_schema": "governance/schemas/control-plane-task.schema.json",
-    "constitution": "https://github.com/TRTT-VOYAGE/TheRules"
+    "constitution": "https://github.com/TRTT-VOYAGE/TheRules",
+    "responsibility_charter_json": "loop-boss/architecture/six-hub-responsibility-charter.json"
   },
   "operating_cycle": [
     "spider-web-connect",
@@ -59,7 +60,7 @@
       "master_blueprint": "loop-boss/architecture/MASTER-BLUEPRINT-100-PERCENT.md",
       "master_blueprint_registry": "loop-boss/architecture/master-blueprint-registry.json",
       "supporting_engine_count": 5,
-      "discovery_canonical_repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-"
+      "discovery_canonical_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
     },
     {
       "sequence": 2,
@@ -291,7 +292,8 @@
     "direct_default_branch_writes": false,
     "force_push": false,
     "branch_deletion": false,
-    "production_deployment": false
+    "production_deployment": false,
+    "delegated_gup_child_pr_merge": "NARROW_THE_RULES_PR_246_SCOPE_ONLY"
   },
   "readiness": {
     "structure_specification": "IMPLEMENTED_IN_THIS_PR",
@@ -313,13 +315,13 @@
     "spider_loop_runtime": "NOT_IMPLEMENTED",
     "six_operating_hub_topology": "DOCUMENTED",
     "cross_hub_transport": "NOT_IMPLEMENTED",
-    "discovery_hub_route": "HOLD_IDENTITY_RECONCILIATION",
+    "discovery_hub_route": "DOCUMENTED_CANONICAL_IDENTITY_TASK_ROUTING_REMAINS_GATED",
     "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_ONLY",
     "supporting_repository_runtime": "NOT_IMPLEMENTED",
     "gup_structure": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
     "gup_runtime_dispatch": "NOT_IMPLEMENTED",
     "gup_production_readiness": "NOT_CLAIMED",
-    "repository_topology": "DOCUMENTED_11_SLOTS_DISCOVERY_HOLD"
+    "repository_topology": "15_SLOTS_14_REPOSITORY_ENDPOINTS_ONE_RESERVED_LOGICAL_MODULE"
   },
   "status_vocabulary": [
     "PASS",
@@ -332,12 +334,13 @@
     "WAITING FOR OWNER"
   ],
   "notes": [
-    "Discovery hub identity conflicts between existing architecture docs; reconcile before dispatch.",
     "Existing governance and integration registries remain canonical; this structure binds to them, not duplicates.",
     "Structure validation is not runtime or production proof.",
     "Six operating hubs are distinct from internal LOOP BOSS execution roles; documented edges do not prove runtime integration.",
-    "Five supporting repositories have existence verified; their source contents and technical fit remain NOT INSPECTED. TRTT-Repo-Standards returned 404 and is excluded pending verification.",
-    "Five supporting repositories have existence verified; source contents and technical fit remain NOT INSPECTED. TRTT-Repo-Standards returned 404 and is excluded pending verification."
+    "Five supporting repositories have existence verified; source contents and technical fit remain NOT INSPECTED. TRTT-Repo-Standards returned 404 and is excluded pending verification.",
+    "Canonical Discovery identity is TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY (ID 1491147427); task routing still requires fresh authorization, GUP preflight and LOOP BOSS acceptance.",
+    "The 15-slot topology comprises six operating hubs, five supporting engines and four domain/portfolio slots; 14 are repository-backed and ALL-LIVE is a reserved logical module with no repository assigned.",
+    "TheRules PR #246 permits only its narrow eligible GUP Child PR merge delegation; this manifest does not grant broader merge authority. Mother PR #616 remains Owner-only and must stay open."
   ],
   "assistant_component": {
     "id": "DIAMOND-KING-ASSISTANT-001",
@@ -378,5 +381,5 @@
     "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
     "runtime_status": "NOT_IMPLEMENTED"
   },
-  "control_plane_hub_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
+  "control_plane_hub_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
 }

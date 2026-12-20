@@ -14,7 +14,7 @@
 - **3 domain/portfolio support repositories:** identities verified.
 - **14 of the 15 original logical slots** now have verified public repository identities.
 - **22 additional related candidates** have verified public repository identities, but are not additional hubs and are not proven integrations.
-- **1 unresolved slot:** `TRTT-VOYAGE-ALL-LIVE` was not found in the live public non-fork search.
+- **Portfolio slot 15:** ALL-LIVE is now a reserved logical module with no repository assigned; the absence of a repository is intentional, not an unresolved identity defect.
 - **Runtime connections verified:** none. The architecture is a documented routing and responsibility map; API, data, runtime, deployment and automated cross-repository connections remain NOT VERIFIED.
 
 The 104 figure is the public non-fork census, not the number of LOOP BOSS-connected repositories. Private repository names, metadata and counts are excluded.
@@ -98,8 +98,19 @@ The earlier Presentation spelling `TRTT-VOYAG-BLOG-THEME-...` was a blueprint ty
 
 ## F. Unresolved item and safety boundary
 
-- `TRTT-VOYAGE-ALL-LIVE`: NOT FOUND in the 2026-12-20 live public non-fork search. Do not substitute `TRTT-VOYAGE-ALL-BACK-UP` or any numbered backup repository without Owner confirmation.
+- `TRTT-VOYAGE-ALL-LIVE`: RESERVED LOGICAL MODULE; no repository assigned. Do not substitute `TRTT-VOYAGE-ALL-BACK-UP` or any numbered backup repository.
 - TheRules' public graph file observed 102 records on 2026-12-19; Discovery README describes an 89-record snapshot observed 2026-12-18. The newer live search returned 104. These are dated snapshots, not a single timeless count.
 - Public repository identity, README navigation, a graph edge or a registry record does not prove a running integration, API, shared database, deployment, crawler execution or automated workflow.
 - Private repositories are intentionally excluded; this audit makes no claim about their identities or count.
 - No Child PR was created. PR #616 remains the only Mother Control PR and remains OPEN / UNMERGED.
+
+
+## Reconciliation addendum — 2026-12-20
+
+This addendum supersedes earlier identity interpretations in this snapshot:
+- Canonical Factory is `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE` (ID `1475803227`).
+- Canonical CRM is `TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM` (ID `1491620746`).
+- Canonical Discovery is `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` (ID `1491147427`); legacy Spider Web paths redirect to this repository.
+- The six-hub identity decision is resolved; Discovery task routing remains subject to task-specific authorization, GUP preflight and LOOP BOSS acceptance.
+- The ALL-LIVE portfolio/status slot is a reserved logical module with no repository assigned.
+- The 104-repository public non-fork inventory remains the observed snapshot. Two members are registered as supplemental support repositories (Workflow Engine and AI Team Platform); 21 other related candidates remain candidates. These are portfolio classifications, not runtime integrations.

@@ -27,7 +27,7 @@
 Selected source review is not a full audit. Licence metadata is not verified for all supporting engines; code reuse requires a separate licence/provenance gate.
 
 **Blueprint design:** COMPLETE for the 15-slot logical architecture and two supplemental repository role records.  
-**Exact-head validation:** PENDING until the approved workflow completes.  
+**Exact-head validation:** NOT TESTED for the reconciled source; the prior run at `2ee61ea` recorded 43 tests with two stale-expectation failures. No rerun is authorized by this record.  
 **Runtime / live integrations / deployment:** NOT IMPLEMENTED / NOT VERIFIED.  
 **Merge:** Mother PR #616 remains OPEN by design.
 
@@ -40,10 +40,10 @@ Selected source review is not a full audit. Licence metadata is not verified for
 - Three repository-backed domain/portfolio support identities: VERIFIED.
 - ALL-LIVE: RESERVED FUTURE LOGICAL MODULE; no repository assigned or substituted.
 - Workflow Engine and AI Team Platform: repository identity and documented role VERIFIED; registered as supplemental supporting members outside the 15-slot core.
-- 22 adjacent repositories: identity-confirmed but classified as related candidates, not additional hubs and not runtime-connected.
+- 21 adjacent repositories: identity-confirmed but classified as related candidates, not additional hubs and not runtime-connected.
 - Runtime/API/shared-data/deployment connections: NOT VERIFIED.
 
-**Child PR status:** BLOCKED until the blueprint identity audit is complete and ABU TAHER separately instructs Child PR creation.
+**Child PR status:** BLOCKED until all blueprint documentation and static validation gates are reconciled, then ABU TAHER separately instructs Child PR creation. No Child PR is opened by this synchronization.
 
 
 ## Supplemental membership decision — 2026-12-20
@@ -56,3 +56,6 @@ Selected source review is not a full audit. Licence metadata is not verified for
 These do not add hubs or core slots. README and architecture read-back establish documented roles only; no runtime connection is claimed.
 
 **ALL-LIVE decision:** RESERVED FUTURE LOGICAL MODULE. The absence of a repository is no longer an unresolved identity defect because no repository is assigned to this logical slot.
+
+
+**Validation boundary:** Documentation reconciliation is distinct from runtime readiness. No test suite or Actions workflow is rerun in this synchronization. Runtime/API/shared-data/deployment remain NOT IMPLEMENTED / NOT VERIFIED.

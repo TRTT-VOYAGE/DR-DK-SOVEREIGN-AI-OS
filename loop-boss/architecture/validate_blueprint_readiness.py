@@ -23,14 +23,14 @@ def validate():
                         "supporting_domain_portfolio_repositories": 4, "total_slots": 15}
     if any(counts.get(key) != value for key, value in required_counts.items()):
         errors.append("15-slot category counts do not match")
-    if counts.get("supplemental_related_candidates") != 22 or counts.get("public_nonfork_owner_repositories") != 104:
+    if counts.get("supplemental_related_candidates") != 21 or counts.get("public_nonfork_owner_repositories") != 104 or counts.get("registered_supplemental_supporting_repositories") != 2:
         errors.append("live public census and supplemental candidate counts must be recorded")
     discovery = next((x for x in slots if x.get("id") == "discovery"), {})
     if discovery.get("repository") != "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY":
         errors.append("canonical Discovery identity mismatch")
     portfolio = next((x for x in slots if x.get("id") == "portfolio-status"), {})
-    if portfolio.get("repository") is not None or portfolio.get("identity_status") != "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20":
-        errors.append("ALL-LIVE must remain an unresolved candidate, not an invented endpoint")
+    if portfolio.get("repository") is not None or portfolio.get("identity_status") != "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED":
+        errors.append("ALL-LIVE must remain a reserved logical module with no repository assigned")
     mother = registry.get("mother_pr", {})
     if mother.get("number") != 616 or mother.get("merge_target") is not False:
         errors.append("Mother PR #616 must remain non-mergeable by design")

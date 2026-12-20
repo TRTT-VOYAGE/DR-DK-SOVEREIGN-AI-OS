@@ -55,7 +55,7 @@
       "repository_candidates": [
         "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
       ],
-      "routing_status": "TASK_AUTHORIZATION_GUP_PREFLIGHT_AND_LOOP_BOSS_ACCEPTANCE_REQUIRED",
+      "routing_status": "TASK_SPECIFIC_AUTHORIZATION_GUP_PREFLIGHT_AND_LOOP_BOSS_ACCEPTANCE_REQUIRED",
       "identity_evidence": {
         "repository_id": "1491147427",
         "visibility": "public",
@@ -63,7 +63,7 @@
         "current_name": "TRTT-LOOP-BOSS-DISCOVERY",
         "previous_name_redirect": "GitHub-SEO-Spider-Web-",
         "evidence": "Current public non-fork search, legacy-path permanent redirect ID and six-hub README references.",
-        "governance_note": "TheRules GUP allowlist is separate and is not aliased or modified."
+        "governance_note": "TheRules GUP allowlist is separate and is not aliased or modified; canonical identity resolution does not authorize task routing."
       },
       "previous_repository_name": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
       "repository_id": 1491147427,
@@ -175,14 +175,14 @@
     "GUP plans one authorized, non-duplicate Child PR in one eligible repository per bounded task.",
     "TRTT LOOP executes the accepted task; CHECK and VERIFY return evidence to LOOP BOSS.",
     "ONE CONTINUOUS WORK CYCLE preserves verified checkpoints and proposes a next task; LOOP BOSS must independently accept it.",
-    "DIAMOND KING ASSISTANT frames tasks and reports evidence but cannot grant authority, self-approve or merge.",
+    "DIAMOND KING ASSISTANT frames tasks and reports evidence but cannot grant authority or self-approve; merge execution is allowed only under the narrow TheRules PR #246 GUP delegation and never for Mother PR #616.",
     "No direct product-to-product data flow is implied; any such interface requires a separate Owner-approved contract.",
     "A repository link, graph edge, PR or passing structure test is not proof of live runtime integration.",
     "Supporting repositories are candidate references, not extra hubs; source content, ownership, licence, status and fit must be inspected before any task routing.",
     "A supporting-repository reference grants no write permission; one repository-specific authorization and duplicate/scope preflight is required per task.",
-    "The topology contains six operating-hub slots and five supporting-repository slots (11 total); Discovery remains one unresolved slot with two competing candidates.",
     "Supporting build order is Agent Engine → Graph Engine → GitHub Insights → Web Framework assets → Project Directory; each task requires separate Owner authorization, GUP preflight and LOOP BOSS acceptance.",
-    "A supporting-repository hand-off targets LOOP BOSS as a documented candidate interface; it does not create live connectivity, write permission or automatic routing."
+    "A supporting-repository hand-off targets LOOP BOSS as a documented candidate interface; it does not create live connectivity, write permission or automatic routing.",
+    "The topology contains 15 logical slots: six operating hubs, five supporting engines and four domain/portfolio slots; 14 are repository-backed and ALL-LIVE is a reserved logical module with no repository assigned."
   ],
   "exclusions": [
     "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
@@ -192,12 +192,12 @@
   "readiness": {
     "topology": "DOCUMENTED",
     "cross_hub_transport": "NOT_IMPLEMENTED",
-    "discovery_routing": "HOLD",
+    "discovery_routing": "TASK_SPECIFIC_AUTHORIZATION_GUP_PREFLIGHT_AND_LOOP_BOSS_ACCEPTANCE_REQUIRED",
     "live_integrations": "NOT_VERIFIED",
     "production_readiness": "NOT_CLAIMED",
     "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_WITH_BUILD_ORDER",
     "supporting_repository_runtime": "NOT_IMPLEMENTED",
-    "repository_topology": "11_SLOTS_DOCUMENTED_10_NAMED_ENDPOINTS_DISCOVERY_HOLD",
+    "repository_topology": "15_SLOTS_14_REPOSITORY_ENDPOINTS_ONE_RESERVED_LOGICAL_MODULE",
     "blueprint_scope": "15_SLOT_DESIGN_COMPLETE",
     "portfolio_runtime": "NOT_VERIFIED"
   },
@@ -452,10 +452,10 @@
         },
         {
           "id": "portfolio-status",
-          "repository_candidate": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+          "repository_candidate": null,
           "role": "Read-only portfolio/status and evidence freshness",
-          "identity_status": "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
-          "runtime": "NOT_VERIFIED"
+          "identity_status": "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED",
+          "runtime": "NOT_IMPLEMENTED"
         }
       ]
     }
@@ -474,8 +474,24 @@
     "supporting_repository_slots": 4,
     "named_resolved_endpoints": 14,
     "discovery_identity": "RESOLVED_TO_TRTT_LOOP_BOSS_DISCOVERY",
-    "portfolio_identity": "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+    "portfolio_identity": "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED",
     "connection_model": "DOCUMENTED_CONTRACT_HANDOFF_ONLY",
     "runtime_status": "NOT_IMPLEMENTED"
-  }
+  },
+  "supplemental_supporting_repositories": [
+    {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "repository_id": 1504804121,
+      "team": "WORKFLOW",
+      "membership_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY",
+      "runtime_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+      "repository_id": 1504763916,
+      "team": "PLATFORM",
+      "membership_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY",
+      "runtime_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED"
+    }
+  ]
 }

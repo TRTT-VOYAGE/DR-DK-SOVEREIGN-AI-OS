@@ -12,10 +12,10 @@ Own the LOOP BOSS component map, six-hub topology, responsibility charter, five 
 ## Six operating hubs
 | Hub | Canonical repository | Responsibility |
 |---|---|---|
-| Factory / LOOP BOSS | `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` | Orchestration, routing, authorization and evidence |
+| Factory / LOOP BOSS | `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE` | Orchestration, routing, authorization and evidence |
 | Governance | `TRTT-VOYAGE/TheRules` | Owner authority, policy and authorization |
-| CRM Product | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | CRM product logic and workflows |
-| Discovery | `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` | Public discovery, catalogue and provenance-labelled evidence |
+| CRM Product | `TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM` | CRM product logic and workflows |
+| Discovery | `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` | Public discovery, catalogue and provenance-labelled evidence |
 | Publishing | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | Editorial and publishing product |
 | Presentation | `TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Theme and visual presentation |
 
@@ -30,6 +30,6 @@ Own the LOOP BOSS component map, six-hub topology, responsibility charter, five 
 1. Zero-Trust Secret Backup Guardian — secret-safety policy, backup metadata and Owner-approved recovery contracts.
 2. Personal AI Governance Memory Vault — approved memory/decision provenance and continuity governance.
 3. Private Algorithm Free Utility Hub — existing lightweight utilities; preserve current Vanilla JS stack.
-4. ALL-LIVE — read-only portfolio/status layer; candidate identity not found in organization search, so no endpoint/write is claimed.
+4. ALL-LIVE — reserved logical portfolio/status module; no repository assigned or substituted.
 
 All supporting repositories remain separately owned. Licence/provenance review is required before code reuse. Runtime dispatch and cross-repository transport remain NOT IMPLEMENTED.

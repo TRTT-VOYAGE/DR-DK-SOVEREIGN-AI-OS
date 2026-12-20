@@ -110,7 +110,7 @@ Logical structure: `portfolio/`, `hubs/`, `supporting-repositories/`, `status/`,
 2. LOOP BOSS control-plane and task-envelope acceptance.
 3. Discovery candidate evidence with provenance/freshness.
 4. Spider Agent Engine → Graph Engine → GitHub Insights → Web Framework assets → Project Directory, each separately scoped.
-5. Zero-Trust Guardian → Memory Vault → Utility Hub, each a separate task; ALL-LIVE only after identity verification.
+5. Zero-Trust Guardian → Memory Vault → Utility Hub, each a separate task; ALL-LIVE remains reserved until a separately authorized implementation is defined.
 6. CRM / Publishing / Presentation tasks routed one at a time through the owning hub.
 7. CHECK → VERIFY → evidence return → Owner report.
 
@@ -122,7 +122,7 @@ No self-approval, unauthorized merge, default-branch write, force-push, branch d
 
 ## 11. Evidence and acceptance
 
-Blueprint acceptance requires all 15 slots enumerated; six hubs uniquely identified; five engines role-corrected to observed content; four supporting-repository boundaries documented; ALL-LIVE identity limitation explicit; all handoffs have payload/preconditions/status; dependencies/build order recorded; Owner/assistant/hub decision rights separated; exclusions/privacy controls explicit; tests/runtime claims separated from design; Mother PR lifecycle and Child-PR-only rule recorded.
+Blueprint acceptance requires all 15 slots enumerated; six hubs uniquely identified; five engines role-corrected to observed content; four supporting-repository boundaries documented; ALL-LIVE reserved logical-module status explicit; all handoffs have payload/preconditions/status; dependencies/build order recorded; Owner/assistant/hub decision rights separated; exclusions/privacy controls explicit; tests/runtime claims separated from design; Mother PR lifecycle and Child-PR-only rule recorded.
 
 A successful structural test proves only the checked contracts/files. It does not prove cross-repository runtime, production, backup, encryption, live crawling or external service integration.
 
@@ -148,11 +148,11 @@ PR #616 is the persistent Mother Control Hub and remains OPEN for at least one y
 
 The live GitHub public non-fork search for `user:TRTT-VOYAGE is:public fork:false` returned **104 public repository records** across two pages (100 + 4). This is a public-only census; it does not include or count private repositories.
 
-The six operating hubs and five primary supporting engines now use their current GitHub repository names and stable repository IDs. Three domain/portfolio support repositories are also identity-confirmed. Therefore, **14 of the 15 original logical slots have verified public repository identities**. The ALL-LIVE portfolio slot remains unresolved and is not mapped to a backup repository or another guessed target.
+The six operating hubs and five primary supporting engines now use their current GitHub repository names and stable repository IDs. Three domain/portfolio support repositories are also identity-confirmed. Therefore, **14 of the 15 logical slots are repository-backed**. Slot 15 is a reserved ALL-LIVE logical module with no repository assigned; this is a deliberate design decision, not an unresolved repository identity.
 
 See the [repository identity and relationship audit](./repository-inventory-audit.md) for all 14 primary identities, 22 additional related candidates, old-name redirect mappings, and evidence boundaries.
 
-**Important distinction:** 104 is the complete public non-fork owner-account search result for this snapshot, not the number of repositories connected to LOOP BOSS. The 22 supplemental entries are related candidates only. README links, repository names and portfolio references do not establish runtime/API/data integration. No runtime connection is claimed.
+**Important distinction:** 104 is the complete public non-fork owner-account search result for this snapshot, not the number of repositories connected to LOOP BOSS. The 21 remaining supplemental entries are related candidates only; two additional repositories are registered separately as supplemental supporting members. README links, repository names and portfolio references do not establish runtime/API/data integration. No runtime connection is claimed.
 
 **Child PR gate:** No Child PR is authorized by this audit or by the Master Work Trigger alone. A separate explicit instruction from ABU TAHER is required after blueprint verification.
 

@@ -61,14 +61,14 @@ def validate():
     topology = data.get("repository_topology", {})
     if topology.get("total_slots") != 15 or topology.get("operating_hub_slots") != 6 or topology.get("supporting_engine_slots") != 5 or topology.get("supporting_repository_slots") != 4:
         errors.append("repository topology must contain six hubs, five engines and four domain/portfolio slots")
-    if topology.get("named_resolved_endpoints") != 14 or topology.get("discovery_identity") != "RESOLVED_TO_TRTT_LOOP_BOSS_DISCOVERY":
+    if topology.get("named_resolved_endpoints") != 14 or topology.get("discovery_identity") != "RESOLVED_TO_TRTT_LOOP_BOSS_DISCOVERY" or topology.get("portfolio_identity") != "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED":
         errors.append("topology must record resolved Discovery identity and the separate ALL-LIVE limitation")
     portfolio = layer.get("portfolio_and_domain_repositories", {})
     if portfolio.get("count") != 4 or len(portfolio.get("repositories", [])) != 4:
         errors.append("four supporting domain/portfolio slots are required")
     all_live = next((x for x in portfolio.get("repositories", []) if x.get("id") == "portfolio-status"), {})
-    if all_live.get("identity_status") != "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20":
-        errors.append("ALL-LIVE identity limitation must remain explicit")
+    if all_live.get("identity_status") != "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED":
+        errors.append("ALL-LIVE must remain a reserved logical module with no repository assigned")
     build_order = layer.get("build_order", [])
     order_ids = [item.get("id") for item in build_order]
     if order_ids != EXPECTED_BUILD_ORDER or [item.get("priority") for item in build_order] != [1, 2, 3, 4, 5]:

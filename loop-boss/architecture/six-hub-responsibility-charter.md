@@ -16,10 +16,10 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 
 | Hub | Repository | Accountable responsibility | Main outputs |
 |---|---|---|---|
-| Factory / LOOP BOSS | `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` | Task intake, eligibility, routing, STOP/HOLD, evidence coordination | Accepted task envelope, routing decision, evidence report |
+| Factory / LOOP BOSS | `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE` | Task intake, eligibility, routing, STOP/HOLD, evidence coordination | Accepted task envelope, routing decision, evidence report |
 | Governance | `TRTT-VOYAGE/TheRules` | Policy, authorization, privacy, licensing and approval boundaries | Versioned rules and authorization references |
-| CRM Product | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | CRM product, client workflows, billing and business reporting | CRM changes, tests and release evidence |
-| Discovery | **OWNER DECISION REQUIRED** — see [decision register](./owner-decision-register.md) | Public repository discovery, catalogue and provenance-labelled graph | Candidate references, graph snapshots and freshness evidence |
+| CRM Product | `TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM` | CRM product, client workflows, billing and business reporting | CRM changes, tests and release evidence |
+| Discovery | `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` | Public repository discovery, catalogue and provenance-labelled graph | Candidate references, graph snapshots and freshness evidence |
 | Publishing | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | Website and editorial/publishing workflow | Website/content changes, build and quality evidence |
 | Presentation | `TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Blog theme, templates, responsive visual presentation | Theme/UI changes and visual test evidence |
 
@@ -29,7 +29,7 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 - Route one task to one eligible hub/repository at a time.
 - Define acceptance criteria, stop conditions and evidence requirements.
 - Collect exact-head PR/check/review evidence; never infer completion.
-- Must not acquire product ownership, grant permissions, bypass checks, self-approve or merge under this master contract.
+- Must not acquire product ownership, grant permissions, bypass checks or self-approve. The only merge exception is the narrow TheRules PR #246 GUP delegation; Mother PR #616 remains Owner-only and must stay open.
 
 ### Governance / TheRules
 - Maintain authoritative policy and approval boundaries.
@@ -48,7 +48,7 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 - Distinguish navigation, ownership, dependency, API-contract and runtime-integration edges.
 - Attach source, observation time, confidence and freshness to graph evidence.
 - Submit candidate references only; discovery never grants write authority.
-- **HOLD:** canonical Discovery repository identity must be reconciled by ABU TAHER before routing.
+- **HOLD:** canonical Discovery identity is resolved to `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY`; each task still requires authorization, GUP preflight and LOOP BOSS acceptance.
 
 ### Publishing
 - Own website source, information architecture and editorial workflow.
@@ -82,7 +82,8 @@ GUP cannot grant permissions, change another hub's ownership, access cross-hub c
 | Global governance, permissions, exclusions and scope expansion | ABU TAHER | Explicit Owner approval |
 | Task eligibility, routing and STOP/HOLD | LOOP BOSS | Existing task authorization and evidence |
 | Repository-local implementation | Owning Hub | Accepted task envelope, required checks and review |
-| Master PR #616 and other Owner-only changes | ABU TAHER | Owner review and merge |
+| Mother PR #616 and all Owner-only changes | ABU TAHER | Owner review and merge; #616 remains OPEN and unmerged |
+| Eligible GUP Child PR merges | DIAMOND KING ASSISTANT under TheRules PR #246 | Exact seven-repository scope and all required gates only |
 | Production release/deployment or production data change | ABU TAHER unless separately delegated | Explicit authorization and release evidence |
 
 ## 5. Mandatory hand-off contract
@@ -115,6 +116,6 @@ Permanently excluded repositories remain outside this charter:
 - `TRTT-VOYAGE/DR-DK-IDEAS-GODOWN`
 - `TRTT-VOYAGE/DK-IDEAS-GODOWN`
 
-Named hub maintainers: **NOT ASSIGNED**. Runtime enforcement and cross-hub transport: **NOT IMPLEMENTED**. Discovery routing: **HOLD**. Production readiness and deployment authority: **NOT CLAIMED / NOT GRANTED**.
+Named hub maintainers: **NOT ASSIGNED**. Runtime enforcement and cross-hub transport: **NOT IMPLEMENTED**. Discovery identity: **RESOLVED**; task routing remains gated by task-specific authorization, GUP preflight and LOOP BOSS acceptance. Production readiness and deployment authority: **NOT CLAIMED / NOT GRANTED**.
 
 See [machine-readable charter](./six-hub-responsibility-charter.json) and [six-hub topology](./six-hub-system-map.json).

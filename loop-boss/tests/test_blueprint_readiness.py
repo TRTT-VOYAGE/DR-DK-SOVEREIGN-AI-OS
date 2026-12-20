@@ -28,15 +28,16 @@ class BlueprintReadinessTests(unittest.TestCase):
         portfolio = data["supporting_repository_layer"]["portfolio_and_domain_repositories"]
         self.assertEqual(len(portfolio["repositories"]), 4)
         all_live = next(x for x in portfolio["repositories"] if x["id"] == "portfolio-status")
-        self.assertEqual(all_live["identity_status"], "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20")
+        self.assertEqual(all_live["identity_status"], "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED")
 
     def test_live_census_and_related_candidates_are_recorded(self):
         registry = read_json(ARCH / "master-blueprint-registry.json")
         self.assertEqual(registry["counts"]["public_nonfork_owner_repositories"], 104)
-        self.assertEqual(registry["counts"]["supplemental_related_candidates"], 22)
-        self.assertEqual(len(registry["supplemental_related_candidates"]), 22)
+        self.assertEqual(registry["counts"]["supplemental_related_candidates"], 21)
+        self.assertEqual(len(registry["supplemental_related_candidates"]), 21)
         self.assertEqual(registry["public_inventory_snapshot"]["page_1_records"], 100)
         self.assertEqual(registry["public_inventory_snapshot"]["page_2_records"], 4)
+        self.assertEqual(registry["counts"]["registered_supplemental_supporting_repositories"], 2)
 
     def test_all_edges_are_documentation_only(self):
         data = read_json(ARCH / "six-hub-system-map.json")

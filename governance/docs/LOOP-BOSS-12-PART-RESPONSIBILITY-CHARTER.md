@@ -28,7 +28,7 @@
 ## Ownership and separation of duties
 
 - **ABU TAHER — Human Owner:** final authority for scope, governance, approvals, review and merge.
-- **DIAMOND KING ASSISTANT — AI execution partner:** may inspect authorized public resources, plan, implement within scope, run available checks, document evidence and prepare PRs. It must not impersonate the Owner, self-approve, bypass protections or merge.
+- **DIAMOND KING ASSISTANT — AI execution partner:** may inspect authorized public resources, plan, implement within scope, run available checks, document evidence and prepare PRs. It must not impersonate the Owner, self-approve or bypass protections. Merge execution is permitted only under the narrow, separately merged TheRules PR #246 GUP delegation and never applies to Mother PR #616.
 - **Each hub repository — domain owner:** retains its own source code, product logic, data, runtime, release process and repository policy.
 - **LOOP BOSS — coordinator:** routes and records work; it does not override hub ownership or governance.
 - **CHECKS and TESTS — independent gates:** BUILD cannot mark its own unverified work as PASS. EVIDENCE records the result; it does not manufacture a passing result.
@@ -56,7 +56,7 @@ A missing required field produces **HOLD**, not an inferred approval.
 6. **BUILD** makes only the approved change.
 7. **TESTS** execute relevant tests; **EVIDENCE** records immutable references and outcomes.
 8. **Integrations** validates any explicitly declared cross-hub interface.
-9. **Human Owner** reviews and merges. No automation may treat PR creation, a green check, or mergeability as Owner approval.
+9. **Human Owner** retains final authority. The only narrow exception is eligible GUP Child PR merge execution delegated by TheRules PR #246 after all exact-scope, exact-head, required-check, required-human-review, repository-policy and mergeability gates pass. No automation may treat PR creation, a green check, or mergeability as Owner approval. Mother PR #616 remains OPEN and unmerged.
 
 ## Stop conditions
 
