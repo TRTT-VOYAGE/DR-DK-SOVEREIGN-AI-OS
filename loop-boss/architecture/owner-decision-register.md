@@ -21,3 +21,13 @@
 
 ## D-006 — Supporting layer completeness
 **DESIGN COMPLETE WITH EXPLICIT IDENTITY LIMITATION.** Four supporting slots are documented: Zero-Trust Guardian, Memory Vault, Utility Hub and logical ALL-LIVE portfolio/status role. Organization search returned no matching ALL-LIVE repository; its logical architecture is defined, but no canonical endpoint/tree is claimed. Do not write to a guessed repository.
+
+
+## D-007 — ALL-LIVE logical module and supplemental team membership
+**RESOLVED FOR THE MASTER BLUEPRINT.** Keep the ALL-LIVE portfolio/status capability as a reserved future logical module with no repository assigned. Do not create, guess, or substitute a repository for it. This resolves the prior identity ambiguity without claiming an implementation.
+
+**REGISTERED — SUPPLEMENTAL SUPPORTING REPOSITORIES (OUTSIDE THE FIXED 15 CORE SLOTS):**
+- `TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE` (ID `1504804121`) — WORKFLOW team; governed task/workflow contracts and approval-gate specifications.
+- `TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM` (ID `1504763916`) — PLATFORM team; AI-team architecture and agent/repository/workflow catalogues.
+
+Both roles are supported by public README/architecture read-back. Runtime, API, shared-data, permissions, deployment and live cross-repository integration remain NOT IMPLEMENTED / NOT VERIFIED. The six operating hubs and 15-slot core architecture are unchanged. This decision registers portfolio/team membership only; it does not authorize implementation PRs or bypass the separate Child PR gate.
