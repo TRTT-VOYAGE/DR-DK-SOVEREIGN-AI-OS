@@ -200,6 +200,92 @@
       "status": "CONTRACT_ONLY"
     },
     {
+      "from": "spider-web",
+      "to": "gup",
+      "payload": [
+        "one candidate",
+        "source ref",
+        "graph snapshot",
+        "freshness metadata"
+      ],
+      "preconditions": [
+        "D-001 resolved",
+        "candidate not excluded"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "gup",
+      "to": "loop-boss",
+      "payload": [
+        "one-repo plan",
+        "base SHA",
+        "allowed paths",
+        "acceptance criteria",
+        "checks",
+        "stop conditions",
+        "duplicate/licence/provenance scan"
+      ],
+      "preconditions": [
+        "authorization verified",
+        "one owning Hub resolved"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "loop-boss",
+      "to": "trtt-loop",
+      "payload": [
+        "accepted task envelope"
+      ],
+      "preconditions": [
+        "LOOP BOSS acceptance PASS"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "trtt-loop",
+      "to": "continuous-work-cycle",
+      "payload": [
+        "phase results",
+        "changed paths",
+        "exact head SHA",
+        "verification evidence"
+      ],
+      "preconditions": [
+        "current task authorization valid"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "continuous-work-cycle",
+      "to": "loop-boss",
+      "payload": [
+        "checkpoint",
+        "recovery decision",
+        "next-task proposal"
+      ],
+      "preconditions": [
+        "exact SHA match for resume",
+        "fresh authorization for next task"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
+      "from": "loop-boss",
+      "to": "owner",
+      "payload": [
+        "status",
+        "evidence",
+        "unresolved risks",
+        "Owner decision request"
+      ],
+      "preconditions": [
+        "evidence exact and truthful"
+      ],
+      "status": "DOCUMENTED_ONLY"
+    },
+    {
       "from": "spider-agent-engine",
       "to": "factory",
       "via_internal_component": "GUP",
@@ -325,8 +411,7 @@
     "named_resolved_endpoints": 10,
     "discovery_identity": "HOLD_OWNER_DECISION_REQUIRED",
     "connection_model": "DOCUMENTED_CONTRACT_HANDOFF_ONLY",
-    "runtime_status": "NOT_IMPLEMENTED",
-    "note": "Six operating-hub roles plus five supporting repositories. Discovery is one unresolved hub slot with two competing repository candidates; no candidate is selected."
+    "runtime_status": "NOT_IMPLEMENTED"
   },
   "supporting_repositories": [
     {
@@ -370,7 +455,7 @@
       "priority": 5,
       "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
       "integration_target": "REGISTRY",
-      "rationale": "Offline single-entry catalogue validation; not a crawler or fleet registry.",
+      "rationale": "Offline single-entry catalogue validation; not a crawler.",
       "status": "CANDIDATE_REFERENCE_ONLY",
       "runtime": "NOT_CONNECTED"
     }
@@ -413,7 +498,7 @@
       "id": "spider-project-directory",
       "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
       "target": "REGISTRY",
-      "rationale": "Offline single-entry catalogue validation; not a crawler or fleet registry.",
+      "rationale": "Offline single-entry catalogue validation; not a crawler.",
       "status": "PLANNED_NOT_STARTED"
     }
   ]
