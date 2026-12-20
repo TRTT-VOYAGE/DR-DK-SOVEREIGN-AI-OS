@@ -23,7 +23,7 @@
     },
     {
       "id": "discovery",
-      "repository": "OWNER_DECISION_REQUIRED",
+      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
       "owns": "public discovery and graph evidence; routing HOLD"
     },
     {
@@ -94,11 +94,13 @@
         "freshness"
       ],
       "preconditions": [
-        "D-001 resolved",
-        "public provenance verified",
-        "freshness acceptable"
+        "canonical identity recorded",
+        "fresh public provenance",
+        "task-specific Owner authorization",
+        "GUP preflight PASS",
+        "LOOP BOSS acceptance"
       ],
-      "status": "OWNER_HOLD"
+      "status": "REFERENCE_ONLY"
     },
     {
       "from": "factory",
@@ -395,22 +397,22 @@
     "Exactly six operating hubs; internal components are not hubs.",
     "No direct product-to-product data flow is implied.",
     "All cross-hub edges are documentation only and NOT_CONNECTED.",
-    "Discovery routing stays HOLD until D-001 is resolved.",
     "Supporting repositories do not receive authority, routing or write permission from this matrix.",
     "No excluded repository may be inspected or modified.",
     "No assistant self-approval, unauthorized merge, default-branch write, force-push, branch deletion or deployment.",
-    "Topology contains six operating-hub slots plus five supporting-repository slots (11 total); Discovery identity remains unresolved.",
     "Each supporting repository is handled separately through GUP preflight and LOOP BOSS acceptance; no multi-repository fan-out.",
-    "Supporting-repository hand-offs are documented interfaces only; runtime remains NOT_CONNECTED."
+    "Supporting-repository hand-offs are documented interfaces only; runtime remains NOT_CONNECTED.",
+    "Canonical public Discovery hub is TRTT-VOYAGE/GitHub-SEO-Spider-Web-; every task still requires specific Owner authorization, GUP preflight and LOOP BOSS acceptance.",
+    "15 logical slots comprise six operating hubs, five supporting engineering engines and four domain/portfolio supporting repositories; supporting slots are not hubs."
   ],
   "repository_topology": {
-    "topology_id": "TRTT-11-REPOSITORY-LOOP-TOPOLOGY-001",
-    "total_slots": 11,
+    "topology_id": "TRTT-15-SLOT-LOOP-BOSS-TOPOLOGY-001",
+    "total_slots": 15,
     "operating_hub_slots": 6,
-    "supporting_repository_slots": 5,
-    "named_resolved_endpoints": 10,
-    "discovery_identity": "HOLD_OWNER_DECISION_REQUIRED",
-    "connection_model": "DOCUMENTED_CONTRACT_HANDOFF_ONLY",
+    "supporting_engine_slots": 5,
+    "supporting_repository_slots": 4,
+    "discovery_identity": "RESOLVED_TO_GITHUB_SEO_SPIDER_WEB",
+    "portfolio_identity": "NOT_FOUND_IN_ORG_SEARCH",
     "runtime_status": "NOT_IMPLEMENTED"
   },
   "supporting_repositories": [
