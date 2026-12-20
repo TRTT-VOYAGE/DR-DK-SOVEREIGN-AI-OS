@@ -21,7 +21,7 @@ This is an orchestration responsibility, not ownership of every product or servi
 
 | Hub | Canonical repository | LOOP responsibility |
 |---|---|---|
-| Factory / LOOP BOSS | [DR-DK-SOVEREIGN-AI-OS](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | Orchestration, task routing, execution boundaries, quality gates, PR preparation and evidence index |
+| Factory / LOOP BOSS | [TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) | Orchestration, task routing, execution boundaries, quality gates, PR preparation and evidence index |
 | Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Owner authority, policies, authorization contracts, privacy and governance evidence |
 | CRM Product | [TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) | CRM product logic, client workflows, invoices and business reporting |
 | Discovery | [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) | Public repository discovery, catalogue presentation and navigation |
