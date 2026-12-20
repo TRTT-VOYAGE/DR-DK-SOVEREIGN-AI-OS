@@ -37,7 +37,7 @@ This charter documents responsibilities. It does not create GitHub permissions, 
 - Publish versioned references consumed by Factory.
 - A policy link is not itself a task authorization or permission grant.
 
-### CRM Product / TRTT-CLIENTFLOW
+### CRM Product / TRTT-LOOP-BOSS-CRM
 - Own CRM requirements, code, architecture and CRM-specific data.
 - Build and test client workflows, billing/invoice features and business reporting within scope.
 - Protect customer data; cross-hub disclosure requires a separately approved data contract.
