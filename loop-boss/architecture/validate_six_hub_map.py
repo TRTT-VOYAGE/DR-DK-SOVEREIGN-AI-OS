@@ -59,8 +59,8 @@ def validate():
     if discovery.get("status") != "DOCUMENTED_CANONICAL_IDENTITY" or discovery.get("repository") != "TRTT-VOYAGE/GitHub-SEO-Spider-Web-":
         errors.append("canonical Discovery identity must match the verified public repository")
     topology = data.get("repository_topology", {})
-    if topology.get("total_slots") != 11 or topology.get("operating_hub_slots") != 6 or topology.get("supporting_repository_slots") != 5:
-        errors.append("repository topology must contain six hub slots plus five supporting slots")
+    if topology.get("total_slots") != 15 or topology.get("operating_hub_slots") != 6 or topology.get("supporting_engine_slots") != 5 or topology.get("supporting_repository_slots") != 4:
+        errors.append("repository topology must contain six hubs, five engines and four domain/portfolio slots")
     if topology.get("named_resolved_endpoints") != 14 or topology.get("discovery_identity") != "RESOLVED_TO_GITHUB_SEO_SPIDER_WEB":
         errors.append("topology must record resolved Discovery identity and the separate ALL-LIVE limitation")
     portfolio = layer.get("portfolio_and_domain_repositories", {})
