@@ -20,7 +20,7 @@
 | Safety / exclusions | DESIGN COMPLETE | Owner authority, privacy, licence and exclusion boundaries |
 | Mother PR lifecycle | DESIGN COMPLETE | #616 stays OPEN at least one year; Child PRs only |
 
-**Discovery:** GitHub org search returned public `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` (ID `1491147427`, default branch `main`); alternate `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no match. TheRules GUP allowlist remains separately authoritative. Every task still needs exact-target eligibility, Owner authorization, GUP preflight and LOOP BOSS acceptance.
+**Discovery:** GitHub owner-account search returned public `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` (ID `1491147427`, default branch `main`); alternate `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no match. TheRules GUP allowlist remains separately authoritative. Every task still needs exact-target eligibility, Owner authorization, GUP preflight and LOOP BOSS acceptance.
 
 **Supporting boundaries:** Agent Engine = PLAN_ONLY validator; Graph Engine = offline graph/DAG validator; GitHub Insights = caller-supplied evidence validator; Web Framework = identity SVG/docs only; Project Directory = single-entry validator; Zero-Trust = policy/metadata only; Memory Vault = provenance/consent design with private records protected; Utility Hub = preserve Vanilla JS; ALL-LIVE = logical portfolio design, exact repo identity NOT VERIFIED.
 

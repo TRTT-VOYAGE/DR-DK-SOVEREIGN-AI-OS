@@ -207,7 +207,7 @@
       "kind": "supporting_repository",
       "repository": null,
       "repository_candidate": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
-      "role": "Read-only portfolio/status; identity not found in org search",
+      "role": "Read-only portfolio/status; identity not found in live public owner-account search",
       "identity_status": "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
       "repository_id": null
     }

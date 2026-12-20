@@ -53,7 +53,7 @@ Engines return evidence/validation results through documented interfaces only. L
 | 12 | `TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian` | Secret-handling policy, backup integrity metadata, controlled recovery and redacted audit contracts | Documentation blueprint; no secret values, scanner, backup transfer, encryption service, scheduler or production restore |
 | 13 | `TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault` | Human-governed memory/decision records, provenance, consent and lifecycle rules | Public examples synthetic only; private registry/records remain private; encryption/access enforcement NOT VERIFIED |
 | 14 | `TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub` | Bangladesh-first, mobile-first utility product and future business utilities | Preserve current HTML/CSS/Vanilla JS app; no framework migration or unapproved payments/CRM/Telegram/API integration |
-| 15 | `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE` (candidate slug) | Read-only portfolio, repository map, status and evidence-freshness presentation | No matching repository returned in organization search; identity/tree NOT VERIFIED; no endpoint or write is claimed |
+| 15 | `TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE` (candidate slug) | Read-only portfolio, repository map, status and evidence-freshness presentation | No matching repository returned in owner-account search; identity/tree NOT VERIFIED; no endpoint or write is claimed |
 
 The ALL-LIVE slot is fully designed at the logical level but cannot be bound to a live repository until its exact GitHub identity is verified. Do not write to a guessed repository.
 
