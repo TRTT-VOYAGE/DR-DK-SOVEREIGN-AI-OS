@@ -34,14 +34,24 @@
     {
       "id": "discovery",
       "name": "Discovery",
-      "repository": null,
+      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
       "role": "Public repository discovery, catalogue presentation and navigation.",
       "authority": "Supplies provenance-labelled public candidate references only.",
-      "status": "HOLD_IDENTITY_RECONCILIATION",
+      "status": "DOCUMENTED_CANONICAL_IDENTITY",
       "repository_candidates": [
         "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
         "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB"
-      ]
+      ],
+      "routing_status": "TASK_AUTHORIZATION_GUP_PREFLIGHT_AND_LOOP_BOSS_ACCEPTANCE_REQUIRED",
+      "identity_evidence": {
+        "repository_id": "1491147427",
+        "visibility": "public",
+        "default_branch": "main",
+        "org_search": "TRTT-VOYAGE organization repository search returned this repository",
+        "alternate_candidate": "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB",
+        "alternate_search_result": "No matching repository returned",
+        "governance_note": "TheRules GUP allowlist is separate and is not aliased or modified."
+      }
     },
     {
       "id": "publishing",
@@ -74,9 +84,15 @@
       "to": "factory",
       "purpose": "Candidate discovery hand-off",
       "payload": "public repository identity, graph snapshot, edge evidence and freshness metadata",
-      "status": "HOLD",
-      "hold_reason": "Canonical Discovery identity conflicts with the Six-Hub Factory Interface; Owner reconciliation is required before routing.",
-      "runtime": "NOT_CONNECTED"
+      "status": "REFERENCE_ONLY",
+      "runtime": "NOT_CONNECTED",
+      "preconditions": [
+        "canonical identity recorded",
+        "fresh public provenance",
+        "task-specific Owner authorization",
+        "GUP preflight PASS",
+        "LOOP BOSS acceptance"
+      ]
     },
     {
       "from": "factory",
@@ -155,7 +171,9 @@
     "production_readiness": "NOT_CLAIMED",
     "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_WITH_BUILD_ORDER",
     "supporting_repository_runtime": "NOT_IMPLEMENTED",
-    "repository_topology": "11_SLOTS_DOCUMENTED_10_NAMED_ENDPOINTS_DISCOVERY_HOLD"
+    "repository_topology": "11_SLOTS_DOCUMENTED_10_NAMED_ENDPOINTS_DISCOVERY_HOLD",
+    "blueprint_scope": "15_SLOT_DESIGN_COMPLETE",
+    "portfolio_runtime": "NOT_VERIFIED"
   },
   "supporting_repository_layer": {
     "layer_id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
@@ -349,6 +367,37 @@
       "return": "Exact head SHA, PR URL, checks, review state and verified outcome return to LOOP BOSS.",
       "runtime": "NOT_IMPLEMENTED",
       "discovery_dependency": "No supporting build task may infer or select either Discovery candidate; Discovery-specific routing remains HOLD."
+    },
+    "portfolio_and_domain_repositories": {
+      "count": 4,
+      "status": "BLUEPRINT_REFERENCE_ONLY",
+      "repositories": [
+        {
+          "id": "zero-trust-secret-backup-guardian",
+          "repository": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+          "role": "Secret-handling policy, backup metadata and Owner-approved recovery contracts",
+          "runtime": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "personal-ai-governance-memory-vault",
+          "repository": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+          "role": "Human-governed memory, decision provenance and continuity contracts",
+          "runtime": "NOT_VERIFIED"
+        },
+        {
+          "id": "private-algorithm-free-utility-hub",
+          "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+          "role": "Mobile-first utility product; preserve HTML/CSS/Vanilla JS stack",
+          "runtime": "EXISTING_APP_REQUIRES_SOURCE_VERIFICATION"
+        },
+        {
+          "id": "portfolio-status",
+          "repository_candidate": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+          "role": "Read-only portfolio/status and evidence freshness",
+          "identity_status": "NOT_FOUND_IN_ORG_SEARCH",
+          "runtime": "NOT_VERIFIED"
+        }
+      ]
     }
   },
   "responsibility_charter": {
@@ -358,14 +407,15 @@
     "status": "DOCUMENTED_RESPONSIBILITY_MODEL_NOT_RUNTIME_AUTHORITY"
   },
   "repository_topology": {
-    "topology_id": "TRTT-11-REPOSITORY-LOOP-TOPOLOGY-001",
-    "total_slots": 11,
+    "topology_id": "TRTT-15-SLOT-LOOP-BOSS-TOPOLOGY-001",
+    "total_slots": 15,
     "operating_hub_slots": 6,
-    "supporting_repository_slots": 5,
-    "named_resolved_endpoints": 10,
-    "discovery_identity": "HOLD_OWNER_DECISION_REQUIRED",
+    "supporting_engine_slots": 5,
+    "supporting_repository_slots": 4,
+    "named_resolved_endpoints": 14,
+    "discovery_identity": "RESOLVED_TO_GITHUB_SEO_SPIDER_WEB",
+    "portfolio_identity": "NOT_FOUND_IN_ORG_SEARCH",
     "connection_model": "DOCUMENTED_CONTRACT_HANDOFF_ONLY",
-    "runtime_status": "NOT_IMPLEMENTED",
-    "note": "Six operating-hub roles plus five supporting repositories. Discovery is one unresolved hub slot with two competing repository candidates; no candidate is selected."
+    "runtime_status": "NOT_IMPLEMENTED"
   }
 }
