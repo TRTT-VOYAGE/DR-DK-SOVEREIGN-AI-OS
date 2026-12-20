@@ -56,18 +56,18 @@ def validate():
     if readiness.get("supporting_repository_runtime") != "NOT_IMPLEMENTED":
         errors.append("supporting runtime must remain NOT_IMPLEMENTED")
     discovery = next((hub for hub in hubs if hub.get("id") == "discovery"), {})
-    if discovery.get("status") != "DOCUMENTED_CANONICAL_IDENTITY" or discovery.get("repository") != "TRTT-VOYAGE/GitHub-SEO-Spider-Web-":
+    if discovery.get("status") != "DOCUMENTED_CANONICAL_IDENTITY" or discovery.get("repository") != "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY":
         errors.append("canonical Discovery identity must match the verified public repository")
     topology = data.get("repository_topology", {})
     if topology.get("total_slots") != 15 or topology.get("operating_hub_slots") != 6 or topology.get("supporting_engine_slots") != 5 or topology.get("supporting_repository_slots") != 4:
         errors.append("repository topology must contain six hubs, five engines and four domain/portfolio slots")
-    if topology.get("named_resolved_endpoints") != 14 or topology.get("discovery_identity") != "RESOLVED_TO_GITHUB_SEO_SPIDER_WEB":
+    if topology.get("named_resolved_endpoints") != 14 or topology.get("discovery_identity") != "RESOLVED_TO_TRTT_LOOP_BOSS_DISCOVERY":
         errors.append("topology must record resolved Discovery identity and the separate ALL-LIVE limitation")
     portfolio = layer.get("portfolio_and_domain_repositories", {})
     if portfolio.get("count") != 4 or len(portfolio.get("repositories", [])) != 4:
         errors.append("four supporting domain/portfolio slots are required")
     all_live = next((x for x in portfolio.get("repositories", []) if x.get("id") == "portfolio-status"), {})
-    if all_live.get("identity_status") != "NOT_FOUND_IN_ORG_SEARCH":
+    if all_live.get("identity_status") != "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20":
         errors.append("ALL-LIVE identity limitation must remain explicit")
     build_order = layer.get("build_order", [])
     order_ids = [item.get("id") for item in build_order]

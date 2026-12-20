@@ -15,7 +15,7 @@ class BlueprintReadinessTests(unittest.TestCase):
         self.assertEqual({h["id"] for h in data["hubs"]},
                          {"factory", "governance", "crm", "discovery", "publishing", "presentation"})
         discovery = next(h for h in data["hubs"] if h["id"] == "discovery")
-        self.assertEqual(discovery["repository"], "TRTT-VOYAGE/GitHub-SEO-Spider-Web-")
+        self.assertEqual(discovery["repository"], "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY")
         self.assertEqual(discovery["status"], "DOCUMENTED_CANONICAL_IDENTITY")
 
     def test_fifteen_slot_inventory_is_complete(self):
@@ -29,6 +29,14 @@ class BlueprintReadinessTests(unittest.TestCase):
         self.assertEqual(len(portfolio["repositories"]), 4)
         all_live = next(x for x in portfolio["repositories"] if x["id"] == "portfolio-status")
         self.assertEqual(all_live["identity_status"], "NOT_FOUND_IN_ORG_SEARCH")
+
+    def test_live_census_and_related_candidates_are_recorded(self):
+        registry = read_json(ARCH / "master-blueprint-registry.json")
+        self.assertEqual(registry["counts"]["public_nonfork_organization_repositories"], 104)
+        self.assertEqual(registry["counts"]["supplemental_related_candidates"], 22)
+        self.assertEqual(len(registry["supplemental_related_candidates"]), 22)
+        self.assertEqual(registry["public_inventory_snapshot"]["page_1_records"], 100)
+        self.assertEqual(registry["public_inventory_snapshot"]["page_2_records"], 4)
 
     def test_all_edges_are_documentation_only(self):
         data = read_json(ARCH / "six-hub-system-map.json")
@@ -56,7 +64,7 @@ class BlueprintReadinessTests(unittest.TestCase):
         self.assertEqual(registry["mother_pr"]["number"], 616)
         self.assertFalse(registry["mother_pr"]["merge_target"])
         self.assertFalse(registry["mother_pr"]["new_mother_prs"])
-        self.assertEqual(registry["mother_pr"]["implementation_route"], "CHILD_PRS_ONLY")
+        self.assertEqual(registry["mother_pr"]["implementation_route"], "OWNER_DIRECTED_CHILD_PR_ONLY_AFTER_BLUEPRINT_VERIFICATION")
 
 if __name__ == "__main__":
     unittest.main()
