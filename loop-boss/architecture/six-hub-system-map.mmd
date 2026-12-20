@@ -2,20 +2,20 @@ flowchart TB
   OWNER["ABU TAHER<br/>Human Owner / Final Authority"]
   GOV["GOVERNANCE HUB<br/>TheRules"]
   FACTORY["FACTORY HUB · LOOP BOSS<br/>DR-DK SOVEREIGN AI OS"]
-  DISC["DISCOVERY HUB<br/>Canonical repository: OWNER DECISION REQUIRED<br/>D-001 · HOLD"]
+  DISC["DISCOVERY HUB<br/>GitHub-SEO-Spider-Web-<br/>Identity recorded · task gates apply"]
   CRM["CRM PRODUCT HUB<br/>TRTT-CLIENTFLOW"]
   PUB["PUBLISHING HUB<br/>TRTT-Voyage-Publishing-Website"]
   PRES["PRESENTATION HUB<br/>TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER"]
   OWNER --> GOV
   GOV -. "policy / authorization reference" .-> FACTORY
-  DISC -. "candidate metadata · HOLD until identity reconciled" .-> FACTORY
+  DISC -. "candidate metadata · authorization + GUP preflight" .-> FACTORY
   FACTORY -->|"bounded task envelope"| CRM
   CRM -->|"PR + checks + evidence"| FACTORY
   FACTORY -->|"bounded task envelope"| PUB
   PUB -->|"PR + checks + evidence"| FACTORY
   FACTORY -->|"bounded task envelope"| PRES
   PRES -->|"PR + checks + evidence"| FACTORY
-  subgraph SUPPORT["Five supporting repositories · 11-slot topology · candidate references only"]
+  subgraph SUPPORT["Five supporting engines + four domain/portfolio repositories · 15-slot topology"]
     AGENT["1 · TRTT-Spider-Agent-Engine"]
     GRAPH["2 · TRTT-Spider-Graph-Engine"]
     INSIGHTS["3 · TRTT-Spider-GitHub-Insights"]
@@ -42,3 +42,14 @@ flowchart TB
   CWC --> FACTORY
   NOTE["All dashed support edges are documented interfaces only · runtime NOT_CONNECTED"]
   NOTE -.-> FACTORY
+
+  subgraph DOMAIN["Four supporting domain / portfolio repositories · reference-only"]
+    ZT["12 · Zero-Trust Secret Backup Guardian"]
+    VAULT["13 · Personal AI Governance Memory Vault"]
+    UTIL["14 · Private Algorithm Free Utility Hub"]
+    LIVE["15 · ALL-LIVE candidate · identity NOT VERIFIED"]
+  end
+  ZT -. "policy / metadata contracts" .-> FACTORY
+  VAULT -. "provenance / consent contracts" .-> FACTORY
+  UTIL -. "product status reference" .-> FACTORY
+  LIVE -. "portfolio status · identity hold" .-> FACTORY
