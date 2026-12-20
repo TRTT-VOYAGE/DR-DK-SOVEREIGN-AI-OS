@@ -28,7 +28,7 @@ class BlueprintReadinessTests(unittest.TestCase):
         portfolio = data["supporting_repository_layer"]["portfolio_and_domain_repositories"]
         self.assertEqual(len(portfolio["repositories"]), 4)
         all_live = next(x for x in portfolio["repositories"] if x["id"] == "portfolio-status")
-        self.assertEqual(all_live["identity_status"], "NOT_FOUND_IN_ORG_SEARCH")
+        self.assertEqual(all_live["identity_status"], "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20")
 
     def test_live_census_and_related_candidates_are_recorded(self):
         registry = read_json(ARCH / "master-blueprint-registry.json")
