@@ -11,7 +11,7 @@
 
 ## 1. Control-hub decision
 
-**DR-DK-SOVEREIGN-AI-OS is the LOOP BOSS orchestration hub.** Its repository role is the governed software factory and orchestration control plane: it coordinates work, routes tasks, defines acceptance gates, prepares Child PRs, and records evidence.
+**`TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE` is the LOOP BOSS orchestration hub.** Its repository role is the governed software factory and orchestration control plane: it coordinates work, routes tasks, defines acceptance gates, prepares Child PRs, and records evidence.
 
 This is an orchestration responsibility, not ownership of every product or service. Each hub retains its own source code, data, runtime, licence, technical boundaries, and maintenance responsibility.
 
