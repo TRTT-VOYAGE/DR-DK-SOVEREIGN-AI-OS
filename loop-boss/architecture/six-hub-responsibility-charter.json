@@ -104,7 +104,7 @@
     {
       "id": "discovery",
       "name": "Discovery / Spider Web",
-      "repository": null,
+      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
       "accountability": "Evidence-backed public repository discovery and relationship catalogue.",
       "responsibilities": [
         "Discover and catalogue public repository metadata within approved scope.",
@@ -127,11 +127,12 @@
         "Write to candidate repositories or grant permissions",
         "Dispatch tasks while canonical identity is unresolved"
       ],
-      "status": "HOLD_IDENTITY_RECONCILIATION",
+      "status": "DOCUMENTED_CANONICAL_IDENTITY",
       "repository_candidates": [
         "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
         "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB"
-      ]
+      ],
+      "repository_identity_note": "GitHub organization search returned this public repository; TRTT-VOYAGE-DISCOVERY-HUB returned no matching repository. TheRules GUP allowlist remains separate."
     },
     {
       "id": "publishing",
