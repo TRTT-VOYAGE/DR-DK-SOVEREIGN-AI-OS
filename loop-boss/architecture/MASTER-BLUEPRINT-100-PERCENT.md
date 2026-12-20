@@ -32,7 +32,7 @@ Every new task requires fresh user invocation, exact repository identity, task-s
 
 ### Discovery identity resolution
 
-GitHub organization repository search returned the public `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` repository (ID `1491147427`, default branch `main`). Search for `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no matching repository. The existing public Spider Web repository is therefore the canonical Discovery hub for this blueprint. TheRules GUP allowlist is a separate governance scope and is not silently aliased or modified. Discovery tasks still require exact-target eligibility, fresh public provenance, task-specific Owner authorization, GUP preflight and LOOP BOSS acceptance.
+GitHub owner-account repository search returned the public `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` repository (ID `1491147427`, default branch `main`). Search for `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no matching repository. The existing public Spider Web repository is therefore the canonical Discovery hub for this blueprint. TheRules GUP allowlist is a separate governance scope and is not silently aliased or modified. Discovery tasks still require exact-target eligibility, fresh public provenance, task-specific Owner authorization, GUP preflight and LOOP BOSS acceptance.
 
 ## 3. Five supporting engineering engines
 
@@ -150,6 +150,6 @@ The six operating hubs and five primary supporting engines now use their current
 
 See the [repository identity and relationship audit](./repository-inventory-audit.md) for all 14 primary identities, 22 additional related candidates, old-name redirect mappings, and evidence boundaries.
 
-**Important distinction:** 104 is the complete public non-fork organization search result for this snapshot, not the number of repositories connected to LOOP BOSS. The 22 supplemental entries are related candidates only. README links, repository names and portfolio references do not establish runtime/API/data integration. No runtime connection is claimed.
+**Important distinction:** 104 is the complete public non-fork owner-account search result for this snapshot, not the number of repositories connected to LOOP BOSS. The 22 supplemental entries are related candidates only. README links, repository names and portfolio references do not establish runtime/API/data integration. No runtime connection is claimed.
 
 **Child PR gate:** No Child PR is authorized by this audit or by the Master Work Trigger alone. A separate explicit instruction from ABU TAHER is required after blueprint verification.

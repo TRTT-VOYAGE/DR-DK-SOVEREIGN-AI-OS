@@ -32,7 +32,7 @@ class BlueprintReadinessTests(unittest.TestCase):
 
     def test_live_census_and_related_candidates_are_recorded(self):
         registry = read_json(ARCH / "master-blueprint-registry.json")
-        self.assertEqual(registry["counts"]["public_nonfork_organization_repositories"], 104)
+        self.assertEqual(registry["counts"]["public_nonfork_owner_repositories"], 104)
         self.assertEqual(registry["counts"]["supplemental_related_candidates"], 22)
         self.assertEqual(len(registry["supplemental_related_candidates"]), 22)
         self.assertEqual(registry["public_inventory_snapshot"]["page_1_records"], 100)

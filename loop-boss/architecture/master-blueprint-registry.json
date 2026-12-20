@@ -19,7 +19,7 @@
     "supporting_domain_portfolio_repositories": 4,
     "total_slots": 15,
     "supplemental_related_candidates": 22,
-    "public_nonfork_organization_repositories": 104
+    "public_nonfork_owner_repositories": 104
   },
   "nodes": [
     {
@@ -230,8 +230,8 @@
     "page_1_records": 100,
     "page_2_records": 4,
     "total_public_nonfork_records": 104,
-    "scope": "Public non-fork repositories only; private repository identities and counts are excluded.",
-    "evidence": "Live GitHub repository search returned 100 records on page 1 and 4 on page 2."
+    "scope": "Public non-fork repositories owned by the TRTT-VOYAGE GitHub account; private repository identities and counts are excluded.",
+    "evidence": "Live GitHub owner-account repository search returned 100 records on page 1 and 4 on page 2."
   },
   "supplemental_related_candidates": [
     {

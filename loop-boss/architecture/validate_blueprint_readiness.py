@@ -23,7 +23,7 @@ def validate():
                         "supporting_domain_portfolio_repositories": 4, "total_slots": 15}
     if any(counts.get(key) != value for key, value in required_counts.items()):
         errors.append("15-slot category counts do not match")
-    if counts.get("supplemental_related_candidates") != 22 or counts.get("public_nonfork_organization_repositories") != 104:
+    if counts.get("supplemental_related_candidates") != 22 or counts.get("public_nonfork_owner_repositories") != 104:
         errors.append("live public census and supplemental candidate counts must be recorded")
     discovery = next((x for x in slots if x.get("id") == "discovery"), {})
     if discovery.get("repository") != "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY":
