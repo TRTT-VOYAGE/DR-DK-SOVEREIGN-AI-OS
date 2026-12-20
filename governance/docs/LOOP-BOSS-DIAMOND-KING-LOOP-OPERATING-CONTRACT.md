@@ -28,7 +28,7 @@ This is an orchestration responsibility, not ownership of every product or servi
 | Publishing | [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) | Public website, editorial workflow and publishing experience |
 | Presentation | [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER) | Blogger theme, visual presentation and responsive design |
 
-Supporting components such as [TRTT-Spider-Graph-Engine](https://github.com/TRTT-VOYAGE/TRTT-Spider-Graph-Engine), Spider Agent Engine, Spider GitHub Insights, Spider Project Directory, Repo Standards and Spider Web Framework may provide bounded capabilities when separately authorized. They do not become additional operating hubs or acquire control-plane authority merely by being linked.
+Supporting components such as [TRTT-LOOP-BOSS-GRAPH-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE), Spider Agent Engine, Spider GitHub Insights, Spider Project Directory, Repo Standards and Spider Web Framework may provide bounded capabilities when separately authorized. They do not become additional operating hubs or acquire control-plane authority merely by being linked.
 
 ### 2.1 Connected six-hub hand-off contract
 
