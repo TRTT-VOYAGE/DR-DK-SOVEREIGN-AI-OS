@@ -278,21 +278,6 @@
       "evidence_basis": "Spider family candidate; role not independently reviewed"
     },
     {
-      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
-      "repository_id": 1504804121,
-      "default_branch": "main",
-      "visibility": "public",
-      "relationship_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY_NOT_RUNTIME_CONNECTED",
-      "evidence_basis": "README defines governed task/workflow contracts; no live integration verified",
-      "team_assignment": {
-        "team": "WORKFLOW",
-        "role": "Governed task and workflow contract design, approval-gate definitions, and auditable workflow-state specifications.",
-        "evidence_level": "README_AND_ARCHITECTURE_READBACK",
-        "runtime_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
-        "membership_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY"
-      }
-    },
-    {
       "repository": "TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE",
       "repository_id": 1494880993,
       "default_branch": "main",
@@ -419,21 +404,6 @@
       "visibility": "public",
       "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
       "evidence_basis": "Payment platform workspace category; candidate, no CRM integration verified"
-    },
-    {
-      "repository": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
-      "repository_id": 1504763916,
-      "default_branch": "main",
-      "visibility": "public",
-      "relationship_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY_NOT_RUNTIME_CONNECTED",
-      "evidence_basis": "README documents an owner-governed AI-team platform blueprint, agent/repository/workflow catalogues and a 20-topic information architecture; runtime and external integrations are explicitly not implemented.",
-      "team_assignment": {
-        "team": "PLATFORM",
-        "role": "AI-team platform architecture, repository/agent/workflow catalogues, and 20-topic information-architecture specifications.",
-        "evidence_level": "README_AND_ARCHITECTURE_READBACK",
-        "runtime_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED",
-        "membership_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY"
-      }
     }
   ]
 }
