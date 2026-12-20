@@ -1,55 +1,23 @@
-# Owner decision register — LOOP BOSS six-hub blueprint
+# Owner decision and resolution register — LOOP BOSS master blueprint
 
-**Decision authority:** ABU TAHER only.  
-**Assistant rule:** record evidence and options; do not select a canonical repository or appoint maintainers on the Owner's behalf.
+**Human Owner:** ABU TAHER  
+**AI partner:** DIAMOND KING ASSISTANT  
+**Mother Control PR:** [#616](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616) — keep OPEN; do not merge.
 
-## D-001 — Canonical Discovery repository identity
-
-**Status:** OWNER-HOLD — blocks Discovery routing and any dependent task hand-off.
-
-### Evidence for option A
-`TRTT-VOYAGE/GitHub-SEO-Spider-Web-` is named as Discovery in:
-- `loop-boss/architecture/six-hub-system-map.json`
-- `loop-boss/architecture/six-hub-responsibility-charter.json`
-- Master PR #616 operating-contract body
-- The README hub tables in the five sampled Spider supporting repositories
-
-### Evidence for option B
-`TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` is named in:
-- TheRules PR #238 — merged GUP six-hub master authorization
-- TheRules PR #246 — merged Child-PR delegation scope, which explicitly lists this repository among the seven authorized GUP program repositories
-
-### Why no automatic resolution is safe
-These sources serve different governance/design purposes and do not explicitly state that one name supersedes the other. The assistant must not infer that the program target and the public Discovery/Spider Web catalogue are the same repository, nor silently substitute one for the other.
-
-### Owner decision required
-Choose one:
-- **A.** Canonical Discovery Hub = `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`; separately document the role of `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` under the GUP authorization.
-- **B.** Canonical Discovery Hub = `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB`; separately document `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` as the Spider Web catalogue/engine.
-- **C.** They are distinct but cooperating repositories; Owner supplies the exact responsibility split and primary canonical identity.
-
-Until recorded, Discovery remains HOLD. No candidate routing, cross-repository writes or permissions are inferred.
+## D-001 — Canonical public Discovery repository
+**RESOLVED FOR BLUEPRINT IDENTITY; TASK ROUTING STILL GATED.** GitHub organization search returned public `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`, repository ID `1491147427`, default branch `main`. Search for `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no matching repository. The existing Spider Web repository is the canonical public Discovery hub. TheRules GUP allowlist remains a separate governance scope and is not modified or aliased. Each task still requires target eligibility, fresh Owner authorization, GUP preflight and LOOP BOSS acceptance.
 
 ## D-002 — Named Hub maintainers
+**UNASSIGNED BY DESIGN.** Roles are defined without inventing personal or service identities. The Owner may appoint maintainers later.
 
-**Status:** OWNER-OPTIONAL / NOT ASSIGNED.
+## D-003 — Supporting repository licence / provenance
+**REFERENCE-ONLY; GATE BEFORE CODE REUSE.** Five supporting engines and three identified domain repositories have selected README/source/contract review; this is not a full audit. Licence metadata/root declarations remain unverified for sampled engines. Listing a repository does not authorize code copying, dependency adoption, routing or write access. Verify licence, provenance, dependencies and exact files before reuse. ALL-LIVE remains an unresolved candidate identity.
 
-The responsibility charter defines logical Hub accountabilities but does not name maintainers. Owner may assign named maintainers or explicitly keep the role seats unassigned until implementation. No user or service identity is invented.
+## D-004 — Exact-head structural workflow and deterministic tests
+**OWNER-APPROVED FOR THIS BLUEPRINT SYNCHRONIZATION ONLY.** ABU TAHER approved the one-time automatic PR-event workflow and deterministic structural tests for this synchronization on Mother PR #616. No manual workflow dispatch, crawler, benchmark, deployment or external-service operation is included. This is not standing authorization for future tasks.
 
-## D-003 — Supporting repository licence/provenance approval
+## D-005 — Mother PR #616 lifecycle
+**OWNER-DIRECTED — KEEP OPEN; DO NOT MERGE.** PR #616 is the persistent Mother Control Hub and must remain OPEN for at least one year from 2026-12-20 unless ABU TAHER explicitly changes this instruction. Do not create another Mother PR. New implementation work uses scoped Child PRs in owning repositories.
 
-**Status:** HOLD BEFORE REUSE OR ROUTING.
-
-Five supporting repositories have had README and selected source/contract review. GitHub licence metadata/root licence declarations were not verified. Before code reuse or routing, inspect the authoritative licence, ownership/provenance, dependency declarations and exact intended files. This is separate from listing a repository as a candidate reference.
-
-## D-004 — Test acceptance on correction head
-
-**Status:** NOT TESTED for full structure/test suite.
-
-PR #618's exact head had a successful DR-DK Auto-Pilot push workflow only. That workflow checks out the branch and prints a watch message; it is not the LOOP BOSS structural validator or deterministic test suite. The parent PR #616's six workflows passed on its prior head, not on #618's new diff. Do not mark the correction as fully CI-verified until the correct validator/tests run on the resulting exact head.
-
-## D-005 — Owner review and merge
-
-**Status:** OWNER ACTION.
-
-PR #618 is a stacked correction PR targeting the master feature branch. PR #616 targets `main`. Both remain open and unmerged. This register does not authorize or perform either merge.
+## D-006 — Supporting layer completeness
+**DESIGN COMPLETE WITH EXPLICIT IDENTITY LIMITATION.** Four supporting slots are documented: Zero-Trust Guardian, Memory Vault, Utility Hub and logical ALL-LIVE portfolio/status role. Organization search returned no matching ALL-LIVE repository; its logical architecture is defined, but no canonical endpoint/tree is claimed. Do not write to a guessed repository.
