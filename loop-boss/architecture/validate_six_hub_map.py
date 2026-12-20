@@ -56,13 +56,19 @@ def validate():
     if readiness.get("supporting_repository_runtime") != "NOT_IMPLEMENTED":
         errors.append("supporting runtime must remain NOT_IMPLEMENTED")
     discovery = next((hub for hub in hubs if hub.get("id") == "discovery"), {})
-    if discovery.get("status") != "HOLD_IDENTITY_RECONCILIATION" or discovery.get("repository") is not None:
-        errors.append("Discovery identity conflict must remain unresolved and on HOLD")
+    if discovery.get("status") != "DOCUMENTED_CANONICAL_IDENTITY" or discovery.get("repository") != "TRTT-VOYAGE/GitHub-SEO-Spider-Web-":
+        errors.append("canonical Discovery identity must match the verified public repository")
     topology = data.get("repository_topology", {})
     if topology.get("total_slots") != 11 or topology.get("operating_hub_slots") != 6 or topology.get("supporting_repository_slots") != 5:
         errors.append("repository topology must contain six hub slots plus five supporting slots")
-    if topology.get("named_resolved_endpoints") != 10 or topology.get("discovery_identity") != "HOLD_OWNER_DECISION_REQUIRED":
-        errors.append("topology must disclose ten named endpoints and unresolved Discovery identity")
+    if topology.get("named_resolved_endpoints") != 14 or topology.get("discovery_identity") != "RESOLVED_TO_GITHUB_SEO_SPIDER_WEB":
+        errors.append("topology must record resolved Discovery identity and the separate ALL-LIVE limitation")
+    portfolio = layer.get("portfolio_and_domain_repositories", {})
+    if portfolio.get("count") != 4 or len(portfolio.get("repositories", [])) != 4:
+        errors.append("four supporting domain/portfolio slots are required")
+    all_live = next((x for x in portfolio.get("repositories", []) if x.get("id") == "portfolio-status"), {})
+    if all_live.get("identity_status") != "NOT_FOUND_IN_ORG_SEARCH":
+        errors.append("ALL-LIVE identity limitation must remain explicit")
     build_order = layer.get("build_order", [])
     order_ids = [item.get("id") for item in build_order]
     if order_ids != EXPECTED_BUILD_ORDER or [item.get("priority") for item in build_order] != [1, 2, 3, 4, 5]:
