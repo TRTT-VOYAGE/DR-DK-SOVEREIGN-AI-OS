@@ -137,7 +137,10 @@
     "No direct product-to-product data flow is implied; any such interface requires a separate Owner-approved contract.",
     "A repository link, graph edge, PR or passing structure test is not proof of live runtime integration.",
     "Supporting repositories are candidate references, not extra hubs; source content, ownership, licence, status and fit must be inspected before any task routing.",
-    "A supporting-repository reference grants no write permission; one repository-specific authorization and duplicate/scope preflight is required per task."
+    "A supporting-repository reference grants no write permission; one repository-specific authorization and duplicate/scope preflight is required per task.",
+    "The topology contains six operating-hub slots and five supporting-repository slots (11 total); Discovery remains one unresolved slot with two competing candidates.",
+    "Supporting build order is Agent Engine → Graph Engine → GitHub Insights → Web Framework assets → Project Directory; each task requires separate Owner authorization, GUP preflight and LOOP BOSS acceptance.",
+    "A supporting-repository hand-off targets LOOP BOSS as a documented candidate interface; it does not create live connectivity, write permission or automatic routing."
   ],
   "exclusions": [
     "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
@@ -150,8 +153,9 @@
     "discovery_routing": "HOLD",
     "live_integrations": "NOT_VERIFIED",
     "production_readiness": "NOT_CLAIMED",
-    "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_ONLY",
-    "supporting_repository_runtime": "NOT_IMPLEMENTED"
+    "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_WITH_BUILD_ORDER",
+    "supporting_repository_runtime": "NOT_IMPLEMENTED",
+    "repository_topology": "11_SLOTS_DOCUMENTED_10_NAMED_ENDPOINTS_DISCOVERY_HOLD"
   },
   "supporting_repository_layer": {
     "layer_id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
@@ -163,80 +167,131 @@
         "id": "spider-agent-engine",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
         "proposed_role": "Optional bounded task-envelope validation component; must not replace GUP or execute work.",
-        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 1,
+        "integration_target": "GUP",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline PLAN_ONLY task-envelope validation; never executes tasks."
       },
       {
         "id": "spider-graph-engine",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
         "proposed_role": "Candidate graph-snapshot structural validation support for Spider Web; not a live graph ingestion service or second registry.",
-        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 2,
+        "integration_target": "SPIDER_WEB",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline graph/DAG and caller-supplied snapshot validation; no live ingestion."
       },
       {
         "id": "spider-github-insights",
         "repository": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
         "proposed_role": "Candidate evidence-envelope validation support; not a GitHub crawler, trusted attestation service or source-of-truth registry.",
-        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 3,
+        "integration_target": "CHECKS_AND_EVIDENCE",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline structural validation of caller-supplied public GitHub evidence snapshots."
       },
       {
         "id": "spider-web-framework",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
         "proposed_role": "Brand/architecture SVG asset source and placement guide only; remove the assumption that this is a runtime Spider Web framework engine.",
-        "status": "DOCS_AND_ASSET_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
+        "status": "DOCS_AND_ASSET_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 4,
+        "integration_target": "FACTORY_AND_PRESENTATION_ASSETS",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Identity SVG assets and placement documentation only; not a runtime framework."
       },
       {
         "id": "spider-project-directory",
         "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
         "proposed_role": "Candidate single-entry catalogue schema validation support only.",
-        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED"
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 5,
+        "integration_target": "REGISTRY",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline single-entry catalogue validation; not a crawler or fleet registry."
       }
     ],
     "handoffs": [
       {
         "from": "spider-agent-engine",
-        "to": "discovery",
-        "purpose": "Candidate enrichment",
+        "to": "factory",
+        "via_internal_component": "GUP",
+        "purpose": "Priority 1 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Discovery identity is not assumed or silently selected"
+        ],
         "status": "PROPOSED_INTERFACE_ONLY",
         "runtime": "NOT_CONNECTED"
       },
       {
         "from": "spider-graph-engine",
-        "to": "discovery",
-        "purpose": "Relationship graph processing",
+        "to": "factory",
+        "via_internal_component": "SPIDER_WEB",
+        "purpose": "Priority 2 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Discovery identity is not assumed or silently selected"
+        ],
         "status": "PROPOSED_INTERFACE_ONLY",
         "runtime": "NOT_CONNECTED"
       },
       {
         "from": "spider-github-insights",
-        "to": "discovery",
-        "purpose": "GitHub metadata and insight evidence",
+        "to": "factory",
+        "via_internal_component": "CHECKS_AND_EVIDENCE",
+        "purpose": "Priority 3 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Discovery identity is not assumed or silently selected"
+        ],
         "status": "PROPOSED_INTERFACE_ONLY",
         "runtime": "NOT_CONNECTED"
       },
       {
         "from": "spider-web-framework",
-        "to": "discovery",
-        "purpose": "Discovery presentation/framework support",
+        "to": "factory",
+        "via_internal_component": "FACTORY_AND_PRESENTATION_ASSETS",
+        "purpose": "Priority 4 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Discovery identity is not assumed or silently selected"
+        ],
         "status": "PROPOSED_INTERFACE_ONLY",
         "runtime": "NOT_CONNECTED"
       },
       {
         "from": "spider-project-directory",
-        "to": "discovery",
-        "purpose": "Repository catalogue and directory support",
-        "status": "PROPOSED_INTERFACE_ONLY",
-        "runtime": "NOT_CONNECTED"
-      },
-      {
-        "from": "spider-graph-engine",
         "to": "factory",
-        "purpose": "Evidence-labelled graph snapshot reference",
-        "status": "PROPOSED_INTERFACE_ONLY",
-        "runtime": "NOT_CONNECTED"
-      },
-      {
-        "from": "spider-github-insights",
-        "to": "factory",
-        "purpose": "Metadata evidence reference",
+        "via_internal_component": "REGISTRY",
+        "purpose": "Priority 5 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Discovery identity is not assumed or silently selected"
+        ],
         "status": "PROPOSED_INTERFACE_ONLY",
         "runtime": "NOT_CONNECTED"
       }
@@ -244,12 +299,73 @@
     "excluded_unverified_candidate": "TRTT-VOYAGE/TRTT-Repo-Standards",
     "excluded_unverified_reason": "GitHub API returned 404 during repository existence verification; do not add or route until its canonical identity and access are verified.",
     "review_boundary": "README and selected source/contracts inspected on default branch; tests were not executed as part of this review; licence metadata/root licence file not found; no write authority or runtime connection granted.",
-    "assessment_status": "SOURCE_SAMPLED_REVIEWED_LICENSE_UNVERIFIED_NO_ROUTING"
+    "assessment_status": "SOURCE_SAMPLED_REVIEWED_LICENSE_UNVERIFIED_NO_ROUTING",
+    "build_order": [
+      {
+        "priority": 1,
+        "id": "spider-agent-engine",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+        "target": "GUP",
+        "rationale": "Offline PLAN_ONLY task-envelope validation; never executes tasks.",
+        "status": "PLANNED_NOT_STARTED"
+      },
+      {
+        "priority": 2,
+        "id": "spider-graph-engine",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
+        "target": "SPIDER_WEB",
+        "rationale": "Offline graph/DAG and caller-supplied snapshot validation; no live ingestion.",
+        "status": "PLANNED_NOT_STARTED"
+      },
+      {
+        "priority": 3,
+        "id": "spider-github-insights",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
+        "target": "CHECKS_AND_EVIDENCE",
+        "rationale": "Offline structural validation of caller-supplied public GitHub evidence snapshots.",
+        "status": "PLANNED_NOT_STARTED"
+      },
+      {
+        "priority": 4,
+        "id": "spider-web-framework",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
+        "target": "FACTORY_AND_PRESENTATION_ASSETS",
+        "rationale": "Identity SVG assets and placement documentation only; not a runtime framework.",
+        "status": "PLANNED_NOT_STARTED"
+      },
+      {
+        "priority": 5,
+        "id": "spider-project-directory",
+        "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
+        "target": "REGISTRY",
+        "rationale": "Offline single-entry catalogue validation; not a crawler or fleet registry.",
+        "status": "PLANNED_NOT_STARTED"
+      }
+    ],
+    "connection_contract": {
+      "entry": "Each support repository is referenced by LOOP BOSS through the canonical topology map.",
+      "gate": "GUP preflight then LOOP BOSS acceptance before any build task.",
+      "execution": "TRTT LOOP performs one bounded repository task at a time.",
+      "return": "Exact head SHA, PR URL, checks, review state and verified outcome return to LOOP BOSS.",
+      "runtime": "NOT_IMPLEMENTED",
+      "discovery_dependency": "No supporting build task may infer or select either Discovery candidate; Discovery-specific routing remains HOLD."
+    }
   },
   "responsibility_charter": {
     "charter_id": "TRTT-SIX-HUB-RESPONSIBILITY-CHARTER-001",
     "human_readable": "loop-boss/architecture/six-hub-responsibility-charter.md",
     "machine_readable": "loop-boss/architecture/six-hub-responsibility-charter.json",
     "status": "DOCUMENTED_RESPONSIBILITY_MODEL_NOT_RUNTIME_AUTHORITY"
+  },
+  "repository_topology": {
+    "topology_id": "TRTT-11-REPOSITORY-LOOP-TOPOLOGY-001",
+    "total_slots": 11,
+    "operating_hub_slots": 6,
+    "supporting_repository_slots": 5,
+    "named_resolved_endpoints": 10,
+    "discovery_identity": "HOLD_OWNER_DECISION_REQUIRED",
+    "connection_model": "DOCUMENTED_CONTRACT_HANDOFF_ONLY",
+    "runtime_status": "NOT_IMPLEMENTED",
+    "note": "Six operating-hub roles plus five supporting repositories. Discovery is one unresolved hub slot with two competing repository candidates; no candidate is selected."
   }
 }

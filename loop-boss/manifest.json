@@ -49,7 +49,13 @@
       "owner_decision_register": "loop-boss/architecture/owner-decision-register.md",
       "dependency_handoff_matrix": "loop-boss/architecture/dependency-handoff-matrix.json",
       "supporting_repository_assessment": "loop-boss/architecture/supporting-repository-assessment.json",
-      "blueprint_readiness_test": "loop-boss/tests/test_blueprint_readiness.py"
+      "blueprint_readiness_test": "loop-boss/tests/test_blueprint_readiness.py",
+      "repository_topology": "loop-boss/architecture/six-hub-system-map.json#/repository_topology",
+      "repository_topology_slots": 11,
+      "supporting_repository_build_order": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer/build_order",
+      "supporting_repository_handoffs": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer/handoffs",
+      "topology_validator": "loop-boss/architecture/validate_six_hub_map.py",
+      "topology_tests": "loop-boss/tests/test_six_hub_map.py"
     },
     {
       "sequence": 2,
@@ -308,7 +314,8 @@
     "supporting_repository_runtime": "NOT_IMPLEMENTED",
     "gup_structure": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
     "gup_runtime_dispatch": "NOT_IMPLEMENTED",
-    "gup_production_readiness": "NOT_CLAIMED"
+    "gup_production_readiness": "NOT_CLAIMED",
+    "repository_topology": "DOCUMENTED_11_SLOTS_DISCOVERY_HOLD"
   },
   "status_vocabulary": [
     "PASS",
