@@ -11,7 +11,9 @@ This directory is the single additive home for the 12-part LOOP BOSS structure. 
 
 ## Six operating hubs — connected system map
 
-The [six-hub topology](./architecture/six-hub-system-map.mmd) connects the six canonical operating hubs: Factory / LOOP BOSS, Governance, CRM Product, Discovery, Publishing and Presentation. The [machine-readable contract](./architecture/six-hub-system-map.json) defines each hand-off, payload and status. DIAMOND KING ASSISTANT, GUP, TRTT LOOP, Spider Web and ONE CONTINUOUS WORK CYCLE are internal execution roles/components—not extra operating hubs. Discovery routing remains HOLD pending canonical repository reconciliation. All edges are documented hand-offs only; runtime transport is NOT IMPLEMENTED.
+The complete [15-slot master blueprint](./architecture/MASTER-BLUEPRINT-100-PERCENT.md) and [machine-readable registry](./architecture/master-blueprint-registry.json) cover six operating hubs, five supporting engines and four domain/portfolio supporting slots.
+
+The [six-hub topology](./architecture/six-hub-system-map.mmd) connects the six canonical operating hubs: Factory / LOOP BOSS, Governance, CRM Product, Discovery, Publishing and Presentation. The [machine-readable contract](./architecture/six-hub-system-map.json) defines each hand-off, payload and status. DIAMOND KING ASSISTANT, GUP, TRTT LOOP, Spider Web and ONE CONTINUOUS WORK CYCLE are internal execution roles/components—not extra operating hubs. Canonical Discovery identity is recorded as `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`; each task still requires specific Owner authorization and GUP/LOOP BOSS gates. All edges are documented hand-offs only; runtime transport is NOT IMPLEMENTED.
 
 ## DIAMOND KING ASSISTANT ↔ LOOP BOSS ↔ TRTT LOOP
 
