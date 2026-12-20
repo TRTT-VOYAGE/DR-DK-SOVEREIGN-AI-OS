@@ -28,7 +28,7 @@ This estimate applies only to the clarity of the proposed structure and its docu
 | CRM Product | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | CRM product source, customer workflows and product behavior |
 | Discovery | `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` | Public project/repository discovery and evidence-backed directory |
 | Publishing | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | Editorial and publishing website source |
-| Presentation | `TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Blogger theme presentation and design source |
+| Presentation | `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Blogger theme presentation and design source |
 
 The historical `TRTT-VOYAGE-ALL-LIVE` name resolves to the same repository identity as the Publishing Website. It is an alias, not a seventh hub.
 
@@ -108,16 +108,29 @@ The remaining planning work is to reconcile each repository's current source aga
 - A skipped or unrun check is not a PASS. A proposed interface is not a live integration.
 - The Owner reviews and merges any eligible PR.
 
-## 8. PR verification note
+## 8. PR verification and workflow boundary
 
-This document is documentation-only. The commit message intentionally contains `[skip ci]` so GitHub skips workflows triggered by the corresponding `push` and `pull_request` events. This is intended to prevent the repository's push/PR automation from starting for this change.
+This change is documentation-only. The current commit message contains `[skip ci]`, which asks GitHub Actions to skip eligible `push` and `pull_request` workflow runs associated with that commit.
 
-GitHub may leave skipped workflow checks pending; this PR is therefore not presented as merge-ready. The separate `pull_request_review` event is not suppressed by a skip annotation, so no review event is initiated as part of this delivery.
+**Important limitation:** `[skip ci]` is not a workflow disablement or a durable guarantee. It does not suppress the separate `pull_request_review` event, and it does not prevent workflows from running for other future events or commits. The three existing workflow files remain unchanged. This PR is kept in Draft state; do not initiate a review event as part of this delivery.
 
 **Tests:** NOT RUN — Owner instruction.  
 **Manual workflow dispatch:** NOT RUN.  
 **Workflow files/settings changed:** NO.  
-**Runtime or integrations changed:** NO.
+**Runtime or integrations changed:** NO.  
+**Merge / auto-merge:** NOT PERFORMED.
+
+## 9. Delivery completeness
+
+- [x] Corrected the canonical Presentation repository name.
+- [x] Kept the scope documentation-only.
+- [x] Preserved the Owner's review and merge authority.
+- [x] Restored and retained Draft status.
+- [x] Disclosed the exact limits of the `[skip ci]` annotation.
+- [x] Recorded tests and manual dispatch as NOT RUN, not PASS.
+- [ ] Runtime integration, automated execution and production readiness — outside this PR's scope and NOT VERIFIED.
+
+This checklist describes documentation and PR hygiene only. It is not a claim of 100% operational readiness.
 
 ---
 
