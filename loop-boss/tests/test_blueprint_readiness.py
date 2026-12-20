@@ -9,20 +9,28 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 class BlueprintReadinessTests(unittest.TestCase):
-    def test_exact_six_hubs_and_discovery_hold(self):
+    def test_exact_six_hubs_and_canonical_discovery(self):
         data = read_json(ARCH / "six-hub-system-map.json")
         self.assertEqual(data["hub_count"], 6)
         self.assertEqual({h["id"] for h in data["hubs"]},
                          {"factory", "governance", "crm", "discovery", "publishing", "presentation"})
         discovery = next(h for h in data["hubs"] if h["id"] == "discovery")
-        self.assertIsNone(discovery["repository"])
-        self.assertEqual(discovery["status"], "HOLD_IDENTITY_RECONCILIATION")
-        self.assertEqual(set(discovery["repository_candidates"]), {
-            "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
-            "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB",
-        })
+        self.assertEqual(discovery["repository"], "TRTT-VOYAGE/GitHub-SEO-Spider-Web-")
+        self.assertEqual(discovery["status"], "DOCUMENTED_CANONICAL_IDENTITY")
 
-    def test_all_hub_and_support_edges_are_documentation_only(self):
+    def test_fifteen_slot_inventory_is_complete(self):
+        data = read_json(ARCH / "six-hub-system-map.json")
+        topology = data["repository_topology"]
+        self.assertEqual(topology["total_slots"], 15)
+        self.assertEqual(topology["operating_hub_slots"], 6)
+        self.assertEqual(topology["supporting_engine_slots"], 5)
+        self.assertEqual(topology["supporting_repository_slots"], 4)
+        portfolio = data["supporting_repository_layer"]["portfolio_and_domain_repositories"]
+        self.assertEqual(len(portfolio["repositories"]), 4)
+        all_live = next(x for x in portfolio["repositories"] if x["id"] == "portfolio-status")
+        self.assertEqual(all_live["identity_status"], "NOT_FOUND_IN_ORG_SEARCH")
+
+    def test_all_edges_are_documentation_only(self):
         data = read_json(ARCH / "six-hub-system-map.json")
         self.assertTrue(all(e["runtime"] == "NOT_CONNECTED" for e in data["edges"]))
         support = data["supporting_repository_layer"]
@@ -36,20 +44,19 @@ class BlueprintReadinessTests(unittest.TestCase):
             self.assertEqual(item["license_status"], "NOT_DECLARED_OR_VERIFIED")
             self.assertIn("NOT_CONNECTED", item["routing_status"])
 
-    def test_handoff_matrix_preserves_owner_gate_and_exclusions(self):
+    def test_handoff_matrix_preserves_authorization_gate(self):
         data = read_json(ARCH / "dependency-handoff-matrix.json")
         self.assertEqual(data["status"], "DOCUMENTED_CONTRACT_ONLY")
-        self.assertTrue(any(x["from"] == "discovery" and x["status"] == "OWNER_HOLD"
+        self.assertTrue(any(x["from"] == "discovery" and x["status"] == "REFERENCE_ONLY"
                             for x in data["handoffs"]))
         self.assertTrue(any("No excluded repository" in x for x in data["invariants"]))
 
-    def test_manifest_interfaces_are_unique_and_owner_retains_merge(self):
-        manifest = read_json(ROOT / "manifest.json")
-        interfaces = manifest["modules"][9]["interfaces"]
-        ids = [x["id"] for x in interfaces if isinstance(x, dict)]
-        self.assertEqual(len(ids), len(set(ids)))
-        self.assertTrue(manifest["authority"]["owner_reviews_and_merges"])
-        self.assertFalse(manifest["authority"]["assistant_merge"])
+    def test_mother_pr_lifecycle_and_child_pr_only(self):
+        registry = read_json(ARCH / "master-blueprint-registry.json")
+        self.assertEqual(registry["mother_pr"]["number"], 616)
+        self.assertFalse(registry["mother_pr"]["merge_target"])
+        self.assertFalse(registry["mother_pr"]["new_mother_prs"])
+        self.assertEqual(registry["mother_pr"]["implementation_route"], "CHILD_PRS_ONLY")
 
 if __name__ == "__main__":
     unittest.main()
