@@ -8,33 +8,45 @@
   "hubs": [
     {
       "id": "factory",
-      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
-      "owns": "control plane, routing, acceptance, evidence index"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "owns": "control plane, routing, acceptance, evidence index",
+      "repository_id": 1475803227,
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "governance",
       "repository": "TRTT-VOYAGE/TheRules",
-      "owns": "policy and authorization references"
+      "owns": "policy and authorization references",
+      "repository_id": 1487013965,
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "crm",
-      "repository": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
-      "owns": "CRM product source and data"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "owns": "CRM product source and data",
+      "repository_id": 1491620746,
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "discovery",
-      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
-      "owns": "public discovery and graph evidence; routing HOLD"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "owns": "public discovery and graph evidence; routing HOLD",
+      "repository_id": 1491147427,
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "publishing",
       "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
-      "owns": "website/editorial source"
+      "owns": "website/editorial source",
+      "repository_id": 1397728099,
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "presentation",
-      "repository": "TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
-      "owns": "theme and presentation source"
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "owns": "theme and presentation source",
+      "repository_id": 1475148501,
+      "identity_status": "VERIFIED_2026-12-20"
     }
   ],
   "internal_components": [

@@ -4,7 +4,7 @@
 **Owner:** ABU TAHER  
 **AI work partner:** DIAMOND KING ASSISTANT  
 **Mother Control PR:** [#616](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616) — intentionally OPEN; not a merge target.  
-**Scope:** six operating hubs + five supporting engines + four supporting domain/portfolio repositories = 15 logical slots.
+**Scope:** six operating hubs + five primary supporting engines + four supporting domain/portfolio slots = 15 logical slots; 14 current public identities verified, ALL-LIVE unresolved.
 
 | Area | Blueprint status | Evidence / boundary |
 |---|---|---|
@@ -20,7 +20,7 @@
 | Safety / exclusions | DESIGN COMPLETE | Owner authority, privacy, licence and exclusion boundaries |
 | Mother PR lifecycle | DESIGN COMPLETE | #616 stays OPEN at least one year; Child PRs only |
 
-**Discovery:** GitHub org search returned public `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` (ID `1491147427`, default branch `main`); alternate `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no match. TheRules GUP allowlist remains separately authoritative. Every task still needs exact-target eligibility, Owner authorization, GUP preflight and LOOP BOSS acceptance.
+**Discovery:** GitHub org search returned public `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` (ID `1491147427`, default branch `main`); alternate `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no match. TheRules GUP allowlist remains separately authoritative. Every task still needs exact-target eligibility, Owner authorization, GUP preflight and LOOP BOSS acceptance.
 
 **Supporting boundaries:** Agent Engine = PLAN_ONLY validator; Graph Engine = offline graph/DAG validator; GitHub Insights = caller-supplied evidence validator; Web Framework = identity SVG/docs only; Project Directory = single-entry validator; Zero-Trust = policy/metadata only; Memory Vault = provenance/consent design with private records protected; Utility Hub = preserve Vanilla JS; ALL-LIVE = logical portfolio design, exact repo identity NOT VERIFIED.
 
@@ -30,3 +30,16 @@ Selected source review is not a full audit. Licence metadata is not verified for
 **Exact-head validation:** PENDING until the approved workflow completes.  
 **Runtime / live integrations / deployment:** NOT IMPLEMENTED / NOT VERIFIED.  
 **Merge:** Mother PR #616 remains OPEN by design.
+
+
+## Live identity census — 2026-12-20
+
+- GitHub public non-fork search: **104 repositories** (100 on page 1, 4 on page 2); private repositories are excluded.
+- Six operating hub identities: VERIFIED against current GitHub search, stable repository IDs and hub README references.
+- Five primary supporting engine identities: VERIFIED; eight old repository paths resolve by permanent redirect to current repository IDs/names.
+- Three domain/portfolio support identities: VERIFIED.
+- ALL-LIVE: NOT FOUND in the current public non-fork search; no substitute inferred.
+- 22 adjacent repositories: identity-confirmed but classified as related candidates, not additional hubs and not runtime-connected.
+- Runtime/API/shared-data/deployment connections: NOT VERIFIED.
+
+**Child PR status:** BLOCKED until the blueprint identity audit is complete and ABU TAHER separately instructs Child PR creation.

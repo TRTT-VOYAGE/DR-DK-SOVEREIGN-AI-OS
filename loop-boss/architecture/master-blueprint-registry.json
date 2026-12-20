@@ -11,115 +11,195 @@
     "lifecycle": "KEEP_OPEN_AT_LEAST_ONE_YEAR_FROM_2026-12-20",
     "merge_target": false,
     "new_mother_prs": false,
-    "implementation_route": "CHILD_PRS_ONLY"
+    "implementation_route": "OWNER_DIRECTED_CHILD_PR_ONLY_AFTER_BLUEPRINT_VERIFICATION"
   },
   "counts": {
     "operating_hubs": 6,
     "supporting_engines": 5,
     "supporting_domain_portfolio_repositories": 4,
-    "total_slots": 15
+    "total_slots": 15,
+    "supplemental_related_candidates": 22,
+    "public_nonfork_organization_repositories": 104
   },
   "nodes": [
     {
       "slot": 1,
       "id": "factory",
       "kind": "operating_hub",
-      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
-      "role": "Control plane"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "role": "Control plane",
+      "previous_repository_name": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "repository_id": 1475803227,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 2,
       "id": "governance",
       "kind": "operating_hub",
       "repository": "TRTT-VOYAGE/TheRules",
-      "role": "Policy and Owner authorization"
+      "role": "Policy and Owner authorization",
+      "repository_id": 1487013965,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 3,
       "id": "crm",
       "kind": "operating_hub",
-      "repository": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
-      "role": "CRM product"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "role": "CRM product",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "repository_id": 1491620746,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 4,
       "id": "discovery",
       "kind": "operating_hub",
-      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
       "role": "Public discovery and Spider Web catalogue",
-      "identity_status": "PUBLIC_REPOSITORY_SEARCH_MATCH",
-      "repository_id": "1491147427",
-      "routing": "TASK_AUTHORIZATION_GUP_PREFLIGHT_REQUIRED"
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "repository_id": 1491147427,
+      "routing": "TASK_AUTHORIZATION_GUP_PREFLIGHT_REQUIRED",
+      "previous_repository_name": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "default_branch": "main",
+      "visibility": "public",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 5,
       "id": "publishing",
       "kind": "operating_hub",
       "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
-      "role": "Publishing"
+      "role": "Publishing",
+      "repository_id": 1397728099,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 6,
       "id": "presentation",
       "kind": "operating_hub",
-      "repository": "TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
-      "role": "Presentation"
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "role": "Presentation",
+      "previous_repository_name": "TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "previous_blueprint_reference": "TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "repository_id": 1475148501,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 7,
       "id": "spider-agent-engine",
       "kind": "supporting_engine",
-      "repository": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
-      "role": "Offline PLAN_ONLY envelope validation"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "role": "Offline PLAN_ONLY envelope validation",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+      "repository_id": 1492811942,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 8,
       "id": "spider-graph-engine",
       "kind": "supporting_engine",
-      "repository": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
-      "role": "Offline graph/DAG validation"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+      "role": "Offline graph/DAG validation",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
+      "repository_id": 1492814947,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 9,
       "id": "spider-github-insights",
       "kind": "supporting_engine",
-      "repository": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
-      "role": "Caller-supplied evidence snapshot validation"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+      "role": "Caller-supplied evidence snapshot validation",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
+      "repository_id": 1492815704,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 10,
       "id": "spider-web-framework",
       "kind": "supporting_engine",
-      "repository": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
-      "role": "Identity SVG assets/docs only"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+      "role": "Identity SVG assets/docs only",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
+      "repository_id": 1492813588,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 11,
       "id": "spider-project-directory",
       "kind": "supporting_engine",
-      "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
-      "role": "Offline single-entry validation"
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+      "role": "Offline single-entry validation",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
+      "repository_id": 1492818842,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 12,
       "id": "zero-trust-secret-backup-guardian",
       "kind": "supporting_repository",
       "repository": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
-      "role": "Secret safety, backup metadata and recovery contracts"
+      "role": "Secret safety, backup metadata and recovery contracts",
+      "repository_id": 1478701901,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 13,
       "id": "personal-ai-governance-memory-vault",
       "kind": "supporting_repository",
       "repository": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
-      "role": "Memory and decision provenance governance"
+      "role": "Memory and decision provenance governance",
+      "repository_id": 1478688388,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 14,
       "id": "private-algorithm-free-utility-hub",
       "kind": "supporting_repository",
       "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
-      "role": "Mobile-first utilities; preserve Vanilla JS"
+      "role": "Mobile-first utilities; preserve Vanilla JS",
+      "repository_id": 1478704611,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "role_status": "DOCUMENTED_ROLE_RUNTIME_NOT_VERIFIED"
     },
     {
       "slot": 15,
@@ -128,7 +208,8 @@
       "repository": null,
       "repository_candidate": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
       "role": "Read-only portfolio/status; identity not found in org search",
-      "identity_status": "NOT_FOUND_IN_ORG_SEARCH"
+      "identity_status": "NOT_FOUND_IN_LIVE_PUBLIC_NONFORK_SEARCH_2026-12-20",
+      "repository_id": null
     }
   ],
   "invariants": [
@@ -139,6 +220,195 @@
     "Private source, secrets and sensitive records never enter public artifacts.",
     "Licence/provenance review required before code reuse.",
     "All runtime integration claims require independent evidence.",
-    "Mother PR #616 remains open; implementation uses Child PRs only."
+    "No Child PR may be created without a separate explicit Owner instruction after blueprint verification.",
+    "Repository identity and documented relationship do not prove runtime integration."
+  ],
+  "public_inventory_snapshot": {
+    "observed_on": "2026-12-20",
+    "source_query": "user:TRTT-VOYAGE is:public fork:false",
+    "pages": 2,
+    "page_1_records": 100,
+    "page_2_records": 4,
+    "total_public_nonfork_records": 104,
+    "scope": "Public non-fork repositories only; private repository identities and counts are excluded.",
+    "evidence": "Live GitHub repository search returned 100 records on page 1 and 4 on page 2."
+  },
+  "supplemental_related_candidates": [
+    {
+      "repository": "TRTT-VOYAGE/TRTT-Spider-API-Directory",
+      "repository_id": 1492817118,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Spider family candidate; role not independently reviewed"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-Spider-DOM-Parser",
+      "repository_id": 1492812857,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Spider family candidate; role not independently reviewed"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Knowledge-Library",
+      "repository_id": 1492818082,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Spider family candidate; role not independently reviewed"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-Spider-SEO-Portal",
+      "repository_id": 1492814258,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Spider family candidate; role not independently reviewed"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Repo-Standards",
+      "repository_id": 1492819695,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Spider family candidate; role not independently reviewed"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "repository_id": 1504804121,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "README defines governed task/workflow contracts; no live integration verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE",
+      "repository_id": 1494880993,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Factory-related repository category; navigation/blueprint only, no runtime integration verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE",
+      "repository_id": 1474962096,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Factory-related blueprint-engine category; runtime integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE",
+      "repository_id": 1431484065,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Factory-related GitOps-engine workspace; runtime integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES",
+      "repository_id": 1495001237,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Factory-related quality-gates category; runtime integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY",
+      "repository_id": 1494908001,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Factory-related repository-registry category; runtime integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
+      "repository_id": 1479155018,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "DR-DK agent-registry candidate; detailed role review pending"
+    },
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
+      "repository_id": 1479153224,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "README documents a Python policy/command core; no cross-repo integration verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
+      "repository_id": 1479154211,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Memory-governance candidate; portfolio links do not prove integration"
+    },
+    {
+      "repository": "TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault",
+      "repository_id": 1478671792,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Audit/evidence category from public registry; integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-EvidenceLedger",
+      "repository_id": 1478664834,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Decision-evidence workspace category; integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs",
+      "repository_id": 1478638989,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Decision-evidence log workspace category; integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK",
+      "repository_id": 1484102275,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "AI operations workspace category; integration not verified"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-BUSINESS-OS",
+      "repository_id": 1493249507,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "ERP business workspace category; candidate, not admitted as a hub"
+    },
+    {
+      "repository": "TRTT-VOYAGE/trtt-erp-crm-business-platform",
+      "repository_id": 1492950828,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "ERP/CRM business platform workspace category; candidate, not admitted as a hub"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-CRM",
+      "repository_id": 1477188030,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Legacy/adjacent CRM repository; not the canonical CRM hub"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB",
+      "repository_id": 1493194202,
+      "default_branch": "main",
+      "visibility": "public",
+      "relationship_status": "RELATED_CANDIDATE_NOT_RUNTIME_CONNECTED",
+      "evidence_basis": "Payment platform workspace category; candidate, no CRM integration verified"
+    }
   ]
 }

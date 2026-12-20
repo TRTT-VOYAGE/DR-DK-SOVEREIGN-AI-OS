@@ -5,7 +5,7 @@
 **AI engineering partner:** DIAMOND KING ASSISTANT  
 **Control plane:** LOOP BOSS  
 **Mother Control PR:** [#616](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)  
-**Lifecycle:** Keep #616 OPEN for at least one year from 2026-12-20. It is not a merge target. Do not create another Mother PR. New implementation work uses scoped Child PRs only.  
+**Lifecycle:** Keep #616 OPEN for at least one year from 2026-12-20. It is not a merge target. Do not create another Mother PR. Child PR creation is blocked until this blueprint is verified and ABU TAHER gives a separate explicit instruction.  
 **Blueprint status:** DESIGN COMPLETE for the defined logical architecture.  
 **Runtime status:** NOT IMPLEMENTED / NOT VERIFIED.
 
@@ -23,26 +23,26 @@ Every new task requires fresh user invocation, exact repository identity, task-s
 
 | Slot | Hub | Canonical repository | Accountability |
 |---:|---|---|---|
-| 1 | Factory / LOOP BOSS | `TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS` | Control plane, authorization/scope gates, task routing, acceptance, evidence and continuity |
+| 1 | Factory / LOOP BOSS | `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE` | Control plane, authorization/scope gates, task routing, acceptance, evidence and continuity |
 | 2 | Governance | `TRTT-VOYAGE/TheRules` | Policy, Owner decisions, privacy, security, exclusions and bounded delegations |
-| 3 | CRM Product | `TRTT-VOYAGE/TRTT-CLIENTFLOW` | CRM source, customer workflows, pipeline and business domain |
-| 4 | Discovery / Spider Web | `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` | Public repository discovery, catalogue, provenance-labelled candidates and graph navigation |
+| 3 | CRM Product | `TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM` | CRM source, customer workflows, pipeline and business domain |
+| 4 | Discovery / Spider Web | `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` | Public repository discovery, catalogue, provenance-labelled candidates and graph navigation |
 | 5 | Publishing | `TRTT-VOYAGE/TRTT-Voyage-Publishing-Website` | Editorial, website, SEO/content workflow and publishing releases |
-| 6 | Presentation | `TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Blogger theme, visual system and responsive presentation |
+| 6 | Presentation | `TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER` | Blogger theme, visual system and responsive presentation |
 
 ### Discovery identity resolution
 
-GitHub organization repository search returned the public `TRTT-VOYAGE/GitHub-SEO-Spider-Web-` repository (ID `1491147427`, default branch `main`). Search for `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no matching repository. The existing public Spider Web repository is therefore the canonical Discovery hub for this blueprint. TheRules GUP allowlist is a separate governance scope and is not silently aliased or modified. Discovery tasks still require exact-target eligibility, fresh public provenance, task-specific Owner authorization, GUP preflight and LOOP BOSS acceptance.
+GitHub organization repository search returned the public `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` repository (ID `1491147427`, default branch `main`). Search for `TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB` returned no matching repository. The existing public Spider Web repository is therefore the canonical Discovery hub for this blueprint. TheRules GUP allowlist is a separate governance scope and is not silently aliased or modified. Discovery tasks still require exact-target eligibility, fresh public provenance, task-specific Owner authorization, GUP preflight and LOOP BOSS acceptance.
 
 ## 3. Five supporting engineering engines
 
 | Slot | Repository | Observed responsibility | Boundary |
 |---:|---|---|---|
-| 7 | `TRTT-VOYAGE/TRTT-Spider-Agent-Engine` | Offline PLAN_ONLY task-envelope validation | No task execution, credentials, network dispatch or writes |
-| 8 | `TRTT-VOYAGE/TRTT-Spider-Graph-Engine` | Offline graph/DAG and caller-supplied snapshot validation | No live graph ingestion or trusted provenance |
-| 9 | `TRTT-VOYAGE/TRTT-Spider-GitHub-Insights` | Offline caller-supplied GitHub evidence snapshot validation | No GitHub fetch or trusted attestation |
-| 10 | `TRTT-VOYAGE/TRTT-Spider-Web-Framework` | Identity SVG artwork and asset-placement docs | No executable framework source evidenced in inspected tree |
-| 11 | `TRTT-VOYAGE/TRTT-Spider-Project-Directory` | Offline single-entry catalogue validation | Not a fleet registry, crawler or second source of truth |
+| 7 | `TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE` | Offline PLAN_ONLY task-envelope validation | No task execution, credentials, network dispatch or writes |
+| 8 | `TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE` | Offline graph/DAG and caller-supplied snapshot validation | No live graph ingestion or trusted provenance |
+| 9 | `TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS` | Offline caller-supplied GitHub evidence snapshot validation | No GitHub fetch or trusted attestation |
+| 10 | `TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK` | Identity SVG artwork and asset-placement docs | No executable framework source evidenced in inspected tree |
+| 11 | `TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY` | Offline single-entry catalogue validation | Not a fleet registry, crawler or second source of truth |
 
 Engines return evidence/validation results through documented interfaces only. Listing them grants no write permission or dispatch authority.
 
@@ -140,3 +140,16 @@ PR #616 is the persistent Mother Control Hub and remains OPEN for at least one y
 **ABU TAHER — HUMAN OWNER / FINAL AUTHORITY**  
 **DIAMOND KING ASSISTANT — AI ENGINEERING PARTNER**  
 **TRUTH FIRST. EVIDENCE WINS.**
+
+
+## 7. Live repository identity and relationship audit — 2026-12-20
+
+The live GitHub public non-fork search for `user:TRTT-VOYAGE is:public fork:false` returned **104 public repository records** across two pages (100 + 4). This is a public-only census; it does not include or count private repositories.
+
+The six operating hubs and five primary supporting engines now use their current GitHub repository names and stable repository IDs. Three domain/portfolio support repositories are also identity-confirmed. Therefore, **14 of the 15 original logical slots have verified public repository identities**. The ALL-LIVE portfolio slot remains unresolved and is not mapped to a backup repository or another guessed target.
+
+See the [repository identity and relationship audit](./repository-inventory-audit.md) for all 14 primary identities, 22 additional related candidates, old-name redirect mappings, and evidence boundaries.
+
+**Important distinction:** 104 is the complete public non-fork organization search result for this snapshot, not the number of repositories connected to LOOP BOSS. The 22 supplemental entries are related candidates only. README links, repository names and portfolio references do not establish runtime/API/data integration. No runtime connection is claimed.
+
+**Child PR gate:** No Child PR is authorized by this audit or by the Master Work Trigger alone. A separate explicit instruction from ABU TAHER is required after blueprint verification.

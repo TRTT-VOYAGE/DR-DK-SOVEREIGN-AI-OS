@@ -10,10 +10,15 @@
     {
       "id": "factory",
       "name": "Factory / LOOP BOSS",
-      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
       "role": "Central orchestration, bounded task routing, acceptance gates and evidence index.",
       "authority": "Coordinates; does not own product source or grant repository permissions.",
-      "status": "DOCUMENTED"
+      "status": "DOCUMENTED",
+      "previous_repository_name": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "repository_id": 1475803227,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "governance",
@@ -21,37 +26,50 @@
       "repository": "TRTT-VOYAGE/TheRules",
       "role": "Owner authority, policies, authorization contracts, privacy and governance evidence.",
       "authority": "Defines governing rules; ABU TAHER retains final approval.",
-      "status": "REFERENCE_ONLY"
+      "status": "REFERENCE_ONLY",
+      "repository_id": 1487013965,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "crm",
       "name": "CRM Product",
-      "repository": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
       "role": "CRM product logic, client workflows, invoices and business reporting.",
       "authority": "Owns its application source, data and releases.",
-      "status": "DOCUMENTED"
+      "status": "DOCUMENTED",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "repository_id": 1491620746,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "discovery",
       "name": "Discovery",
-      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
       "role": "Public repository discovery, catalogue presentation and navigation.",
       "authority": "Supplies provenance-labelled public candidate references only.",
       "status": "DOCUMENTED_CANONICAL_IDENTITY",
       "repository_candidates": [
-        "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
-        "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB"
+        "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
       ],
       "routing_status": "TASK_AUTHORIZATION_GUP_PREFLIGHT_AND_LOOP_BOSS_ACCEPTANCE_REQUIRED",
       "identity_evidence": {
         "repository_id": "1491147427",
         "visibility": "public",
         "default_branch": "main",
-        "org_search": "TRTT-VOYAGE organization repository search returned this repository",
-        "alternate_candidate": "TRTT-VOYAGE/TRTT-VOYAGE-DISCOVERY-HUB",
-        "alternate_search_result": "No matching repository returned",
+        "current_name": "TRTT-LOOP-BOSS-DISCOVERY",
+        "previous_name_redirect": "GitHub-SEO-Spider-Web-",
+        "evidence": "Current public non-fork search, legacy-path permanent redirect ID and six-hub README references.",
         "governance_note": "TheRules GUP allowlist is separate and is not aliased or modified."
-      }
+      },
+      "previous_repository_name": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "repository_id": 1491147427,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "publishing",
@@ -59,7 +77,11 @@
       "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
       "role": "Public website, editorial workflow and publishing experience.",
       "authority": "Owns its website source, content workflow and releases.",
-      "status": "DOCUMENTED"
+      "status": "DOCUMENTED",
+      "repository_id": 1397728099,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
     },
     {
       "id": "presentation",
@@ -67,7 +89,11 @@
       "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
       "role": "Blogger theme, visual presentation and responsive design.",
       "authority": "Owns its theme source and presentation releases.",
-      "status": "DOCUMENTED"
+      "status": "DOCUMENTED",
+      "repository_id": 1475148501,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
     }
   ],
   "edges": [
