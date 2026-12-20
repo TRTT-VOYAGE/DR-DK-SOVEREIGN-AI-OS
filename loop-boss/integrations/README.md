@@ -20,7 +20,7 @@ Default status is PROPOSED until both sides' contracts and reproducible integrat
 The [six-hub topology](../architecture/six-hub-system-map.json) defines the documented routing relationships among Factory / LOOP BOSS, Governance, CRM Product, Discovery, Publishing and Presentation.
 
 - Governance → Factory: policy and Owner-authorization references.
-- Discovery → Factory: public candidate metadata with graph provenance; currently **HOLD** until canonical Discovery identity is reconciled.
+- Discovery → Factory: public candidate metadata with graph provenance; canonical identity recorded as `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`; task-specific authorization and GUP preflight remain required.
 - Factory → CRM / Publishing / Presentation: one bounded, authorized task envelope at a time.
 - Each product hub → Factory: PR URL, exact head SHA, check/review state and merge evidence only when GitHub confirms it.
 - Product hubs do not exchange customer, editorial or application data directly under this contract.
