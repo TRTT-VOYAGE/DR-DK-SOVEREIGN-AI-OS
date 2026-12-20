@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "structure_id": "TRTT-LOOP-BOSS-STRUCTURE-001",
-  "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+  "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
   "owner": {
     "human": "ABU TAHER",
     "final_authority": true,
@@ -33,7 +33,7 @@
       "path": "loop-boss/architecture",
       "readme": "loop-boss/architecture/README.md",
       "contract": "loop-boss/architecture/contract.json",
-      "responsibility": "System boundaries, six-hub topology and decision records.",
+      "responsibility": "15-slot system boundaries, six-hub topology, supporting engines/repositories and Owner decision records.",
       "dependencies": [
         "governance"
       ],
@@ -377,5 +377,6 @@
     ],
     "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
     "runtime_status": "NOT_IMPLEMENTED"
-  }
+  },
+  "control_plane_hub_repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS"
 }
