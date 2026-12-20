@@ -84,7 +84,7 @@ def validate():
 if __name__ == "__main__":
     problems = validate()
     if problems:
-        print("11-REPOSITORY LOOP TOPOLOGY: FAIL")
+        print("15-SLOT LOOP TOPOLOGY: FAIL")
         for problem in problems: print(f"- {problem}")
         raise SystemExit(1)
-    print("11-REPOSITORY LOOP TOPOLOGY: PASS — six hub slots, five supporting repositories, ordered GUP-gated hand-offs; runtime remains disconnected.")
+    print("15-SLOT LOOP TOPOLOGY: PASS — six hubs, five supporting engines, four domain/portfolio slots; runtime remains disconnected.")
