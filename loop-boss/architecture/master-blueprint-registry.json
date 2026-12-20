@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "blueprint_id": "TRTT-LOOP-BOSS-MASTER-BLUEPRINT-015",
+  "status": "DESIGN_COMPLETE_RUNTIME_NOT_IMPLEMENTED",
+  "owner": "ABU TAHER",
+  "coordinator": "LOOP BOSS",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "mother_pr": {
+    "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "number": 616,
+    "lifecycle": "KEEP_OPEN_AT_LEAST_ONE_YEAR_FROM_2026-12-20",
+    "merge_target": false,
+    "new_mother_prs": false,
+    "implementation_route": "CHILD_PRS_ONLY"
+  },
+  "counts": {
+    "operating_hubs": 6,
+    "supporting_engines": 5,
+    "supporting_domain_portfolio_repositories": 4,
+    "total_slots": 15
+  },
+  "nodes": [
+    {
+      "slot": 1,
+      "id": "factory",
+      "kind": "operating_hub",
+      "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "role": "Control plane"
+    },
+    {
+      "slot": 2,
+      "id": "governance",
+      "kind": "operating_hub",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "role": "Policy and Owner authorization"
+    },
+    {
+      "slot": 3,
+      "id": "crm",
+      "kind": "operating_hub",
+      "repository": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "role": "CRM product"
+    },
+    {
+      "slot": 4,
+      "id": "discovery",
+      "kind": "operating_hub",
+      "repository": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "role": "Public discovery and Spider Web catalogue",
+      "identity_status": "PUBLIC_REPOSITORY_SEARCH_MATCH",
+      "repository_id": "1491147427",
+      "routing": "TASK_AUTHORIZATION_GUP_PREFLIGHT_REQUIRED"
+    },
+    {
+      "slot": 5,
+      "id": "publishing",
+      "kind": "operating_hub",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "role": "Publishing"
+    },
+    {
+      "slot": 6,
+      "id": "presentation",
+      "kind": "operating_hub",
+      "repository": "TRTT-VOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "role": "Presentation"
+    },
+    {
+      "slot": 7,
+      "id": "spider-agent-engine",
+      "kind": "supporting_engine",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+      "role": "Offline PLAN_ONLY envelope validation"
+    },
+    {
+      "slot": 8,
+      "id": "spider-graph-engine",
+      "kind": "supporting_engine",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
+      "role": "Offline graph/DAG validation"
+    },
+    {
+      "slot": 9,
+      "id": "spider-github-insights",
+      "kind": "supporting_engine",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
+      "role": "Caller-supplied evidence snapshot validation"
+    },
+    {
+      "slot": 10,
+      "id": "spider-web-framework",
+      "kind": "supporting_engine",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
+      "role": "Identity SVG assets/docs only"
+    },
+    {
+      "slot": 11,
+      "id": "spider-project-directory",
+      "kind": "supporting_engine",
+      "repository": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
+      "role": "Offline single-entry validation"
+    },
+    {
+      "slot": 12,
+      "id": "zero-trust-secret-backup-guardian",
+      "kind": "supporting_repository",
+      "repository": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+      "role": "Secret safety, backup metadata and recovery contracts"
+    },
+    {
+      "slot": 13,
+      "id": "personal-ai-governance-memory-vault",
+      "kind": "supporting_repository",
+      "repository": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+      "role": "Memory and decision provenance governance"
+    },
+    {
+      "slot": 14,
+      "id": "private-algorithm-free-utility-hub",
+      "kind": "supporting_repository",
+      "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+      "role": "Mobile-first utilities; preserve Vanilla JS"
+    },
+    {
+      "slot": 15,
+      "id": "portfolio-status",
+      "kind": "supporting_repository",
+      "repository": null,
+      "repository_candidate": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-LIVE",
+      "role": "Read-only portfolio/status; identity not found in org search",
+      "identity_status": "NOT_FOUND_IN_ORG_SEARCH"
+    }
+  ],
+  "invariants": [
+    "Exactly six operating hubs; supporting engines/repositories are not hubs.",
+    "One repository per bounded task; no silent fan-out.",
+    "No direct product-to-product data flow implied.",
+    "No self-approval, unauthorized merge, default-branch write, force-push, branch deletion or deployment.",
+    "Private source, secrets and sensitive records never enter public artifacts.",
+    "Licence/provenance review required before code reuse.",
+    "All runtime integration claims require independent evidence.",
+    "Mother PR #616 remains open; implementation uses Child PRs only."
+  ]
+}
