@@ -1,9 +1,9 @@
 flowchart TB
   OWNER["ABU TAHER<br/>Human Owner / Final Authority"]
   GOV["GOVERNANCE HUB<br/>TheRules"]
-  FACTORY["FACTORY HUB · LOOP BOSS<br/>DR-DK SOVEREIGN AI OS"]
-  DISC["DISCOVERY HUB<br/>GitHub-SEO-Spider-Web-<br/>Identity recorded · task gates apply"]
-  CRM["CRM PRODUCT HUB<br/>TRTT-CLIENTFLOW"]
+  FACTORY["FACTORY HUB · LOOP BOSS<br/>TRTT-LOOP-BOSS-CORE"]
+  DISC["DISCOVERY HUB<br/>TRTT-LOOP-BOSS-DISCOVERY<br/>Identity recorded · task gates apply"]
+  CRM["CRM PRODUCT HUB<br/>TRTT-LOOP-BOSS-CRM"]
   PUB["PUBLISHING HUB<br/>TRTT-Voyage-Publishing-Website"]
   PRES["PRESENTATION HUB<br/>TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER"]
   OWNER --> GOV
@@ -16,11 +16,11 @@ flowchart TB
   FACTORY -->|"bounded task envelope"| PRES
   PRES -->|"PR + checks + evidence"| FACTORY
   subgraph SUPPORT["Five supporting engines + four domain/portfolio repositories · 15-slot topology"]
-    AGENT["1 · TRTT-Spider-Agent-Engine"]
-    GRAPH["2 · TRTT-Spider-Graph-Engine"]
-    INSIGHTS["3 · TRTT-Spider-GitHub-Insights"]
-    FRAME["4 · TRTT-Spider-Web-Framework · SVG assets only"]
-    DIRECTORY["5 · TRTT-Spider-Project-Directory"]
+    AGENT["1 · TRTT-LOOP-BOSS-AGENT-ENGINE"]
+    GRAPH["2 · TRTT-LOOP-BOSS-GRAPH-ENGINE"]
+    INSIGHTS["3 · TRTT-LOOP-BOSS-GITHUB-INSIGHTS"]
+    FRAME["4 · TRTT-LOOP-BOSS-FRAMEWORK · SVG assets only"]
+    DIRECTORY["5 · TRTT-LOOP-BOSS-PROJECT-DIRECTORY"]
   end
   AGENT -. "GUP preflight · PLAN_ONLY validation" .-> FACTORY
   GRAPH -. "Spider Web · graph snapshot validation" .-> FACTORY
@@ -47,7 +47,7 @@ flowchart TB
     ZT["12 · Zero-Trust Secret Backup Guardian"]
     VAULT["13 · Personal AI Governance Memory Vault"]
     UTIL["14 · Private Algorithm Free Utility Hub"]
-    LIVE["15 · ALL-LIVE candidate · identity NOT VERIFIED"]
+    LIVE["15 · ALL-LIVE candidate · not found in live public census"]
   end
   ZT -. "policy / metadata contracts" .-> FACTORY
   VAULT -. "provenance / consent contracts" .-> FACTORY

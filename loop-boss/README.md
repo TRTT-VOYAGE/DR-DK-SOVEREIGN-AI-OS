@@ -11,9 +11,9 @@ This directory is the single additive home for the 12-part LOOP BOSS structure. 
 
 ## Six operating hubs — connected system map
 
-The complete [15-slot master blueprint](./architecture/MASTER-BLUEPRINT-100-PERCENT.md) and [machine-readable registry](./architecture/master-blueprint-registry.json) cover six operating hubs, five supporting engines and four domain/portfolio supporting slots.
+The complete [15-slot master blueprint](./architecture/MASTER-BLUEPRINT-100-PERCENT.md), [machine-readable registry](./architecture/master-blueprint-registry.json) and [repository identity audit](./architecture/repository-inventory-audit.md) cover six operating hubs, five primary supporting engines, four domain/portfolio slots and separately classified related candidates.
 
-The [six-hub topology](./architecture/six-hub-system-map.mmd) connects the six canonical operating hubs: Factory / LOOP BOSS, Governance, CRM Product, Discovery, Publishing and Presentation. The [machine-readable contract](./architecture/six-hub-system-map.json) defines each hand-off, payload and status. DIAMOND KING ASSISTANT, GUP, TRTT LOOP, Spider Web and ONE CONTINUOUS WORK CYCLE are internal execution roles/components—not extra operating hubs. Canonical Discovery identity is recorded as `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`; each task still requires specific Owner authorization and GUP/LOOP BOSS gates. All edges are documented hand-offs only; runtime transport is NOT IMPLEMENTED.
+The [six-hub topology](./architecture/six-hub-system-map.mmd) connects the six canonical operating hubs: Factory / LOOP BOSS, Governance, CRM Product, Discovery, Publishing and Presentation. The [machine-readable contract](./architecture/six-hub-system-map.json) defines each hand-off, payload and status. DIAMOND KING ASSISTANT, GUP, TRTT LOOP, Spider Web and ONE CONTINUOUS WORK CYCLE are internal execution roles/components—not extra operating hubs. Canonical Discovery identity is `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` (Repository ID `1491147427`); each task still requires specific Owner authorization and GUP/LOOP BOSS gates. All edges are documented hand-offs only; runtime transport is NOT IMPLEMENTED.
 
 ## DIAMOND KING ASSISTANT ↔ LOOP BOSS ↔ TRTT LOOP
 
@@ -28,7 +28,7 @@ Formal interface: [DIAMOND KING ASSISTANT bridge](./integrations/diamond-king-as
 
 ## SPIDER WEB LOOP ↔ GUP LOOP ↔ TRTT LOOP
 
-The [Spider Web Loop contract](./loop/spider-loop/README.md) connects evidence-backed candidate selection to LOOP BOSS authorization, GUP single-Child-PR planning and TRTT LOOP execution. The cycle returns to Spider Web only after Owner-reviewed merge is independently verified. Contract only; no live cross-repository dispatcher is claimed.
+The [Spider Web Loop contract](./loop/spider-loop/README.md) defines evidence-backed candidate selection, LOOP BOSS authorization, GUP planning and TRTT LOOP execution. Child PR creation remains blocked until ABU TAHER gives a separate explicit instruction. The cycle returns to Spider Web only after Owner-reviewed merge is independently verified. Contract only; no live cross-repository dispatcher is claimed.
 
 ## TRTT LOOP ↔ CONTINUOUS WORK CYCLE
 
@@ -61,7 +61,7 @@ The dedicated Assistant structure is defined in [assistant/](./assistant/README.
 
 ## Factory-level operating route
 
-`SPIDER WEB CONNECT → GUP CHILD PR → LOOP → CHECK → BUILD → VERIFY → REPEAT`
+`SPIDER WEB CONNECT → OWNER-AUTHORIZED GUP PLAN → LOOP → CHECK → BUILD → VERIFY → REPEAT`
 
 Part 06's TRTT LOOP contract defines the detailed execution phases inside the LOOP stage.
 
@@ -69,6 +69,7 @@ Part 06's TRTT LOOP contract defines the detailed execution phases inside the LO
 - [Operating contract](../governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md)
 - [12-part responsibility charter](../governance/docs/LOOP-BOSS-12-PART-RESPONSIBILITY-CHARTER.md)
 - [Repository inventory](../governance/registry/repositories.json)
+- [Current repository identity and relationship audit](./architecture/repository-inventory-audit.md)
 - [Task envelope schema](../governance/schemas/control-plane-task.schema.json)
 - [TheRules](https://github.com/TRTT-VOYAGE/TheRules)
 
@@ -82,4 +83,4 @@ python -m unittest discover -s loop-boss/tests -v
 The validators check structure and contracts only. They do not test GitHub permissions, external APIs, runtime dispatch, deployment or production readiness.
 
 ## Safety
-One bounded task, one authorized target and one coherent Child PR plan. No direct main writes, self-approval, merge, force-push or branch deletion. Owner reviews and merges. Private Vault and excluded repositories remain out of scope. Unknown authority or evidence means HOLD.
+One bounded task and one authorized target. Child PR creation requires a separate explicit Owner instruction after blueprint verification. No direct main writes, self-approval, merge, force-push or branch deletion. Private Vault and excluded repositories remain out of scope. Unknown authority or evidence means HOLD.
