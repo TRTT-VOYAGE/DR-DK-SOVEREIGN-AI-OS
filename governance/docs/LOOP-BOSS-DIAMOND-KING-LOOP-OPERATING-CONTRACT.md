@@ -35,7 +35,7 @@ Supporting components such as [TRTT-Spider-Graph-Engine](https://github.com/TRTT
 The [six-hub topology](../../loop-boss/architecture/six-hub-system-map.json) defines the operating connections without transferring source ownership or granting blanket write permission:
 
 - **Governance → Factory:** TheRules supplies policy and Owner-authorization references; ABU TAHER remains final authority.
-- **Discovery → Factory:** public candidate metadata must include canonical identity, graph snapshot, edge provenance and freshness. This edge is **HOLD** until the conflicting Discovery repository names are reconciled by the Owner.
+- **Discovery → Factory:** public candidate metadata must include canonical identity, graph snapshot, edge provenance and freshness. The canonical public Discovery identity is `TRTT-VOYAGE/GitHub-SEO-Spider-Web-`. Every task still requires fresh provenance, task-specific Owner authorization, GUP preflight and LOOP BOSS acceptance.
 - **Factory → CRM / Publishing / Presentation:** LOOP BOSS/GUP may route one bounded task envelope to one eligible product repository only after repository-specific authorization and duplicate/scope checks.
 - **CRM / Publishing / Presentation → Factory:** return PR URL, exact head SHA, CI/check evidence, review state and merge evidence only when confirmed by GitHub.
 - **No direct product-to-product data flow** is implied between CRM, Publishing and Presentation. Any future data/API integration requires a separate interface contract, data classification, Owner authorization and tests.
