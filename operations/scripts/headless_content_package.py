@@ -18,7 +18,7 @@ def _text(v,field,limit):
     if any(ord(c)<32 and c not in "\n\r\t" for c in v): raise BriefError(f"{field} contains a control character")
     return v.strip()
 def _markdown_label(value: str) -> str:
-    return value.replace("\\\\", "\\\\\\\\").replace("[", "\\\\[").replace("]", "\\\\]")
+    return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
 
 
 def _markdown_url(value: str) -> str:
@@ -48,7 +48,7 @@ def _markdown_url(value: str) -> str:
         u=s["url"]
         if not isinstance(u,str) or len(u)>2048: raise BriefError(f"invalid URL for {sid}")
         p=urlparse(u)
-        if p.scheme!="https" or not p.hostname or p.username or p.password or any(ord(ch)<32 or ch.isspace() or ch=="\\\\" for ch in u): raise BriefError(f"{sid} must use a clean HTTPS URL without embedded credentials")
+        if p.scheme!="https" or not p.hostname or p.username or p.password or any(ord(ch)<32 or ch.isspace() or ch=="\\" for ch in u): raise BriefError(f"{sid} must use a clean HTTPS URL without embedded credentials")
     claim_ids=set()
     for c in d["claims"]:
         if not isinstance(c,dict) or set(c)!=CLAIM_KEYS: raise BriefError("claim requires exactly id,text,source_ids")
