@@ -3,7 +3,7 @@
 from __future__ import annotations
 import argparse, hashlib, json, re, sys
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 REQUIRED={"schema_version","content_id","title","slug","language","audience","destination","summary","body_markdown","sources","claims","human_review_required","publication_status"}
 SOURCE_KEYS={"id","title","url"}; CLAIM_KEYS={"id","text","source_ids"}
 class BriefError(ValueError): pass
@@ -17,6 +17,15 @@ def _text(v,field,limit):
     if not isinstance(v,str) or not v.strip() or len(v)>limit: raise BriefError(f"{field} must be non-empty text (max {limit})")
     if any(ord(c)<32 and c not in "\n\r\t" for c in v): raise BriefError(f"{field} contains a control character")
     return v.strip()
+def _markdown_label(value: str) -> str:
+    return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+
+
+def _markdown_url(value: str) -> str:
+    # Parentheses and brackets are encoded so an HTTPS URL cannot break out
+    # of the generated Markdown link destination.
+    return quote(value, safe=":/?&=#%+;,@!*-._~")
+
 def load_brief(path:Path):
     try: d=json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=_pairs)
     except BriefError: raise
@@ -41,7 +50,7 @@ def load_brief(path:Path):
         u=s["url"]
         if not isinstance(u,str) or len(u)>2048: raise BriefError(f"invalid URL for {sid}")
         p=urlparse(u)
-        if p.scheme!="https" or not p.hostname or p.username or p.password: raise BriefError(f"{sid} must use HTTPS without embedded credentials")
+        if p.scheme!="https" or not p.hostname or p.username or p.password or any(ord(ch)<32 or ch.isspace() or ch=="\\" for ch in u): raise BriefError(f"{sid} must use a clean HTTPS URL without embedded credentials")
     claim_ids=set()
     for c in d["claims"]:
         if not isinstance(c,dict) or set(c)!=CLAIM_KEYS: raise BriefError("claim requires exactly id,text,source_ids")
@@ -60,11 +69,11 @@ def build_package(brief_path:Path,output_root:Path):
     lines=[f"# {d['title']}","","**Status:** DRAFT — human review required",f"**Language:** {d['language']}  ",f"**Audience:** {d['audience']}  ",f"**Destination:** {d['destination']}","",d["summary"],"",d["body_markdown"],"","## Evidence map",""]
     if d["claims"]:
         for c in d["claims"]:
-            refs=", ".join(f"[{sid}]({by_id[sid]['url']})" for sid in c["source_ids"])
+            refs=", ".join(f"[{sid}]({_markdown_url(by_id[sid]['url'])})" for sid in c["source_ids"])
             lines.append(f"- **{c['id']}** — {c['text']} (sources: {refs})")
     else: lines.append("- No externally sourced factual claims were declared.")
     lines.extend(["","## Sources",""])
-    for s in d["sources"]: lines.append(f"- **{s['id']}** — [{s['title']}]({s['url']})")
+    for s in d["sources"]: lines.append(f"- **{s['id']}** — [{_markdown_label(s['title'])}]({_markdown_url(s['url'])})")
     if not d["sources"]: lines.append("- No external sources supplied.")
     lines.extend(["","## Human review checklist","","- [ ] Verify factual claims against cited sources.","- [ ] Check source date, context, attribution and rights.","- [ ] Review language, links, SEO metadata and accessibility.","- [ ] Founder/editor approves final copy.","- [ ] Separately authorize publication if desired.","","*Generated as a draft. This artifact has not been published.*",""])
     article="\n".join(lines).encode()
