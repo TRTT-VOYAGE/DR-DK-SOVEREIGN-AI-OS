@@ -10,11 +10,11 @@
     "visibility": "public"
   },
   "pull_request": {
-    "number": 0,
-    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pulls",
+    "number": 622,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622",
     "base": "main",
     "head_branch": "feat/golden-child-spider-web-factory-20261221",
-    "head_sha": "0000000000000000000000000000000000000000",
+    "head_sha": "1e861134bbe1a9243b786cb903ed1877fe1104cd",
     "state": "open"
   },
   "scope": {
