@@ -24,7 +24,9 @@ def _markdown_label(value: str) -> str:
 def _markdown_url(value: str) -> str:
     # Parentheses and brackets are encoded so an HTTPS URL cannot break out
     # of the generated Markdown link destination.
-    return quote(value, safe=":/?&=#%+;,@!
+    return quote(value, safe=":/?&=#%+;,@!*-._~")
+
+def load_brief(path:Path):
     try: d=json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=_pairs)
     except BriefError: raise
     except (OSError,UnicodeError,json.JSONDecodeError) as e: raise BriefError(f"invalid brief: {e}") from e
@@ -90,7 +92,6 @@ def main(argv=None):
         print(json.dumps({"status":"draft_packages_built","count":len(results),"packages":results},indent=2)); return 0
     except BriefError as e: print(f"CONTENT_PACKAGE_BLOCKED: {e}",file=sys.stderr); return 2
 if __name__=="__main__": raise SystemExit(main())
-*-._~")
 
 
 def load_brief(path:Path):
