@@ -207,6 +207,8 @@ def package_product(product_dir: Path, dist_dir: Path) -> Path:
         raise FactoryError("Package already exists; overwrite is disabled")
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
         for path in sorted(product_dir.rglob("*")):
+            if path.is_symlink():
+                raise FactoryError("Package refuses symbolic links: " + str(path.relative_to(product_dir)))
             if path.is_file():
                 bundle.write(path, path.relative_to(product_dir.parent))
     notes = dist_dir / f"{result['product_id']}-{manifest['version']}-RELEASE-NOTES.md"
