@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "TRTT-SPIDER-GUP-LOOP-TASK-1.0.0",
+  "title": "Spider Web Loop candidate task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "repository",
+    "canonical_repository_ref",
+    "graph_snapshot_ref",
+    "edge_evidence_refs",
+    "task_rationale",
+    "observed_at",
+    "freshness_status"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "canonical_repository_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "graph_snapshot_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edge_evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "task_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness_status": {
+      "enum": [
+        "FRESH",
+        "STALE",
+        "UNKNOWN"
+      ]
+    },
+    "authorization_ref": {
+      "type": "string"
+    },
+    "proposed_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "state_machine_id": "TRTT-GUP-LIFECYCLE-001",
+  "status": "DOCUMENTED_INTERFACE_ONLY",
+  "initial_state": "INTAKE",
+  "states": [
+    "INTAKE",
+    "AUTHORITY_GATE",
+    "IDENTITY_AND_SCOPE_GATE",
+    "REPOSITORY_PREFLIGHT",
+    "PLAN_DESIGN",
+    "LOOP_BOSS_ACCEPTANCE",
+    "TRTT_LOOP_HANDOFF",
+    "EVIDENCE_RETURN",
+    "CLOSED",
+    "HOLD",
+    "BLOCKED",
+    "CANCELLED"
+  ],
+  "transitions": [
+    {
+      "from": "INTAKE",
+      "to": "AUTHORITY_GATE",
+      "when": "Task request and authorization reference are recorded."
+    },
+    {
+      "from": "AUTHORITY_GATE",
+      "to": "IDENTITY_AND_SCOPE_GATE",
+      "when": "Authorization is valid for this bounded session and action."
+    },
+    {
+      "from": "IDENTITY_AND_SCOPE_GATE",
+      "to": "REPOSITORY_PREFLIGHT",
+      "when": "One canonical eligible repository and one owning Hub are resolved."
+    },
+    {
+      "from": "REPOSITORY_PREFLIGHT",
+      "to": "PLAN_DESIGN",
+      "when": "All repository, licence, provenance, dependency and duplicate gates pass."
+    },
+    {
+      "from": "PLAN_DESIGN",
+      "to": "LOOP_BOSS_ACCEPTANCE",
+      "when": "One plan contains bounded paths, acceptance criteria, checks and stop conditions."
+    },
+    {
+      "from": "LOOP_BOSS_ACCEPTANCE",
+      "to": "TRTT_LOOP_HANDOFF",
+      "when": "LOOP BOSS independently accepts the task envelope."
+    },
+    {
+      "from": "TRTT_LOOP_HANDOFF",
+      "to": "EVIDENCE_RETURN",
+      "when": "TRTT LOOP returns exact-head execution and verification evidence."
+    },
+    {
+      "from": "EVIDENCE_RETURN",
+      "to": "CLOSED",
+      "when": "Evidence is recorded and next work is not auto-authorized."
+    }
+  ],
+  "terminal_states": [
+    "CLOSED",
+    "HOLD",
+    "BLOCKED",
+    "CANCELLED"
+  ],
+  "rules": [
+    "Any failed, missing, stale or ambiguous gate transitions to HOLD or BLOCKED.",
+    "GUP cannot transition directly to TRTT_LOOP_HANDOFF; LOOP BOSS acceptance is mandatory.",
+    "A closed task cannot be replayed using the same idempotency key.",
+    "A subsequent task requires a fresh authorization reference and a new GUP plan."
+  ],
+  "runtime": "NOT_IMPLEMENTED"
+}

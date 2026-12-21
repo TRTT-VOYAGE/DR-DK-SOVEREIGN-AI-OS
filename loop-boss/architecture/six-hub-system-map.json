@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.0.0",
+  "map_id": "TRTT-SIX-OPERATING-HUB-TOPOLOGY-001",
+  "owner": "ABU TAHER",
+  "coordinator": "LOOP BOSS",
+  "status": "DOCUMENTED_ROUTE_ONLY",
+  "runtime_status": "NOT_IMPLEMENTED",
+  "hub_count": 6,
+  "hubs": [
+    {
+      "id": "factory",
+      "name": "Factory / LOOP BOSS",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "role": "Central orchestration, bounded task routing, acceptance gates and evidence index.",
+      "authority": "Coordinates; does not own product source or grant repository permissions.",
+      "status": "DOCUMENTED",
+      "previous_repository_name": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+      "repository_id": 1475803227,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
+    },
+    {
+      "id": "governance",
+      "name": "Governance",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "role": "Owner authority, policies, authorization contracts, privacy and governance evidence.",
+      "authority": "Defines governing rules; ABU TAHER retains final approval.",
+      "status": "REFERENCE_ONLY",
+      "repository_id": 1487013965,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
+    },
+    {
+      "id": "crm",
+      "name": "CRM Product",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "role": "CRM product logic, client workflows, invoices and business reporting.",
+      "authority": "Owns its application source, data and releases.",
+      "status": "DOCUMENTED",
+      "previous_repository_name": "TRTT-VOYAGE/TRTT-CLIENTFLOW",
+      "repository_id": 1491620746,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
+    },
+    {
+      "id": "discovery",
+      "name": "Discovery",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "role": "Public repository discovery, catalogue presentation and navigation.",
+      "authority": "Supplies provenance-labelled public candidate references only.",
+      "status": "DOCUMENTED_CANONICAL_IDENTITY",
+      "repository_candidates": [
+        "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
+      ],
+      "routing_status": "TASK_SPECIFIC_AUTHORIZATION_GUP_PREFLIGHT_AND_LOOP_BOSS_ACCEPTANCE_REQUIRED",
+      "identity_evidence": {
+        "repository_id": "1491147427",
+        "visibility": "public",
+        "default_branch": "main",
+        "current_name": "TRTT-LOOP-BOSS-DISCOVERY",
+        "previous_name_redirect": "GitHub-SEO-Spider-Web-",
+        "evidence": "Current public non-fork search, legacy-path permanent redirect ID and six-hub README references.",
+        "governance_note": "TheRules GUP allowlist is separate and is not aliased or modified; canonical identity resolution does not authorize task routing."
+      },
+      "previous_repository_name": "TRTT-VOYAGE/GitHub-SEO-Spider-Web-",
+      "repository_id": 1491147427,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
+    },
+    {
+      "id": "publishing",
+      "name": "Publishing",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "role": "Public website, editorial workflow and publishing experience.",
+      "authority": "Owns its website source, content workflow and releases.",
+      "status": "DOCUMENTED",
+      "repository_id": 1397728099,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
+    },
+    {
+      "id": "presentation",
+      "name": "Presentation",
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "role": "Blogger theme, visual presentation and responsive design.",
+      "authority": "Owns its theme source and presentation releases.",
+      "status": "DOCUMENTED",
+      "repository_id": 1475148501,
+      "default_branch": "main",
+      "visibility": "public",
+      "identity_status": "VERIFIED_2026-12-20"
+    }
+  ],
+  "edges": [
+    {
+      "from": "governance",
+      "to": "factory",
+      "purpose": "Policy and authorization reference",
+      "payload": "versioned policy references and Owner authorization evidence",
+      "status": "REFERENCE_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "discovery",
+      "to": "factory",
+      "purpose": "Candidate discovery hand-off",
+      "payload": "public repository identity, graph snapshot, edge evidence and freshness metadata",
+      "status": "REFERENCE_ONLY",
+      "runtime": "NOT_CONNECTED",
+      "preconditions": [
+        "canonical identity recorded",
+        "fresh public provenance",
+        "task-specific Owner authorization",
+        "GUP preflight PASS",
+        "LOOP BOSS acceptance"
+      ]
+    },
+    {
+      "from": "factory",
+      "to": "crm",
+      "purpose": "Bounded task routing",
+      "payload": "authorized task envelope, allowed paths, acceptance criteria and stop conditions",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "crm",
+      "to": "factory",
+      "purpose": "Engineering evidence return",
+      "payload": "PR URL, exact head SHA, checks, review state and merge evidence when confirmed",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "factory",
+      "to": "publishing",
+      "purpose": "Bounded task routing",
+      "payload": "authorized task envelope, allowed paths, acceptance criteria and stop conditions",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "publishing",
+      "to": "factory",
+      "purpose": "Engineering evidence return",
+      "payload": "PR URL, exact head SHA, checks, review state and merge evidence when confirmed",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "factory",
+      "to": "presentation",
+      "purpose": "Bounded task routing",
+      "payload": "authorized task envelope, allowed paths, acceptance criteria and stop conditions",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    },
+    {
+      "from": "presentation",
+      "to": "factory",
+      "purpose": "Engineering evidence return",
+      "payload": "PR URL, exact head SHA, checks, review state and merge evidence when confirmed",
+      "status": "CONTRACT_ONLY",
+      "runtime": "NOT_CONNECTED"
+    }
+  ],
+  "routing_rules": [
+    "ABU TAHER is the human Owner and final authority.",
+    "LOOP BOSS coordinates; each product hub retains its own source, data, runtime, licence and release responsibility.",
+    "GUP plans one authorized, non-duplicate Child PR in one eligible repository per bounded task.",
+    "TRTT LOOP executes the accepted task; CHECK and VERIFY return evidence to LOOP BOSS.",
+    "ONE CONTINUOUS WORK CYCLE preserves verified checkpoints and proposes a next task; LOOP BOSS must independently accept it.",
+    "DIAMOND KING ASSISTANT frames tasks and reports evidence but cannot grant authority or self-approve; merge execution is allowed only under the narrow TheRules PR #246 GUP delegation and never for Mother PR #616.",
+    "No direct product-to-product data flow is implied; any such interface requires a separate Owner-approved contract.",
+    "A repository link, graph edge, PR or passing structure test is not proof of live runtime integration.",
+    "Supporting repositories are candidate references, not extra hubs; source content, ownership, licence, status and fit must be inspected before any task routing.",
+    "A supporting-repository reference grants no write permission; one repository-specific authorization and duplicate/scope preflight is required per task.",
+    "Supporting build order is Agent Engine → Graph Engine → GitHub Insights → Web Framework assets → Project Directory; each task requires separate Owner authorization, GUP preflight and LOOP BOSS acceptance.",
+    "A supporting-repository hand-off targets LOOP BOSS as a documented candidate interface; it does not create live connectivity, write permission or automatic routing.",
+    "The topology contains 15 logical slots: six operating hubs, five supporting engines and four domain/portfolio slots; 14 are repository-backed and ALL-LIVE is a reserved logical module with no repository assigned."
+  ],
+  "exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "readiness": {
+    "topology": "DOCUMENTED",
+    "cross_hub_transport": "NOT_IMPLEMENTED",
+    "discovery_routing": "TASK_SPECIFIC_AUTHORIZATION_GUP_PREFLIGHT_AND_LOOP_BOSS_ACCEPTANCE_REQUIRED",
+    "live_integrations": "NOT_VERIFIED",
+    "production_readiness": "NOT_CLAIMED",
+    "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_WITH_BUILD_ORDER",
+    "supporting_repository_runtime": "NOT_IMPLEMENTED",
+    "repository_topology": "15_SLOTS_14_REPOSITORY_ENDPOINTS_ONE_RESERVED_LOGICAL_MODULE",
+    "blueprint_scope": "15_SLOT_DESIGN_COMPLETE",
+    "portfolio_runtime": "NOT_VERIFIED"
+  },
+  "supporting_repository_layer": {
+    "layer_id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
+    "purpose": "Optional support components for the six operating hubs; not additional hubs.",
+    "count": 5,
+    "status": "CANDIDATE_REFERENCE_ONLY",
+    "repositories": [
+      {
+        "id": "spider-agent-engine",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+        "proposed_role": "Optional bounded task-envelope validation component; must not replace GUP or execute work.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 1,
+        "integration_target": "GUP",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline PLAN_ONLY task-envelope validation; never executes tasks.",
+        "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Agent-Engine",
+        "repository_id": 1492811942,
+        "default_branch": "main",
+        "identity_status": "VERIFIED_2026-12-20"
+      },
+      {
+        "id": "spider-graph-engine",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+        "proposed_role": "Candidate graph-snapshot structural validation support for Spider Web; not a live graph ingestion service or second registry.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 2,
+        "integration_target": "SPIDER_WEB",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline graph/DAG and caller-supplied snapshot validation; no live ingestion.",
+        "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Graph-Engine",
+        "repository_id": 1492814947,
+        "default_branch": "main",
+        "identity_status": "VERIFIED_2026-12-20"
+      },
+      {
+        "id": "spider-github-insights",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+        "proposed_role": "Candidate evidence-envelope validation support; not a GitHub crawler, trusted attestation service or source-of-truth registry.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 3,
+        "integration_target": "CHECKS_AND_EVIDENCE",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline structural validation of caller-supplied public GitHub evidence snapshots.",
+        "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-GitHub-Insights",
+        "repository_id": 1492815704,
+        "default_branch": "main",
+        "identity_status": "VERIFIED_2026-12-20"
+      },
+      {
+        "id": "spider-web-framework",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+        "proposed_role": "Brand/architecture SVG asset source and placement guide only; remove the assumption that this is a runtime Spider Web framework engine.",
+        "status": "DOCS_AND_ASSET_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 4,
+        "integration_target": "FACTORY_AND_PRESENTATION_ASSETS",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Identity SVG assets and placement documentation only; not a runtime framework.",
+        "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Web-Framework",
+        "repository_id": 1492813588,
+        "default_branch": "main",
+        "identity_status": "VERIFIED_2026-12-20"
+      },
+      {
+        "id": "spider-project-directory",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+        "proposed_role": "Candidate single-entry catalogue schema validation support only.",
+        "status": "SELECTED_SOURCE_REVIEWED_LICENSE_UNVERIFIED_RUNTIME_NOT_CONNECTED",
+        "build_priority": 5,
+        "integration_target": "REGISTRY",
+        "loop_handoff": "Supporting candidate → GUP preflight → LOOP BOSS authorization/acceptance → bounded TRTT LOOP task → evidence return; one repository per task.",
+        "build_rationale": "Offline single-entry catalogue validation; not a crawler or fleet registry.",
+        "previous_repository_name": "TRTT-VOYAGE/TRTT-Spider-Project-Directory",
+        "repository_id": 1492818842,
+        "default_branch": "main",
+        "identity_status": "VERIFIED_2026-12-20"
+      }
+    ],
+    "handoffs": [
+      {
+        "from": "spider-agent-engine",
+        "to": "factory",
+        "via_internal_component": "GUP",
+        "purpose": "Priority 1 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Canonical Discovery identity must be revalidated for the task; no automatic routing or authorization."
+        ],
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-graph-engine",
+        "to": "factory",
+        "via_internal_component": "SPIDER_WEB",
+        "purpose": "Priority 2 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Canonical Discovery identity must be revalidated for the task; no automatic routing or authorization."
+        ],
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-github-insights",
+        "to": "factory",
+        "via_internal_component": "CHECKS_AND_EVIDENCE",
+        "purpose": "Priority 3 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Canonical Discovery identity must be revalidated for the task; no automatic routing or authorization."
+        ],
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-web-framework",
+        "to": "factory",
+        "via_internal_component": "FACTORY_AND_PRESENTATION_ASSETS",
+        "purpose": "Priority 4 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Canonical Discovery identity must be revalidated for the task; no automatic routing or authorization."
+        ],
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      },
+      {
+        "from": "spider-project-directory",
+        "to": "factory",
+        "via_internal_component": "REGISTRY",
+        "purpose": "Priority 5 candidate integration hand-off",
+        "payload": "repository identity, selected source paths, provenance/licence evidence, base SHA, scope and acceptance evidence",
+        "preconditions": [
+          "Owner-authorized task envelope",
+          "GUP preflight PASS",
+          "licence/provenance verified before code reuse",
+          "one repository per bounded task",
+          "Canonical Discovery identity must be revalidated for the task; no automatic routing or authorization."
+        ],
+        "status": "PROPOSED_INTERFACE_ONLY",
+        "runtime": "NOT_CONNECTED"
+      }
+    ],
+    "excluded_unverified_candidate": "TRTT-VOYAGE/TRTT-Repo-Standards",
+    "excluded_unverified_reason": "GitHub API returned 404 during repository existence verification; do not add or route until its canonical identity and access are verified.",
+    "review_boundary": "README and selected source/contracts inspected on default branch; tests were not executed as part of this review; licence metadata/root licence file not found; no write authority or runtime connection granted.",
+    "assessment_status": "SOURCE_SAMPLED_REVIEWED_LICENSE_UNVERIFIED_NO_ROUTING",
+    "build_order": [
+      {
+        "priority": 1,
+        "id": "spider-agent-engine",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+        "target": "GUP",
+        "rationale": "Offline PLAN_ONLY task-envelope validation; never executes tasks.",
+        "status": "PLANNED_NOT_STARTED",
+        "repository_id": 1492811942
+      },
+      {
+        "priority": 2,
+        "id": "spider-graph-engine",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+        "target": "SPIDER_WEB",
+        "rationale": "Offline graph/DAG and caller-supplied snapshot validation; no live ingestion.",
+        "status": "PLANNED_NOT_STARTED",
+        "repository_id": 1492814947
+      },
+      {
+        "priority": 3,
+        "id": "spider-github-insights",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+        "target": "CHECKS_AND_EVIDENCE",
+        "rationale": "Offline structural validation of caller-supplied public GitHub evidence snapshots.",
+        "status": "PLANNED_NOT_STARTED",
+        "repository_id": 1492815704
+      },
+      {
+        "priority": 4,
+        "id": "spider-web-framework",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+        "target": "FACTORY_AND_PRESENTATION_ASSETS",
+        "rationale": "Identity SVG assets and placement documentation only; not a runtime framework.",
+        "status": "PLANNED_NOT_STARTED",
+        "repository_id": 1492813588
+      },
+      {
+        "priority": 5,
+        "id": "spider-project-directory",
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+        "target": "REGISTRY",
+        "rationale": "Offline single-entry catalogue validation; not a crawler or fleet registry.",
+        "status": "PLANNED_NOT_STARTED",
+        "repository_id": 1492818842
+      }
+    ],
+    "connection_contract": {
+      "entry": "Each support repository is referenced by LOOP BOSS through the canonical topology map.",
+      "gate": "GUP preflight then LOOP BOSS acceptance before any build task.",
+      "execution": "TRTT LOOP performs one bounded repository task at a time.",
+      "return": "Exact head SHA, PR URL, checks, review state and verified outcome return to LOOP BOSS.",
+      "runtime": "NOT_IMPLEMENTED",
+      "discovery_dependency": "The canonical Discovery identity is TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY (ID 1491147427); every task still requires fresh task-specific authorization and GUP/LOOP BOSS gates."
+    },
+    "portfolio_and_domain_repositories": {
+      "count": 4,
+      "status": "BLUEPRINT_REFERENCE_ONLY",
+      "repositories": [
+        {
+          "id": "zero-trust-secret-backup-guardian",
+          "repository": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+          "role": "Secret-handling policy, backup metadata and Owner-approved recovery contracts",
+          "runtime": "NOT_IMPLEMENTED",
+          "repository_id": 1478701901,
+          "default_branch": "main",
+          "identity_status": "VERIFIED_2026-12-20"
+        },
+        {
+          "id": "personal-ai-governance-memory-vault",
+          "repository": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+          "role": "Human-governed memory, decision provenance and continuity contracts",
+          "runtime": "NOT_VERIFIED",
+          "repository_id": 1478688388,
+          "default_branch": "main",
+          "identity_status": "VERIFIED_2026-12-20"
+        },
+        {
+          "id": "private-algorithm-free-utility-hub",
+          "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+          "role": "Mobile-first utility product; preserve HTML/CSS/Vanilla JS stack",
+          "runtime": "EXISTING_APP_REQUIRES_SOURCE_VERIFICATION",
+          "repository_id": 1478704611,
+          "default_branch": "main",
+          "identity_status": "VERIFIED_2026-12-20"
+        },
+        {
+          "id": "portfolio-status",
+          "repository_candidate": null,
+          "role": "Read-only portfolio/status and evidence freshness",
+          "identity_status": "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED",
+          "runtime": "NOT_IMPLEMENTED"
+        }
+      ]
+    }
+  },
+  "responsibility_charter": {
+    "charter_id": "TRTT-SIX-HUB-RESPONSIBILITY-CHARTER-001",
+    "human_readable": "loop-boss/architecture/six-hub-responsibility-charter.md",
+    "machine_readable": "loop-boss/architecture/six-hub-responsibility-charter.json",
+    "status": "DOCUMENTED_RESPONSIBILITY_MODEL_NOT_RUNTIME_AUTHORITY"
+  },
+  "repository_topology": {
+    "topology_id": "TRTT-15-SLOT-LOOP-BOSS-TOPOLOGY-001",
+    "total_slots": 15,
+    "operating_hub_slots": 6,
+    "supporting_engine_slots": 5,
+    "supporting_repository_slots": 4,
+    "named_resolved_endpoints": 14,
+    "discovery_identity": "RESOLVED_TO_TRTT_LOOP_BOSS_DISCOVERY",
+    "portfolio_identity": "RESERVED_LOGICAL_MODULE_NO_REPOSITORY_ASSIGNED",
+    "connection_model": "DOCUMENTED_CONTRACT_HANDOFF_ONLY",
+    "runtime_status": "NOT_IMPLEMENTED"
+  },
+  "supplemental_supporting_repositories": [
+    {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "repository_id": 1504804121,
+      "team": "WORKFLOW",
+      "membership_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY",
+      "runtime_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED"
+    },
+    {
+      "repository": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+      "repository_id": 1504763916,
+      "team": "PLATFORM",
+      "membership_status": "REGISTERED_SUPPLEMENTAL_SUPPORTING_REPOSITORY",
+      "runtime_status": "NOT_IMPLEMENTED_OR_NOT_VERIFIED"
+    }
+  ]
+}

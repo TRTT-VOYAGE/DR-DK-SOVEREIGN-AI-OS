@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 4,
+  "id": "spider-web",
+  "name": "Spider Web",
+  "primary_responsibility": "Evidence-labelled repository relationships and graph snapshots.",
+  "dependencies": [
+    "registry"
+  ],
+  "acceptance_gate": "Navigation, dependency, API and runtime edges are distinct.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

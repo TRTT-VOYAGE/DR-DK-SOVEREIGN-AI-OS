@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 3,
+  "id": "registry",
+  "name": "Registry",
+  "primary_responsibility": "Bind to the canonical public inventory without copying or silently changing it.",
+  "dependencies": [
+    "governance"
+  ],
+  "acceptance_gate": "Discovery does not enroll repositories or grant write permission.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "REFERENCE_BINDING_ONLY",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

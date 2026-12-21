@@ -1,0 +1,32 @@
+{
+  "contract_version": "1.0.0",
+  "status": "INTERFACE_ONLY_NOT_RUNTIME_CONNECTED",
+  "adapter_requirements": [
+    "declared_capability",
+    "explicit_authorization_ref",
+    "input_schema_version",
+    "output_schema_version",
+    "timeout_and_failure_contract",
+    "audit_evidence_ref",
+    "idempotency_support"
+  ],
+  "required_adapters": [
+    "spider_web_registry_reader",
+    "gup_plan_provider",
+    "github_feature_branch_writer",
+    "checks_evaluator",
+    "github_state_verifier",
+    "evidence_recorder"
+  ],
+  "forbidden_capabilities": [
+    "merge",
+    "self_approval",
+    "force_push",
+    "branch_delete",
+    "default_branch_write",
+    "secret_export",
+    "deployment",
+    "unbounded_fanout"
+  ],
+  "credentials": "never store in task envelopes, examples, logs or public repository files"
+}

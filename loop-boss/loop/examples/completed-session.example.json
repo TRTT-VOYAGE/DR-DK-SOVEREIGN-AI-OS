@@ -1,0 +1,18 @@
+{
+  "task_id": "TRTT-LOOP-EXAMPLE-0001",
+  "controller": "LOOP_BOSS",
+  "current_phase": null,
+  "completed_phases": [
+    "CONNECT",
+    "PLAN",
+    "BUILD",
+    "CHECK",
+    "VERIFY",
+    "REPORT"
+  ],
+  "session_status": "HOLD",
+  "attempt": 1,
+  "attempt_limit": 3,
+  "owner": "ABU TAHER",
+  "note": "Synthetic fixture only. HOLD demonstrates that a completed report is not equivalent to a merged PR or production deployment."
+}

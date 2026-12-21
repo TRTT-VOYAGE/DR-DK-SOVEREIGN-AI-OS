@@ -1,0 +1,18 @@
+{
+  "request_id": "LB-EXAMPLE-001",
+  "actor": "ABU TAHER",
+  "authorization_ref": "OWNER_APPROVED_SCOPE_REFERENCE_REQUIRED",
+  "target_repository": "TRTT-VOYAGE/example-repository",
+  "base_branch": "main",
+  "task_type": "docs",
+  "scope": [
+    "docs/example.md"
+  ],
+  "acceptance_criteria": [
+    "Change is scoped and read back",
+    "Relevant validation passes"
+  ],
+  "idempotency_key": "LB-EXAMPLE-001",
+  "requested_at": "2026-12-19T00:00:00Z",
+  "status": "EXAMPLE_ONLY_NOT_AUTHORIZATION"
+}

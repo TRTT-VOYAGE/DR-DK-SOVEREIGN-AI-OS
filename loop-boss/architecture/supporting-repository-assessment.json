@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "assessment_id": "TRTT-SUPPORTING-REPOSITORY-ASSESSMENT-001",
+  "reviewed_on": "2026-12-20",
+  "review_method": "GitHub default-branch metadata, recursive file tree, README and selected contract/source files; no repository mutations.",
+  "limitations": [
+    "Selected source review only; not a full code audit.",
+    "No tests were executed in the supporting repositories.",
+    "GitHub licence metadata and root licence declarations were not verified.",
+    "No runtime, deployment, authorization or live integration was tested."
+  ],
+  "repositories": {
+    "spider-agent-engine": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "review_level": "SELECTED_SOURCE_REVIEWED",
+      "license_status": "NOT_DECLARED_OR_VERIFIED",
+      "inspected_paths": [
+        "README.md",
+        "docs/AGENT-OPERATIONS-CONTRACT.md",
+        "agent_ops/task_contract.py",
+        "schemas/agent-task-envelope.schema.json",
+        "tests/test_task_contract.py"
+      ],
+      "observed_fit": "Offline PLAN_ONLY task-envelope validator. Rejects side-effect requests; no network, credentials, subprocess, writes or task execution.",
+      "blueprint_role": "Optional bounded task-envelope validation component; must not replace GUP or execute work.",
+      "boundary": "PASS is structural only; caller-asserted evidence is not independently verified. Runtime integration NOT_IMPLEMENTED.",
+      "routing_status": "NOT_AUTHORIZED_NOT_CONNECTED",
+      "repository_id": 1492811942
+    },
+    "spider-graph-engine": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+      "review_level": "SELECTED_SOURCE_REVIEWED",
+      "license_status": "NOT_DECLARED_OR_VERIFIED",
+      "inspected_paths": [
+        "README.md",
+        "docs/GRAPH-TOPOLOGY-CONTRACT.md",
+        "docs/CANONICAL-PUBLIC-REGISTRY-ADAPTER.md",
+        "graph_topology/contract.py",
+        "scripts/validate_public_registry.py",
+        "schemas/graph-topology.schema.json",
+        "tests/test_graph_topology.py"
+      ],
+      "observed_fit": "Offline graph topology and DAG validation plus caller-supplied canonical public registry snapshot adapter.",
+      "blueprint_role": "Candidate graph-snapshot structural validation support for Spider Web; not a live graph ingestion service or second registry.",
+      "boundary": "Repository IDs, visibility, provenance and freshness remain caller-supplied assertions; no network calls or runtime sync.",
+      "routing_status": "NOT_AUTHORIZED_NOT_CONNECTED",
+      "repository_id": 1492814947
+    },
+    "spider-github-insights": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+      "review_level": "SELECTED_SOURCE_REVIEWED",
+      "license_status": "NOT_DECLARED_OR_VERIFIED",
+      "inspected_paths": [
+        "README.md",
+        "docs/GITHUB-EVIDENCE-SNAPSHOT-CONTRACT.md",
+        "evidence/snapshot_contract.py",
+        "schemas/github-evidence-snapshot.schema.json",
+        "tests/test_snapshot_contract.py"
+      ],
+      "observed_fit": "Offline structural validator for caller-supplied public GitHub metadata evidence snapshots.",
+      "blueprint_role": "Candidate evidence-envelope validation support; not a GitHub crawler, trusted attestation service or source-of-truth registry.",
+      "boundary": "No GitHub fetch; timestamp and digest are caller assertions and not independently proven.",
+      "routing_status": "NOT_AUTHORIZED_NOT_CONNECTED",
+      "repository_id": 1492815704
+    },
+    "spider-web-framework": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+      "review_level": "DOCS_AND_ASSET_REVIEWED",
+      "license_status": "NOT_DECLARED_OR_VERIFIED",
+      "inspected_paths": [
+        "README.md",
+        "docs/LOOP-BOSS-IDENTITY-ASSET-PLACEMENT.md",
+        "assets/diamond-king-infinite-loop.svg"
+      ],
+      "observed_fit": "Repository currently exposes identity SVG artwork and placement documentation; inspected tree contains no software framework source or tests.",
+      "blueprint_role": "Brand/architecture SVG asset source and placement guide only; remove the assumption that this is a runtime Spider Web framework engine.",
+      "boundary": "Asset reuse requires attribution/path checks; no executable integration or framework runtime evidenced.",
+      "routing_status": "ASSET_REFERENCE_ONLY_NOT_CONNECTED",
+      "repository_id": 1492813588
+    },
+    "spider-project-directory": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+      "review_level": "SELECTED_SOURCE_REVIEWED",
+      "license_status": "NOT_DECLARED_OR_VERIFIED",
+      "inspected_paths": [
+        "README.md",
+        "docs/PROJECT-DIRECTORY-ENTRY-CONTRACT.md",
+        "project_directory/entry_contract.py",
+        "schemas/project-directory-entry.schema.json",
+        "tests/test_entry_contract.py"
+      ],
+      "observed_fit": "Offline single-public-repository-entry structural validator; explicitly not a fleet snapshot, crawler or second canonical registry.",
+      "blueprint_role": "Candidate single-entry catalogue schema validation support only.",
+      "boundary": "Repository metadata and observed date are caller assertions; no network, canonical inventory or runtime discovery.",
+      "routing_status": "NOT_AUTHORIZED_NOT_CONNECTED",
+      "repository_id": 1492818842
+    }
+  },
+  "supplemental_relationship_note": "The 22 related candidates are recorded in ../architecture/master-blueprint-registry.json and repository-inventory-audit.md. They are identity-confirmed public repositories but are not admitted as hubs and are not runtime-connected."
+}

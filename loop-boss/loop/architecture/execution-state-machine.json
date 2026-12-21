@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "id": "TRTT-LOOP-STATE-MACHINE-001",
+  "controller": "LOOP BOSS",
+  "executor": "TRTT LOOP",
+  "initial_state": "CONNECT",
+  "states": [
+    "CONNECT",
+    "PLAN",
+    "BUILD",
+    "CHECK",
+    "VERIFY",
+    "REPORT",
+    "REPEAT",
+    "NEXT_TASK_READY",
+    "COMPLETED",
+    "HOLD",
+    "BLOCKED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "transitions": [
+    {
+      "from": "CONNECT",
+      "to": "PLAN",
+      "when": "Repository identity, authorization, exclusions and scope are verified"
+    },
+    {
+      "from": "CONNECT",
+      "to": "HOLD",
+      "when": "Authorization, target identity, instructions or eligibility are uncertain"
+    },
+    {
+      "from": "PLAN",
+      "to": "BUILD",
+      "when": "One bounded non-duplicate GUP plan is accepted"
+    },
+    {
+      "from": "PLAN",
+      "to": "HOLD",
+      "when": "Plan, approval, dependency or duplication gate is unresolved"
+    },
+    {
+      "from": "BUILD",
+      "to": "CHECK",
+      "when": "Scoped feature-branch change is prepared"
+    },
+    {
+      "from": "BUILD",
+      "to": "BLOCKED",
+      "when": "A technical dependency prevents safe implementation"
+    },
+    {
+      "from": "CHECK",
+      "to": "VERIFY",
+      "when": "All applicable exact-head checks and required reviews pass"
+    },
+    {
+      "from": "CHECK",
+      "to": "HOLD",
+      "when": "A required check/review is missing, pending, skipped, stale or merge-conflicted"
+    },
+    {
+      "from": "CHECK",
+      "to": "FAILED",
+      "when": "A required check fails"
+    },
+    {
+      "from": "VERIFY",
+      "to": "REPORT",
+      "when": "GitHub state, head SHA and evidence are independently read back"
+    },
+    {
+      "from": "VERIFY",
+      "to": "HOLD",
+      "when": "Observed state or evidence cannot be verified"
+    },
+    {
+      "from": "REPORT",
+      "to": "REPEAT",
+      "when": "Factual report and terminal recommendation are recorded"
+    },
+    {
+      "from": "REPEAT",
+      "to": "NEXT_TASK_READY",
+      "when": "A next-task proposal is prepared; it is not yet authorized"
+    },
+    {
+      "from": "REPEAT",
+      "to": "COMPLETED",
+      "when": "No further task is requested"
+    },
+    {
+      "from": "NEXT_TASK_READY",
+      "to": "CONNECT",
+      "when": "LOOP BOSS accepts a new task ID and independent authorization"
+    },
+    {
+      "from": "*",
+      "to": "CANCELLED",
+      "when": "Owner or LOOP BOSS cancels the session"
+    }
+  ],
+  "invariants": [
+    "Only LOOP BOSS authorizes and routes tasks; TRTT LOOP only executes accepted envelopes.",
+    "A terminal session never resumes in place; a new task ID and authorization are required.",
+    "No previous authorization is automatically renewed.",
+    "No transition grants merge, self-approval, default-branch write, force-push or branch-deletion capability.",
+    "Unknown or stale evidence defaults to HOLD."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "policy_version": "1.0.0",
+  "controller": "LOOP_BOSS",
+  "default_on_unknown": "HOLD",
+  "stop_on": [
+    "missing_authorization",
+    "excluded_repository",
+    "private_or_external_target",
+    "repository_identity_unverified",
+    "duplicate_pr",
+    "scope_drift",
+    "stale_head",
+    "required_check_missing",
+    "required_check_pending",
+    "required_check_skipped",
+    "required_check_failed",
+    "required_review_missing",
+    "privacy_concern",
+    "licensing_concern",
+    "provenance_concern",
+    "dependency_impact_unknown",
+    "destructive_action_required"
+  ],
+  "prohibited_actions": [
+    "self_approve",
+    "merge",
+    "force_push",
+    "delete_branch",
+    "write_default_branch",
+    "change_repository_settings",
+    "access_or_copy_secrets",
+    "deploy",
+    "publish"
+  ],
+  "resume_requires": [
+    "blocker_resolved",
+    "fresh_state_read",
+    "authorization_still_valid",
+    "new_evidence_ref"
+  ],
+  "owner": "ABU TAHER"
+}

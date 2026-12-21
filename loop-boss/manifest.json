@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0.0",
+  "structure_id": "TRTT-LOOP-BOSS-STRUCTURE-001",
+  "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "owner": {
+    "human": "ABU TAHER",
+    "final_authority": true,
+    "assistant": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "STRUCTURE_SPECIFICATION_NOT_RUNTIME_PROOF",
+  "canonical_references": {
+    "operating_contract": "governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md",
+    "responsibility_charter": "loop-boss/architecture/six-hub-responsibility-charter.md",
+    "repository_registry": "governance/registry/repositories.json",
+    "task_schema": "governance/schemas/control-plane-task.schema.json",
+    "constitution": "https://github.com/TRTT-VOYAGE/TheRules",
+    "responsibility_charter_json": "loop-boss/architecture/six-hub-responsibility-charter.json"
+  },
+  "operating_cycle": [
+    "spider-web-connect",
+    "gup-child-pr",
+    "loop",
+    "check",
+    "build",
+    "verify",
+    "repeat"
+  ],
+  "modules": [
+    {
+      "sequence": 1,
+      "id": "architecture",
+      "name": "Architecture",
+      "path": "loop-boss/architecture",
+      "readme": "loop-boss/architecture/README.md",
+      "contract": "loop-boss/architecture/contract.json",
+      "responsibility": "15-slot system boundaries, six-hub topology, supporting engines/repositories and Owner decision records.",
+      "dependencies": [
+        "governance"
+      ],
+      "acceptance_gate": "No hub may claim another hub's source, data or runtime.",
+      "status": "DOCUMENTED_DESIGN",
+      "six_hub_map": "loop-boss/architecture/six-hub-system-map.mmd",
+      "six_hub_contract": "loop-boss/architecture/six-hub-system-map.json",
+      "six_hub_validator": "loop-boss/architecture/validate_six_hub_map.py",
+      "six_hub_tests": "loop-boss/tests/test_six_hub_map.py",
+      "supporting_repository_layer": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
+      "supporting_repository_count": 4,
+      "blueprint_readiness_matrix": "loop-boss/architecture/blueprint-readiness-matrix.md",
+      "owner_decision_register": "loop-boss/architecture/owner-decision-register.md",
+      "dependency_handoff_matrix": "loop-boss/architecture/dependency-handoff-matrix.json",
+      "supporting_repository_assessment": "loop-boss/architecture/supporting-repository-assessment.json",
+      "blueprint_readiness_test": "loop-boss/tests/test_blueprint_readiness.py",
+      "repository_topology": "loop-boss/architecture/six-hub-system-map.json#/repository_topology",
+      "repository_topology_slots": 15,
+      "supporting_repository_build_order": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer/build_order",
+      "supporting_repository_handoffs": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer/handoffs",
+      "topology_validator": "loop-boss/architecture/validate_six_hub_map.py",
+      "topology_tests": "loop-boss/tests/test_six_hub_map.py",
+      "master_blueprint": "loop-boss/architecture/MASTER-BLUEPRINT-100-PERCENT.md",
+      "master_blueprint_registry": "loop-boss/architecture/master-blueprint-registry.json",
+      "supporting_engine_count": 5,
+      "discovery_canonical_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
+    },
+    {
+      "sequence": 2,
+      "id": "control-plane",
+      "name": "Control Plane",
+      "path": "loop-boss/control-plane",
+      "readme": "loop-boss/control-plane/README.md",
+      "contract": "loop-boss/control-plane/contract.json",
+      "responsibility": "Bounded task intake, routing, lifecycle state and stop/hold decisions.",
+      "dependencies": [
+        "architecture",
+        "registry",
+        "governance"
+      ],
+      "acceptance_gate": "A trigger or task record does not grant write authority.",
+      "status": "DOCUMENTED_DESIGN",
+      "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json"
+    },
+    {
+      "sequence": 3,
+      "id": "registry",
+      "name": "Registry",
+      "path": "loop-boss/registry",
+      "readme": "loop-boss/registry/README.md",
+      "contract": "loop-boss/registry/contract.json",
+      "responsibility": "Bind to the canonical public inventory without copying or silently changing it.",
+      "dependencies": [
+        "governance"
+      ],
+      "acceptance_gate": "Discovery does not enroll repositories or grant write permission.",
+      "status": "REFERENCE_BINDING_ONLY"
+    },
+    {
+      "sequence": 4,
+      "id": "spider-web",
+      "name": "Spider Web",
+      "path": "loop-boss/spider-web",
+      "readme": "loop-boss/spider-web/README.md",
+      "contract": "loop-boss/spider-web/contract.json",
+      "responsibility": "Evidence-labelled repository relationships and graph snapshots.",
+      "dependencies": [
+        "registry"
+      ],
+      "acceptance_gate": "Navigation, dependency, API and runtime edges are distinct.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 5,
+      "id": "gup",
+      "name": "GUP",
+      "path": "loop-boss/gup",
+      "readme": "loop-boss/gup/README.md",
+      "contract": "loop-boss/gup/contract.json",
+      "responsibility": "Plan one small, authorized, non-duplicate Child PR for one eligible repository.",
+      "dependencies": [
+        "registry",
+        "spider-web",
+        "governance"
+      ],
+      "acceptance_gate": "Excluded, private, external or unverified targets are HOLD.",
+      "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+      "lifecycle": "loop-boss/gup/lifecycle/state-machine.json",
+      "task_plan_schema": "loop-boss/gup/schemas/gup-task-plan.schema.json",
+      "preflight_evidence_schema": "loop-boss/gup/schemas/preflight-evidence.schema.json",
+      "policy": "loop-boss/gup/policies/gup-policy.json",
+      "synthetic_example": "loop-boss/gup/examples/task-plan.example.json",
+      "offline_validator": "loop-boss/gup/validation/validate_gup.py",
+      "deterministic_tests": "loop-boss/tests/test_gup.py"
+    },
+    {
+      "sequence": 6,
+      "id": "loop",
+      "name": "LOOP",
+      "path": "loop-boss/loop",
+      "readme": "loop-boss/loop/README.md",
+      "contract": "loop-boss/loop/contract.json",
+      "responsibility": "Coordinate CONNECT → GUP → LOOP → CHECK → BUILD → VERIFY with bounded retries.",
+      "dependencies": [
+        "control-plane",
+        "gup",
+        "spider-web",
+        "checks",
+        "build",
+        "evidence",
+        "governance"
+      ],
+      "acceptance_gate": "No infinite/background execution, silent scope expansion or authority escalation.",
+      "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+      "execution_contract": "loop-boss/loop/TRTT-LOOP-EXECUTION-CONTRACT.md",
+      "phase_contracts": "loop-boss/loop/phases/",
+      "schemas": "loop-boss/loop/schemas/",
+      "policies": "loop-boss/loop/policies/",
+      "adapter_contract": "loop-boss/loop/adapters/adapter-contract.json",
+      "offline_validator": "loop-boss/loop/validation/validate_trtt_loop.py",
+      "test_file": "loop-boss/tests/test_trtt_loop.py",
+      "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json",
+      "continuity_adapter": "loop-boss/loop/continuity/adapter-contract.json",
+      "state_machine": "loop-boss/loop/architecture/execution-state-machine.json",
+      "continuity_engine": "loop-boss/continuous-work-cycle/",
+      "continuity_status": "DOCUMENTED_INTERFACE_ONLY",
+      "spider_loop_contract": "loop-boss/loop/spider-loop/contract.json",
+      "spider_loop_readme": "loop-boss/loop/spider-loop/README.md",
+      "spider_loop_schema": "loop-boss/loop/spider-loop/schemas/spider-task.schema.json",
+      "spider_loop_policy": "loop-boss/loop/spider-loop/policies/loop-policy.json",
+      "spider_loop_validator": "loop-boss/loop/spider-loop/validation/validate_spider_loop.py",
+      "spider_loop_tests": "loop-boss/tests/test_spider_loop.py"
+    },
+    {
+      "sequence": 7,
+      "id": "checks",
+      "name": "Checks",
+      "path": "loop-boss/checks",
+      "readme": "loop-boss/checks/README.md",
+      "contract": "loop-boss/checks/contract.json",
+      "responsibility": "Independently validate exact SHAs, scope, policy, CI, tests and review state.",
+      "dependencies": [
+        "governance",
+        "gup"
+      ],
+      "acceptance_gate": "Missing, stale, pending or skipped-required checks are never PASS.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 8,
+      "id": "build",
+      "name": "Build",
+      "path": "loop-boss/build",
+      "readme": "loop-boss/build/README.md",
+      "contract": "loop-boss/build/contract.json",
+      "responsibility": "Implement only approved scope in a feature branch of the owning repository.",
+      "dependencies": [
+        "gup",
+        "checks"
+      ],
+      "acceptance_gate": "No direct main write, force-push, branch deletion, self-approval or merge.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 9,
+      "id": "evidence",
+      "name": "Evidence",
+      "path": "loop-boss/evidence",
+      "readme": "loop-boss/evidence/README.md",
+      "contract": "loop-boss/evidence/contract.json",
+      "responsibility": "Append-only provenance for authorization, task, SHAs, checks, reviews and outcome.",
+      "dependencies": [
+        "checks",
+        "build"
+      ],
+      "acceptance_gate": "Evidence records facts; it cannot manufacture PASS or runtime proof.",
+      "status": "DOCUMENTED_DESIGN"
+    },
+    {
+      "sequence": 10,
+      "id": "integrations",
+      "name": "Integrations",
+      "path": "loop-boss/integrations",
+      "readme": "loop-boss/integrations/README.md",
+      "contract": "loop-boss/integrations/contract.json",
+      "responsibility": "Define cross-hub interfaces, ownership, payload, failure behavior and tests.",
+      "dependencies": [
+        "architecture",
+        "governance"
+      ],
+      "acceptance_gate": "A link or directory edge is not a live integration.",
+      "status": "CONTRACT_DESIGN_ONLY",
+      "interfaces": [
+        "loop-boss/integrations/diamond-king-assistant-bridge.json",
+        {
+          "id": "TRTT-SIX-OPERATING-HUB-TOPOLOGY-001",
+          "contract": "loop-boss/architecture/six-hub-system-map.json",
+          "status": "DOCUMENTED_ROUTE_ONLY",
+          "runtime_status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "TRTT-SUPPORTING-REPOSITORY-LAYER-001",
+          "contract": "loop-boss/architecture/six-hub-system-map.json#/supporting_repository_layer",
+          "status": "CANDIDATE_REFERENCE_ONLY",
+          "runtime_status": "NOT_IMPLEMENTED"
+        }
+      ]
+    },
+    {
+      "sequence": 11,
+      "id": "governance",
+      "name": "Governance",
+      "path": "loop-boss/governance",
+      "readme": "loop-boss/governance/README.md",
+      "contract": "loop-boss/governance/contract.json",
+      "responsibility": "Apply TheRules, Owner authority, privacy, licence, provenance and approval boundaries.",
+      "dependencies": [],
+      "acceptance_gate": "ABU TAHER retains final authority; assistant does not self-approve or merge.",
+      "status": "REFERENCE_BINDING_ONLY"
+    },
+    {
+      "sequence": 12,
+      "id": "tests",
+      "name": "Tests",
+      "path": "loop-boss/tests",
+      "readme": "loop-boss/tests/README.md",
+      "contract": "loop-boss/tests/contract.json",
+      "responsibility": "Validate modules and end-to-end handoffs with deterministic synthetic fixtures.",
+      "dependencies": [
+        "architecture",
+        "control-plane",
+        "registry",
+        "spider-web",
+        "gup",
+        "loop",
+        "checks",
+        "build",
+        "evidence",
+        "integrations",
+        "governance"
+      ],
+      "acceptance_gate": "A test definition is not a test result.",
+      "status": "STRUCTURE_VALIDATION_IMPLEMENTED"
+    }
+  ],
+  "exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "authority": {
+    "owner_reviews_and_merges": true,
+    "assistant_self_approval": false,
+    "assistant_merge": false,
+    "direct_default_branch_writes": false,
+    "force_push": false,
+    "branch_deletion": false,
+    "production_deployment": false,
+    "delegated_gup_child_pr_merge": "NARROW_THE_RULES_PR_246_SCOPE_ONLY"
+  },
+  "readiness": {
+    "structure_specification": "IMPLEMENTED_IN_THIS_PR",
+    "structure_validator": "IMPLEMENTED_IN_THIS_PR",
+    "module_runtime": "NOT_IMPLEMENTED",
+    "cross_repository_dispatch": "NOT_IMPLEMENTED",
+    "live_integrations": "NOT_VERIFIED",
+    "production_readiness": "NOT_CLAIMED",
+    "assistant_bridge_contract": "DEFINED_IN_THIS_PR",
+    "assistant_to_loop_boss_runtime": "NOT_IMPLEMENTED",
+    "loop_boss_to_trtt_loop_runtime": "NOT_IMPLEMENTED",
+    "continuous_work_cycle": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "continuous_work_cycle_runtime": "NOT_IMPLEMENTED",
+    "trtt_loop_continuity_adapter": "DOCUMENTED_INTERFACE_ONLY",
+    "trtt_loop_runtime": "NOT_IMPLEMENTED",
+    "spider_web_gup_loop": "DOCUMENTED_INTERFACE_ONLY",
+    "spider_web_candidate_ingestion": "NOT_IMPLEMENTED",
+    "gup_dispatch": "NOT_IMPLEMENTED",
+    "spider_loop_runtime": "NOT_IMPLEMENTED",
+    "six_operating_hub_topology": "DOCUMENTED",
+    "cross_hub_transport": "NOT_IMPLEMENTED",
+    "discovery_hub_route": "DOCUMENTED_CANONICAL_IDENTITY_TASK_ROUTING_REMAINS_GATED",
+    "supporting_repository_layer": "DOCUMENTED_CANDIDATE_REFERENCES_ONLY",
+    "supporting_repository_runtime": "NOT_IMPLEMENTED",
+    "gup_structure": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "gup_runtime_dispatch": "NOT_IMPLEMENTED",
+    "gup_production_readiness": "NOT_CLAIMED",
+    "repository_topology": "15_SLOTS_14_REPOSITORY_ENDPOINTS_ONE_RESERVED_LOGICAL_MODULE"
+  },
+  "status_vocabulary": [
+    "PASS",
+    "FAIL",
+    "NOT TESTED",
+    "NOT VERIFIED",
+    "BLOCKED",
+    "TODO",
+    "HOLD",
+    "WAITING FOR OWNER"
+  ],
+  "notes": [
+    "Existing governance and integration registries remain canonical; this structure binds to them, not duplicates.",
+    "Structure validation is not runtime or production proof.",
+    "Six operating hubs are distinct from internal LOOP BOSS execution roles; documented edges do not prove runtime integration.",
+    "Five supporting repositories have existence verified; source contents and technical fit remain NOT INSPECTED. TRTT-Repo-Standards returned 404 and is excluded pending verification.",
+    "Canonical Discovery identity is TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY (ID 1491147427); task routing still requires fresh authorization, GUP preflight and LOOP BOSS acceptance.",
+    "The 15-slot topology comprises six operating hubs, five supporting engines and four domain/portfolio slots; 14 are repository-backed and ALL-LIVE is a reserved logical module with no repository assigned.",
+    "TheRules PR #246 permits only its narrow eligible GUP Child PR merge delegation; this manifest does not grant broader merge authority. Mother PR #616 remains Owner-only and must stay open."
+  ],
+  "assistant_component": {
+    "id": "DIAMOND-KING-ASSISTANT-001",
+    "name": "DIAMOND KING ASSISTANT",
+    "path": "loop-boss/assistant/",
+    "readme": "loop-boss/assistant/README.md",
+    "contract": "loop-boss/assistant/contract.json",
+    "responsibilities": "loop-boss/assistant/responsibilities/decision-boundaries.md",
+    "task_envelope_schema": "loop-boss/assistant/interfaces/task-envelope.schema.json",
+    "operating_policy": "loop-boss/assistant/policies/operating-policy.json",
+    "example": "loop-boss/assistant/examples/task-envelope.example.json",
+    "validator": "loop-boss/assistant/validation/validate_assistant.py",
+    "tests": "loop-boss/tests/test_assistant.py",
+    "integration_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json",
+    "controller": "LOOP BOSS",
+    "executor": "TRTT LOOP",
+    "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "runtime_status": "NOT_IMPLEMENTED"
+  },
+  "continuous_work_cycle": {
+    "id": "CONTINUOUS-WORK-CYCLE-ENGINE-001",
+    "name": "ONE CONTINUOUS WORK CYCLE",
+    "path": "loop-boss/continuous-work-cycle/",
+    "readme": "loop-boss/continuous-work-cycle/README.md",
+    "contract": "loop-boss/continuous-work-cycle/contract.json",
+    "lifecycle": "loop-boss/continuous-work-cycle/lifecycle/state-machine.json",
+    "checkpoint_schema": "loop-boss/continuous-work-cycle/schemas/checkpoint.schema.json",
+    "recovery_policy": "loop-boss/continuous-work-cycle/policies/recovery-policy.json",
+    "example": "loop-boss/continuous-work-cycle/examples/checkpoint.example.json",
+    "validator": "loop-boss/continuous-work-cycle/validation/validate_cycle.py",
+    "tests": "loop-boss/tests/test_continuous_work_cycle.py",
+    "connected_to": [
+      "DIAMOND KING ASSISTANT",
+      "LOOP BOSS",
+      "TRTT LOOP",
+      "SPIDER WEB LOOP"
+    ],
+    "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+    "runtime_status": "NOT_IMPLEMENTED"
+  },
+  "control_plane_hub_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+}

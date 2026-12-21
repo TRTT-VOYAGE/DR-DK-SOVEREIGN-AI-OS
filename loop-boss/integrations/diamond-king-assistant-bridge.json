@@ -1,0 +1,171 @@
+{
+  "contract_version": "1.0.0",
+  "integration_id": "DIAMOND-KING-ASSISTANT-LOOP-BOSS-TRTT-LOOP-BRIDGE-001",
+  "status": "CONTRACT_ONLY_NOT_RUNTIME_CONNECTED",
+  "purpose": "Define the governed hand-off between DIAMOND KING ASSISTANT, LOOP BOSS and TRTT LOOP without claiming a live autonomous service connection.",
+  "actors": {
+    "human_owner": {
+      "id": "ABU TAHER",
+      "authority": "FINAL_DECISION_MAKER"
+    },
+    "assistant": {
+      "id": "DIAMOND KING ASSISTANT",
+      "role": "AI_EXECUTION_PARTNER"
+    },
+    "controller": {
+      "id": "LOOP BOSS",
+      "role": "CONTROL_PLANE_AND_AUTHORIZATION_GATE"
+    },
+    "executor": {
+      "id": "TRTT LOOP",
+      "role": "BOUNDED_SEVEN_PHASE_EXECUTION_CYCLE"
+    }
+  },
+  "trigger": {
+    "symbol": "♾️",
+    "meaning": "One user-invoked, bounded work session under TheRules.",
+    "starts_background_work": false,
+    "grants_new_permissions": false,
+    "permits_unbounded_repeat": false
+  },
+  "handoff": {
+    "direction": "DIAMOND KING ASSISTANT -> LOOP BOSS -> TRTT LOOP",
+    "required_fields": [
+      "task_id",
+      "idempotency_key",
+      "requested_by",
+      "authorization_ref",
+      "repository",
+      "base_branch",
+      "allowed_paths",
+      "purpose",
+      "acceptance_criteria",
+      "expected_checks",
+      "evidence_refs",
+      "stop_conditions"
+    ],
+    "controller_decisions": [
+      "AUTHORIZE",
+      "REJECT",
+      "HOLD",
+      "ROUTE"
+    ],
+    "execution_phases": [
+      "CONNECT",
+      "PLAN",
+      "BUILD",
+      "CHECK",
+      "VERIFY",
+      "REPORT",
+      "REPEAT"
+    ]
+  },
+  "return_path": {
+    "direction": "TRTT LOOP -> LOOP BOSS -> DIAMOND KING ASSISTANT -> ABU TAHER",
+    "required_fields": [
+      "task_id",
+      "phase",
+      "status",
+      "input_refs",
+      "output_refs",
+      "head_sha",
+      "evidence_refs",
+      "blocker"
+    ],
+    "statuses": [
+      "PASS",
+      "FAIL",
+      "NOT TESTED",
+      "NOT VERIFIED",
+      "BLOCKED",
+      "TODO",
+      "HOLD",
+      "WAITING FOR OWNER"
+    ],
+    "continuity_engine": "TRTT LOOP -> CONTINUOUS WORK CYCLE -> LOOP BOSS -> DIAMOND KING ASSISTANT -> ABU TAHER"
+  },
+  "responsibilities": {
+    "assistant": [
+      "Translate the Owner's request into one bounded task envelope.",
+      "Carry the authorization reference and allowed scope without widening them.",
+      "Use available approved tools to perform only the delegated work.",
+      "Read back GitHub evidence and report exact outcomes and remaining blockers."
+    ],
+    "loop_boss": [
+      "Validate authority, repository identity, exclusions, duplication and scope.",
+      "Own task routing, lifecycle state, stop/HOLD decisions and evidence requirements.",
+      "Return unapproved, ambiguous or blocked work to the Owner."
+    ],
+    "trtt_loop": [
+      "Execute only the task envelope accepted by LOOP BOSS.",
+      "Run the seven declared phases with bounded retries and idempotency.",
+      "Return phase results and evidence to LOOP BOSS."
+    ]
+  },
+  "safety": {
+    "owner_final_authority": true,
+    "assistant_self_approval": false,
+    "assistant_merge": false,
+    "direct_default_branch_write": false,
+    "force_push": false,
+    "branch_deletion": false,
+    "secret_export": false,
+    "deployment": false,
+    "silent_fanout": false,
+    "unbounded_background_execution": false
+  },
+  "readiness": {
+    "documented_handoff": "DEFINED_IN_THIS_PR",
+    "live_assistant_to_controller_transport": "NOT_IMPLEMENTED",
+    "live_controller_to_executor_dispatch": "NOT_IMPLEMENTED",
+    "end_to_end_runtime_test": "NOT TESTED",
+    "production_readiness": "NOT CLAIMED"
+  },
+  "notes": [
+    "The assistant is an execution partner, not an independent control plane or Owner.",
+    "LOOP BOSS controls authorization and lifecycle; TRTT LOOP executes the bounded phases.",
+    "A prompt, repository link or documented contract is not proof of a live integration.",
+    "Each ♾️ invocation starts at most one bounded session; REPEAT requires a separately authorized task."
+  ],
+  "continuity": {
+    "engine": "ONE CONTINUOUS WORK CYCLE",
+    "contract": "../continuous-work-cycle/contract.json",
+    "responsibility": "Persist task/session checkpoints, detect incomplete work, prevent duplicate replay and prepare the next bounded task.",
+    "lifecycle": [
+      "START",
+      "EXECUTE",
+      "CHECKPOINT",
+      "VERIFY",
+      "REPORT",
+      "NEXT_TASK_READY",
+      "HOLD_OR_STOP"
+    ],
+    "connection_status": "DOCUMENTED_CONTRACT_ONLY",
+    "runtime_status": "NOT_IMPLEMENTED",
+    "constraints": [
+      "No background execution",
+      "No unbounded repeat",
+      "No automatic permission renewal",
+      "No duplicate task replay",
+      "No automatic merge"
+    ],
+    "adapter": "loop-boss/loop/continuity/adapter-contract.json"
+  },
+  "spider_loop": {
+    "name": "Spider Web Loop ↔ GUP Loop",
+    "contract": "loop-boss/loop/spider-loop/contract.json",
+    "sequence": [
+      "SPIDER_WEB_SELECT",
+      "LOOP_BOSS_GATE",
+      "GUP_PLAN_PREFLIGHT",
+      "TRTT_LOOP_EXECUTE",
+      "OWNER_REVIEW_MERGE",
+      "VERIFY_MERGE",
+      "RETURN_TO_SPIDER_WEB"
+    ],
+    "status": "DOCUMENTED_INTERFACE_ONLY",
+    "runtime": "NOT_IMPLEMENTED",
+    "owner_merge_required": true,
+    "assistant_merge": false
+  }
+}

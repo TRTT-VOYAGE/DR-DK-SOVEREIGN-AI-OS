@@ -1,0 +1,37 @@
+{
+  "task_id": "SYNTHETIC-GUP-PLAN-001",
+  "authorization_ref": "SYNTHETIC-OWNER-AUTHORIZATION-REFERENCE",
+  "candidate_ref": "SYNTHETIC-SPIDER-WEB-CANDIDATE",
+  "owning_hub_id": "publishing",
+  "canonical_repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+  "base_branch": "main",
+  "base_sha": "0123456789abcdef0123456789abcdef01234567",
+  "allowed_paths": [
+    "docs/example/"
+  ],
+  "purpose": "Synthetic example only: document one bounded documentation improvement.",
+  "acceptance_criteria": [
+    "Only the declared documentation path changes.",
+    "Required repository checks pass on the exact PR head."
+  ],
+  "expected_checks": [
+    "repository-required-ci",
+    "documentation-link-check"
+  ],
+  "stop_conditions": [
+    "Any scope expansion.",
+    "Duplicate PR or issue found.",
+    "Base SHA changes before execution."
+  ],
+  "duplicate_scan": {
+    "scope": "Synthetic open PR and issue scan",
+    "result": "CLEAR",
+    "observed_at": "2026-01-01T00:00:00Z"
+  },
+  "licence_provenance": "VERIFIED",
+  "dependencies": [
+    "repository README and contribution instructions"
+  ],
+  "plan_status": "PROPOSED",
+  "note": "Synthetic fixture; not a real authorization or task."
+}

@@ -1,0 +1,32 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 12,
+  "id": "tests",
+  "name": "Tests",
+  "primary_responsibility": "Validate modules and end-to-end handoffs with deterministic synthetic fixtures.",
+  "dependencies": [
+    "architecture",
+    "control-plane",
+    "registry",
+    "spider-web",
+    "gup",
+    "loop",
+    "checks",
+    "build",
+    "evidence",
+    "integrations",
+    "governance"
+  ],
+  "acceptance_gate": "A test definition is not a test result.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "STRUCTURE_VALIDATION_IMPLEMENTED",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}
