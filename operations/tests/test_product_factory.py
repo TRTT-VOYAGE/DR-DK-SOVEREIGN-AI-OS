@@ -94,7 +94,9 @@ class ProductFactoryTests(unittest.TestCase):
                 self.skipTest("symbolic links are unavailable on this platform")
             with self.assertRaisesRegex(FactoryError, "symbolic links"):
                 package_product(product, root / "dist")
-            self.assertFalse((root / "dist" / "sample-utility-0.1.0.zip").exists())
+            dist = root / "dist"
+            self.assertFalse((dist / "sample-utility-0.1.0.zip").exists())
+            self.assertFalse(any(path.name.endswith(".tmp") for path in dist.iterdir()))
 
     def test_version_format_is_enforced(self):
         with self.assertRaises(FactoryError):
