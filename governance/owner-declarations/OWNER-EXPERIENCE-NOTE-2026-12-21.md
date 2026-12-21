@@ -35,3 +35,11 @@ This is my personal experience and assessment as the Human Owner, not a guarante
 **BISMILLAH FIRST.**  
 **TRUTH ALWAYS.**  
 **DELETION ZERO.**
+
+## Owner-provided visual record
+
+The Human Owner attached the following image in the PR review discussion as part of this declaration:
+
+![Owner-provided visual record — Diamond King collaboration](https://github.com/user-attachments/assets/e453ba50-4442-47d1-b524-8193fd06f210)
+
+Source: [Owner's PR review comment](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/636#pullrequestreview-6446655373). The image is preserved as an Owner-supplied artifact; it is not independent verification of software behavior.
