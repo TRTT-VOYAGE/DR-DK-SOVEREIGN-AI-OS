@@ -17,6 +17,7 @@ from scripts.rollout_worker_receivers import (
     list_owned_repositories,
     select_targets,
     validate_registry_enrollment,
+    REGISTRY_PATH,
 )
 
 RECEIVER_PATH = ".github/workflows/os-ai-worker-receiver.yml"
@@ -24,7 +25,6 @@ WORKER_PATH = ".github/os-ai/worker.py"
 COMMAND_PATTERN = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 SUPPORTED_COMMANDS = {"os-ai-health-and-rules-sync"}
 DEFAULT_TARGET_SCOPE = "SINGLE_REPO"
-REGISTRY_PATH = Path(__file__).resolve().parents[1] / "registry" / "repositories.json"
 
 
 def validate_envelope(command: str, note: str) -> dict[str, Any]:
