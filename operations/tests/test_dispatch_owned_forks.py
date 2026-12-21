@@ -1,9 +1,19 @@
+import json
 import unittest
+from pathlib import Path
 
-from scripts.dispatch_owned_forks import validate_envelope
+from scripts.dispatch_owned_forks import REGISTRY_PATH as DISPATCH_REGISTRY_PATH, validate_envelope
+from scripts.rollout_worker_receivers import REGISTRY_PATH as ROLLOUT_REGISTRY_PATH
 
 
 class DispatchOwnedForksTests(unittest.TestCase):
+    def test_both_workers_use_the_existing_canonical_registry(self):
+        expected = Path(__file__).resolve().parents[2] / "governance" / "registry" / "repositories.json"
+        self.assertEqual(DISPATCH_REGISTRY_PATH, expected)
+        self.assertEqual(ROLLOUT_REGISTRY_PATH, expected)
+        self.assertTrue(expected.is_file())
+        registry = json.loads(expected.read_text(encoding="utf-8"))
+        self.assertIsInstance(registry.get("repository_records"), list)
     def test_builds_expected_allowlisted_repository_dispatch_envelope(self):
         payload = validate_envelope("os-ai-health-and-rules-sync", "Owner note")
         self.assertEqual(payload["event_type"], "drdk-os-command")
