@@ -401,4 +401,6 @@ This repository-specific diagram summarizes intended responsibilities and govern
 
 </div>
 
-**Operating contract:** [LOOP BOSS — DIAMOND KING LOOP](governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md) — control-hub decision, six-hub routing, bounded Child-PR cycle, Owner authority and evidence requirements.\n\nThe canonical artwork is maintained in [TRTT-Spider-Web-Framework](https://github.com/TRTT-VOYAGE/TRTT-Spider-Web-Framework/blob/main/assets/diamond-king-infinite-loop.svg). This repository carries a synchronized copy for a self-contained README render. The diagram describes a repeatable workflow; it does not claim an always-on service or automatic runtime integration.
+**Operating contract:** [LOOP BOSS — DIAMOND KING LOOP](governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md) — control-hub decision, six-hub routing, bounded Child-PR cycle, Owner authority and evidence requirements.
+
+The canonical artwork is maintained in [TRTT-Spider-Web-Framework](https://github.com/TRTT-VOYAGE/TRTT-Spider-Web-Framework/blob/main/assets/diamond-king-infinite-loop.svg). This repository carries a synchronized copy for a self-contained README render. The diagram describes a repeatable workflow; it does not claim an always-on service or automatic runtime integration.
