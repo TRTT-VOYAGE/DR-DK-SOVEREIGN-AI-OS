@@ -426,6 +426,22 @@ ABU TAHER has authorized the documented fleet-wide workflow for meaningful, repo
 **Truth First. Evidence Wins.**
 
 
+## Recursive Spider Web — Owner's Visual Declaration
+
+<div align="center">
+
+<a href="https://github.com/user-attachments/assets/fbb947c8-c0f5-4980-af06-9a29bb9dc67d">
+  <img src="https://github.com/user-attachments/assets/fbb947c8-c0f5-4980-af06-9a29bb9dc67d" alt="ABU TAHER's Recursive Spider Web Factory declaration — Siri lock, two-child recursion, additive growth and deletion zero" width="72%" />
+</a>
+
+**♾️👑 BOSS RULE — RECURSIVE SPIDER WEB FACTORY**
+
+*BISMILLAH FIRST. TRUTH ALWAYS. DELETION ZERO.*
+
+**OWNER: ABU TAHER · AI COLLABORATOR: DIAMOND KING ASSISTANT**
+
+</div>
+
 ## Recursive Spider Web Protocol
 
 **♾️👑🔒🕸️👶➡️👶👶🔁📈➕🚫🗑️💎**
