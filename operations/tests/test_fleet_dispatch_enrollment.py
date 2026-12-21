@@ -1,9 +1,11 @@
 import unittest
+from pathlib import Path
 
 from scripts.dispatch_owned_forks import DEFAULT_TARGET_SCOPE as DISPATCH_DEFAULT_SCOPE, validate_registry_enrollment
 from scripts.rollout_worker_receivers import (
     DEFAULT_TARGET_SCOPE as ROLLOUT_DEFAULT_SCOPE,
     validate_registry_enrollment as ROLLOUT_VALIDATE_REGISTRY_ENROLLMENT,
+    REGISTRY_PATH as ROLLOUT_REGISTRY_PATH,
 )
 from scripts.dispatch_owned_forks import validate_registry_enrollment as DISPATCH_VALIDATE_REGISTRY_ENROLLMENT
 
@@ -23,6 +25,12 @@ def approved_record(name="TRTT-VOYAGE/opencv"):
 
 
 class FleetDispatchEnrollmentTests(unittest.TestCase):
+    def test_dispatch_and_rollout_resolve_the_canonical_governance_registry(self):
+        expected = Path(__file__).resolve().parents[2] / "governance" / "registry" / "repositories.json"
+        self.assertEqual(DISPATCH_REGISTRY_PATH, expected)
+        self.assertEqual(ROLLOUT_REGISTRY_PATH, expected)
+        self.assertTrue(expected.is_file())
+
     def test_both_dispatch_entrypoints_default_to_single_repo(self):
         self.assertEqual(DISPATCH_DEFAULT_SCOPE, "SINGLE_REPO")
         self.assertEqual(ROLLOUT_DEFAULT_SCOPE, "SINGLE_REPO")
