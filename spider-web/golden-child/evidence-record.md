@@ -27,11 +27,11 @@
 
 | Commit | Path | Purpose |
 |---|---|---|
-| Pending | `spider-web/golden-child/README.md` | Package entry point |
-| Pending | `spider-web/golden-child/CHILD-PR-CONTRACT.md` | Reusable Child PR contract |
-| Pending | `spider-web/golden-child/child-manifest.schema.json` | Machine-readable schema |
-| Pending | `spider-web/golden-child/child-manifest.example.json` | Example manifest |
-| Pending | `spider-web/golden-child/evidence-record.md` | Evidence ledger |
+| Recorded in branch history | `spider-web/golden-child/README.md` | Package entry point |
+| Recorded in branch history | `spider-web/golden-child/CHILD-PR-CONTRACT.md` | Reusable Child PR contract |
+| Recorded in branch history | `spider-web/golden-child/child-manifest.schema.json` | Machine-readable schema |
+| Recorded in branch history | `spider-web/golden-child/child-manifest.example.json` | Example manifest |
+| Recorded in branch history | `spider-web/golden-child/evidence-record.md` | Evidence ledger |
 
 ## Non-claims
 
