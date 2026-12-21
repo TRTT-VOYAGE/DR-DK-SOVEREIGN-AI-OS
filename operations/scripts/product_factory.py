@@ -43,6 +43,23 @@ def _scan_secrets(value, path="brief"):
             raise FactoryError(f"Possible credential material rejected at {path}")
 
 
+def _unique_object(pairs):
+    """Reject duplicate JSON keys instead of silently accepting the last value."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise FactoryError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _load_brief(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise FactoryError(f"Invalid product brief: {exc}") from exc
+
+
 def validate_brief(brief: dict) -> dict:
     if not isinstance(brief, dict):
         raise FactoryError("Product brief must be a JSON object")
@@ -63,10 +80,18 @@ def validate_brief(brief: dict) -> dict:
     version = brief.get("version", "0.1.0")
     if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise FactoryError("version must use MAJOR.MINOR.PATCH")
+    brand = brief.get("brand", "TRTT Voyage")
+    if not isinstance(brand, str) or not brand.strip() or len(brand) > 80:
+        raise FactoryError("brand must be non-empty text of at most 80 characters")
+    if any(ord(char) < 32 for char in brand):
+        raise FactoryError("brand contains a control character")
     constraints = brief.get("constraints", [])
-    if not isinstance(constraints, list) or len(constraints) > 20 or any(not isinstance(x, str) or len(x) > 200 for x in constraints):
-        raise FactoryError("constraints must be an array of at most 20 short strings")
-    return {**brief, "version": version, "brand": brief.get("brand", "TRTT Voyage"), "constraints": constraints}
+    if not isinstance(constraints, list) or len(constraints) > 20 or any(
+        not isinstance(item, str) or len(item) > 200 or any(ord(char) < 32 for char in item)
+        for item in constraints
+    ):
+        raise FactoryError("constraints must be an array of at most 20 short, printable strings")
+    return {**brief, "version": version, "brand": brand.strip(), "constraints": constraints}
 
 
 def make_plan(brief: dict) -> dict:
@@ -241,7 +266,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command in {"plan", "build"}:
-            brief = json.loads(args.brief.read_text(encoding="utf-8"))
+            brief = _load_brief(args.brief)
             if args.command == "plan":
                 print(json.dumps(make_plan(brief), indent=2))
             else:
