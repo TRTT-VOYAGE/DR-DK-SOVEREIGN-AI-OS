@@ -83,7 +83,7 @@ def validate_brief(brief: dict) -> dict:
     brand = brief.get("brand", "TRTT Voyage")
     if not isinstance(brand, str) or not brand.strip() or len(brand) > 80:
         raise FactoryError("brand must be non-empty text of at most 80 characters")
-    if any(ord(char) < 32 and char not in "\\n\\r\\t" for char in brand):
+    if any(ord(char) < 32 for char in brand):
         raise FactoryError("brand contains a control character")
     constraints = brief.get("constraints", [])
     if not isinstance(constraints, list) or len(constraints) > 20 or any(
