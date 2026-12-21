@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRTT LOOP Phase Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "phase",
+    "status",
+    "input_refs",
+    "output_refs",
+    "evidence_refs",
+    "blocker"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "phase": {
+      "enum": [
+        "CONNECT",
+        "PLAN",
+        "BUILD",
+        "CHECK",
+        "VERIFY",
+        "REPORT",
+        "REPEAT"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "NOT TESTED",
+        "NOT VERIFIED",
+        "BLOCKED",
+        "TODO",
+        "HOLD",
+        "WAITING FOR OWNER"
+      ]
+    },
+    "input_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "head_sha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocker": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

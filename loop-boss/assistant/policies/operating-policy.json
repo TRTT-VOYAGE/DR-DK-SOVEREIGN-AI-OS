@@ -1,0 +1,53 @@
+{
+  "policy_version": "1.0.0",
+  "trigger": {
+    "symbol": "♾️",
+    "sessions_per_invocation": 1,
+    "background": false,
+    "unbounded_repeat": false,
+    "permission_grant": false
+  },
+  "handoff": {
+    "assistant_to": "LOOP BOSS",
+    "controller_acceptance_required": true,
+    "executor": "TRTT LOOP",
+    "return_path": [
+      "TRTT LOOP",
+      "LOOP BOSS",
+      "DIAMOND KING ASSISTANT",
+      "ABU TAHER"
+    ]
+  },
+  "execution": {
+    "one_task_per_envelope": true,
+    "one_target_repository": true,
+    "allowed_paths_required": true,
+    "idempotency_required": true,
+    "scope_expansion": false
+  },
+  "reporting": {
+    "require_exact_head_sha": true,
+    "missing_checks": "NOT TESTED",
+    "unknown_state": "NOT VERIFIED",
+    "blocker_state": "HOLD",
+    "never_infer_pass": true
+  },
+  "forbidden": [
+    "self_approval",
+    "merge",
+    "direct_default_branch_write",
+    "force_push",
+    "branch_deletion",
+    "secret_export",
+    "deployment",
+    "publication",
+    "silent_fanout",
+    "background_execution"
+  ],
+  "authority": {
+    "owner": "ABU TAHER",
+    "controller": "LOOP BOSS",
+    "executor": "TRTT LOOP",
+    "assistant_may_merge": false
+  }
+}

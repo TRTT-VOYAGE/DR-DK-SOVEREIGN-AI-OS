@@ -21,6 +21,7 @@ def _markdown_label(value: str) -> str:
     # Encode Markdown delimiters as HTML entities so untrusted titles cannot
     # terminate the link label or introduce a second Markdown link.
     return value.replace("&", "&amp;").replace("[", "&#91;").replace("]", "&#93;").replace("<", "&lt;").replace(">", "&gt;")
+    return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
 
 
 def _markdown_url(value: str) -> str:

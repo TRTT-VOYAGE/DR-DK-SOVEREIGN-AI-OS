@@ -5,7 +5,7 @@ from pathlib import Path
 
 from scripts.product_factory import (
     FactoryError, build_product, make_plan, package_product,
-    validate_brief, verify_product,
+    validate_brief, verify_product, _load_brief,
 )
 
 BRIEF = {
@@ -101,6 +101,22 @@ class ProductFactoryTests(unittest.TestCase):
     def test_version_format_is_enforced(self):
         with self.assertRaises(FactoryError):
             validate_brief({**BRIEF, "version": "latest"})
+
+    def test_brand_must_be_bounded_text(self):
+        for brand in (None, 42, "", "x" * 81):
+            with self.subTest(brand=brand), self.assertRaises(FactoryError):
+                validate_brief({**BRIEF, "brand": brand})
+
+    def test_constraints_reject_non_printable_values(self):
+        with self.assertRaises(FactoryError):
+            validate_brief({**BRIEF, "constraints": ["safe\x00unsafe"]})
+
+    def test_cli_brief_loader_rejects_duplicate_json_keys(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "brief.json"
+            path.write_text('{"product_name":"A","product_name":"B"}', encoding="utf-8")
+            with self.assertRaises(FactoryError):
+                _load_brief(path)
 
 
 if __name__ == "__main__":

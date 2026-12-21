@@ -1,0 +1,137 @@
+{
+  "contract_version": "1.0.0",
+  "id": "TRTT-SPIDER-GUP-LOOP-001",
+  "name": "Spider Web Loop ↔ GUP Loop",
+  "status": "DOCUMENTED_INTERFACE_ONLY",
+  "controller": "LOOP BOSS",
+  "execution_coordinator": "TRTT LOOP",
+  "human_owner": "ABU TAHER",
+  "ai_execution_partner": "DIAMOND KING ASSISTANT",
+  "purpose": "Connect evidence-backed Spider Web candidate selection to GUP single-Child-PR planning and return to Spider Web only after a verified terminal outcome.",
+  "sequence": [
+    "SPIDER_WEB_SELECT",
+    "LOOP_BOSS_GATE",
+    "GUP_PLAN_PREFLIGHT",
+    "RESOLVE_SINGLE_OWNING_HUB",
+    "LOOP_BOSS_ACCEPT_TASK_ENVELOPE",
+    "TRTT_LOOP_CONNECT",
+    "TRTT_LOOP_PLAN",
+    "TRTT_LOOP_BUILD",
+    "TRTT_LOOP_CHECK",
+    "TRTT_LOOP_VERIFY",
+    "TRTT_LOOP_REPORT",
+    "OWNER_REVIEW_MERGE",
+    "VERIFY_MERGE",
+    "RETURN_TO_SPIDER_WEB"
+  ],
+  "candidate_required_fields": [
+    "task_id",
+    "repository",
+    "canonical_repository_ref",
+    "graph_snapshot_ref",
+    "edge_evidence_refs",
+    "task_rationale",
+    "observed_at",
+    "freshness_status"
+  ],
+  "gup_plan_required_fields": [
+    "task_id",
+    "authorization_ref",
+    "base_branch",
+    "base_sha",
+    "allowed_paths",
+    "acceptance_criteria",
+    "expected_checks",
+    "duplicate_scan_ref",
+    "dependency_evidence_refs",
+    "stop_conditions",
+    "owning_hub_id",
+    "hub_responsibility_ref",
+    "inputs_and_data_classification",
+    "licence_and_provenance_evidence_refs"
+  ],
+  "merge_return_required_fields": [
+    "task_id",
+    "repository",
+    "pull_request_ref",
+    "verified_head_sha",
+    "merge_commit_sha",
+    "merged_at",
+    "required_checks_ref",
+    "owner_review_ref"
+  ],
+  "gates": {
+    "spider_web_select": "Candidate must be registry-backed, public, eligible, fresh and supported by evidence.",
+    "loop_boss": "Independently validate authorization, exact repository identity, exclusions, scope, duplicate state and current base SHA.",
+    "gup": "One small non-security non-duplicate Child PR plan for one repository only.",
+    "trtt_loop": "Run the bounded seven-phase execution contract; missing or stale evidence is not PASS.",
+    "owner": "ABU TAHER retains review and merge authority; assistant merge and self-approval are false.",
+    "return_to_spider_web": "Only an independently verified merged PR with merge commit SHA may close the cycle and propose a fresh candidate."
+  },
+  "hold_conditions": [
+    "excluded_repository",
+    "private_or_unverified_target",
+    "canonical_identity_conflict",
+    "stale_or_missing_graph_evidence",
+    "missing_authorization",
+    "duplicate_open_pr_or_issue",
+    "changed_base_or_head",
+    "scope_expansion",
+    "failed_pending_or_missing_required_check",
+    "unresolved_review",
+    "closed_but_not_merged",
+    "unknown_merge_state",
+    "unsupported_runtime_or_api_claim"
+  ],
+  "safety": {
+    "one_task_per_session": true,
+    "one_repository_per_child_pr": true,
+    "one_child_pr_only": true,
+    "assistant_self_approval": false,
+    "assistant_merge": false,
+    "direct_default_branch_write": false,
+    "force_push": false,
+    "branch_deletion": false,
+    "security_prs": false,
+    "mother_prs": false,
+    "background_execution": false,
+    "unbounded_repeat": false,
+    "silent_fanout": false,
+    "automatic_permission_renewal": false
+  },
+  "exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "readiness": {
+    "candidate_ingestion": "NOT_IMPLEMENTED",
+    "gup_dispatch": "NOT_IMPLEMENTED",
+    "trtt_runtime_dispatch": "NOT_IMPLEMENTED",
+    "merge_event_ingestion": "NOT_IMPLEMENTED",
+    "persistent_cycle_state": "NOT_IMPLEMENTED",
+    "production_readiness": "NOT_CLAIMED"
+  },
+  "notes": [
+    "Repository links and graph edges do not prove runtime integration.",
+    "A next candidate is a proposal only and requires a fresh LOOP BOSS authorization decision.",
+    "Discovery repository identity discrepancy remains HOLD until ABU TAHER reconciles it."
+  ],
+  "gup_responsibility_bridge": {
+    "charter_ref": "loop-boss/architecture/six-hub-responsibility-charter.json",
+    "gup_contract_ref": "loop-boss/gup/contract.json",
+    "role": "Shared planner/preflight component, not a seventh hub.",
+    "owning_hub_resolution": "GUP must resolve exactly one owning_hub_id and canonical repository from the six-hub charter before producing a plan.",
+    "required_hub_context": [
+      "owning_hub_id",
+      "canonical_repository",
+      "hub_accountability",
+      "allowed_paths",
+      "data_classification",
+      "acceptance_criteria",
+      "return_evidence_contract"
+    ],
+    "acceptance": "No GUP plan may proceed to TRTT LOOP until LOOP BOSS accepts the task envelope.",
+    "unresolved_discovery": "HOLD_IDENTITY_RECONCILIATION"
+  }
+}

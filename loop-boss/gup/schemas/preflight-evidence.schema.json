@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/gup-preflight-evidence.schema.json",
+  "title": "GUP Preflight Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "repository",
+    "base_sha",
+    "checks",
+    "observed_at",
+    "overall_status"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "base_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "gate",
+          "status",
+          "evidence_ref"
+        ],
+        "properties": {
+          "gate": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "NOT TESTED",
+              "NOT VERIFIED",
+              "BLOCKED",
+              "HOLD"
+            ]
+          },
+          "evidence_ref": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "overall_status": {
+      "enum": [
+        "PASS",
+        "HOLD",
+        "BLOCKED",
+        "NOT VERIFIED"
+      ]
+    }
+  }
+}

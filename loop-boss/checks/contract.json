@@ -1,0 +1,23 @@
+{
+  "contract_version": "1.0.0",
+  "part_number": 7,
+  "id": "checks",
+  "name": "Checks",
+  "primary_responsibility": "Independently validate exact SHAs, scope, policy, CI, tests and review state.",
+  "dependencies": [
+    "governance",
+    "gup"
+  ],
+  "acceptance_gate": "Missing, stale, pending or skipped-required checks are never PASS.",
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "assistant_may_merge": false
+  },
+  "status": "DOCUMENTED_DESIGN",
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ]
+}

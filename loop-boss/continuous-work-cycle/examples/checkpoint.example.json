@@ -1,0 +1,21 @@
+{
+  "cycle_id": "SYNTHETIC-CYCLE-001",
+  "task_id": "SYNTHETIC-TASK-001",
+  "idempotency_key": "SYNTHETIC-TASK-001-ONCE",
+  "repository": "TRTT-VOYAGE/EXAMPLE-PUBLIC-REPOSITORY",
+  "branch": "feature/example-docs",
+  "head_sha": "0123456789abcdef0123456789abcdef01234567",
+  "last_verified_phase": "VERIFY",
+  "status": "NOT VERIFIED",
+  "completed_items": [
+    "Synthetic planning example only"
+  ],
+  "pending_items": [
+    "No live repository work performed"
+  ],
+  "evidence_refs": [
+    "SYNTHETIC-EVIDENCE-ONLY"
+  ],
+  "blocker": "Synthetic fixture; not a real checkpoint.",
+  "next_task_state": "PROPOSED"
+}

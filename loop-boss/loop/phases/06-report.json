@@ -1,0 +1,21 @@
+{
+  "sequence": 6,
+  "id": "REPORT",
+  "purpose": "Return a concise, factual session report to LOOP BOSS and the human Owner.",
+  "inputs": [
+    "phase_results",
+    "evidence_index",
+    "blockers",
+    "owner_actions"
+  ],
+  "outputs": [
+    "session_report_ref",
+    "terminal_recommendation"
+  ],
+  "success_gate": "Report distinguishes PASS, FAIL, NOT TESTED, NOT VERIFIED, BLOCKED, TODO and HOLD accurately.",
+  "stop_conditions": [
+    "evidence_claim_mismatch",
+    "report_incomplete"
+  ],
+  "owner_action_required_on_hold": true
+}

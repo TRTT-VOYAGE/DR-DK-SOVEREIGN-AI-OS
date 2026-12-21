@@ -1,0 +1,22 @@
+{
+  "policy_version": "1.0.0",
+  "max_attempts_per_phase": 3,
+  "max_session_restarts": 1,
+  "retry_only_for": [
+    "transient_read_failure",
+    "recoverable_test_environment_issue"
+  ],
+  "never_retry_automatically": [
+    "authorization_denied",
+    "scope_drift",
+    "privacy_or_security_concern",
+    "required_check_failed",
+    "review_rejected",
+    "stale_head",
+    "duplicate_pr"
+  ],
+  "idempotency_required": true,
+  "backoff": "caller-managed; no background timers",
+  "exhaustion_status": "HOLD",
+  "new_task_requires_new_authorization": true
+}

@@ -1,0 +1,40 @@
+{
+  "policy_version": "1.0.0",
+  "id": "TRTT-SPIDER-GUP-LOOP-POLICY-001",
+  "selection": [
+    "Use only registry-backed canonical repository identities.",
+    "Require evidence references for every graph edge used to justify a candidate.",
+    "Select one bounded candidate; do not fan out across repositories.",
+    "Reject stale or unknown graph freshness."
+  ],
+  "preflight": [
+    "Confirm public visibility and owner-controlled eligibility.",
+    "Apply permanent exclusions before any file or metadata work.",
+    "Check open PRs/issues and exact base SHA before planning.",
+    "Require a fresh task authorization reference from LOOP BOSS.",
+    "Keep the task small, non-security, non-duplicate and single-repository."
+  ],
+  "return_gate": [
+    "Do not return to Spider Web merely because a PR was created or closed.",
+    "Require Owner review and an actually merged PR.",
+    "Verify exact head SHA, required checks and merge commit SHA.",
+    "If merge status, review or check evidence is absent/stale, HOLD.",
+    "Propose the next candidate only; require fresh LOOP BOSS acceptance."
+  ],
+  "stop_states": [
+    "HOLD",
+    "BLOCKED",
+    "WAITING FOR OWNER"
+  ],
+  "forbidden": [
+    "assistant_merge",
+    "assistant_self_approval",
+    "default_branch_write",
+    "force_push",
+    "branch_deletion",
+    "background_worker",
+    "unbounded_retry",
+    "silent_fanout",
+    "automatic_permission_renewal"
+  ]
+}

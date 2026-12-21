@@ -1,0 +1,137 @@
+{
+  "contract_version": "1.1.0",
+  "part_number": 5,
+  "id": "gup",
+  "name": "GUP",
+  "primary_responsibility": "Convert one accepted Owner-authorized task into one bounded, evidence-backed Child PR plan for exactly one eligible canonical repository.",
+  "dependencies": [
+    "registry",
+    "spider-web",
+    "governance"
+  ],
+  "lifecycle": [
+    "INTAKE",
+    "AUTHORITY_GATE",
+    "IDENTITY_AND_SCOPE_GATE",
+    "REPOSITORY_PREFLIGHT",
+    "PLAN_DESIGN",
+    "LOOP_BOSS_ACCEPTANCE",
+    "TRTT_LOOP_HANDOFF",
+    "EVIDENCE_RETURN",
+    "CLOSED"
+  ],
+  "inputs": [
+    "accepted_task_request",
+    "authorization_reference",
+    "one_spider_web_candidate",
+    "repository_metadata",
+    "governance_references"
+  ],
+  "required_preflight": [
+    "authorization_ref",
+    "canonical_repository_identity",
+    "owning_hub_id",
+    "public_and_eligible_status",
+    "exclusion_check",
+    "repository_instructions",
+    "licence_and_provenance",
+    "dependency_evidence",
+    "open_pr_issue_duplicate_scan",
+    "base_branch",
+    "exact_base_sha",
+    "allowed_paths",
+    "acceptance_criteria",
+    "expected_checks",
+    "stop_conditions"
+  ],
+  "outputs": [
+    "single_repository_child_pr_plan",
+    "preflight_evidence",
+    "hold_reason_if_blocked"
+  ],
+  "authority": {
+    "human_owner": "ABU TAHER",
+    "ai_partner": "DIAMOND KING ASSISTANT",
+    "controller": "LOOP BOSS",
+    "execution_engine": "TRTT LOOP",
+    "assistant_self_approval": false,
+    "assistant_may_merge": false
+  },
+  "acceptance_gate": "Excluded, private, external, ambiguous, stale, duplicate or unverified targets are HOLD; TRTT LOOP cannot execute until LOOP BOSS accepts the task envelope.",
+  "responsibility_bridge": {
+    "contract_id": "TRTT-GUP-SIX-HUB-RESPONSIBILITY-BRIDGE-001",
+    "source_of_truth": "loop-boss/architecture/six-hub-responsibility-charter.json",
+    "candidate_source": "spider-web",
+    "controller": "LOOP BOSS",
+    "execution_engine": "TRTT LOOP",
+    "target_hubs": [
+      "factory",
+      "governance",
+      "crm",
+      "discovery",
+      "publishing",
+      "presentation"
+    ],
+    "target_selection": "Resolve exactly one owning hub and canonical repository from the accepted task; no multi-repository fan-out.",
+    "discovery_rule": "Discovery remains HOLD until the canonical repository identity discrepancy is reconciled by ABU TAHER.",
+    "next_handoff": "GUP returns one plan to LOOP BOSS; only LOOP BOSS may accept the task envelope for TRTT LOOP.",
+    "status": "DOCUMENTED_INTERFACE_ONLY",
+    "runtime": "NOT_IMPLEMENTED"
+  },
+  "safety": {
+    "one_task": true,
+    "one_repository": true,
+    "one_child_pr": true,
+    "assistant_self_approval": false,
+    "assistant_merge": false,
+    "direct_default_branch_write": false,
+    "force_push": false,
+    "branch_deletion": false,
+    "security_prs": false,
+    "mother_prs": false,
+    "background_execution": false,
+    "unbounded_repeat": false,
+    "silent_fanout": false,
+    "automatic_permission_renewal": false,
+    "cross_hub_data_access_by_implication": false
+  },
+  "status": "STRUCTURED_DESIGN_WITH_OFFLINE_VALIDATOR",
+  "readiness": {
+    "structure": "DOCUMENTED",
+    "offline_validator": "IMPLEMENTED_IN_THIS_PR",
+    "runtime_dispatch": "NOT_IMPLEMENTED",
+    "cross_repository_write": "NOT_IMPLEMENTED",
+    "production_readiness": "NOT_CLAIMED"
+  },
+  "not_claimed": [
+    "autonomous_runtime",
+    "cross_repository_write",
+    "production_readiness"
+  ],
+  "exclusions": [
+    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "TRTT-VOYAGE/DK-IDEAS-GODOWN"
+  ],
+  "responsibility_allocation": {
+    "charter_id": "TRTT-GUP-RESPONSIBILITY-ALLOCATION-001",
+    "human_readable": "loop-boss/gup/responsibility-allocation.md",
+    "machine_readable": "loop-boss/gup/responsibility-allocation.json",
+    "logical_seats": 9,
+    "named_maintainers": "NOT_ASSIGNED",
+    "runtime": "NOT_IMPLEMENTED",
+    "permission_transfer": false
+  },
+  "governance": {
+    "owner": "ABU TAHER",
+    "planner": "GUP",
+    "execution_gate": "LOOP BOSS",
+    "executor": "TRTT LOOP",
+    "source_accountability": "Owning Hub",
+    "candidate_evidence_source": "Spider Web",
+    "gup_can_authorize": false,
+    "gup_can_self_accept": false,
+    "gup_can_dispatch_directly": false,
+    "gup_can_merge": false
+  }
+}

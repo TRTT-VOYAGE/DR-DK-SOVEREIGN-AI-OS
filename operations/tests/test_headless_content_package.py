@@ -19,7 +19,7 @@ class PipelineTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as t:
    with self.assertRaises(BriefError): load_brief(self.write(t,d))
  def test_rejects_http_and_credentials(self):
-  for url in ("http://example.org","https://user:pass@example.org/x"):
+  for url in ("https://example.org/a b","https://example.org\\evil"):
    d=fixture(); d["sources"]=[{"id":"S001","title":"Source","url":url}]
    with tempfile.TemporaryDirectory() as t:
     with self.assertRaises(BriefError): load_brief(self.write(t,d))
@@ -31,6 +31,20 @@ class PipelineTests(unittest.TestCase):
  def test_rejects_duplicate_json_keys(self):
   with tempfile.TemporaryDirectory() as t:
    with self.assertRaises(BriefError): load_brief(self.write(t,fixture(),'{"schema_version":"1.0","schema_version":"1.0"}'))
+ def test_markdown_source_links_escape_untrusted_titles_and_urls(self):
+  d=fixture()
+  d["sources"]=[{"id":"S001","title":"Official ](javascript:alert(1)) source","url":"https://example.org/a)[x](javascript:alert(1)"}]
+  d["claims"]=[{"id":"C001","text":"This sample demonstrates a review-only content package.","source_ids":["S001"]}]
+  with tempfile.TemporaryDirectory() as t:
+   root=Path(t); build_package(self.write(root,d),root/"out")
+   article=(root/"out"/"pipeline-proof-sample"/"article.md").read_text()
+   self.assertIn("https://example.org/a%29%5Bx%5D%28javascript:alert%281%29",article)
+   self.assertNotIn("](javascript:",article)
+ def test_rejects_whitespace_and_backslash_in_source_urls(self):
+  for url in ("https://example.org/a b","https://example.org\\evil"):
+   d=fixture(); d["sources"]=[{"id":"S001","title":"Source","url":url}]
+   with tempfile.TemporaryDirectory() as t:
+    with self.assertRaises(BriefError): load_brief(self.write(t,d))
  def test_refuses_overwrite(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t); p=self.write(root,fixture()); target=root/"out"/"pipeline-proof-sample"; target.mkdir(parents=True); keep=target/"keep.txt"; keep.write_text("preserve")

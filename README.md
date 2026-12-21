@@ -401,4 +401,26 @@ This repository-specific diagram summarizes intended responsibilities and govern
 
 </div>
 
+**Operating contract:** [LOOP BOSS — DIAMOND KING LOOP](governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md) — control-hub decision, six-hub routing, bounded Child-PR cycle, Owner authority and evidence requirements.
+
 The canonical artwork is maintained in [TRTT-Spider-Web-Framework](https://github.com/TRTT-VOYAGE/TRTT-Spider-Web-Framework/blob/main/assets/diamond-king-infinite-loop.svg). This repository carries a synchronized copy for a self-contained README render. The diagram describes a repeatable workflow; it does not claim an always-on service or automatic runtime integration.
+
+
+---
+
+## Fleet-wide Owner Authorization — 369-Repository Scope
+
+**Owner:** ABU TAHER  
+**AI execution assistant:** DIAMOND KING ASSISTANT  
+**Authorization record:** [PR #626 — Fleet-wide Owner Authorization](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/626)
+
+ABU TAHER has authorized the documented fleet-wide workflow for meaningful, repository-scoped work, including preparation of branches, commits, issues and pull requests in repositories where the connected GitHub account has the required access. This authorization becomes effective only when the Owner merges PR #626.
+
+- **Owner control:** ABU TAHER retains review and merge authority for every pull request.
+- **AI role:** DIAMOND KING ASSISTANT may prepare scoped changes and pull requests within the authorization and each repository's rules.
+- **Safety boundaries:** No direct push to protected/default branches, force-push, history rewrite, branch/repository deletion, permission or visibility changes, destructive actions, or disclosure of secrets/private metadata.
+- **Evidence standard:** Tests, CI, deployment and runtime status must be reported only when supported by verifiable evidence. Unrun checks remain NOT TESTED.
+- **Registry:** The verified public repository registry is maintained in [docs/fleet/public-repository-registry.csv](docs/fleet/public-repository-registry.csv). Private repository identities remain exclusively in the authorized private registry and are not reproduced here.
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
+**Truth First. Evidence Wins.**

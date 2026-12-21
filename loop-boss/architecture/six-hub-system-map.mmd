@@ -1,0 +1,55 @@
+flowchart TB
+  OWNER["ABU TAHER<br/>Human Owner / Final Authority"]
+  GOV["GOVERNANCE HUB<br/>TheRules"]
+  FACTORY["FACTORY HUB · LOOP BOSS<br/>TRTT-LOOP-BOSS-CORE"]
+  DISC["DISCOVERY HUB<br/>TRTT-LOOP-BOSS-DISCOVERY<br/>Identity recorded · task gates apply"]
+  CRM["CRM PRODUCT HUB<br/>TRTT-LOOP-BOSS-CRM"]
+  PUB["PUBLISHING HUB<br/>TRTT-Voyage-Publishing-Website"]
+  PRES["PRESENTATION HUB<br/>TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER"]
+  OWNER --> GOV
+  GOV -. "policy / authorization reference" .-> FACTORY
+  DISC -. "candidate metadata · authorization + GUP preflight" .-> FACTORY
+  FACTORY -->|"bounded task envelope"| CRM
+  CRM -->|"PR + checks + evidence"| FACTORY
+  FACTORY -->|"bounded task envelope"| PUB
+  PUB -->|"PR + checks + evidence"| FACTORY
+  FACTORY -->|"bounded task envelope"| PRES
+  PRES -->|"PR + checks + evidence"| FACTORY
+  subgraph SUPPORT["Five supporting engines + four domain/portfolio repositories · 15-slot topology"]
+    AGENT["1 · TRTT-LOOP-BOSS-AGENT-ENGINE"]
+    GRAPH["2 · TRTT-LOOP-BOSS-GRAPH-ENGINE"]
+    INSIGHTS["3 · TRTT-LOOP-BOSS-GITHUB-INSIGHTS"]
+    FRAME["4 · TRTT-LOOP-BOSS-FRAMEWORK · SVG assets only"]
+    DIRECTORY["5 · TRTT-LOOP-BOSS-PROJECT-DIRECTORY"]
+  end
+  AGENT -. "GUP preflight · PLAN_ONLY validation" .-> FACTORY
+  GRAPH -. "Spider Web · graph snapshot validation" .-> FACTORY
+  INSIGHTS -. "Checks / Evidence · metadata validation" .-> FACTORY
+  FRAME -. "Factory / Presentation · asset reference" .-> FACTORY
+  DIRECTORY -. "Registry · single-entry validation" .-> FACTORY
+  subgraph ENGINE["Internal LOOP BOSS components · not additional repositories or hubs"]
+    ASSIST["DIAMOND KING ASSISTANT"]
+    GUP["GUP"]
+    TRTT["TRTT LOOP"]
+    CWC["CONTINUOUS WORK CYCLE"]
+    SPIDER["SPIDER WEB"]
+  end
+  ASSIST --> FACTORY
+  FACTORY --> GUP
+  SPIDER -. "candidate discovery" .-> FACTORY
+  GUP --> TRTT
+  TRTT --> CWC
+  CWC --> FACTORY
+  NOTE["All dashed support edges are documented interfaces only · runtime NOT_CONNECTED"]
+  NOTE -.-> FACTORY
+
+  subgraph DOMAIN["Four supporting domain / portfolio repositories · reference-only"]
+    ZT["12 · Zero-Trust Secret Backup Guardian"]
+    VAULT["13 · Personal AI Governance Memory Vault"]
+    UTIL["14 · Private Algorithm Free Utility Hub"]
+    LIVE["15 · ALL-LIVE reserved logical module · no repository assigned"]
+  end
+  ZT -. "policy / metadata contracts" .-> FACTORY
+  VAULT -. "provenance / consent contracts" .-> FACTORY
+  UTIL -. "product status reference" .-> FACTORY
+  LIVE -. "reserved logical module · no repository assigned" .-> FACTORY

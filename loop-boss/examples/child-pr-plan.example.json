@@ -1,0 +1,22 @@
+{
+  "task_id": "LB-EXAMPLE-001",
+  "target_repository": "TRTT-VOYAGE/example-repository",
+  "base_branch": "main",
+  "base_sha": "REPLACE_WITH_OBSERVED_SHA",
+  "feature_branch": "docs/example-change",
+  "allowed_paths": [
+    "docs/example.md"
+  ],
+  "purpose": "Example-only bounded documentation change",
+  "acceptance_criteria": [
+    "Read back changed file",
+    "Run relevant docs validation"
+  ],
+  "duplicate_scan": {
+    "open_pr_checked": false,
+    "issues_checked": false,
+    "status": "NOT TESTED"
+  },
+  "authorization": "EXAMPLE_ONLY_NOT_AUTHORIZATION",
+  "status": "PLAN_EXAMPLE_NOT_EXECUTABLE"
+}
