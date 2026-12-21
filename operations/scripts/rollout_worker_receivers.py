@@ -114,7 +114,7 @@ def select_targets(
     raise ValueError("Unsupported target_scope.")
 
 
-REGISTRY_PATH = Path(__file__).resolve().parents[1] / "registry" / "repositories.json"
+REGISTRY_PATH = Path(__file__).resolve().parents[2] / "governance" / "registry" / "repositories.json"
 
 
 def validate_registry_enrollment(
