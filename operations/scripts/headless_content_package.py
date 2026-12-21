@@ -18,6 +18,9 @@ def _text(v,field,limit):
     if any(ord(c)<32 and c not in "\n\r\t" for c in v): raise BriefError(f"{field} contains a control character")
     return v.strip()
 def _markdown_label(value: str) -> str:
+    # Encode Markdown delimiters as HTML entities so untrusted titles cannot
+    # terminate the link label or introduce a second Markdown link.
+    return value.replace("&", "&amp;").replace("[", "&#91;").replace("]", "&#93;").replace("<", "&lt;").replace(">", "&gt;")
     return value.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
 
 

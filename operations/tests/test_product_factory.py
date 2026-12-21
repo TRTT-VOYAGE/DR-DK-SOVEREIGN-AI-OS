@@ -80,6 +80,24 @@ class ProductFactoryTests(unittest.TestCase):
             self.assertNotIn("<img", html)
             self.assertIn("&lt;script&gt;", html)
 
+
+    def test_package_rejects_symbolic_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            product = build_product(BRIEF, root / "builds")
+            outside = root / "outside.txt"
+            outside.write_text("must not enter package", encoding="utf-8")
+            link = product / "external.txt"
+            try:
+                link.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("symbolic links are unavailable on this platform")
+            with self.assertRaisesRegex(FactoryError, "symbolic links"):
+                package_product(product, root / "dist")
+            dist = root / "dist"
+            self.assertFalse((dist / "sample-utility-0.1.0.zip").exists())
+            self.assertFalse(any(path.name.endswith(".tmp") for path in dist.iterdir()))
+
     def test_version_format_is_enforced(self):
         with self.assertRaises(FactoryError):
             validate_brief({**BRIEF, "version": "latest"})
