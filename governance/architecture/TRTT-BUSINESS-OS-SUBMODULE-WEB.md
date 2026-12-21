@@ -23,6 +23,21 @@ Record the repository edges declared by the CORE repository's `.gitmodules` file
 | Employee Switching | `TRTT-VOYAGE/employee-switching` | `marketplace/2027-launch/TRTT-BUSINESS-OS/sources/employee-switching` | Git submodule |
 | ERP Utils | `TRTT-VOYAGE/erp-utils` | `marketplace/2027-launch/TRTT-BUSINESS-OS/sources/erp-utils` | Git submodule |
 
+
+## Child identity pull requests
+
+The following additive documentation PRs create navigable child identity nodes. They are open proposals, not merged state:
+
+| Child repository | Identity PR | State at map update |
+|---|---|---|
+| `TRTT-VOYAGE/wp-erp` | [#1](https://github.com/TRTT-VOYAGE/wp-erp/pull/1) | OPEN, UNMERGED |
+| `TRTT-VOYAGE/erp-pdf-invoice` | [#1](https://github.com/TRTT-VOYAGE/erp-pdf-invoice/pull/1) | OPEN, UNMERGED |
+| `TRTT-VOYAGE/seeder` | [#2](https://github.com/TRTT-VOYAGE/seeder/pull/2) | OPEN, UNMERGED |
+| `TRTT-VOYAGE/erp-cleaner` | [#2](https://github.com/TRTT-VOYAGE/erp-cleaner/pull/2) | OPEN, UNMERGED |
+| `TRTT-VOYAGE/erp-api` | [#1](https://github.com/TRTT-VOYAGE/erp-api/pull/1) | OPEN, UNMERGED |
+| `TRTT-VOYAGE/employee-switching` | [#1](https://github.com/TRTT-VOYAGE/employee-switching/pull/1) | OPEN, UNMERGED |
+| `TRTT-VOYAGE/erp-utils` | [#1](https://github.com/TRTT-VOYAGE/erp-utils/pull/1) | OPEN, UNMERGED |
+
 ## Spider Web representation
 
 ```mermaid
