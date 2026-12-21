@@ -106,3 +106,49 @@ This audit checked the current default-branch README content and the Child Ident
 - **Next engineering gate:** before adding runtime edges, inspect actual source/config/workflow files and require a concrete caller, endpoint/event, data contract, authentication boundary and reproducible test for each proposed edge.
 
 This audit does not change the eight Child PR scopes, merge status, application code, workflows, credentials, permissions or deployments.
+
+## Source-level integration audit — correction and dispatcher gate — 2026-12-21
+
+This section supersedes any broader inference in the earlier documentation-only audit that no cross-repository mechanism exists. Source/config inspection found declared mechanisms, but also concrete blockers. No workflow was dispatched.
+
+### A. ERP source catalogue and submodule provenance
+
+- `.gitmodules` at the CORE default branch declares seven WP ERP-related repository URLs under `marketplace/2027-launch/TRTT-BUSINESS-OS/sources/`.
+- **Important correction:** the CORE `main` Git tree (SHA `5b8dd5c3232fc920aeba79e5e940b066baa6d543`) contains 1,701 entries, but no mode `160000` gitlink entries and no `marketplace/2027-launch/TRTT-BUSINESS-OS` paths. Therefore the CORE `.gitmodules` file is not backed by active submodule gitlinks in this tree; treat it as stale/unreconciled configuration, not as proof that CORE currently vendors those sources.
+- The CORE integration catalogue separately documents six pinned submodules in the DR-DK SOVEREIGN AI OS Marketplace and one direct-link-only source (`wp-erp`). The target DR-DK repository tree could not be independently retrieved through the available GitHub connection in this audit, so those six pointers are **DOCUMENTED / NOT INDEPENDENTLY VERIFIED HERE**.
+- GitHub repository metadata confirms all seven TRTT-VOYAGE ERP repositories are forks of the corresponding `wp-erp/*` upstream repositories. They are third-party-derived source candidates, not original TRTT-authored implementations.
+- Catalogue gates remain: `wp-erp` tracked-`.env` security hold; `seeder` license hold; `erp-cleaner` license and destructive-behavior hold; `erp-api` is API Blueprint documentation rather than an API server; remaining sources require compatibility/provenance review.
+- No ERP source repository was modified, initialized, installed, or executed.
+
+| TRTT-VOYAGE fork | Verified upstream parent | Current audit treatment |
+|---|---|---|
+| `wp-erp` | `wp-erp/wp-erp` | Direct-link/security hold in catalogue |
+| `erp-pdf-invoice` | `wp-erp/erp-pdf-invoice` | Source candidate; review required |
+| `seeder` | `wp-erp/seeder` | License hold |
+| `erp-cleaner` | `wp-erp/erp-cleaner` | License + destructive-behavior hold |
+| `erp-api` | `wp-erp/erp-api` | API specification only; review required |
+| `employee-switching` | `wp-erp/employee-switching` | Compatibility review required |
+| `erp-utils` | `wp-erp/erp-utils` | Add-on boundary review required |
+
+### B. Actual cross-repository dispatcher code path
+
+- `.github/workflows/fleet-command-dispatcher.yml` defines a manual `workflow_dispatch` workflow, gated to actor `TRTT-VOYAGE`; its default target scope is `SINGLE_REPO`. It uses the repository secret `OS_AI_FLEET_TOKEN`. This workflow was not manually run.
+- `operations/scripts/dispatch_owned_forks.py` contains a real GitHub `repository_dispatch` call path. It checks for a receiver workflow and worker in each target and calls `validate_registry_enrollment` before dispatch.
+- **BLOCKED — registry path mismatch:** the dispatcher reads `operations/registry/repositories.json`, but the CORE `main` tree has no `operations/registry/` directory or file. The existing inventory file is `governance/registry/repositories.json`. The dispatcher therefore cannot load its configured registry path from the inspected tree. No code change was made in this documentation PR.
+- The existing `governance/registry/repositories.json` contains 352 records, `inventory_complete=true`, but global `runtime_enabled=false`; zero records have `runtime_enabled=true`, `integration_status=enrolled`, or the `health_audit_pr` allowed operation at this snapshot. The registry therefore independently fails closed for dispatch.
+- The dispatcher source states that HTTP 204 means event acceptance only; it is not evidence that a receiver workflow ran or that a health-report PR was created.
+- No `workflow_dispatch` or `repository_dispatch` event was sent; no token or secret was read; no target repository was modified.
+
+### C. Revised edge classification
+
+| Edge | Evidence | Classification |
+|---|---|---|
+| CORE → ERP source repositories | Stale `.gitmodules` declarations + ERP catalogue; no CORE gitlinks | DOCUMENTED CANDIDATE / NOT ACTIVE IN CORE TREE |
+| DR-DK OS → six ERP source repositories | Integration catalogue says pinned submodules; target tree inaccessible in this audit | DOCUMENTED / NOT INDEPENDENTLY VERIFIED |
+| CORE dispatcher → enrolled owned forks | Workflow + dispatcher code + receiver/enrollment gate | IMPLEMENTED CODE PATH / BLOCKED |
+| Dispatcher → successful receiver execution | No dispatch sent; no receiver completion evidence | NOT TESTED |
+| End-to-end Spider Web automation | No verified live event-to-PR trace | NOT VERIFIED |
+
+**Audit conclusion:** the Spider Web has documented navigation nodes and a real but fail-closed dispatcher code path. It does not yet have verified live cross-repository execution. The immediate engineering repair candidate is to reconcile the dispatcher registry path with the canonical registry and add a focused regression test; this requires a separate scoped code-change PR and validation, not a claim of completion in this documentation PR.
+
+This addendum is documentation-only. It does not alter source repositories, workflow definitions, credentials, permissions, deployments, dispatch targets or default branches.
