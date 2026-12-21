@@ -20,6 +20,7 @@
 |---|---|---|---|---|---|
 | Discovery reference | `TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY` | [#278](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/278) | `3b59905e6eb3f53ba721be5f1758664682417a9e` | OPEN | GUP Spider Web Quality Gates was IN PROGRESS at last observed read; not PASS |
 | Golden Child 01 | `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE` | [#622](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622) | `109f0cc6701c669f18ee505fec4116791b623667` | OPEN | Tests NOT TESTED; commit includes `[skip ci]` |
+| Governance Child 02 | `TRTT-VOYAGE/TheRules` | [#251](https://github.com/TRTT-VOYAGE/TheRules/pull/251) | `1d0d166104510fe54791b6c830d3c3ef27155a90` | OPEN | One append-only registry record; tests/CI NOT TESTED |
 
 ## Golden Child 01 — delivered package
 
@@ -56,3 +57,18 @@ The next canonical hub after Factory is Governance:
 Apply the Golden Child package as a separate, repository-specific Child PR. Preserve TheRules governance source and existing restrictions; do not rewrite or supersede governance decisions implicitly.
 
 **Mother PR #616 remains OPEN and UNMERGED.**
+
+
+## Governance Child 02 — delivered package
+
+- PR: [TRTT-VOYAGE/TheRules #251](https://github.com/TRTT-VOYAGE/TheRules/pull/251)
+- Exact head: `1d0d166104510fe54791b6c830d3c3ef27155a90`
+- Changed file: `docs/operations/SPIDER-WEB-CHILD-02-GOVERNANCE-REGISTRY.md`
+- Scope: append-only governance portfolio record; no existing policy files modified.
+- Tests/CI: NOT TESTED; commit uses `[skip ci]`.
+- Runtime/API/deployment: NOT VERIFIED / NOT TESTED.
+
+## Next repository sequence
+
+The next canonical hub after Governance is CRM:
+`TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM` (repository ID `1491620746`).
