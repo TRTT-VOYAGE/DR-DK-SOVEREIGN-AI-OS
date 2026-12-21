@@ -91,7 +91,7 @@ class ProductFactoryTests(unittest.TestCase):
 
     def test_constraints_reject_non_printable_values(self):
         with self.assertRaises(FactoryError):
-            validate_brief({**BRIEF, "constraints": ["safe\\x00unsafe"]})
+            validate_brief({**BRIEF, "constraints": ["safe\x00unsafe"]})
 
     def test_cli_brief_loader_rejects_duplicate_json_keys(self):
         with tempfile.TemporaryDirectory() as tmp:
