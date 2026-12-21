@@ -424,3 +424,10 @@ ABU TAHER has authorized the documented fleet-wide workflow for meaningful, repo
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**  
 **Truth First. Evidence Wins.**
+
+
+## Recursive Spider Web Protocol
+
+**♾️👑🔒🕸️👶➡️👶👶🔁📈➕🚫🗑️💎**
+
+The canonical [Recursive Spider Web Emoji Protocol](governance/siri-jaal/RECURSIVE-SPIDER-WEB-EMOJI-PROTOCOL.md) defines the two-child recursive graph, Siri append-only lock, node identity, and evidence rules. This README entry is a navigation pointer; it does not claim that recursive automation is implemented or running.
