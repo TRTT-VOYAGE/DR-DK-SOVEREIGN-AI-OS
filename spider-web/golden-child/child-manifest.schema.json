@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/spider-web/child-manifest.schema.json",
+  "title": "TRTT Spider Web Child PR Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "child_id",
+    "owner",
+    "assistant",
+    "repository",
+    "pull_request",
+    "scope",
+    "evidence",
+    "boundaries"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "child_id": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "const": "ABU TAHER" },
+    "assistant": { "type": "string", "const": "DIAMOND KING ASSISTANT" },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_name", "default_branch", "visibility"],
+      "properties": {
+        "full_name": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "repository_id": { "type": ["integer", "null"], "minimum": 1 },
+        "default_branch": { "type": "string", "minLength": 1 },
+        "visibility": { "type": "string", "enum": ["public", "private"] }
+      }
+    },
+    "pull_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "url", "base", "head_branch", "head_sha", "state"],
+      "properties": {
+        "number": { "type": "integer", "minimum": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "base": { "type": "string" },
+        "head_branch": { "type": "string" },
+        "head_sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "state": { "type": "string", "enum": ["open", "closed", "merged"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "changed_paths", "dependency_edges"],
+      "properties": {
+        "summary": { "type": "string", "minLength": 1 },
+        "changed_paths": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+        "dependency_edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "type", "status", "evidence"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "type": { "type": "string", "enum": ["scope_member", "portfolio_listing", "technical_dependency", "api_integration", "runtime_integration"] },
+              "status": { "type": "string", "enum": ["PASS", "NOT VERIFIED", "NOT TESTED", "BLOCKED"] },
+              "evidence": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checks", "runtime", "deployment"],
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "status", "url"],
+            "properties": {
+              "name": { "type": "string" },
+              "status": { "type": "string", "enum": ["PASS", "FAIL", "NOT TESTED", "NOT VERIFIED", "BLOCKED", "TODO"] },
+              "url": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "runtime": { "type": "string", "enum": ["PASS", "FAIL", "NOT TESTED", "NOT VERIFIED", "BLOCKED", "TODO"] },
+        "deployment": { "type": "string", "enum": ["PASS", "FAIL", "NOT TESTED", "NOT VERIFIED", "BLOCKED", "TODO"] }
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["private_data_excluded", "secrets_excluded", "default_branch_write", "force_push", "production_activation"],
+      "properties": {
+        "private_data_excluded": { "type": "boolean" },
+        "secrets_excluded": { "type": "boolean" },
+        "default_branch_write": { "type": "boolean", "const": false },
+        "force_push": { "type": "boolean", "const": false },
+        "production_activation": { "type": "boolean", "const": false }
+      }
+    }
+  }
+}
