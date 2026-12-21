@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "child_id": "TRTT-SPIDER-WEB-GOLDEN-CHILD-CORE-001",
+  "owner": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "repository_id": 1475803227,
+    "default_branch": "main",
+    "visibility": "public"
+  },
+  "pull_request": {
+    "number": 0,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pulls",
+    "base": "main",
+    "head_branch": "feat/golden-child-spider-web-factory-20261221",
+    "head_sha": "0000000000000000000000000000000000000000",
+    "state": "open"
+  },
+  "scope": {
+    "summary": "Golden Child template package for repository-specific Spider Web Child PRs.",
+    "changed_paths": [
+      "spider-web/golden-child/README.md",
+      "spider-web/golden-child/CHILD-PR-CONTRACT.md",
+      "spider-web/golden-child/child-manifest.schema.json",
+      "spider-web/golden-child/child-manifest.example.json",
+      "spider-web/golden-child/evidence-record.md"
+    ],
+    "dependency_edges": [
+      {
+        "from": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+        "to": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+        "type": "portfolio_listing",
+        "status": "NOT VERIFIED",
+        "evidence": [
+          "Discovery Hub Child PR #278 is the initial measured public Spider Web scope reference.",
+          "README references do not establish technical dependency or runtime integration."
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "checks": [
+      {
+        "name": "GitHub Actions exact-head checks",
+        "status": "NOT TESTED",
+        "url": null
+      }
+    ],
+    "runtime": "NOT TESTED",
+    "deployment": "NOT TESTED"
+  },
+  "boundaries": {
+    "private_data_excluded": true,
+    "secrets_excluded": true,
+    "default_branch_write": false,
+    "force_push": false,
+    "production_activation": false
+  }
+}
