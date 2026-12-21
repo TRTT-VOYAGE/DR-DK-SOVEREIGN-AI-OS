@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import sys
+import tempfile
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -205,12 +207,28 @@ def package_product(product_dir: Path, dist_dir: Path) -> Path:
     archive = dist_dir / f"{result['product_id']}-{manifest['version']}.zip"
     if archive.exists():
         raise FactoryError("Package already exists; overwrite is disabled")
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
-        for path in sorted(product_dir.rglob("*")):
-            if path.is_symlink():
-                raise FactoryError("Package refuses symbolic links: " + str(path.relative_to(product_dir)))
-            if path.is_file():
-                bundle.write(path, path.relative_to(product_dir.parent))
+    # Validate the complete tree before creating any package artifact. A rejected
+    # symlink must never leave behind a partial or apparently valid ZIP.
+    paths = sorted(product_dir.rglob("*"))
+    for path in paths:
+        if path.is_symlink():
+            raise FactoryError("Package refuses symbolic links: " + str(path.relative_to(product_dir)))
+
+    fd, temporary_name = tempfile.mkstemp(prefix=archive.name + ".", suffix=".tmp", dir=dist_dir)
+    os.close(fd)
+    temporary_archive = Path(temporary_name)
+    try:
+        with zipfile.ZipFile(temporary_archive, "w", zipfile.ZIP_DEFLATED) as bundle:
+            for path in paths:
+                if path.is_file():
+                    bundle.write(path, path.relative_to(product_dir.parent))
+        # Hard-link publication is atomic and refuses to overwrite an existing
+        # destination, including one created concurrently after the initial check.
+        os.link(temporary_archive, archive)
+    except OSError:
+        raise
+    finally:
+        temporary_archive.unlink(missing_ok=True)
     notes = dist_dir / f"{result['product_id']}-{manifest['version']}-RELEASE-NOTES.md"
     if notes.exists():
         archive.unlink()
