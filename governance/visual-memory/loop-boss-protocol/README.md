@@ -1,6 +1,6 @@
 # LOOP BOSS — Visual Memory
 
-**Purpose:** Keep Owner-approved visual references for the LOOP BOSS operating principles in one traceable location.
+**Purpose:** Keep traceable visual references for the LOOP BOSS operating principles in one governed location.
 
 ## Core principle
 
@@ -17,14 +17,16 @@
 
 ## Image record template
 
-For each image added, record:
+For each image, record:
 
-- **File:** `images/<descriptive-name>.<ext>`
-- **Source:** Owner-provided / original project artwork / external reference
-- **Date added:** YYYY-MM-DD
-- **Description:** What the image shows
-- **Related principle:** Which part of the core principle it illustrates
-- **Rights / attribution:** Author or source and licence/permission status
+- **File:** exact repository path
+- **Source / creator:** Owner-provided, original project artwork, or external reference
+- **Date recorded:** YYYY-MM-DD
+- **Description:** what the image shows
+- **Related principle:** which part of the core principle it illustrates
+- **Rights / attribution:** author or source and licence/permission status
+
+See [IMAGE-CATALOG.md](IMAGE-CATALOG.md) for the current file inventory and verification status.
 
 ## Governance and safety
 
@@ -33,10 +35,12 @@ For each image added, record:
 - Do not add credentials, tokens, private personal information, family records, customer data, or unredacted private conversations.
 - Preserve original files and attribution. Do not assume third-party images are cleared for reuse.
 - Keep this folder additive: add new references without erasing historical evidence.
+- Do not republish or reuse an image externally until its source, licence, and privacy suitability are verified.
 
 ## Current status
 
-- Folder scaffold: created through this README.
-- Image collection: **TODO — awaiting Owner-provided images**.
-- Image rights review: **TODO — review each source before publication**.
+- Folder scaffold: **PRESENT**.
+- Visual assets: **PRESENT on the feature branch; see IMAGE-CATALOG.md**.
+- Visual content review: **NOT VERIFIED**.
+- Source / rights review: **NOT VERIFIED**.
 - Runtime or automation: **NOT APPLICABLE — this is a documentation archive only**.
