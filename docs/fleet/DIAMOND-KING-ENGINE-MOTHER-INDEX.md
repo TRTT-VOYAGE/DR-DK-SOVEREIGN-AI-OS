@@ -11,9 +11,9 @@ This index gives the central Engine one auditable, machine-readable pointer to t
 
 ## Current batch evidence
 
-- Mother PR records: 10
+- Mother PR records: 13
 - Merged and post-merge read-back verified: 5
-- Open: 5
+- Open: 8
 - Changed scope per Mother PR: one documentation file
 - Technical dependencies, API integrations, runtime integrations and deployments: NOT VERIFIED
 - Automated tests for the documentation-only Mother records: NOT TESTED unless a specific workflow result is listed in the JSON index.
@@ -33,6 +33,15 @@ This index gives the central Engine one auditable, machine-readable pointer to t
 | TRTT-VOYAGE-AGENT-WORK | [#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/7) | OPEN — Owner approval |
 | TRTT-LOOP-BOSS-CRM | [#60](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/60) | OPEN — Owner approval; exact-head workflow success |
 | TRTT-LOOP-BOSS-GRAPH-ENGINE | [#8](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/8) | OPEN — Owner review/merge; workflow in progress |
+| TRTT-AIOS-GITOPS-ENGINE | [#9](https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE/pull/9) | OPEN — Owner review/merge |
+| TRTT-AIOS-BLUEPRINT-ENGINE | [#30](https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE/pull/30) | OPEN — Owner review/merge |
+| trtt-legacy | [#7](https://github.com/TRTT-VOYAGE/trtt-legacy/pull/7) | OPEN — Owner review |
+
+## Recursive PR lineage
+
+[Mother contract #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649) → [Child index #651](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/651) → [Grandchild validator #652](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/652).
+
+The validator tests the canonical index in CI and preserves the distinction between portfolio membership and technical integration.
 
 ## Relationship and safety rules
 
