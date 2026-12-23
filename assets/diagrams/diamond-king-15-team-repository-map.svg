@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120" role="img" aria-labelledby="title desc">
+<title id="title">Diamond King Loop Boss — Six Loops and Fifteen Teams</title>
+<desc id="desc">A six-loop operating model with fifteen repository-backed work teams. Human Owner ABU TAHER retains final approval and merge authority.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11152D"/><stop offset="1" stop-color="#20284B"/></linearGradient>
+  <style>
+    .h{font:700 34px Arial,sans-serif;fill:#fff}.sub{font:400 18px Arial,sans-serif;fill:#D8E0F4}
+    .loop{font:700 23px Arial,sans-serif;fill:#FFD700}.team{font:600 16px Arial,sans-serif;fill:#fff}.repo{font:400 13px Arial,sans-serif;fill:#D8E0F4}
+    .foot{font:600 17px Arial,sans-serif;fill:#fff}.muted{font:400 15px Arial,sans-serif;fill:#B9C5E2}
+  </style>
+</defs>
+<rect width="1800" height="1120" rx="28" fill="url(#bg)"/>
+<text x="900" y="62" text-anchor="middle" class="h">DIAMOND KING LOOP BOSS</text>
+<text x="900" y="94" text-anchor="middle" class="sub">Six operating loops · Fifteen teams · Fifteen unique repository homes</text>
+<g transform="translate(55 135)">
+  <rect width="535" height="235" rx="18" fill="#222B4F" stroke="#67E8F9" stroke-width="2"/>
+  <text x="25" y="42" class="loop">01 · SPIDER WEB LOOP</text>
+  <text x="25" y="82" class="team">Repository Discovery &amp; Radar</text><text x="25" y="105" class="repo">TRTT-LOOP-BOSS-DISCOVERY</text>
+  <text x="25" y="145" class="team">Graph Integrity &amp; Relationship Audit</text><text x="25" y="168" class="repo">TRTT-LOOP-BOSS-GRAPH-ENGINE</text>
+  <text x="25" y="205" class="team">Public Registry &amp; Repository Catalogue · PROJECT-DIRECTORY</text>
+</g>
+<g transform="translate(632 135)">
+  <rect width="535" height="235" rx="18" fill="#222B4F" stroke="#D6A542" stroke-width="2"/>
+  <text x="25" y="42" class="loop">02 · GUP LOOP</text>
+  <text x="25" y="82" class="team">Task Planning &amp; Team Assignment</text><text x="25" y="105" class="repo">TRTT-AI-TEAM-PLATFORM</text>
+  <text x="25" y="145" class="team">Repository Preflight &amp; Policy Check</text><text x="25" y="168" class="repo">TheRules</text>
+  <text x="25" y="205" class="team">Child PR Contract &amp; Acceptance · LOOP-BOSS-FRAMEWORK</text>
+</g>
+<g transform="translate(1209 135)">
+  <rect width="535" height="235" rx="18" fill="#222B4F" stroke="#E98BAF" stroke-width="2"/>
+  <text x="25" y="42" class="loop">03 · TRTT-VOYAGE LOOP</text>
+  <text x="25" y="92" class="team">Website, Blog &amp; Publishing</text><text x="25" y="115" class="repo">TRTT-Voyage-Publishing-Website</text>
+  <text x="25" y="165" class="team">Publishing Workflow &amp; Public Reach</text><text x="25" y="188" class="repo">TRTT-LOOP-BOSS-WORKFLOW-ENGINE</text>
+</g>
+<g transform="translate(55 410)">
+  <rect width="535" height="235" rx="18" fill="#222B4F" stroke="#B77991" stroke-width="2"/>
+  <text x="25" y="42" class="loop">04 · DIAMOND KING LOOP</text>
+  <text x="25" y="92" class="team">Feedback Listening &amp; Decision Memory</text><text x="25" y="115" class="repo">Personal-AI-Governance-Memory-Vault</text>
+  <text x="25" y="165" class="team">Quality, Trust &amp; Resilience Improvement</text><text x="25" y="188" class="repo">Zero-Trust-Secret-Backup-Guardian</text>
+</g>
+<g transform="translate(632 410)">
+  <rect width="535" height="235" rx="18" fill="#222B4F" stroke="#FFD700" stroke-width="2"/>
+  <text x="25" y="42" class="loop">05 · ONE MAN ARMY LOOP</text>
+  <text x="25" y="82" class="team">CRM &amp; Customer Workflow</text><text x="25" y="105" class="repo">TRTT-LOOP-BOSS-CRM</text>
+  <text x="25" y="145" class="team">EPM / ERP &amp; Business Utility Workflow</text><text x="25" y="168" class="repo">Private-Algorithm-Free-Utility-Hub</text>
+  <text x="25" y="205" class="team">Bounded Automation &amp; Product QA · AGENT-ENGINE</text>
+</g>
+<g transform="translate(1209 410)">
+  <rect width="535" height="235" rx="18" fill="#222B4F" stroke="#67E8F9" stroke-width="2"/>
+  <text x="25" y="42" class="loop">06 · LOOP BOSS CONTROL HUB</text>
+  <text x="25" y="92" class="team">Central Scheduler &amp; Task Controller</text><text x="25" y="115" class="repo">TRTT-LOOP-BOSS-CORE</text>
+  <text x="25" y="165" class="team">Evidence &amp; Owner Decision Gate</text><text x="25" y="188" class="repo">TRTT-LOOP-BOSS-GITHUB-INSIGHTS</text>
+</g>
+<path d="M900 670 V735" stroke="#FFD700" stroke-width="4" fill="none"/>
+<path d="M890 722 L900 740 L910 722" stroke="#FFD700" stroke-width="4" fill="none"/>
+<rect x="260" y="755" width="1280" height="105" rx="18" fill="#11152D" stroke="#FFD700" stroke-width="2"/>
+<text x="900" y="797" text-anchor="middle" class="foot">CHECK → VERIFY → EVIDENCE → OWNER REPORT</text>
+<text x="900" y="830" text-anchor="middle" class="muted">Repository-local checks · No automatic merge · No runtime integration implied</text>
+<rect x="510" y="895" width="780" height="105" rx="18" fill="#2B2141" stroke="#E98BAF" stroke-width="2"/>
+<text x="900" y="937" text-anchor="middle" class="h" style="font-size:25px">ABU TAHER · HUMAN OWNER</text>
+<text x="900" y="970" text-anchor="middle" class="sub">Final review, approval and merge authority</text>
+<text x="900" y="1065" text-anchor="middle" class="muted">Organizational architecture snapshot · 2026-12-23 · Runtime NOT TESTED / NOT VERIFIED</text>
+</svg>
