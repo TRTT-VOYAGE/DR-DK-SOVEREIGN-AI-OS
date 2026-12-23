@@ -1,0 +1,53 @@
+# DIAMOND KING ENGINE — Mother PR Index
+
+**Owner:** ABU TAHER  
+**Engineering partner:** DIAMOND KING ASSISTANT  
+**Parent Mother PR:** [TRTT-LOOP-BOSS-CORE #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649)  
+**Snapshot:** 2026-12-24
+
+## Purpose
+
+This index gives the central Engine one auditable, machine-readable pointer to ten repository-specific Mother PRs. Each target repository retains its own source history and Mother record. The index does not copy source code or create runtime integrations.
+
+## Current batch evidence
+
+- Mother PR records: 10
+- Merged and post-merge read-back verified: 5
+- Open: 5
+- Changed scope per Mother PR: one documentation file
+- Technical dependencies, API integrations, runtime integrations and deployments: NOT VERIFIED
+- Automated tests for the documentation-only Mother records: NOT TESTED unless a specific workflow result is listed in the JSON index.
+- Branch-protection state: NOT VERIFIED where the GitHub integration could not read the endpoint.
+
+## Mother PR register
+
+| Repository | Mother PR | State |
+|---|---:|---|
+| TRTT-VOYAGE-CRM | [#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM/pull/6) | MERGED |
+| trtt-erp-crm-business-platform | [#6](https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/6) | OPEN — Owner review/merge |
+| trtt-telegram-bot-miniapp-platform | [#5](https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform/pull/5) | MERGED |
+| TRTT-AIOS-FACTORY-CONTROL-PLANE | [#6](https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE/pull/6) | MERGED |
+| TRTT-AIOS-REPOSITORY-REGISTRY | [#6](https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY/pull/6) | MERGED |
+| TRTT-VOYAGE-Decision-Evidence-Logs | [#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/6) | OPEN — Owner review/merge |
+| TRTT-AIOS-QUALITY-GATES | [#6](https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES/pull/6) | MERGED |
+| TRTT-VOYAGE-AGENT-WORK | [#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/7) | OPEN — Owner approval |
+| TRTT-LOOP-BOSS-CRM | [#60](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/60) | OPEN — Owner approval; exact-head workflow success |
+| TRTT-LOOP-BOSS-GRAPH-ENGINE | [#8](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/8) | OPEN — Owner review/merge; workflow in progress |
+
+## Relationship and safety rules
+
+- Mother records establish portfolio metadata links only.
+- README links and common ownership do not prove technical dependencies.
+- No private source, credentials, personal records or customer data are copied.
+- Never mark an in-progress workflow PASS.
+- Never merge a PR whose repository rules reserve merge authority to the Owner.
+- Reconcile the complete fleet inventory before making any 104/104 claim.
+
+## Inventory caveat
+
+The connected-account listing returned 100 repositories in the queried page: 99 public and 1 private. This is a bounded snapshot, not a verified complete 104-public-repository inventory. See the JSON for the exact snapshot source and evidence state.
+
+## Machine-readable sources
+
+- [Mother PR index JSON](./diamond-king-engine-mother-index.json)
+- [JSON Schema](./diamond-king-engine-mother-index.schema.json)
