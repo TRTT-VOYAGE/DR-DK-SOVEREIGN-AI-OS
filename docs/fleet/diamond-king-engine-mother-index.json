@@ -18,8 +18,8 @@
   },
   "totals": {
     "mother_prs": 13,
-    "merged": 5,
-    "open": 8,
+    "merged": 10,
+    "open": 3,
     "closed_unmerged": 0
   },
   "relationship_boundary": {
@@ -74,9 +74,10 @@
         "number": 6,
         "url": "https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/6",
         "title": "docs(engine): register ERP CRM platform as a Mother node",
-        "state": "open",
+        "state": "merged",
         "head_branch": "docs/engine-mother-record-20261224",
-        "head_sha": "6ceb1957b4ffee345a2f2030b9ce08fac889896a"
+        "head_sha": "6ceb1957b4ffee345a2f2030b9ce08fac889896a",
+        "merge_commit_sha": "90868415bc0329a0c60423311a018101ce801718"
       },
       "scope": {
         "changed_paths": [
@@ -92,7 +93,8 @@
         "commit_statuses": [],
         "reviews": [],
         "automated_tests": "NOT TESTED",
-        "branch_protection": "NOT VERIFIED"
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
       },
       "governance": {
         "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
@@ -208,9 +210,10 @@
         "number": 6,
         "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/6",
         "title": "docs(engine): register Decision Evidence Logs as a Mother node",
-        "state": "open",
+        "state": "merged",
         "head_branch": "docs/engine-mother-record-20261224",
-        "head_sha": "24f6258a2c670de687d29ac2d73b9636ee4be390"
+        "head_sha": "24f6258a2c670de687d29ac2d73b9636ee4be390",
+        "merge_commit_sha": "8f835ac4de739308ee2dad031b29d6fa2414e321"
       },
       "scope": {
         "changed_paths": [
@@ -226,7 +229,8 @@
         "commit_statuses": [],
         "reviews": [],
         "automated_tests": "NOT TESTED",
-        "branch_protection": "NOT VERIFIED"
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
       },
       "governance": {
         "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
@@ -276,9 +280,10 @@
         "number": 7,
         "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/7",
         "title": "docs(engine): register Agent Work repository as a Mother node",
-        "state": "open",
+        "state": "merged",
         "head_branch": "docs/engine-mother-record-20261224",
-        "head_sha": "a8543c6266074c7fd09f9e151c688780412d6284"
+        "head_sha": "a8543c6266074c7fd09f9e151c688780412d6284",
+        "merge_commit_sha": "5b036b343878e76f574d9e5cba7239dfc7d973ee"
       },
       "scope": {
         "changed_paths": [
@@ -294,7 +299,8 @@
         "commit_statuses": [],
         "reviews": [],
         "automated_tests": "NOT TESTED",
-        "branch_protection": "NOT VERIFIED"
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
       },
       "governance": {
         "owner_gate": "OWNER_APPROVAL_REQUIRED"
@@ -311,9 +317,10 @@
         "number": 60,
         "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/60",
         "title": "docs(engine): register ClientFlow CRM product as a Mother node",
-        "state": "open",
+        "state": "merged",
         "head_branch": "docs/engine-mother-record-20261224",
-        "head_sha": "1038fc5341a553d3aa0e3bb99633328fa302e90f"
+        "head_sha": "1038fc5341a553d3aa0e3bb99633328fa302e90f",
+        "merge_commit_sha": "87b26e238f7d0df27fcb35a77ddbc93c45421b43"
       },
       "scope": {
         "changed_paths": [
@@ -329,14 +336,14 @@
           {
             "name": "ClientFlow CRM Persistence Tests",
             "status": "completed",
-            "conclusion": "success",
-            "url": "https://api.github.com/repos/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/51466238495"
+            "conclusion": "success"
           }
         ],
         "commit_statuses": [],
         "reviews": [],
         "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
-        "branch_protection": "NOT VERIFIED"
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
       },
       "governance": {
         "owner_gate": "OWNER_APPROVAL_REQUIRED"
@@ -353,9 +360,10 @@
         "number": 8,
         "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/8",
         "title": "docs(engine): register Spider Graph Engine as a Mother node",
-        "state": "open",
+        "state": "merged",
         "head_branch": "docs/engine-mother-record-20261224",
-        "head_sha": "0f8aaa33ee8cb85082ba8ea2f6549f345a1fe2cb"
+        "head_sha": "0f8aaa33ee8cb85082ba8ea2f6549f345a1fe2cb",
+        "merge_commit_sha": "d6cfae0b0c29bf655fbd77e0bcb104086cb3eb70"
       },
       "scope": {
         "changed_paths": [
@@ -370,15 +378,15 @@
         "workflow_runs": [
           {
             "name": "Graph Topology Contract",
-            "status": "in_progress",
-            "conclusion": null,
-            "url": "https://api.github.com/repos/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/actions/runs/51466255280"
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
         "commit_statuses": [],
         "reviews": [],
         "automated_tests": "NOT TESTED_FOR_THIS_DOCUMENTATION_CHANGE",
-        "branch_protection": "NOT VERIFIED"
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
       },
       "governance": {
         "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
