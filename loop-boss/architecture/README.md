@@ -9,6 +9,12 @@ Own the LOOP BOSS component map, six-hub topology, responsibility charter, five 
 - [Owner decision register](./owner-decision-register.md)
 - [Dependency and hand-off matrix](./dependency-handoff-matrix.json)
 
+## Diamond King — 15-repository work-team topology
+- [15-repository team reorganization](./DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md)
+- [Machine-readable team topology](./diamond-king-15-repository-team.json)
+
+The 15-repository engineering work-team scope is distinct from the six-hub product responsibility charter. It uses five parallel work lanes with serialized governance and merge gates. This is a scheduling design, not proof of running GPU workers or cross-repository runtime integration.
+
 ## Six operating hubs
 | Hub | Canonical repository | Responsibility |
 |---|---|---|
