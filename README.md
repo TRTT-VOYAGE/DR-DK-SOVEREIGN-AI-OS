@@ -196,6 +196,68 @@ This repository is part of the TRTT Voyage Cosmic GitOps Crown. The six hubs sha
 | Governance | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) | Governance |
 
 
+## Diamond King Loop Boss — 15-Team / 15-Repository Map
+
+This is the verified **work-team responsibility map** for the exact Owner-approved public 15-repository scope. It connects six operating loops to one primary team and home repository per work cell.
+
+<div align="center">
+
+<img src="assets/diagrams/diamond-king-15-team-repository-map.svg" alt="Diamond King Loop Boss six-loop and 15-team repository map" width="100%" />
+
+<sub>Organizational routing map · not a live runtime, autonomous-agent or integration claim.</sub>
+
+</div>
+
+### Six-loop operating flow
+
+`GUP — Preflight & Unify`
+↓
+`TRTT-VOYAGE — Publish + ONE MAN ARMY — CRM / EPM`
+↓
+`DIAMOND KING — Feedback & Learning`
+↓
+`CHECK → VERIFY → EVIDENCE`
+↓
+`LOOP BOSS — Task Intake & Control`
+↓
+`SPIDER WEB — Discover & Build + OWNER REPORT`
+↓
+`ABU TAHER — HUMAN OWNER`
+
+### Team-to-repository routing
+
+| Operating loop | Team | Primary home repository |
+|---|---|---|
+| SPIDER WEB | Repository Discovery & Radar | [TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY) |
+| SPIDER WEB | Graph Integrity & Relationship Audit | [TRTT-LOOP-BOSS-GRAPH-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE) |
+| SPIDER WEB | Public Registry & Repository Catalogue | [TRTT-LOOP-BOSS-PROJECT-DIRECTORY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY) |
+| GUP | Task Planning & Team Assignment | [TRTT-AI-TEAM-PLATFORM](https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM) |
+| GUP | Repository Preflight & Policy Check | [TheRules](https://github.com/TRTT-VOYAGE/TheRules) |
+| GUP | Child PR Contract & Acceptance | [TRTT-LOOP-BOSS-FRAMEWORK](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK) |
+| TRTT-VOYAGE | Website, Blog & Publishing | [TRTT-Voyage-Publishing-Website](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website) |
+| TRTT-VOYAGE | Publishing Workflow & Public Reach | [TRTT-LOOP-BOSS-WORKFLOW-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE) |
+| DIAMOND KING | Feedback Listening & Decision Memory | [Personal-AI-Governance-Memory-Vault](https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault) |
+| DIAMOND KING | Quality, Trust & Resilience Improvement | [Zero-Trust-Secret-Backup-Guardian](https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian) |
+| ONE MAN ARMY | CRM & Customer Workflow | [TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM) |
+| ONE MAN ARMY | EPM / ERP & Business Utility Workflow | [Private-Algorithm-Free-Utility-Hub](https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub) |
+| ONE MAN ARMY | Bounded Business Automation & Product QA | [TRTT-LOOP-BOSS-AGENT-ENGINE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE) |
+| LOOP BOSS | Central Scheduler & Task Controller | [TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE) |
+| LOOP BOSS | Evidence & Owner Decision Gate | [TRTT-LOOP-BOSS-GITHUB-INSIGHTS](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS) |
+
+### Readiness and truth boundary
+
+- **Repository identity / public metadata / main branch access:** PASS for the approved snapshot.
+- **Unique primary home repository per team:** PASS — organizational mapping.
+- **Mission fit:** PARTIAL for several support teams; detailed limitations are recorded in the mapping document.
+- **Technical/API dependencies and cross-repository runtime:** NOT VERIFIED.
+- **Autonomous agents, live dispatch and production readiness:** NOT TESTED / NOT VERIFIED.
+- **Owner authority:** ABU TAHER remains the Human Owner and final review/merge authority.
+
+**Architecture distinction:** This 15-team work-cell map is not the same inventory as the 15-slot Master Blueprint. The Master Blueprint retains its reserved `ALL-LIVE` logical module with no repository assigned. The exact approved 15-repository work-team manifest includes two supplemental support repositories (`TRTT-LOOP-BOSS-WORKFLOW-ENGINE` and `TRTT-AI-TEAM-PLATFORM`) without changing those fixed logical slots. EPM/ERP capabilities and live automation are not claimed as implemented.
+
+**Detailed evidence:** [15-Team / 15-Repository Mapping](loop-boss/architecture/DIAMOND-KING-15-TEAM-REPOSITORY-MAPPING.md) · [Canonical team topology](loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md) · [Machine-readable mapping](loop-boss/architecture/diamond-king-15-repository-team.json) · [Owner-approved manifest](evidence/spider-web-15-repo/pilot-manifest.json)
+
+
 ## Canonical Layered System Map — Owner Governance
 
 This section is the operational orientation reference for AI-assisted work in the TRTT Voyage repository network. It describes authority, hub responsibilities and workflow boundaries; it is not proof that every listed repository is technically integrated or operational.
