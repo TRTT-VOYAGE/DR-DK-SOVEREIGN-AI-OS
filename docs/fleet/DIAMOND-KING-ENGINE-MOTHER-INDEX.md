@@ -12,8 +12,8 @@ This index gives the central Engine one auditable, machine-readable pointer to t
 ## Current batch evidence
 
 - Mother PR records: 13
-- Merged and post-merge read-back verified: 5
-- Open: 8
+- Merged and post-merge read-back verified: 10
+- Open: 3
 - Changed scope per Mother PR: one documentation file
 - Technical dependencies, API integrations, runtime integrations and deployments: NOT VERIFIED
 - Automated tests for the documentation-only Mother records: NOT TESTED unless a specific workflow result is listed in the JSON index.
@@ -24,18 +24,22 @@ This index gives the central Engine one auditable, machine-readable pointer to t
 | Repository | Mother PR | State |
 |---|---:|---|
 | TRTT-VOYAGE-CRM | [#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM/pull/6) | MERGED |
-| trtt-erp-crm-business-platform | [#6](https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/6) | OPEN — Owner review/merge |
+| trtt-erp-crm-business-platform | [#6](https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/6) | MERGED — main read-back PASS |
 | trtt-telegram-bot-miniapp-platform | [#5](https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform/pull/5) | MERGED |
 | TRTT-AIOS-FACTORY-CONTROL-PLANE | [#6](https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE/pull/6) | MERGED |
 | TRTT-AIOS-REPOSITORY-REGISTRY | [#6](https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY/pull/6) | MERGED |
-| TRTT-VOYAGE-Decision-Evidence-Logs | [#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/6) | OPEN — Owner review/merge |
+| TRTT-VOYAGE-Decision-Evidence-Logs | [#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/6) | MERGED — main read-back PASS |
 | TRTT-AIOS-QUALITY-GATES | [#6](https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES/pull/6) | MERGED |
-| TRTT-VOYAGE-AGENT-WORK | [#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/7) | OPEN — Owner approval |
-| TRTT-LOOP-BOSS-CRM | [#60](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/60) | OPEN — Owner approval; exact-head workflow success |
-| TRTT-LOOP-BOSS-GRAPH-ENGINE | [#8](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/8) | OPEN — Owner review/merge; workflow in progress |
+| TRTT-VOYAGE-AGENT-WORK | [#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/7) | MERGED — main read-back PASS |
+| TRTT-LOOP-BOSS-CRM | [#60](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/60) | MERGED — main read-back + CRM workflow PASS |
+| TRTT-LOOP-BOSS-GRAPH-ENGINE | [#8](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/8) | MERGED — main read-back + graph workflow PASS |
 | TRTT-AIOS-GITOPS-ENGINE | [#9](https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE/pull/9) | OPEN — Owner review/merge |
 | TRTT-AIOS-BLUEPRINT-ENGINE | [#30](https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE/pull/30) | OPEN — Owner review/merge |
 | trtt-legacy | [#7](https://github.com/TRTT-VOYAGE/trtt-legacy/pull/7) | OPEN — Owner review |
+
+## Merge-state reconciliation
+
+Five previously Owner-gated Mother PRs were re-queried on 2026-12-24 and now report `merged: true`. Their Mother records were read back from each repository's `main` branch. Two repositories returned successful post-merge workflows (ClientFlow CRM Persistence Tests and Graph Topology Contract); the other three returned no post-merge workflow runs.
 
 ## Recursive PR lineage
 
