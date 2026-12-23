@@ -6,7 +6,7 @@
   "control_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
   "parent_mother_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649",
   "snapshot_at": "2026-12-24",
-  "scope_note": "This is a batch index of ten repository-specific Mother PRs, not a complete fleet inventory or proof of 104/104 onboarding.",
+  "scope_note": "This is a batch index of thirteen repository-specific Mother PRs, not a complete fleet inventory or proof of 104/104 onboarding.",
   "inventory_snapshot": {
     "source": "GitHub connected-account repository listing, owner TRTT-VOYAGE, page_size 100, page_offset 0",
     "accessible_repositories": 100,
@@ -17,9 +17,9 @@
     "target_completion": "NOT VERIFIED"
   },
   "totals": {
-    "mother_prs": 10,
+    "mother_prs": 13,
     "merged": 5,
-    "open": 5,
+    "open": 8,
     "closed_unmerged": 0
   },
   "relationship_boundary": {
@@ -383,6 +383,114 @@
       "governance": {
         "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
       }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE",
+        "repository_id": 1431484065,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 9,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE/pull/9",
+        "title": "docs(engine): register GitOps Engine workspace as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "871a20887f3a508da3440bfbbc0ac0357775424f"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE",
+        "repository_id": 1474962096,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 30,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE/pull/30",
+        "title": "docs(engine): register Blueprint Engine as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "ba11027c80675518d0b8b3bd0ba1691f97f4d3f1"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/trtt-legacy",
+        "repository_id": 1431449132,
+        "visibility": "public",
+        "default_branch": "main"
+      },
+      "mother_pr": {
+        "number": 7,
+        "url": "https://github.com/TRTT-VOYAGE/trtt-legacy/pull/7",
+        "title": "docs(engine): register TRTT Legacy archive as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "a80b8db4e56e1798838fc239e7306b3a3d5f40e8"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
     }
   ]
 }
