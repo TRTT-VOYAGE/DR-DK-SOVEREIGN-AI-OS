@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/governance/schemas/mother-pr-record.schema.json",
+  "title": "Diamond King Engine Mother PR Record",
+  "description": "Evidence-backed registry record for one canonical Mother PR per eligible repository. This schema does not assert that any repository is enrolled or merged.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repository",
+    "eligibility",
+    "mother_pr",
+    "integration",
+    "evidence",
+    "status",
+    "last_verified_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "name",
+        "url",
+        "visibility",
+        "default_branch",
+        "archived"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private",
+            "unknown"
+          ]
+        },
+        "default_branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "source_kind": {
+          "enum": [
+            "first_party",
+            "fork",
+            "third_party",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "reason",
+        "checked_at"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "eligible",
+            "excluded",
+            "blocked",
+            "not_verified"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "license_status": {
+          "enum": [
+            "verified",
+            "missing",
+            "unclear",
+            "not_applicable",
+            "not_verified"
+          ]
+        },
+        "policy_status": {
+          "enum": [
+            "pass",
+            "blocked",
+            "not_found",
+            "not_verified"
+          ]
+        }
+      }
+    },
+    "mother_pr": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "url",
+        "title",
+        "base",
+        "head",
+        "head_sha",
+        "state"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "base": {
+          "type": "string"
+        },
+        "head": {
+          "type": "string"
+        },
+        "head_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "closed",
+            "merged",
+            "draft",
+            "not_created",
+            "unknown"
+          ]
+        },
+        "merge_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "merged_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_of_truth",
+        "engine_mode",
+        "dependencies",
+        "interfaces",
+        "references"
+      ],
+      "properties": {
+        "source_of_truth": {
+          "type": "string"
+        },
+        "engine_mode": {
+          "enum": [
+            "reference_only",
+            "contract_adapter",
+            "shared_module",
+            "isolated",
+            "blocked",
+            "not_assessed"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "changed_paths",
+        "checks",
+        "readback",
+        "limitations"
+      ],
+      "properties": {
+        "changed_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "status"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "not_tested",
+                  "not_verified",
+                  "blocked"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "commit_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
+          }
+        },
+        "readback": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_tested",
+            "not_verified"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "repository",
+          "pr_url",
+          "relationship"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "pr_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "relationship": {
+            "enum": [
+              "child",
+              "grandchild",
+              "dependency",
+              "related"
+            ]
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "discovered",
+        "audited",
+        "mother_pr_open",
+        "blocked",
+        "stale",
+        "merge_eligible",
+        "merged",
+        "post_merge_verified",
+        "not_verified"
+      ]
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
