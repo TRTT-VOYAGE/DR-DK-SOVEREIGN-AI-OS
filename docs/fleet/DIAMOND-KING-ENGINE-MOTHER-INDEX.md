@@ -51,3 +51,14 @@ The connected-account listing returned 100 repositories in the queried page: 99 
 
 - [Mother PR index JSON](./diamond-king-engine-mother-index.json)
 - [JSON Schema](./diamond-king-engine-mother-index.schema.json)
+
+## Offline validation
+
+Validate the machine-readable index and its evidence boundaries without network access:
+
+```bash
+PYTHONPATH=operations python -m unittest discover -s operations/tests -p 'test_validate_mother_index.py' -v
+PYTHONPATH=operations python operations/scripts/validate_mother_index.py
+```
+
+The validator checks repository identity uniqueness, PR URL/number consistency, commit SHA shape, merged-state evidence, safe relative paths, metadata-only relationship labels, evidence fields, and record-derived totals. It intentionally does not query GitHub or infer live technical integrations.
