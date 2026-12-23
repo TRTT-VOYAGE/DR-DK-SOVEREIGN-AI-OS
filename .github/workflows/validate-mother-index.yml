@@ -1,0 +1,36 @@
+name: Validate Diamond King Mother Index
+
+on:
+  pull_request:
+    paths:
+      - "docs/fleet/diamond-king-engine-mother-index.json"
+      - "operations/scripts/validate_mother_index.py"
+      - "operations/tests/test_validate_mother_index.py"
+      - ".github/workflows/validate-mother-index.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/fleet/diamond-king-engine-mother-index.json"
+      - "operations/scripts/validate_mother_index.py"
+      - "operations/tests/test_validate_mother_index.py"
+      - ".github/workflows/validate-mother-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Mother index unit tests
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p "test_validate_mother_index.py" -v
+      - name: Validate canonical Mother index
+        run: python operations/scripts/validate_mother_index.py
