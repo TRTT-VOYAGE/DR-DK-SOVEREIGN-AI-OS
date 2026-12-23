@@ -210,19 +210,19 @@ This is the verified **work-team responsibility map** for the exact Owner-approv
 
 ### Six-loop operating flow
 
-\`GUP — Preflight & Unify\`
+`GUP — Preflight & Unify`
 ↓
-\`TRTT-VOYAGE — Publish + ONE MAN ARMY — CRM / EPM\`
+`TRTT-VOYAGE — Publish + ONE MAN ARMY — CRM / EPM`
 ↓
-\`DIAMOND KING — Feedback & Learning\`
+`DIAMOND KING — Feedback & Learning`
 ↓
-\`CHECK → VERIFY → EVIDENCE\`
+`CHECK → VERIFY → EVIDENCE`
 ↓
-\`LOOP BOSS — Task Intake & Control\`
+`LOOP BOSS — Task Intake & Control`
 ↓
-\`SPIDER WEB — Discover & Build + OWNER REPORT\`
+`SPIDER WEB — Discover & Build + OWNER REPORT`
 ↓
-\`ABU TAHER — HUMAN OWNER\`
+`ABU TAHER — HUMAN OWNER`
 
 ### Team-to-repository routing
 
@@ -253,7 +253,7 @@ This is the verified **work-team responsibility map** for the exact Owner-approv
 - **Autonomous agents, live dispatch and production readiness:** NOT TESTED / NOT VERIFIED.
 - **Owner authority:** ABU TAHER remains the Human Owner and final review/merge authority.
 
-**Architecture distinction:** This 15-team work-cell map is not the same inventory as the 15-slot Master Blueprint. The Master Blueprint retains its reserved \`ALL-LIVE\` logical module with no repository assigned. The exact approved 15-repository work-team manifest includes two supplemental support repositories (\`TRTT-LOOP-BOSS-WORKFLOW-ENGINE\` and \`TRTT-AI-TEAM-PLATFORM\`) without changing those fixed logical slots. EPM/ERP capabilities and live automation are not claimed as implemented.
+**Architecture distinction:** This 15-team work-cell map is not the same inventory as the 15-slot Master Blueprint. The Master Blueprint retains its reserved `ALL-LIVE` logical module with no repository assigned. The exact approved 15-repository work-team manifest includes two supplemental support repositories (`TRTT-LOOP-BOSS-WORKFLOW-ENGINE` and `TRTT-AI-TEAM-PLATFORM`) without changing those fixed logical slots. EPM/ERP capabilities and live automation are not claimed as implemented.
 
 **Detailed evidence:** [15-Team / 15-Repository Mapping](loop-boss/architecture/DIAMOND-KING-15-TEAM-REPOSITORY-MAPPING.md) · [Canonical team topology](loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md) · [Machine-readable mapping](loop-boss/architecture/diamond-king-15-repository-team.json) · [Owner-approved manifest](evidence/spider-web-15-repo/pilot-manifest.json)
 
