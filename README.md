@@ -108,7 +108,7 @@ A Master PR or summary document is only an index; it does not replace the indivi
 
 - **Blueprint review:** the five topics have been reviewed as proposed operating criteria.
 - **Runtime enforcement:** `NOT TESTED` until corresponding controls, workflows and end-to-end drills are implemented and executed.
-- **Owner authority:** Abu Taher reviews and merges PRs. AI may prepare scoped changes and evidence but must not self-approve, merge, rewrite protected history or perform destructive/security-sensitive actions without the exact required authorization.
+- **Owner authority:** Abu Taher retains ownership, strategic direction, scope and revocation authority. Under the 2026-12-23 portfolio delegation, DIAMOND KING may validate, repair, re-check and merge eligible routine Trigger-authorized PRs after exact-head verification and every applicable repository/GitHub gate passes. Required human reviews, checks, permissions and branch protections remain mandatory. AI never self-approves, bypasses controls, rewrites protected history or performs separately gated destructive/security-sensitive actions.
 
 **Acceptance principle: SAFETY BEFORE EXECUTION · DEPENDENCIES BEFORE DISPATCH · EVIDENCE BEFORE CLAIMS · PRIVATE BY DEFAULT · OWNER CONTROLS RESUMPTION.**
 
@@ -124,12 +124,12 @@ This scenario defines the required response when one prompt produces a batch of 
 
 After the initial hold, classify each PR using evidence:
 
-- **INDEPENDENT — OWNER REVIEW:** its changes do not depend on the failed rule or affected governance contract; its own scope, permissions, privacy boundary, checks and dependencies have been verified.
+- **INDEPENDENT — ELIGIBILITY REVIEW:** its changes do not depend on the failed rule or affected governance contract; its own scope, permissions, privacy boundary, checks and dependencies have been verified.
 - **RULE-DEPENDENT — HOLD:** it relies on TheRules policy, permissions, schemas or interfaces that may be affected by the failure.
 - **UNKNOWN / AFFECTED — BLOCKED:** dependency impact or safety cannot yet be established.
 - **FAILED — ISOLATE:** preserve the failure evidence, identify root cause and repair through a scoped follow-up change.
 
-Only independently verified PRs may be presented to the Owner as candidates for review. **No AI agent or batch controller may merge any PR.** Abu Taher retains final review and merge authority.
+Only independently verified PRs may enter the delegated eligibility review. DIAMOND KING may merge an eligible routine Trigger-authorized PR only after exact-head verification and every applicable repository/GitHub gate passes. No batch auto-merge, self-approval or bypass is permitted; Abu Taher retains ownership, strategic authority and revocation control.
 
 ### Decision 2 — A TheRules failure does not automatically invalidate every PR
 
@@ -168,7 +168,7 @@ The 83 public PR records may be linked in a public evidence index after review. 
 
 ### Required batch state machine
 
-`PAUSE DISPATCH → HOLD MERGES → ISOLATE THE FAILURE → MAP DEPENDENCIES → AUDIT ALL PRs → REVALIDATE → OWNER REVIEW → OWNER MERGE → VERIFY`
+`PAUSE DISPATCH → HOLD MERGES → ISOLATE THE FAILURE → MAP DEPENDENCIES → AUDIT ALL PRs → REVALIDATE → REQUIRED HUMAN REVIEW (IF ENFORCED) → EXACT-HEAD GATE CHECK → ELIGIBLE DELEGATED MERGE → POST-MERGE VERIFY`
 
 No batch-wide automatic rollback. No automatic merge. No resumption based solely on a retry or a green status.
 
@@ -266,8 +266,9 @@ This section is the operational orientation reference for AI-assisted work in th
 
 **Owner: Abu Taher (TRTTVOYAGE).**
 
-- The Owner sets priorities, authorizes scoped work, reviews pull requests and alone approves merges.
-- No AI agent or automation may merge a pull request on the Owner's behalf.
+- The Owner sets priorities, authorizes scoped work and retains final strategic authority.
+- Under the portfolio delegation, DIAMOND KING may merge eligible routine Trigger-authorized PRs only after exact-head verification and all applicable repository/GitHub gates pass.
+- Required human reviews, checks, branch protections, rulesets and permissions remain mandatory; no self-approval or bypass.
 - Deployment, publishing, repository settings, secrets, destructive actions and external-service changes require the applicable explicit Owner authorization.
 - If scope, ownership, dependency or authorization is unclear, stop and request clarification.
 
@@ -296,10 +297,10 @@ The public Spider Web registry records **104 non-fork repository records returne
 
 ### Layer 3 — Governed GitOps Pipeline
 
-`Human Idea → AI Inspect & Plan → Owner Authorization → Feature Branch → Implement → Test → Pull Request + Evidence → Abu Taher Review → Owner Merge → Authorized Deploy → Post-Deploy Verify`
+`Human Idea → AI Inspect & Plan → Owner Authorization → Feature Branch → Implement → Verify → Pull Request + Evidence → Required Human Review (if enforced) → Exact-Head / Platform-Gate Check → Eligible Delegated Merge → Post-Merge Verify → Separately Authorized Deploy`
 
-- AI may inspect, plan, implement within authorization, test, document and prepare pull requests.
-- The Owner reviews and merges. AI must never merge.
+- AI may inspect, plan, implement within authorization, verify, document and prepare pull requests.
+- DIAMOND KING may execute an eligible delegated merge after exact-head validation and all required repository/GitHub gates pass. AI never self-approves or bypasses required human reviews, checks or protections.
 - Deployment happens only when explicitly authorized and available; a merged PR does not automatically prove a successful deployment.
 - Record exact repository, branch, commit SHA, changed paths, checks, PR URL and verification results.
 - Use evidence labels such as `PASS`, `FAIL`, `NOT TESTED`, `NOT VERIFIED`, `BLOCKED` and `TODO`. Never claim completion without evidence.
@@ -347,9 +348,9 @@ This visual is an ecosystem/discovery reference. It does not assert runtime inte
 
 This artwork expresses the intended TRTT Voyage portfolio architecture: 104 repositories connected through six operating responsibilities, with the crown and diamond at the centre and fire-surrounded hawks as the visual guardians. The artwork is an architectural vision, not a live inventory or proof that every repository is integrated, tested or deployed.
 
-**AI execution partner scope:** research, repository inspection, planning, implementation proposals, documentation, tests, pull-request preparation and evidence reporting. **Owner authority remains with Abu Taher:** review and merge, deployment, publishing, repository settings, secrets and external-service approvals are not transferred to the AI assistant.
+**AI execution partner scope:** research, repository inspection, planning, implementation, documentation, relevant verification, pull-request preparation, evidence reporting and eligible routine PR merges under the portfolio delegation. **Owner authority remains with Abu Taher:** ownership, strategic direction, task scope and revocation authority remain human-controlled. Deployment, publishing, repository settings, secrets and separately gated external-service/destructive actions are not transferred.
 
-**GitOps finish line:** Feature Branch → Implementation → Tests → Diff & Read-back → Owner Approval → Owner Merge → Post-Merge Verification.
+**GitOps finish line:** Feature Branch → Implementation → Exact-Head Verification → PR + Evidence → Required Human Review / Platform Gates → Eligible Delegated Merge → Post-Merge Verification.
 
 **The governed control plane for the TRTT Voyage digital ecosystem.**
 
@@ -411,7 +412,7 @@ Browse the [six-domain application workspace index](apps/workspaces/README.md) o
 5. Run relevant unit, integration, security and workflow checks where available.
 6. Review the diff, read back changed files and record exact evidence.
 7. Prepare one coherent pull request with risks, test outcomes and blockers.
-8. Wait for Owner review and merge; verify the merged commit afterward.
+8. Complete any GitHub-required human review and platform gates; execute a delegated merge only when eligible, then verify the merged commit.
 
 ### AI-OS input and output contract
 - Inputs: Owner-authorized task, repository metadata, source files, dependency information, test commands and applicable governance rules.
@@ -422,7 +423,7 @@ Browse the [six-domain application workspace index](apps/workspaces/README.md) o
 Record each relevant capability as IMPLEMENTED, PARTIAL, PLANNED, NOT TESTED or BLOCKED. Report checks as PASS, FAIL, NOT TESTED, NOT VERIFIED or BLOCKED. A README or workflow definition is not proof of a working runtime. Include branch, commit SHA, changed paths, exact test commands/results, PR URL and remaining blockers.
 
 ### Owner approval boundary
-The Owner retains merge, deployment, repository-setting, secret, destructive-operation and external-service approval. Never claim an operation succeeded without a verifiable GitHub or service result.
+The Owner retains ownership, strategic authority and revocation control. Routine PR merge execution is delegated to DIAMOND KING only when exact-head validation and all applicable repository/GitHub gates pass. Deployment, repository settings, secrets, destructive operations and external-service changes remain separately gated. Never claim success without verifiable GitHub or service evidence.
 
 ---
 
@@ -484,7 +485,7 @@ The canonical artwork is maintained in [TRTT-Spider-Web-Framework](https://githu
 
 ---
 
-## Fleet-wide Owner Authorization — 369-Repository Scope
+## Fleet-wide Owner Authorization — Delegated PR Lifecycle
 
 **Owner:** ABU TAHER  
 **AI execution assistant:** DIAMOND KING ASSISTANT  
@@ -492,8 +493,8 @@ The canonical artwork is maintained in [TRTT-Spider-Web-Framework](https://githu
 
 ABU TAHER has authorized the documented fleet-wide workflow for meaningful, repository-scoped work, including preparation of branches, commits, issues and pull requests in repositories where the connected GitHub account has the required access. This authorization becomes effective only when the Owner merges PR #626.
 
-- **Owner control:** ABU TAHER retains review and merge authority for every pull request.
-- **AI role:** DIAMOND KING ASSISTANT may prepare scoped changes and pull requests within the authorization and each repository's rules.
+- **Owner control:** ABU TAHER retains ownership, strategic direction, scope and revocation authority.
+- **AI role:** DIAMOND KING ASSISTANT may prepare, validate, repair, re-check and merge eligible routine Trigger-authorized PRs within this authorization and each repository's rules, after all required platform gates pass.
 - **Safety boundaries:** No direct push to protected/default branches, force-push, history rewrite, branch/repository deletion, permission or visibility changes, destructive actions, or disclosure of secrets/private metadata.
 - **Evidence standard:** Tests, CI, deployment and runtime status must be reported only when supported by verifiable evidence. Unrun checks remain NOT TESTED.
 - **Registry:** The verified public repository registry is maintained in [docs/fleet/public-repository-registry.csv](docs/fleet/public-repository-registry.csv). Private repository identities remain exclusively in the authorized private registry and are not reproduced here.
