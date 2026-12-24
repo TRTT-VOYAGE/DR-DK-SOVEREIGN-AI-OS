@@ -4582,7 +4582,7 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51663194692",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/17955667bacbc600aea7d845e0f379251de96e53"
       ],
-      "next_action": "DKLP-0118 is merged and default-branch merge commit 17955667bacbc600aea7d845e0f379251de96e53 is recorded. The recovery exercise example remains NOT_RUN; runtime and automatic failover/resume remain NOT_IMPLEMENTED. Continue with a new independent task only after the current 438-scope inventory boundaries and repository-specific gates are reconciled.",
+      "next_action": "Generation-8 follow-on DKLP-0124 is active: generalize current Child manifest and First-Step Gate discovery, and reconcile PR #694 merged metadata.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/693",
       "head_sha": "882a26654f4e95086dd4737d35c496f0075bfbb8",
@@ -4777,6 +4777,43 @@
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24",
       "branch": "fix/fork-force-validation-workflow-yaml-20261224"
+    },
+    {
+      "task_id": "DKLP-0124",
+      "title": "Golden Child — validate every current lineage manifest and reconcile merged Child read-back",
+      "mission_track": "LOOP_BOSS_STRUCTURE",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "ACTIVE",
+      "gate_status": "PASS",
+      "priority": "P1",
+      "generation": 8,
+      "depends_on": [
+        "DKLP-0118"
+      ],
+      "parent_task_id": "DKLP-0118",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
+      "owner_brief": "Owner idea: build a real compounding Parent → Child → Grandchild lineage where each next-generation task is distinct, dependency-linked and evidence-gated. DIAMOND KING idea: the current Golden Child validator is hard-coded to DKLP-0002 / DKLP-0007 and ignores later current manifests; PR #694 is merged on GitHub but its local manifest still says open with null merge metadata. Generalize discovery/validation for every current Child manifest and First-Step Gate, then reconcile DKLP-0118 from GitHub's exact merged PR record.",
+      "acceptance_criteria": [
+        "Discover and validate every current instances/DKLP-*.json manifest, excluding *.first-step-gate.json; retain the historical example as a separate HISTORICAL fixture.",
+        "Discover every instances/DKLP-*.first-step-gate.json file and validate the canonical ten checks, safety authority fields, task identity and matching Child PR URL.",
+        "Reject duplicate task IDs, filename/manifest identity mismatches, orphan First-Step Gates and invalid open-versus-merged PR metadata.",
+        "Reconcile DKLP-0118.json to GitHub PR #694: source head 882a26654f4e95086dd4737d35c496f0075bfbb8, merge commit 17955667bacbc600aea7d845e0f379251de96e53, merged_at 2026-12-24T20:47:14Z.",
+        "Add deterministic offline regression tests for dynamic discovery, merged metadata, open metadata, gate matching and orphan/duplicate rejection.",
+        "Keep validation network-free and read-only; do not dispatch workflows, deploy, publish, activate runtime or introduce automatic PR fan-out/merge.",
+        "Run exact-head Golden Child lineage validation and regression workflow; read back all changed files."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/17955667bacbc600aea7d845e0f379251de96e53",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/instances/DKLP-0118.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/validate_lineage.py",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+      ],
+      "next_action": "Create one scoped generation-8 Child PR from current main, generalize offline lineage validation and correct the DKLP-0118 merged manifest; wait for exact-head checks before any merge.",
+      "pr_url": null,
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
     }
   ],
   "private_repositories": [
