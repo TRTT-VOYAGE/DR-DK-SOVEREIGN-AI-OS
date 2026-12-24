@@ -4,7 +4,9 @@ import copy
 import json
 import unittest
 
-from validate_lineage import HISTORICAL_PATH, CURRENT_PATH, GATE_PATH, RECONCILIATION_GATE_PATH, validate, validate_manifest, validate_gate, validate_reconciliation_gate
+from pathlib import Path
+import tempfile
+from validate_lineage import HISTORICAL_PATH, CURRENT_PATH, GATE_PATH, RECONCILIATION_GATE_PATH, INSTANCES_DIR, validate, validate_manifest, validate_gate, validate_reconciliation_gate, validate_manifest_dynamic, validate_gate_dynamic, validate_instances, discover_current_manifests, discover_first_step_gates
 
 
 class GoldenChildLineageTests(unittest.TestCase):
@@ -13,6 +15,8 @@ class GoldenChildLineageTests(unittest.TestCase):
         self.historical = json.loads(HISTORICAL_PATH.read_text(encoding="utf-8"))
         self.gate = json.loads(GATE_PATH.read_text(encoding="utf-8"))
         self.reconciliation_gate = json.loads(RECONCILIATION_GATE_PATH.read_text(encoding="utf-8"))
+        self.current_0118 = json.loads((INSTANCES_DIR / "DKLP-0118.json").read_text(encoding="utf-8"))
+        self.gate_0118 = json.loads((INSTANCES_DIR / "DKLP-0118.first-step-gate.json").read_text(encoding="utf-8"))
 
     def test_current_and_historical_records_pass(self):
         self.assertEqual(validate(), [])
@@ -98,6 +102,47 @@ class GoldenChildLineageTests(unittest.TestCase):
         record["evidence"]["runtime"] = "PASS"
         self.assertTrue(any("runtime must remain NOT TESTED" in item for item in validate_manifest(record)))
 
+
+    def test_dynamic_discovery_validates_every_current_manifest_and_gate(self):
+        self.assertEqual(validate_instances(INSTANCES_DIR), [])
+        manifest_ids = [path.name[:-5] for path in discover_current_manifests(INSTANCES_DIR)]
+        gate_ids = [path.name.split(".", 1)[0] for path in discover_first_step_gates(INSTANCES_DIR)]
+        self.assertIn("DKLP-0118", manifest_ids)
+        self.assertIn("DKLP-0118", gate_ids)
+        self.assertIn("DKLP-0124", manifest_ids)
+        self.assertIn("DKLP-0124", gate_ids)
+
+    def test_dynamic_manifest_rejects_open_pr_merge_metadata(self):
+        record = copy.deepcopy(self.current_0118)
+        record["pull_request"]["state"] = "open"
+        record["pull_request"]["merge_commit_sha"] = "1" * 40
+        record["pull_request"]["merged_at"] = None
+        self.assertTrue(any("unmerged Child PR must not claim merge metadata" in item for item in validate_manifest_dynamic(record)))
+
+    def test_dynamic_merged_manifest_requires_source_head_and_merge_sha(self):
+        record = copy.deepcopy(self.current_0118)
+        record["pull_request"]["head_sha"] = None
+        self.assertTrue(any("source head SHA" in item for item in validate_manifest_dynamic(record)))
+        record["pull_request"]["head_sha"] = "882a26654f4e95086dd4737d35c496f0075bfbb8"
+        record["pull_request"]["merge_commit_sha"] = None
+        self.assertTrue(any("merge_commit_sha" in item for item in validate_manifest_dynamic(record)))
+
+    def test_dynamic_gate_must_match_manifest_pr_url(self):
+        gate = copy.deepcopy(self.gate_0118)
+        gate["child_pr_url"] = "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/999"
+        self.assertTrue(any("child_pr_url must match" in item for item in validate_gate_dynamic(gate, self.current_0118)))
+
+    def test_dynamic_gate_rejects_missing_authority_boundary(self):
+        gate = copy.deepcopy(self.gate_0118)
+        gate["authority"]["deploy_allowed"] = True
+        self.assertTrue(any("must not grant deploy_allowed" in item for item in validate_gate_dynamic(gate, self.current_0118)))
+
+    def test_discovery_rejects_orphan_gate(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            gate_path = Path(temp_dir) / "DKLP-0999.first-step-gate.json"
+            gate_path.write_text(json.dumps(self.gate_0118), encoding="utf-8")
+            errors = validate_instances(Path(temp_dir))
+        self.assertTrue(any("orphan First-Step Gate" in item for item in errors))
 
 if __name__ == "__main__":
     unittest.main()
