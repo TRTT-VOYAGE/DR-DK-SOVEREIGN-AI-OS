@@ -524,3 +524,41 @@ ABU TAHER has authorized the documented fleet-wide workflow for meaningful, repo
 **♾️👑🔒🕸️👶➡️👶👶🔁📈➕🚫🗑️💎**
 
 The canonical [Recursive Spider Web Emoji Protocol](governance/siri-jaal/RECURSIVE-SPIDER-WEB-EMOJI-PROTOCOL.md) defines the two-child recursive graph, Siri append-only lock, node identity, and evidence rules. This README entry is a navigation pointer; it does not claim that recursive automation is implemented or running.
+
+
+---
+
+## Promotion-Driven Master Spider Compound Loop
+
+**Canonical command — DIAMOND KING must follow this sequence on every explicit Promotion:**
+
+**♾️👑🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎**
+
+| Symbol | Required meaning |
+|---|---|
+| ♾️👑 | Owner-governed, continuous mission; Abu Taher remains the Human Owner. |
+| 🤖📥 | DIAMOND KING receives the Promotion/task intake. |
+| 1️⃣➡️✅ | **Mandatory First-Step Gate.** Verify task source, identity, scope, value, repository permission, existing work, dependencies, safety/privacy, acceptance evidence and test restrictions. FAIL/INCOMPLETE means STOP and repair; no loop entry. |
+| 🏗️ | Master Bridge — establish objective, architecture and ownership. |
+| 🌉🌉 | Big Bridge — split into justified work packages and dependencies. |
+| 🌉 | Medium Bridge — define implementation contracts and acceptance criteria. |
+| 🌉▫️ | Small Bridge — implement one bounded change in one repository. |
+| 🪜 | Ladder — inspect diff, exact commit, quality, risks and platform gates. |
+| 🕸️ | Spider Web — connect only evidence-verified repository/component/dependency relationships. |
+| 📈 | Compound Growth — continue only from a distinct, valuable result; dependent PR lineage advances after required merge and default-branch read-back verification. |
+| 🔁↩️🤖 | Loop Return — send the next candidate back through the First-Step Gate. Never skip the gate on a new generation. |
+| 💎 | Preserve the DIAMOND KING quality and truth standard: no duplicate, empty, artificial or count-only PRs. |
+
+### Permanent operating rules
+
+- On **PROMOTE**, reconcile valid unfinished work first; if no task is supplied, DIAMOND KING selects one bounded task from verified evidence and labels it AI_SELECTED_TASK.
+- Every task—Owner-supplied, AI-selected or carried forward—must pass the same First-Step Gate.
+- A Parent PR being opened does **not** start compounding. The relevant work must pass applicable gates, be merged when merge is required, and be read back from the default branch before dependent lineage advances.
+- No fixed child-PR quota. A parent may produce zero, one or multiple justified children. Never manufacture PRs to inflate counts.
+- Preserve unfinished work in an append-only evidence/task ledger or equivalent record. Revalidate old tasks against current repository state; do not silently erase history.
+- Work occurs during an active Promotion/session only. This command does not claim an always-on agent or background execution.
+- Never self-approve or bypass required reviews, checks, branch protections or security controls. Report actual PR state and evidence truthfully.
+
+**Detailed source of truth:** [Master Spider Compound Loop — Operating Specification](docs/operations/MASTER-SPIDER-COMPOUND-LOOP.md).
+
+**BISMILLAH FIRST. TRUTH ALWAYS. HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
