@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Four-Pillar Manual Recovery Exercise Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "record_id", "task_id", "repository", "playbook_id",
+    "playbook_merge_commit", "scenario_id", "expected_route", "observed_route",
+    "exercise_status", "mode", "observed_on", "recorded_by_role", "checkpoint",
+    "evidence_refs", "owner_gate", "resume_authorized", "safety", "hold_reason"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "record_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "pattern": "^DKLP-[0-9]{4}$"},
+    "repository": {"const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"},
+    "playbook_id": {"const": "TRTT-LOOP-BOSS-FOUR-PILLAR-MANUAL-RECOVERY-001"},
+    "playbook_merge_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "expected_route": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+    "observed_route": {"type": ["array", "null"], "items": {"type": "string"}},
+    "exercise_status": {"enum": ["NOT_RUN", "PASS", "FAIL", "BLOCKED", "NOT_VERIFIED"]},
+    "mode": {"const": "MANUAL_ONLY"},
+    "observed_on": {"type": "string", "format": "date"},
+    "recorded_by_role": {"type": "string", "minLength": 1},
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "repository", "branch", "head_sha", "evidence_ref", "verified_at"],
+      "properties": {
+        "task_id": {"type": ["string", "null"]},
+        "repository": {"type": ["string", "null"]},
+        "branch": {"type": ["string", "null"]},
+        "head_sha": {"type": ["string", "null"]},
+        "evidence_ref": {"type": ["string", "null"]},
+        "verified_at": {"type": ["string", "null"]}
+      }
+    },
+    "evidence_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "owner_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence_ref"],
+      "properties": {
+        "status": {"enum": ["NOT_REQUESTED", "PENDING", "APPROVED", "REJECTED"]},
+        "evidence_ref": {"type": ["string", "null"]}
+      }
+    },
+    "resume_authorized": {"const": false},
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["automatic_failover", "automatic_resume", "runtime"],
+      "properties": {
+        "automatic_failover": {"const": false},
+        "automatic_resume": {"const": false},
+        "runtime": {"const": "NOT_IMPLEMENTED"}
+      }
+    },
+    "hold_reason": {"type": ["string", "null"]}
+  }
+}
