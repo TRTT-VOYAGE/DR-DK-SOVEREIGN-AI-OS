@@ -93,7 +93,10 @@
           "type": "string"
         },
         "head_sha": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^[a-f0-9]{40}$"
         },
         "state": {
