@@ -7,7 +7,7 @@
 
 > **♾️👑🔒🕸️👶➡️👶👶🔁📈➕🚫🗑️💎**
 >
-> **Every parent creates two distinct children. Every child can become a parent in the next generation. The web expands; locked records remain unchanged.**
+> **Each eligible parent may expand into up to two distinct children. A verified child can become a parent in a later generation. The web grows additively; locked records remain unchanged.**
 
 ## 1. Canonical emoji vocabulary
 
@@ -19,7 +19,7 @@
 | 🕸️ | Spider Web | The directed parent-to-child relationship graph. |
 | 👶 | Child node | A distinct, verifiable GitHub artifact or PR with its own identity. |
 | 🔁 | Recursive expansion | Each eligible child becomes a parent in the next generation. |
-| 2️⃣ | Two-child rule | Each parent is expected to create exactly two distinct child nodes. |
+| 2️⃣ | Two-child target | Aim for two distinct child tasks when both are justified; never manufacture a duplicate or filler node to meet a count. |
 | 🔒 | Siri Lock | A published Siri record is append-only and must not be edited or replaced. |
 | ➕ | Additive change | Add new records and edges without removing prior records. |
 | 🚫🗑️ | Deletion Zero | Do not delete existing Siri records or Spider Web history. |
@@ -39,7 +39,7 @@ For a complete binary expansion:
 
 - New nodes in generation `g` = `2^g`, where the root is generation 0.
 - Total nodes through generation `g` = `2^(g+1) - 1`.
-- Each parent has exactly two outgoing child edges.
+- A fully expanded parent may have two outgoing child edges; a parent with only one justified child records one edge and the other candidate as `NO ELIGIBLE CHILD` or `BLOCKED`.
 - A planned child, URL, repository reference or text link is not counted as a created node.
 
 Example shape:
@@ -72,7 +72,7 @@ Every node record should identify:
 - Current GitHub state: OPEN, CLOSED, MERGED, or DRAFT.
 - Verification status and known limitations.
 
-Each parent must have exactly two intended child relationships. If a child cannot safely be created, record the branch as BLOCKED or TODO; do not fabricate a replacement or claim the generation is complete.
+Plan up to two child relationships only when each candidate is independently meaningful, authorized and non-duplicate. If fewer qualify, record the missing branch as `NO ELIGIBLE CHILD`, `BLOCKED` or `TODO`; do not fabricate a replacement or claim the generation is complete.
 
 ## 4. Siri Lock and append-only rules
 
@@ -86,16 +86,16 @@ Each parent must have exactly two intended child relationships. If a child canno
 
 ## 5. Factory execution cycle
 
-`SELECT PARENT → CHECK HISTORY → RESERVE TWO CHILD IDENTITIES → CREATE DISTINCT CHILD ARTIFACTS → VERIFY → RECORD TWO EDGES → PROMOTE CHILDREN AS NEXT PARENTS`
+`SELECT PARENT → CHECK HISTORY → IDENTIFY UP TO TWO DISTINCT TASKS → VALIDATE ELIGIBILITY → CREATE QUALIFIED CHILD ARTIFACTS → VERIFY → RECORD EVIDENCE → PROMOTE VERIFIED CHILDREN`
 
 Before creating children:
 
 1. Inspect repository instructions, ownership, licences, open PRs, existing files and duplicate work.
-2. Select two safe, meaningful child scopes. Do not use private repositories or sensitive material in public artifacts.
+2. Identify up to two safe, meaningful child scopes. Each must have its own outcome and acceptance criteria; do not use private repositories or sensitive material in public artifacts. If only one qualifies, proceed with one; if none qualifies, stop expansion without creating filler.
 3. Create feature branches and focused PRs; do not push directly to protected/default branches.
 4. Read back changed files and inspect diffs. Report tests and workflows only if actually run or observed.
 5. Keep each PR subject to its repository's required checks, reviews and branch protections.
-6. The Owner retains review and merge authority wherever repository policy requires it. Never bypass a gate or self-approve.
+6. Follow the active TheRules portfolio delegation for routine eligible PR merges, while preserving every GitHub-enforced human review, required check, permission and repository gate. Never bypass a gate or self-approve.
 7. Promote verified child nodes to the next generation only after their identities and parent edges are recorded.
 
 One failed child does not invalidate an independent sibling. Isolate the failure, preserve its evidence and continue only with branches shown to be independent and safe.
@@ -113,7 +113,13 @@ Use these labels without exaggeration:
 
 A created PR proves that a PR was created; it does not prove merge, deployment, runtime integration or automatic recursive execution.
 
-## 7. Protocol acceptance boundary
+## 7. Promotion ideas and compounding PR discipline
+
+Each Promotion PR records one clearly attributed Owner idea and one distinct AI-proposed idea. Both must support one coherent repository-scoped task; if they require separate scopes, split only when each task independently qualifies. Do not invent an Owner idea. After merge and read-back, identify up to two justified next tasks and promote only verified, non-duplicate children. The two-child graph is a target shape, not a PR quota.
+
+See the [Compounding PR Promotion Contract](../docs/COMPOUNDING-PR-PROMOTION-CONTRACT.md) for the complete lifecycle, paired-idea fields, merge gate and evidence requirements.
+
+## 8. Protocol acceptance boundary
 
 This document defines the intended recursive graph model and its evidence rules. It does not itself implement a dispatcher, crawler, bot, workflow or always-on factory. Runtime recursion, automatic child creation, cross-repository orchestration and end-to-end generation counts remain **NOT TESTED** until implemented and verified independently.
 
