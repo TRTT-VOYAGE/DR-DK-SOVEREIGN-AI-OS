@@ -1,0 +1,25 @@
+name: Four-Pillar Manual Recovery Playbook Validation
+
+on:
+  pull_request:
+    paths:
+      - "loop-boss/resilience/recovery-playbook.json"
+      - "loop-boss/resilience/validate_recovery_playbook.py"
+      - "loop-boss/tests/test_recovery_playbook.py"
+      - ".github/workflows/four-pillar-recovery-playbook.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manual recovery scenarios
+        run: python loop-boss/resilience/validate_recovery_playbook.py
+      - name: Run recovery playbook regression tests
+        run: python -m unittest loop-boss/tests/test_recovery_playbook.py -v
