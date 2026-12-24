@@ -33,7 +33,12 @@ def _text(value: Any, maximum: int) -> bool:
 
 
 def _safe_relative_path(path: Any) -> bool:
-    if not _text(path, 500) or path.startswith("/") or "\\" in path:
+    if (
+        not _text(path, 500)
+        or any(ord(ch) < 32 or ord(ch) == 127 for ch in path)
+        or path.startswith("/")
+        or "\\" in path
+    ):
         return False
     parts = path.split("/")
     return all(part not in {"", ".", ".."} for part in parts)
