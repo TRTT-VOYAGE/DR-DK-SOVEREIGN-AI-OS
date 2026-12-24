@@ -248,6 +248,120 @@
     "inventory_boundary": {
       "type": "string",
       "minLength": 1
+    },
+    "compounding_pr_rules": {
+      "type": "object",
+      "description": "Owner-governed compounding PR generation policy.",
+      "additionalProperties": true
+    },
+    "spider_web_linking_contract": {
+      "type": "object",
+      "description": "Owner-defined Spider Web navigation and cross-repository PR-reference contract centered on Mother PR #682.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "purpose",
+        "center",
+        "node_definition",
+        "edge_definition",
+        "rules",
+        "reference_format",
+        "notification_semantics",
+        "registry_requirements",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "center": {
+          "type": "object",
+          "required": [
+            "repository",
+            "mother_pr_number",
+            "mother_pr_url",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+            },
+            "mother_pr_number": {
+              "const": 682
+            },
+            "mother_pr_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
+            }
+          }
+        },
+        "node_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reference_format": {
+          "type": "object",
+          "required": [
+            "mother",
+            "parent",
+            "child"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mother": {
+              "type": "string",
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682"
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "child": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "notification_semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_requirements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
