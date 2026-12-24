@@ -3,7 +3,7 @@ import {mkdtemp, mkdir, readFile, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
-import {createFileEventStore} from "../agent-bridge/file-event-store.mjs";
+import {createFileEventStore} from "../../engine/agent-bridge/file-event-store.mjs";
 
 const EVENT = /^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$/;
 
