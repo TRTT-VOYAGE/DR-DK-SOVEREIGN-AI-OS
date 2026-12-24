@@ -4275,7 +4275,7 @@
       "title": "FORK_FORCE — add deterministic inventory validation to Spider Web/LOOP",
       "mission_track": "FORK_FORCE_332",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "ACTIVE",
+      "status": "DONE",
       "gate_status": "PASS",
       "priority": "P1",
       "generation": 1,
@@ -4297,9 +4297,52 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/AGENTS.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/governance/docs/OWNER-MEMORY-AND-GITHUB-RULES.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/SECURITY.md"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/SECURITY.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/688",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/61ba6b3154c1295c71b148b121acfb6b7dfe279b",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51652048718",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51652048673",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51652048664"
       ],
-      "next_action": "Create a scoped feature branch from current main, add the deterministic offline validator/schema/tests/read-only workflow and open one central Child PR linked to Mother PR #682. Do not modify any fork or upstream repository.",
+      "next_action": "DKLP-0113 is queued: run metadata-only GitHub GETs for all 332 listed forks, capture parent/source IDs and repository/parent licence metadata, reconcile 332/332 coverage, and keep provenance, code inspection and runtime integration NOT_ASSESSED until separate gates.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/688",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "1fbb6fd79640dbc86a806cf16bb4e403586b9bfb",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24",
+      "merge_commit_sha": "61ba6b3154c1295c71b148b121acfb6b7dfe279b",
+      "merged_at": "2026-12-24T19:22:55Z"
+    },
+    {
+      "task_id": "DKLP-0113",
+      "title": "FORK_FORCE — verify parent/source and GitHub licence metadata for 332 forks",
+      "mission_track": "FORK_FORCE_332",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 2,
+      "depends_on": [
+        "DKLP-0112"
+      ],
+      "parent_task_id": "DKLP-0112",
+      "owner_brief": "The central 332-row FORK_FORCE discovery manifest and its offline validation are merged. Perform metadata-only GET verification for every listed fork to capture parent/source repository identities, stable IDs and repository/parent GitHub licence metadata, then reconcile coverage in a separate evidence artifact.",
+      "acceptance_criteria": [
+        "Fetch current repository metadata for all 332 manifest entries using read-only GET requests only.",
+        "Verify each repository still exists, is fork=true, public, and record its current default branch and archived state.",
+        "Record parent and source full names plus stable repository IDs where returned; leave missing or failed results explicitly PENDING.",
+        "Record repository and parent GitHub licence SPDX/name/URL metadata where available; null or NOASSERTION remains unresolved, not a legal conclusion.",
+        "Reconcile exactly 332 rows, unique names/IDs, fetched/failed/pending totals and source manifest timestamp.",
+        "Do not inspect or copy repository source code, modify any fork or upstream, open PRs in forks, change default branches, or enable runtime.",
+        "Keep provenance/authorship, commercial rights, security review and technical integration NOT_ASSESSED until separate gates pass."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/686",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/688",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/validation/validate_fork_inventory.py"
+      ],
+      "next_action": "Run a bounded read-only metadata audit in batches; produce a parent/source/licence evidence map and reconcile all 332 records. No fork/upstream writes or code reuse.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
