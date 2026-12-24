@@ -6,7 +6,7 @@
   "control_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
   "parent_mother_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649",
   "snapshot_at": "2026-12-24",
-  "scope_note": "This is a reconciled index of thirty-five repository-specific Mother PRs found in the current audited scope. It includes upstream forks as metadata-only nodes and is not a complete fleet inventory or proof of 104/104 onboarding.",
+  "scope_note": "This is a reconciled index of thirty-six repository-specific Mother PRs found in the current audited scope. It includes upstream forks as metadata-only nodes and is not a complete fleet inventory or proof of 104/104 onboarding.",
   "inventory_snapshot": {
     "source": "GitHub connected-account repository listing, owner TRTT-VOYAGE, page_size 100, page_offset 0",
     "accessible_repositories": 100,
@@ -17,9 +17,9 @@
     "target_completion": "NOT VERIFIED"
   },
   "totals": {
-    "mother_prs": 35,
+    "mother_prs": 36,
     "merged": 31,
-    "open": 4,
+    "open": 5,
     "closed_unmerged": 0
   },
   "relationship_boundary": {
@@ -1475,6 +1475,49 @@
         "duplicate_search": "PASS",
         "workflow_runs": [],
         "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "governance": {
+        "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO",
+        "repository_id": 1472071347,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": false
+      },
+      "mother_pr": {
+        "number": 16,
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO/pull/16",
+        "title": "docs(engine): register Diamond Gift Studio as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "20456d55fb054d2f6ca2955b4f9a7fa3a2de8db0"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [
+          {
+            "context": "Vercel",
+            "state": "pending"
+          }
+        ],
         "reviews": [],
         "automated_tests": "NOT RUN",
         "branch_protection": "NOT VERIFIED",
