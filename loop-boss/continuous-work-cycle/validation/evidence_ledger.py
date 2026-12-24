@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 VALID_STATUSES = {
-    "PASS", "FAIL", "NOT TESTED", "NOT VERIFIED", "BLOCKED", "TODO",
+    "PASS", "IN_PROGRESS", "FAIL", "NOT TESTED", "NOT VERIFIED", "BLOCKED", "TODO",
     "HOLD", "WAITING FOR OWNER", "WAITING_FOR_PLATFORM",
 }
 VALID_EVENT_TYPES = {"CHECKPOINT", "SUPERSEDE"}
