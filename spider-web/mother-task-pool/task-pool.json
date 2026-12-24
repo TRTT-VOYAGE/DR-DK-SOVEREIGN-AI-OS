@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "DKLP-20261224-001",
+  "promotion_id": "T-15",
+  "mother_pr_policy": {
+    "never_merge": true,
+    "never_close": true,
+    "branch_is_permanent": true,
+    "children_branch_from_default": true,
+    "mother_pr_url": null
+  },
+  "target_repositories": [
+    "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+    "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+    "TRTT-VOYAGE/TheRules",
+    "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+    "TRTT-VOYAGE/ABU-TAHER"
+  ],
+  "inventory_boundary": "Owner-declared portfolio target is 104 public repositories; this registry's six priority repositories are not proof that all 104 are technically connected. Private repository identifiers are intentionally excluded.",
+  "mission_tracks": [
+    {
+      "track_id": "LOOP_BOSS_STRUCTURE",
+      "title": "DIAMOND KING LOOP BOSS foundation",
+      "goal": "Build durable task intake, First-Step Gate, Parent/Golden Child lineage, evidence and safe loop handoff.",
+      "status": "ACTIVE"
+    },
+    {
+      "track_id": "MASTER_BLUEPRINT",
+      "title": "TheRules Master Blueprint development",
+      "goal": "Reconcile the proposed Master Blueprint with current governance, chain and evidence contracts.",
+      "status": "QUEUED"
+    },
+    {
+      "track_id": "SPIDER_WEB_104",
+      "title": "104 public repository Spider Web readiness",
+      "goal": "Audit public repository identity and permissions, then prove technical connections in bounded pilots.",
+      "status": "QUEUED"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "DKLP-0001",
+      "title": "Establish the permanent Mother Task Pool",
+      "mission_track": "LOOP_BOSS_STRUCTURE",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "ACTIVE",
+      "gate_status": "PASS",
+      "priority": "P0",
+      "generation": 0,
+      "depends_on": [],
+      "parent_task_id": null,
+      "owner_brief": "Create a never-merge Mother PR containing a durable task registry and append-only event history. Preserve every Owner brief, task ID, dependency, PR lineage, evidence reference, blocker and next action.",
+      "acceptance_criteria": [
+        "A dedicated Mother PR is open and explicitly marked never-merge.",
+        "The task pool is stored in the Mother PR branch, not only in chat.",
+        "The registry has stable task IDs, mission tracks, dependencies, status, acceptance criteria and evidence references.",
+        "An append-only event log has a verifiable SHA-256 hash chain.",
+        "A validator rejects duplicate IDs, missing dependencies, dependency cycles and invalid event hashes.",
+        "Golden Child PRs branch from their target repository default branch and reference the Mother PR."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/679",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/680",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/681"
+      ],
+      "next_action": "Open the dedicated Mother PR, record its URL, and verify all registry files on the Mother branch.",
+      "pr_url": null,
+      "parent_pr_url": null,
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0002",
+      "title": "Connect Golden Child PR intake to the First-Step Gate and task lineage",
+      "mission_track": "LOOP_BOSS_STRUCTURE",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P0",
+      "generation": 1,
+      "depends_on": [
+        "DKLP-0001"
+      ],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "Build the first Golden Child workflow from the permanent Mother registry. Each Child must carry a stable task ID, Mother PR URL, parent lineage, repository scope, gate evidence and exact-head validation record.",
+      "acceptance_criteria": [
+        "A Child PR references the Mother PR and exactly one task ID.",
+        "The First-Step Gate checks identity, permissions, scope, duplicates, dependencies, risk, privacy and acceptance criteria.",
+        "A Child PR is created from the target repository default branch, not from the Mother branch.",
+        "No dependent next-generation Child starts before merge and exact default-branch read-back."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/678"
+      ],
+      "next_action": "Inspect existing First-Step Gate and Golden Child contracts; identify the smallest missing implementation before opening a Child PR.",
+      "pr_url": null,
+      "parent_pr_url": null,
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0003",
+      "title": "Reconcile TheRules Master Blueprint with current LOOP BOSS contracts",
+      "mission_track": "MASTER_BLUEPRINT",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 1,
+      "depends_on": [
+        "DKLP-0001"
+      ],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "Audit the proposed Master Architecture Blueprint, current Owner portfolio delegation and the implemented offline chain/evidence contracts. Preserve proposed versus approved versus implemented distinctions.",
+      "acceptance_criteria": [
+        "The current Blueprint status and Owner review state are read back.",
+        "Conflicting or stale governance instructions are identified with exact paths.",
+        "The First-Step Gate, Mother/Child lineage and merge/read-back rules are reconciled without weakening GitHub controls.",
+        "Every claim is labelled DESIGNED, IMPLEMENTED, TESTED, VERIFIED or NOT VERIFIED as applicable."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TheRules"
+      ],
+      "next_action": "Inspect the current Blueprint, delegation document and registry contract; record exact conflicts before proposing edits.",
+      "pr_url": null,
+      "parent_pr_url": null,
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0004",
+      "title": "Run a permission and technical-connection pilot for the 104-public-repository Spider Web",
+      "mission_track": "SPIDER_WEB_104",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 1,
+      "depends_on": [
+        "DKLP-0001",
+        "DKLP-0003"
+      ],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "Start from the public metadata inventory, verify repository identity and actual permissions, then select one low-risk public pilot to prove a technical connection. Do not expose private repository metadata.",
+      "acceptance_criteria": [
+        "Public repository inventory is reconciled against stable GitHub repository IDs.",
+        "Read/write permissions are checked per pilot repository and are not inferred from organization membership.",
+        "One pilot connection is implemented and read back with reproducible evidence.",
+        "Edge type is explicitly classified as portfolio_listing, technical_dependency, api_integration or runtime_integration.",
+        "No claim of 104/104 technical integration is made before per-repository evidence exists."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY"
+      ],
+      "next_action": "Reconcile the existing 104-node metadata snapshot and permission evidence; choose one safe pilot only after First-Step Gate PASS.",
+      "pr_url": null,
+      "parent_pr_url": null,
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0005",
+      "title": "Verify CRM interaction backup download and restore round-trip",
+      "mission_track": "LOOP_BOSS_STRUCTURE",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P2",
+      "generation": 1,
+      "depends_on": [
+        "DKLP-0001"
+      ],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "After the merged backup wiring fix, inspect the existing test harness and verify the actual browser download/import round-trip for interaction records. Do not infer browser behavior from a passing unit test.",
+      "acceptance_criteria": [
+        "The merged main-branch implementation is read back.",
+        "A browser-capable test harness and safe fixture are confirmed before execution.",
+        "Backup download and restore preserve interaction records in a reproducible test.",
+        "Untested browser or publication behavior remains explicitly NOT TESTED."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/69"
+      ],
+      "next_action": "Inspect CRM test tooling and current main implementation; do not trigger publication or deployment.",
+      "pr_url": null,
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/69",
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0006",
+      "title": "Audit TheRules shard registry path and materialization contract",
+      "mission_track": "MASTER_BLUEPRINT",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P2",
+      "generation": 1,
+      "depends_on": [
+        "DKLP-0001"
+      ],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "Recheck the reported shard path and materialization concern against the current TheRules default branch. Record exact paths and API results before deciding whether a code or documentation repair is warranted.",
+      "acceptance_criteria": [
+        "The referenced shard path is checked on the current default branch.",
+        "The materialization contract is compared with actual files and references.",
+        "Any proposed fix is bounded and does not expose private repository metadata.",
+        "No defect is claimed unless reproduced with exact evidence."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TheRules"
+      ],
+      "next_action": "Perform a fresh read-only path and reference audit before changing status from QUEUED.",
+      "pr_url": null,
+      "parent_pr_url": null,
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    }
+  ]
+}
