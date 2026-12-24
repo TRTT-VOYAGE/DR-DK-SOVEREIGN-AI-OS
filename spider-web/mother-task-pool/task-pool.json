@@ -261,9 +261,12 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/8e9bc32df272fab530ea53ae82e3536e1ed34b60",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/instances/DKLP-0002.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/loop-boss-dklp-0007-merged-manifest-evidence-20261224/spider-web/golden-child/instances/DKLP-0007.first-step-gate.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/loop-boss-dklp-0007-merged-manifest-evidence-20261224/spider-web/golden-child/instances/DKLP-0007.first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51607360800",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51607360880",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51607360835"
       ],
-      "next_action": "PR #684 is OPEN. Await automatic exact-head GitHub Actions validation and review; keep the Child open and do not merge without explicit Owner approval.",
+      "next_action": "Exact-head lineage validation, independent code review gate and truth/rules/syntax merger scenario all PASS for PR #684 head c2669449560df31d4e293356b5a49411fe097ab. Await human review/Owner decision; keep PR open and do not merge without explicit approval.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
       "head_sha": "c2669449560df31b1bd04eea0ed242c67b379e55",
