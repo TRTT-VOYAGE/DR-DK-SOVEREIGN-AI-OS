@@ -135,5 +135,33 @@ class ToolCallAuthorizerTests(unittest.TestCase):
         self.assertTrue(all(code.replace("_", "").isalnum() for code in result["reason_codes"]))
 
 
+    def test_preflight_is_deterministic_and_does_not_mutate_inputs(self):
+        candidate = call()
+        scope = policy()
+        candidate_before = copy.deepcopy(candidate)
+        scope_before = copy.deepcopy(scope)
+
+        first = authorize_tool_call(candidate, scope)
+        second = authorize_tool_call(candidate, scope)
+
+        self.assertEqual(first, second)
+        self.assertEqual(candidate, candidate_before)
+        self.assertEqual(scope, scope_before)
+
+        malformed_candidate = call()
+        malformed_candidate["unexpected"] = {"nested": ["value"]}
+        malformed_scope = {
+            "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
+            "allowed_path_prefixes": ["docs"],
+            "unexpected": True,
+        }
+        malformed_candidate_before = copy.deepcopy(malformed_candidate)
+        malformed_scope_before = copy.deepcopy(malformed_scope)
+
+        authorize_tool_call(malformed_candidate, malformed_scope)
+        self.assertEqual(malformed_candidate, malformed_candidate_before)
+        self.assertEqual(malformed_scope, malformed_scope_before)
+
+
 if __name__ == "__main__":
     unittest.main()
