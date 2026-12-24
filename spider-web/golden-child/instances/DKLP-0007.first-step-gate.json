@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "DKLP-0007",
+  "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "repository_id": 1475803227,
+  "base_branch": "main",
+  "base_sha": "8e9bc32df272fab530ea53ae82e3536e1ed34b60",
+  "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+  "child_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684",
+  "overall_status": "PASS",
+  "observed_on": "2026-12-24",
+  "checks": [
+    {
+      "id": "source_identity",
+      "status": "PASS",
+      "evidence_refs": [
+        "Owner Promotion command ♾️👑✅💎🤖✅ for this work cycle.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684"
+      ]
+    },
+    {
+      "id": "owner_authorization",
+      "status": "PASS",
+      "evidence_refs": [
+        "Owner authorized continuation and separately authorized merge of predecessor PR #683; this gate grants no merge authority for PR #684.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683"
+      ]
+    },
+    {
+      "id": "repository_identity_and_access",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://api.github.com/repos/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684"
+      ]
+    },
+    {
+      "id": "bounded_scope_and_allowed_paths",
+      "status": "PASS",
+      "evidence_refs": [
+        "PR #684 scope is limited to manifest, schema, validator, tests and reconciliation gate evidence.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684"
+      ]
+    },
+    {
+      "id": "existing_work_and_duplicate_check",
+      "status": "PASS",
+      "evidence_refs": [
+        "Open PR inventory before creation contained only Mother PR #682; no DKLP-0007 Child existed.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684"
+      ]
+    },
+    {
+      "id": "dependencies_and_base_freshness",
+      "status": "PASS",
+      "evidence_refs": [
+        "Branch created from main; base SHA equals predecessor merge commit 8e9bc32df272fab530ea53ae82e3536e1ed34b60.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/8e9bc32df272fab530ea53ae82e3536e1ed34b60"
+      ]
+    },
+    {
+      "id": "privacy_security_and_provenance",
+      "status": "PASS",
+      "evidence_refs": [
+        "Only public PR metadata and repository source files used; no private repository metadata, credentials, secrets or customer data added.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684"
+      ]
+    },
+    {
+      "id": "observable_acceptance_criteria",
+      "status": "PASS",
+      "evidence_refs": [
+        "PR #683 merged=true; exact source head, merge commit and merged_at were read from GitHub; 11 changed paths were fetched from main.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/8e9bc32df272fab530ea53ae82e3536e1ed34b60"
+      ]
+    },
+    {
+      "id": "test_authorization_and_restrictions",
+      "status": "PASS",
+      "evidence_refs": [
+        "Only automatic PR/push checks are permitted; no manual workflow dispatch, deployment, publish or production activation was initiated.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684"
+      ]
+    },
+    {
+      "id": "idempotency_and_lineage",
+      "status": "PASS",
+      "evidence_refs": [
+        "DKLP-0007 depends on merged DKLP-0002; PR #684 is a single bounded follow-up and does not change Mother PR #682.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684"
+      ]
+    }
+  ],
+  "authority": {
+    "bridge_planning_allowed": true,
+    "default_branch_write_allowed": false,
+    "merge_authority_granted": false,
+    "publish_allowed": false,
+    "deploy_allowed": false
+  }
+}
