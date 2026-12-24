@@ -4742,6 +4742,38 @@
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24",
       "branch": "feat/spider-web-public-inventory-436-20261224"
+    },
+    {
+      "task_id": "DKLP-0123",
+      "title": "Repair malformed FORK_FORCE inventory validation workflow YAML",
+      "mission_track": "FORK_FORCE_332",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "NOT_VERIFIED",
+      "priority": "P1",
+      "generation": 1,
+      "depends_on": [],
+      "parent_task_id": null,
+      "owner_brief": "Owner idea: keep the Spider Web/FORK_FORCE inventory fail-closed and ensure the read-only validation workflow can execute. DIAMOND KING idea: repair the duplicate top-level jobs mapping and misplaced concurrency fields without changing validators, inventory, permissions or runtime boundaries.",
+      "acceptance_criteria": [
+        "Workflow contains exactly one top-level jobs mapping and one validate-discovery-inventory job.",
+        "Concurrency remains a top-level workflow setting.",
+        "GitHub Actions permissions remain contents: read.",
+        "Existing offline validator and deterministic test commands remain unchanged.",
+        "Exact-head GitHub Actions checks run and pass before merge.",
+        "No repository writes, external API calls, deployments or runtime activation are introduced."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/696",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51675085852"
+      ],
+      "next_action": "Wait for exact-head PR workflow checks on 4d38c8c528e017f93c28cbd4f9bed6a24eeb5af2. Review full diff and required checks; merge only if all required platform gates pass. Otherwise repair and rerun.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/696",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "4d38c8c528e017f93c28cbd4f9bed6a24eeb5af2",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24",
+      "branch": "fix/fork-force-validation-workflow-yaml-20261224"
     }
   ],
   "private_repositories": [
