@@ -65,3 +65,8 @@ One PR may advance through a variable number of ordered checkpoints. Multiple Br
 - `../tests/test_pr_chain.py` — regression tests for ordering, variable stages, evidence, merge/read-back and lineage.
 
 **Implementation boundary:** the validator is executable offline code, not a persistent GitHub ledger, live PR monitor, automatic Child-PR generator or always-on runtime. Those capabilities remain NOT IMPLEMENTED / NOT VERIFIED until separately built and evidenced.
+
+
+## Persistent Evidence Ledger
+
+The [append-only Evidence Ledger and Recovery Contract](PERSISTENT-EVIDENCE-LEDGER.md) defines the JSONL event model, SHA-256 integrity chain, replay protection and exact-head recovery decisions. The offline implementation is in [evidence_ledger.py](validation/evidence_ledger.py), with its [event schema](schemas/evidence-ledger-event.schema.json). This is a callable local API, not a hosted persistence service, GitHub poller or background worker.
