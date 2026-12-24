@@ -479,7 +479,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -499,9 +499,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for TRTT-LOOP-BOSS-AGENT-ENGINE; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -514,7 +515,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -534,9 +535,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for TRTT-LOOP-BOSS-GRAPH-ENGINE; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -549,7 +551,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -569,9 +571,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for TRTT-LOOP-BOSS-GITHUB-INSIGHTS; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -584,7 +587,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -604,9 +607,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for TRTT-LOOP-BOSS-FRAMEWORK; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -619,7 +623,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -639,9 +643,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for TRTT-LOOP-BOSS-PROJECT-DIRECTORY; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -654,7 +659,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -674,9 +679,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian"
+        "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for Zero-Trust-Secret-Backup-Guardian; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -689,7 +695,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -709,9 +715,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault"
+        "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for Personal-AI-Governance-Memory-Vault; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -724,7 +731,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -744,9 +751,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub"
+        "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for Private-Algorithm-Free-Utility-Hub; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -759,7 +767,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -779,9 +787,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for TRTT-LOOP-BOSS-WORKFLOW-ENGINE; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -794,7 +803,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -814,9 +823,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM"
+        "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Perform fresh read-only First-Step Gate for TRTT-AI-TEAM-PLATFORM; inspect instructions, licence, current PRs/issues and code, then identify one role-aligned, non-duplicate task and record the evidence. Keep QUEUED until the gate passes.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -862,7 +872,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 3,
       "depends_on": [
@@ -882,9 +892,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
-        "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/blob/main/README.md"
+        "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/blob/main/README.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -897,7 +908,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 3,
       "depends_on": [
@@ -917,9 +928,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
-        "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/blob/main/README.md"
+        "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/blob/main/README.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -967,7 +979,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 3,
       "depends_on": [
@@ -987,9 +999,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
-        "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/blob/main/README.md"
+        "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/blob/main/README.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -1002,7 +1015,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 3,
       "depends_on": [
@@ -1022,9 +1035,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL",
-        "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/blob/main/README.md"
+        "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/blob/main/README.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -1037,7 +1051,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
       "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
       "generation": 3,
       "depends_on": [
@@ -1057,9 +1071,10 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
-        "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/blob/main/README.md"
+        "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/blob/main/README.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
       ],
-      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
+      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
