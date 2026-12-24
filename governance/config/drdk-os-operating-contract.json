@@ -15,8 +15,8 @@
   ],
   "canonical_memory": {
     "append_only_log": "resources/diamond-king/memory/trtt_memory_log.md",
-    "historical_trace": "Diamond King/diamond-king-chatgpt6.html",
-    "task_state_schema": "schemas/kings-trigger-task-state.schema.json",
+    "historical_trace": "resources/diamond-king/diamond-king-chatgpt6.html",
+    "task_state_schema": "governance/schemas/kings-trigger-task-state.schema.json",
     "task_state_is_separate_from_memory": true,
     "credentials_or_secret_values_allowed": false
   },
@@ -51,6 +51,6 @@
   ],
   "live_smoke_workflow": ".github/workflows/live-runtime-smoke-test.yml",
   "live_probe_script": "operations/scripts/probe_live_kings_trigger_ingress.mjs",
-  "live_probe_tests": "tests/test_probe_live_kings_trigger_ingress.mjs",
-  "master_ledger": "docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md"
+  "live_probe_tests": "operations/tests/test_probe_live_kings_trigger_ingress.mjs",
+  "master_ledger": "governance/docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md"
 }
