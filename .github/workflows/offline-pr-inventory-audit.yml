@@ -32,7 +32,11 @@ jobs:
         run: |
           python -m py_compile operations/scripts/audit_pr_inventory.py
           python -m py_compile operations/scripts/collect_public_pr_snapshot.py
-      - name: Run inventory unit tests
+      - name: Run offline auditor unit tests
         env:
           PYTHONPATH: operations
-        run: python -m unittest discover -s operations/tests -p "test_*.py" -v
+        run: python -m unittest discover -s operations/tests -p "test_audit_pr_inventory.py" -v
+      - name: Run public snapshot collector unit tests
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p "test_collect_public_pr_snapshot.py" -v
