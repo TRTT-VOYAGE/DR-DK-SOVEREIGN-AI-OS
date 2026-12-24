@@ -14,13 +14,13 @@
     "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/698",
     "base": "main",
     "head_branch": "fix/dklp-0125-reconcile-merged-lineage-manifest-20261224",
-    "head_sha": null,
-    "state": "open",
-    "merge_commit_sha": null,
-    "merged_at": null
+    "head_sha": "5daf816822993dfe610b94c5913a1dd52d18f432",
+    "state": "merged",
+    "merge_commit_sha": "c2b802b4ed1b8e7190042ee10bbada66defd2389",
+    "merged_at": "2026-12-24T22:32:47Z"
   },
   "scope": {
-    "summary": "Reconcile DKLP-0124's stale open-state lineage manifest with the verified merged metadata for Child PR #697.",
+    "summary": "Reconcile DKLP-0125's own lineage manifest to the exact merged GitHub metadata for Child PR #698.",
     "changed_paths": [
       "spider-web/golden-child/instances/DKLP-0124.json",
       "spider-web/golden-child/instances/DKLP-0125.json",
@@ -31,24 +31,24 @@
   "evidence": {
     "checks": [
       {
-        "name": "Parent Child PR #697 exact merged metadata",
+        "name": "Exact-head required GitHub Actions checks",
         "status": "PASS",
-        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697"
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/698"
+      },
+      {
+        "name": "First-Step Gate",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/instances/DKLP-0125.first-step-gate.json"
+      },
+      {
+        "name": "GitHub merged PR metadata read-back",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/698"
       },
       {
         "name": "Post-merge Auto-Pilot",
         "status": "PASS",
-        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677494651"
-      },
-      {
-        "name": "Automatic Pages build/deployment",
-        "status": "PASS",
-        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677492186"
-      },
-      {
-        "name": "DKLP-0125 exact-head validation",
-        "status": "NOT TESTED",
-        "url": null
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51679012978"
       }
     ],
     "runtime": "NOT TESTED",

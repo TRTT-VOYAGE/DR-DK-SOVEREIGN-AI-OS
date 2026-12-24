@@ -4,7 +4,7 @@
   "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
   "repository_id": 1475803227,
   "base_branch": "main",
-  "base_sha": "f77a5786986d9433908277f68fde8d6111cc40ef",
+  "base_sha": "c2b802b4ed1b8e7190042ee10bbada66defd2389",
   "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
   "child_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/698",
   "overall_status": "PASS",
@@ -52,9 +52,9 @@
       "id": "dependencies_and_base_freshness",
       "status": "PASS",
       "evidence_refs": [
-        "Parent PR #694 merged=true; source head 882a26654f4e95086dd4737d35c496f0075bfbb8; merge commit 17955667bacbc600aea7d845e0f379251de96e53.",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/4755c79f39ffa08b85fb7d3e1d811f8bd7f288f0"
+        "PR #697 is merged; DKLP-0125's own Child PR #698 is merged at exact source head 5daf816822993dfe610b94c5913a1dd52d18f432 with merge commit c2b802b4ed1b8e7190042ee10bbada66defd2389.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/698"
       ]
     },
     {
@@ -68,7 +68,7 @@
       "id": "observable_acceptance_criteria",
       "status": "PASS",
       "evidence_refs": [
-        "DKLP-0124 acceptance criteria recorded in the permanent Mother Task Pool.",
+        "DKLP-0125 task scope and acceptance criteria in permanent Mother Task Pool PR #682.",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ]
     },
