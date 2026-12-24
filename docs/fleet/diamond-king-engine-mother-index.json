@@ -536,7 +536,8 @@
         "post_merge_readback": "PASS"
       },
       "licence": "MIT",
-      "provenance": "Owner-controlled fork; no upstream source copied."
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
     },
     {
       "repository": {
@@ -574,7 +575,8 @@
         "post_merge_readback": "PASS"
       },
       "licence": "OpenRoots Agent License 2.3",
-      "provenance": "Owner-controlled fork; no upstream source copied."
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
     },
     {
       "repository": {
@@ -612,7 +614,8 @@
         "post_merge_readback": "PASS"
       },
       "licence": "MIT",
-      "provenance": "Owner-controlled fork; README and agent-guidance framework versions conflict and are recorded as unresolved."
+      "provenance": "Owner-controlled fork; README and agent-guidance framework versions conflict and are recorded as unresolved.",
+      "source_reuse": "NOT APPROVED"
     },
     {
       "repository": {
@@ -650,7 +653,8 @@
         "post_merge_readback": "PASS"
       },
       "licence": "MIT",
-      "provenance": "Owner-controlled fork; no upstream source copied."
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
     },
     {
       "repository": {
@@ -688,7 +692,8 @@
         "post_merge_readback": "PASS"
       },
       "licence": "NOT FOUND — source reuse BLOCKED",
-      "provenance": "Owner-controlled fork; no upstream source copied."
+      "provenance": "Owner-controlled fork; no upstream source copied.",
+      "source_reuse": "BLOCKED"
     },
     {
       "repository": {
@@ -726,7 +731,8 @@
         "post_merge_readback": "PASS"
       },
       "licence": "AGPL-3.0",
-      "provenance": "Owner-controlled fork; no upstream source or customer data copied."
+      "provenance": "Owner-controlled fork; no upstream source or customer data copied.",
+      "source_reuse": "NOT APPROVED"
     },
     {
       "repository": {
@@ -764,7 +770,8 @@
         "post_merge_readback": "PASS"
       },
       "licence": "Apache-2.0",
-      "provenance": "Owner-controlled fork; no upstream source or learner data copied."
+      "provenance": "Owner-controlled fork; no upstream source or learner data copied.",
+      "source_reuse": "NOT APPROVED"
     }
   ]
 }
