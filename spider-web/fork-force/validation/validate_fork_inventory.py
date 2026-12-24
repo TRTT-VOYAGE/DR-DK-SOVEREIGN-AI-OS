@@ -30,12 +30,12 @@ def validate_manifest(data: Any) -> list[str]:
     if extra:
         errors.append(f"unexpected top-level keys: {', '.join(extra)}")
 
-    if data.get("schema_version") != "1.0":
-        errors.append("schema_version must be '1.0'")
-    if data.get("registry_id") != "FORK_FORCE_332":
-        errors.append("registry_id must be 'FORK_FORCE_332'")
-    if data.get("owner") != "TRTT-VOYAGE":
-        errors.append("owner must be 'TRTT-VOYAGE'")
+    if data.get("schema_version") != "1.0.0":
+        errors.append("schema_version must be '1.0.0'")
+    if data.get("registry_id") != "TRTT-SPIDER-FORK-FORCE-20261224":
+        errors.append("registry_id must be 'TRTT-SPIDER-FORK-FORCE-20261224'")
+    if data.get("owner") != "ABU TAHER":
+        errors.append("owner must be 'ABU TAHER'")
     if not isinstance(data.get("generated_at"), str) or not data["generated_at"]:
         errors.append("generated_at must be a non-empty timestamp string")
     if not isinstance(data.get("scope"), str) or not data["scope"]:
