@@ -36,7 +36,9 @@
       "spider-web/golden-child/instances/DKLP-0002.json",
       "spider-web/golden-child/validate_lineage.py",
       "spider-web/golden-child/test_validate_lineage.py",
-      ".github/workflows/golden-child-lineage-validation.yml"
+      ".github/workflows/golden-child-lineage-validation.yml",
+      "spider-web/golden-child/instances/DKLP-0002.first-step-gate.json",
+      "spider-web/golden-child/first-step-gate.schema.json"
     ],
     "dependency_edges": []
   },
@@ -61,6 +63,11 @@
         "name": "Golden Child lineage validator and regression workflow",
         "status": "NOT TESTED",
         "url": null
+      },
+      {
+        "name": "Structured ten-check First-Step Gate record",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683"
       }
     ],
     "runtime": "NOT TESTED",
