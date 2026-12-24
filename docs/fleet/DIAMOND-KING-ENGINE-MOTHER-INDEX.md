@@ -78,6 +78,7 @@ Seven Owner-controlled upstream forks were registered as metadata-only Mother no
 ## Blocked repository candidates
 
 - `DK-IDEAS-GODOWN`: GitHub metadata currently reports the repository as public, while README and AGENTS.md require it to remain private. No Mother PR or public metadata record was added; BLOCKED pending Owner privacy/visibility reconciliation.
+- `TRTT-VOYAGE-ALL-BACK-UP`: GitHub metadata reports public visibility, while README describes it as a private backup/recovery destination and requires it to remain private. No Mother PR or public content was added; BLOCKED pending Owner privacy/visibility reconciliation.
 - `TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`: its AGENTS.md requires a live trigger card and explicit trigger approval before substantive work, and explicit Owner review before merge. No change was made in this batch.
 
 ## Additional reconciled Mother PRs
