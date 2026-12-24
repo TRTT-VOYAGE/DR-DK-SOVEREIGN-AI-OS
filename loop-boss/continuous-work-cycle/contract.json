@@ -79,6 +79,7 @@
   "pr_chain": {
     "schema": "schemas/pr-chain.schema.json",
     "validator": "validation/validate_pr_chain.py",
+    "ledger_adapter": "validation/chain_ledger_adapter.py",
     "stage_order": [
       "FIRST_STEP_GATE",
       "BRIDGE",
@@ -97,7 +98,7 @@
     "merge_rule": "MERGE PASS requires a confirmed merge SHA.",
     "readback_rule": "DEFAULT_BRANCH_READBACK PASS requires the default-branch SHA to equal the confirmed merge SHA.",
     "loop_rule": "LOOP_HANDOFF PASS requires a distinct proposed next task linked to the completed PR URL and merge SHA; the new task requires independent LOOP BOSS acceptance.",
-    "runtime_status": "OFFLINE_CHAIN_VALIDATOR_AND_APPEND_ONLY_LEDGER_IMPLEMENTED; live GitHub polling, hosted persistence, scheduler and automatic dispatch NOT IMPLEMENTED"
+    "runtime_status": "OFFLINE_CHAIN_VALIDATOR_LEDGER_ADAPTER_AND_APPEND_ONLY_LEDGER_IMPLEMENTED; live GitHub polling, hosted persistence, scheduler and automatic dispatch NOT IMPLEMENTED"
   },
   "evidence_ledger": {
     "format": "JSONL append-only event stream",
