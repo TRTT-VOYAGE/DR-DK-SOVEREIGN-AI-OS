@@ -115,7 +115,7 @@
     "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
     "TRTT-VOYAGE/TRTTVOYAGE"
   ],
-  "inventory_boundary": "Canonical source: TheRules registry/public-spider-web-graph.json, observed_date 2026-12-22, 104 unique nodes. Batch 1/2 task-pool membership accounts for 16 distinct repositories (six Batch 1 targets plus ten remaining members of the Owner-approved 15-repository team manifest). Batch 3 adds the remaining 88 graph nodes, yielding 104 unique target identities. The graph snapshot labels all 104 public, active and non-fork at observation time; current visibility, repository contents, permissions and code must be reverified per repository. Graph edges are portfolio_reference only, not technical dependencies or runtime integrations. DK-IDEAS-GODOWN has a recorded visibility/confidentiality conflict and remains BLOCKED pending Owner resolution. Cross-repository Child PRs remain BLOCKED until the Owner explicitly changes the applicable governance policy.",
+  "inventory_boundary": "Canonical source: TheRules registry/public-spider-web-graph.json, observed_date 2026-12-22, 104 unique public-inventory nodes. Batch allocation: Batch 1 = 6 unique repositories; Batch 2 = 15 additional unique repositories (the ten remaining Owner-approved team repositories plus five eligible nodes reassigned from the former Batch 3 queue); Batch 3 = 83 remaining unique nodes. Total = 104 unique public-inventory identities with no duplicates across batches. DK-IDEAS-GODOWN retains its recorded visibility/confidentiality conflict and remains BLOCKED pending Owner resolution. Current visibility, repository contents, permissions and code must be reverified per repository. Graph edges are portfolio_reference only, not technical dependencies or runtime integrations. Cross-repository Child PRs remain BLOCKED until the Owner explicitly changes the applicable governance policy.",
   "mission_tracks": [
     {
       "track_id": "LOOP_BOSS_STRUCTURE",
@@ -442,7 +442,7 @@
     },
     {
       "task_id": "DKLP-0009",
-      "title": "Batch 2 — coordinate preflight for the remaining ten Owner-approved repositories",
+      "title": "Batch 2 — coordinate preflight for 15 repositories",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
       "status": "QUEUED",
@@ -453,22 +453,20 @@
         "DKLP-0001"
       ],
       "parent_task_id": "DKLP-0001",
-      "owner_brief": "Owner idea: add the remaining repositories in the Owner-approved 15-repository work-team manifest so they can support hub operations. DIAMOND KING idea: onboard each repository through its own role-specific preflight and evidence ledger, then schedule only distinct, evidence-backed tasks; never infer technical/API/runtime integration from portfolio links. This is a coordination task only: it does not grant blanket write access, dispatch workflows, or claim live integration.",
+      "owner_brief": "Coordinate repository-local preflight and evidence-ledger onboarding for the 15 unique public repositories assigned to Batch 2. This is a queue and coordination task, not blanket write authorization or proof of technical integration.",
       "acceptance_criteria": [
-        "The ten repository identities match the Owner-approved 15-repository manifest and are rechecked against current GitHub metadata.",
-        "Each repository receives an independent First-Step Gate covering instructions, README, licence/provenance, permissions, default branch, exclusions, existing PRs/issues, dependencies and risk.",
-        "Each repository has one distinct, role-appropriate task candidate with an Owner idea, a DIAMOND KING idea, bounded paths and testable acceptance criteria.",
-        "Each repository receives a separate evidence-ledger record; portfolio membership and README links remain distinct from technical, API and runtime integration.",
-        "No Child PR is opened until its repository-specific First-Step Gate passes; each Child PR covers one repository and one coherent task.",
-        "No more than two independently verified merge candidates are coordinated in one merge batch; shared-contract dependencies are serialized.",
-        "No direct default-branch writes, secret exposure, manual workflow dispatch, deployment, release, or bypass/weakening of GitHub controls."
+        "Batch 2 contains exactly 15 unique repository-specific tasks, excluding the six Batch 1 repositories.",
+        "Each repository-specific task has a distinct scope, acceptance criteria and evidence requirement.",
+        "Every repository passes its own First-Step Gate before any implementation or Child PR is proposed.",
+        "Cross-repository writes remain blocked unless the applicable Owner governance policy explicitly authorizes them.",
+        "No technical integration is claimed without repository-specific evidence."
       ],
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Run a fresh repository-specific First-Step Gate for each of the ten child tasks. Inspect README, repository instructions, licence/provenance, existing PRs/issues and code; choose one real non-duplicate task and create its separate evidence ledger. Keep all child tasks QUEUED until their own gate passes.",
+      "next_action": "Run the First-Step Gate independently for each of the 15 Batch 2 repository tasks; retain blocked or unverified statuses where evidence is incomplete.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -827,7 +825,7 @@
     },
     {
       "task_id": "DKLP-0020",
-      "title": "Batch 3 — onboard all 88 remaining repositories from the 104-node public Spider Web inventory",
+      "title": "Batch 3 — coordinate preflight for the remaining 83 public repositories",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
       "status": "QUEUED",
@@ -838,23 +836,20 @@
         "DKLP-0001"
       ],
       "parent_task_id": "DKLP-0001",
-      "owner_brief": "Owner request: add every remaining repository from the canonical 104-node public Spider Web inventory. DIAMOND KING task: preserve the 104-node graph as the inventory source, reconcile the 16 repositories already listed in Batch 1/2, and create one distinct preflight task for each of the 88 remaining nodes. The source graph was observed 2026-12-22 and labels all 104 nodes public, active and non-fork; it is metadata/portfolio evidence only, not a fresh live visibility check, code audit, or technical integration proof. This parent is a queue and coordination record, not blanket write authorization.",
+      "owner_brief": "Coordinate repository-local preflight for the 83 public inventory nodes remaining after Batch 1 (6 repositories) and Batch 2 (15 repositories). Preserve the recorded visibility/confidentiality conflict as BLOCKED and do not infer technical integration from inventory membership.",
       "acceptance_criteria": [
-        "The source graph contains exactly 104 unique repository nodes; the 16 existing task-pool targets are excluded from this batch without duplication.",
-        "All 88 remaining repository identities are represented once each by DKLP-0021 through DKLP-0108 and added to target_repositories.",
-        "Each child task retains the graph's recorded category and review status as discovery hints only; no README category is treated as a code audit.",
-        "Each repository receives a fresh First-Step Gate for current visibility, archived/fork status, default branch, repository instructions, licence/provenance, existing PRs/issues, code, dependencies, privacy and risk.",
-        "Any visibility or confidentiality conflict is explicitly BLOCKED pending Owner verification; no private repository content or secrets are exposed.",
-        "Each repository receives its own evidence-ledger record only after its gate and permissions are verified.",
-        "Cross-repository Child PRs remain BLOCKED until applicable governance policy is explicitly changed by the Owner; no Child PR is opened by this inventory-only task.",
-        "No technical/API/runtime integration, 104/104 connected status, deployment, release, or live worker capability is claimed from inventory membership or portfolio-reference edges."
+        "Batch 3 contains exactly 83 unique repository-specific tasks after the five eligible nodes are reassigned to Batch 2.",
+        "The recorded visibility/confidentiality conflict remains BLOCKED pending resolution.",
+        "Each repository requires fresh identity, visibility, permission, instructions, licence, privacy and code preflight.",
+        "Cross-repository Child PRs remain blocked until the applicable governance policy explicitly changes.",
+        "No 104/104 technical integration claim is made without per-repository evidence."
       ],
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/spider-web/mother-task-pool/task-pool.json"
       ],
-      "next_action": "Execute repository-specific read-only First-Step Gates for DKLP-0021 through DKLP-0108 in bounded cohorts. Recheck current public visibility and confidentiality before reading or writing. Do not open Child PRs until each gate passes and the Owner has explicitly changed the cross-repository governance block.",
+      "next_action": "Continue per-repository preflight for the 83 Batch 3 tasks; the known visibility/confidentiality conflict remains BLOCKED.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -863,7 +858,7 @@
     },
     {
       "task_id": "DKLP-0021",
-      "title": "Batch 3 preflight — Affiliate-Offer-Truth-Verifier",
+      "title": "Batch 2 preflight and evidence-ledger onboarding — Affiliate-Offer-Truth-Verifier",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
       "status": "QUEUED",
@@ -874,7 +869,7 @@
         "DKLP-0020"
       ],
       "parent_task_id": "DKLP-0020",
-      "owner_brief": "Owner idea: include TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier in the remaining public Spider Web inventory so its actual role can be assessed for hub support. DIAMOND KING idea: perform a repository-specific, read-only First-Step Gate and record one evidence-backed, role-appropriate task before any implementation. The 2026-12-22 graph snapshot lists category 'affiliate_transparency' with README status 'REVIEWED_CATEGORY_ONLY_NOT_CODE_AUDITED'; this is a discovery hint only, not a code audit. Category note: README describes verification of partner links, deals, prices, and commission disclosure.",
+      "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
         "Read repository instructions (AGENTS.md or equivalent), README, licence and relevant governance/security documentation.",
@@ -889,7 +884,7 @@
         "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
         "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/blob/main/README.md"
       ],
-      "next_action": "Run a fresh read-only First-Step Gate for TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier; verify current metadata, instructions, licence, existing PRs/issues and code; then select one real, bounded task and record its evidence. Keep queued until gate PASS and governance authorization.",
+      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -898,7 +893,7 @@
     },
     {
       "task_id": "DKLP-0022",
-      "title": "Batch 3 preflight — AI-Hallucination-Fact-Check-Gatekeeper",
+      "title": "Batch 2 preflight and evidence-ledger onboarding — AI-Hallucination-Fact-Check-Gatekeeper",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
       "status": "QUEUED",
@@ -909,7 +904,7 @@
         "DKLP-0020"
       ],
       "parent_task_id": "DKLP-0020",
-      "owner_brief": "Owner idea: include TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper in the remaining public Spider Web inventory so its actual role can be assessed for hub support. DIAMOND KING idea: perform a repository-specific, read-only First-Step Gate and record one evidence-backed, role-appropriate task before any implementation. The 2026-12-22 graph snapshot lists category 'ai_content_verification' with README status 'REVIEWED_CATEGORY_ONLY_NOT_CODE_AUDITED'; this is a discovery hint only, not a code audit. Category note: README describes checking AI-generated claims against primary sources before publication.",
+      "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
         "Read repository instructions (AGENTS.md or equivalent), README, licence and relevant governance/security documentation.",
@@ -924,7 +919,7 @@
         "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
         "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/blob/main/README.md"
       ],
-      "next_action": "Run a fresh read-only First-Step Gate for TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper; verify current metadata, instructions, licence, existing PRs/issues and code; then select one real, bounded task and record its evidence. Keep queued until gate PASS and governance authorization.",
+      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -968,7 +963,7 @@
     },
     {
       "task_id": "DKLP-0024",
-      "title": "Batch 3 preflight — DR-DK-AGENT-REGISTRY",
+      "title": "Batch 2 preflight and evidence-ledger onboarding — DR-DK-AGENT-REGISTRY",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
       "status": "QUEUED",
@@ -979,7 +974,7 @@
         "DKLP-0020"
       ],
       "parent_task_id": "DKLP-0020",
-      "owner_brief": "Owner idea: include TRTT-VOYAGE/DR-DK-AGENT-REGISTRY in the remaining public Spider Web inventory so its actual role can be assessed for hub support. DIAMOND KING idea: perform a repository-specific, read-only First-Step Gate and record one evidence-backed, role-appropriate task before any implementation. The 2026-12-22 graph snapshot lists category 'UNCLASSIFIED_AUTOMATED_DISCOVERY' with README status 'NOT_REVIEWED'; this is a discovery hint only, not a code audit. Category note: No verified category evidence in the graph snapshot.",
+      "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
         "Read repository instructions (AGENTS.md or equivalent), README, licence and relevant governance/security documentation.",
@@ -994,7 +989,7 @@
         "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
         "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/blob/main/README.md"
       ],
-      "next_action": "Run a fresh read-only First-Step Gate for TRTT-VOYAGE/DR-DK-AGENT-REGISTRY; verify current metadata, instructions, licence, existing PRs/issues and code; then select one real, bounded task and record its evidence. Keep queued until gate PASS and governance authorization.",
+      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -1003,7 +998,7 @@
     },
     {
       "task_id": "DKLP-0025",
-      "title": "Batch 3 preflight — DR-DK-CORE-KERNEL",
+      "title": "Batch 2 preflight and evidence-ledger onboarding — DR-DK-CORE-KERNEL",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
       "status": "QUEUED",
@@ -1014,7 +1009,7 @@
         "DKLP-0020"
       ],
       "parent_task_id": "DKLP-0020",
-      "owner_brief": "Owner idea: include TRTT-VOYAGE/DR-DK-CORE-KERNEL in the remaining public Spider Web inventory so its actual role can be assessed for hub support. DIAMOND KING idea: perform a repository-specific, read-only First-Step Gate and record one evidence-backed, role-appropriate task before any implementation. The 2026-12-22 graph snapshot lists category 'os_kernel' with README status 'REVIEWED_CATEGORY_ONLY_NOT_CODE_AUDITED'; this is a discovery hint only, not a code audit. Category note: README documents shared policy, command validation, task state, audit core, and tests.",
+      "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
         "Read repository instructions (AGENTS.md or equivalent), README, licence and relevant governance/security documentation.",
@@ -1029,7 +1024,7 @@
         "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL",
         "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/blob/main/README.md"
       ],
-      "next_action": "Run a fresh read-only First-Step Gate for TRTT-VOYAGE/DR-DK-CORE-KERNEL; verify current metadata, instructions, licence, existing PRs/issues and code; then select one real, bounded task and record its evidence. Keep queued until gate PASS and governance authorization.",
+      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
@@ -1038,7 +1033,7 @@
     },
     {
       "task_id": "DKLP-0026",
-      "title": "Batch 3 preflight — DR-DK-MEMORY-VAULT",
+      "title": "Batch 2 preflight and evidence-ledger onboarding — DR-DK-MEMORY-VAULT",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
       "status": "QUEUED",
@@ -1049,7 +1044,7 @@
         "DKLP-0020"
       ],
       "parent_task_id": "DKLP-0020",
-      "owner_brief": "Owner idea: include TRTT-VOYAGE/DR-DK-MEMORY-VAULT in the remaining public Spider Web inventory so its actual role can be assessed for hub support. DIAMOND KING idea: perform a repository-specific, read-only First-Step Gate and record one evidence-backed, role-appropriate task before any implementation. The 2026-12-22 graph snapshot lists category 'memory_governance' with README status 'REVIEWED_CATEGORY_ONLY_NOT_CODE_AUDITED'; this is a discovery hint only, not a code audit. Category note: README describes memory vault and links the six operational hub responsibilities.",
+      "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
         "Read repository instructions (AGENTS.md or equivalent), README, licence and relevant governance/security documentation.",
@@ -1064,7 +1059,7 @@
         "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
         "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/blob/main/README.md"
       ],
-      "next_action": "Run a fresh read-only First-Step Gate for TRTT-VOYAGE/DR-DK-MEMORY-VAULT; verify current metadata, instructions, licence, existing PRs/issues and code; then select one real, bounded task and record its evidence. Keep queued until gate PASS and governance authorization.",
+      "next_action": "Run the repository-specific First-Step Gate and record exact read-back evidence; do not open a Child PR while the applicable cross-repository governance boundary remains blocked.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
