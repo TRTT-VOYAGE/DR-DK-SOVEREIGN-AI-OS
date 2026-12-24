@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { selectStarterTemplates } from "../agent-bridge/starter-template-selector.mjs";
+import { selectStarterTemplates } from "../../engine/agent-bridge/starter-template-selector.mjs";
 
 const project = {
   requiredCapabilities: ["authentication", "database", "audit-log"],
