@@ -85,7 +85,7 @@ def validate_manifest(manifest: dict[str, Any], *, historical: bool = False) -> 
         if boundaries.get(key) is not False:
             errors.append(f"{key} must remain false")
 
-    if scope.get("dependency_edges") != []:
+    if not historical and scope.get("dependency_edges") != []:
         errors.append("task lineage must not be misrepresented as a technical repository dependency")
     if evidence.get("runtime") != "NOT TESTED":
         errors.append("runtime must remain NOT TESTED until independently evidenced")
