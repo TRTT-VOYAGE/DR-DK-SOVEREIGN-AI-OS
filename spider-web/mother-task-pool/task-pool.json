@@ -4903,5 +4903,31 @@
       "handling": "Private evidence stays in private-access-controlled records; never copy secrets or private contents into public evidence."
     }
   ],
-  "private_inventory_boundary": "The canonical public Spider Web inventory remains 104 repositories. Two additional private repositories are tracked separately in PRIVATE_ACCESS_LANE, making 106 managed repository identities total. Private repositories do not change the public batch counts. Metadata/permissions were verified from GitHub repository search on 2026-12-24; repository contents, instructions, licences, source, tests and runtime remain NOT_VERIFIED until a separate private-safe gate."
+  "private_inventory_boundary": "The canonical public Spider Web inventory remains 104 repositories. Two additional private repositories are tracked separately in PRIVATE_ACCESS_LANE, making 106 managed repository identities total. Private repositories do not change the public batch counts. Metadata/permissions were verified from GitHub repository search on 2026-12-24; repository contents, instructions, licences, source, tests and runtime remain NOT_VERIFIED until a separate private-safe gate.",
+  "compounding_pr_rules": {
+    "version": "1.0.0",
+    "owner_instruction_date": "2026-12-25",
+    "principle": "PRs compound by generations: 1 -> 2 -> 4 -> 8 -> 16 -> 32; each eligible PR may sponsor two distinct new-repository PR tasks, subject to finite unonboarded repositories.",
+    "rules": [
+      "Each new PR must target exactly one previously unonboarded canonical repository; a repository may appear only once in a batch and once in the onboarding ledger.",
+      "Each PR is assigned one parent task/PR and one generation; each eligible PR may have at most two distinct child tasks.",
+      "A child may itself become a parent in the next generation; do not create empty, duplicate, artificial, or count-only PRs.",
+      "Stop generating new-repository PRs when the eligible unonboarded repository queue is exhausted; thereafter only repair, audit, test, evidence reconciliation, and reporting are allowed.",
+      "Track every parent-child-grandchild relationship, repository identity, task ID, PR URL/number, gate, checks, evidence, status, and remaining repository count in this Mother Task Pool.",
+      "The generation counts are targets, not permission to bypass First-Step Gates, repository-specific reviews, tests, branch protection, rate limits, or Owner approval."
+    ],
+    "git_and_merge_constraints": [
+      "A PR in a different repository cannot use another repository's branch as its Git base. Cross-repository lineage is recorded as task/PR parentage in this registry; each repository PR must use its own repository's permitted base branch.",
+      "Do not create a dependent next-generation PR until its parent task has met the existing dependency and merge/read-back requirements. No false claim of active fan-out.",
+      "Owner approval is required before every merge. The assistant must never merge, bypass required checks/reviews, or change permissions.",
+      "Mother PR #682 remains OPEN, NEVER MERGE, NEVER CLOSE."
+    ],
+    "batch_policy": {
+      "requested_batch_size": 15,
+      "shape": "1 Parent + 2 Children + 4 Grandchildren + 8 next-generation PRs",
+      "unique_repositories_per_batch": 15,
+      "stop_after_batch_until_owner_says": "CONTINUE"
+    },
+    "truth_boundary": "Compounding is a governed planning/lineage rule, not an already-running autonomous PR generator. Only verified PRs count as opened; only evidence-backed merges count as completed onboarding."
+  }
 }
