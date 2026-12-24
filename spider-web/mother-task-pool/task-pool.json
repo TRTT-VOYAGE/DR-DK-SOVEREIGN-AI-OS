@@ -4929,5 +4929,35 @@
       "stop_after_batch_until_owner_says": "CONTINUE"
     },
     "truth_boundary": "This is a governed lineage and planning rule, not an already-running autonomous PR generator. Only verified PRs count as opened; only evidence-backed merges count as completed onboarding."
+  },
+  "spider_web_linking_contract": {
+    "version": "1.0.0",
+    "owner_instruction_date": "2026-12-25",
+    "purpose": "Define the Owner's Spider Web as a navigable cross-repository PR-reference network centered on permanent Mother PR #682.",
+    "center": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "mother_pr_number": 682,
+      "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "policy": "OPEN / NEVER MERGE / NEVER CLOSE"
+    },
+    "node_definition": "Each repository is a distinct Spider Web node; each recorded repository PR is a navigable node reference.",
+    "edge_definition": "A PR description that references another repository's PR using OWNER/REPO#NUMBER creates a GitHub cross-reference/navigation edge. These edges are references, not Git branch ancestry, code dependencies, or proof of runtime integration.",
+    "rules": [
+      "Every newly opened repository PR description must include the full Mother PR reference TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682 and the Mother PR URL.",
+      "Every Child PR description must include its Parent PR reference in OWNER/REPO#NUMBER form and the Parent PR URL.",
+      "When a PR is a Child, it must include both the Mother PR reference and its direct Parent PR reference.",
+      "The Mother Task Pool must record each repository name, task ID, PR number and URL, generation, parent task/PR, child relationships, gate/check/evidence status, and current onboarding state.",
+      "Each PR remains in its own repository and targets that repository's permitted base branch; cross-repository references do not create cross-repository Git branch bases.",
+      "Do not claim a repository is technically integrated merely because a PR reference or README link exists; classify Spider Web edges as navigation/cross-reference only unless separately tested technical evidence exists.",
+      "Use exact GitHub repository and PR identities; never invent PR numbers or record an unverified link as complete."
+    ],
+    "reference_format": {
+      "mother": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682",
+      "parent": "TRTT-VOYAGE/REPOSITORY-NAME#PARENT_PR_NUMBER",
+      "child": "TRTT-VOYAGE/REPOSITORY-NAME#CHILD_PR_NUMBER"
+    },
+    "notification_semantics": "GitHub renders recognized issue/PR references as cross-links. Notifications depend on GitHub subscription, participation, and notification settings; a reference alone is not a guaranteed direct notification to every person.",
+    "registry_requirements": "The Mother PR is the central index: it must maintain the repository-to-PR directory and the Parent-to-Child lineage so navigation can go from Mother to each repository PR and back from each PR to Mother.",
+    "truth_boundary": "This contract defines the navigation and traceability design. It does not itself create automatic PR fan-out, Git dependencies, technical/API links, runtime integration, or background execution."
   }
 }
