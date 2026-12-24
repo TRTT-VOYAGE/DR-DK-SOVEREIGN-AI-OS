@@ -1,0 +1,27 @@
+name: Four-Pillar Resilience Validation
+on:
+  pull_request:
+    paths:
+      - "loop-boss/resilience/**"
+      - "loop-boss/tests/test_four_pillar_resilience.py"
+      - ".github/workflows/four-pillar-resilience-validation.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "loop-boss/resilience/**"
+      - "loop-boss/tests/test_four_pillar_resilience.py"
+      - ".github/workflows/four-pillar-resilience-validation.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate single-failure topology
+        run: python loop-boss/resilience/validate_four_pillar_resilience.py
+      - name: Run resilience regression tests
+        run: python -m unittest loop-boss/tests/test_four_pillar_resilience.py -v
