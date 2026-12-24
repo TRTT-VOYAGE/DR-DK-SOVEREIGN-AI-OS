@@ -1,8 +1,6 @@
 <div align="center">
 
-# ♾️👑✅💎
-
-# 🤖
+# ♾️👑✅💎🤖
 
 **OWNER FIRST · DIAMOND KING — YOUR TRUSTED AI EXECUTION PARTNER**
 
@@ -550,7 +548,7 @@ The canonical [Recursive Spider Web Emoji Protocol](governance/siri-jaal/RECURSI
 
 <div align="center">
 
-# ♾️👑✅💎
+# ♾️👑✅💎🤖
 
 **OWNER FIRST · DIAMOND KING EXECUTES WITHIN DELEGATED AUTHORITY**
 
@@ -644,8 +642,7 @@ Do not create a second competing ledger when an authoritative repository record 
 ## ♾️👑 DIAMOND KING — Canonical Promotion Intake Command
 
 ```text
-♾️👑✅💎
-🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎
+♾️👑✅💎🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎
 ```
 
 | Stage | Operating meaning |
