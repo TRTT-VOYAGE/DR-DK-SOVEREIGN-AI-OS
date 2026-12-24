@@ -10,6 +10,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 CURRENT_PATH = ROOT / "instances" / "DKLP-0002.json"
+GATE_PATH = ROOT / "instances" / "DKLP-0002.first-step-gate.json"
 HISTORICAL_PATH = ROOT / "child-manifest.example.json"
 MOTHER_PR_URL = "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
 MOTHER_TASK_ID = "DKLP-0002"
@@ -95,6 +96,49 @@ def validate_manifest(manifest: dict[str, Any], *, historical: bool = False) -> 
     return errors
 
 
+EXPECTED_GATE_CHECKS = [
+    "source_identity", "owner_authorization", "repository_identity_and_access",
+    "bounded_scope_and_allowed_paths", "existing_work_and_duplicate_check",
+    "dependencies_and_base_freshness", "privacy_security_and_provenance",
+    "observable_acceptance_criteria", "test_authorization_and_restrictions",
+    "idempotency_and_lineage",
+]
+
+
+def validate_gate(gate: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if gate.get("task_id") != MOTHER_TASK_ID:
+        errors.append("First-Step Gate task_id must be DKLP-0002")
+    if gate.get("mother_pr_url") != MOTHER_PR_URL:
+        errors.append("First-Step Gate must reference Mother PR #682")
+    if gate.get("child_pr_url") != "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683":
+        errors.append("First-Step Gate must reference Child PR #683")
+    if gate.get("base_branch") != "main":
+        errors.append("First-Step Gate base branch must be main")
+    checks = gate.get("checks")
+    if not isinstance(checks, list) or [item.get("id") for item in checks if isinstance(item, dict)] != EXPECTED_GATE_CHECKS:
+        errors.append("First-Step Gate must contain all ten checks in canonical order")
+        checks = checks if isinstance(checks, list) else []
+    for item in checks:
+        if not isinstance(item, dict):
+            errors.append("First-Step Gate check must be an object")
+            continue
+        if item.get("status") != "PASS":
+            errors.append(f"First-Step Gate check {item.get('id')} is not PASS")
+        if not item.get("evidence_refs"):
+            errors.append(f"First-Step Gate check {item.get('id')} has no evidence_refs")
+    if gate.get("overall_status") != "PASS":
+        errors.append("First-Step Gate overall status must be PASS")
+    authority = gate.get("authority", {})
+    if authority.get("default_branch_write_allowed") is not False:
+        errors.append("First-Step Gate must not grant default-branch write authority")
+    if authority.get("merge_authority_granted") is not False:
+        errors.append("First-Step Gate must not grant merge authority")
+    if authority.get("publish_allowed") is not False or authority.get("deploy_allowed") is not False:
+        errors.append("First-Step Gate must not grant publish or deploy authority")
+    return errors
+
+
 def validate() -> list[str]:
     errors: list[str] = []
     for path, historical in ((CURRENT_PATH, False), (HISTORICAL_PATH, True)):
@@ -104,6 +148,12 @@ def validate() -> list[str]:
             errors.append(f"{path.name}: cannot read valid JSON ({exc})")
             continue
         errors.extend(f"{path.name}: {error}" for error in validate_manifest(manifest, historical=historical))
+    try:
+        gate = json.loads(GATE_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"First-Step Gate: cannot read valid JSON ({exc})")
+    else:
+        errors.extend(f"First-Step Gate: {error}" for error in validate_gate(gate))
     return errors
 
 
