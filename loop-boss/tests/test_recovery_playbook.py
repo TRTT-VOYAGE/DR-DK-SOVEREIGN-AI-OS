@@ -5,11 +5,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("recovery_playbook", ROOT / "validate_recovery_playbook.py")
+RESILIENCE = ROOT / "resilience"
+SPEC = importlib.util.spec_from_file_location("recovery_playbook", RESILIENCE / "validate_recovery_playbook.py")
 MOD = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MOD)
-PLAYBOOK = json.loads((ROOT / "recovery-playbook.json").read_text(encoding="utf-8"))
-CONTRACT = json.loads((ROOT / "four-pillar-resilience.json").read_text(encoding="utf-8"))
+PLAYBOOK = json.loads((RESILIENCE / "recovery-playbook.json").read_text(encoding="utf-8"))
+CONTRACT = json.loads((RESILIENCE / "four-pillar-resilience.json").read_text(encoding="utf-8"))
 
 class RecoveryPlaybookTests(unittest.TestCase):
     def test_all_ten_scenarios_valid(self):
@@ -30,10 +31,8 @@ class RecoveryPlaybookTests(unittest.TestCase):
         data["failure_scenarios"][0]["route"] = ["BRIDGE", "STAIR"]
         self.assertTrue(any("traverses failed edge" in e for e in MOD.validate(data, CONTRACT)))
 
-    def test_route_cannot_use_unknown_edge(self):
+    def test_route_cannot_use_unknown_pillar(self):
         data = copy.deepcopy(PLAYBOOK)
-        data["failure_scenarios"][0]["route"] = ["BRIDGE", "SPIDER_WEB", "STAIR"]
-        # BRIDGE--SPIDER_WEB and SPIDER_WEB--STAIR exist; replace with a genuinely invalid node route.
         data["failure_scenarios"][0]["route"] = ["BRIDGE", "UNKNOWN", "STAIR"]
         self.assertTrue(any("unknown pillar" in e for e in MOD.validate(data, CONTRACT)))
 
