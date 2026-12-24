@@ -4,23 +4,23 @@
   "owner": "TRTT-VOYAGE",
   "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
   "canonical_rules": [
-    "docs/DR-DK-MASTER-OPERATING-PROMPT.md",
-    "docs/DR-DK-OWNER-AUTHENTICITY-ANTI-FABRICATION.md",
-    "wiki/Governance.md",
-    "docs/DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md",
-    "docs/SECURITY-BASELINE.md",
-    "docs/LICENSE-AND-PROVENANCE.md",
-    "docs/DR-DK-CORE-CAPABILITY-PILLARS.md",
-    "docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md"
+    "governance/docs/DR-DK-MASTER-OPERATING-PROMPT.md",
+    "governance/docs/DR-DK-OWNER-AUTHENTICITY-ANTI-FABRICATION.md",
+    "resources/wiki/Governance.md",
+    "governance/docs/DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md",
+    "governance/docs/SECURITY-BASELINE.md",
+    "governance/docs/LICENSE-AND-PROVENANCE.md",
+    "governance/docs/DR-DK-CORE-CAPABILITY-PILLARS.md",
+    "governance/docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md"
   ],
   "canonical_memory": {
-    "append_only_log": "Diamond King/memory/trtt_memory_log.md",
+    "append_only_log": "resources/diamond-king/memory/trtt_memory_log.md",
     "historical_trace": "Diamond King/diamond-king-chatgpt6.html",
     "task_state_schema": "schemas/kings-trigger-task-state.schema.json",
     "task_state_is_separate_from_memory": true,
     "credentials_or_secret_values_allowed": false
   },
-  "trigger_registry": "config/dk-100-trigger-registry.json",
+  "trigger_registry": "governance/config/dk-100-trigger-registry.json",
   "execution_worker": ".github/workflows/dk-os-ai-execution-worker.yml",
   "governance_validation_workflow": ".github/workflows/governance-contract-validation.yml",
   "live_runtime_policy": {
@@ -50,7 +50,7 @@
     "WAITING_FOR_OWNER"
   ],
   "live_smoke_workflow": ".github/workflows/live-runtime-smoke-test.yml",
-  "live_probe_script": "scripts/probe_live_kings_trigger_ingress.mjs",
+  "live_probe_script": "operations/scripts/probe_live_kings_trigger_ingress.mjs",
   "live_probe_tests": "tests/test_probe_live_kings_trigger_ingress.mjs",
   "master_ledger": "docs/MASTER-RULES-AND-TRIGGER-LEDGER-2026-12-07.md"
 }
