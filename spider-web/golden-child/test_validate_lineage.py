@@ -4,13 +4,14 @@ import copy
 import json
 import unittest
 
-from validate_lineage import HISTORICAL_PATH, CURRENT_PATH, validate, validate_manifest
+from validate_lineage import HISTORICAL_PATH, CURRENT_PATH, GATE_PATH, validate, validate_manifest, validate_gate
 
 
 class GoldenChildLineageTests(unittest.TestCase):
     def setUp(self):
         self.current = json.loads(CURRENT_PATH.read_text(encoding="utf-8"))
         self.historical = json.loads(HISTORICAL_PATH.read_text(encoding="utf-8"))
+        self.gate = json.loads(GATE_PATH.read_text(encoding="utf-8"))
 
     def test_current_and_historical_records_pass(self):
         self.assertEqual(validate(), [])
@@ -50,6 +51,19 @@ class GoldenChildLineageTests(unittest.TestCase):
         record = copy.deepcopy(self.historical)
         record["task_lineage"]["record_kind"] = "CURRENT"
         self.assertTrue(any("record_kind must be HISTORICAL" in item for item in validate_manifest(record, historical=True)))
+
+    def test_first_step_gate_has_all_ten_pass_checks(self):
+        self.assertEqual(validate_gate(self.gate), [])
+
+    def test_first_step_gate_fails_closed_when_a_check_is_not_pass(self):
+        gate = copy.deepcopy(self.gate)
+        gate["checks"][3]["status"] = "NOT VERIFIED"
+        self.assertTrue(any("is not PASS" in item for item in validate_gate(gate)))
+
+    def test_first_step_gate_never_grants_merge_authority(self):
+        gate = copy.deepcopy(self.gate)
+        gate["authority"]["merge_authority_granted"] = True
+        self.assertTrue(any("must not grant merge authority" in item for item in validate_gate(gate)))
 
     def test_runtime_and_deployment_remain_unclaimed(self):
         record = copy.deepcopy(self.current)
