@@ -5,11 +5,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("edge_evidence", ROOT / "validate_edge_evidence.py")
+RESILIENCE = ROOT / "resilience"
+SPEC = importlib.util.spec_from_file_location("edge_evidence", RESILIENCE / "validate_edge_evidence.py")
 MOD = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MOD)
-LEDGER = json.loads((ROOT / "edge-evidence-ledger.json").read_text(encoding="utf-8"))
-CONTRACT = json.loads((ROOT / "four-pillar-resilience.json").read_text(encoding="utf-8"))
+LEDGER = json.loads((RESILIENCE / "edge-evidence-ledger.json").read_text(encoding="utf-8"))
+CONTRACT = json.loads((RESILIENCE / "four-pillar-resilience.json").read_text(encoding="utf-8"))
 
 class EdgeEvidenceTests(unittest.TestCase):
     def test_complete_ledger(self):
