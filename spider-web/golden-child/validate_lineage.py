@@ -11,12 +11,16 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 CURRENT_PATH = ROOT / "instances" / "DKLP-0002.json"
 GATE_PATH = ROOT / "instances" / "DKLP-0002.first-step-gate.json"
+RECONCILIATION_GATE_PATH = ROOT / "instances" / "DKLP-0007.first-step-gate.json"
 HISTORICAL_PATH = ROOT / "child-manifest.example.json"
 MOTHER_PR_URL = "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
 MOTHER_TASK_ID = "DKLP-0002"
 PARENT_TASK_ID = "DKLP-0001"
 REPOSITORY = "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
 REPOSITORY_ID = 1475803227
+MERGED_CHILD_HEAD_SHA = "6c25026e9efea341d4e293356b5a49411fe097ab"
+MERGED_CHILD_MERGE_SHA = "8e9bc32df272fab530ea53ae82e3536e1ed34b60"
+MERGED_CHILD_AT = "2026-12-24T14:28:35Z"
 URL_RE = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/pull/[1-9][0-9]*$")
 TASK_RE = re.compile(r"^DKLP-[0-9]{4}$")
 SHA_RE = re.compile(r"^[a-f0-9]{40}$")
@@ -74,6 +78,33 @@ def validate_manifest(manifest: dict[str, Any], *, historical: bool = False) -> 
         head_sha = pull.get("head_sha")
         if head_sha is not None and not SHA_RE.fullmatch(str(head_sha)):
             errors.append("head_sha must be null or a 40-character lowercase SHA")
+        if pull.get("state") != "merged":
+            errors.append("current DKLP-0002 Child PR must be recorded as merged after verified merge")
+        if head_sha != MERGED_CHILD_HEAD_SHA:
+            errors.append("current Child source head SHA does not match the verified merged PR head")
+        if pull.get("merge_commit_sha") != MERGED_CHILD_MERGE_SHA:
+            errors.append("current Child merge_commit_sha does not match the verified merge commit")
+        if pull.get("merged_at") != MERGED_CHILD_AT:
+            errors.append("current Child merged_at does not match the verified GitHub merge timestamp")
+        named_checks = {item.get("name"): item for item in evidence.get("checks", []) if isinstance(item, dict)}
+        for name in (
+            "GitHub Actions exact-head checks",
+            "Golden Child lineage validator and regression workflow",
+            "Main-branch merge and changed-file read-back",
+        ):
+            item = named_checks.get(name)
+            if not item or item.get("status") != "PASS" or not item.get("url"):
+                errors.append(f"current Child evidence {name} must be PASS with a URL")
+
+    if pull.get("state") == "merged":
+        if not SHA_RE.fullmatch(str(pull.get("head_sha") or "")):
+            errors.append("merged Child PR must include a 40-character source head SHA")
+        if not SHA_RE.fullmatch(str(pull.get("merge_commit_sha") or "")):
+            errors.append("merged Child PR must include a 40-character merge_commit_sha")
+        if not isinstance(pull.get("merged_at"), str) or not pull.get("merged_at"):
+            errors.append("merged Child PR must include merged_at")
+    elif pull.get("merge_commit_sha") is not None or pull.get("merged_at") is not None:
+        errors.append("unmerged Child PR must not claim merge metadata")
 
     if not URL_RE.fullmatch(str(lineage.get("parent_pr_url") or "")):
         errors.append("parent_pr_url must be a canonical GitHub PR URL")
@@ -139,6 +170,41 @@ def validate_gate(gate: dict[str, Any]) -> list[str]:
     return errors
 
 
+def validate_reconciliation_gate(gate: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if gate.get("task_id") != "DKLP-0007":
+        errors.append("Reconciliation Gate task_id must be DKLP-0007")
+    if gate.get("mother_pr_url") != MOTHER_PR_URL:
+        errors.append("Reconciliation Gate must reference Mother PR #682")
+    if not URL_RE.fullmatch(str(gate.get("child_pr_url") or "")):
+        errors.append("Reconciliation Gate must reference the opened DKLP-0007 Child PR")
+    if gate.get("base_branch") != "main":
+        errors.append("Reconciliation Gate base branch must be main")
+    if gate.get("base_sha") != MERGED_CHILD_MERGE_SHA:
+        errors.append("Reconciliation Gate base SHA must match the verified current main commit")
+    checks = gate.get("checks")
+    if not isinstance(checks, list) or [item.get("id") for item in checks if isinstance(item, dict)] != EXPECTED_GATE_CHECKS:
+        errors.append("Reconciliation Gate must contain all ten checks in canonical order")
+        checks = checks if isinstance(checks, list) else []
+    for item in checks:
+        if not isinstance(item, dict):
+            errors.append("Reconciliation Gate check must be an object")
+            continue
+        if item.get("status") != "PASS":
+            errors.append(f"Reconciliation Gate check {item.get('id')} is not PASS")
+        if not item.get("evidence_refs"):
+            errors.append(f"Reconciliation Gate check {item.get('id')} has no evidence_refs")
+    if gate.get("overall_status") != "PASS":
+        errors.append("Reconciliation Gate overall status must be PASS")
+    authority = gate.get("authority", {})
+    if authority.get("bridge_planning_allowed") is not True:
+        errors.append("Reconciliation Gate must permit bounded bridge planning")
+    for key in ("default_branch_write_allowed", "merge_authority_granted", "publish_allowed", "deploy_allowed"):
+        if authority.get(key) is not False:
+            errors.append(f"Reconciliation Gate must not grant {key}")
+    return errors
+
+
 def validate() -> list[str]:
     errors: list[str] = []
     for path, historical in ((CURRENT_PATH, False), (HISTORICAL_PATH, True)):
@@ -154,6 +220,12 @@ def validate() -> list[str]:
         errors.append(f"First-Step Gate: cannot read valid JSON ({exc})")
     else:
         errors.extend(f"First-Step Gate: {error}" for error in validate_gate(gate))
+    try:
+        reconciliation_gate = json.loads(RECONCILIATION_GATE_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        errors.append(f"Reconciliation Gate: cannot read valid JSON ({exc})")
+    else:
+        errors.extend(f"Reconciliation Gate: {error}" for error in validate_reconciliation_gate(reconciliation_gate))
     return errors
 
 

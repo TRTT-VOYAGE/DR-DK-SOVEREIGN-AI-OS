@@ -75,7 +75,9 @@
         "base",
         "head_branch",
         "head_sha",
-        "state"
+        "state",
+        "merge_commit_sha",
+        "merged_at"
       ],
       "properties": {
         "number": {
@@ -106,6 +108,20 @@
             "closed",
             "merged"
           ]
+        },
+        "merge_commit_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "merged_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
         }
       }
     },
@@ -376,5 +392,80 @@
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "pull_request": {
+            "properties": {
+              "state": {
+                "const": "merged"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "pull_request"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pull_request": {
+            "properties": {
+              "head_sha": {
+                "type": "string"
+              },
+              "merge_commit_sha": {
+                "type": "string"
+              },
+              "merged_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "pull_request": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "open",
+                  "closed"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          }
+        },
+        "required": [
+          "pull_request"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pull_request": {
+            "properties": {
+              "merge_commit_sha": {
+                "type": "null"
+              },
+              "merged_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

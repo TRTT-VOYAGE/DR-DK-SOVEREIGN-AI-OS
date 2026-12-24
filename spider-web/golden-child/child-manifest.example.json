@@ -15,7 +15,9 @@
     "base": "main",
     "head_branch": "feat/golden-child-spider-web-factory-20261221",
     "head_sha": "109f0cc6701c669f18ee505fec4116791b623667",
-    "state": "merged"
+    "state": "merged",
+    "merge_commit_sha": "a4fddf98e1b73f4d6a770177ecb2a58d2ab8b4c8",
+    "merged_at": "2026-12-21T10:46:03Z"
   },
   "scope": {
     "summary": "Golden Child template package for repository-specific Spider Web Child PRs.",
