@@ -1,0 +1,58 @@
+# DIAMOND KING LOOP — Permanent Mother Task Pool
+
+**Human Owner:** ABU TAHER  
+**AI engineering partner:** DIAMOND KING ASSISTANT  
+**Repository:** TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE  
+**Registry ID:** `DKLP-20261224-001`  
+**Current promotion:** `T-15`
+
+## Purpose
+
+This directory is the durable task registry and continuity index for the DIAMOND KING LOOP / Spider Web work. It preserves the original Owner brief, task IDs, repository scope, dependencies, Parent → Golden Child lineage, exact PR/head references, evidence, blockers and next actions across separately invoked sessions.
+
+## Permanent Mother PR rule
+
+The dedicated Mother PR that introduces this registry is a **permanent, never-merge control record**.
+
+- Never merge this Mother PR.
+- Never close it as completed or delete its branch.
+- Keep the current task projection in `task-pool.json`.
+- Append every state transition to `events.jsonl`; do not rewrite or remove earlier events.
+- Keep the event hash chain valid. The validator checks sequence, previous hash and event hash.
+- Every Golden Child PR must reference the Mother PR URL and a stable task ID.
+- Child PRs must branch from the target repository's current default branch, not from the Mother PR branch.
+- The Mother PR is an index and control record, not a dependency that gets merged into product code.
+
+## Golden Child chain rules
+
+1. Select one task from this registry.
+2. Run the First-Step Gate: repository identity, ownership, permissions, scope, duplicates, dependencies, risk, privacy, acceptance criteria and rollback.
+3. Create one focused Child PR for one coherent task in one repository.
+4. Put the Mother PR URL, task ID, parent task ID (if any), generation and evidence links in the Child PR.
+5. Keep the Child PR open for review and validation. Do not merge without explicit Owner approval.
+6. Do not start a dependent next-generation Child until the prior Child is merged and its exact merge SHA is read back from the default branch.
+7. Update the task projection and append an event in this Mother PR after each verified milestone.
+8. Mark unverified connections as `NOT_VERIFIED`; a README link or portfolio listing is not a technical Spider Web edge.
+
+## Status vocabulary
+
+- `QUEUED` — preserved in the pool; First-Step Gate not yet passed.
+- `ACTIVE` — currently being implemented.
+- `BLOCKED` — a named dependency, permission or risk prevents progress.
+- `WAITING_FOR_OWNER` — an explicit Owner decision is required.
+- `WAITING_FOR_MERGE` — Child PR is open; merge/read-back is pending.
+- `DONE` — acceptance criteria are met and evidence is recorded.
+- `CANCELLED` — explicitly retired; the history remains.
+
+Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VERIFIED`.
+
+## Files
+
+- `task-pool.json` — current task-state projection and mission backlog.
+- `task-pool.schema.json` — machine-readable registry contract.
+- `events.jsonl` — append-only, SHA-256-linked task event history.
+- `validate_task_pool.py` — standard-library validator for task identity, dependencies, cycles and event integrity.
+
+## Truth boundary
+
+This registry is durable in the Mother PR branch and is updated through commits to that branch. It does not create an always-on worker, scheduler, automatic PR generator, automatic merge, hosted database or live 104-repository integration. The 104-repository target remains a declared scope until every technical connection is individually evidenced.
