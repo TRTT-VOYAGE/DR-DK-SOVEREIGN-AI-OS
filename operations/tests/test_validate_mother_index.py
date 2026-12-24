@@ -101,6 +101,44 @@ class MotherIndexValidatorTests(unittest.TestCase):
         data["records"][0]["mother_pr"]["url"] = "https://github.com/TRTT-VOYAGE/other/pull/2"
         self.assertTrue(any("exact repository and PR number" in error for error in validate(data)))
 
+    def test_accepts_fork_with_explicit_provenance_and_reuse_gate(self):
+        data = sample_index()
+        record = data["records"][0]
+        record["repository"]["fork"] = True
+        record["repository"]["upstream_repository"] = "upstream/repo-a"
+        record["licence"] = "MIT"
+        record["provenance"] = "Owner-controlled fork; no upstream source copied."
+        record["source_reuse"] = "NOT APPROVED"
+        self.assertEqual(validate(data), [])
+
+    def test_rejects_fork_without_upstream_identity(self):
+        data = sample_index()
+        record = data["records"][0]
+        record["repository"]["fork"] = True
+        record["licence"] = "MIT"
+        record["provenance"] = "Fork provenance"
+        record["source_reuse"] = "NOT APPROVED"
+        self.assertTrue(any("upstream_repository" in error for error in validate(data)))
+
+    def test_rejects_fork_without_licence(self):
+        data = sample_index()
+        record = data["records"][0]
+        record["repository"]["fork"] = True
+        record["repository"]["upstream_repository"] = "upstream/repo-a"
+        record["provenance"] = "Fork provenance"
+        record["source_reuse"] = "NOT APPROVED"
+        self.assertTrue(any(".licence must be explicit" in error for error in validate(data)))
+
+    def test_rejects_unapproved_fork_source_reuse_claim(self):
+        data = sample_index()
+        record = data["records"][0]
+        record["repository"]["fork"] = True
+        record["repository"]["upstream_repository"] = "upstream/repo-a"
+        record["licence"] = "MIT"
+        record["provenance"] = "Fork provenance"
+        record["source_reuse"] = "APPROVED"
+        self.assertTrue(any(".source_reuse must be NOT APPROVED or BLOCKED" in error for error in validate(data)))
+
 
 if __name__ == "__main__":
     unittest.main()

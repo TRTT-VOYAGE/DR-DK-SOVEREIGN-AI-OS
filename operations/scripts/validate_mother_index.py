@@ -123,6 +123,29 @@ def validate(index: Any) -> list[str]:
         if not isinstance(repository.get("default_branch"), str) or not repository["default_branch"].strip():
             errors.append(f"{prefix}.repository.default_branch must be non-empty")
 
+        fork_value = repository.get("fork")
+        upstream = repository.get("upstream_repository")
+        licence = record.get("licence")
+        provenance = record.get("provenance")
+        source_reuse = record.get("source_reuse")
+        if fork_value is not None and not isinstance(fork_value, bool):
+            errors.append(f"{prefix}.repository.fork must be boolean when present")
+        if fork_value is True:
+            if not isinstance(upstream, str) or not OWNER_RE.fullmatch(upstream):
+                errors.append(f"{prefix}.repository.upstream_repository must be owner-qualified for forks")
+            elif isinstance(name, str) and upstream.casefold() == name.casefold():
+                errors.append(f"{prefix}.repository.upstream_repository must differ from the fork")
+            if not isinstance(licence, str) or not licence.strip():
+                errors.append(f"{prefix}.licence must be explicit for forks")
+            if not isinstance(provenance, str) or not provenance.strip():
+                errors.append(f"{prefix}.provenance must be explicit for forks")
+            if source_reuse not in ("NOT APPROVED", "BLOCKED"):
+                errors.append(f"{prefix}.source_reuse must be NOT APPROVED or BLOCKED for forks")
+        elif upstream is not None:
+            errors.append(f"{prefix}.repository.upstream_repository requires repository.fork=true")
+        if source_reuse is not None and source_reuse not in ("NOT APPROVED", "BLOCKED"):
+            errors.append(f"{prefix}.source_reuse has an invalid evidence state")
+
         number = pr.get("number")
         state = pr.get("state")
         if not _positive_int(number):
