@@ -4318,8 +4318,8 @@
       "title": "FORK_FORCE — verify parent/source and GitHub licence metadata for 332 forks",
       "mission_track": "FORK_FORCE_332",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "ACTIVE",
-      "gate_status": "IN_REVIEW",
+      "status": "DONE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -4342,12 +4342,14 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-parent-license-audit-20261224/spider-web/fork-force/validation/validate_fork_metadata_audit.py",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json"
       ],
-      "next_action": "Run exact-head offline validation, deterministic tests, independent review and owner-gated merger scenario for PR #689. Merge only if all required gates pass. No fork/upstream writes or source-code inspection.",
+      "next_action": "Proceed to DKLP-0114: prepare the deterministic per-repository provenance/security review queue; keep legal rights, provenance and technical integration unassessed until individual gates pass.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/689",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": "67c76bf4efc97f77fd82ce17679066bbdf0f8457",
+      "head_sha": "9953231af79288ddd8f510256dd02d42cc9cb3f7",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "merge_commit_sha": "38cc84a33490414b88e8f126ba68a59ca514997b",
+      "merged_at": "2026-12-24T19:56:48Z"
     },
     {
       "task_id": "DKLP-0114",
