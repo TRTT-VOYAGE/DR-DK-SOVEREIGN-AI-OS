@@ -90,10 +90,10 @@ class ToolCallAuthorizerTests(unittest.TestCase):
 
     def test_denies_unicode_format_controls_and_line_separators(self):
         for path in (
-            "docs/notes\\u202e.txt",
-            "docs/\\u200bsecret.txt",
-            "docs/notes\\u0085.txt",
-            "docs/notes\\u2028.txt",
+            "docs/notes\u202e.txt",
+            "docs/\u200bsecret.txt",
+            "docs/notes\u0085.txt",
+            "docs/notes\u2028.txt",
         ):
             result = authorize_tool_call(call(path=path), policy())
             self.assertIn("path_invalid", result["reason_codes"])
@@ -101,7 +101,7 @@ class ToolCallAuthorizerTests(unittest.TestCase):
 
         unsafe_policy = {
             "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
-            "allowed_path_prefixes": ["docs\\u202e"],
+            "allowed_path_prefixes": ["docs\u202e"],
         }
         result = authorize_tool_call(call(), unsafe_policy)
         self.assertIn("path_policy_invalid", result["reason_codes"])
