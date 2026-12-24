@@ -35,6 +35,16 @@ class ChainLedgerAdapterTests(unittest.TestCase):
                              [event["stage_id"] for event in events])
             self.assertEqual("IN_PROGRESS", events[-1]["status"])
 
+    def test_not_verified_status_is_normalized_for_ledger_schema(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.jsonl"
+            chain = copy.deepcopy(self.chain)
+            chain["stages"][3]["status"] = "NOT_VERIFIED"
+            adapter.sync_chain_to_ledger(path, chain,
+                                         idempotency_key=self.idempotency_key)
+            events = adapter._ledger.read_ledger(path)
+            self.assertEqual("NOT VERIFIED", events[-1]["status"])
+
     def test_exact_replay_is_a_noop_without_duplicate_events(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "ledger.jsonl"
