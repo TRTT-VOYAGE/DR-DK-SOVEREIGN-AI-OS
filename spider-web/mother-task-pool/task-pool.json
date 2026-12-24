@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "DKLP-20261224-001",
-  "promotion_id": "T-15",
+  "promotion_id": "T-19",
   "mother_pr_policy": {
     "never_merge": true,
     "never_close": true,
@@ -29,7 +29,7 @@
       "track_id": "MASTER_BLUEPRINT",
       "title": "TheRules Master Blueprint development",
       "goal": "Reconcile the proposed Master Blueprint with current governance, chain and evidence contracts.",
-      "status": "QUEUED"
+      "status": "ACTIVE"
     },
     {
       "track_id": "SPIDER_WEB_104",
@@ -118,8 +118,8 @@
       "title": "Reconcile TheRules Master Blueprint with current LOOP BOSS contracts",
       "mission_track": "MASTER_BLUEPRINT",
       "repository": "TRTT-VOYAGE/TheRules",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "ACTIVE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 1,
       "depends_on": [
@@ -134,12 +134,16 @@
         "Every claim is labelled DESIGNED, IMPLEMENTED, TESTED, VERIFIED or NOT VERIFIED as applicable."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/TheRules"
+        "https://github.com/TRTT-VOYAGE/TheRules/pull/220",
+        "https://github.com/TRTT-VOYAGE/TheRules/pull/271",
+        "https://github.com/TRTT-VOYAGE/TheRules/pull/274",
+        "https://github.com/TRTT-VOYAGE/TheRules/commit/69d0a112eed156a6a83c2c22dc7d94797e3f59d5",
+        "https://github.com/TRTT-VOYAGE/TheRules/blob/docs/dklp-0003-blueprint-governance-reconciliation-20261224/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md"
       ],
-      "next_action": "Inspect the current Blueprint, delegation document and registry contract; record exact conflicts before proposing edits.",
-      "pr_url": null,
-      "parent_pr_url": null,
-      "head_sha": null,
+      "next_action": "PR #274 is OPEN. Branch read-back and 6/6 content assertions PASS. No exact-head PR workflow runs were returned at lookup; await any configured platform checks/review, keep PR open, and do not claim merge or runtime validation.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TheRules/pull/274",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "69d0a112eed156a6a83c2c22dc7d94797e3f59d5",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     },
