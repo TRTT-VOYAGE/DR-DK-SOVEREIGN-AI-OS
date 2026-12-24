@@ -1,0 +1,106 @@
+{
+  "chain_id": "SYNTHETIC-CHAIN-001",
+  "task_id": "SYNTHETIC-TASK-001",
+  "repository": "TRTT-VOYAGE/EXAMPLE-PUBLIC-REPOSITORY",
+  "pr": {
+    "number": 1,
+    "url": "https://github.com/TRTT-VOYAGE/EXAMPLE-PUBLIC-REPOSITORY/pull/1",
+    "branch": "feature/example-pr-chain"
+  },
+  "head_sha": "0123456789abcdef0123456789abcdef01234567",
+  "parent": {
+    "pr_url": "https://github.com/TRTT-VOYAGE/TheRules/pull/273",
+    "merge_sha": "473311147e33b7ad8bd42d311ad561ca046be540"
+  },
+  "stages": [
+    {
+      "sequence": 1,
+      "stage_id": "first-step-gate",
+      "stage_type": "FIRST_STEP_GATE",
+      "status": "PASS",
+      "evidence_refs": [
+        "SYNTHETIC-FIRST-STEP-EVIDENCE"
+      ]
+    },
+    {
+      "sequence": 2,
+      "stage_id": "bridge-01",
+      "stage_type": "BRIDGE",
+      "status": "PASS",
+      "evidence_refs": [
+        "SYNTHETIC-BRIDGE-01-EVIDENCE"
+      ]
+    },
+    {
+      "sequence": 3,
+      "stage_id": "bridge-02",
+      "stage_type": "BRIDGE",
+      "status": "PASS",
+      "evidence_refs": [
+        "SYNTHETIC-BRIDGE-02-EVIDENCE"
+      ]
+    },
+    {
+      "sequence": 4,
+      "stage_id": "stair-01",
+      "stage_type": "STAIR",
+      "status": "IN_PROGRESS",
+      "evidence_refs": [
+        "SYNTHETIC-STAIR-01-PARTIAL-EVIDENCE"
+      ]
+    },
+    {
+      "sequence": 5,
+      "stage_id": "stair-02",
+      "stage_type": "STAIR",
+      "status": "NOT_STARTED",
+      "evidence_refs": []
+    },
+    {
+      "sequence": 6,
+      "stage_id": "spider-web",
+      "stage_type": "SPIDER_WEB",
+      "status": "NOT_STARTED",
+      "evidence_refs": []
+    },
+    {
+      "sequence": 7,
+      "stage_id": "quality-merge-gate",
+      "stage_type": "QUALITY_MERGE_GATE",
+      "status": "NOT_STARTED",
+      "evidence_refs": []
+    },
+    {
+      "sequence": 8,
+      "stage_id": "merge",
+      "stage_type": "MERGE",
+      "status": "NOT_STARTED",
+      "evidence_refs": []
+    },
+    {
+      "sequence": 9,
+      "stage_id": "default-branch-readback",
+      "stage_type": "DEFAULT_BRANCH_READBACK",
+      "status": "NOT_STARTED",
+      "evidence_refs": []
+    },
+    {
+      "sequence": 10,
+      "stage_id": "loop-handoff",
+      "stage_type": "LOOP_HANDOFF",
+      "status": "NOT_STARTED",
+      "evidence_refs": []
+    }
+  ],
+  "merge": {
+    "merged": false,
+    "merge_sha": null,
+    "default_branch_readback_sha": null
+  },
+  "next_task": {
+    "status": "NONE",
+    "task_id": null,
+    "parent_pr_url": null,
+    "parent_merge_sha": null
+  }
+}

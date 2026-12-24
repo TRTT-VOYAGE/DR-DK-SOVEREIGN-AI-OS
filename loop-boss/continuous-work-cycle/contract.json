@@ -68,5 +68,28 @@
     "TODO",
     "HOLD",
     "WAITING FOR OWNER"
-  ]
+  ],
+  "pr_chain": {
+    "schema": "schemas/pr-chain.schema.json",
+    "validator": "validation/validate_pr_chain.py",
+    "stage_order": [
+      "FIRST_STEP_GATE",
+      "BRIDGE",
+      "STAIR",
+      "SPIDER_WEB",
+      "QUALITY_MERGE_GATE",
+      "MERGE",
+      "DEFAULT_BRANCH_READBACK",
+      "LOOP_HANDOFF"
+    ],
+    "variable_stages": {
+      "BRIDGE": "one_or_more",
+      "STAIR": "one_or_more"
+    },
+    "predecessor_rule": "A stage may start only after every predecessor is PASS with evidence.",
+    "merge_rule": "MERGE PASS requires a confirmed merge SHA.",
+    "readback_rule": "DEFAULT_BRANCH_READBACK PASS requires the default-branch SHA to equal the confirmed merge SHA.",
+    "loop_rule": "LOOP_HANDOFF PASS requires a distinct proposed next task linked to the completed PR URL and merge SHA; the new task requires independent LOOP BOSS acceptance.",
+    "runtime_status": "OFFLINE_VALIDATOR_IMPLEMENTED; persistent ledger, GitHub polling and automatic dispatch NOT IMPLEMENTED"
+  }
 }
