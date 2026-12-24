@@ -1,0 +1,31 @@
+name: Golden Child Lineage Validation
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "spider-web/golden-child/**"
+      - ".github/workflows/golden-child-lineage-validation.yml"
+  push:
+    branches: ["feat/**"]
+    paths:
+      - "spider-web/golden-child/**"
+      - ".github/workflows/golden-child-lineage-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: golden-child-lineage-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-lineage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate current and historical lineage
+        run: python spider-web/golden-child/validate_lineage.py
+      - name: Run lineage regression tests
+        run: python -m unittest discover -s spider-web/golden-child -p "test_*.py" -v
