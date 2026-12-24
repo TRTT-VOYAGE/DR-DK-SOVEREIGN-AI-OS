@@ -33,6 +33,7 @@ Implementations must remain bounded by actual GitHub permissions, workflow contr
 - [Evidence record](./evidence-record.md) — required result labels and evidence fields.
 - [Permanent Mother Task Pool](../mother-task-pool/README.md) — durable task IDs, dependencies, lineage and append-only event history.
 - [Lineage validator](./validate_lineage.py) and [regression tests](./test_validate_lineage.py) — fail-closed checks for Mother/task identity, parent lineage, default-branch ancestry, historical records and non-claims.
+- [First-Step Gate evidence](./instances/DKLP-0002.first-step-gate.json) and [schema](./first-step-gate.schema.json) — all ten preflight checks, evidence references and explicit no-merge/no-publish/no-deploy authority.
 
 ## Factory cycle
 
