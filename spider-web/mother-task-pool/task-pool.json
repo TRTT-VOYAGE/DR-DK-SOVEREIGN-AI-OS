@@ -354,7 +354,7 @@
       "title": "Reconcile Golden Child manifest with merged PR and main read-back evidence",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "ACTIVE",
+      "status": "DONE",
       "gate_status": "PASS",
       "priority": "P1",
       "generation": 2,
@@ -378,9 +378,10 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/loop-boss-dklp-0007-merged-manifest-evidence-20261224/spider-web/golden-child/instances/DKLP-0007.first-step-gate.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51607360800",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51607360880",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51607360835"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51607360835",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/8e02833d8b8982de56e9ac8b7e59174060bea955"
       ],
-      "next_action": "Exact-head lineage validation, independent code review gate and truth/rules/syntax merger scenario all PASS for PR #684 head c2669449560df31d4e293356b5a49411fe097ab. Await human review/Owner decision; keep PR open and do not merge without explicit approval.",
+      "next_action": "PR #684 merged at 2026-12-24T16:13:28Z; merge commit 8e02833d8b8982de56e9ac8b7e59174060bea955. Exact-head validation evidence is recorded. Next: choose a separate bounded task only after its own First-Step Gate; local tests NOT RUN, runtime/deployment NOT TESTED.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
       "head_sha": "c2669449560df31b1bd04eea0ed242c67b379e55",
