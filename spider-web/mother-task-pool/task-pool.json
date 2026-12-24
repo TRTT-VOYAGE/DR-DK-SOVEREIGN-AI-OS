@@ -115,7 +115,7 @@
     "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
     "TRTT-VOYAGE/TRTTVOYAGE"
   ],
-  "inventory_boundary": "Canonical source: TheRules registry/public-spider-web-graph.json, observed_date 2026-12-22, 104 unique public-inventory nodes. Batch allocation: Batch 1 = 6 unique repositories; Batch 2 = 15 additional unique repositories (the ten remaining Owner-approved team repositories plus five eligible nodes reassigned from the former Batch 3 queue); Batch 3 = 83 remaining unique nodes. Total = 104 unique public-inventory identities with no duplicates across batches. DK-IDEAS-GODOWN retains its recorded visibility/confidentiality conflict and remains BLOCKED pending Owner resolution. Current visibility, repository contents, permissions and code must be reverified per repository. Graph edges are portfolio_reference only, not technical dependencies or runtime integrations. Cross-repository Child PRs remain BLOCKED until the Owner explicitly changes the applicable governance policy.",
+  "inventory_boundary": "Canonical source: TheRules registry/public-spider-web-graph.json, observed_date 2026-12-22, 104 unique public-inventory nodes. Batch allocation: Batch 1 = 6 unique repositories; Batch 2 = 15 additional unique repositories (the ten remaining Owner-approved team repositories plus five eligible nodes reassigned from the former Batch 3 queue); Batch 3 = 83 remaining unique nodes. Total = 104 unique public-inventory identities with no duplicates across batches. DK-IDEAS-GODOWN retains its recorded visibility/confidentiality conflict and remains BLOCKED pending Owner resolution. Current visibility, repository contents, permissions and code must be reverified per repository. Graph edges are portfolio_reference only, not technical dependencies or runtime integrations. Cross-repository Child PRs remain BLOCKED until the Owner explicitly changes the applicable governance policy. Owner directive on 2026-12-24 states a target of 386 public repositories. This target is NOT independently verified and is not yet reconciled with the existing 104 canonical public target nodes plus a separate 332 public fork-candidate inventory (436 public identities before deduplication/reclassification). The prior 438 total also included 2 private repositories. Do not claim 386/386 until a fresh exact repository inventory is deduplicated, classified and verified; keep private identities and contents out of public evidence.",
   "mission_tracks": [
     {
       "track_id": "LOOP_BOSS_STRUCTURE",
@@ -145,6 +145,12 @@
       "track_id": "FORK_FORCE_332",
       "title": "FORK_FORCE — owner-scoped fork fleet discovery and governance",
       "goal": "Index every current TRTT-VOYAGE fork separately from the 104 public target repositories; reconcile parent/source/licence metadata and only enable repository-specific work after evidence and governance gates.",
+      "status": "ACTIVE"
+    },
+    {
+      "track_id": "SPIDER_WEB_386_RECONCILIATION",
+      "title": "Owner-stated 386 public repository inventory reconciliation",
+      "goal": "Build an exact, deduplicated live public repository inventory, reconcile it against the existing 104-node target registry and separate 332-fork candidate queue, classify exclusions/private scope, and only then establish 386/386 progress.",
       "status": "ACTIVE"
     }
   ],
@@ -4073,8 +4079,8 @@
       "title": "Batch 3 preflight — TRTTcontributions",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTTcontributions",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "DONE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 3,
       "depends_on": [
@@ -4094,12 +4100,18 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/TRTTcontributions",
-        "https://github.com/TRTT-VOYAGE/TRTTcontributions/blob/main/README.md"
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/blob/main/README.md",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/blob/main/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/5",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/commit/2ab2ab6b37be14d7c3e8ee8b899cc669ea7f5406",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/commit/bffd2b79a656d93a2be42cb0867db000f1b43a44",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/actions/runs/51672065972",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/actions/runs/51672197076"
       ],
-      "next_action": "Run a fresh read-only First-Step Gate for TRTT-VOYAGE/TRTTcontributions; verify current metadata, instructions, licence, existing PRs/issues and code; then select one real, bounded task and record its evidence. Keep queued until gate PASS and governance authorization.",
-      "pr_url": null,
+      "next_action": "First-Step Gate PASS and scoped Child PR DKLP-0121 completed. Repo has no AGENTS.md, CONTRIBUTING.md, LICENSE file or pre-existing workflows; no open PRs/issues at preflight. Technical edge remains NOT_RUNTIME_TESTED. The Owner-stated 386-public-repository target still requires inventory reconciliation against the existing 104 public target nodes and separate 332 public fork candidates.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/5",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "head_sha": "2ab2ab6b37be14d7c3e8ee8b899cc669ea7f5406",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     },
@@ -4644,6 +4656,49 @@
       "head_sha": "ef0e086321f6cbdcc267e033d6e0fb88a20402ba",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0121",
+      "title": "Reconcile TRTTcontributions Spider Web node manifest lifecycle and add offline validation",
+      "mission_track": "SPIDER_WEB_104",
+      "repository": "TRTT-VOYAGE/TRTTcontributions",
+      "status": "DONE",
+      "gate_status": "PASS",
+      "priority": "P1",
+      "generation": 4,
+      "depends_on": [
+        "DKLP-0106"
+      ],
+      "parent_task_id": "DKLP-0106",
+      "owner_brief": "Owner idea: one promotion = one repository + one real task, progressing toward the Owner-stated 386-public-repository target with evidence-gated Parent → Child → Grandchild work; 386/386 remains unverified pending inventory reconciliation. DIAMOND KING idea: make this repository's Spider Web node manifest self-validating so stale lifecycle metadata and unsupported runtime-integration claims are caught by repeatable offline checks.",
+      "acceptance_criteria": [
+        "Reconfirm public, active, non-fork repository identity, default branch and base SHA.",
+        "Read README and existing node manifest; verify absence of AGENTS.md, CONTRIBUTING.md, LICENSE and pre-existing workflows; inspect open PRs/issues.",
+        "Correct stale lifecycle metadata to PRESENT_ON_MAIN and accurately state public-navigation-only / NOT_RUNTIME_TESTED boundaries.",
+        "Add a dependency-free manifest validator and six regression tests.",
+        "Add a read-only exact-head PR and main-push workflow with contents: read.",
+        "Merge only after exact-head checks pass, diff/reviews/comments are inspected and GitHub reports the PR clean; read back all changed files and verify post-merge CI.",
+        "Do not introduce credentials, runtime/API/database/deployment integration, production data access or a background worker."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/5",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/commit/2ab2ab6b37be14d7c3e8ee8b899cc669ea7f5406",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/commit/bffd2b79a656d93a2be42cb0867db000f1b43a44",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/actions/runs/51672065972",
+        "https://github.com/TRTT-VOYAGE/TRTTcontributions/actions/runs/51672197076",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+      ],
+      "next_action": "Merged and read back from main; exact-head and post-merge workflows PASS. Public navigation only; technical edge remains NOT_RUNTIME_TESTED. Next portfolio task should reconcile the Owner-stated 386 public repository target with the existing canonical 104 public nodes and separate 332 public fork candidates before any 386/386 claim.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/5",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "2ab2ab6b37be14d7c3e8ee8b899cc669ea7f5406",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "owner_idea": "One promotion = one repository + one real task, progressing toward the Owner-stated 386-public-repository target with evidence-gated Parent → Child → Grandchild work.",
+        "diamond_king_idea": "Make the repository's Spider Web node manifest self-validating so stale lifecycle metadata and unsupported runtime-integration claims are caught by repeatable offline checks.",
+        "collaboration_status": "IMPLEMENTED_AND_VERIFIED"
+      }
     }
   ],
   "private_repositories": [
