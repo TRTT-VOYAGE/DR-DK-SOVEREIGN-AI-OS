@@ -4748,8 +4748,8 @@
       "title": "Repair malformed FORK_FORCE inventory validation workflow YAML",
       "mission_track": "FORK_FORCE_332",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "WAITING_FOR_MERGE",
-      "gate_status": "NOT_VERIFIED",
+      "status": "DONE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 1,
       "depends_on": [],
@@ -4765,9 +4765,12 @@
       ],
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/696",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51675085852"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/4755c79f39ffa08b85fb7d3e1d811f8bd7f288f0",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51675505259",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51675505263",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51675505254"
       ],
-      "next_action": "Wait for exact-head PR workflow checks on 4d38c8c528e017f93c28cbd4f9bed6a24eeb5af2. Review full diff and required checks; merge only if all required platform gates pass. Otherwise repair and rerun.",
+      "next_action": "Workflow repair merged and exact-head validation passed. Future FORK_FORCE changes should keep the existing read-only validators and test coverage; no post-merge push run is configured because this workflow is pull_request-only.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/696",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "4d38c8c528e017f93c28cbd4f9bed6a24eeb5af2",
