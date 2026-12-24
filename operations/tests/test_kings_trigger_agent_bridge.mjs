@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createAgentBridgeServer} from "../agent-bridge/server.mjs";
-import {EVENT_TYPE, signPayload, validateEvent, validateQueuedTask, verifySignature} from "../agent-bridge/protocol.mjs";
+import {createAgentBridgeServer} from "../../engine/agent-bridge/server.mjs";
+import {EVENT_TYPE, signPayload, validateEvent, validateQueuedTask, verifySignature} from "../../engine/agent-bridge/protocol.mjs";
 
 const secret = "test-only-bridge-secret-with-at-least-32-bytes";
 const now = 1_798_800_000_000;
@@ -89,7 +89,7 @@ test("rejects invalid authentication before loading a task", async () => {
   } finally { await new Promise(resolve=>server.close(resolve)); }
 });
 
-import {createGitHubIssueTaskStore} from "../agent-bridge/github-issue-task-store.mjs";
+import {createGitHubIssueTaskStore} from "../../engine/agent-bridge/github-issue-task-store.mjs";
 import {createQueueRecord, buildQueueIssueBody} from "../scripts/kings_trigger_queue.mjs";
 
 const queueRecord = createQueueRecord({
@@ -135,7 +135,7 @@ test("GitHub issue task store rejects wrong repository, task ID and malformed du
 import {mkdtemp, mkdir as makeDirectory, readFile as readText, rm as removePath} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join as joinPath} from "node:path";
-import {createFileEventStore} from "../agent-bridge/file-event-store.mjs";
+import {createFileEventStore} from "../../engine/agent-bridge/file-event-store.mjs";
 
 async function withTempStore(run) {
   const directory=await mkdtemp(joinPath(tmpdir(),"trtt-event-store-"));
@@ -192,7 +192,7 @@ test("file event store validates IDs and refuses invalid state transitions", asy
   });
 });
 
-import {createConfiguredAgentBridgeServer} from "../agent-bridge/create-server.mjs";
+import {createConfiguredAgentBridgeServer} from "../../engine/agent-bridge/create-server.mjs";
 
 test("composition root wires GitHub task lookup and persistent event journal into HTTP bridge", async () => {
   const directory=await mkdtemp(joinPath(tmpdir(),"trtt-bridge-composition-"));
@@ -254,8 +254,8 @@ test("composition root refuses missing secret, journal, GitHub client or runtime
   assert.throws(()=>createConfiguredAgentBridgeServer({...valid,runtime:null}),/runtime adapter/);
 });
 
-import {createGitHubRestClient} from "../agent-bridge/github-rest-client.mjs";
-import {createGitHubBackedAgentBridgeServer} from "../agent-bridge/create-server.mjs";
+import {createGitHubRestClient} from "../../engine/agent-bridge/github-rest-client.mjs";
+import {createGitHubBackedAgentBridgeServer} from "../../engine/agent-bridge/create-server.mjs";
 
 test("GitHub REST client requests only the allowlisted Issue endpoint with injected token", async () => {
   const calls=[];
