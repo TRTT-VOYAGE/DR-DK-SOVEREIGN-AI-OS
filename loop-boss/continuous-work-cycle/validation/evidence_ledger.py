@@ -139,6 +139,10 @@ def append_event(path, payload):
     missing = required_payload - set(payload)
     if missing:
         raise ValueError("missing payload fields: " + ", ".join(sorted(missing)))
+    allowed_payload = required_payload | {"supersedes_event_id"}
+    unexpected = set(payload) - allowed_payload
+    if unexpected:
+        raise ValueError("unexpected/reserved payload fields: " + ", ".join(sorted(unexpected)))
     if any(item["operation_key"] == payload["operation_key"] for item in events):
         raise ValueError("duplicate operation_key; replay rejected")
     event = {
