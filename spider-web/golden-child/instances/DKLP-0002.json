@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.1.0",
+  "child_id": "DKLP-0002-GOLDEN-CHILD-CORE-001",
+  "owner": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "repository_id": 1475803227,
+    "default_branch": "main",
+    "visibility": "public"
+  },
+  "pull_request": {
+    "number": 683,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+    "base": "main",
+    "head_branch": "feat/golden-child-mother-task-pool-lineage-20261224",
+    "head_sha": null,
+    "state": "open"
+  },
+  "task_lineage": {
+    "record_kind": "CURRENT",
+    "mother_task_pool_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+    "task_id": "DKLP-0002",
+    "parent_task_id": "DKLP-0001",
+    "generation": 1,
+    "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+  },
+  "scope": {
+    "summary": "Connect the Golden Child factory contract and manifest schema to the permanent Mother Task Pool without creating a Git ancestry dependency on the Mother branch.",
+    "changed_paths": [
+      "spider-web/golden-child/CHILD-PR-CONTRACT.md",
+      "spider-web/golden-child/README.md",
+      "spider-web/golden-child/child-manifest.schema.json",
+      "spider-web/golden-child/child-manifest.example.json",
+      "spider-web/golden-child/evidence-record.md",
+      "spider-web/golden-child/instances/DKLP-0002.json"
+    ],
+    "dependency_edges": []
+  },
+  "evidence": {
+    "checks": [
+      {
+        "name": "First-Step Gate and Mother registry read-back",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+      },
+      {
+        "name": "Manifest schema and historical example JSON parse",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683"
+      },
+      {
+        "name": "GitHub Actions exact-head checks",
+        "status": "NOT TESTED",
+        "url": null
+      }
+    ],
+    "runtime": "NOT TESTED",
+    "deployment": "NOT TESTED"
+  },
+  "boundaries": {
+    "private_data_excluded": true,
+    "secrets_excluded": true,
+    "default_branch_write": false,
+    "force_push": false,
+    "production_activation": false
+  }
+}
