@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.1.0",
+  "child_id": "TRTT-DKLP-0118-RECOVERY-EXERCISE-EVIDENCE",
+  "owner": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "repository_id": 1475803227,
+    "default_branch": "main",
+    "visibility": "public"
+  },
+  "pull_request": {
+    "number": 694,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
+    "base": "main",
+    "head_branch": "feat/dklp-0118-recovery-exercise-evidence-20261224",
+    "head_sha": null,
+    "state": "open",
+    "merge_commit_sha": null,
+    "merged_at": null
+  },
+  "scope": {
+    "summary": "Define and validate an evidence record for manual Four-Pillar recovery exercises without implying that an exercise or runtime recovery has occurred.",
+    "changed_paths": [
+      ".github/workflows/four-pillar-recovery-exercise-validation.yml",
+      "loop-boss/resilience/README.md",
+      "loop-boss/resilience/RECOVERY-EXERCISE-EVIDENCE.md",
+      "loop-boss/resilience/recovery-exercise.example.json",
+      "loop-boss/resilience/recovery-exercise.schema.json",
+      "loop-boss/resilience/validate_recovery_exercise.py",
+      "loop-boss/tests/test_recovery_exercise.py",
+      "spider-web/golden-child/instances/DKLP-0118.first-step-gate.json",
+      "spider-web/golden-child/instances/DKLP-0118.json"
+    ],
+    "dependency_edges": []
+  },
+  "evidence": {
+    "checks": [
+      {
+        "name": "Four-Pillar Recovery Exercise Evidence Validation",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944119"
+      },
+      {
+        "name": "LOOP BOSS Structure Validation",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944200"
+      },
+      {
+        "name": "DR-DK Green Merger Scenario (Owner-Gated)",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944130"
+      },
+      {
+        "name": "DR-DK Independent Code Review Gate",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944110"
+      },
+      {
+        "name": "Golden Child Lineage Validation",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944105"
+      },
+      {
+        "name": "Four-Pillar Resilience Validation",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944100"
+      },
+      {
+        "name": "Repository check",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662939558"
+      }
+    ],
+    "runtime": "NOT TESTED",
+    "deployment": "NOT TESTED"
+  },
+  "boundaries": {
+    "private_data_excluded": true,
+    "secrets_excluded": true,
+    "default_branch_write": false,
+    "force_push": false,
+    "production_activation": false
+  },
+  "task_lineage": {
+    "record_kind": "CURRENT",
+    "mother_task_pool_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+    "task_id": "DKLP-0118",
+    "parent_task_id": "DKLP-0117",
+    "generation": 7,
+    "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/693"
+  }
+}

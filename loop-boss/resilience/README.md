@@ -28,3 +28,14 @@ Run:
 python loop-boss/resilience/validate_four_pillar_resilience.py
 python -m unittest loop-boss/tests/test_four_pillar_resilience.py -v
 ```
+
+## Manual recovery exercise evidence
+
+Use [RECOVERY-EXERCISE-EVIDENCE.md](RECOVERY-EXERCISE-EVIDENCE.md) and the [JSON Schema](recovery-exercise.schema.json) to record a human-run exercise. The checked-in example is deliberately `NOT_RUN`; it is not evidence that a drill occurred.
+
+Run:
+
+```sh
+python loop-boss/resilience/validate_recovery_exercise.py
+python -m unittest loop-boss/tests/test_recovery_exercise.py -v
+```

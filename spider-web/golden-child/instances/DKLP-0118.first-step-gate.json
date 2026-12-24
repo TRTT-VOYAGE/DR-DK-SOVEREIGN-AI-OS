@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "DKLP-0118",
+  "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "repository_id": 1475803227,
+  "base_branch": "main",
+  "base_sha": "9481512f08ba652497e76c878c57f737ce425a38",
+  "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+  "child_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
+  "overall_status": "PASS",
+  "observed_on": "2026-12-24",
+  "checks": [
+    {
+      "id": "source_identity",
+      "status": "PASS",
+      "evidence_refs": [
+        "Owner promotion command supplied in this conversation.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "owner_authorization",
+      "status": "PASS",
+      "evidence_refs": [
+        "Owner authorized the scoped T-16 implementation through the explicit promotion command.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "repository_identity_and_access",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://api.github.com/repos/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "bounded_scope_and_allowed_paths",
+      "status": "PASS",
+      "evidence_refs": [
+        "PR #694 contains one manual recovery exercise evidence contract and its validator/tests/docs/workflow.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "existing_work_and_duplicate_check",
+      "status": "PASS",
+      "evidence_refs": [
+        "GitHub issue/PR search found no DKLP-0118 record before creation; only Mother PR #682 was open in CORE.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "dependencies_and_base_freshness",
+      "status": "PASS",
+      "evidence_refs": [
+        "Parent PR #693 merged at the exact base SHA; branch created from main at that SHA.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/9481512f08ba652497e76c878c57f737ce425a38"
+      ]
+    },
+    {
+      "id": "privacy_security_and_provenance",
+      "status": "PASS",
+      "evidence_refs": [
+        "Only public CORE source, documentation and GitHub metadata used; no credentials, private data or third-party source added.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "observable_acceptance_criteria",
+      "status": "PASS",
+      "evidence_refs": [
+        "Schema, NOT_RUN example, standard-library validator, 12 regression tests, operator documentation and read-only workflow are included in PR #694.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "test_authorization_and_restrictions",
+      "status": "PASS",
+      "evidence_refs": [
+        "Only automatic pull_request CI is configured; no workflow_dispatch, deployment, release, publication or production action is included.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    },
+    {
+      "id": "idempotency_and_lineage",
+      "status": "PASS",
+      "evidence_refs": [
+        "Unique task DKLP-0118 depends on merged DKLP-0117 / PR #693 and references permanent Mother PR #682; no duplicate task or PR exists.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/693",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      ]
+    }
+  ],
+  "authority": {
+    "bridge_planning_allowed": true,
+    "default_branch_write_allowed": false,
+    "merge_authority_granted": false,
+    "publish_allowed": false,
+    "deploy_allowed": false
+  }
+}

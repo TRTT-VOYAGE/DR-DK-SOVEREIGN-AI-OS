@@ -1,0 +1,31 @@
+name: Four-Pillar Recovery Exercise Evidence Validation
+
+on:
+  pull_request:
+    paths:
+      - "loop-boss/resilience/recovery-exercise.schema.json"
+      - "loop-boss/resilience/recovery-exercise.example.json"
+      - "loop-boss/resilience/validate_recovery_exercise.py"
+      - "loop-boss/resilience/recovery-playbook.json"
+      - "loop-boss/tests/test_recovery_exercise.py"
+      - "spider-web/golden-child/instances/DKLP-0118.first-step-gate.json"
+      - "spider-web/golden-child/instances/DKLP-0118.json"
+      - ".github/workflows/four-pillar-recovery-exercise-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recovery-exercise-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate manual recovery exercise evidence
+        run: python loop-boss/resilience/validate_recovery_exercise.py
+      - name: Run recovery exercise regression tests
+        run: python -m unittest loop-boss/tests/test_recovery_exercise.py -v

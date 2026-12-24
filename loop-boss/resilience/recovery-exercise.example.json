@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "DKLP-0118-EXERCISE-EXAMPLE-001",
+  "task_id": "DKLP-0118",
+  "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "playbook_id": "TRTT-LOOP-BOSS-FOUR-PILLAR-MANUAL-RECOVERY-001",
+  "playbook_merge_commit": "9481512f08ba652497e76c878c57f737ce425a38",
+  "scenario_id": "EDGE:BRIDGE--STAIR",
+  "expected_route": ["BRIDGE", "LOOP", "STAIR"],
+  "observed_route": null,
+  "exercise_status": "NOT_RUN",
+  "mode": "MANUAL_ONLY",
+  "observed_on": "2026-12-24",
+  "recorded_by_role": "AUTHORIZED_OPERATOR",
+  "checkpoint": {
+    "task_id": null,
+    "repository": null,
+    "branch": null,
+    "head_sha": null,
+    "evidence_ref": null,
+    "verified_at": null
+  },
+  "evidence_refs": [],
+  "owner_gate": {
+    "status": "NOT_REQUESTED",
+    "evidence_ref": null
+  },
+  "resume_authorized": false,
+  "safety": {
+    "automatic_failover": false,
+    "automatic_resume": false,
+    "runtime": "NOT_IMPLEMENTED"
+  },
+  "hold_reason": "Template only. No recovery exercise has been run or verified."
+}
