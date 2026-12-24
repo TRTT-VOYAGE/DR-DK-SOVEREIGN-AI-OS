@@ -40,6 +40,16 @@ class PublicPRSnapshotCollectorTests(unittest.TestCase):
         self.assertEqual(request.call_count, 2)
 
     @patch("scripts.collect_public_pr_snapshot._request_json")
+    def test_paginates_when_a_page_contains_100_prs(self, request):
+        first_page = [pr(number) for number in range(1, 101)]
+        request.side_effect = [repo_metadata(), first_page, [pr(101)]]
+        snapshot = collect_snapshot(["TRTT-VOYAGE/sample"])
+        prs = snapshot["repositories"][0]["pull_requests"]
+        self.assertEqual(len(prs), 101)
+        self.assertEqual(prs[-1]["number"], 101)
+        self.assertEqual(request.call_count, 3)
+
+    @patch("scripts.collect_public_pr_snapshot._request_json")
     def test_refuses_private_repository_before_listing_prs(self, request):
         request.return_value = {"full_name": "TRTT-VOYAGE/sample", "private": True, "visibility": "private"}
         with self.assertRaises(CollectorError):
@@ -65,6 +75,14 @@ class PublicPRSnapshotCollectorTests(unittest.TestCase):
     @patch("scripts.collect_public_pr_snapshot._request_json")
     def test_rejects_identity_mismatch(self, request):
         request.return_value = repo_metadata("someone-else/sample")
+        with self.assertRaises(CollectorError):
+            collect_snapshot(["TRTT-VOYAGE/sample"])
+
+    @patch("scripts.collect_public_pr_snapshot._request_json")
+    def test_rejects_pull_request_url_for_another_repository(self, request):
+        wrong_pr = pr()
+        wrong_pr["html_url"] = "https://github.com/other/repository/pull/1"
+        request.side_effect = [repo_metadata(), [wrong_pr]]
         with self.assertRaises(CollectorError):
             collect_snapshot(["TRTT-VOYAGE/sample"])
 
