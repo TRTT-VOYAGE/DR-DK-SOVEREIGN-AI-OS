@@ -138,9 +138,11 @@
         "https://github.com/TRTT-VOYAGE/TheRules/pull/271",
         "https://github.com/TRTT-VOYAGE/TheRules/pull/274",
         "https://github.com/TRTT-VOYAGE/TheRules/commit/69d0a112eed156a6a83c2c22dc7d94797e3f59d5",
-        "https://github.com/TRTT-VOYAGE/TheRules/blob/docs/dklp-0003-blueprint-governance-reconciliation-20261224/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md"
+        "https://github.com/TRTT-VOYAGE/TheRules/blob/docs/dklp-0003-blueprint-governance-reconciliation-20261224/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md",
+        "https://github.com/TRTT-VOYAGE/TheRules/actions/runs/51610563654",
+        "https://github.com/TRTT-VOYAGE/TheRules/actions/runs/51610563690"
       ],
-      "next_action": "PR #274 is OPEN. Branch read-back and 6/6 content assertions PASS. No exact-head PR workflow runs were returned at lookup; await any configured platform checks/review, keep PR open, and do not claim merge or runtime validation.",
+      "next_action": "PR #274 exact-head validation PASS: Repository Quality run #51610563654 and Next.js Hero QA run #51610563690 both succeeded. PR remains OPEN and unmerged; review threads/reviews are empty. Wait for any platform-required review/merge gates; no runtime, capacity or deployment claim.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TheRules/pull/274",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "69d0a112eed156a6a83c2c22dc7d94797e3f59d5",
