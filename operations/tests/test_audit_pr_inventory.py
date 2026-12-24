@@ -1,4 +1,3 @@
-import copy
 import unittest
 
 from scripts.audit_pr_inventory import audit, validate_snapshot
@@ -97,6 +96,21 @@ class PRInventoryAuditTests(unittest.TestCase):
         report = audit(sample_snapshot())
         item = next(item for item in report["results"] if item["number"] == 3)
         self.assertEqual(item["flags"], [])
+
+    def test_rejects_unhashable_status_values_without_crashing(self):
+        data = sample_snapshot()
+        data["repositories"][0]["pull_requests"][0]["state"] = []
+        data["repositories"][0]["pull_requests"][0]["checks_state"] = {}
+        data["repositories"][0]["pull_requests"][0]["mergeable"] = []
+        errors = validate_snapshot(data)
+        self.assertTrue(any(".state" in error for error in errors))
+        self.assertTrue(any(".checks_state" in error for error in errors))
+        self.assertTrue(any(".mergeable" in error for error in errors))
+
+    def test_rejects_url_that_does_not_match_pr_identity(self):
+        data = sample_snapshot()
+        data["repositories"][0]["pull_requests"][0]["url"] = "https://github.com/TRTT-VOYAGE/other/pull/1"
+        self.assertTrue(any("exact repository and PR number" in error for error in validate_snapshot(data)))
 
     def test_invalid_snapshot_is_rejected(self):
         report = audit([])
