@@ -1,0 +1,29 @@
+name: FORK_FORCE Inventory Validation
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "spider-web/fork-force/**"
+      - ".github/workflows/fork-force-inventory-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-force-inventory-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-discovery-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Compile validator
+        run: python -m py_compile spider-web/fork-force/validation/validate_fork_inventory.py
+      - name: Validate discovery manifest
+        run: python spider-web/fork-force/validation/validate_fork_inventory.py
+      - name: Run deterministic tests
+        run: python -m unittest discover -s spider-web/fork-force/tests -v

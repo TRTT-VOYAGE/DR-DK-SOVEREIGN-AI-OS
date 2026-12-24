@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/schemas/fork-inventory.schema.json",
+  "title": "FORK_FORCE Discovery Inventory",
+  "description": "Discovery-only snapshot of public TRTT-VOYAGE forks. This schema does not authorize code reuse, runtime integration, production activation, or writes to fork/upstream repositories.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "owner", "generated_at", "scope", "search_snapshot", "counts", "boundaries", "repositories"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "registry_id": {"const": "TRTT-SPIDER-FORK-FORCE-20261224"},
+    "owner": {"const": "ABU TAHER"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "scope": {"type": "string", "minLength": 1},
+    "search_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "inclusive_query", "inclusive_result_count", "non_fork_query", "non_fork_result_count", "fork_candidate_count", "page_sizes"],
+      "properties": {
+        "owner": {"const": "TRTT-VOYAGE"},
+        "inclusive_query": {"const": "user:TRTT-VOYAGE fork:true"},
+        "inclusive_result_count": {"const": 438},
+        "non_fork_query": {"const": "user:TRTT-VOYAGE fork:false"},
+        "non_fork_result_count": {"const": 106},
+        "fork_candidate_count": {"const": 332},
+        "page_sizes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["inclusive", "non_fork"],
+          "properties": {
+            "inclusive": {"const": [100, 100, 100, 100, 38]},
+            "non_fork": {"const": [100, 6]}
+          }
+        },
+        "sample_api_validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["confirmed_fork", "confirmed_parent", "confirmed_non_fork"],
+          "properties": {
+            "confirmed_fork": {"const": "TRTT-VOYAGE/unsloth"},
+            "confirmed_parent": {"const": "unslothai/unsloth"},
+            "confirmed_non_fork": {"const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"}
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fork_candidates", "public", "private", "parent_metadata_pending", "license_metadata_pending"],
+      "properties": {
+        "fork_candidates": {"const": 332},
+        "public": {"const": 332},
+        "private": {"const": 0},
+        "parent_metadata_pending": {"const": 332},
+        "license_metadata_pending": {"const": 332}
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["inventory_class", "separate_from_104_public_targets", "repository_code_inspection", "parent_and_source_identity", "license_and_provenance_review", "runtime_enabled", "production_activation", "default_branch_writes", "permitted_operations"],
+      "properties": {
+        "inventory_class": {"const": "FORK_FORCE"},
+        "separate_from_104_public_targets": {"const": true},
+        "repository_code_inspection": {"const": "NOT_STARTED"},
+        "parent_and_source_identity": {"const": "PENDING_PER_REPOSITORY"},
+        "license_and_provenance_review": {"const": "PENDING_PER_REPOSITORY"},
+        "runtime_enabled": {"const": false},
+        "production_activation": {"const": false},
+        "default_branch_writes": {"const": false},
+        "permitted_operations": {"const": ["inspect", "dry_run"]}
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 332,
+      "maxItems": 332,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repository", "repository_id", "fork", "visibility", "default_branch", "archived", "parent_repository", "source_repository", "parent_identity_status", "license_status", "provenance_status", "integration_status", "runtime_enabled", "permitted_operations"],
+        "properties": {
+          "repository": {"type": "string", "pattern": "^TRTT-VOYAGE/.+$"},
+          "repository_id": {"type": "integer", "minimum": 1},
+          "fork": {"const": true},
+          "visibility": {"const": "public"},
+          "default_branch": {"type": "string", "minLength": 1},
+          "archived": {"type": "boolean"},
+          "parent_repository": {"type": ["string", "null"]},
+          "source_repository": {"type": ["string", "null"]},
+          "parent_identity_status": {"const": "PENDING"},
+          "license_status": {"const": "PENDING"},
+          "provenance_status": {"const": "NOT_ASSESSED"},
+          "integration_status": {"const": "DISCOVERY_ONLY"},
+          "runtime_enabled": {"const": false},
+          "permitted_operations": {"const": ["inspect", "dry_run"]}
+        }
+      }
+    }
+  }
+}

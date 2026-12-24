@@ -1,0 +1,41 @@
+# FORK_FORCE — Discovery Inventory
+
+`FORK_FORCE` is the separate discovery lane for public repositories that are GitHub forks owned by `TRTT-VOYAGE`. It is not part of the 104 public target-repository count and does not imply code adoption, technical integration, or production readiness.
+
+## Current snapshot
+
+- Manifest: [`fork-inventory-2026-12-24.json`](./fork-inventory-2026-12-24.json)
+- Search snapshot: `user:TRTT-VOYAGE fork:true` returned 438; `user:TRTT-VOYAGE fork:false` returned 106; the difference is 332 candidate repositories.
+- Recorded inventory: 332 public fork rows with unique repository names and GitHub repository IDs.
+- Parent/source identity and licence metadata are still pending for every row in this snapshot.
+- Repository code inspection and provenance review have not been completed.
+
+The counts are a dated search snapshot, not a live synchronization guarantee. Re-run discovery and reconcile additions/removals before treating the inventory as current.
+
+## Safety boundary
+
+Every row is discovery-only:
+
+- `fork` must remain `true`; visibility is `public`.
+- `parent_identity_status` and `license_status` remain `PENDING`.
+- `provenance_status` remains `NOT_ASSESSED`.
+- `integration_status` remains `DISCOVERY_ONLY`.
+- `runtime_enabled` is `false`.
+- Permitted operations are exactly `inspect` and `dry_run`.
+- Production activation and default-branch writes are prohibited.
+- The FORK_FORCE lane remains separate from the 104 public target repositories.
+
+A GitHub fork relationship or licence metadata is not proof of authorship, permission, provenance, or commercial-use rights. Do not copy, merge, deploy, or reuse forked code until repository-specific provenance, licence, security, and owner-authorization gates are completed.
+
+## Offline validation
+
+The validator uses only the Python standard library and performs no network calls or writes:
+
+```bash
+python spider-web/fork-force/validation/validate_fork_inventory.py
+python -m unittest discover -s spider-web/fork-force/tests -v
+```
+
+The JSON Schema is at [`schemas/fork-inventory.schema.json`](./schemas/fork-inventory.schema.json). Pull requests changing this lane run the read-only workflow [`FORK_FORCE Inventory Validation`](../../.github/workflows/fork-force-inventory-validation.yml).
+
+Passing validation proves internal consistency of this snapshot and its safety flags only. It does not prove that the repositories remain forks, that parent/licence metadata is current, or that any technical/runtime integration exists.
