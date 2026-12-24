@@ -41,19 +41,19 @@
   "counts": {
     "total": 332,
     "unique_repositories": 332,
-    "fetched": 40,
-    "failed": 292,
-    "id_match": 40,
+    "fetched": 55,
+    "failed": 277,
+    "id_match": 55,
     "id_mismatch": 0,
-    "fork_true": 40,
+    "fork_true": 55,
     "fork_false": 0,
-    "public": 40,
+    "public": 55,
     "non_public": 0,
-    "parent_found": 40,
-    "source_found": 40,
-    "repo_license_present": 34,
-    "parent_license_present": 34,
-    "source_license_present": 34
+    "parent_found": 55,
+    "source_found": 55,
+    "repo_license_present": 46,
+    "parent_license_present": 46,
+    "source_license_present": 46
   },
   "safety_boundary": {
     "forks_modified": 0,
@@ -2185,21 +2185,48 @@
     {
       "repository": "TRTT-VOYAGE/bootstrap",
       "manifest_repository_id": 1475080604,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475080604,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "twbs/bootstrap",
+        "repository_id": 2126244,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "twbs/bootstrap",
+        "repository_id": 2126244,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2207,26 +2234,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/bootstrap"
     },
     {
       "repository": "TRTT-VOYAGE/BPB-Worker-Panel",
       "manifest_repository_id": 1475136683,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475136683,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "bia-pain-bache/BPB-Worker-Panel",
+        "repository_id": 745612559,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "source": {
+        "full_name": "bia-pain-bache/BPB-Worker-Panel",
+        "repository_id": 745612559,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "repository_license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2234,23 +2289,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/BPB-Worker-Panel"
     },
     {
       "repository": "TRTT-VOYAGE/build-your-own-x",
       "manifest_repository_id": 1475093035,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1475093035,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "codecrafters-io/build-your-own-x",
+        "repository_id": 132750724,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "codecrafters-io/build-your-own-x",
+        "repository_id": 132750724,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -2261,26 +2329,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/build-your-own-x"
     },
     {
       "repository": "TRTT-VOYAGE/bumble",
       "manifest_repository_id": 1506946502,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1506946502,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "google/bumble",
+        "repository_id": 492982151,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "source": {
+        "full_name": "google/bumble",
+        "repository_id": 492982151,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "repository_license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2288,23 +2384,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/bumble"
     },
     {
       "repository": "TRTT-VOYAGE/c-note",
       "manifest_repository_id": 1475061074,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1475061074,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "jwasham/c-note",
+        "repository_id": 49401930,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "jwasham/c-note",
+        "repository_id": 49401930,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -2315,26 +2424,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/c-note"
     },
     {
       "repository": "TRTT-VOYAGE/C4-PlantUML",
       "manifest_repository_id": 1483269841,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1483269841,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "plantuml-stdlib/C4-PlantUML",
+        "repository_id": 147545986,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "plantuml-stdlib/C4-PlantUML",
+        "repository_id": 147545986,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2342,26 +2479,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/C4-PlantUML"
     },
     {
       "repository": "TRTT-VOYAGE/caprover",
       "manifest_repository_id": 1483251243,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1483251243,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "caprover/caprover",
+        "repository_id": 108221729,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "source": {
+        "full_name": "caprover/caprover",
+        "repository_id": 108221729,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "repository_license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2369,26 +2534,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/caprover"
     },
     {
       "repository": "TRTT-VOYAGE/Casper",
       "manifest_repository_id": 1475059609,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475059609,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "jwasham/Casper",
+        "repository_id": 70929351,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "TryGhost/Casper",
+        "repository_id": 9990881,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2396,26 +2589,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/Casper"
     },
     {
       "repository": "TRTT-VOYAGE/casper-gah",
       "manifest_repository_id": 1475060825,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475060825,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "jwasham/casper-gah",
+        "repository_id": 60661595,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "jwasham/casper-gah",
+        "repository_id": 60661595,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2423,23 +2644,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/casper-gah"
     },
     {
       "repository": "TRTT-VOYAGE/casper-startup-next-door",
       "manifest_repository_id": 1475056175,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1475056175,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "jwasham/casper-startup-next-door",
+        "repository_id": 50806406,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "jwasham/casper-startup-next-door",
+        "repository_id": 50806406,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -2450,26 +2684,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/casper-startup-next-door"
     },
     {
       "repository": "TRTT-VOYAGE/cgm-remote-monitor",
       "manifest_repository_id": 1475081434,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475081434,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "nightscout/cgm-remote-monitor",
+        "repository_id": 20042152,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0"
+        }
+      },
+      "source": {
+        "full_name": "nightscout/cgm-remote-monitor",
+        "repository_id": 20042152,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0"
+        }
+      },
+      "repository_license": {
+        "key": "agpl-3.0",
+        "name": "GNU Affero General Public License v3.0",
+        "spdx_id": "AGPL-3.0",
+        "url": "https://api.github.com/licenses/agpl-3.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2477,26 +2739,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/cgm-remote-monitor"
     },
     {
       "repository": "TRTT-VOYAGE/choosealicense.com",
       "manifest_repository_id": 1508498777,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1508498777,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "gh-pages",
+      "archived": false,
+      "parent": {
+        "full_name": "github/choosealicense.com",
+        "repository_id": 11426474,
+        "visibility": "public",
+        "default_branch": "gh-pages",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "github/choosealicense.com",
+        "repository_id": 11426474,
+        "visibility": "public",
+        "default_branch": "gh-pages",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2504,26 +2794,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/choosealicense.com"
     },
     {
       "repository": "TRTT-VOYAGE/Claude-BugHunter",
       "manifest_repository_id": 1473783332,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1473783332,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "elementalsouls/Claude-BugHunter",
+        "repository_id": 1229774092,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "elementalsouls/Claude-BugHunter",
+        "repository_id": 1229774092,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2531,26 +2849,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/Claude-BugHunter"
     },
     {
       "repository": "TRTT-VOYAGE/claude-code-action",
       "manifest_repository_id": 1487689747,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1487689747,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "anthropics/claude-code-action",
+        "repository_id": 986421638,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "anthropics/claude-code-action",
+        "repository_id": 986421638,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2558,26 +2904,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/claude-code-action"
     },
     {
       "repository": "TRTT-VOYAGE/claude-cookbooks",
       "manifest_repository_id": 1487690947,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1487690947,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "anthropics/claude-cookbooks",
+        "repository_id": 678973052,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "anthropics/claude-cookbooks",
+        "repository_id": 678973052,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -2585,7 +2959,8 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/claude-cookbooks"
     },
     {
       "repository": "TRTT-VOYAGE/claude-mem",
