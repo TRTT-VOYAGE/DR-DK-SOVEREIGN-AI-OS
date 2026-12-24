@@ -7,13 +7,13 @@
 
 ## Purpose
 
-This index gives the central Engine one auditable, machine-readable pointer to thirty-six repository-specific Mother PRs. Each target repository retains its own source history and Mother record. The index does not copy source code or create runtime integrations.
+This index gives the central Engine one auditable, machine-readable pointer to forty-three repository-specific Mother PRs. Each target repository retains its own source history and Mother record. The index does not copy source code or create runtime integrations.
 
 ## Current batch evidence
 
-- Mother PR records: 36
-- Merged and post-merge read-back verified: 31
-- Open: 5
+- Mother PR records: 43
+- Merged and post-merge read-back verified: 35
+- Open: 8
 - Changed scope per Mother PR: one documentation file
 - Technical dependencies, API integrations, runtime integrations and deployments: NOT VERIFIED
 - Automated tests for the documentation-only Mother records: NOT TESTED unless a specific workflow result is listed in the JSON index.
@@ -59,10 +59,21 @@ This index gives the central Engine one auditable, machine-readable pointer to t
 | Motherbox Survival | [#7](https://github.com/TRTT-VOYAGE/trtt-motherbox-survival/pull/7) | MERGED — Owner gate; tests NOT TESTED |
 | Blogger Backup | [#10](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP/pull/10) | OPEN — Owner review/merge required; feature-branch read-back PASS |
 | Diamond Gift Studio | [#16](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO/pull/16) | OPEN — Owner review/merge; Vercel status PENDING |
+| Security Audit Skill (fork of cloudflare/security-audit-skill) | [#2](https://github.com/TRTT-VOYAGE/security-audit-skill/pull/2) | MERGED — main read-back PASS |
+| Instagram Agent Skill (fork of Jakeschincariol/instagram-agent-skill) | [#2](https://github.com/TRTT-VOYAGE/instagram-agent-skill/pull/2) | MERGED — main read-back PASS |
+| OpenMausBot (fork of milind-soni/OpenMausBot) | [#2](https://github.com/TRTT-VOYAGE/OpenMausBot/pull/2) | MERGED — main read-back PASS |
+| OpenSRE (fork of Tracer-Cloud/opensre) | [#2](https://github.com/TRTT-VOYAGE/opensre/pull/2) | OPEN — required CI and human/automated review pending |
+| Diagram Design (fork of cathrynlavery/diagram-design) | [#2](https://github.com/TRTT-VOYAGE/diagram-design/pull/2) | OPEN — full CI gates pending |
+| Last30Days Skill (fork of mvanhorn/last30days-skill) | [#2](https://github.com/TRTT-VOYAGE/last30days-skill/pull/2) | OPEN — CI pending; skip-changelog label applied |
+| Stitch Skills (fork of google-labs-code/stitch-skills) | [#2](https://github.com/TRTT-VOYAGE/stitch-skills/pull/2) | MERGED — main read-back PASS |
 
 ## Merge-state reconciliation
 
 Five previously Owner-gated Mother PRs were re-queried on 2026-12-24 and now report `merged: true`. Their Mother records were read back from each repository's `main` branch. Two repositories returned successful post-merge workflows (ClientFlow CRM Persistence Tests and Graph Topology Contract); the other three returned no post-merge workflow runs.
+
+## Additional forked skill/tool batch
+
+Seven Owner-controlled upstream forks were registered as metadata-only Mother nodes. Four were merged after the GitHub merge gate accepted the exact-head request; three remain open because their repository CI/review requirements are not yet evidenced. All seven have explicit upstream identities, licences and `source_reuse: NOT APPROVED`; no upstream code or assets were copied.
 
 ## Blocked repository candidates
 
@@ -79,7 +90,7 @@ Seven public Owner-controlled forks were registered as metadata-only nodes. Thei
 
 ## Recursive PR lineage
 
-[Mother contract #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649) → [Child index #651](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/651) → [Grandchild validator #652](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/652) → [next-generation index extension #653](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/653) → [fork provenance guard #656](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/656) → [existing Mother reconciliation #657](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/657).
+[Mother contract #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649) → [Child index #651](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/651) → [Grandchild validator #652](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/652) → [next-generation index extension #653](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/653) → [fork provenance guard #656](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/656) → [existing Mother reconciliation #657](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/657) → [Gift Studio index #658](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/658).
 
 The validator tests the canonical index in CI and preserves the distinction between portfolio membership and technical integration.
 
