@@ -74,7 +74,7 @@ def sync_chain_to_ledger(path, chain, *, idempotency_key):
             **identity,
             "stage_id": stage["stage_id"],
             "event_type": "CHECKPOINT",
-            "status": status,
+            "status": "NOT VERIFIED" if status == "NOT_VERIFIED" else status,
             "evidence_refs": list(stage["evidence_refs"]),
         }
         operation_key = _operation_key(payload)
