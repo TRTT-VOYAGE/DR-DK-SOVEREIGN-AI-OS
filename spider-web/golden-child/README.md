@@ -32,6 +32,7 @@ Implementations must remain bounded by actual GitHub permissions, workflow contr
 - [Current Child manifests](./instances/) — task-linked manifest records for active Golden Child PRs.
 - [Evidence record](./evidence-record.md) — required result labels and evidence fields.
 - [Permanent Mother Task Pool](../mother-task-pool/README.md) — durable task IDs, dependencies, lineage and append-only event history.
+- [Lineage validator](./validate_lineage.py) and [regression tests](./test_validate_lineage.py) — fail-closed checks for Mother/task identity, parent lineage, default-branch ancestry, historical records and non-claims.
 
 ## Factory cycle
 
