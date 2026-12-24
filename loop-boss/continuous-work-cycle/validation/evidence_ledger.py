@@ -50,6 +50,9 @@ def validate_events(events):
         if missing:
             errors.append(f"{prefix}: missing fields: {', '.join(sorted(missing))}")
             continue
+        unexpected = set(event) - REQUIRED
+        if unexpected:
+            errors.append(f"{prefix}: unexpected fields: {', '.join(sorted(unexpected))}")
         if event["sequence"] != index:
             errors.append(f"{prefix}: sequence must be contiguous")
         if not isinstance(event["event_id"], str) or not event["event_id"]:
@@ -101,7 +104,8 @@ def validate_events(events):
                 errors.append(f"{prefix}: SUPERSEDE target must belong to the same task")
         elif supersedes is not None:
             errors.append(f"{prefix}: supersedes_event_id must be null for CHECKPOINT")
-        by_id[event["event_id"]] = event
+        if isinstance(event["event_id"], str):
+            by_id[event["event_id"]] = event
         previous_hash = event["event_hash"]
     return errors
 
