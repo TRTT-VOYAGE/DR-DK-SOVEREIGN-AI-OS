@@ -8,6 +8,8 @@ on:
       - "loop-boss/resilience/validate_recovery_exercise.py"
       - "loop-boss/resilience/recovery-playbook.json"
       - "loop-boss/tests/test_recovery_exercise.py"
+      - "spider-web/golden-child/instances/DKLP-0118.first-step-gate.json"
+      - "spider-web/golden-child/instances/DKLP-0118.json"
       - ".github/workflows/four-pillar-recovery-exercise-validation.yml"
 
 permissions:
