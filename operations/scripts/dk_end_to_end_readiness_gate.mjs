@@ -1,8 +1,8 @@
 import {mkdir,writeFile} from "node:fs/promises";
 import {dirname,resolve} from "node:path";
-import {createWorkerHandler} from "../agent-bridge/worker.mjs";
-import {createPrivateRuntimeHandler} from "../agent-bridge/private-runtime-worker.mjs";
-import {createAgentExecutorHandler} from "../agent-bridge/agent-executor-worker.mjs";
+import {createWorkerHandler} from "../../engine/agent-bridge/worker.mjs";
+import {createPrivateRuntimeHandler} from "../../engine/agent-bridge/private-runtime-worker.mjs";
+import {createAgentExecutorHandler} from "../../engine/agent-bridge/agent-executor-worker.mjs";
 
 const REQUIRED_TABLES=Object.freeze(["tasks","events","execution_attempts","checkpoints","owner_approvals","audit_log"]);
 const OUTPUT=resolve(process.env.DK_TRIGGER_RECEIPT_PATH||"artifacts/dk-trigger-006-end-to-end-readiness-receipt.json");
