@@ -14,8 +14,8 @@
     "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622",
     "base": "main",
     "head_branch": "feat/golden-child-spider-web-factory-20261221",
-    "head_sha": "1e861134bbe1a9243b786cb903ed1877fe1104cd",
-    "state": "open"
+    "head_sha": "109f0cc6701c669f18ee505fec4116791b623667",
+    "state": "merged"
   },
   "scope": {
     "summary": "Golden Child template package for repository-specific Spider Web Child PRs.",

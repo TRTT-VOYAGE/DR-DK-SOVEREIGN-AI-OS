@@ -6,8 +6,9 @@ Every Child PR must identify exactly one target repository by canonical `owner/n
 
 - Human Owner: ABU TAHER.
 - AI engineering partner: DIAMOND KING ASSISTANT.
-- Mother control hub: TRTT-LOOP-BOSS-CORE PR #616.
-- A Child PR is not a second Mother PR.
+- Historical Parent / Mother control hub: TRTT-LOOP-BOSS-CORE PR #616 ([merged](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)).
+- The existing merged control-hub baseline is reused; do not create a replacement Mother PR.
+- New repository work proceeds as one bounded Child PR per coherent task and target repository.
 
 ## 2. Scope discipline
 
@@ -26,7 +27,7 @@ Each Child PR must contain:
 3. Dependency classification with evidence, or explicit NOT VERIFIED.
 4. Security/privacy boundary and rollback notes for meaningful code changes.
 5. Exact-head validation record.
-6. Evidence index update reference for the Mother PR.
+6. A repository-local lineage/evidence record reference identifying its verified parent, if any.
 
 ## 4. Evidence labels
 
@@ -67,17 +68,22 @@ Every edge must be classified:
 
 Never infer a stronger edge from a weaker one.
 
-## 8. Mother PR evidence update
+## 8. Parent and Child lineage evidence
 
-The Mother PR #616 remains OPEN and UNMERGED. Its evidence index records each Child PR URL, target repository, head SHA, changed paths, check state and unresolved blockers. Do not close or merge the Mother PR.
+The historical control-hub Parent PR #616 is **MERGED** (merge commit `16d86684df614561a9341bacc7970ca166dafbde`). The Golden Child baseline PR #622 is also **MERGED** (merge commit `a4fddf98e1b73f4d6a770177ecb2a58d2ab8b4c8`; exact head `109f0cc6701c669f18ee505fec4116791b623667`).
+
+- Do not create a replacement Mother PR when the merged control-hub baseline already exists.
+- Maintain current lineage and evidence in this repository's `evidence-record.md` and manifest; a merged PR is immutable and is not an editable evidence index.
+- Each new Child PR must identify the most relevant verified merged parent and record its own exact head, changed paths, checks, review state and merge outcome.
+- If the parent is not merged or its impact is unclear, stop and mark the dependent Child task BLOCKED / NOT VERIFIED.
 
 ## 9. Completion definition
 
 A Child PR is implementation-complete only when:
 - required files are present;
-- exact-head checks have final results;
+- exact-head checks have final results, or their NOT TESTED state is explicit;
 - failures are resolved or explicitly accepted by the Owner;
 - security and privacy boundaries are preserved;
-- the Mother Evidence Index points to the exact PR and commit.
+- the repository-local lineage/evidence record points to the exact PR and commit.
 
 A PR being opened is not completion. A passing CI run is not proof of production readiness.
