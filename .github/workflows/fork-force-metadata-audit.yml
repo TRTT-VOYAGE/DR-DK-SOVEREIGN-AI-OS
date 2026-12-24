@@ -1,0 +1,31 @@
+name: FORK_FORCE Parent Source Licence Audit
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "spider-web/fork-force/evidence/**"
+      - "spider-web/fork-force/validation/validate_fork_metadata_audit.py"
+      - "spider-web/fork-force/tests/test_fork_metadata_audit.py"
+      - ".github/workflows/fork-force-metadata-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-force-metadata-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-metadata-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Compile offline validator
+        run: python -m py_compile spider-web/fork-force/validation/validate_fork_metadata_audit.py
+      - name: Validate 332-row metadata audit
+        run: python spider-web/fork-force/validation/validate_fork_metadata_audit.py
+      - name: Run deterministic tests
+        run: python -m unittest discover -s spider-web/fork-force/tests -p "test_fork_metadata_audit.py" -v
