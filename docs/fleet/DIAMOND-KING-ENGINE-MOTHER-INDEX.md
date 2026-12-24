@@ -7,13 +7,13 @@
 
 ## Purpose
 
-This index gives the central Engine one auditable, machine-readable pointer to twenty repository-specific Mother PRs. Each target repository retains its own source history and Mother record. The index does not copy source code or create runtime integrations.
+This index gives the central Engine one auditable, machine-readable pointer to thirty-five repository-specific Mother PRs. Each target repository retains its own source history and Mother record. The index does not copy source code or create runtime integrations.
 
 ## Current batch evidence
 
-- Mother PR records: 20
-- Merged and post-merge read-back verified: 17
-- Open: 3
+- Mother PR records: 35
+- Merged and post-merge read-back verified: 31
+- Open: 4
 - Changed scope per Mother PR: one documentation file
 - Technical dependencies, API integrations, runtime integrations and deployments: NOT VERIFIED
 - Automated tests for the documentation-only Mother records: NOT TESTED unless a specific workflow result is listed in the JSON index.
@@ -43,10 +43,29 @@ This index gives the central Engine one auditable, machine-readable pointer to t
 | bengalgram-ai-automation (fork of zenjahid/bengalgram-ai-automation) | [#1](https://github.com/TRTT-VOYAGE/bengalgram-ai-automation/pull/1) | MERGED — main read-back PASS; licence unresolved |
 | crm (fork of frappe/crm) | [#1](https://github.com/TRTT-VOYAGE/crm/pull/1) | MERGED — develop read-back PASS |
 | DeepTutor (fork of HKUDS/DeepTutor) | [#2](https://github.com/TRTT-VOYAGE/DeepTutor/pull/2) | MERGED — main read-back PASS |
+| Learning Journey | [#56](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/56) | MERGED — Owner gate; Documentation Build PASS |
+| DR-DK SaaS New | [#42](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/42) | MERGED — Owner gate; Documentation Build PASS |
+| TRTT Voyage Publishing Website | [#262](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/262) | MERGED — Owner gate; CI/build/deploy-preview workflows PASS; Owner-only validation SKIPPED |
+| News Bot Backup | [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950/pull/8) | MERGED — Safety tests PASS |
+| VOLT OS | [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS/pull/8) | MERGED — Static HTML tests PASS; Owner gate |
+| Open Source Contribution | [#11](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION/pull/11) | MERGED — Owner approval gate; licence unset |
+| Affiliate Compass | [#12](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS/pull/12) | MERGED — Manifest validation PASS; Owner gate |
+| News Automation | [#8](https://github.com/TRTT-VOYAGE/news-automation/pull/8) | MERGED — Publishing Safety Tests PASS; Owner gate |
+| Muse Diary | [#13](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY/pull/13) | MERGED — Vercel status PASS; Owner gate |
+| Founder Profile | [#57](https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/57) | MERGED — Mobile trigger + Documentation Build PASS; Owner gate |
+| GitHub Studio | [#9](https://github.com/TRTT-VOYAGE/TRTT-GitHub-Studio/pull/9) | MERGED — read-back PASS; build/lint/browser NOT TESTED |
+| Deals Hub | [#10](https://github.com/TRTT-VOYAGE/TRTT-DEALS-HUB/pull/10) | MERGED — Owner gate; tests NOT TESTED |
+| Business OS | [#6](https://github.com/TRTT-VOYAGE/TRTT-BUSINESS-OS/pull/6) | MERGED — Owner gate; tests NOT TESTED |
+| Motherbox Survival | [#7](https://github.com/TRTT-VOYAGE/trtt-motherbox-survival/pull/7) | MERGED — Owner gate; tests NOT TESTED |
+| Blogger Backup | [#10](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP/pull/10) | OPEN — Owner review/merge required; feature-branch read-back PASS |
 
 ## Merge-state reconciliation
 
 Five previously Owner-gated Mother PRs were re-queried on 2026-12-24 and now report `merged: true`. Their Mother records were read back from each repository's `main` branch. Two repositories returned successful post-merge workflows (ClientFlow CRM Persistence Tests and Graph Topology Contract); the other three returned no post-merge workflow runs.
+
+## Additional reconciled Mother PRs
+
+Fourteen previously created Mother PRs were reconciled into the registry as merged; Blogger Backup #10 remains open and Owner-gated. All fourteen merged Mother record files were read back from their default branches. Where workflow runs were returned, exact-head outcomes are captured in the JSON; a skipped Owner-only validation job is not represented as PASS. The Blogger Backup record was read back from its feature branch only.
 
 ## Additional Mother batch — fork provenance
 
@@ -54,7 +73,7 @@ Seven public Owner-controlled forks were registered as metadata-only nodes. Thei
 
 ## Recursive PR lineage
 
-[Mother contract #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649) → [Child index #651](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/651) → [Grandchild validator #652](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/652) → [next-generation index extension #653](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/653).
+[Mother contract #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649) → [Child index #651](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/651) → [Grandchild validator #652](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/652) → [next-generation index extension #653](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/653) → [fork provenance guard #656](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/656).
 
 The validator tests the canonical index in CI and preserves the distinction between portfolio membership and technical integration.
 
