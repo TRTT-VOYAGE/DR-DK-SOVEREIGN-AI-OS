@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createD1EventStore} from "../agent-bridge/d1-event-store.mjs";
-import {EVENT_TYPE} from "../agent-bridge/protocol.mjs";
+import {createD1EventStore} from "../../engine/agent-bridge/d1-event-store.mjs";
+import {EVENT_TYPE} from "../../engine/agent-bridge/protocol.mjs";
 import {createQueueRecord} from "../scripts/kings_trigger_queue.mjs";
 
 const repository = "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS";
