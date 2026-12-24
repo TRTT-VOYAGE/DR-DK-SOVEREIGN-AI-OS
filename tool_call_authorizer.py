@@ -6,6 +6,7 @@ caller identity, validates approval credentials, or grants execution permission.
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 _REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
@@ -32,10 +33,15 @@ def _text(value: Any, maximum: int) -> bool:
     )
 
 
+def _contains_unsafe_path_characters(path: str) -> bool:
+    """Reject invisible formatting, controls and Unicode line separators."""
+    return any(unicodedata.category(ch) in {"Cc", "Cf", "Cs", "Zl", "Zp"} for ch in path)
+
+
 def _safe_relative_path(path: Any) -> bool:
     if (
         not _text(path, 500)
-        or any(ord(ch) < 32 or ord(ch) == 127 for ch in path)
+        or _contains_unsafe_path_characters(path)
         or path.startswith("/")
         or "\\" in path
     ):
