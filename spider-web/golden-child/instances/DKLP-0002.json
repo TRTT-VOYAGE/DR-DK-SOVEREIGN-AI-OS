@@ -33,7 +33,10 @@
       "spider-web/golden-child/child-manifest.schema.json",
       "spider-web/golden-child/child-manifest.example.json",
       "spider-web/golden-child/evidence-record.md",
-      "spider-web/golden-child/instances/DKLP-0002.json"
+      "spider-web/golden-child/instances/DKLP-0002.json",
+      "spider-web/golden-child/validate_lineage.py",
+      "spider-web/golden-child/test_validate_lineage.py",
+      ".github/workflows/golden-child-lineage-validation.yml"
     ],
     "dependency_edges": []
   },
@@ -51,6 +54,11 @@
       },
       {
         "name": "GitHub Actions exact-head checks",
+        "status": "NOT TESTED",
+        "url": null
+      },
+      {
+        "name": "Golden Child lineage validator and regression workflow",
         "status": "NOT TESTED",
         "url": null
       }
