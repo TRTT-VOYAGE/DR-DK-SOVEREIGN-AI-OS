@@ -289,7 +289,7 @@
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
       "status": "ACTIVE",
-      "gate_status": "NOT_RUN",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 1,
       "depends_on": [
@@ -330,7 +330,7 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623249705",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Batch 1 has six repository-specific ledgers read back. Child PRs #714, #715 and #717 are MERGED; their three ledger files were read back from Discovery main. Child PRs #716, #718 and #719 remain OPEN and unmerged; latest exact-head quality gates and Child PR SHA Integrity / merge-candidate checks PASS for their current heads. No formal PR reviews were present. The permanent Mother Task Pool contract says do not merge Child PRs without explicit Owner approval; keep these three open pending Owner decision. CRM and CORE are documented NOT CONNECTED; DISCOVERY, TheRules, Publishing Website and ABU-TAHER remain NOT VERIFIED for technical integration. No 104/104 claim.",
+      "next_action": "Mother Task Pool exact-head validation PASS on head 567c245e830a224dcc28ecaf2a53ec55f6f40c32 (run 51623549469); registry/event-chain validation and regression tests passed. Batch 1 remains ACTIVE because Child PRs #716, #718 and #719 are OPEN and unmerged pending Owner review/approval. #714, #715 and #717 are merged. Technical connection states remain CRM/CORE NOT CONNECTED; DISCOVERY/TheRules/Publishing Website/ABU-TAHER NOT VERIFIED. Do not claim 104/104.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
