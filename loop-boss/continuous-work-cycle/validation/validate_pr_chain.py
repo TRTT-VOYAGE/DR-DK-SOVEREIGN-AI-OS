@@ -55,6 +55,8 @@ def validate_chain(record):
         errors.append("pr.number must be a positive integer")
     if not isinstance(pr.get("url"), str) or not pr.get("url", "").startswith("https://"):
         errors.append("pr.url must be an HTTPS URL")
+    elif isinstance(record["repository"], str) and not pr["url"].startswith(f"https://github.com/{record['repository']}/pull/"):
+        errors.append("pr.url must belong to the declared repository")
     if not isinstance(pr.get("branch"), str) or not pr.get("branch", "").strip():
         errors.append("pr.branch must be a non-empty string")
 
@@ -130,6 +132,10 @@ def validate_chain(record):
         merge = {}
     merged, merge_sha = merge.get("merged"), merge.get("merge_sha")
     readback_sha = merge.get("default_branch_readback_sha")
+    if not isinstance(merged, bool):
+        errors.append("merge.merged must be boolean")
+    if merged is False and merge_sha is not None:
+        errors.append("unmerged chain must not carry a merge_sha")
     merge_stage = next((s for s in stages if isinstance(s, dict) and s.get("stage_type") == "MERGE"), {})
     readback_stage = next((s for s in stages if isinstance(s, dict) and s.get("stage_type") == "DEFAULT_BRANCH_READBACK"), {})
     loop_stage = next((s for s in stages if isinstance(s, dict) and s.get("stage_type") == "LOOP_HANDOFF"), {})
@@ -163,6 +169,8 @@ def validate_chain(record):
                 errors.append("next-task proposal must reference the confirmed parent merge SHA")
     elif next_task.get("status") == "PROPOSED":
         errors.append("a next-task proposal cannot be recorded before LOOP_HANDOFF PASS")
+    elif next_task.get("status") == "NONE" and any(next_task.get(field) is not None for field in ("task_id", "parent_pr_url", "parent_merge_sha")):
+        errors.append("next_task status NONE requires all proposal fields to be null")
     return errors
 
 
