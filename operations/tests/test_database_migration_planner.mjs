@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { planDatabaseMigration } from "../agent-bridge/database-migration-planner.mjs";
+import { planDatabaseMigration } from "../../engine/agent-bridge/database-migration-planner.mjs";
 
 const valid = {
   dialect: "postgresql",
