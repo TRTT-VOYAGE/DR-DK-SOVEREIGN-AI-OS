@@ -300,7 +300,7 @@
       "acceptance_criteria": [
         "Batch 1 scope is exactly the six priority public repositories already listed in target_repositories: CRM, CORE, DISCOVERY, TheRules, Publishing Website and ABU-TAHER.",
         "Each repository has its own read-back JSON evidence record with source paths, blob SHAs, evidence status and verification limits.",
-        "All six Child PRs (#714–#719) are linked; their merged/open states and exact-head validation states are reported truthfully.",
+        "All six Child PRs (#714–#719) are linked; #714, #715, #716 and #717 are MERGED; #718 and #719 remain OPEN / unmerged pending Owner review; exact-head quality and SHA-integrity checks PASS for both open PRs.",
         "All six repositories have documentation/metadata assessments; portfolio_reference edges are never treated as technical connections. CRM and CORE are documented NOT CONNECTED; the other four remain NOT VERIFIED.",
         "Mother Task Pool receives one consolidated batch-level progress update and append-only events rather than six repetitive bookkeeping updates.",
         "Any implementation Child PR remains bounded to one coherent task in one repository; no artificial or count-only PRs are created.",
@@ -328,9 +328,14 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623226770",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623249691",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623249705",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623226648",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623226770",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623249691",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/actions/runs/51623249705",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/commit/ee35451fb8fdc1c9231906b1943a35bda498bd41"
       ],
-      "next_action": "Mother Task Pool exact-head validation PASS on head 567c245e830a224dcc28ecaf2a53ec55f6f40c32 (run 51623549469); registry/event-chain validation and regression tests passed. Batch 1 remains ACTIVE because Child PRs #716, #718 and #719 are OPEN and unmerged pending Owner review/approval. #714, #715 and #717 are merged. Technical connection states remain CRM/CORE NOT CONNECTED; DISCOVERY/TheRules/Publishing Website/ABU-TAHER NOT VERIFIED. Do not claim 104/104.",
+      "next_action": "Batch 1 has four merged Child PRs (#714, #715, #716 and #717) and two open Child PRs (#718 Publishing Website, #719 ABU-TAHER). Both open PRs are mergeable=true and their exact-head GUP Spider Web Quality Gates and Child PR SHA Integrity checks PASS; PR bodies have been reconciled. No formal reviews or inline review threads are present. Keep Batch 1 ACTIVE pending Owner review/approval and any required GitHub review gates. Technical connection states remain CRM/CORE NOT CONNECTED; DISCOVERY/TheRules/Publishing Website/ABU-TAHER NOT VERIFIED. Do not claim 104/104.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
