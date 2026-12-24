@@ -57,14 +57,15 @@
         "The registry has stable task IDs, mission tracks, dependencies, status, acceptance criteria and evidence references.",
         "An append-only event log has a verifiable SHA-256 hash chain.",
         "A validator rejects duplicate IDs, missing dependencies, dependency cycles and invalid event hashes.",
-        "Golden Child PRs branch from their target repository default branch and reference the Mother PR."
+        "Golden Child PRs branch from their target repository default branch and reference the Mother PR.",
+        "A dedicated read-only GitHub Actions workflow runs the validator and regression tests on the Mother Task Pool paths."
       ],
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/679",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/680",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/681"
       ],
-      "next_action": "Keep this Mother PR open forever; select DKLP-0002 for the first Golden Child implementation after its First-Step Gate passes.",
+      "next_action": "Wait for exact-head Mother Task Pool CI; preserve this PR open and never merge it.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "parent_pr_url": null,
       "head_sha": null,
