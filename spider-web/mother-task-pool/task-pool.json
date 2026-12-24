@@ -7,7 +7,7 @@
     "never_close": true,
     "branch_is_permanent": true,
     "children_branch_from_default": true,
-    "mother_pr_url": null
+    "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
   },
   "target_repositories": [
     "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
@@ -64,8 +64,8 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/680",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/681"
       ],
-      "next_action": "Open the dedicated Mother PR, record its URL, and verify all registry files on the Mother branch.",
-      "pr_url": null,
+      "next_action": "Keep this Mother PR open forever; select DKLP-0002 for the first Golden Child implementation after its First-Step Gate passes.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "parent_pr_url": null,
       "head_sha": null,
       "created_on": "2026-12-24",
