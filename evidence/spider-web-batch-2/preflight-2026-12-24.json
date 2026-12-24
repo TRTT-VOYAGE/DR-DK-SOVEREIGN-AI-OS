@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "TRTT-SPIDER-WEB-BATCH-2-PREFLIGHT-20261224",
+  "observed_on": "2026-12-24",
+  "scope": "Batch 2 — 15 repositories",
+  "result": "PARTIAL_PREFLIGHT_RECORDED",
+  "checks": {
+    "repository_identity_visibility_activity_default_branch": "READ_OK for all 15; public, active, non-fork; default branch main",
+    "connected_github_permissions": "pull and push permission observed for all 15",
+    "root_directory": "READ_OK for all 15",
+    "readme": "READ_OK for all 15",
+    "open_pull_requests": "0 open PRs observed for all 15 at check time",
+    "open_issues": "0 open issues observed for all 15 at check time",
+    "base_commit_sha": "NOT_CAPTURED",
+    "licence_review": "NOT_COMPLETED for the full batch",
+    "repository_instructions_and_security_docs": "PARTIAL; detailed AGENTS and owner/privacy/product instructions inspected for Private-Algorithm-Free-Utility-Hub only",
+    "full_source_review": "NOT_COMPLETED",
+    "tests": "NOT_RUN",
+    "runtime_and_deployment": "NOT_TESTED",
+    "technical_dependency_or_api_integration": "NOT_VERIFIED"
+  },
+  "repositories": [
+    {
+      "task_id": "DKLP-0010",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0011",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0012",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0013",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0014",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0015",
+      "full_name": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0016",
+      "full_name": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0017",
+      "full_name": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0018",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0019",
+      "full_name": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0021",
+      "full_name": "TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0022",
+      "full_name": "TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0024",
+      "full_name": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0025",
+      "full_name": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    },
+    {
+      "task_id": "DKLP-0026",
+      "full_name": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "fork": false,
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "root_directory": "READ_OK",
+      "readme": "READ_OK",
+      "open_pull_requests": 0,
+      "open_issues": 0,
+      "base_sha": null
+    }
+  ],
+  "gate_decision": {
+    "status": "NOT_VERIFIED",
+    "reason": "The metadata, permissions, root-directory, README, and open-work-item checks are recorded, but licence, repository instructions/security review across all 15, source review, base SHA capture and required acceptance checks are incomplete.",
+    "task_status": "QUEUED",
+    "gate_status": "NOT_VERIFIED",
+    "child_prs_opened": 0,
+    "default_branches_modified": 0
+  },
+  "evidence_boundary": "This report records a read-only preflight snapshot only. It does not prove technical Spider Web edges, API integrations, runtime behavior, deployment, tests, or production readiness."
+}
