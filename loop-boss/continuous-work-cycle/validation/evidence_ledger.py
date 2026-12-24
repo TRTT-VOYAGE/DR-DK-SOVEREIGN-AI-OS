@@ -56,14 +56,14 @@ def validate_events(events):
             errors.append(f"{prefix}: event_id must be non-empty")
         elif event["event_id"] in seen_ids:
             errors.append(f"{prefix}: duplicate event_id")
+        else:
+            seen_ids.add(event["event_id"])
         if not isinstance(event["operation_key"], str) or not event["operation_key"]:
             errors.append(f"{prefix}: operation_key must be non-empty")
         elif event["operation_key"] in seen_operations:
             errors.append(f"{prefix}: duplicate operation_key (replay)")
-        if event["event_id"] in seen_ids or event["operation_key"] in seen_operations:
-            pass
-        seen_ids.add(event["event_id"])
-        seen_operations.add(event["operation_key"])
+        else:
+            seen_operations.add(event["operation_key"])
         for field in ("chain_id", "task_id", "idempotency_key", "repository", "branch", "stage_id"):
             if not isinstance(event[field], str) or not event[field].strip():
                 errors.append(f"{prefix}: {field} must be a non-empty string")
@@ -71,9 +71,9 @@ def validate_events(events):
             errors.append(f"{prefix}: repository must be owner/name")
         if not isinstance(event["head_sha"], str) or not SHA_RE.fullmatch(event["head_sha"]):
             errors.append(f"{prefix}: head_sha must be a 40-character lowercase SHA")
-        if event["event_type"] not in VALID_EVENT_TYPES:
+        if not isinstance(event["event_type"], str) or event["event_type"] not in VALID_EVENT_TYPES:
             errors.append(f"{prefix}: invalid event_type")
-        if event["status"] not in VALID_STATUSES:
+        if not isinstance(event["status"], str) or event["status"] not in VALID_STATUSES:
             errors.append(f"{prefix}: invalid status")
         refs = event["evidence_refs"]
         if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref.strip() for ref in (refs if isinstance(refs, list) else [])):
