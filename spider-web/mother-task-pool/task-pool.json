@@ -4783,7 +4783,7 @@
       "title": "Golden Child — validate every current lineage manifest and reconcile merged Child read-back",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "ACTIVE",
+      "status": "WAITING_FOR_MERGE",
       "gate_status": "PASS",
       "priority": "P1",
       "generation": 8,
@@ -4809,9 +4809,9 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/validate_lineage.py",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Create one scoped generation-8 Child PR from current main, generalize offline lineage validation and correct the DKLP-0118 merged manifest; wait for exact-head checks before any merge.",
-      "pr_url": null,
-      "head_sha": null,
+      "next_action": "PR #697 is open. Initial lineage and quality checks passed; wait for every final exact-head check, inspect final diff/reviews/comments and merge only if GitHub reports the PR eligible. After merge, read back exact head/merge SHA and update this manifest.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697",
+      "head_sha": "1599f842c133941027d1b971a199117893ff3c4f",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     }
