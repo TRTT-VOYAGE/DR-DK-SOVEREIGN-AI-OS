@@ -4818,9 +4818,45 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677492186",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677492186"
       ],
-      "next_action": "PR #697 merged at f77a5786986d9433908277f68fde8d6111cc40ef; all exact-head checks and seven-file main read-back passed. Read-only Auto-Pilot passed. GitHub Pages' preconfigured automatic build/deployment also completed successfully (run 51677492186) after the merge; no manual deployment or workflow_dispatch was performed. The DKLP-0124 manifest remains an OPEN-at-creation snapshot and should be reconciled in a future evidence update if required.",
+      "next_action": "Generation-9 follow-on DKLP-0125 reconciles the newly merged PR #697 source head, merge commit and timestamp into its current lineage manifest; verify on main.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697",
       "head_sha": "1599f842c133941027d1b971a199117893ff3c4f",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0125",
+      "title": "Golden Child — reconcile DKLP-0124 manifest to merged PR #697",
+      "mission_track": "LOOP_BOSS_STRUCTURE",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "ACTIVE",
+      "gate_status": "PASS",
+      "priority": "P1",
+      "generation": 9,
+      "depends_on": [
+        "DKLP-0124"
+      ],
+      "parent_task_id": "DKLP-0124",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697",
+      "owner_brief": "Owner idea: keep each generation's lineage evidence truthful and complete. DIAMOND KING idea: PR #697 is merged and all post-merge checks passed, but the DKLP-0124 current manifest still records the PR as open with null head and merge metadata. Reconcile the manifest to GitHub's exact merged PR record so the dynamic validator sees accurate state.",
+      "acceptance_criteria": [
+        "Read back PR #697 directly from GitHub and capture its exact source head SHA, merge commit SHA and merged_at timestamp.",
+        "Update spider-web/golden-child/instances/DKLP-0124.json to state merged and include all exact PR metadata.",
+        "Keep parent task DKLP-0124 and parent PR #697 lineage identity unchanged; do not claim a technical dependency edge.",
+        "Run the existing dynamic Golden Child lineage validation and regression suite against the reconciled manifest.",
+        "Read back the changed manifest from main after merge and verify its values match GitHub PR #697 exactly.",
+        "No workflow dispatch, manual deployment, runtime activation, permission changes or unrelated file modifications."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/f77a5786986d9433908277f68fde8d6111cc40ef",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677494651",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677492186",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/instances/DKLP-0124.json"
+      ],
+      "next_action": "Create one generation-9 Child PR from current main containing the exact merged metadata for PR #697; require exact-head lineage and regression checks, then read back the merged manifest.",
+      "pr_url": null,
+      "head_sha": null,
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     }
