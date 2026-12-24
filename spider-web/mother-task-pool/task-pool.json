@@ -80,7 +80,7 @@
       "title": "Connect Golden Child PR intake to the First-Step Gate and task lineage",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "WAITING_FOR_MERGE",
+      "status": "DONE",
       "gate_status": "PASS",
       "priority": "P0",
       "generation": 1,
@@ -101,9 +101,12 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602557391",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602557455",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602557515",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602546719"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602546719",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/8e9bc32df272fab530ea53ae82e3536e1ed34b60",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/instances/DKLP-0002.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/validate_lineage.py"
       ],
-      "next_action": "All ten First-Step Gate checks and all exact-head GitHub Actions checks are PASS. Child PR #683 remains open and mergeable. Wait for explicit Owner approval before merge; after approval, merge only this exact head, read back the merge SHA from main, then mark Loop handoff PASS. Do not start a dependent next-generation Child before that read-back.",
+      "next_action": "MERGED and default-branch read-back verified: merge commit 8e9bc32df272fab530ea53ae82e3536e1ed34b60; all 11 changed paths were fetched from main. The current manifest still records state=open and head_sha=null, so reconcile that post-merge evidence under DKLP-0007 before using the manifest as a completed-state record.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "6c25026e9efea341d4e293356b5a49411fe097ab",
@@ -228,6 +231,39 @@
       "next_action": "Perform a fresh read-only path and reference audit before changing status from QUEUED.",
       "pr_url": null,
       "parent_pr_url": null,
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0007",
+      "title": "Reconcile Golden Child manifest with merged PR and main read-back evidence",
+      "mission_track": "LOOP_BOSS_STRUCTURE",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 2,
+      "depends_on": [
+        "DKLP-0002"
+      ],
+      "parent_task_id": "DKLP-0002",
+      "owner_brief": "The merged PR #683 is present on main, but its current Child manifest still records the PR as open with a null head SHA and its evidence section leaves exact-head validation untested. Reconcile the manifest and evidence against the verified PR and main-branch read-back without rewriting the merged PR or weakening the validator.",
+      "acceptance_criteria": [
+        "Read the merged PR #683 metadata and exact merge commit from GitHub.",
+        "Update the current Child manifest to state merged and record the exact source head SHA.",
+        "Record exact-head GitHub Actions PASS evidence and the merge commit/read-back evidence without claiming runtime or deployment.",
+        "Update the lineage validator and regression tests to cover the merged-state evidence.",
+        "Open one bounded follow-up PR from main; keep it open unless separately authorized for merge."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/8e9bc32df272fab530ea53ae82e3536e1ed34b60",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/instances/DKLP-0002.json"
+      ],
+      "next_action": "Run a fresh First-Step Gate, prepare the bounded manifest/evidence correction on a feature branch, and validate it with read-only CI.",
+      "pr_url": null,
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
       "head_sha": null,
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
