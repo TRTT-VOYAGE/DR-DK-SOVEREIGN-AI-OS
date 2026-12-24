@@ -82,12 +82,14 @@ See the [TRTT LOOP Execution Contract](../../loop-boss/loop/TRTT-LOOP-EXECUTION-
 
 ## 4. Owner authority and merge boundary
 
-- ABU TAHER is the human Owner and final authority.
-- The assistant may inspect, plan, implement within authorization, test, document and prepare Child PRs.
-- **ABU TAHER retains final authority.** The assistant never self-approves or merges Mother PR #616. A narrow exception permits the assistant to merge eligible GUP Child PRs only under TheRules PR #246, within its exact seven-repository scope and only when exact-head/current-diff, required checks, required human reviews, repository policy, mergeability and GitHub integration permission all pass. No other merge authority is implied.
-- The applicable TheRules authorization, repository rules, required human reviews, exact-head required checks and GitHub permissions control every action.
-- Governance changes, Mother PRs, repository settings, branch protection, rulesets, secrets, deployments, destructive actions and external-service changes remain Owner-controlled.
-- If scope, authorization, dependency impact or required evidence is unknown, HOLD and report the blocker.
+- ABU TAHER is the human Owner and retains strategic direction, scope authority and revocation control.
+- The active TheRules portfolio delegation authorizes DIAMOND KING to prepare, implement, test, validate, repair and merge eligible routine Trigger-authorized PRs within its scope, without a separate internal per-PR Owner approval.
+- GitHub-enforced human reviews, required checks, branch protections, rulesets, repository permissions and security controls remain mandatory. Never self-approve, bypass or weaken them.
+- Mother, Child and Grandchild are task-lineage labels; none creates extra permissions or exempts a PR from repository/GitHub gates.
+- Releases, production deployments, live publication, DNS/domain changes, repository/account permissions, branch-protection/ruleset changes, destructive actions and paid commitments remain separately gated and require explicit Owner authorization where applicable.
+- If scope, authorization, dependency impact or required evidence is unknown, HOLD and report the exact blocker.
+
+The canonical precedence and merge-eligibility procedure is recorded in [Portfolio Delegation Precedence](./PORTFOLIO-DELEGATION-PRECEDENCE-2026-12-24.md). The [Compounding PR Promotion Contract](./COMPOUNDING-PR-PROMOTION-CONTRACT.md) defines the paired-idea and evidence-gated parent/child growth process.
 
 ## 5. Exclusions and data boundaries
 
