@@ -4,7 +4,7 @@
 **AI engineering partner:** DIAMOND KING ASSISTANT  
 **Repository:** TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE  
 **Registry ID:** `DKLP-20261224-001`  
-**Current promotion:** `T-15`
+**Current promotion:** `T-16`
 
 ## Purpose
 
@@ -53,8 +53,11 @@ Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VE
 - `events.jsonl` — append-only, SHA-256-linked task event history.
 - `validate_task_pool.py` — standard-library validator for task identity, dependencies, cycles and event integrity.
 - `test_validate_task_pool.py` — regression tests for duplicate IDs, missing dependencies, cycles, Mother never-merge policy and event tampering.
+- Current latest Child task: `DKLP-0118` — manual recovery exercise evidence schema/validator; PR [#694](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694), status `WAITING_FOR_MERGE`, First-Step Gate `PASS`.
 - `.github/workflows/mother-task-pool-validation.yml` — read-only CI validation on relevant pull requests and feature-branch pushes.
 
 ## Truth boundary
 
-This registry is durable in the Mother PR branch and is updated through commits to that branch. It does not create an always-on worker, scheduler, automatic PR generator, automatic merge, hosted database or live 104-repository integration. The 104-repository target remains a declared scope until every technical connection is individually evidenced.
+This registry is durable in the Mother PR branch and is updated through commits to that branch. It does not create an always-on worker, scheduler, automatic PR generator, automatic merge, hosted database or live 104-repository integration.
+
+Latest registry read-back target: 118 task records, 104 unique public target repositories, 50 append-only events after DKLP-EVT-000050. Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE. The 104-repository target remains a declared scope until every technical connection is individually evidenced.
