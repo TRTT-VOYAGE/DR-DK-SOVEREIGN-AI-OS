@@ -44,7 +44,7 @@
       "title": "Establish the permanent Mother Task Pool",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "ACTIVE",
+      "status": "DONE",
       "gate_status": "PASS",
       "priority": "P0",
       "generation": 0,
@@ -63,9 +63,12 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/679",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/680",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/681"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/681",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51601239765",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51601239339",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51601239226"
       ],
-      "next_action": "Wait for exact-head Mother Task Pool CI; preserve this PR open and never merge it.",
+      "next_action": "Start DKLP-0002 as the first Golden Child PR from main; reference this Mother PR and keep the Child open for validation.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "parent_pr_url": null,
       "head_sha": null,
