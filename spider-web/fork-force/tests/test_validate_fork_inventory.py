@@ -60,7 +60,8 @@ class ForkInventoryValidationTests(unittest.TestCase):
         data["repositories"][0]["fork"] = False
         errors = validate_manifest(data)
         self.assertTrue(any("fork must remain true" in error for error in errors))
-        self.assertTrue(any("public and private row counts" in error for error in errors))
+        self.assertTrue(any("public row count does not match" in error for error in errors))
+        self.assertTrue(any("private row count does not match" in error for error in errors))
 
     def test_production_activation_is_rejected(self) -> None:
         data = copy.deepcopy(self.manifest)
