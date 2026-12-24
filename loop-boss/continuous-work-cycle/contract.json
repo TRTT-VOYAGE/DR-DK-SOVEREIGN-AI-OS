@@ -18,13 +18,16 @@
     "accepted_task_envelope",
     "latest_verified_checkpoint",
     "phase_results",
-    "evidence_refs"
+    "evidence_refs",
+    "append_only_ledger_events",
+    "expected_resume_identity"
   ],
   "outputs": [
     "checkpoint_record",
     "recovery_decision",
     "next_task_proposal",
-    "owner_continuity_report"
+    "owner_continuity_report",
+    "ledger_integrity_result"
   ],
   "lifecycle": [
     "START",
@@ -45,7 +48,11 @@
     "DUPLICATE_REPLAY_PREVENTION",
     "STALE_EVIDENCE_DETECTION",
     "BOUNDED_RECOVERY",
-    "NEXT_TASK_PROPOSAL"
+    "NEXT_TASK_PROPOSAL",
+    "APPEND_ONLY_EVIDENCE_LEDGER",
+    "HASH_CHAIN_INTEGRITY",
+    "EXACT_HEAD_RECOVERY",
+    "OPERATION_REPLAY_PREVENTION"
   ],
   "next_task_gate": "A next task is only a proposal; LOOP BOSS must independently validate authorization, scope, repository eligibility, exclusions and duplication.",
   "resume_gate": "Resume only from latest verified checkpoint with matching task ID, idempotency key, repository, branch and exact head SHA.",
@@ -90,6 +97,14 @@
     "merge_rule": "MERGE PASS requires a confirmed merge SHA.",
     "readback_rule": "DEFAULT_BRANCH_READBACK PASS requires the default-branch SHA to equal the confirmed merge SHA.",
     "loop_rule": "LOOP_HANDOFF PASS requires a distinct proposed next task linked to the completed PR URL and merge SHA; the new task requires independent LOOP BOSS acceptance.",
-    "runtime_status": "OFFLINE_VALIDATOR_IMPLEMENTED; persistent ledger, GitHub polling and automatic dispatch NOT IMPLEMENTED"
+    "runtime_status": "OFFLINE_CHAIN_VALIDATOR_AND_APPEND_ONLY_LEDGER_IMPLEMENTED; live GitHub polling, hosted persistence, scheduler and automatic dispatch NOT IMPLEMENTED"
+  },
+  "evidence_ledger": {
+    "format": "JSONL append-only event stream",
+    "schema": "schemas/evidence-ledger-event.schema.json",
+    "validator": "validation/evidence_ledger.py",
+    "integrity": "SHA-256 hash chain with contiguous sequence and unique operation keys",
+    "recovery": "Exact chain/task/idempotency/repository/branch/head identity; fail closed on stale or blocked checkpoints",
+    "runtime_status": "OFFLINE APPEND/VALIDATION/RECOVERY API IMPLEMENTED; hosted persistence, multi-writer locking, live GitHub polling and background execution NOT IMPLEMENTED"
   }
 }
