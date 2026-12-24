@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: fork-force-inventory-validation-\${{ github.ref }}
+  group: fork-force-inventory-validation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
