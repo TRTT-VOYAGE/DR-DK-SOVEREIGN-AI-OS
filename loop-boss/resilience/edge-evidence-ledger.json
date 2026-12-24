@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "ledger_id": "TRTT-LOOP-BOSS-FOUR-PILLAR-EDGE-EVIDENCE-001",
+  "status": "DESIGN_ONLY",
+  "recorded_on": "2026-12-24",
+  "parent_task_id": "DKLP-0115",
+  "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+  "source_head_sha": "1e0af81b2ab1d17ad6bd4bc5c94bb1bb23b50069",
+  "merge_commit_sha": "2af602da0855ff51bab0cd0fa34824f7c96de26c",
+  "contract_artifact": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/resilience/four-pillar-resilience.json",
+  "runtime": "NOT_IMPLEMENTED",
+  "edges": [
+    {
+      "id": "BRIDGE--STAIR",
+      "from": "BRIDGE",
+      "to": "STAIR",
+      "bidirectional": true,
+      "purpose": "Bridge hands verified work to ordered Stair stages.",
+      "verification_level": "DESIGN_ONLY",
+      "technical_verified": false,
+      "api_verified": false,
+      "runtime_verified": false,
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/2af602da0855ff51bab0cd0fa34824f7c96de26c",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/resilience/four-pillar-resilience.json"
+      ]
+    },
+    {
+      "id": "BRIDGE--SPIDER_WEB",
+      "from": "BRIDGE",
+      "to": "SPIDER_WEB",
+      "bidirectional": true,
+      "purpose": "Bridge lineage is discoverable in the repository graph.",
+      "verification_level": "DESIGN_ONLY",
+      "technical_verified": false,
+      "api_verified": false,
+      "runtime_verified": false,
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/2af602da0855ff51bab0cd0fa34824f7c96de26c",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/resilience/four-pillar-resilience.json"
+      ]
+    },
+    {
+      "id": "BRIDGE--LOOP",
+      "from": "BRIDGE",
+      "to": "LOOP",
+      "bidirectional": true,
+      "purpose": "Bridge handoffs and failures are checkpointed by Loop.",
+      "verification_level": "DESIGN_ONLY",
+      "technical_verified": false,
+      "api_verified": false,
+      "runtime_verified": false,
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/2af602da0855ff51bab0cd0fa34824f7c96de26c",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/resilience/four-pillar-resilience.json"
+      ]
+    },
+    {
+      "id": "STAIR--SPIDER_WEB",
+      "from": "STAIR",
+      "to": "SPIDER_WEB",
+      "bidirectional": true,
+      "purpose": "Every Stair stage is represented by evidence-linked graph relationships.",
+      "verification_level": "DESIGN_ONLY",
+      "technical_verified": false,
+      "api_verified": false,
+      "runtime_verified": false,
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/2af602da0855ff51bab0cd0fa34824f7c96de26c",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/resilience/four-pillar-resilience.json"
+      ]
+    },
+    {
+      "id": "STAIR--LOOP",
+      "from": "STAIR",
+      "to": "LOOP",
+      "bidirectional": true,
+      "purpose": "Loop records each stage, gate, hold and recovery checkpoint.",
+      "verification_level": "DESIGN_ONLY",
+      "technical_verified": false,
+      "api_verified": false,
+      "runtime_verified": false,
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/2af602da0855ff51bab0cd0fa34824f7c96de26c",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/resilience/four-pillar-resilience.json"
+      ]
+    },
+    {
+      "id": "SPIDER_WEB--LOOP",
+      "from": "SPIDER_WEB",
+      "to": "LOOP",
+      "bidirectional": true,
+      "purpose": "Graph state and next-task candidates return through Loop for gated acceptance.",
+      "verification_level": "DESIGN_ONLY",
+      "technical_verified": false,
+      "api_verified": false,
+      "runtime_verified": false,
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/2af602da0855ff51bab0cd0fa34824f7c96de26c",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/resilience/four-pillar-resilience.json"
+      ]
+    }
+  ]
+}
