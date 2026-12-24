@@ -462,8 +462,8 @@
       "title": "Batch 2 — coordinate preflight for 15 repositories",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "ACTIVE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 1,
       "depends_on": [
@@ -483,22 +483,22 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Run the First-Step Gate independently for each of the 15 Batch 2 repository tasks; retain blocked or unverified statuses where evidence is incomplete.",
+      "next_action": "Batch 2 execution: all 15 unique repository PRs are open and registered across generations 1/2/3/4. Await Owner review/merge; no PR has been merged. Cross-repository lineage is logical registry traceability; each PR targets its own main branch.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-25"
     },
     {
       "task_id": "DKLP-0010",
       "title": "Batch 2 preflight and evidence-ledger onboarding — TRTT-LOOP-BOSS-AGENT-ENGINE",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
-      "status": "ACTIVE",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 1,
       "depends_on": [
         "DKLP-0009"
       ],
@@ -524,14 +524,19 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/blob/36fc5c31161c35d458ec8ea46bf7268fb370342a/schemas/agent-task-envelope.schema.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/blob/36fc5c31161c35d458ec8ea46bf7268fb370342a/tests/test_task_contract.py",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/actions/runs/51483182582",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/actions/runs/51483180762"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/actions/runs/51483180762",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/8",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/blob/feat/dklp-0010-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/blob/feat/dklp-0010-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/actions/runs/51689500772"
       ],
-      "next_action": "Partial read-only preflight is recorded. Continue the First-Step Gate: resolve missing licence/policy evidence, identify a concrete non-duplicate implementation gap, and document local test results. Keep Child PR creation blocked until the repository-specific gate passes and cross-repository governance is explicitly cleared.",
-      "pr_url": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Exact-head workflow PASS (51689500772). No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/8",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "head_sha": "2ea317524e767efad46f003f40cb207c026517b4",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -552,14 +557,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — TRTT-LOOP-BOSS-GRAPH-ENGINE",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0010"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0010",
       "owner_brief": "Owner idea: include TRTT-LOOP-BOSS-GRAPH-ENGINE in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Offline graph integrity; validate node/edge schemas and preserve portfolio-reference versus technical-edge semantics. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -574,14 +579,18 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/9",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/blob/feat/dklp-0011-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/blob/feat/dklp-0011-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Workflow is configured but no exact-head run was returned; tests are NOT_TESTED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/9",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/8",
+      "head_sha": "65294d065219755f4ef887ac5daefbe379188dba",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -602,14 +611,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0010"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0010",
       "owner_brief": "Owner idea: include TRTT-LOOP-BOSS-GITHUB-INSIGHTS in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Evidence analyst; report exact PR heads, checks, reviews, workflow state and evidence freshness. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -624,14 +633,18 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/9",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/blob/feat/dklp-0012-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/blob/feat/dklp-0012-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Workflow is configured but no exact-head run was returned; tests are NOT_TESTED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/9",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/8",
+      "head_sha": "9a39b40da07151ae23fa7242bfb21d6691cf4d16",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -652,14 +665,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — TRTT-LOOP-BOSS-FRAMEWORK",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 3,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0011"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0011",
       "owner_brief": "Owner idea: include TRTT-LOOP-BOSS-FRAMEWORK in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Shared contracts; inspect reusable schemas/interfaces and avoid taking ownership of product code. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -674,14 +687,18 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/9",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/blob/feat/dklp-0013-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/blob/feat/dklp-0013-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Workflow is configured but no exact-head run was returned; tests are NOT_TESTED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/9",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/9",
+      "head_sha": "0e48e7c74603f4415e08681c913ad3d506d61edb",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -702,14 +719,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 3,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0011"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0011",
       "owner_brief": "Owner idea: include TRTT-LOOP-BOSS-PROJECT-DIRECTORY in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Canonical public repository catalogue; verify identity, role, default branch, provenance and freshness. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -724,14 +741,19 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/8",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/blob/feat/dklp-0014-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/blob/feat/dklp-0014-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/actions/runs/51689673278"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Exact-head workflow PASS (51689673278). No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/8",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/9",
+      "head_sha": "7bfe656971c8db179fe78a5849724080a80d36b8",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -752,14 +774,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — Zero-Trust-Secret-Backup-Guardian",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 3,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0012"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0012",
       "owner_brief": "Owner idea: include Zero-Trust-Secret-Backup-Guardian in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Backup/security domain; inspect safe backup and secret-handling boundaries without reading or copying secrets. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -774,14 +796,18 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/7",
+        "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/blob/feat/dklp-0015-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/blob/feat/dklp-0015-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. No repository workflow is configured; tests are NOT_CONFIGURED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/7",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/9",
+      "head_sha": "ddbfda9ae907023ff1d6e64b1be6ce7ab4abc485",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -802,14 +828,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — Personal-AI-Governance-Memory-Vault",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 3,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0012"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0012",
       "owner_brief": "Owner idea: include Personal-AI-Governance-Memory-Vault in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Memory governance domain; inspect consent, provenance and privacy boundaries without exposing private memory. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -824,14 +850,18 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/pull/9",
+        "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/blob/feat/dklp-0016-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/blob/feat/dklp-0016-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. No repository workflow is configured; tests are NOT_CONFIGURED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/pull/9",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/9",
+      "head_sha": "b1519ff840796a4c271be56ccfda22a902e9fda3",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -852,14 +882,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — Private-Algorithm-Free-Utility-Hub",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0013"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0013",
       "owner_brief": "Owner idea: include Private-Algorithm-Free-Utility-Hub in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Privacy-oriented utility product; inspect product scope, user-data boundaries and a bounded quality improvement. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -874,14 +904,19 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/pull/12",
+        "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/blob/feat/dklp-0017-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/blob/feat/dklp-0017-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/actions/runs/51689788968"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Exact-head workflow PASS (51689788968). No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/pull/12",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/9",
+      "head_sha": "aab71621252478cc2cab0b58b6674df1a6e0ec0e",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -902,14 +937,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0013"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0013",
       "owner_brief": "Owner idea: include TRTT-LOOP-BOSS-WORKFLOW-ENGINE in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Workflow orchestration support; inspect workflow contracts while keeping dispatch disabled unless separately authorized. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -924,14 +959,18 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/pull/11",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/blob/feat/dklp-0018-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/blob/feat/dklp-0018-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Workflow is configured but no exact-head run was returned; tests are NOT_TESTED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/pull/11",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/9",
+      "head_sha": "d32f89101cf0af1b92b8a3ba8e03cea05957f4f7",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -952,14 +991,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — TRTT-AI-TEAM-PLATFORM",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 2,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0009"
+        "DKLP-0014"
       ],
-      "parent_task_id": "DKLP-0009",
+      "parent_task_id": "DKLP-0014",
       "owner_brief": "Owner idea: include TRTT-AI-TEAM-PLATFORM in the remaining Owner-approved support scope for hub operations. DIAMOND KING idea: Logical team roster; inspect role/assignment/status contracts without claiming autonomous agents or named maintainers. This task begins with read-only preflight; implementation and any Child PR require a separate repository-specific First-Step Gate PASS.",
       "acceptance_criteria": [
         "Reconfirm canonical repository identity, public visibility, active status, default branch and current base SHA.",
@@ -974,14 +1013,18 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
         "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM/pull/5",
+        "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM/blob/feat/dklp-0019-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM/blob/feat/dklp-0019-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. No repository workflow is configured; tests are NOT_CONFIGURED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM/pull/5",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/8",
+      "head_sha": "e50f0f827beaa55562f866018cfcd26016ddf507",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -1035,14 +1078,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — Affiliate-Offer-Truth-Verifier",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 3,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0020"
+        "DKLP-0014"
       ],
-      "parent_task_id": "DKLP-0020",
+      "parent_task_id": "DKLP-0014",
       "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
@@ -1057,14 +1100,18 @@
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
         "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/blob/main/README.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/pull/7",
+        "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/blob/feat/dklp-0021-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/blob/feat/dklp-0021-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. No repository workflow is configured; tests are NOT_CONFIGURED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/pull/7",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/8",
+      "head_sha": "cd6704bca99cc0ba745ea555339cf808f99a716c",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -1085,14 +1132,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — AI-Hallucination-Fact-Check-Gatekeeper",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 3,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0020"
+        "DKLP-0015"
       ],
-      "parent_task_id": "DKLP-0020",
+      "parent_task_id": "DKLP-0015",
       "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
@@ -1107,14 +1154,18 @@
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
         "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/blob/main/README.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/pull/7",
+        "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/blob/feat/dklp-0022-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/blob/feat/dklp-0022-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. No repository workflow is configured; tests are NOT_CONFIGURED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/pull/7",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/7",
+      "head_sha": "bf1722785172b5ee6139b3765a6607e0826485b3",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -1170,14 +1221,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — DR-DK-AGENT-REGISTRY",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 3,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0020"
+        "DKLP-0015"
       ],
-      "parent_task_id": "DKLP-0020",
+      "parent_task_id": "DKLP-0015",
       "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
@@ -1192,14 +1243,18 @@
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
         "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/blob/main/README.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/pull/5",
+        "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/blob/feat/dklp-0024-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/blob/feat/dklp-0024-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. No repository workflow is configured; tests are NOT_CONFIGURED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/pull/5",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/7",
+      "head_sha": "4d4ffca4d0cbd70fefc8080bf7b4f3d06e9e0e19",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -1220,14 +1275,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — DR-DK-CORE-KERNEL",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 3,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0020"
+        "DKLP-0016"
       ],
-      "parent_task_id": "DKLP-0020",
+      "parent_task_id": "DKLP-0016",
       "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
@@ -1242,14 +1297,18 @@
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL",
         "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/blob/main/README.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/pull/7",
+        "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/blob/feat/dklp-0025-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/blob/feat/dklp-0025-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. Workflow is configured but no exact-head run was returned; tests are NOT_TESTED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/pull/7",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/pull/9",
+      "head_sha": "29d9649444b106ca7d49eefccc5e5f0952065c1e",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
@@ -1270,14 +1329,14 @@
       "title": "Batch 2 preflight and evidence-ledger onboarding — DR-DK-MEMORY-VAULT",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
-      "status": "QUEUED",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P1",
-      "generation": 3,
+      "generation": 4,
       "depends_on": [
-        "DKLP-0020"
+        "DKLP-0016"
       ],
-      "parent_task_id": "DKLP-0020",
+      "parent_task_id": "DKLP-0016",
       "owner_brief": "Batch 2 repository-local preflight for this distinct repository. Confirm identity, current visibility, default branch, permissions, repository instructions, licence, open work, privacy boundary and one evidence-backed task candidate before proposing any change. Registration is not technical integration and does not itself authorize a cross-repository write.",
       "acceptance_criteria": [
         "Reconfirm the repository identity and current GitHub visibility, archived/fork state and default branch; the 2026-12-22 graph snapshot is not a substitute for live metadata.",
@@ -1292,14 +1351,18 @@
         "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
         "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
         "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/blob/main/README.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-batch-2/preflight-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/pull/6",
+        "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/blob/feat/dklp-0026-spider-web-gate-20261225/spider-web/first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/blob/feat/dklp-0026-spider-web-gate-20261225/.github/TRTT-SPIDER-WEB-NODE.yml",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
-      "next_action": "Continue the repository-specific First-Step Gate: capture current base SHA; inspect repository instructions, licence, security/privacy documentation and source; define one bounded non-duplicate task. Keep QUEUED until every required gate criterion is evidenced. No Child PR before PASS.",
-      "pr_url": null,
-      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "next_action": "PR is open and merge is OWNER_ONLY. No repository workflow is configured; tests are NOT_CONFIGURED. No review submissions or inline review threads are present as of 2026-12-25. Owner review and approval are required before merge. Runtime and deployment remain NOT_TESTED.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/pull/6",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/pull/9",
+      "head_sha": "d519ecccfd8d832bf84b6a80425be6844a06997d",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24",
+      "updated_on": "2026-12-25",
       "collaboration": {
         "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
         "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
