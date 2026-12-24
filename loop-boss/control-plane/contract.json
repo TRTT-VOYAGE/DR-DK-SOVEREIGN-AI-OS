@@ -1,5 +1,5 @@
 {
-  "contract_version": "1.1.0",
+  "contract_version": "1.2.0",
   "part_number": 2,
   "id": "control-plane",
   "name": "Control Plane",
@@ -14,6 +14,78 @@
     "human_owner": "ABU TAHER",
     "ai_partner": "DIAMOND KING ASSISTANT",
     "assistant_may_merge": false
+  },
+  "first_step_gate": {
+    "purpose": "Fail closed before any Bridge work; apply the same preflight to Owner-supplied, AI-selected and carried-forward tasks.",
+    "required_checks": [
+      "source_identity",
+      "owner_authorization",
+      "repository_identity_and_access",
+      "bounded_scope_and_allowed_paths",
+      "existing_work_and_duplicate_check",
+      "dependencies_and_base_freshness",
+      "privacy_security_and_provenance",
+      "observable_acceptance_criteria",
+      "test_authorization_and_restrictions",
+      "idempotency_and_lineage"
+    ],
+    "check_status_values": [
+      "PASS",
+      "FAIL",
+      "BLOCKED",
+      "HOLD",
+      "NOT TESTED",
+      "NOT VERIFIED"
+    ],
+    "overall_status_values": [
+      "PASS",
+      "FAIL",
+      "BLOCKED",
+      "HOLD"
+    ],
+    "decision_precedence": [
+      "FAIL",
+      "BLOCKED",
+      "HOLD",
+      "PASS"
+    ],
+    "evidence_record_required_fields": [
+      "task_id",
+      "repository",
+      "gate",
+      "status",
+      "evidence_ref",
+      "observed_at"
+    ],
+    "bridge_requires_overall_pass": true,
+    "pass_grants_write_authority": false,
+    "fail_closed": true,
+    "transition_rules": {
+      "PASS": "All required checks have PASS evidence; Master Bridge planning may begin, but repository write, merge, publish and deploy permissions are not granted.",
+      "FAIL": "Stop the task; repair the failed condition and rerun the complete First-Step Gate.",
+      "BLOCKED": "Stop the affected task and record the exact missing permission, dependency or repository prerequisite.",
+      "HOLD": "Do not enter a Bridge; wait for missing evidence, clarified scope or an explicit Owner decision."
+    },
+    "revalidate_on": [
+      "scope_change",
+      "repository_change",
+      "authorization_change",
+      "base_branch_or_sha_change",
+      "dependency_change",
+      "privacy_security_or_provenance_risk_change"
+    ],
+    "gate_order": [
+      "first_step_gate",
+      "master_bridge",
+      "big_bridge",
+      "medium_bridge",
+      "small_bridge",
+      "ladder",
+      "spider_web",
+      "compound_growth",
+      "loop_return"
+    ],
+    "runtime_status": "CONTRACT_AND_OFFLINE_VALIDATION_ONLY"
   },
   "assistant_bridge": "loop-boss/integrations/diamond-king-assistant-bridge.json",
   "executor": "TRTT LOOP",

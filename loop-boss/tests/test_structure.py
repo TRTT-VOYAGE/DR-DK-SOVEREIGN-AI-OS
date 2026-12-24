@@ -2,7 +2,7 @@ import sys, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "validation"))
-from validate_structure import EXPECTED, read_json, validate
+from validate_structure import EXPECTED, EXPECTED_FIRST_STEP_CHECKS, EXPECTED_CHECK_STATUSES, EXPECTED_OVERALL_STATUSES, EXPECTED_GATE_ORDER, read_json, validate
 class LoopBossStructureTests(unittest.TestCase):
     def test_exact_twelve_part_order(self):
         self.assertEqual([m["id"] for m in read_json(ROOT / "manifest.json")["modules"]], EXPECTED)
@@ -35,6 +35,17 @@ class LoopBossStructureTests(unittest.TestCase):
         self.assertTrue(manifest["authority"]["owner_reviews_and_merges"])
         self.assertFalse(manifest["authority"]["assistant_merge"])
         self.assertFalse(manifest["owner"]["assistant_may_merge"])
+    def test_first_step_gate_is_complete_and_fail_closed(self):
+        gate = read_json(ROOT / "control-plane" / "contract.json")["first_step_gate"]
+        self.assertEqual(gate["required_checks"], EXPECTED_FIRST_STEP_CHECKS)
+        self.assertEqual(gate["check_status_values"], EXPECTED_CHECK_STATUSES)
+        self.assertEqual(gate["overall_status_values"], EXPECTED_OVERALL_STATUSES)
+        self.assertEqual(gate["gate_order"], EXPECTED_GATE_ORDER)
+        self.assertTrue(gate["bridge_requires_overall_pass"])
+        self.assertFalse(gate["pass_grants_write_authority"])
+        self.assertTrue(gate["fail_closed"])
+        self.assertEqual(set(gate["transition_rules"]), set(EXPECTED_OVERALL_STATUSES))
+        self.assertGreaterEqual(len(gate["revalidate_on"]), 6)
     def test_runtime_is_not_claimed(self):
         readiness = read_json(ROOT / "manifest.json")["readiness"]
         self.assertEqual(readiness["module_runtime"], "NOT_IMPLEMENTED")
