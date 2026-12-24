@@ -4236,8 +4236,8 @@
       "title": "FORK_FORCE — consolidate current 332 public fork candidates into Spider Web",
       "mission_track": "FORK_FORCE_332",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "WAITING_FOR_MERGE",
-      "gate_status": "NOT_VERIFIED",
+      "status": "DONE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 0,
       "depends_on": [],
@@ -4257,12 +4257,52 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/686",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-332-inventory-20261224/spider-web/fork-force/fork-inventory-2026-12-24.json",
         "https://github.com/TRTT-VOYAGE/unsloth",
-        "https://github.com/unslothai/unsloth"
+        "https://github.com/unslothai/unsloth",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/b814cf783b92a43f41c28c753d439594c7a57fa8",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json"
       ],
-      "next_action": "Wait for PR #686 exact-head validation and review; reconcile any failures. Then perform per-repository parent/source/licence metadata enrichment across the 332 candidates, classify duplicate/archived/stale forks, and select only bounded, non-duplicate tasks for individual Child PRs. Do not merge without Owner approval.",
+      "next_action": "Central 332-row discovery-only inventory is merged and read back on main. Continue with DKLP-0112: deterministic offline schema/contract validation for the manifest. Parent/source/licence/provenance and per-fork code/CI/security review remain pending; do not activate runtime or modify fork/upstream repositories.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/686",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "145b0564f1f863db4e132dd85cbcf0d98f4fc907",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24",
+      "merge_commit_sha": "b814cf783b92a43f41c28c753d439594c7a57fa8",
+      "merged_at": "2026-12-24T19:14:10Z"
+    },
+    {
+      "task_id": "DKLP-0112",
+      "title": "FORK_FORCE — add deterministic inventory validation to Spider Web/LOOP",
+      "mission_track": "FORK_FORCE_332",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "ACTIVE",
+      "gate_status": "PASS",
+      "priority": "P1",
+      "generation": 1,
+      "depends_on": [
+        "DKLP-0111"
+      ],
+      "parent_task_id": "DKLP-0111",
+      "owner_brief": "The 332-row FORK_FORCE discovery manifest is merged on main. Add a deterministic offline validator, JSON Schema, tests and a pull_request workflow so Spider Web/LOOP can continuously verify unique repository identities, search/count reconciliation, and fail-closed discovery-only boundaries without calling GitHub APIs or changing fork repositories.",
+      "acceptance_criteria": [
+        "Validate the manifest shape and all 332 repository records without network access.",
+        "Reconcile inclusive search count 438 minus non-fork count 106 to 332 candidates; reconcile page sizes, row counts, public/private counts, unique repository names and stable IDs.",
+        "Require each row to remain fork=true, visibility=public, runtime_enabled=false, integration_status=DISCOVERY_ONLY and permitted_operations exactly inspect/dry_run until separately authorized.",
+        "Require manifest-level boundaries to keep FORK_FORCE separate from the 104 public target repositories and prohibit production activation/default-branch writes.",
+        "Add a JSON Schema, deterministic unit tests and a read-only pull_request workflow; no Actions write permissions, secrets, API calls or fork/upstream writes.",
+        "Run exact-head CI and read back all changed files; preserve any untested or unverified scope honestly."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/686",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/AGENTS.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/governance/docs/OWNER-MEMORY-AND-GITHUB-RULES.md",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/SECURITY.md"
+      ],
+      "next_action": "Create a scoped feature branch from current main, add the deterministic offline validator/schema/tests/read-only workflow and open one central Child PR linked to Mother PR #682. Do not modify any fork or upstream repository.",
+      "pr_url": null,
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": null,
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     }
