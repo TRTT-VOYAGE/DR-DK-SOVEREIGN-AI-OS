@@ -36,7 +36,7 @@ class LoopBossStructureTests(unittest.TestCase):
         self.assertFalse(manifest["authority"]["assistant_merge"])
         self.assertFalse(manifest["owner"]["assistant_may_merge"])
     def test_first_step_gate_is_complete_and_fail_closed(self):
-        gate = read_json(ROOT.parent / "control-plane" / "contract.json")["first_step_gate"]
+        gate = read_json(ROOT / "control-plane" / "contract.json")["first_step_gate"]
         self.assertEqual(gate["required_checks"], EXPECTED_FIRST_STEP_CHECKS)
         self.assertEqual(gate["check_status_values"], EXPECTED_CHECK_STATUSES)
         self.assertEqual(gate["overall_status_values"], EXPECTED_OVERALL_STATUSES)
