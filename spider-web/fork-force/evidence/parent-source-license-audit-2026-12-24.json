@@ -41,19 +41,19 @@
   "counts": {
     "total": 332,
     "unique_repositories": 332,
-    "fetched": 235,
-    "failed": 97,
-    "id_match": 235,
+    "fetched": 245,
+    "failed": 87,
+    "id_match": 245,
     "id_mismatch": 0,
-    "fork_true": 235,
+    "fork_true": 245,
     "fork_false": 0,
-    "public": 235,
+    "public": 245,
     "non_public": 0,
-    "parent_found": 235,
-    "source_found": 235,
-    "repo_license_present": 198,
-    "parent_license_present": 197,
-    "source_license_present": 198
+    "parent_found": 245,
+    "source_found": 245,
+    "repo_license_present": 203,
+    "parent_license_present": 202,
+    "source_license_present": 203
   },
   "safety_boundary": {
     "forks_modified": 0,
@@ -12440,18 +12440,30 @@
     {
       "repository": "TRTT-VOYAGE/practice-go",
       "manifest_repository_id": 1475060135,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1475060135,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "jwasham/practice-go",
+        "repository_id": 68555792,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "jwasham/practice-go",
+        "repository_id": 68555792,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -12462,23 +12474,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/practice-go"
     },
     {
       "repository": "TRTT-VOYAGE/practice-python",
       "manifest_repository_id": 1475056470,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1475056470,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "jwasham/practice-python",
+        "repository_id": 60873556,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "jwasham/practice-python",
+        "repository_id": 60873556,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -12489,23 +12514,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/practice-python"
     },
     {
       "repository": "TRTT-VOYAGE/Premium-blogger-templates",
       "manifest_repository_id": 1475053245,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1475053245,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "hazrat274/Premium-blogger-templates",
+        "repository_id": 805799885,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": null
+      },
+      "source": {
+        "full_name": "hazrat274/Premium-blogger-templates",
+        "repository_id": 805799885,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -12516,26 +12554,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/Premium-blogger-templates"
     },
     {
       "repository": "TRTT-VOYAGE/pretender",
       "manifest_repository_id": 1483226649,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1483226649,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "jonasporto/pretender",
+        "repository_id": 1463279339,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "ankane/pretender",
+        "repository_id": 8573419,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -12543,26 +12609,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/pretender"
     },
     {
       "repository": "TRTT-VOYAGE/prettier",
       "manifest_repository_id": 1483250314,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1483250314,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "prettier/prettier",
+        "repository_id": 75104123,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "prettier/prettier",
+        "repository_id": 75104123,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -12570,23 +12664,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/prettier"
     },
     {
       "repository": "TRTT-VOYAGE/ProgrammingAssignment2",
       "manifest_repository_id": 1475064345,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1475064345,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "rdpeng/ProgrammingAssignment2",
+        "repository_id": 15917132,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "rdpeng/ProgrammingAssignment2",
+        "repository_id": 15917132,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -12597,26 +12704,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/ProgrammingAssignment2"
     },
     {
       "repository": "TRTT-VOYAGE/project-based-learning",
       "manifest_repository_id": 1475129361,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475129361,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "practical-tutorials/project-based-learning",
+        "repository_id": 88011908,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "practical-tutorials/project-based-learning",
+        "repository_id": 88011908,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -12624,23 +12759,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/project-based-learning"
     },
     {
       "repository": "TRTT-VOYAGE/prompt-eng-interactive-tutorial",
       "manifest_repository_id": 1487691925,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1487691925,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "anthropics/prompt-eng-interactive-tutorial",
+        "repository_id": 781022269,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "anthropics/prompt-eng-interactive-tutorial",
+        "repository_id": 781022269,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -12651,26 +12799,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/prompt-eng-interactive-tutorial"
     },
     {
       "repository": "TRTT-VOYAGE/proot-distro",
       "manifest_repository_id": 1480570636,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1480570636,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "termux/proot-distro",
+        "repository_id": 281222245,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "source": {
+        "full_name": "termux/proot-distro",
+        "repository_id": 281222245,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "repository_license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -12678,26 +12854,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/proot-distro"
     },
     {
       "repository": "TRTT-VOYAGE/public-apis",
       "manifest_repository_id": 1475091316,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475091316,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "public-apis/public-apis",
+        "repository_id": 54346799,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "public-apis/public-apis",
+        "repository_id": 54346799,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -12705,7 +12909,8 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/public-apis"
     },
     {
       "repository": "TRTT-VOYAGE/pwt",
