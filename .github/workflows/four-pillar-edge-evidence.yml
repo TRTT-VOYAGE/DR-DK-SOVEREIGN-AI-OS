@@ -1,0 +1,25 @@
+name: Four-Pillar Edge Evidence Validation
+
+on:
+  pull_request:
+    paths:
+      - "loop-boss/resilience/edge-evidence-ledger.json"
+      - "loop-boss/resilience/validate_edge_evidence.py"
+      - "loop-boss/tests/test_edge_evidence.py"
+      - ".github/workflows/four-pillar-edge-evidence.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate edge evidence provenance
+        run: python loop-boss/resilience/validate_edge_evidence.py
+      - name: Run edge evidence regression tests
+        run: python -m unittest loop-boss/tests/test_edge_evidence.py -v
