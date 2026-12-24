@@ -85,4 +85,4 @@ PYTHONPATH=operations python -m unittest discover -s operations/tests -p 'test_v
 PYTHONPATH=operations python operations/scripts/validate_mother_index.py
 ```
 
-The validator checks repository identity uniqueness, PR URL/number consistency, commit SHA shape, merged-state evidence, safe relative paths, metadata-only relationship labels, evidence fields, and record-derived totals. It intentionally does not query GitHub or infer live technical integrations.
+The validator checks repository identity uniqueness, PR URL/number consistency, commit SHA shape, merged-state evidence, safe relative paths, metadata-only relationship labels, evidence fields, record-derived totals, and explicit upstream/licence/source-reuse provenance for forked repositories. It intentionally does not query GitHub or infer live technical integrations.
