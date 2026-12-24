@@ -134,6 +134,12 @@
       "title": "104 public repository Spider Web readiness",
       "goal": "Audit public repository identity and permissions, then prove technical connections in bounded pilots.",
       "status": "QUEUED"
+    },
+    {
+      "track_id": "PRIVATE_ACCESS_LANE",
+      "title": "Private repository access and safe coordination lane",
+      "goal": "Track private repositories separately from the 104-node public Spider Web inventory; verify metadata and permissions without exposing private contents or secrets.",
+      "status": "ACTIVE"
     }
   ],
   "tasks": [
@@ -4152,6 +4158,103 @@
       "head_sha": null,
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0109",
+      "title": "Private access lane — DIAMOND KING PRIVATE VAULT",
+      "mission_track": "PRIVATE_ACCESS_LANE",
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 4,
+      "depends_on": [],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "Owner-approved inclusion in the separate private access lane for central Spider Web/LOOP coordination. Begin with metadata and permission verification, then perform a privacy-safe repository-specific First-Step Gate. Do not expose private contents, credentials or secrets in public records.",
+      "acceptance_criteria": [
+        "Reconfirm private visibility, archived/fork state, default branch and effective GitHub permissions.",
+        "Review repository instructions, licence and security/governance requirements only within authorized private access.",
+        "Inspect source and tests only as required for a bounded task; never export secrets or private data to public evidence.",
+        "Record evidence references that are safe for the private lane; mark untested and unverified items explicitly.",
+        "Do not create a Child PR or change default branch until the repository-specific gate passes and governance permits it."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT"
+      ],
+      "next_action": "Run a private-safe First-Step Gate; keep QUEUED until required evidence is complete.",
+      "pr_url": null,
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0110",
+      "title": "Private access lane — DR-DK IDEAS GODOWN",
+      "mission_track": "PRIVATE_ACCESS_LANE",
+      "repository": "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 4,
+      "depends_on": [],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "Owner-approved inclusion in the separate private access lane for central Spider Web/LOOP coordination. Begin with metadata and permission verification, then perform a privacy-safe repository-specific First-Step Gate. Do not expose private contents, credentials or secrets in public records.",
+      "acceptance_criteria": [
+        "Reconfirm private visibility, archived/fork state, default branch and effective GitHub permissions.",
+        "Review repository instructions, licence and security/governance requirements only within authorized private access.",
+        "Inspect source and tests only as required for a bounded task; never export secrets or private data to public evidence.",
+        "Record evidence references that are safe for the private lane; mark untested and unverified items explicitly.",
+        "Do not create a Child PR or change default branch until the repository-specific gate passes and governance permits it."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/DR-DK-IDEAS-GODOWN"
+      ],
+      "next_action": "Run a private-safe First-Step Gate; keep QUEUED until required evidence is complete.",
+      "pr_url": null,
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
     }
-  ]
+  ],
+  "private_repositories": [
+    {
+      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+      "visibility": "private",
+      "archived": false,
+      "default_branch": "main",
+      "observed_date": "2026-12-24",
+      "metadata_access": "VERIFIED",
+      "permissions_observed": [
+        "admin",
+        "maintain",
+        "pull",
+        "push",
+        "triage"
+      ],
+      "content_inspection": "NOT_STARTED",
+      "gate_status": "NOT_RUN",
+      "handling": "Private evidence stays in private-access-controlled records; never copy secrets or private contents into public evidence."
+    },
+    {
+      "repository": "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+      "visibility": "private",
+      "archived": false,
+      "default_branch": "main",
+      "observed_date": "2026-12-24",
+      "metadata_access": "VERIFIED",
+      "permissions_observed": [
+        "admin",
+        "maintain",
+        "pull",
+        "push",
+        "triage"
+      ],
+      "content_inspection": "NOT_STARTED",
+      "gate_status": "NOT_RUN",
+      "handling": "Private evidence stays in private-access-controlled records; never copy secrets or private contents into public evidence."
+    }
+  ],
+  "private_inventory_boundary": "The canonical public Spider Web inventory remains 104 repositories. Two additional private repositories are tracked separately in PRIVATE_ACCESS_LANE, making 106 managed repository identities total. Private repositories do not change the public batch counts. Metadata/permissions were verified from GitHub repository search on 2026-12-24; repository contents, instructions, licences, source, tests and runtime remain NOT_VERIFIED until a separate private-safe gate."
 }
