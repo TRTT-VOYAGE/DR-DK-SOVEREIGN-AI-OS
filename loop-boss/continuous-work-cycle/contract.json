@@ -27,8 +27,7 @@
     "recovery_decision",
     "next_task_proposal",
     "owner_continuity_report",
-    "ledger_integrity_result",
-    "recovery_decision"
+    "ledger_integrity_result"
   ],
   "lifecycle": [
     "START",
