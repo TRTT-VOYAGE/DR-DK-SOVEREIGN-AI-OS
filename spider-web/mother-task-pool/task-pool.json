@@ -499,7 +499,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0011",
@@ -535,7 +549,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0012",
@@ -571,7 +599,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0013",
@@ -607,7 +649,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0014",
@@ -643,7 +699,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0015",
@@ -679,7 +749,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0016",
@@ -715,7 +799,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0017",
@@ -751,7 +849,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0018",
@@ -787,7 +899,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0019",
@@ -823,7 +949,21 @@
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-24",
+      "collaboration": {
+        "collaboration_group": "BATCH_1_X_BATCH_2_LOOP_BOSS",
+        "collaboration_mode": "LOOP_BOSS_DIAMOND_KING_CENTRAL_COORDINATION",
+        "collaborates_with_repositories": [
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+          "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+          "TRTT-VOYAGE/TheRules",
+          "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+          "TRTT-VOYAGE/ABU-TAHER"
+        ],
+        "collaboration_status": "RECORDED_FOR_CENTRAL_COORDINATION_NOT_TECHNICALLY_VERIFIED",
+        "scope": "Shared task coordination, evidence routing and central Spider Web/LOOP review. This relationship does not assert technical, API, database or runtime integration."
+      }
     },
     {
       "task_id": "DKLP-0020",
