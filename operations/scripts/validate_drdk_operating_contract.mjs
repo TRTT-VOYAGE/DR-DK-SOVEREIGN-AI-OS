@@ -15,7 +15,7 @@ export function validateOperatingContract(input){
  const planned=triggers.filter(t=>t.status==="planned");
  const active=registry?.active_trigger_ids||[];
  add(manifest?.schema_version==="1.0.0","manifest schema_version must be 1.0.0");
- add(manifest?.trigger_registry==="config/dk-100-trigger-registry.json","manifest must point to canonical registry");
+ add(manifest?.trigger_registry==="governance/config/dk-100-trigger-registry.json","manifest must point to canonical registry");
  add(registry?.total_triggers===50&&triggers.length===50,"registry total_triggers does not match trigger records");
  add(new Set(ids).size===ids.length,"registry contains duplicate trigger IDs");
  add(implemented.length===registry?.implemented_trigger_count,"implemented_trigger_count is stale");
@@ -47,7 +47,7 @@ export function validateOperatingContract(input){
  add(triggerScript.includes('execution_mode!=="deterministic_ci"'),"receipt must reject non-deterministic execution modes");
 
  add(manifest?.live_smoke_workflow===".github/workflows/live-runtime-smoke-test.yml","manifest must register live smoke workflow");
- add(manifest?.live_probe_script==="scripts/probe_live_kings_trigger_ingress.mjs","manifest must register live probe script");
+ add(manifest?.live_probe_script==="operations/scripts/probe_live_kings_trigger_ingress.mjs","manifest must register live probe script");
  add(liveWorkflow.includes("workflow_dispatch")&&liveWorkflow.includes("live-ingress-smoke"),"manual live ingress workflow missing");
  add(liveWorkflow.includes("probe_live_kings_trigger_ingress.mjs"),"live workflow is not wired to the real HTTP probe");
  add(liveProbeScript.includes('method:"GET"')&&liveProbeScript.includes('["healthz","readyz"]'),"live probe must perform GET healthz and readyz requests");
@@ -60,7 +60,7 @@ export function validateOperatingContract(input){
 export async function loadAndValidate(root=process.cwd()){
  const read=async p=>readFile(resolve(root,p),"utf8");
  const [manifest,registry,masterPrompt,ownerPolicy,governance,gitopsPolicy,securityPolicy,licensePolicy,capabilityPolicy,unifiedContract,executionPlan,memory,triggerWorkflow,workerWorkflow,triggerScript,liveWorkflow,liveProbeScript,liveProbeTests]=await Promise.all([
-  read("config/drdk-os-operating-contract.json").then(JSON.parse),read("config/dk-100-trigger-registry.json").then(JSON.parse),read("docs/DR-DK-MASTER-OPERATING-PROMPT.md"),read("docs/DR-DK-OWNER-AUTHENTICITY-ANTI-FABRICATION.md"),read("wiki/Governance.md"),read("docs/DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md"),read("docs/SECURITY-BASELINE.md"),read("docs/LICENSE-AND-PROVENANCE.md"),read("docs/DR-DK-CORE-CAPABILITY-PILLARS.md"),read("docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md"),read("docs/DK-100-TRIGGER-EXECUTION-PLAN.md"),read("Diamond King/memory/trtt_memory_log.md"),read(".github/workflows/trtt-sovereign-trigger.yml"),read(".github/workflows/dk-os-ai-execution-worker.yml"),read("scripts/dk_os_ai_trigger.mjs"),read(".github/workflows/live-runtime-smoke-test.yml"),read("scripts/probe_live_kings_trigger_ingress.mjs"),read("tests/test_probe_live_kings_trigger_ingress.mjs")
+  read("governance/config/drdk-os-operating-contract.json").then(JSON.parse),read("governance/config/dk-100-trigger-registry.json").then(JSON.parse),read("governance/docs/DR-DK-MASTER-OPERATING-PROMPT.md"),read("governance/docs/DR-DK-OWNER-AUTHENTICITY-ANTI-FABRICATION.md"),read("resources/wiki/Governance.md"),read("governance/docs/DR-DK-GITOPS-AND-HEADLESS-CONTENT-PIPELINE.md"),read("governance/docs/SECURITY-BASELINE.md"),read("governance/docs/LICENSE-AND-PROVENANCE.md"),read("governance/docs/DR-DK-CORE-CAPABILITY-PILLARS.md"),read("governance/docs/DR-DK-UNIFIED-OPERATING-CONTRACT.md"),read("governance/docs/DK-100-TRIGGER-EXECUTION-PLAN.md"),read("resources/diamond-king/memory/trtt_memory_log.md"),read(".github/workflows/trtt-sovereign-trigger.yml"),read(".github/workflows/dk-os-ai-execution-worker.yml"),read("operations/scripts/dk_os_ai_trigger.mjs"),read(".github/workflows/live-runtime-smoke-test.yml"),read("operations/scripts/probe_live_kings_trigger_ingress.mjs"),read("operations/tests/test_probe_live_kings_trigger_ingress.mjs")
  ]);
  return validateOperatingContract({manifest,registry,masterPrompt,ownerPolicy,governance,gitopsPolicy,securityPolicy,licensePolicy,capabilityPolicy,unifiedContract,executionPlan,memory,triggerWorkflow,workerWorkflow,triggerScript,liveWorkflow,liveProbeScript,liveProbeTests});
 }
