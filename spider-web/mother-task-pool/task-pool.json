@@ -4521,7 +4521,7 @@
       "title": "Four-Pillar manual recovery exercise evidence schema and validator",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "WAITING_FOR_MERGE",
+      "status": "DONE",
       "gate_status": "PASS",
       "priority": "P1",
       "generation": 7,
@@ -4561,9 +4561,10 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51663201790",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51663201816",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51663194685",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51663194692"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51663194692",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/17955667bacbc600aea7d845e0f379251de96e53"
       ],
-      "next_action": "Wait for exact-head validation. Keep PR #694 open: the Four-Pillar contract currently records assistant_may_merge=false; do not merge unless the Owner explicitly changes that repository-specific authority contract and all checks remain green.",
+      "next_action": "DKLP-0118 is merged and default-branch merge commit 17955667bacbc600aea7d845e0f379251de96e53 is recorded. The recovery exercise example remains NOT_RUN; runtime and automatic failover/resume remain NOT_IMPLEMENTED. Continue with a new independent task only after the current 438-scope inventory boundaries and repository-specific gates are reconciled.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/693",
       "head_sha": "882a26654f4e95086dd4737d35c496f0075bfbb8",
