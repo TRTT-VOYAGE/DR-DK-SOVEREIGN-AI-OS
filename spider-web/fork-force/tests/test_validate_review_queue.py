@@ -22,6 +22,6 @@ class ReviewQueueTests(unittest.TestCase):
   d=json.loads(json.dumps(DATA)); d["rows"][0]["runtime_enabled"]=True
   self.assertTrue(any("safety boundary" in e for e in MOD.validate(d)))
  def test_priority_reconciles(self):
-  d=json.loads(json.dumps(DATA)); d["rows"][0]["review_priority"]="STANDARD"
+  d=json.loads(json.dumps(DATA)); target=next(r for r in d["rows"] if r["review_priority"]=="HIGH"); target["review_priority"]="STANDARD"
   self.assertTrue(any("priority mismatch" in e for e in MOD.validate(d)))
 if __name__=="__main__": unittest.main()
