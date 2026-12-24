@@ -49,7 +49,7 @@ Each checkpoint records task and idempotency IDs, repository and branch, exact h
 
 One PR may advance through a variable number of ordered checkpoints. Multiple Bridge and Stair stages belong to the same PR; internal stages do not require artificial extra PRs.
 
-\`FIRST_STEP_GATE → BRIDGE[1…N] → STAIR[1…N] → SPIDER_WEB → QUALITY_MERGE_GATE → MERGE → DEFAULT_BRANCH_READBACK → LOOP_HANDOFF\`
+`FIRST_STEP_GATE → BRIDGE[1…N] → STAIR[1…N] → SPIDER_WEB → QUALITY_MERGE_GATE → MERGE → DEFAULT_BRANCH_READBACK → LOOP_HANDOFF`
 
 - Every PASS stage requires an evidence reference. A later stage cannot start while any predecessor is not PASS.
 - Merge PASS requires a confirmed merge SHA. Default-branch read-back PASS requires the exact same SHA.
@@ -59,9 +59,9 @@ One PR may advance through a variable number of ordered checkpoints. Multiple Br
 
 ### Files
 
-- \`schemas/pr-chain.schema.json\` — machine-readable chain record contract.
-- \`examples/pr-chain.example.json\` — synthetic ten-stage example, deliberately stopped before Loop.
-- \`validation/validate_pr_chain.py\` — deterministic offline validator.
-- \`../tests/test_pr_chain.py\` — regression tests for ordering, variable stages, evidence, merge/read-back and lineage.
+- `schemas/pr-chain.schema.json` — machine-readable chain record contract.
+- `examples/pr-chain.example.json` — synthetic ten-stage example, deliberately stopped before Loop.
+- `validation/validate_pr_chain.py` — deterministic offline validator.
+- `../tests/test_pr_chain.py` — regression tests for ordering, variable stages, evidence, merge/read-back and lineage.
 
 **Implementation boundary:** the validator is executable offline code, not a persistent GitHub ledger, live PR monitor, automatic Child-PR generator or always-on runtime. Those capabilities remain NOT IMPLEMENTED / NOT VERIFIED until separately built and evidenced.
