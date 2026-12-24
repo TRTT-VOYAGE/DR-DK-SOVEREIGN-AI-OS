@@ -62,9 +62,11 @@ def _validated_repo_name(full_name: str) -> str:
 def _confirm_public_repository(full_name: str) -> None:
     encoded = quote(full_name, safe="/")
     metadata = _request_json(f"/repos/{encoded}")
-    if not isinstance(metadata, dict) or metadata.get("full_name", "").casefold() != full_name.casefold():
+    actual_name = metadata.get("full_name") if isinstance(metadata, dict) else None
+    if not isinstance(actual_name, str) or actual_name.casefold() != full_name.casefold():
         raise CollectorError(f"GitHub identity mismatch for {full_name}")
-    if metadata.get("private") is not False or metadata.get("visibility") not in (None, "public"):
+    visibility = metadata.get("visibility")
+    if metadata.get("private") is not False or visibility not in (None, "public"):
         raise CollectorError(f"Refusing non-public repository: {full_name}")
 
 
@@ -112,13 +114,15 @@ def collect_snapshot(repositories: list[str], stale_after_days: int = 30) -> dic
             updated_at = item.get("updated_at")
             url = item.get("html_url")
             state = "merged" if item.get("merged_at") else item.get("state")
+            expected_url = f"https://github.com/{full_name}/pull/{number}"
             if (
                 not isinstance(number, int) or isinstance(number, bool) or number < 1
                 or not isinstance(title, str) or not title.strip()
                 or not isinstance(updated_at, str)
-                or not isinstance(url, str)
+                or state not in {"open", "closed", "merged"}
+                or url != expected_url
             ):
-                raise CollectorError(f"Malformed PR metadata in {full_name}")
+                raise CollectorError(f"Malformed or mismatched PR metadata in {full_name}")
             prs.append({
                 "number": number,
                 "title": title,
