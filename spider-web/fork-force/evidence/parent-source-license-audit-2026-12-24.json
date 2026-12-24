@@ -41,19 +41,19 @@
   "counts": {
     "total": 332,
     "unique_repositories": 332,
-    "fetched": 295,
-    "failed": 37,
-    "id_match": 295,
+    "fetched": 305,
+    "failed": 27,
+    "id_match": 305,
     "id_mismatch": 0,
-    "fork_true": 295,
+    "fork_true": 305,
     "fork_false": 0,
-    "public": 295,
+    "public": 305,
     "non_public": 0,
-    "parent_found": 295,
-    "source_found": 295,
-    "repo_license_present": 248,
-    "parent_license_present": 246,
-    "source_license_present": 247
+    "parent_found": 305,
+    "source_found": 305,
+    "repo_license_present": 256,
+    "parent_license_present": 254,
+    "source_license_present": 255
   },
   "safety_boundary": {
     "forks_modified": 0,
@@ -15580,21 +15580,48 @@
     {
       "repository": "TRTT-VOYAGE/tensorflow",
       "manifest_repository_id": 1475081095,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475081095,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "tensorflow/tensorflow",
+        "repository_id": 45717250,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "source": {
+        "full_name": "tensorflow/tensorflow",
+        "repository_id": 45717250,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "repository_license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15602,26 +15629,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/tensorflow"
     },
     {
       "repository": "TRTT-VOYAGE/termux-app",
       "manifest_repository_id": 1480567705,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1480567705,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "termux/termux-app",
+        "repository_id": 44804216,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "source": {
+        "full_name": "termux/termux-app",
+        "repository_id": 44804216,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "repository_license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15629,23 +15684,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/termux-app"
     },
     {
       "repository": "TRTT-VOYAGE/termux-boot",
       "manifest_repository_id": 1480566869,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1480566869,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "termux/termux-boot",
+        "repository_id": 77568921,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "termux/termux-boot",
+        "repository_id": 77568921,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -15656,26 +15724,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/termux-boot"
     },
     {
       "repository": "TRTT-VOYAGE/termux-packages",
       "manifest_repository_id": 1480568847,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1480568847,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "termux/termux-packages",
+        "repository_id": 37346186,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "source": {
+        "full_name": "termux/termux-packages",
+        "repository_id": 37346186,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "repository_license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15683,26 +15779,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/termux-packages"
     },
     {
       "repository": "TRTT-VOYAGE/termux-tools",
       "manifest_repository_id": 1480570244,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1480570244,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "termux/termux-tools",
+        "repository_id": 519514547,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "source": {
+        "full_name": "termux/termux-tools",
+        "repository_id": 519514547,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "repository_license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15710,23 +15834,36 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/termux-tools"
     },
     {
       "repository": "TRTT-VOYAGE/termux.github.io",
       "manifest_repository_id": 1480569565,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
+      "observed_repository_id": 1480569565,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "termux/termux.github.io",
+        "repository_id": 47045352,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
+      "source": {
+        "full_name": "termux/termux.github.io",
+        "repository_id": 47045352,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": null
+      },
       "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
       "repository_license_status": "PENDING",
       "parent_license_status": "PENDING",
       "source_license_status": "PENDING",
@@ -15737,26 +15874,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/termux.github.io"
     },
     {
       "repository": "TRTT-VOYAGE/text-to-diagram-site",
       "manifest_repository_id": 1483247703,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1483247703,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "knsv/text-to-diagram-site",
+        "repository_id": 573440774,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "source": {
+        "full_name": "d2lang/text-to-diagram-site",
+        "repository_id": 541354815,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "gpl-3.0",
+          "name": "GNU General Public License v3.0",
+          "spdx_id": "GPL-3.0",
+          "url": "https://api.github.com/licenses/gpl-3.0"
+        }
+      },
+      "repository_license": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "spdx_id": "GPL-3.0",
+        "url": "https://api.github.com/licenses/gpl-3.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15764,26 +15929,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/text-to-diagram-site"
     },
     {
       "repository": "TRTT-VOYAGE/three.js",
       "manifest_repository_id": 1475129129,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475129129,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "dev",
+      "archived": false,
+      "parent": {
+        "full_name": "mrdoob/three.js",
+        "repository_id": 576201,
+        "visibility": "public",
+        "default_branch": "dev",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "mrdoob/three.js",
+        "repository_id": 576201,
+        "visibility": "public",
+        "default_branch": "dev",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15791,26 +15984,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/three.js"
     },
     {
       "repository": "TRTT-VOYAGE/TileKernels",
       "manifest_repository_id": 1508478380,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1508478380,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "deepseek-ai/TileKernels",
+        "repository_id": 1217671020,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "deepseek-ai/TileKernels",
+        "repository_id": 1217671020,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15818,26 +16039,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/TileKernels"
     },
     {
       "repository": "TRTT-VOYAGE/traduora",
       "manifest_repository_id": 1507448881,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1507448881,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "develop",
+      "archived": false,
+      "parent": {
+        "full_name": "ever-co/traduora",
+        "repository_id": 173899470,
+        "visibility": "public",
+        "default_branch": "develop",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0"
+        }
+      },
+      "source": {
+        "full_name": "ever-co/traduora",
+        "repository_id": 173899470,
+        "visibility": "public",
+        "default_branch": "develop",
+        "license": {
+          "key": "agpl-3.0",
+          "name": "GNU Affero General Public License v3.0",
+          "spdx_id": "AGPL-3.0",
+          "url": "https://api.github.com/licenses/agpl-3.0"
+        }
+      },
+      "repository_license": {
+        "key": "agpl-3.0",
+        "name": "GNU Affero General Public License v3.0",
+        "spdx_id": "AGPL-3.0",
+        "url": "https://api.github.com/licenses/agpl-3.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -15845,7 +16094,8 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/traduora"
     },
     {
       "repository": "TRTT-VOYAGE/training-kit",
