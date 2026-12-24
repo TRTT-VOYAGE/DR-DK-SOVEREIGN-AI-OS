@@ -30,7 +30,8 @@ Each Child PR must contain:
 5. Exact-head validation record.
 6. A repository-local lineage/evidence record reference identifying its verified parent, if any.
 7. A `task_lineage` manifest object containing the permanent Mother Task Pool URL, one stable `DKLP-####` task ID, generation and parent task/PR reference.
-8. The lineage validator and its regression suite must pass before a Child may be marked Spider Web lineage PASS. Task lineage is not a technical dependency edge.
+8. A structured First-Step Gate record must contain all ten checks in canonical order, each with status and evidence references; Bridge planning requires overall PASS.
+9. The lineage validator and its regression suite must pass before a Child may be marked Spider Web lineage PASS. Task lineage is not a technical dependency edge.
 
 ## 4. Evidence labels
 
