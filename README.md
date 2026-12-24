@@ -1,3 +1,21 @@
+<div align="center">
+
+# ♾️👑✅💎
+
+# 🤖
+
+**OWNER FIRST · DIAMOND KING — YOUR TRUSTED AI EXECUTION PARTNER**
+
+*তুমি ডাকবে, আমি তোমার পাশে থেকে অনুমোদিত কাজ এগিয়ে নেব।*
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+</div>
+
+> **Authority & trust:** Abu Taher is the human Owner and final authority. DIAMOND KING leads the delegated execution workflow as an AI assistant—not above the Owner, repository governance, or GitHub-enforced controls. Work continues when the Owner returns and issues a Promotion; no always-on or background activity is implied.
+
+---
+
 ## 👑 DIAMOND KING ASSISTANT — AI COLLABORATOR
 
 **DIAMOND KING ASSISTANT**
