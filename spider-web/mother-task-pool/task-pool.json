@@ -115,7 +115,7 @@
     "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
     "TRTT-VOYAGE/TRTTVOYAGE"
   ],
-  "inventory_boundary": "Canonical source: TheRules registry/public-spider-web-graph.json, observed_date 2026-12-22, 104 unique public-inventory nodes. Batch allocation: Batch 1 = 6 unique repositories; Batch 2 = 15 additional unique repositories (the ten remaining Owner-approved team repositories plus five eligible nodes reassigned from the former Batch 3 queue); Batch 3 = 83 remaining unique nodes. Total = 104 unique public-inventory identities with no duplicates across batches. DK-IDEAS-GODOWN retains its recorded visibility/confidentiality conflict and remains BLOCKED pending Owner resolution. Current visibility, repository contents, permissions and code must be reverified per repository. Graph edges are portfolio_reference only, not technical dependencies or runtime integrations. Cross-repository Child PRs remain BLOCKED until the Owner explicitly changes the applicable governance policy. Owner directive on 2026-12-24 states a target of 386 public repositories. This target is NOT independently verified and is not yet reconciled with the existing 104 canonical public target nodes plus a separate 332 public fork-candidate inventory (436 public identities before deduplication/reclassification). The prior 438 total also included 2 private repositories. Do not claim 386/386 until a fresh exact repository inventory is deduplicated, classified and verified; keep private identities and contents out of public evidence.",
+  "inventory_boundary": "Canonical source: TheRules registry/public-spider-web-graph.json, observed_date 2026-12-22, 104 unique public-inventory nodes. Batch allocation: Batch 1 = 6 unique repositories; Batch 2 = 15 additional unique repositories (the ten remaining Owner-approved team repositories plus five eligible nodes reassigned from the former Batch 3 queue); Batch 3 = 83 remaining unique nodes. Total = 104 unique public-inventory identities with no duplicates across batches. DK-IDEAS-GODOWN retains its recorded visibility/confidentiality conflict and remains BLOCKED pending Owner resolution. Current visibility, repository contents, permissions and code must be reverified per repository. Graph edges are portfolio_reference only, not technical dependencies or runtime integrations. Cross-repository Child PRs remain BLOCKED until the Owner explicitly changes the applicable governance policy. Owner directive on 2026-12-24 states a target of 386 public repositories. This target is NOT independently verified and is not yet reconciled with the existing 104 canonical public target nodes plus a separate 332 public fork-candidate inventory (436 public identities before deduplication/reclassification). The prior 438 total also included 2 private repositories. Do not claim 386/386 until a fresh exact repository inventory is deduplicated, classified and verified; keep private identities and contents out of public evidence. The Owner's explicit Promotion on 2026-12-24 supersedes the earlier blanket cross-repository Child PR block for routine bounded PR execution within the declared portfolio. Repository-specific First-Step Gates, GitHub-enforced reviews/checks/permissions, security controls and separate release/deployment authorization remain mandatory.",
   "mission_tracks": [
     {
       "track_id": "LOOP_BOSS_STRUCTURE",
@@ -4705,6 +4705,38 @@
         "diamond_king_idea": "Make the repository's Spider Web node manifest self-validating so stale lifecycle metadata and unsupported runtime-integration claims are caught by repeatable offline checks.",
         "collaboration_status": "IMPLEMENTED_AND_VERIFIED"
       }
+    },
+    {
+      "task_id": "DKLP-0122",
+      "title": "Reconcile Owner-stated 386 public repository target with live GitHub inventory",
+      "mission_track": "SPIDER_WEB_386_RECONCILIATION",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 1,
+      "depends_on": [],
+      "parent_task_id": null,
+      "owner_brief": "Owner idea: 386 public repositories → 386/386, with one repository and one real task per promotion. DIAMOND KING idea: build an exact paginated live inventory, deduplicate it, classify target repositories versus forks/archived/private identities, and reconcile it with the 104-node canonical registry and 332-fork candidate queue before claiming completion.",
+      "acceptance_criteria": [
+        "Enumerate all public repositories visible to the Owner's authorized GitHub connection using a paginated source and retain pagination evidence.",
+        "Deduplicate by immutable repository ID and canonical full_name; classify public/private, fork/non-fork, archived/active and target/candidate/excluded states.",
+        "Reconcile the current 104 canonical public target nodes and separate 332 public fork candidates against the live inventory.",
+        "Explain the discrepancy between the Owner-stated 386 public target, the current 104 + 332 public candidate records, and the historical 438 total that included two private repositories.",
+        "Publish no private repository names, URLs, source, contents or metadata in public records.",
+        "Set a verified denominator only after complete pagination and exact reconciliation; never mark 386/386 from an estimate or a partial page."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/tree/feat/diamond-king-loop-mother-task-pool-20261224/spider-web/fork-force"
+      ],
+      "next_action": "Queued for the next eligible promotion. Obtain a complete paginated live public repository inventory and reconcile exact identities before reporting any 386/386 progress.",
+      "pr_url": null,
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
     }
   ],
   "private_repositories": [
