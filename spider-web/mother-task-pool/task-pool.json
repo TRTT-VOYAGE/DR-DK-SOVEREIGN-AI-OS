@@ -97,15 +97,16 @@
       ],
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/b7184ce90916f5749a12c38e8dc5575c293c4f1f",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029677",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029607",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029760"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/6c25026e9efea341d4e293356b5a49411fe097ab",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602557391",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602557455",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602557515",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602546719"
       ],
-      "next_action": "Child PR #683 is open and exact-head checks are PASS. Keep it open until explicit Owner approval; after approval, merge only at the exact approved head, read back the merge SHA from main, then mark Loop handoff PASS. Do not start a dependent next-generation Child before that read-back.",
+      "next_action": "All ten First-Step Gate checks and all exact-head GitHub Actions checks are PASS. Child PR #683 remains open and mergeable. Wait for explicit Owner approval before merge; after approval, merge only this exact head, read back the merge SHA from main, then mark Loop handoff PASS. Do not start a dependent next-generation Child before that read-back.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": "b7184ce90916f5749a12c38e8dc5575c293c4f1f",
+      "head_sha": "6c25026e9efea341d4e293356b5a49411fe097ab",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     },
