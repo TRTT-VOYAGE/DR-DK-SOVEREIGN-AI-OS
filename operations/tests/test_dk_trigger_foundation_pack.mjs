@@ -7,7 +7,7 @@ import {
  scanCapabilities,generateRepositoryContract,scanRepositoryHealth,evaluateRepositoryEnrollment,guardRepositoryExclusion,
  routeCrossRepositoryTask,registerReusableTool,indexLocalDocuments,retrieveLocalDocuments,checkSkillCompatibility,
  assessDependencyRisk,scanSecretExposure,compareUpstreamChange,registerToolVersion,buildContextEnvelope,meterModelUsage
-} from "../agent-bridge/trigger-foundation-pack.mjs";
+} from "../../engine/agent-bridge/trigger-foundation-pack.mjs";
 
 const task={task_id:"TRTT-20261207-T009-R1",trigger_id:9,status:"queued",repository:"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",created_at:"2026-12-07T08:00:00Z",updated_at:"2026-12-07T08:00:00Z",requested_action:"inspect",risk_tier:"low",approval_required:false,approval_status:"not_required",read_scope:["docs/"],write_scope:[]};
 
