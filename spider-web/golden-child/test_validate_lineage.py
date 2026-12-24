@@ -4,7 +4,7 @@ import copy
 import json
 import unittest
 
-from validate_lineage import HISTORICAL_PATH, CURRENT_PATH, GATE_PATH, validate, validate_manifest, validate_gate
+from validate_lineage import HISTORICAL_PATH, CURRENT_PATH, GATE_PATH, RECONCILIATION_GATE_PATH, validate, validate_manifest, validate_gate, validate_reconciliation_gate
 
 
 class GoldenChildLineageTests(unittest.TestCase):
@@ -12,6 +12,7 @@ class GoldenChildLineageTests(unittest.TestCase):
         self.current = json.loads(CURRENT_PATH.read_text(encoding="utf-8"))
         self.historical = json.loads(HISTORICAL_PATH.read_text(encoding="utf-8"))
         self.gate = json.loads(GATE_PATH.read_text(encoding="utf-8"))
+        self.reconciliation_gate = json.loads(RECONCILIATION_GATE_PATH.read_text(encoding="utf-8"))
 
     def test_current_and_historical_records_pass(self):
         self.assertEqual(validate(), [])
@@ -64,6 +65,33 @@ class GoldenChildLineageTests(unittest.TestCase):
         gate = copy.deepcopy(self.gate)
         gate["authority"]["merge_authority_granted"] = True
         self.assertTrue(any("must not grant merge authority" in item for item in validate_gate(gate)))
+
+    def test_merged_current_manifest_has_exact_merge_evidence(self):
+        record = copy.deepcopy(self.current)
+        self.assertEqual(validate_manifest(record), [])
+
+    def test_merged_current_manifest_rejects_missing_merge_sha(self):
+        record = copy.deepcopy(self.current)
+        record["pull_request"]["merge_commit_sha"] = None
+        self.assertTrue(any("merge_commit_sha" in item for item in validate_manifest(record)))
+
+    def test_merged_current_manifest_rejects_wrong_source_head(self):
+        record = copy.deepcopy(self.current)
+        record["pull_request"]["head_sha"] = "0" * 40
+        self.assertTrue(any("source head SHA" in item for item in validate_manifest(record)))
+
+    def test_merged_manifest_requires_timestamp(self):
+        record = copy.deepcopy(self.historical)
+        record["pull_request"]["merged_at"] = None
+        self.assertTrue(any("merged_at" in item for item in validate_manifest(record, historical=True)))
+
+    def test_reconciliation_gate_has_all_ten_pass_checks(self):
+        self.assertEqual(validate_reconciliation_gate(self.reconciliation_gate), [])
+
+    def test_reconciliation_gate_never_grants_merge_authority(self):
+        gate = copy.deepcopy(self.reconciliation_gate)
+        gate["authority"]["merge_authority_granted"] = True
+        self.assertTrue(any("must not grant merge_authority_granted" in item for item in validate_reconciliation_gate(gate)))
 
     def test_runtime_and_deployment_remain_unclaimed(self):
         record = copy.deepcopy(self.current)
