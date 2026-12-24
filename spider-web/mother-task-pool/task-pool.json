@@ -4576,8 +4576,8 @@
       "title": "Reconcile CRM Spider Web node manifest lifecycle metadata",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
-      "status": "WAITING_FOR_MERGE",
-      "gate_status": "NOT_RUN",
+      "status": "DONE",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -4595,9 +4595,12 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/70",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/commit/7fc4833021037023746c5649df6ebe20951cfe2a",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/commit/77caa8e518da6ff6ffa81c8aecc6e04083575b85",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/51668885754",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/actions/runs/51668885737"
       ],
-      "next_action": "Wait for exact-head PR #70 checks; review all changed content and required checks; merge only if every configured gate passes. After merge, read back the manifest from main and append the merge event.",
+      "next_action": "Merged at 77caa8e518da6ff6ffa81c8aecc6e04083575b85 and manifest read back from main. Exact-head PR checks passed (Validate Spider Web Node Manifest and crm-tests); the three push-triggered default-branch workflows were queued at the last read-back and must be monitored. Keep technical_edge_status NOT_RUNTIME_TESTED; no runtime connection is claimed.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/70",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "7fc4833021037023746c5649df6ebe20951cfe2a",
