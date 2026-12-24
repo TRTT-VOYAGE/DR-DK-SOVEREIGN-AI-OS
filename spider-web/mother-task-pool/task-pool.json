@@ -4570,6 +4570,39 @@
       "head_sha": "882a26654f4e95086dd4737d35c496f0075bfbb8",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0119",
+      "title": "Reconcile CRM Spider Web node manifest lifecycle metadata",
+      "mission_track": "SPIDER_WEB_104",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 2,
+      "depends_on": [
+        "DKLP-0008"
+      ],
+      "parent_task_id": "DKLP-0008",
+      "owner_brief": "Correct stale lifecycle metadata in the CRM node manifest. The manifest is already present on main, and the verified relationship is public navigation only; no runtime, API, database or deployment edge is verified.",
+      "acceptance_criteria": [
+        "The manifest accurately reports PRESENT_ON_MAIN.",
+        "The validation workflow is described as configured with results tracked per commit.",
+        "Integration status remains explicitly limited to public navigation; runtime/API/database/deployment links are not verified.",
+        "The exact-head manifest validator and required CRM checks pass before merge.",
+        "No cross-repository runtime integration, credentials, deployment or production data access is introduced."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/70",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/commit/7fc4833021037023746c5649df6ebe20951cfe2a",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+      ],
+      "next_action": "Wait for exact-head PR #70 checks; review all changed content and required checks; merge only if every configured gate passes. After merge, read back the manifest from main and append the merge event.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/70",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "7fc4833021037023746c5649df6ebe20951cfe2a",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
     }
   ],
   "private_repositories": [
