@@ -152,6 +152,12 @@
       "title": "Owner-stated 386 public repository inventory reconciliation",
       "goal": "Build an exact, deduplicated live public repository inventory, reconcile it against the existing 104-node target registry and separate 332-fork candidate queue, classify exclusions/private scope, and only then establish 386/386 progress.",
       "status": "ACTIVE"
+    },
+    {
+      "track_id": "OWNER_PROJECTS_PRODUCTS_ROADMAP",
+      "title": "Owner projects, Diamond King Factory, approved products and January 2027 release roadmap",
+      "goal": "Maintain a verified index of all Owner projects and pending work; Diamond King Factory projects; approved products DR-DK SOVEREIGN AI OS, DIAMOND KING POCKET, DIAMONDCUT, CRM + ERP/EPM, TRTT VOYAGE, Spider Web and other Owner-approved projects; audit open PRs, CI and dependencies; capture Owner live-website feedback as new tasks; prepare the Owner-stated final January 2027 release roadmap. Product existence, readiness and release status must be evidenced rather than inferred.",
+      "status": "ACTIVE"
     }
   ],
   "tasks": [
