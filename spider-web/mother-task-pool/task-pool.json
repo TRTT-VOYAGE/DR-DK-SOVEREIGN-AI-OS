@@ -140,6 +140,12 @@
       "title": "Private repository access and safe coordination lane",
       "goal": "Track private repositories separately from the 104-node public Spider Web inventory; verify metadata and permissions without exposing private contents or secrets.",
       "status": "ACTIVE"
+    },
+    {
+      "track_id": "FORK_FORCE_332",
+      "title": "FORK_FORCE — owner-scoped fork fleet discovery and governance",
+      "goal": "Index every current TRTT-VOYAGE fork separately from the 104 public target repositories; reconcile parent/source/licence metadata and only enable repository-specific work after evidence and governance gates.",
+      "status": "ACTIVE"
     }
   ],
   "tasks": [
@@ -4222,6 +4228,41 @@
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0111",
+      "title": "FORK_FORCE — consolidate current 332 public fork candidates into Spider Web",
+      "mission_track": "FORK_FORCE_332",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "NOT_VERIFIED",
+      "priority": "P1",
+      "generation": 0,
+      "depends_on": [],
+      "parent_task_id": null,
+      "owner_brief": "Owner idea: bring every owned fork into the Spider Web and LOOP together, then open PRs and check them. DIAMOND KING approach: reconcile owner-scoped fork:true inclusive and fork:false searches, add one central FORK_FORCE inventory PR, keep forks separate from the 104 public target repositories, and defer per-fork code work until parent, licence, provenance and repository-specific gates are verified.",
+      "acceptance_criteria": [
+        "Reconcile the current owner-scoped GitHub search snapshot and record all unique fork candidates with stable repository IDs, visibility and default branch.",
+        "Keep the FORK_FORCE inventory separate from the 104 public target repository count and the private repository lane.",
+        "Record parent/source identity, licence/provenance and technical integration as PENDING or NOT VERIFIED until independently checked per repository.",
+        "Keep runtime disabled and permitted operations limited to inspect/dry_run until an explicit repository-specific gate passes.",
+        "Open one bounded central inventory PR with the permanent Mother PR URL and this task ID; do not modify fork repositories or upstream source in this intake task.",
+        "Run exact-head validation and review on the central PR; preserve failures and pending checks honestly.",
+        "Create per-fork Child PRs only for distinct, useful, repository-specific tasks after individual First-Step Gates and governance checks pass."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/686",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-332-inventory-20261224/spider-web/fork-force/fork-inventory-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/unsloth",
+        "https://github.com/unslothai/unsloth"
+      ],
+      "next_action": "Wait for PR #686 exact-head validation and review; reconcile any failures. Then perform per-repository parent/source/licence metadata enrichment across the 332 candidates, classify duplicate/archived/stale forks, and select only bounded, non-duplicate tasks for individual Child PRs. Do not merge without Owner approval.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/686",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "145b0564f1f863db4e132dd85cbcf0d98f4fc907",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     }
