@@ -21,7 +21,7 @@ Every other tool is denied, including shell/command execution, writes, branch cr
 
 ## Scope contract
 
-The caller supplies an exact policy descriptor with one repository and allowed relative path prefixes. The call must target that exact repository. File reads must remain under an allowed prefix with traversal, absolute paths, empty path segments and backslashes rejected. Cross-repository calls, non-low risk calls, unexpected path fields and malformed/extra fields fail closed.
+The caller supplies an exact policy descriptor with one repository and allowed relative path prefixes. The call must target that exact repository. File reads must remain under an allowed prefix with traversal, absolute paths, empty path segments, backslashes and all ASCII control characters (including tab, carriage return and newline) rejected in both requested paths and policy prefixes. Cross-repository calls, non-low risk calls, unexpected path fields and malformed/extra fields fail closed.
 
 The policy descriptor is input data, not proof that the caller is the repository owner or that the scope was approved. This library does not verify GitHub permissions, tokens, signatures, approval records or identities.
 
