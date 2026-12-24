@@ -80,8 +80,8 @@
       "title": "Connect Golden Child PR intake to the First-Step Gate and task lineage",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
       "priority": "P0",
       "generation": 1,
       "depends_on": [
@@ -96,12 +96,16 @@
         "No dependent next-generation Child starts before merge and exact default-branch read-back."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/678"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/b7184ce90916f5749a12c38e8dc5575c293c4f1f",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029677",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029607",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029760"
       ],
-      "next_action": "Inspect existing First-Step Gate and Golden Child contracts; identify the smallest missing implementation before opening a Child PR.",
-      "pr_url": null,
-      "parent_pr_url": null,
-      "head_sha": null,
+      "next_action": "Child PR #683 is open and exact-head checks are PASS. Keep it open until explicit Owner approval; after approval, merge only at the exact approved head, read back the merge SHA from main, then mark Loop handoff PASS. Do not start a dependent next-generation Child before that read-back.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "b7184ce90916f5749a12c38e8dc5575c293c4f1f",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     },
