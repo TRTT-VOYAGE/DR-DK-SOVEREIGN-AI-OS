@@ -61,3 +61,25 @@ Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VE
 This registry is durable in the Mother PR branch and is updated through commits to that branch. It does not create an always-on worker, scheduler, automatic PR generator, automatic merge, hosted database or live 104-repository integration.
 
 Latest registry read-back: 118 task records, 104 unique public target repositories, 53 events; latest event hash `1d2cbf138ae3613e0a437e55c80eed69b66530896952794f59e7e6554e034e92`. PR #694 remains OPEN because the Four-Pillar contract records `assistant_may_merge=false`; its 13 regression tests and 8/8 exact-head checks passed. Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE. The 104-repository target remains a declared scope until every technical connection is individually evidenced.
+
+## Owner Spider Web linking contract — 2026-12-25
+
+The Owner-defined Spider Web is a navigation and traceability network, not a GitHub product feature.
+
+- **Spider:** this permanent Mother PR #682, at [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Nodes:** each distinct repository and its recorded PRs.
+- **Threads/edges:** recognized cross-repository PR references in descriptions, using `OWNER/REPOSITORY#NUMBER`.
+- Every new repository PR description must link back to Mother #682.
+- Every Child PR description must link to its direct Parent PR as well as Mother #682.
+- The Mother Task Pool records repository, task, PR number/URL, generation, parent/child lineage, gate/check/evidence status and onboarding state.
+- A cross-reference is a navigation/traceability edge only. It does not create Git branch ancestry, technical/API integration or runtime dependency.
+- GitHub cross-links may be rendered automatically; notifications remain subject to each user's subscription and notification settings.
+
+Example references:
+
+```text
+TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682
+TRTT-VOYAGE/REPOSITORY-NAME#123
+```
+
+Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE.
