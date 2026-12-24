@@ -1,0 +1,3559 @@
+{
+  "schema_version": "1.0.0",
+  "report_id": "SPIDER-WEB-PUBLIC-INVENTORY-2026-12-24",
+  "observed_at": "2026-12-24",
+  "source": "GitHub repository search scoped to org:TRTT-VOYAGE; complete page traversal until empty page.",
+  "pagination": [
+    {
+      "query": "org:TRTT-VOYAGE fork:false",
+      "pages": [
+        {
+          "page": 1,
+          "results": 100
+        },
+        {
+          "page": 2,
+          "results": 6
+        }
+      ],
+      "public_results": 104
+    },
+    {
+      "query": "org:TRTT-VOYAGE fork:only",
+      "pages": [
+        {
+          "page": 1,
+          "results": 100
+        },
+        {
+          "page": 2,
+          "results": 100
+        },
+        {
+          "page": 3,
+          "results": 100
+        },
+        {
+          "page": 4,
+          "results": 32
+        }
+      ],
+      "public_results": 332
+    }
+  ],
+  "totals": {
+    "owner_affiliation_listing_total": 438,
+    "owner_affiliation_listing_public": 436,
+    "owner_affiliation_listing_private": 2,
+    "public_non_fork": 104,
+    "public_fork_candidates": 332,
+    "public_total": 436,
+    "unique_repository_ids": 436,
+    "unique_full_names": 436,
+    "archived_public": 0
+  },
+  "canonical_104_reconciliation": {
+    "canonical_target_count": 104,
+    "exact_full_name_matches": 104,
+    "canonical_targets_missing_from_live_nonfork": [],
+    "live_nonfork_not_in_canonical_targets": []
+  },
+  "owner_stated_target": {
+    "target_public_repositories": 386,
+    "verified_live_public_repositories": 436,
+    "difference": 50,
+    "status": "NOT_RECONCILED",
+    "explanation": "The live inventory contains 436 distinct public repositories: 104 non-fork repositories matching the canonical 104-node target registry plus 332 public fork candidates. The Owner-stated 386 target is 50 lower; no evidence currently identifies which 50 public repositories should be excluded. Do not claim 386/386 or silently drop 50 repositories."
+  },
+  "privacy_boundary": "Only public repository identities are included. The two private repository identities and all private metadata are intentionally omitted.",
+  "repositories": [
+    {
+      "repository_id": "529331693",
+      "full_name": "TRTT-VOYAGE/ABU-TAHER",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506944443",
+      "full_name": "TRTT-VOYAGE/adk-go",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506976469",
+      "full_name": "TRTT-VOYAGE/adk-js",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506988257",
+      "full_name": "TRTT-VOYAGE/adk-kotlin",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506933648",
+      "full_name": "TRTT-VOYAGE/adk-recipes",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506979083",
+      "full_name": "TRTT-VOYAGE/adk-web",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508497145",
+      "full_name": "TRTT-VOYAGE/advisory-database",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478677966",
+      "full_name": "TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473789398",
+      "full_name": "TRTT-VOYAGE/AFFiNE",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "canary"
+    },
+    {
+      "repository_id": "1475144967",
+      "full_name": "TRTT-VOYAGE/agency-agents",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483417031",
+      "full_name": "TRTT-VOYAGE/agent_skills",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473801307",
+      "full_name": "TRTT-VOYAGE/agent-browser",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508509394",
+      "full_name": "TRTT-VOYAGE/Agent-Reach",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508496204",
+      "full_name": "TRTT-VOYAGE/agentfinder-catalog",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478668145",
+      "full_name": "TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508507871",
+      "full_name": "TRTT-VOYAGE/akaunting",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475059766",
+      "full_name": "TRTT-VOYAGE/analytics",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475143900",
+      "full_name": "TRTT-VOYAGE/angular",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475091984",
+      "full_name": "TRTT-VOYAGE/ant-design",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473806118",
+      "full_name": "TRTT-VOYAGE/AntennaPod",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1473788591",
+      "full_name": "TRTT-VOYAGE/app-store-compliance",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473772296",
+      "full_name": "TRTT-VOYAGE/ARTEX",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475057674",
+      "full_name": "TRTT-VOYAGE/assembly-and-c",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1478545479",
+      "full_name": "TRTT-VOYAGE/astro-paper",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508513094",
+      "full_name": "TRTT-VOYAGE/aureuserp",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483261272",
+      "full_name": "TRTT-VOYAGE/auto-registrar",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473790592",
+      "full_name": "TRTT-VOYAGE/autoclip",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475122439",
+      "full_name": "TRTT-VOYAGE/AutoGPT",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475062389",
+      "full_name": "TRTT-VOYAGE/avatar-service",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475062584",
+      "full_name": "TRTT-VOYAGE/AvaTax-Calc-REST-PHP",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475128084",
+      "full_name": "TRTT-VOYAGE/awesome",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475055875",
+      "full_name": "TRTT-VOYAGE/awesome-cheatsheet",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1494735115",
+      "full_name": "TRTT-VOYAGE/awesome-design-md",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475140946",
+      "full_name": "TRTT-VOYAGE/awesome-python",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475043707",
+      "full_name": "TRTT-VOYAGE/awesome-travel-blogging",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475062732",
+      "full_name": "TRTT-VOYAGE/barebones",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1494726226",
+      "full_name": "TRTT-VOYAGE/basalt",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483227525",
+      "full_name": "TRTT-VOYAGE/bb-cli",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1497047885",
+      "full_name": "TRTT-VOYAGE/BeepAssignment",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475778015",
+      "full_name": "TRTT-VOYAGE/bengalgram-ai-automation",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483265185",
+      "full_name": "TRTT-VOYAGE/billboard.js",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475126516",
+      "full_name": "TRTT-VOYAGE/bitcoin",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1493168801",
+      "full_name": "TRTT-VOYAGE/bkash",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475080604",
+      "full_name": "TRTT-VOYAGE/bootstrap",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475136683",
+      "full_name": "TRTT-VOYAGE/BPB-Worker-Panel",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475093035",
+      "full_name": "TRTT-VOYAGE/build-your-own-x",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1506946502",
+      "full_name": "TRTT-VOYAGE/bumble",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475061074",
+      "full_name": "TRTT-VOYAGE/c-note",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483269841",
+      "full_name": "TRTT-VOYAGE/C4-PlantUML",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483251243",
+      "full_name": "TRTT-VOYAGE/caprover",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475059609",
+      "full_name": "TRTT-VOYAGE/Casper",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475060825",
+      "full_name": "TRTT-VOYAGE/casper-gah",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475056175",
+      "full_name": "TRTT-VOYAGE/casper-startup-next-door",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475081434",
+      "full_name": "TRTT-VOYAGE/cgm-remote-monitor",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508498777",
+      "full_name": "TRTT-VOYAGE/choosealicense.com",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "gh-pages"
+    },
+    {
+      "repository_id": "1473783332",
+      "full_name": "TRTT-VOYAGE/Claude-BugHunter",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487689747",
+      "full_name": "TRTT-VOYAGE/claude-code-action",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487690947",
+      "full_name": "TRTT-VOYAGE/claude-cookbooks",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473794999",
+      "full_name": "TRTT-VOYAGE/claude-mem",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487691349",
+      "full_name": "TRTT-VOYAGE/claude-plugins-official",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475071594",
+      "full_name": "TRTT-VOYAGE/claw-code",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483236504",
+      "full_name": "TRTT-VOYAGE/cli",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "trunk"
+    },
+    {
+      "repository_id": "1473784618",
+      "full_name": "TRTT-VOYAGE/CLI-Anything",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506970341",
+      "full_name": "TRTT-VOYAGE/closure-compiler",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473803149",
+      "full_name": "TRTT-VOYAGE/cluster-api",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475057376",
+      "full_name": "TRTT-VOYAGE/code-catalog-python",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483241978",
+      "full_name": "TRTT-VOYAGE/codex-autorunner",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475053866",
+      "full_name": "TRTT-VOYAGE/coding-interview-university",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483258098",
+      "full_name": "TRTT-VOYAGE/COMP3206MachineLearningLabs",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475073235",
+      "full_name": "TRTT-VOYAGE/Complete-Python-3-Bootcamp",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475055592",
+      "full_name": "TRTT-VOYAGE/computer-science-flash-cards",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494718002",
+      "full_name": "TRTT-VOYAGE/context-mode",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483263763",
+      "full_name": "TRTT-VOYAGE/convert2mermaid",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475127591",
+      "full_name": "TRTT-VOYAGE/core",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "dev"
+    },
+    {
+      "repository_id": "1475139151",
+      "full_name": "TRTT-VOYAGE/courses",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475061424",
+      "full_name": "TRTT-VOYAGE/cpp-experiments",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475060967",
+      "full_name": "TRTT-VOYAGE/cpp-practice",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475129991",
+      "full_name": "TRTT-VOYAGE/cpython",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508514306",
+      "full_name": "TRTT-VOYAGE/crm",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1475118152",
+      "full_name": "TRTT-VOYAGE/CS-Notes",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475072109",
+      "full_name": "TRTT-VOYAGE/css-exercises",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475087596",
+      "full_name": "TRTT-VOYAGE/daily_stock_analysis",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475051192",
+      "full_name": "TRTT-VOYAGE/datasharing",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1494728125",
+      "full_name": "TRTT-VOYAGE/Decepticon",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508477336",
+      "full_name": "TRTT-VOYAGE/DeepInfer",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475130672",
+      "full_name": "TRTT-VOYAGE/deepseek-harness",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508475306",
+      "full_name": "TRTT-VOYAGE/deepseek-recipe",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508481072",
+      "full_name": "TRTT-VOYAGE/DeepSelect",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473796982",
+      "full_name": "TRTT-VOYAGE/DeepTutor",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475139397",
+      "full_name": "TRTT-VOYAGE/DefinitelyTyped",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1507447577",
+      "full_name": "TRTT-VOYAGE/demand",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1483250704",
+      "full_name": "TRTT-VOYAGE/deno",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508494639",
+      "full_name": "TRTT-VOYAGE/deployment-tracker",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508517652",
+      "full_name": "TRTT-VOYAGE/DeskcommCRM",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475122937",
+      "full_name": "TRTT-VOYAGE/developer-roadmap",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1506943370",
+      "full_name": "TRTT-VOYAGE/device-infra",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473787296",
+      "full_name": "TRTT-VOYAGE/diagram-design",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473805791",
+      "full_name": "TRTT-VOYAGE/DietPi",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "dev"
+    },
+    {
+      "repository_id": "1508509814",
+      "full_name": "TRTT-VOYAGE/dify",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475061898",
+      "full_name": "TRTT-VOYAGE/digraph-degree-distribution",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475085066",
+      "full_name": "TRTT-VOYAGE/dio-lab-open-source",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475131637",
+      "full_name": "TRTT-VOYAGE/django",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1474891277",
+      "full_name": "TRTT-VOYAGE/DK-IDEAS-GODOWN",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475125502",
+      "full_name": "TRTT-VOYAGE/DO180-apps",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475059956",
+      "full_name": "TRTT-VOYAGE/docker-ghost-template",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475057558",
+      "full_name": "TRTT-VOYAGE/docker-nuke",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475081869",
+      "full_name": "TRTT-VOYAGE/docs",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508515953",
+      "full_name": "TRTT-VOYAGE/dolibarr",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1475141708",
+      "full_name": "TRTT-VOYAGE/dotfiles",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1479155018",
+      "full_name": "TRTT-VOYAGE/DR-DK-AGENT-REGISTRY",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1479153224",
+      "full_name": "TRTT-VOYAGE/DR-DK-CORE-KERNEL",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1479154211",
+      "full_name": "TRTT-VOYAGE/DR-DK-MEMORY-VAULT",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475402329",
+      "full_name": "TRTT-VOYAGE/DR-DK-SAAS-NEW",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473796719",
+      "full_name": "TRTT-VOYAGE/dsh-our-free-model",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475122697",
+      "full_name": "TRTT-VOYAGE/ECC",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475092706",
+      "full_name": "TRTT-VOYAGE/edgetunnel",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483230225",
+      "full_name": "TRTT-VOYAGE/element-bend-libs",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1493261723",
+      "full_name": "TRTT-VOYAGE/employee-switching",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1481034141",
+      "full_name": "TRTT-VOYAGE/enums",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1493261140",
+      "full_name": "TRTT-VOYAGE/erp-api",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1493259992",
+      "full_name": "TRTT-VOYAGE/erp-cleaner",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1493257761",
+      "full_name": "TRTT-VOYAGE/erp-pdf-invoice",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1493262591",
+      "full_name": "TRTT-VOYAGE/erp-utils",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508500564",
+      "full_name": "TRTT-VOYAGE/erpnext",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1508514303",
+      "full_name": "TRTT-VOYAGE/espocrm",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1493935271",
+      "full_name": "TRTT-VOYAGE/eu-air-traffic",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475091552",
+      "full_name": "TRTT-VOYAGE/ExData_Plotting1",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1487691632",
+      "full_name": "TRTT-VOYAGE/financial-services",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473786347",
+      "full_name": "TRTT-VOYAGE/firecrawl",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483257155",
+      "full_name": "TRTT-VOYAGE/flirextractor",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475136122",
+      "full_name": "TRTT-VOYAGE/flutter",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483253400",
+      "full_name": "TRTT-VOYAGE/flutter_login_ui",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473802829",
+      "full_name": "TRTT-VOYAGE/framework",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "13.x"
+    },
+    {
+      "repository_id": "1478547247",
+      "full_name": "TRTT-VOYAGE/free-nextjs-admin-dashboard",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475083411",
+      "full_name": "TRTT-VOYAGE/free-programming-books",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475142294",
+      "full_name": "TRTT-VOYAGE/free-programming-books-zh_CN",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475118705",
+      "full_name": "TRTT-VOYAGE/freeCodeCamp",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473805290",
+      "full_name": "TRTT-VOYAGE/freeradius-server",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473803640",
+      "full_name": "TRTT-VOYAGE/gatherpress",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1507446289",
+      "full_name": "TRTT-VOYAGE/gauzy",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1475083684",
+      "full_name": "TRTT-VOYAGE/generative-ai-for-beginners",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475061662",
+      "full_name": "TRTT-VOYAGE/genomic-read-matching",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508496651",
+      "full_name": "TRTT-VOYAGE/gh-aw",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508494793",
+      "full_name": "TRTT-VOYAGE/gh-aw-firewall",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508495376",
+      "full_name": "TRTT-VOYAGE/gh-aw-mcpg",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508497830",
+      "full_name": "TRTT-VOYAGE/gh-ost",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473789959",
+      "full_name": "TRTT-VOYAGE/Ghost-Downloader-3",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475142075",
+      "full_name": "TRTT-VOYAGE/git",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508495905",
+      "full_name": "TRTT-VOYAGE/github-mcp-server",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475128319",
+      "full_name": "TRTT-VOYAGE/github-readme-stats",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475082518",
+      "full_name": "TRTT-VOYAGE/gitignore",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506848430",
+      "full_name": "TRTT-VOYAGE/GNM",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506873373",
+      "full_name": "TRTT-VOYAGE/googletest",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506940302",
+      "full_name": "TRTT-VOYAGE/goonami-scanner",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494719016",
+      "full_name": "TRTT-VOYAGE/gpui",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506865046",
+      "full_name": "TRTT-VOYAGE/guava",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473793329",
+      "full_name": "TRTT-VOYAGE/hallmark",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483231287",
+      "full_name": "TRTT-VOYAGE/herb",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475084851",
+      "full_name": "TRTT-VOYAGE/hermes-agent",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506994598",
+      "full_name": "TRTT-VOYAGE/horologist",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483245013",
+      "full_name": "TRTT-VOYAGE/HTMLpaper",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508517308",
+      "full_name": "TRTT-VOYAGE/idurar-erp-crm",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1486224792",
+      "full_name": "TRTT-VOYAGE/immers",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1478671792",
+      "full_name": "TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473799836",
+      "full_name": "TRTT-VOYAGE/impeccable",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494731821",
+      "full_name": "TRTT-VOYAGE/infisical",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473795335",
+      "full_name": "TRTT-VOYAGE/instagram-agent-skill",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1496999958",
+      "full_name": "TRTT-VOYAGE/intern-backend-practise",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508514311",
+      "full_name": "TRTT-VOYAGE/InvoicePlane",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1483226071",
+      "full_name": "TRTT-VOYAGE/ipaddr",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475059343",
+      "full_name": "TRTT-VOYAGE/IPSender",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475121005",
+      "full_name": "TRTT-VOYAGE/it-cert-automation-practice",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1506932097",
+      "full_name": "TRTT-VOYAGE/j2cl",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475122061",
+      "full_name": "TRTT-VOYAGE/JavaGuide",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475138604",
+      "full_name": "TRTT-VOYAGE/javascript-algorithms",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475118447",
+      "full_name": "TRTT-VOYAGE/javascript-exercises",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475125295",
+      "full_name": "TRTT-VOYAGE/JavaScript30",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475143599",
+      "full_name": "TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475132065",
+      "full_name": "TRTT-VOYAGE/jekyll-now",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475121581",
+      "full_name": "TRTT-VOYAGE/kickstart.nvim",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1506990579",
+      "full_name": "TRTT-VOYAGE/ksp",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475123154",
+      "full_name": "TRTT-VOYAGE/kubernetes",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473804966",
+      "full_name": "TRTT-VOYAGE/kubevirt",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494721607",
+      "full_name": "TRTT-VOYAGE/LangBot",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1506874657",
+      "full_name": "TRTT-VOYAGE/langextract",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508507373",
+      "full_name": "TRTT-VOYAGE/laravel-crm",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "2.2"
+    },
+    {
+      "repository_id": "1473787884",
+      "full_name": "TRTT-VOYAGE/last30days-skill",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506942352",
+      "full_name": "TRTT-VOYAGE/lean-virtio",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475056306",
+      "full_name": "TRTT-VOYAGE/lecture-reference",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475136418",
+      "full_name": "TRTT-VOYAGE/LibreTV",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506955221",
+      "full_name": "TRTT-VOYAGE/lightflow",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483224760",
+      "full_name": "TRTT-VOYAGE/linkedom",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475083933",
+      "full_name": "TRTT-VOYAGE/linux",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483228291",
+      "full_name": "TRTT-VOYAGE/llm-usage-bar",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494735802",
+      "full_name": "TRTT-VOYAGE/locally-uncensored",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475060492",
+      "full_name": "TRTT-VOYAGE/lubanovic-python",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475061227",
+      "full_name": "TRTT-VOYAGE/machine-learning",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475059043",
+      "full_name": "TRTT-VOYAGE/machine-learning-for-software-engineers",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508515876",
+      "full_name": "TRTT-VOYAGE/macro",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494725750",
+      "full_name": "TRTT-VOYAGE/magnitude",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473797868",
+      "full_name": "TRTT-VOYAGE/magpie",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475140169",
+      "full_name": "TRTT-VOYAGE/mall",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483260401",
+      "full_name": "TRTT-VOYAGE/markdown-core",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1506860568",
+      "full_name": "TRTT-VOYAGE/material-design-icons",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475135879",
+      "full_name": "TRTT-VOYAGE/material-ui",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483246231",
+      "full_name": "TRTT-VOYAGE/mermaid",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1483248897",
+      "full_name": "TRTT-VOYAGE/mermaid-v13",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "mermaid-v13"
+    },
+    {
+      "repository_id": "1473785392",
+      "full_name": "TRTT-VOYAGE/minimind",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1478633785",
+      "full_name": "TRTT-VOYAGE/Mobile-GitHub-Trigger-Console",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506982144",
+      "full_name": "TRTT-VOYAGE/model-viewer",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475123388",
+      "full_name": "TRTT-VOYAGE/models",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508501598",
+      "full_name": "TRTT-VOYAGE/monica",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475139945",
+      "full_name": "TRTT-VOYAGE/MoonTV",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475084179",
+      "full_name": "TRTT-VOYAGE/n8n",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483240838",
+      "full_name": "TRTT-VOYAGE/nanoclaw",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1390863032",
+      "full_name": "TRTT-VOYAGE/news-automation",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475777131",
+      "full_name": "TRTT-VOYAGE/newspaper-bot-tg",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475135459",
+      "full_name": "TRTT-VOYAGE/next.js",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "canary"
+    },
+    {
+      "repository_id": "1475090887",
+      "full_name": "TRTT-VOYAGE/NextChat",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473786703",
+      "full_name": "TRTT-VOYAGE/nginx",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508502329",
+      "full_name": "TRTT-VOYAGE/nocobase",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "v3"
+    },
+    {
+      "repository_id": "1475128843",
+      "full_name": "TRTT-VOYAGE/node",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475145651",
+      "full_name": "TRTT-VOYAGE/octocat.github.io",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475132304",
+      "full_name": "TRTT-VOYAGE/odoo",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "20.0"
+    },
+    {
+      "repository_id": "1475919346",
+      "full_name": "TRTT-VOYAGE/ollama",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487608890",
+      "full_name": "TRTT-VOYAGE/open-design",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508515796",
+      "full_name": "TRTT-VOYAGE/openblocks",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1475052464",
+      "full_name": "TRTT-VOYAGE/openclaw",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475137978",
+      "full_name": "TRTT-VOYAGE/opencode",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "dev"
+    },
+    {
+      "repository_id": "1475091119",
+      "full_name": "TRTT-VOYAGE/opencv",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "5.x"
+    },
+    {
+      "repository_id": "1473794065",
+      "full_name": "TRTT-VOYAGE/OpenMausBot",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473788973",
+      "full_name": "TRTT-VOYAGE/opensre",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473787037",
+      "full_name": "TRTT-VOYAGE/openvino",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1494730797",
+      "full_name": "TRTT-VOYAGE/openworker",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506938425",
+      "full_name": "TRTT-VOYAGE/or-tools",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508514334",
+      "full_name": "TRTT-VOYAGE/orca",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1486974728",
+      "full_name": "TRTT-VOYAGE/paperclip",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475125718",
+      "full_name": "TRTT-VOYAGE/patchwork",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "gh-pages"
+    },
+    {
+      "repository_id": "1478688388",
+      "full_name": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508514302",
+      "full_name": "TRTT-VOYAGE/personal-management-system",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473795681",
+      "full_name": "TRTT-VOYAGE/plannotator",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508501515",
+      "full_name": "TRTT-VOYAGE/platform",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1473785838",
+      "full_name": "TRTT-VOYAGE/plugins",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483236066",
+      "full_name": "TRTT-VOYAGE/pm-slop",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473803995",
+      "full_name": "TRTT-VOYAGE/posthog-js",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478675071",
+      "full_name": "TRTT-VOYAGE/potential-octo-computing-machine",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475057218",
+      "full_name": "TRTT-VOYAGE/practice-c",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475056783",
+      "full_name": "TRTT-VOYAGE/practice-cpp",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475060135",
+      "full_name": "TRTT-VOYAGE/practice-go",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475056470",
+      "full_name": "TRTT-VOYAGE/practice-python",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475053245",
+      "full_name": "TRTT-VOYAGE/Premium-blogger-templates",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483226649",
+      "full_name": "TRTT-VOYAGE/pretender",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483250314",
+      "full_name": "TRTT-VOYAGE/prettier",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478643095",
+      "full_name": "TRTT-VOYAGE/Privacy-Ownership-Controls",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478704611",
+      "full_name": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475064345",
+      "full_name": "TRTT-VOYAGE/ProgrammingAssignment2",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475129361",
+      "full_name": "TRTT-VOYAGE/project-based-learning",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1487691925",
+      "full_name": "TRTT-VOYAGE/prompt-eng-interactive-tutorial",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1480570636",
+      "full_name": "TRTT-VOYAGE/proot-distro",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475091316",
+      "full_name": "TRTT-VOYAGE/public-apis",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483232619",
+      "full_name": "TRTT-VOYAGE/pwt",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475117851",
+      "full_name": "TRTT-VOYAGE/Python",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475091735",
+      "full_name": "TRTT-VOYAGE/Python-100-Days",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475138927",
+      "full_name": "TRTT-VOYAGE/pytorch",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475123545",
+      "full_name": "TRTT-VOYAGE/qmk_firmware",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483210947",
+      "full_name": "TRTT-VOYAGE/rails",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483209141",
+      "full_name": "TRTT-VOYAGE/rails-jsdom",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475064704",
+      "full_name": "TRTT-VOYAGE/rea",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475093231",
+      "full_name": "TRTT-VOYAGE/react",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483207826",
+      "full_name": "TRTT-VOYAGE/reactionview",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475130410",
+      "full_name": "TRTT-VOYAGE/register",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483257628",
+      "full_name": "TRTT-VOYAGE/remark-mermaid-dataurl",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475129726",
+      "full_name": "TRTT-VOYAGE/RepData_PeerAssessment1",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483235379",
+      "full_name": "TRTT-VOYAGE/roundhouse",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478546538",
+      "full_name": "TRTT-VOYAGE/saas-starter",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506971947",
+      "full_name": "TRTT-VOYAGE/santa-tracker-web",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508498246",
+      "full_name": "TRTT-VOYAGE/scientist",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475145167",
+      "full_name": "TRTT-VOYAGE/scikit-learn",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1508508770",
+      "full_name": "TRTT-VOYAGE/Scrapling",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478546008",
+      "full_name": "TRTT-VOYAGE/ScrewFast",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473793668",
+      "full_name": "TRTT-VOYAGE/security-audit-skill",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1493258823",
+      "full_name": "TRTT-VOYAGE/seeder",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475062189",
+      "full_name": "TRTT-VOYAGE/sentiment-classifier-service",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473800364",
+      "full_name": "TRTT-VOYAGE/sherlock",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475132555",
+      "full_name": "TRTT-VOYAGE/simple-java-maven-app",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1473794677",
+      "full_name": "TRTT-VOYAGE/skills",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475075963",
+      "full_name": "TRTT-VOYAGE/SmartThingsPublic",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483213429",
+      "full_name": "TRTT-VOYAGE/solid_cable",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1481702491",
+      "full_name": "TRTT-VOYAGE/SoulPlayer",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475140460",
+      "full_name": "TRTT-VOYAGE/spark",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475125145",
+      "full_name": "TRTT-VOYAGE/spring-boot",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475127808",
+      "full_name": "TRTT-VOYAGE/spring-framework",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475136961",
+      "full_name": "TRTT-VOYAGE/spring-petclinic",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475138251",
+      "full_name": "TRTT-VOYAGE/stable-diffusion-webui",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1478548893",
+      "full_name": "TRTT-VOYAGE/startbootstrap-agency",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483233201",
+      "full_name": "TRTT-VOYAGE/stimulus",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473788248",
+      "full_name": "TRTT-VOYAGE/stitch-skills",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494730248",
+      "full_name": "TRTT-VOYAGE/Strata",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506871699",
+      "full_name": "TRTT-VOYAGE/styleguide",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "gh-pages"
+    },
+    {
+      "repository_id": "1508516628",
+      "full_name": "TRTT-VOYAGE/SuiteCRM",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "hotfix"
+    },
+    {
+      "repository_id": "1473784251",
+      "full_name": "TRTT-VOYAGE/superpowers",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475128574",
+      "full_name": "TRTT-VOYAGE/swot",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475085554",
+      "full_name": "TRTT-VOYAGE/system-design-primer",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475131845",
+      "full_name": "TRTT-VOYAGE/system-prompts-and-models-of-ai-tools",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473794433",
+      "full_name": "TRTT-VOYAGE/t3code",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478548001",
+      "full_name": "TRTT-VOYAGE/tailwind-nextjs-starter-blog",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478550371",
+      "full_name": "TRTT-VOYAGE/tailwindcss",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483209972",
+      "full_name": "TRTT-VOYAGE/tauri",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "dev"
+    },
+    {
+      "repository_id": "1507449538",
+      "full_name": "TRTT-VOYAGE/teams",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1481032442",
+      "full_name": "TRTT-VOYAGE/tenancy",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475081095",
+      "full_name": "TRTT-VOYAGE/tensorflow",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1480567705",
+      "full_name": "TRTT-VOYAGE/termux-app",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1480566869",
+      "full_name": "TRTT-VOYAGE/termux-boot",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1480568847",
+      "full_name": "TRTT-VOYAGE/termux-packages",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1480570244",
+      "full_name": "TRTT-VOYAGE/termux-tools",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1480569565",
+      "full_name": "TRTT-VOYAGE/termux.github.io",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1483247703",
+      "full_name": "TRTT-VOYAGE/text-to-diagram-site",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1487013965",
+      "full_name": "TRTT-VOYAGE/TheRules",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478557585",
+      "full_name": "TRTT-VOYAGE/THINKING-ROOM---TRTT-VOYAGE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475129129",
+      "full_name": "TRTT-VOYAGE/three.js",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "dev"
+    },
+    {
+      "repository_id": "1508478380",
+      "full_name": "TRTT-VOYAGE/TileKernels",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1507448881",
+      "full_name": "TRTT-VOYAGE/traduora",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1508499098",
+      "full_name": "TRTT-VOYAGE/training-kit",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475131379",
+      "full_name": "TRTT-VOYAGE/transformers",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487046460",
+      "full_name": "TRTT-VOYAGE/TRTT-50-Projects",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1487025637",
+      "full_name": "TRTT-VOYAGE/TRTT-AI-Apps",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492915907",
+      "full_name": "TRTT-VOYAGE/trtt-ai-model-framework",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1504763916",
+      "full_name": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492916067",
+      "full_name": "TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1474962096",
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494880993",
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1431484065",
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1495001237",
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494908001",
+      "full_name": "TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492868363",
+      "full_name": "TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1493194202",
+      "full_name": "TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950579",
+      "full_name": "TRTT-VOYAGE/trtt-blogger-publishing-automation",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492916857",
+      "full_name": "TRTT-VOYAGE/trtt-bootstrap-responsive-web-framework",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1493249507",
+      "full_name": "TRTT-VOYAGE/TRTT-BUSINESS-OS",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1427566231",
+      "full_name": "TRTT-VOYAGE/TRTT-DEALS-HUB",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950828",
+      "full_name": "TRTT-VOYAGE/trtt-erp-crm-business-platform",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478664834",
+      "full_name": "TRTT-VOYAGE/TRTT-EvidenceLedger",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492917138",
+      "full_name": "TRTT-VOYAGE/trtt-free-api-directory",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492917291",
+      "full_name": "TRTT-VOYAGE/trtt-free-programming-books-library",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492917004",
+      "full_name": "TRTT-VOYAGE/trtt-free-programming-learning-platform",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475144555",
+      "full_name": "TRTT-VOYAGE/Trtt-frok-from-skill",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492951089",
+      "full_name": "TRTT-VOYAGE/trtt-github-gitops-pr-governance",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1440896045",
+      "full_name": "TRTT-VOYAGE/TRTT-GitHub-Studio",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1493000382",
+      "full_name": "TRTT-VOYAGE/trtt-gitops-evidence-ledger",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950049",
+      "full_name": "TRTT-VOYAGE/trtt-google-search-console-insights",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483624052",
+      "full_name": "TRTT-VOYAGE/TRTT-GSTACK",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950446",
+      "full_name": "TRTT-VOYAGE/trtt-headless-content-publishing-pipeline",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475921272",
+      "full_name": "TRTT-VOYAGE/TRTT-LANGCHIAN",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1431449132",
+      "full_name": "TRTT-VOYAGE/trtt-legacy",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492915769",
+      "full_name": "TRTT-VOYAGE/trtt-local-ai-model-runner",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492811942",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475803227",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1491620746",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1491147427",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492813588",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492815704",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492814947",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492818842",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1504804121",
+      "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1425494979",
+      "full_name": "TRTT-VOYAGE/trtt-motherbox-survival",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492916183",
+      "full_name": "TRTT-VOYAGE/trtt-nextjs-web-application-framework",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487037506",
+      "full_name": "TRTT-VOYAGE/TRTT-OS",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1491611357",
+      "full_name": "TRTT-VOYAGE/trtt-proofdesk",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487214107",
+      "full_name": "TRTT-VOYAGE/TRTT-Python-100",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492916322",
+      "full_name": "TRTT-VOYAGE/trtt-python-django-backend-framework",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492916592",
+      "full_name": "TRTT-VOYAGE/trtt-react-ui-component-library",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1487047639",
+      "full_name": "TRTT-VOYAGE/TRTT-README",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950304",
+      "full_name": "TRTT-VOYAGE/trtt-schema-markup-generator",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492949916",
+      "full_name": "TRTT-VOYAGE/trtt-seo-technical-audit-engine",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492817118",
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-API-Directory",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492812857",
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-DOM-Parser",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492818082",
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-Knowledge-Library",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492819695",
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-Repo-Standards",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492814258",
+      "full_name": "TRTT-VOYAGE/TRTT-Spider-SEO-Portal",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492916465",
+      "full_name": "TRTT-VOYAGE/trtt-tailwind-css-design-framework",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950940",
+      "full_name": "TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492916719",
+      "full_name": "TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950701",
+      "full_name": "TRTT-VOYAGE/trtt-travel-affiliate-link-manager",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1474706490",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1484102275",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1471725091",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475127144",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-AMAZON",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483324464",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-animated-computing-machine",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1477186110",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-APPS",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1436342111",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478641858",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CODE-BACK-UP",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478679146",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CODE-CENTER",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1477188030",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-CRM",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478638989",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1471727658",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1472071347",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473153477",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1472089172",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478443083",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478441238",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1476503542",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478433475",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1476504754",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1474749756",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1432104320",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1397647593",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1397728099",
+      "full_name": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1477187579",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-SOFTWEAR",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475080101",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478676715",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1421274277",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1477186766",
+      "full_name": "TRTT-VOYAGE/TRTT-VOYAGE-WEBSITE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1478644849",
+      "full_name": "TRTT-VOYAGE/TRTT-VoyageKit-",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1492950169",
+      "full_name": "TRTT-VOYAGE/trtt-website-sitemap-robots-manager",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1493941707",
+      "full_name": "TRTT-VOYAGE/TRTTcontributions",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475148501",
+      "full_name": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1490541442",
+      "full_name": "TRTT-VOYAGE/TRTTVOYAGE",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506961521",
+      "full_name": "TRTT-VOYAGE/tunix",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475092335",
+      "full_name": "TRTT-VOYAGE/tutorials",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1508489697",
+      "full_name": "TRTT-VOYAGE/twenty",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1473804684",
+      "full_name": "TRTT-VOYAGE/undici",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1494736157",
+      "full_name": "TRTT-VOYAGE/unsloth",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1483229395",
+      "full_name": "TRTT-VOYAGE/varar",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475123719",
+      "full_name": "TRTT-VOYAGE/vscode",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475132788",
+      "full_name": "TRTT-VOYAGE/vue",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475139696",
+      "full_name": "TRTT-VOYAGE/vue-element-admin",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1494737198",
+      "full_name": "TRTT-VOYAGE/wacrm",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506930954",
+      "full_name": "TRTT-VOYAGE/watchface",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1475080859",
+      "full_name": "TRTT-VOYAGE/websites",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1507450203",
+      "full_name": "TRTT-VOYAGE/works",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1494736846",
+      "full_name": "TRTT-VOYAGE/worldmonitor",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1493256725",
+      "full_name": "TRTT-VOYAGE/wp-erp",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "develop"
+    },
+    {
+      "repository_id": "1506937520",
+      "full_name": "TRTT-VOYAGE/XNNPACK",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "master"
+    },
+    {
+      "repository_id": "1475135084",
+      "full_name": "TRTT-VOYAGE/You-Dont-Know-JS",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "2nd-ed"
+    },
+    {
+      "repository_id": "1478701901",
+      "full_name": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+      "classification": "PUBLIC_NON_FORK_TARGET",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    },
+    {
+      "repository_id": "1506870254",
+      "full_name": "TRTT-VOYAGE/zx",
+      "classification": "PUBLIC_FORK_CANDIDATE",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main"
+    }
+  ]
+}
