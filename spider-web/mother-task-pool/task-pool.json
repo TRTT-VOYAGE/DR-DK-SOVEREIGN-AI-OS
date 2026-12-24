@@ -4356,8 +4356,8 @@
       "title": "FORK_FORCE — prepare a per-repository provenance and security review queue for 332 forks",
       "mission_track": "FORK_FORCE_332",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "WAITING_FOR_MERGE",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_OWNER",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 4,
       "depends_on": [
@@ -4381,7 +4381,7 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/690",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-review-queue-20261224/spider-web/fork-force/review-queue-2026-12-24.json"
       ],
-      "next_action": "Wait for exact-head CI and independent review to pass, then obtain explicit Owner merge approval; only after merge/read-back may the next generation begin.",
+      "next_action": "All exact-head checks passed. Await explicit Owner merge approval; do not start dependent generation until PR #690 is merged and its merge SHA is read back from main.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/690",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "422a242586d67e48e1c8a31ef6a2189d5e1d9f8e",
