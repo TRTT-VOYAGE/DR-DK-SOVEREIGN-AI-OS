@@ -532,73 +532,123 @@ The canonical [Recursive Spider Web Emoji Protocol](governance/siri-jaal/RECURSI
 
 <div align="center">
 
-# ♾️👑 DIAMOND KING — MASTER SPIDER COMPOUND LOOP
+# ♾️👑✅🚀 COMPOUND PR GROWTH ENGINE
 
-### OFFICIAL PROMOTION COMMAND
-
-**♾️👑🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎**
-
-**BISMILLAH FIRST · TRUTH ALWAYS**
+**PROMOTION-DRIVEN · REVIEWED · TESTED WHERE AUTHORIZED · EVIDENCE-BACKED**
 
 </div>
 
-This is the canonical operating command for every explicit **PROMOTE**. The emoji sequence is the quick visual command; the legend and rules below define its exact meaning.
+## 🌱 Parent → Child → Grandchild → Next Generation
 
-## 🧭 Command legend
+```text
+👑 PARENT PR
+   ➡️ 🔍 REVIEW + 🧪 TEST
+   ➡️ ✅ ELIGIBLE MERGE
+   ➡️ 👶 CHILD PR A + 👶 CHILD PR B
+   ➡️ 🔍 REVIEW + 🧪 TEST
+   ➡️ ✅ ELIGIBLE MERGE
+   ➡️ 👶👶 GRANDCHILD PRs
+   ➡️ 🔁 NEXT GENERATION
+   ➡️ ♾️📈 COMPOUND GROWTH
+```
 
-| Sequence | Stage | Required action |
-|---|---|---|
-| ♾️👑 | Owner authority | Abu Taher remains the Human Owner; the mission operates only within current authorization. |
-| 🤖📥 | Promotion intake | DIAMOND KING receives the explicit Promotion and gathers the task and existing evidence. |
-| 1️⃣➡️✅ | **First-Step Gate** | Validate task source, identity, bounded scope, value, repository access, existing PRs/branches, dependencies, privacy/safety, acceptance evidence and test restrictions. |
-| 🏗️ | Master Bridge | Establish the objective, architecture, ownership and intended outcome. |
-| 🌉🌉 | Big Bridge | Break the objective into justified work packages and verified dependencies. |
-| 🌉 | Medium Bridge | Define interfaces, implementation boundaries and acceptance criteria. |
-| 🌉▫️ | Small Bridge | Implement one coherent, bounded change in one repository. |
-| 🪜 | Ladder | Inspect the diff, exact commit, quality, risks and all applicable platform gates. |
-| 🕸️ | Spider Web | Record only evidence-verified repository, component and dependency relationships. |
-| 📈 | Compound Growth | Advance from a distinct, valuable, verified result; dependent PR lineage advances only after required merge and default-branch read-back. |
-| 🔁↩️🤖 | Loop Return | Return the next candidate to the same First-Step Gate. Every generation starts there again. |
-| 💎 | Quality standard | Preserve truth, provenance and quality. No empty, duplicate, artificial or count-only PRs. |
+**Growth rule:** this diagram illustrates possible branching, not a mandatory two-child quota. Create each child only when it is a distinct, useful, repository-scoped task with its own acceptance criteria and evidence. A generation advances only after required reviews and authorized checks pass, an eligible merge occurs, and the merged result is read back from the default branch. An open PR is not a merge; a merge is not a deployment.
 
-## 🔐 Non-negotiable operating rules
+## 📦 Products and approved project areas
 
-1. **No gate pass, no implementation.** A failed or incomplete task is stopped, repaired and rechecked before entering the loop.
-2. **All task sources use the same gate:** Owner-supplied tasks, AI-selected tasks and carried-forward tasks.
-3. **Promotion-driven, not background-driven.** Work happens during an active Promotion/session; this README does not claim an always-on agent or unattended execution.
-4. **One coherent change per PR.** Keep repository scope bounded and preserve unrelated work.
-5. **Evidence before claims.** Record repository, branch, commit SHA, changed paths, PR URL, checks, review state and read-back result.
-6. **No artificial child quota.** A parent may yield zero, one or multiple genuinely useful children. Reuse existing valid work; never create PRs just to increase a count.
-7. **Preserve unfinished work.** Keep an append-only task/evidence ledger or equivalent record. Revalidate carried-forward work against current repository state; do not silently erase it.
-8. **Respect GitHub controls.** Never self-approve or bypass required human reviews, checks, branch protections or security controls. Merge only when explicitly delegated and all applicable gates pass.
-9. **Merge is not deployment.** A merged PR proves a Git change was merged; deployment and live runtime require separate evidence.
+- 💎 **DR-DK SOVEREIGN AI OS**
+- 🤳 **DIAMOND KING POCKET**
+- 🎬 **DIAMONDCUT**
+- 🧾 **CRM + ERP/EPM**
+- 🌍 **TRTT VOYAGE**
+- 🕸️ **SPIDER WEB**
+- 🤖 **ALL OTHER OWNER-APPROVED PROJECTS**
 
-## 📈 Compound Growth Entry Gate
+A product name here identifies a portfolio area, not proof that its implementation, integration, deployment or runtime is complete. Before work, verify the target repository, ownership, access, current state and applicable instructions.
 
-**Opening a Parent PR does not start compound growth.** A dependent generation may advance only when:
+## 📈 Every Promotion
 
-- The implementation is complete and its acceptance evidence is recorded.
-- All applicable GitHub checks and required reviews have passed.
-- The PR has actually been merged when merge is required.
-- The merged commit and changed content have been read back from the default branch and verified.
-- The next distinct task is sent through the First-Step Gate again.
+```text
+🆕 REAL TASK
+   ➡️ CODE / DOCS
+   ➡️ PR
+   ➡️ 🔍 AUDIT
+   ➡️ 🧪 TEST (ONLY WHEN AUTHORIZED)
+   ➡️ 📋 EVIDENCE
+   ➡️ ✅ MERGE WHEN ELIGIBLE
+   ➡️ 👶👶 NEXT-GENERATION WORK
+   ➡️ 🔁 RETURN TO FIRST-STEP GATE
+```
 
-If any condition is missing, growth remains **BLOCKED / NOT VERIFIED**. Never describe an open PR as merged or a merge as a deployment.
+Every Promotion begins by reconciling valid unfinished work. If the Owner supplies no task, DIAMOND KING may select one bounded task from verified repository evidence and label it **AI_SELECTED_TASK**. Owner-supplied, AI-selected and carried-forward tasks all pass the same mandatory First-Step Gate before implementation.
 
-## 🔁 Promotion cycle
+## ♻️ Old PR Audit
 
-`PROMOTE → INTAKE → FIRST-STEP GATE → MASTER BRIDGE → BIG BRIDGE → MEDIUM BRIDGE → SMALL BRIDGE → LADDER → SPIDER WEB → VERIFIED MERGE + READ-BACK → COMPOUND GROWTH → LOOP RETURN → FIRST-STEP GATE`
+| Audit dimension | Required treatment |
+|---|---|
+| 🔍 OPEN | Inspect current diff, head/base SHA, reviews, checks and mergeability. |
+| 🕰️ STALE | Revalidate against current default branch and dependencies; do not blindly close or merge. |
+| ♻️ DUPLICATE | Compare scope and content; preserve history and document any superseding decision. |
+| ⛔ BLOCKED | Record the exact blocker, owner/action needed and next review condition. |
+| ✅ MERGEABLE | Merge only after authorization, exact-head validation and every required gate passes. |
 
-When no task is supplied, DIAMOND KING may select one bounded next task from verified repository evidence and label its source **AI_SELECTED_TASK**. Existing valid unfinished work is reconciled first.
+**📜 Preserve history · ➕ Keep valid unfinished work · 🚫 Never fake completion.** Do not silently erase tasks or rewrite history. Record superseded work with its reason and replacement reference.
 
-## 📚 Canonical specification
+## 🧠 Master Memory, Task Backlog and Project Visibility
 
-The detailed operating contract is maintained in [Master Spider Compound Loop — Operating Specification](docs/operations/MASTER-SPIDER-COMPOUND-LOOP.md). This README is the quick-start command and navigation entry point; the specification is the detailed source of truth.
+Maintain or update authorized durable records (existing ledger, backlog, evidence index or equivalent) for:
+
+- **🧠 MASTER MEMORY + TASK BACKLOG** — task identity, source, status, owner, acceptance criteria and next action.
+- **📊 PROJECT STATUS + DEPENDENCY MAP** — verified repository/component relationships, upstream blockers and downstream impact.
+- **🧪 PASS / FAIL / NOT TESTED** — report only what was actually checked; unrun tests remain NOT TESTED.
+- **⛔ BLOCKED / WAITING FOR OWNER** — state the precise decision, access or approval needed to proceed.
+
+Do not create a second competing ledger when an authoritative repository record already exists. Keep private information in its authorized private location; public documentation must not expose secrets or private metadata.
+
+## 🔒 Governance and Quality Rules
+
+- Follow applicable **AGENTS.md**, **TheRules**, repository instructions and active Owner authorization.
+- 🚫 **NO EMPTY PRs.**
+- 🚫 **NO DUPLICATE PRs.**
+- 🚫 **NO ARTIFICIAL COMMITS.**
+- 🚫 **NO BYPASS OF REQUIRED REVIEWS, CHECKS OR BRANCH PROTECTIONS.**
+- Never self-approve. Never claim tests passed when they were not run.
+- Run tests only when authorized by active repository/project rules; record restricted or unrun tests as NOT TESTED.
+- Merge only when the delegation applies, the exact head SHA is revalidated, and every applicable GitHub/repository gate passes.
+- Deployment, production readiness and live integrations require separate evidence and authorization.
+
+**💎 QUALITY + REAL IMPLEMENTATION + EVIDENCE**
+
+## ♾️👑 DIAMOND KING — Canonical Promotion Intake Command
+
+```text
+🤖 ALL AUTHORIZED WORK
+   📥 ➡️ 1️⃣ ➡️ ✅
+   ➡️ 🏗️ ➡️ 🌉🌉 ➡️ 🌉 ➡️ 🌉▫️
+   ➡️ 🪜 ➡️ 🕸️ ➡️ 📈
+   ➡️ 🔁 ↩️ 🤖 💎
+```
+
+| Stage | Operating meaning |
+|---|---|
+| 🤖📥 | DIAMOND KING receives an explicit Promotion and reconciles the backlog. |
+| 1️⃣➡️✅ | Mandatory First-Step Gate: verify source, identity, scope, value, permissions, existing work, dependencies, privacy/safety, acceptance evidence and test restrictions. Fail/incomplete means STOP, repair and recheck. |
+| 🏗️ | Master Bridge — objective, architecture and ownership. |
+| 🌉🌉 | Big Bridge — justified work packages and dependencies. |
+| 🌉 | Medium Bridge — contracts and acceptance criteria. |
+| 🌉▫️ | Small Bridge — one bounded implementation change. |
+| 🪜 | Ladder — diff, commit, quality, risks and platform-gate audit. |
+| 🕸️ | Spider Web — evidence-verified relationships only. |
+| 📈 | Compound Growth — verified, distinct next-generation work after eligible merge and default-branch read-back. |
+| 🔁↩️🤖 | Loop Return — every next task starts again at the First-Step Gate. |
+| 💎 | Truth, quality, provenance and Owner-governed execution. |
 
 <div align="center">
 
+**BISMILLAH FIRST · TRUTH ALWAYS**
+
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 
-**♾️👑🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎**
-
 </div>
+
+**Detailed operating contract:** [Master Spider Compound Loop — Operating Specification](docs/operations/MASTER-SPIDER-COMPOUND-LOOP.md).
