@@ -17,11 +17,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  validate:
-  group: fork-force-inventory-validation-${{ github.ref }}
-  cancel-in-progress: false
-
-jobs:
   validate-discovery-inventory:
     runs-on: ubuntu-latest
     timeout-minutes: 5
