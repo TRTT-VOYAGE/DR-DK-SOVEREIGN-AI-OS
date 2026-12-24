@@ -426,7 +426,7 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
       ],
       "next_action": "Batch 1 evidence-ledger intake is DONE: six of six repository-specific ledgers are read back on the Discovery default branch and Child PRs #714–#719 are merged. Preserve the technical statuses (CRM/CORE NOT CONNECTED; DISCOVERY/TheRules/Publishing Website/ABU-TAHER NOT VERIFIED). The next technical-integration task must be separately scoped, evidence-backed and authorized under the applicable cross-repository governance; do not infer connections or claim 104/104.",
-      "pr_url": null,
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/714",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
