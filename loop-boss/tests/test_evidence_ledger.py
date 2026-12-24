@@ -3,8 +3,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from loop_boss.continuous_work_cycle.validation.evidence_ledger import (
-    append_event, read_ledger, recover, validate_events,
+ROOT = Path(__file__).resolve().parents[1]
+MODULE_PATH = ROOT / "continuous-work-cycle" / "validation" / "evidence_ledger.py"
+import importlib.util
+spec = importlib.util.spec_from_file_location("evidence_ledger", MODULE_PATH)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+append_event, read_ledger, recover, validate_events = (
+    module.append_event, module.read_ledger, module.recover, module.validate_events
 )
 
 
@@ -92,8 +98,7 @@ class EvidenceLedgerTests(unittest.TestCase):
             altered["operation_key"] = "op-2"
             altered["task_id"] = "different-task"
             altered["previous_event_hash"] = events[0]["event_hash"]
-            from loop_boss.continuous_work_cycle.validation.evidence_ledger import _digest
-            altered["event_hash"] = _digest(altered)
+            altered["event_hash"] = module._digest(altered)
             self.assertTrue(any("identity changed" in item for item in validate_events(events + [altered])))
 
 
