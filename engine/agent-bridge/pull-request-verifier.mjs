@@ -1,9 +1,23 @@
 const VALID_OUTCOMES = new Set(["success","failure","cancelled","skipped","neutral"]);
 const TERMINAL_GOOD = new Set(["success","neutral","skipped"]);
 const VALID_CHECK_STATES = new Set(["queued","in_progress","completed"]);
+const VALID_REVIEW_STATES = new Set(["APPROVED","CHANGES_REQUESTED","COMMENTED","DISMISSED","PENDING"]);
 
 function blocked(reason, evidence = {}) {
   return {status:"BLOCKED",merge_safe:false,reasons:[reason],evidence};
+}
+
+function reviewUser(review) {
+  if (typeof review?.user === "string") return review.user;
+  if (typeof review?.user?.login === "string") return review.user.login;
+  return null;
+}
+
+function reviewOrder(review) {
+  const submittedAt = Date.parse(review?.submitted_at ?? "");
+  if (Number.isFinite(submittedAt)) return submittedAt;
+  const id = Number(review?.id ?? 0);
+  return Number.isFinite(id) ? id : 0;
 }
 
 export function evaluatePullRequest({
@@ -23,6 +37,11 @@ export function evaluatePullRequest({
       !Array.isArray(requiredCheckNames) ||
       !Number.isInteger(requiredApprovals) || requiredApprovals < 0) {
     return {status:"NOT TESTED",merge_safe:false,reasons:["checks, reviews, required checks and approval threshold must be supplied"],evidence:{}};
+  }
+
+  const authorLogin = pullRequest.author_login ?? pullRequest.user?.login ?? null;
+  if (requiredApprovals > 0 && (typeof authorLogin !== "string" || authorLogin.trim() === "")) {
+    return {status:"NOT TESTED",merge_safe:false,reasons:["PR author identity is required to exclude self-approval"],evidence:{}};
   }
 
   const reasons = [];
@@ -58,10 +77,31 @@ export function evaluatePullRequest({
   if (failed.length) return {status:"FAIL",merge_safe:false,reasons:["one or more required checks failed"],evidence:{failed_checks:failed}};
   if (missing.length || pending.length) return blocked("required checks are missing or still running",{missing_checks:missing,pending_checks:pending});
 
-  const changesRequested = reviews.some(review => review && review.state === "CHANGES_REQUESTED");
-  if (changesRequested) return {status:"FAIL",merge_safe:false,reasons:["a reviewer requested changes"],evidence:{}};
-  const approvedBy = new Set(reviews.filter(review => review && review.state === "APPROVED" && typeof review.user === "string").map(review => review.user));
-  if (approvedBy.size < requiredApprovals) return blocked("required human approvals are not present",{approval_count:approvedBy.size,required_approvals:requiredApprovals});
+  // The latest submitted review per reviewer is authoritative. The PR author
+  // is never an independent reviewer, and superseded review states do not count.
+  const latestByReviewer = new Map();
+  for (const review of reviews) {
+    const reviewer = reviewUser(review);
+    if (!reviewer) continue;
+    if (!VALID_REVIEW_STATES.has(review?.state)) {
+      return {status:"NOT TESTED",merge_safe:false,reasons:["review evidence contains an invalid state"],evidence:{reviewer}};
+    }
+    const previous = latestByReviewer.get(reviewer);
+    if (!previous || reviewOrder(review) >= reviewOrder(previous)) latestByReviewer.set(reviewer,review);
+  }
+  const independentReviews = [...latestByReviewer.entries()].filter(([reviewer]) => reviewer !== authorLogin);
+  if (independentReviews.some(([,review]) => review.state === "CHANGES_REQUESTED")) {
+    return {status:"FAIL",merge_safe:false,reasons:["the latest review from an independent reviewer requests changes"],evidence:{}};
+  }
+  const approvedBy = new Set(independentReviews
+    .filter(([,review]) => review.state === "APPROVED")
+    .map(([reviewer]) => reviewer));
+  if (approvedBy.size < requiredApprovals) {
+    return blocked("required independent human approvals are not present",{
+      approval_count:approvedBy.size,required_approvals:requiredApprovals,
+      pr_author_excluded:true,latest_review_per_reviewer:true
+    });
+  }
 
   return {
     status:"PASS",
@@ -75,6 +115,8 @@ export function evaluatePullRequest({
       passed_checks:requiredCheckNames.length,
       approvals:approvedBy.size,
       required_approvals:requiredApprovals,
+      pr_author_excluded:true,
+      latest_review_per_reviewer:true,
       mergeable:true
     }
   };
