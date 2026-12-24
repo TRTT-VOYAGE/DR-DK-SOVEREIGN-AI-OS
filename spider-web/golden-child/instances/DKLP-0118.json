@@ -38,8 +38,38 @@
     "checks": [
       {
         "name": "Four-Pillar Recovery Exercise Evidence Validation",
-        "status": "NOT TESTED",
-        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662732497"
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944119"
+      },
+      {
+        "name": "LOOP BOSS Structure Validation",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944200"
+      },
+      {
+        "name": "DR-DK Green Merger Scenario (Owner-Gated)",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944130"
+      },
+      {
+        "name": "DR-DK Independent Code Review Gate",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944110"
+      },
+      {
+        "name": "Golden Child Lineage Validation",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944105"
+      },
+      {
+        "name": "Four-Pillar Resilience Validation",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662944100"
+      },
+      {
+        "name": "Repository check",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662939558"
       }
     ],
     "runtime": "NOT TESTED",
