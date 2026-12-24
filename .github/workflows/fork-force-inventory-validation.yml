@@ -18,6 +18,11 @@ concurrency:
 
 jobs:
   validate:
+  group: fork-force-inventory-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-discovery-inventory:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -33,3 +38,9 @@ jobs:
         run: python operations/scripts/validate_fork_force_inventory.py
       - name: Run deterministic safety-boundary tests
         run: python -m unittest discover -s operations/tests -p "test_fork_force_inventory.py" -v
+      - name: Compile validator
+        run: python -m py_compile spider-web/fork-force/validation/validate_fork_inventory.py
+      - name: Validate discovery manifest
+        run: python spider-web/fork-force/validation/validate_fork_inventory.py
+      - name: Run deterministic tests
+        run: python -m unittest discover -s spider-web/fork-force/tests -v
