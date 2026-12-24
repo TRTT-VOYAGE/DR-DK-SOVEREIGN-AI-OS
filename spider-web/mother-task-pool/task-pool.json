@@ -4395,8 +4395,8 @@
       "title": "LOOP BOSS — interconnect Bridge, Stair, Spider Web and Loop with single-failure resilience",
       "mission_track": "FOUR_PILLAR_RESILIENCE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "WAITING_FOR_MERGE",
-      "gate_status": "NOT_VERIFIED",
+      "status": "WAITING_FOR_OWNER",
+      "gate_status": "PASS",
       "priority": "P1",
       "generation": 5,
       "depends_on": [
@@ -4418,7 +4418,7 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/loop-boss-four-pillar-resilience-20261224/loop-boss/resilience/four-pillar-resilience.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/loop-boss-four-pillar-resilience-20261224/loop-boss/resilience/validate_four_pillar_resilience.py"
       ],
-      "next_action": "Wait for all exact-head CI and review gates to pass; then retain OPEN until explicit Owner merge approval. After merge, read back merge SHA from main before proposing the next dependent task.",
+      "next_action": "All exact-head checks and seven regression tests passed. Await explicit Owner merge approval. After merge, read back the exact merge SHA from main before any dependent task begins.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "1e0af81b2ab1d17ad6bd4bc5c94bb1bb23b50069",
