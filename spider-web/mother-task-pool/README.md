@@ -52,6 +52,8 @@ Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VE
 - `task-pool.schema.json` — machine-readable registry contract.
 - `events.jsonl` — append-only, SHA-256-linked task event history.
 - `validate_task_pool.py` — standard-library validator for task identity, dependencies, cycles and event integrity.
+- `test_validate_task_pool.py` — regression tests for duplicate IDs, missing dependencies, cycles, Mother never-merge policy and event tampering.
+- `.github/workflows/mother-task-pool-validation.yml` — read-only CI validation on relevant pull requests and feature-branch pushes.
 
 ## Truth boundary
 
