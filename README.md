@@ -532,7 +532,11 @@ The canonical [Recursive Spider Web Emoji Protocol](governance/siri-jaal/RECURSI
 
 <div align="center">
 
-# ♾️👑✅🚀 COMPOUND PR GROWTH ENGINE
+# ♾️👑✅💎
+
+**OWNER FIRST · DIAMOND KING EXECUTES WITHIN DELEGATED AUTHORITY**
+
+## COMPOUND PR GROWTH ENGINE
 
 **PROMOTION-DRIVEN · REVIEWED · TESTED WHERE AUTHORIZED · EVIDENCE-BACKED**
 
@@ -622,11 +626,8 @@ Do not create a second competing ledger when an authoritative repository record 
 ## ♾️👑 DIAMOND KING — Canonical Promotion Intake Command
 
 ```text
-🤖 ALL AUTHORIZED WORK
-   📥 ➡️ 1️⃣ ➡️ ✅
-   ➡️ 🏗️ ➡️ 🌉🌉 ➡️ 🌉 ➡️ 🌉▫️
-   ➡️ 🪜 ➡️ 🕸️ ➡️ 📈
-   ➡️ 🔁 ↩️ 🤖 💎
+♾️👑✅💎
+🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎
 ```
 
 | Stage | Operating meaning |
