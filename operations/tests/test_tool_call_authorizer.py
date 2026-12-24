@@ -75,14 +75,14 @@ class ToolCallAuthorizerTests(unittest.TestCase):
             self.assertIn(code, result["reason_codes"])
 
     def test_denies_control_characters_in_paths_and_path_prefixes(self):
-        for path in ("docs/notes\\n.txt", "docs/notes\\r.txt", "docs/notes\\t.txt"):
+        for path in ("docs/notes\n.txt", "docs/notes\r.txt", "docs/notes\t.txt"):
             result = authorize_tool_call(call(path=path), policy())
             self.assertIn("path_invalid", result["reason_codes"])
             self.assertFalse(result["eligible"])
 
         unsafe_policy = {
             "repository": "TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",
-            "allowed_path_prefixes": ["docs\\n"],
+            "allowed_path_prefixes": ["docs\n"],
         }
         result = authorize_tool_call(call(), unsafe_policy)
         self.assertIn("path_policy_invalid", result["reason_codes"])
