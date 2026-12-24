@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline GitHub Pull Request Inventory Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "snapshot_at", "stale_after_days", "repositories"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "snapshot_at": {"type": "string", "format": "date-time"},
+    "stale_after_days": {"type": "integer", "minimum": 1},
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["full_name", "pull_requests"],
+        "properties": {
+          "full_name": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+          "pull_requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["number", "title", "state", "updated_at", "url"],
+              "properties": {
+                "number": {"type": "integer", "minimum": 1},
+                "title": {"type": "string", "minLength": 1},
+                "state": {"enum": ["open", "closed", "merged"]},
+                "updated_at": {"type": "string", "format": "date-time"},
+                "url": {"type": "string", "format": "uri"},
+                "patch_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                "mergeable": {"type": ["boolean", "null"]},
+                "checks_state": {"enum": ["success", "failure", "pending", "none", "unknown"]},
+                "review_state": {"enum": ["approved", "changes_requested", "review_required", "none", "unknown"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
