@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/loop-boss-pr-chain.schema.json",
+  "title": "Evidence-gated Pull Request Chain",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chain_id",
+    "task_id",
+    "repository",
+    "pr",
+    "head_sha",
+    "parent",
+    "stages",
+    "merge",
+    "next_task"
+  ],
+  "properties": {
+    "chain_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "pr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "url",
+        "branch"
+      ],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "head_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "parent": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pr_url",
+            "merge_sha"
+          ],
+          "properties": {
+            "pr_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "merge_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        }
+      ]
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "stage_id",
+          "stage_type",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stage_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage_type": {
+            "enum": [
+              "FIRST_STEP_GATE",
+              "BRIDGE",
+              "STAIR",
+              "SPIDER_WEB",
+              "QUALITY_MERGE_GATE",
+              "MERGE",
+              "DEFAULT_BRANCH_READBACK",
+              "LOOP_HANDOFF"
+            ]
+          },
+          "status": {
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "WAITING_FOR_PLATFORM",
+              "NOT_VERIFIED"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "merge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "merged",
+        "merge_sha",
+        "default_branch_readback_sha"
+      ],
+      "properties": {
+        "merged": {
+          "type": "boolean"
+        },
+        "merge_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "default_branch_readback_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "next_task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "task_id",
+        "parent_pr_url",
+        "parent_merge_sha"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NONE",
+            "PROPOSED"
+          ]
+        },
+        "task_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_pr_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "parent_merge_sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    }
+  }
+}
