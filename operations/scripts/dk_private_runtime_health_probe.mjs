@@ -1,6 +1,6 @@
 import {mkdir,writeFile} from "node:fs/promises";
 import {dirname,resolve} from "node:path";
-import {createPrivateRuntimeHandler} from "../agent-bridge/private-runtime-worker.mjs";
+import {createPrivateRuntimeHandler} from "../../engine/agent-bridge/private-runtime-worker.mjs";
 const OUTPUT=resolve(process.env.DK_TRIGGER_RECEIPT_PATH||"artifacts/dk-trigger-004-private-runtime-health-receipt.json");
 const secrets={KING_RUNTIME_INGRESS_SECRET:"a".repeat(64),KING_RUNTIME_CALLBACK_SECRET:"b".repeat(64),KING_AGENT_EXECUTOR_INGRESS_SECRET:"c".repeat(64)};
 function healthyExecutor(){return {async fetch(){return new Response(JSON.stringify({status:"alive",readiness:"configured"}),{status:200,headers:{"content-type":"application/json"}});}};}

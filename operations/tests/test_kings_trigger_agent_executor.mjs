@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createAgentExecutorHandler} from "../agent-bridge/agent-executor-worker.mjs";
-import {EVENT_TYPE} from "../agent-bridge/protocol.mjs";
+import {createAgentExecutorHandler} from "../../engine/agent-bridge/agent-executor-worker.mjs";
+import {EVENT_TYPE} from "../../engine/agent-bridge/protocol.mjs";
 import {createQueueRecord} from "../scripts/kings_trigger_queue.mjs";
 const secret="a".repeat(64),event={event_type:EVENT_TYPE,event_id:"evt-agent-executor-001",task_id:"TRTT-20261202-EXECUTOR",repository:"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",issue_number:456,action:"START"};
 function makeTask(overrides={}){return {...createQueueRecord({taskId:event.task_id,title:"Agent executor contract",ownerBrief:"Run a bounded executor test.",macroStage:4,triggerId:4},{now:new Date("2026-12-02T00:00:00.000Z")}),status:"in_progress",issue_number:event.issue_number,...overrides};}

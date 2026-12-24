@@ -1,6 +1,6 @@
 import {mkdir,writeFile} from "node:fs/promises";
 import {dirname,resolve} from "node:path";
-import {createAgentExecutorHandler} from "../agent-bridge/agent-executor-worker.mjs";
+import {createAgentExecutorHandler} from "../../engine/agent-bridge/agent-executor-worker.mjs";
 const OUTPUT=resolve(process.env.DK_TRIGGER_RECEIPT_PATH||"artifacts/dk-trigger-005-agent-executor-health-receipt.json");
 const valid={GITHUB_APP_ID:"6021380",GITHUB_APP_INSTALLATION_ID:"188165628",GITHUB_APP_PRIVATE_KEY:"-----BEGIN PRIVATE KEY-----fixture-----END PRIVATE KEY-----",KING_AGENT_EXECUTOR_INGRESS_SECRET:"a".repeat(64)};
 const scenarios=[

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generateKeyPairSync} from "node:crypto";
-import {buildFeatureBranchName,createGitHubAppWriteClient,REQUIRED_PERMISSIONS} from "../agent-bridge/github-app-write-client.mjs";
+import {buildFeatureBranchName,createGitHubAppWriteClient,REQUIRED_PERMISSIONS} from "../../engine/agent-bridge/github-app-write-client.mjs";
 
 const {privateKey}=generateKeyPairSync("rsa",{modulusLength:2048});
 const pem=privateKey.export({type:"pkcs8",format:"pem"});

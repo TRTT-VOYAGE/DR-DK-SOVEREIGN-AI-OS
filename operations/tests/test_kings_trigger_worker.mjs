@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createWorkerHandler} from "../agent-bridge/worker.mjs";
-import {EVENT_TYPE} from "../agent-bridge/protocol.mjs";
+import {createWorkerHandler} from "../../engine/agent-bridge/worker.mjs";
+import {EVENT_TYPE} from "../../engine/agent-bridge/protocol.mjs";
 import {createQueueRecord} from "../scripts/kings_trigger_queue.mjs";
 
 const event = {

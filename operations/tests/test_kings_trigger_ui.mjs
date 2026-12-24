@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {REPOSITORY,createTaskRecord,addCheckpoint,createNextStepPrompt,createWorkflowDetails} from "../apps/kings-trigger-console/trigger-state.mjs";
+import {REPOSITORY,createTaskRecord,addCheckpoint,createNextStepPrompt,createWorkflowDetails} from "../../apps/workspaces/core-os/kings-trigger-console/trigger-state.mjs";
 const input={title:"Build one governed feature",ownerBrief:"Inspect the current repository, implement one scoped change, test it and open a PR.",macroStage:"1",triggerId:"10"};
 const options={taskId:"TRTT-20261201-KING-ABC123",now:"2026-12-01T20:00:00.000Z"};
 

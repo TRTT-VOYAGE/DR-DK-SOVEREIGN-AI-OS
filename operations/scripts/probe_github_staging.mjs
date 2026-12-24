@@ -1,5 +1,5 @@
 import {pathToFileURL} from "node:url";
-import {createGitHubRestClient} from "../agent-bridge/github-rest-client.mjs";
+import {createGitHubRestClient} from "../../engine/agent-bridge/github-rest-client.mjs";
 
 export async function runGitHubStagingProbe({env=process.env, fetchImpl=globalThis.fetch}={}) {
   const token=env.TRTT_GITHUB_APP_INSTALLATION_TOKEN;

@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createWorkerHandler} from "../agent-bridge/worker.mjs";
-import {createPrivateRuntimeHandler} from "../agent-bridge/private-runtime-worker.mjs";
-import {EVENT_TYPE} from "../agent-bridge/protocol.mjs";
+import {createWorkerHandler} from "../../engine/agent-bridge/worker.mjs";
+import {createPrivateRuntimeHandler} from "../../engine/agent-bridge/private-runtime-worker.mjs";
+import {EVENT_TYPE} from "../../engine/agent-bridge/protocol.mjs";
 import {createQueueRecord} from "../scripts/kings_trigger_queue.mjs";
 
 const event={event_type:EVENT_TYPE,event_id:"evt-dk008-callback-001",task_id:"TRTT-20261203-DK008",repository:"TRTT-VOYAGE/DR-DK-SOVEREIGN-AI-OS",issue_number:321,action:"START"};

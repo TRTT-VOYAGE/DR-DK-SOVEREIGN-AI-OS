@@ -1,6 +1,6 @@
 import {mkdir,writeFile} from "node:fs/promises";
 import {dirname,resolve} from "node:path";
-import {createWorkerHandler} from "../agent-bridge/worker.mjs";
+import {createWorkerHandler} from "../../engine/agent-bridge/worker.mjs";
 
 const REQUIRED_TABLES=["tasks","events","execution_attempts","checkpoints","owner_approvals","audit_log"];
 const OUTPUT=resolve(process.env.DK_TRIGGER_RECEIPT_PATH||"artifacts/dk-trigger-002-ingress-health-receipt.json");

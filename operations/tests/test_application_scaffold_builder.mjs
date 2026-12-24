@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildApplicationScaffold } from "../agent-bridge/application-scaffold-builder.mjs";
+import { buildApplicationScaffold } from "../../engine/agent-bridge/application-scaffold-builder.mjs";
 
 const specification = {
   productName: "Team Workspace",
