@@ -7,9 +7,9 @@
   "additionalProperties": false,
   "required": ["schema_version", "registry_id", "owner", "generated_at", "scope", "search_snapshot", "counts", "boundaries", "repositories"],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "registry_id": {"const": "FORK_FORCE_332"},
-    "owner": {"const": "TRTT-VOYAGE"},
+    "schema_version": {"const": "1.0.0"},
+    "registry_id": {"const": "TRTT-SPIDER-FORK-FORCE-20261224"},
+    "owner": {"const": "ABU TAHER"},
     "generated_at": {"type": "string", "format": "date-time"},
     "scope": {"type": "string", "minLength": 1},
     "search_snapshot": {
@@ -30,6 +30,16 @@
           "properties": {
             "inclusive": {"const": [100, 100, 100, 100, 38]},
             "non_fork": {"const": [100, 6]}
+          }
+        },
+        "sample_api_validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["confirmed_fork", "confirmed_parent", "confirmed_non_fork"],
+          "properties": {
+            "confirmed_fork": {"const": "TRTT-VOYAGE/unsloth"},
+            "confirmed_parent": {"const": "unslothai/unsloth"},
+            "confirmed_non_fork": {"const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"}
           }
         }
       }
