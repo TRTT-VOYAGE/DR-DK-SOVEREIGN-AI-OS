@@ -4829,7 +4829,7 @@
       "title": "Golden Child — reconcile DKLP-0124 manifest to merged PR #697",
       "mission_track": "LOOP_BOSS_STRUCTURE",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "ACTIVE",
+      "status": "WAITING_FOR_MERGE",
       "gate_status": "PASS",
       "priority": "P1",
       "generation": 9,
@@ -4854,9 +4854,9 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677492186",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/golden-child/instances/DKLP-0124.json"
       ],
-      "next_action": "Create one generation-9 Child PR from current main containing the exact merged metadata for PR #697; require exact-head lineage and regression checks, then read back the merged manifest.",
-      "pr_url": null,
-      "head_sha": null,
+      "next_action": "PR #698 open at exact head 5daf816822993dfe610b94c5913a1dd52d18f432; wait for dynamic Golden Child lineage validation and regression checks, inspect exact-head diff and merge eligibility, then merge only if all required gates pass. After merge, read back the DKLP-0124 and DKLP-0125 manifests.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/698",
+      "head_sha": "5daf816822993dfe610b94c5913a1dd52d18f432",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     }
