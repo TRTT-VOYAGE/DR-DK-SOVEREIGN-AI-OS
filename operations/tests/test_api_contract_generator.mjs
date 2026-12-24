@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateApiContract } from "../agent-bridge/api-contract-generator.mjs";
+import { generateApiContract } from "../../engine/agent-bridge/api-contract-generator.mjs";
 
 const valid = {
   apiName: "Workspace API",
