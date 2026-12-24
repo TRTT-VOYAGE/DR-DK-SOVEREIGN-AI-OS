@@ -216,8 +216,8 @@
       "title": "Audit TheRules shard registry path and materialization contract",
       "mission_track": "MASTER_BLUEPRINT",
       "repository": "TRTT-VOYAGE/TheRules",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "BLOCKED",
+      "gate_status": "PASS",
       "priority": "P2",
       "generation": 1,
       "depends_on": [
@@ -232,12 +232,16 @@
         "No defect is claimed unless reproduced with exact evidence."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/TheRules"
+        "https://github.com/TRTT-VOYAGE/TheRules/pull/275",
+        "https://github.com/TRTT-VOYAGE/TheRules/commit/6d5303c88e12e23384985f46c2981802441e7542",
+        "https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json",
+        "https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md",
+        "https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-TRIGGER-CONTRACT.md"
       ],
-      "next_action": "Perform a fresh read-only path and reference audit before changing status from QUEUED.",
-      "pr_url": null,
-      "parent_pr_url": null,
-      "head_sha": null,
+      "next_action": "PR #275 OPEN. Audit evidence confirms shard index/materialization contract remains BLOCKED; candidate paths listed in audit returned 404. Exact-head PR workflow runs not returned at initial lookup; PR mergeable=false. Do not invent shards. Resolve canonical path/schema/ranges/materialization contract through governance before implementation.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TheRules/pull/275",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "6d5303c88e12e23384985f46c2981802441e7542",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     },
