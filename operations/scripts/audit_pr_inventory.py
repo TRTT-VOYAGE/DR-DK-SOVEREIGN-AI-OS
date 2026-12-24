@@ -84,7 +84,8 @@ def validate_snapshot(snapshot: Any) -> list[str]:
                 seen_numbers.add(number)
             if not isinstance(pr.get("title"), str) or not pr["title"].strip():
                 errors.append(f"{item}.title must be non-empty")
-            if pr.get("state") not in {"open", "closed", "merged"}:
+            state = pr.get("state")
+            if not isinstance(state, str) or state not in {"open", "closed", "merged"}:
                 errors.append(f"{item}.state must be open, closed or merged")
             if _parse_timestamp(pr.get("updated_at")) is None:
                 errors.append(f"{item}.updated_at must include a timezone")
@@ -94,12 +95,19 @@ def validate_snapshot(snapshot: Any) -> list[str]:
             patch_sha = pr.get("patch_sha256")
             if patch_sha is not None and (not isinstance(patch_sha, str) or not SHA256_RE.fullmatch(patch_sha)):
                 errors.append(f"{item}.patch_sha256 must be a lowercase SHA-256 when present")
-            if pr.get("mergeable") not in {True, False, None}:
+            mergeable = pr.get("mergeable")
+            if mergeable is not None and not isinstance(mergeable, bool):
                 errors.append(f"{item}.mergeable must be true, false or null")
-            if pr.get("checks_state", "unknown") not in ALLOWED_CHECKS:
+            checks_state = pr.get("checks_state", "unknown")
+            if not isinstance(checks_state, str) or checks_state not in ALLOWED_CHECKS:
                 errors.append(f"{item}.checks_state is invalid")
-            if pr.get("review_state", "unknown") not in ALLOWED_REVIEWS:
+            review_state = pr.get("review_state", "unknown")
+            if not isinstance(review_state, str) or review_state not in ALLOWED_REVIEWS:
                 errors.append(f"{item}.review_state is invalid")
+            if isinstance(name, str) and OWNER_RE.fullmatch(name) and isinstance(number, int) and not isinstance(number, bool):
+                expected_url = f"https://github.com/{name}/pull/{number}"
+                if url != expected_url:
+                    errors.append(f"{item}.url must identify its exact repository and PR number")
     return errors
 
 
@@ -136,7 +144,7 @@ def audit(snapshot: dict[str, Any]) -> dict[str, Any]:
                 if digest and len(patch_groups[digest]) > 1:
                     flags.append("EXACT_PATCH_DUPLICATE_CANDIDATE")
                 normalized = _normalized_title(pr["title"])
-                if len(title_groups[normalized]) > 1 and "EXACT_PATCH_DUPLICATE_CANDIDATE" not in flags:
+                if normalized and len(title_groups[normalized]) > 1 and "EXACT_PATCH_DUPLICATE_CANDIDATE" not in flags:
                     flags.append("POSSIBLE_TITLE_DUPLICATE")
                 if age_days >= stale_after:
                     flags.append("STALE_OPEN")
