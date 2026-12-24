@@ -112,6 +112,13 @@
               },
               "default_branch": {
                 "type": "string"
+              },
+              "fork": {
+                "type": "boolean"
+              },
+              "upstream_repository": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
               }
             }
           },
@@ -182,6 +189,19 @@
           },
           "evidence": {
             "type": "object"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "source_reuse": {
+            "type": "string",
+            "enum": [
+              "NOT APPROVED",
+              "BLOCKED"
+            ]
           }
         }
       }
