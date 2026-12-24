@@ -23,6 +23,7 @@ on:
       - "governance/docs/T-9-49-DETERMINISTIC-FOUNDATION-PACK.md"
       - ".github/workflows/dk-os-ai-execution-worker.yml"
       - "engine/agent-bridge/**"
+      - "operations/tests/test_pull_request_verifier.mjs"
       - "operations/tests/test_dk_callback_integrity_audit.mjs"
       - "governance/docs/DK-008-CALLBACK-INTEGRITY-AUDIT.md"
       - "operations/tests/test_kings_trigger_worker.mjs"
@@ -127,6 +128,7 @@ on:
       - "operations/tests/test_kings_trigger_queue.mjs"
       - "governance/docs/KINGS-TRIGGER-GITHUB-QUEUE-V1.md"
       - "engine/agent-bridge/**"
+      - "operations/tests/test_pull_request_verifier.mjs"
       - "operations/tests/test_saas_readiness_scorer.mjs"
       - "governance/docs/T-62-SAAS-READINESS-SCORER.md"
       - "operations/tests/test_product_specification_builder.mjs"
@@ -242,6 +244,9 @@ jobs:
         run: node --test operations/tests/test_kings_trigger_ui.mjs
       - name: Run KING trigger GitHub queue contract tests
         run: node --test operations/tests/test_kings_trigger_queue.mjs
+
+      - name: Run Pull Request Verifier contract tests
+        run: node --test operations/tests/test_pull_request_verifier.mjs
 
       - name: Run KING Trigger Agent Bridge contract tests
         run: node --test operations/tests/test_kings_trigger_agent_bridge.mjs

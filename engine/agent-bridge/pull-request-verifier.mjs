@@ -86,6 +86,9 @@ export function evaluatePullRequest({
     if (!VALID_REVIEW_STATES.has(review?.state)) {
       return {status:"NOT TESTED",merge_safe:false,reasons:["review evidence contains an invalid state"],evidence:{reviewer}};
     }
+    // PENDING reviews are drafts, not submitted review decisions. They must
+    // never supersede the latest submitted review from this reviewer.
+    if (review.state === "PENDING") continue;
     const previous = latestByReviewer.get(reviewer);
     if (!previous || reviewOrder(review) >= reviewOrder(previous)) latestByReviewer.set(reviewer,review);
   }

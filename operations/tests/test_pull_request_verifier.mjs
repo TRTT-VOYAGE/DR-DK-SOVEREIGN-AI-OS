@@ -93,3 +93,22 @@ test("returns NOT TESTED for missing or malformed evidence",()=>{
   assert.equal(evaluate({checks:[{name:"unit",status:"unknown"}]}).status,"NOT TESTED");
   assert.equal(evaluate({reviews:[{user:"reviewer",state:"UNKNOWN"}]}).status,"NOT TESTED");
 });
+
+test("ignores pending draft reviews when selecting the latest submitted review",()=>{
+  const pendingAfterApproval=evaluate({reviews:[
+    {state:"APPROVED",user:"reviewer",id:10,submitted_at:"2026-12-24T09:00:00Z"},
+    {state:"PENDING",user:"reviewer",id:11,submitted_at:null}
+  ]});
+  assert.equal(pendingAfterApproval.status,"PASS");
+
+  const pendingAfterChanges=evaluate({reviews:[
+    {state:"CHANGES_REQUESTED",user:"reviewer",id:20,submitted_at:"2026-12-24T09:00:00Z"},
+    {state:"PENDING",user:"reviewer",id:21,submitted_at:null}
+  ]});
+  assert.equal(pendingAfterChanges.status,"FAIL");
+
+  const pendingOnly=evaluate({reviews:[
+    {state:"PENDING",user:"reviewer",id:30,submitted_at:null}
+  ]});
+  assert.equal(pendingOnly.status,"BLOCKED");
+});
