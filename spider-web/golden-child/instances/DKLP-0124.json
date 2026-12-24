@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.1.0",
+  "child_id": "TRTT-DKLP-0124-DYNAMIC-GOLDEN-CHILD-LINEAGE",
+  "owner": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "repository_id": 1475803227,
+    "default_branch": "main",
+    "visibility": "public"
+  },
+  "pull_request": {
+    "number": 697,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697",
+    "base": "main",
+    "head_branch": "feat/dklp-0124-dynamic-golden-child-lineage-20261224",
+    "head_sha": null,
+    "state": "open",
+    "merge_commit_sha": null,
+    "merged_at": null
+  },
+  "scope": {
+    "summary": "Generalize Golden Child lineage validation to discover every current Child manifest and First-Step Gate, correct the merged DKLP-0118 read-back, and define bounded evidence-gated compounding generations.",
+    "changed_paths": [
+      "spider-web/golden-child/README.md",
+      "spider-web/golden-child/CHILD-PR-CONTRACT.md",
+      "spider-web/golden-child/instances/DKLP-0118.json",
+      "spider-web/golden-child/instances/DKLP-0124.first-step-gate.json",
+      "spider-web/golden-child/instances/DKLP-0124.json",
+      "spider-web/golden-child/test_validate_lineage.py",
+      "spider-web/golden-child/validate_lineage.py"
+    ],
+    "dependency_edges": []
+  },
+  "evidence": {
+    "checks": [
+      {
+        "name": "Parent PR #694 merged metadata read-back",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+      },
+      {
+        "name": "Golden Child dynamic lineage validation and regression workflow",
+        "status": "NOT TESTED",
+        "url": null
+      },
+      {
+        "name": "Exact-head GitHub Actions checks",
+        "status": "NOT TESTED",
+        "url": null
+      }
+    ],
+    "runtime": "NOT TESTED",
+    "deployment": "NOT TESTED"
+  },
+  "boundaries": {
+    "private_data_excluded": true,
+    "secrets_excluded": true,
+    "default_branch_write": false,
+    "force_push": false,
+    "production_activation": false
+  },
+  "task_lineage": {
+    "record_kind": "CURRENT",
+    "mother_task_pool_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+    "task_id": "DKLP-0124",
+    "parent_task_id": "DKLP-0118",
+    "generation": 8,
+    "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694"
+  }
+}
