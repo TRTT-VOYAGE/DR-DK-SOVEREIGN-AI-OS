@@ -44,4 +44,4 @@ The module uses Python standard-library code and in-memory inputs only. It does 
 
 ## Acceptance and tests
 
-Tests cover fixed allowlist behavior, exact operation matching, repository binding, path-prefix containment, traversal rejection, cross-repository denial, malformed/extra fields, risk-tier denial, reason-code-only diagnostics and the invariant that invocation/execution are always disabled.
+Tests cover fixed allowlist behavior, exact operation matching, repository binding, path-prefix containment, traversal rejection, ASCII/C1 control and Unicode format/separator rejection, cross-repository denial, malformed/extra fields, risk-tier denial, reason-code-only diagnostics and the invariant that invocation/execution are always disabled.
