@@ -4356,10 +4356,10 @@
       "title": "FORK_FORCE — prepare a per-repository provenance and security review queue for 332 forks",
       "mission_track": "FORK_FORCE_332",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "NOT_VERIFIED",
       "priority": "P1",
-      "generation": 3,
+      "generation": 4,
       "depends_on": [
         "DKLP-0113"
       ],
@@ -4377,12 +4377,14 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/689",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-parent-license-audit-20261224/spider-web/fork-force/evidence/parent-source-license-audit-2026-12-24.json",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/690",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-review-queue-20261224/spider-web/fork-force/review-queue-2026-12-24.json"
       ],
-      "next_action": "Build the 332-row deterministic review queue and offline coverage validator; keep all rights, provenance, security and integration conclusions NOT_ASSESSED.",
-      "pr_url": null,
+      "next_action": "Wait for exact-head CI and independent review to pass, then obtain explicit Owner merge approval; only after merge/read-back may the next generation begin.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/690",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "head_sha": null,
+      "head_sha": "422a242586d67e48e1c8a31ef6a2189d5e1d9f8e",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     }
