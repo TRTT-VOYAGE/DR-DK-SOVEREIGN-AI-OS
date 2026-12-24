@@ -99,5 +99,13 @@
     "readback_rule": "DEFAULT_BRANCH_READBACK PASS requires the default-branch SHA to equal the confirmed merge SHA.",
     "loop_rule": "LOOP_HANDOFF PASS requires a distinct proposed next task linked to the completed PR URL and merge SHA; the new task requires independent LOOP BOSS acceptance.",
     "runtime_status": "OFFLINE_CHAIN_VALIDATOR_AND_APPEND_ONLY_LEDGER_IMPLEMENTED; live GitHub polling, hosted persistence, scheduler and automatic dispatch NOT IMPLEMENTED"
+  },
+  "evidence_ledger": {
+    "format": "JSONL append-only event stream",
+    "schema": "schemas/evidence-ledger-event.schema.json",
+    "validator": "validation/evidence_ledger.py",
+    "integrity": "SHA-256 hash chain with contiguous sequence and unique operation keys",
+    "recovery": "Exact chain/task/idempotency/repository/branch/head identity; fail closed on stale or blocked checkpoints",
+    "runtime_status": "OFFLINE APPEND/VALIDATION/RECOVERY API IMPLEMENTED; hosted persistence, multi-writer locking, live GitHub polling and background execution NOT IMPLEMENTED"
   }
-}\n
+}
