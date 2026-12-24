@@ -41,19 +41,19 @@
   "counts": {
     "total": 332,
     "unique_repositories": 332,
-    "fetched": 315,
-    "failed": 17,
-    "id_match": 315,
+    "fetched": 325,
+    "failed": 7,
+    "id_match": 325,
     "id_mismatch": 0,
-    "fork_true": 315,
+    "fork_true": 325,
     "fork_false": 0,
-    "public": 315,
+    "public": 325,
     "non_public": 0,
-    "parent_found": 315,
-    "source_found": 315,
-    "repo_license_present": 266,
-    "parent_license_present": 264,
-    "source_license_present": 265
+    "parent_found": 325,
+    "source_found": 325,
+    "repo_license_present": 276,
+    "parent_license_present": 274,
+    "source_license_present": 275
   },
   "safety_boundary": {
     "forks_modified": 0,
@@ -16650,21 +16650,48 @@
     {
       "repository": "TRTT-VOYAGE/tutorials",
       "manifest_repository_id": 1475092335,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475092335,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "eugenp/tutorials",
+        "repository_id": 9754983,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "eugenp/tutorials",
+        "repository_id": 9754983,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16672,26 +16699,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/tutorials"
     },
     {
       "repository": "TRTT-VOYAGE/twenty",
       "manifest_repository_id": 1508489697,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1508489697,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "twentyhq/twenty",
+        "repository_id": 572984571,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "source": {
+        "full_name": "twentyhq/twenty",
+        "repository_id": 572984571,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "other",
+          "name": "Other",
+          "spdx_id": "NOASSERTION",
+          "url": null
+        }
+      },
+      "repository_license": {
+        "key": "other",
+        "name": "Other",
+        "spdx_id": "NOASSERTION",
+        "url": null
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16699,26 +16754,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/twenty"
     },
     {
       "repository": "TRTT-VOYAGE/undici",
       "manifest_repository_id": 1473804684,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1473804684,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "nodejs/undici",
+        "repository_id": 133092972,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "nodejs/undici",
+        "repository_id": 133092972,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16726,26 +16809,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/undici"
     },
     {
       "repository": "TRTT-VOYAGE/unsloth",
       "manifest_repository_id": 1494736157,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1494736157,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "unslothai/unsloth",
+        "repository_id": 725205304,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "source": {
+        "full_name": "unslothai/unsloth",
+        "repository_id": 725205304,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "repository_license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16753,26 +16864,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/unsloth"
     },
     {
       "repository": "TRTT-VOYAGE/varar",
       "manifest_repository_id": 1483229395,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1483229395,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "varar-dev/varar",
+        "repository_id": 1280162878,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "varar-dev/varar",
+        "repository_id": 1280162878,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16780,26 +16919,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/varar"
     },
     {
       "repository": "TRTT-VOYAGE/vscode",
       "manifest_repository_id": 1475123719,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475123719,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "microsoft/vscode",
+        "repository_id": 41881900,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "microsoft/vscode",
+        "repository_id": 41881900,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16807,26 +16974,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/vscode"
     },
     {
       "repository": "TRTT-VOYAGE/vue",
       "manifest_repository_id": 1475132788,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475132788,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "vuejs/vue",
+        "repository_id": 11730342,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "vuejs/vue",
+        "repository_id": 11730342,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16834,26 +17029,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/vue"
     },
     {
       "repository": "TRTT-VOYAGE/vue-element-admin",
       "manifest_repository_id": 1475139696,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1475139696,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "master",
+      "archived": false,
+      "parent": {
+        "full_name": "PanJiaChen/vue-element-admin",
+        "repository_id": 88464704,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "PanJiaChen/vue-element-admin",
+        "repository_id": 88464704,
+        "visibility": "public",
+        "default_branch": "master",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16861,26 +17084,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/vue-element-admin"
     },
     {
       "repository": "TRTT-VOYAGE/wacrm",
       "manifest_repository_id": 1494737198,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1494737198,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "ArnasDon/wacrm",
+        "repository_id": 1212568469,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "source": {
+        "full_name": "ArnasDon/wacrm",
+        "repository_id": 1212568469,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "mit",
+          "name": "MIT License",
+          "spdx_id": "MIT",
+          "url": "https://api.github.com/licenses/mit"
+        }
+      },
+      "repository_license": {
+        "key": "mit",
+        "name": "MIT License",
+        "spdx_id": "MIT",
+        "url": "https://api.github.com/licenses/mit"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16888,26 +17139,54 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/wacrm"
     },
     {
       "repository": "TRTT-VOYAGE/watchface",
       "manifest_repository_id": 1506930954,
-      "observed_repository_id": null,
-      "repository_id_match": null,
-      "metadata_status": "PENDING",
-      "fork": null,
-      "visibility": null,
-      "default_branch": null,
-      "archived": null,
-      "parent": null,
-      "source": null,
-      "repository_license": null,
-      "parent_status": "PENDING",
-      "source_status": "PENDING",
-      "repository_license_status": "PENDING",
-      "parent_license_status": "PENDING",
-      "source_license_status": "PENDING",
+      "observed_repository_id": 1506930954,
+      "repository_id_match": true,
+      "metadata_status": "FETCHED",
+      "fork": true,
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "parent": {
+        "full_name": "google/watchface",
+        "repository_id": 726631766,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "source": {
+        "full_name": "google/watchface",
+        "repository_id": 726631766,
+        "visibility": "public",
+        "default_branch": "main",
+        "license": {
+          "key": "apache-2.0",
+          "name": "Apache License 2.0",
+          "spdx_id": "Apache-2.0",
+          "url": "https://api.github.com/licenses/apache-2.0"
+        }
+      },
+      "repository_license": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "spdx_id": "Apache-2.0",
+        "url": "https://api.github.com/licenses/apache-2.0"
+      },
+      "parent_status": "FOUND",
+      "source_status": "FOUND",
+      "repository_license_status": "METADATA_PRESENT",
+      "parent_license_status": "METADATA_PRESENT",
+      "source_license_status": "METADATA_PRESENT",
       "provenance_status": "NOT_ASSESSED",
       "commercial_rights_status": "NOT_ASSESSED",
       "technical_integration_status": "NOT_ASSESSED",
@@ -16915,7 +17194,8 @@
       "permitted_operations": [
         "inspect",
         "dry_run"
-      ]
+      ],
+      "observed_full_name": "TRTT-VOYAGE/watchface"
     },
     {
       "repository": "TRTT-VOYAGE/websites",
