@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DIAMOND KING LOOP First-Step Gate Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "repository",
+    "repository_id",
+    "base_branch",
+    "base_sha",
+    "mother_pr_url",
+    "child_pr_url",
+    "overall_status",
+    "observed_on",
+    "checks",
+    "authority"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "task_id": {
+      "pattern": "^DKLP-[0-9]{4}$"
+    },
+    "repository": {
+      "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+    },
+    "repository_id": {
+      "const": 1475803227
+    },
+    "base_branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_sha": {
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "mother_pr_url": {
+      "const": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+    },
+    "child_pr_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "overall_status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "HOLD"
+      ]
+    },
+    "observed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "evidence_refs"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "source_identity",
+              "owner_authorization",
+              "repository_identity_and_access",
+              "bounded_scope_and_allowed_paths",
+              "existing_work_and_duplicate_check",
+              "dependencies_and_base_freshness",
+              "privacy_security_and_provenance",
+              "observable_acceptance_criteria",
+              "test_authorization_and_restrictions",
+              "idempotency_and_lineage"
+            ]
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "HOLD",
+              "NOT TESTED",
+              "NOT VERIFIED"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bridge_planning_allowed",
+        "default_branch_write_allowed",
+        "merge_authority_granted",
+        "publish_allowed",
+        "deploy_allowed"
+      ],
+      "properties": {
+        "bridge_planning_allowed": {
+          "type": "boolean"
+        },
+        "default_branch_write_allowed": {
+          "const": false
+        },
+        "merge_authority_granted": {
+          "const": false
+        },
+        "publish_allowed": {
+          "const": false
+        },
+        "deploy_allowed": {
+          "const": false
+        }
+      }
+    }
+  }
+}

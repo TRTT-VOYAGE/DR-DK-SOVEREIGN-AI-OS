@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "DKLP-0002",
+  "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "repository_id": 1475803227,
+  "base_branch": "main",
+  "base_sha": "3740092d117ed72963b984adef9f5083d73f5049",
+  "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+  "child_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+  "overall_status": "PASS",
+  "observed_on": "2026-12-24",
+  "checks": [
+    {
+      "id": "source_identity",
+      "status": "PASS",
+      "evidence_refs": [
+        "Owner Promotion command and explicit task instruction in the current conversation."
+      ]
+    },
+    {
+      "id": "owner_authorization",
+      "status": "PASS",
+      "evidence_refs": [
+        "Owner explicitly requested the permanent Mother Task Pool and Golden Child execution in this conversation.",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+      ]
+    },
+    {
+      "id": "repository_identity_and_access",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://api.github.com/repos/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683"
+      ]
+    },
+    {
+      "id": "bounded_scope_and_allowed_paths",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683"
+      ]
+    },
+    {
+      "id": "existing_work_and_duplicate_check",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://api.github.com/repos/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pulls?state=open&per_page=100",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683"
+      ]
+    },
+    {
+      "id": "dependencies_and_base_freshness",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/commit/3740092d117ed72963b984adef9f5083d73f5049",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622"
+      ]
+    },
+    {
+      "id": "privacy_security_and_provenance",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+        "No private repository metadata, credentials, secrets or customer data were included in the changed files."
+      ]
+    },
+    {
+      "id": "observable_acceptance_criteria",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683"
+      ]
+    },
+    {
+      "id": "test_authorization_and_restrictions",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029677",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51602029607",
+        "No manual workflow dispatch was issued; only automatic PR/push checks ran. Local tests were not run."
+      ]
+    },
+    {
+      "id": "idempotency_and_lineage",
+      "status": "PASS",
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/golden-child-mother-task-pool-lineage-20261224/spider-web/golden-child/instances/DKLP-0002.json"
+      ]
+    }
+  ],
+  "authority": {
+    "bridge_planning_allowed": true,
+    "default_branch_write_allowed": false,
+    "merge_authority_granted": false,
+    "publish_allowed": false,
+    "deploy_allowed": false
+  }
+}

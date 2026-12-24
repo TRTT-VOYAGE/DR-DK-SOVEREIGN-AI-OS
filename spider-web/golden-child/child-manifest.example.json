@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "child_id": "TRTT-SPIDER-WEB-GOLDEN-CHILD-CORE-001",
   "owner": "ABU TAHER",
   "assistant": "DIAMOND KING ASSISTANT",
@@ -56,5 +56,13 @@
     "default_branch_write": false,
     "force_push": false,
     "production_activation": false
+  },
+  "task_lineage": {
+    "record_kind": "HISTORICAL",
+    "mother_task_pool_pr_url": null,
+    "task_id": null,
+    "parent_task_id": null,
+    "generation": 0,
+    "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616"
   }
 }

@@ -3,7 +3,8 @@
 **Human Owner:** ABU TAHER  
 **AI engineering partner:** DIAMOND KING ASSISTANT  
 **Factory:** TRTT-LOOP-BOSS-CORE  
-**Historical Parent / Mother control hub:** [PR #616 — MERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)  
+**Historical Parent baseline:** [PR #616 — MERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)  
+**Permanent Mother Task Pool:** [PR #682 — OPEN · NEVER MERGE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)  
 **Golden Child baseline:** [PR #622 — MERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622)  
 **Operating principle:** HUMAN LEADS. AI ASSISTS. GITHUB PROVES.
 
@@ -27,19 +28,24 @@ Implementations must remain bounded by actual GitHub permissions, workflow contr
 
 - [Child PR contract](./CHILD-PR-CONTRACT.md) — required lifecycle, scope and evidence rules.
 - [Child manifest schema](./child-manifest.schema.json) — machine-readable minimum contract.
-- [Example manifest](./child-manifest.example.json) — one repository-specific, public-only example.
+- [Example manifest](./child-manifest.example.json) — historical repository-specific example.
+- [Current Child manifests](./instances/) — task-linked manifest records for active Golden Child PRs.
 - [Evidence record](./evidence-record.md) — required result labels and evidence fields.
+- [Permanent Mother Task Pool](../mother-task-pool/README.md) — durable task IDs, dependencies, lineage and append-only event history.
+- [Lineage validator](./validate_lineage.py) and [regression tests](./test_validate_lineage.py) — fail-closed checks for Mother/task identity, parent lineage, default-branch ancestry, historical records and non-claims.
+- [First-Step Gate evidence](./instances/DKLP-0002.first-step-gate.json) and [schema](./first-step-gate.schema.json) — all ten preflight checks, evidence references and explicit no-merge/no-publish/no-deploy authority.
 
 ## Factory cycle
 
 1. Select one canonical repository identity.
-2. Verify the most relevant merged parent and create one scoped feature branch from the current default branch.
+2. Select exactly one task ID from the permanent Mother Task Pool PR #682, verify the most relevant merged Parent, and create one scoped feature branch from the target repository's current default branch.
 3. Put all repository-specific implementation and evidence in that Child PR.
 4. Keep public/private boundaries intact; never copy private data into public work.
 5. Record exact head SHA, changed paths, checks and results.
 6. Fix failures on the same branch and preserve the evidence trail.
-7. Reuse the existing merged Parent / Mother baseline; do not create a replacement Mother PR. Child PRs are the normal unit of follow-up work, and merge only where the active governance delegation and all required gates permit it.
-8. Update this repository's lineage/evidence record with the Child PR URL, exact head SHA, parent reference and final state. Do not rely on editing a merged PR.
+7. Keep historical Parent #616 as the merged control-hub baseline. Use the separate Mother Task Pool PR #682 as the permanent task/evidence index; it is OPEN and must NEVER be merged or closed. It is not a Git parent.
+8. Include the Mother PR URL, one task ID, generation and parent task/PR in each Child manifest. Keep Child PRs open for validation; do not merge without explicit Owner approval.
+9. Update the Mother Task Pool branch with the Child PR URL and verified state, and update the Child's repository-local evidence record. Do not rely on editing a merged PR.
 
 ## Current proof boundary
 

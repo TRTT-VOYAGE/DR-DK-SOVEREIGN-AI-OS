@@ -6,7 +6,9 @@
 - Target: `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE`
 - Owner: ABU TAHER
 - Assistant: DIAMOND KING ASSISTANT
-- Historical Parent / Mother PR: [#616 — MERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)
+- Historical Parent baseline: [#616 — MERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)
+- Permanent Mother Task Pool: [#682 — OPEN · NEVER MERGE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)
+- Record type: HISTORICAL baseline evidence for PR #622; new Child tasks carry their own current task_lineage manifest.
 - Golden Child PR: [#622 — MERGED](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622)
 - Golden Child head SHA: `109f0cc6701c669f18ee505fec4116791b623667`
 - Golden Child merge commit: `a4fddf98e1b73f4d6a770177ecb2a58d2ab8b4c8`
