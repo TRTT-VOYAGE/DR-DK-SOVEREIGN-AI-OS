@@ -1,0 +1,32 @@
+name: Offline PR Inventory Audit Validator
+
+on:
+  pull_request:
+    paths:
+      - "operations/scripts/audit_pr_inventory.py"
+      - "operations/tests/test_audit_pr_inventory.py"
+      - ".github/workflows/offline-pr-inventory-audit.yml"
+  push:
+    branches: [main]
+    paths:
+      - "operations/scripts/audit_pr_inventory.py"
+      - "operations/tests/test_audit_pr_inventory.py"
+      - ".github/workflows/offline-pr-inventory-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit-validator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile offline PR inventory auditor
+        run: python -m py_compile operations/scripts/audit_pr_inventory.py
+      - name: Run auditor unit tests
+        env:
+          PYTHONPATH: operations
+        run: python -m unittest discover -s operations/tests -p "test_audit_pr_inventory.py" -v
