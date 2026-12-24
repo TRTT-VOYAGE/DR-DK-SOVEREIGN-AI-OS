@@ -6,8 +6,9 @@ Every Child PR must identify exactly one target repository by canonical `owner/n
 
 - Human Owner: ABU TAHER.
 - AI engineering partner: DIAMOND KING ASSISTANT.
-- Historical Parent / Mother control hub: TRTT-LOOP-BOSS-CORE PR #616 ([merged](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)).
-- The existing merged control-hub baseline is reused; do not create a replacement Mother PR.
+- Historical Parent / control-hub baseline: TRTT-LOOP-BOSS-CORE PR #616 ([merged](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/616)).
+- Historical Golden Child baseline: PR #622 ([merged](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/622)).
+- Current permanent task registry: PR #682 ([OPEN — NEVER MERGE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682)). This is a task/evidence index, not a replacement Parent and not a code dependency.
 - New repository work proceeds as one bounded Child PR per coherent task and target repository.
 
 ## 2. Scope discipline
@@ -28,6 +29,7 @@ Each Child PR must contain:
 4. Security/privacy boundary and rollback notes for meaningful code changes.
 5. Exact-head validation record.
 6. A repository-local lineage/evidence record reference identifying its verified parent, if any.
+7. A `task_lineage` manifest object containing the permanent Mother Task Pool URL, one stable `DKLP-####` task ID, generation and parent task/PR reference.
 
 ## 4. Evidence labels
 
@@ -70,12 +72,14 @@ Never infer a stronger edge from a weaker one.
 
 ## 8. Parent and Child lineage evidence
 
-The historical control-hub Parent PR #616 is **MERGED** (merge commit `16d86684df614561a9341bacc7970ca166dafbde`). The Golden Child baseline PR #622 is also **MERGED** (merge commit `a4fddf98e1b73f4d6a770177ecb2a58d2ab8b4c8`; exact head `109f0cc6701c669f18ee505fec4116791b623667`).
+The historical control-hub Parent PR #616 is **MERGED** (merge commit `16d86684df614561a9341bacc7970ca166dafbde`). The Golden Child baseline PR #622 is also **MERGED** (merge commit `a4fddf98e1b73f4d6a770177ecb2a58d2ab8b4c8`; exact head `109f0cc6701c669f18ee505fec4116791b623667`). The current permanent Mother Task Pool PR #682 is **OPEN — NEVER MERGE** and is the editable task/evidence index.
 
-- Do not create a replacement Mother PR when the merged control-hub baseline already exists.
-- Maintain current lineage and evidence in this repository's `evidence-record.md` and manifest; a merged PR is immutable and is not an editable evidence index.
-- Each new Child PR must identify the most relevant verified merged parent and record its own exact head, changed paths, checks, review state and merge outcome.
-- If the parent is not merged or its impact is unclear, stop and mark the dependent Child task BLOCKED / NOT VERIFIED.
+- PR #682 is distinct from historical Parent #616: it does not replace #616 and must never be merged or closed.
+- Child PR branches must start from the target repository's current default branch, never from the Mother PR branch. The Mother PR is a metadata/evidence pointer, not a Git ancestry dependency.
+- Every new Child PR must include `task_lineage` with the Mother PR URL, exactly one task ID from its registry, generation, and parent task/PR reference.
+- Maintain task state and append-only event history in the Mother PR branch; keep repository-local evidence in each Child PR.
+- Each Child PR must record its own exact head, changed paths, checks, review state and merge outcome.
+- If the parent task is not completed or its required merge/read-back is unclear, stop and mark the dependent Child task BLOCKED / NOT VERIFIED.
 
 ## 9. Completion definition
 
