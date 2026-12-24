@@ -472,7 +472,7 @@ This repository-specific diagram summarizes intended responsibilities and govern
 
 **ABU TAHER — HUMAN LEADER · DIAMOND KING ASSISTANT — AI ASSISTANT**
 
-*Spider Web Loop → GUP Loop → repeat. Only Child PR. No Mother PR.*
+*Spider Web Loop → GUP Loop → repeat. Mother / Child / Grandchild identify distinct task lineage; delegated eligible PRs may be merged only after every required gate passes.*
 
 **YOU ASSIST, I LEAD. GITHUB PROVES.**
 
@@ -518,6 +518,10 @@ ABU TAHER has authorized the documented fleet-wide workflow for meaningful, repo
 **OWNER: ABU TAHER · AI COLLABORATOR: DIAMOND KING ASSISTANT**
 
 </div>
+
+
+
+**Compounding PR Promotion Contract:** [Owner idea + AI idea, evidence-gated Parent → Child → Grandchild growth](governance/docs/COMPOUNDING-PR-PROMOTION-CONTRACT.md). This is a bounded, trigger-driven workflow—not background automation or a PR-count quota.
 
 ## Recursive Spider Web Protocol
 
