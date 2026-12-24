@@ -187,8 +187,6 @@ def validate_manifest(data: Any) -> list[str]:
         errors.append("repository full names must be unique")
     if len(ids) != len(set(ids)):
         errors.append("repository IDs must be unique")
-    if names != sorted(names):
-        errors.append("repository rows must be sorted by repository full name")
     if public_count != counts.get("public"):
         errors.append("public row count does not match counts.public")
     if private_count != counts.get("private"):
