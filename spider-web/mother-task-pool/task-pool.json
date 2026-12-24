@@ -4607,6 +4607,43 @@
       "head_sha": "7fc4833021037023746c5649df6ebe20951cfe2a",
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0120",
+      "title": "Reconcile Agent Engine Spider Web node manifest lifecycle and add offline validation",
+      "mission_track": "SPIDER_WEB_104",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "status": "DONE",
+      "gate_status": "PASS",
+      "priority": "P1",
+      "generation": 3,
+      "depends_on": [
+        "DKLP-0010"
+      ],
+      "parent_task_id": "DKLP-0010",
+      "owner_brief": "Correct stale lifecycle metadata in the Agent Engine Spider Web node manifest and add dependency-free validation plus regression coverage. Keep the relationship explicitly limited to public navigation; do not imply runtime, API, database or deployment integration.",
+      "acceptance_criteria": [
+        "The manifest accurately reports PRESENT_ON_MAIN and records the existing main-branch manifest as the metadata source.",
+        "A read-only validator checks lifecycle, safety flags and the explicit public-navigation-only / NOT_RUNTIME_TESTED boundary.",
+        "Regression tests reject stale lifecycle state, runtime overclaims, pending workflow state, integration overclaims and disabled safety flags.",
+        "The existing pull-request workflow runs the validator and tests on the exact PR head.",
+        "The PR is merged only after exact-head checks pass; main-branch read-back and post-merge validation are recorded.",
+        "No credentials, permission changes, external repository writes, manual deployment or runtime activation are introduced."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/7",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/commit/ef0e086321f6cbdcc267e033d6e0fb88a20402ba",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/commit/591d88af9259280ec2939327d17e622e29a6e962",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/actions/runs/51670258916",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/actions/runs/51670304772",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+      ],
+      "next_action": "Merged and read back from main. The node remains public-navigation-only and NOT_RUNTIME_TESTED. Continue with the next repository-specific First-Step Gate; do not infer automatic workers, runtime integration or a 386/386 completion count.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/7",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "ef0e086321f6cbdcc267e033d6e0fb88a20402ba",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
     }
   ],
   "private_repositories": [
