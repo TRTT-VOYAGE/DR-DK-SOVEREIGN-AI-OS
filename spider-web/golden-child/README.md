@@ -28,7 +28,8 @@ Implementations must remain bounded by actual GitHub permissions, workflow contr
 
 - [Child PR contract](./CHILD-PR-CONTRACT.md) — required lifecycle, scope and evidence rules.
 - [Child manifest schema](./child-manifest.schema.json) — machine-readable minimum contract.
-- [Example manifest](./child-manifest.example.json) — one repository-specific, public-only example.
+- [Example manifest](./child-manifest.example.json) — historical repository-specific example.
+- [Current Child manifests](./instances/) — task-linked manifest records for active Golden Child PRs.
 - [Evidence record](./evidence-record.md) — required result labels and evidence fields.
 - [Permanent Mother Task Pool](../mother-task-pool/README.md) — durable task IDs, dependencies, lineage and append-only event history.
 
