@@ -45,9 +45,10 @@ jobs:
           PYTHONPATH: operations:engine:engine/control-plane
         run: python3 -m unittest discover -s operations/tests -v
 
-      - name: Owner review remains required
+      - name: Report delegated merge boundary
         if: success()
         run: |
           echo "PASS: Validation checks completed."
-          echo "OWNER ACTION REQUIRED: Review and merge this PR manually."
+          echo "MERGE ELIGIBILITY: Re-check the exact PR head and every applicable repository/GitHub gate."
+          echo "The active Owner portfolio delegation permits eligible routine merges; required platform reviews and checks remain mandatory."
           echo "This workflow never approves, enables auto-merge, or merges pull requests."
