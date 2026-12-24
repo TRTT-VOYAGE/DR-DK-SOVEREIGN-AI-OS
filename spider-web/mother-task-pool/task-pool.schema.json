@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/diamond-king-loop-mother-task-pool.schema.json",
+  "title": "DIAMOND KING LOOP Permanent Mother Task Pool",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "promotion_id",
+    "mother_pr_policy",
+    "target_repositories",
+    "mission_tracks",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "promotion_id": {
+      "type": "string",
+      "pattern": "^T-[0-9]{1,2}$"
+    },
+    "mother_pr_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "never_merge",
+        "never_close",
+        "branch_is_permanent",
+        "children_branch_from_default"
+      ],
+      "properties": {
+        "never_merge": {
+          "const": true
+        },
+        "never_close": {
+          "const": true
+        },
+        "branch_is_permanent": {
+          "const": true
+        },
+        "children_branch_from_default": {
+          "const": true
+        },
+        "mother_pr_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "target_repositories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+      }
+    },
+    "mission_tracks": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "track_id",
+          "title",
+          "goal",
+          "status"
+        ],
+        "properties": {
+          "track_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "QUEUED",
+              "ACTIVE",
+              "BLOCKED",
+              "DONE"
+            ]
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "title",
+          "mission_track",
+          "repository",
+          "status",
+          "gate_status",
+          "priority",
+          "generation",
+          "depends_on",
+          "owner_brief",
+          "acceptance_criteria",
+          "evidence_refs",
+          "next_action",
+          "pr_url",
+          "head_sha"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^DKLP-[0-9]{4}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "mission_track": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+          },
+          "status": {
+            "enum": [
+              "QUEUED",
+              "ACTIVE",
+              "BLOCKED",
+              "WAITING_FOR_OWNER",
+              "WAITING_FOR_MERGE",
+              "DONE",
+              "CANCELLED"
+            ]
+          },
+          "gate_status": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_VERIFIED"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^DKLP-[0-9]{4}$"
+            }
+          },
+          "parent_task_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^DKLP-[0-9]{4}$"
+          },
+          "owner_brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pr_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "parent_pr_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "head_sha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "created_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "updated_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
