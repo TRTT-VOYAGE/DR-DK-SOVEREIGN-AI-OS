@@ -4515,6 +4515,44 @@
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51660873059"
       ],
       "next_action": "MERGED and default-branch read-back verified at 9481512f08ba652497e76c878c57f737ce425a38; all five exact-head workflows passed and all five changed files were read back from main."
+    },
+    {
+      "task_id": "DKLP-0118",
+      "title": "Four-Pillar manual recovery exercise evidence schema and validator",
+      "mission_track": "LOOP_BOSS_STRUCTURE",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "WAITING_FOR_MERGE",
+      "gate_status": "PASS",
+      "priority": "P1",
+      "generation": 7,
+      "depends_on": [
+        "DKLP-0117"
+      ],
+      "parent_task_id": "DKLP-0117",
+      "owner_brief": "Create a strict, evidence-backed record contract for human-run recovery exercises against the approved ten-scenario Four-Pillar manual recovery playbook. The record must distinguish NOT_RUN, PASS, FAIL, BLOCKED and NOT_VERIFIED; PASS requires exact route, full task/repository/branch/head checkpoint, evidence references and an evidenced Owner gate. Exercise evidence must never authorize resume. Keep all recovery manual; automatic failover/resume remain disabled and runtime NOT_IMPLEMENTED.",
+      "acceptance_criteria": [
+        "A strict JSON Schema defines identity, scenario, expected/observed route, status, checkpoint, evidence, Owner gate and safety boundaries.",
+        "A sample record is explicitly NOT_RUN and makes no claim that a recovery exercise occurred.",
+        "A standard-library validator binds scenario identity and expected route to the merged recovery playbook.",
+        "PASS is rejected without a complete checkpoint, evidence references, matching observed route and an evidenced Owner gate.",
+        "Automatic failover, automatic resume, runtime activation and resume authorization are rejected.",
+        "At least 12 regression tests cover valid and invalid records.",
+        "A read-only pull_request workflow runs the validator and tests.",
+        "The Child PR references Mother PR #682 and parent task/PR #0117/#693."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/693",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/dklp-0118-recovery-exercise-evidence-20261224/spider-web/golden-child/instances/DKLP-0118.first-step-gate.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/dklp-0118-recovery-exercise-evidence-20261224/spider-web/golden-child/instances/DKLP-0118.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51662732497"
+      ],
+      "next_action": "Wait for exact-head validation. Keep PR #694 open: the Four-Pillar contract currently records assistant_may_merge=false; do not merge unless the Owner explicitly changes that repository-specific authority contract and all checks remain green.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/693",
+      "head_sha": "4d49372064efb3cbc8853bc8cd9c160c2f4a0144",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
     }
   ],
   "private_repositories": [
