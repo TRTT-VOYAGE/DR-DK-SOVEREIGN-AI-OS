@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "playbook_id": "TRTT-LOOP-BOSS-FOUR-PILLAR-MANUAL-RECOVERY-001",
+  "status": "MANUAL_RECOVERY_DESIGN_ONLY",
+  "recorded_on": "2026-12-24",
+  "parent_task_id": "DKLP-0115",
+  "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/691",
+  "parent_merge_commit": "2af602da0855ff51bab0cd0fa34824f7c96de26c",
+  "topology_contract": "loop-boss/resilience/four-pillar-resilience.json",
+  "recovery_policy": {
+    "mode": "MANUAL_GATED",
+    "automatic_failover": false,
+    "automatic_resume": false,
+    "resume_requires_owner_approval": true,
+    "runtime": "NOT_IMPLEMENTED",
+    "checkpoint_required_fields": [
+      "task_id",
+      "repository",
+      "branch",
+      "head_sha",
+      "evidence_ref",
+      "verified_at"
+    ],
+    "hold_conditions": [
+      "checkpoint_missing",
+      "checkpoint_stale",
+      "repository_or_branch_identity_mismatch",
+      "evidence_missing_or_invalid",
+      "owner_authorization_missing"
+    ]
+  },
+  "failure_scenarios": [
+    {
+      "scenario_id": "EDGE:BRIDGE--STAIR",
+      "failure_type": "EDGE",
+      "failed_edge_id": "BRIDGE--STAIR",
+      "route": [
+        "BRIDGE",
+        "LOOP",
+        "STAIR"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "EDGE:BRIDGE--SPIDER_WEB",
+      "failure_type": "EDGE",
+      "failed_edge_id": "BRIDGE--SPIDER_WEB",
+      "route": [
+        "BRIDGE",
+        "STAIR",
+        "SPIDER_WEB"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "EDGE:BRIDGE--LOOP",
+      "failure_type": "EDGE",
+      "failed_edge_id": "BRIDGE--LOOP",
+      "route": [
+        "BRIDGE",
+        "STAIR",
+        "LOOP"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "EDGE:STAIR--SPIDER_WEB",
+      "failure_type": "EDGE",
+      "failed_edge_id": "STAIR--SPIDER_WEB",
+      "route": [
+        "STAIR",
+        "LOOP",
+        "SPIDER_WEB"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "EDGE:STAIR--LOOP",
+      "failure_type": "EDGE",
+      "failed_edge_id": "STAIR--LOOP",
+      "route": [
+        "STAIR",
+        "BRIDGE",
+        "LOOP"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "EDGE:SPIDER_WEB--LOOP",
+      "failure_type": "EDGE",
+      "failed_edge_id": "SPIDER_WEB--LOOP",
+      "route": [
+        "SPIDER_WEB",
+        "STAIR",
+        "LOOP"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "PILLAR:BRIDGE",
+      "failure_type": "PILLAR",
+      "failed_node_id": "BRIDGE",
+      "route": [
+        "STAIR",
+        "SPIDER_WEB",
+        "LOOP"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "PILLAR:STAIR",
+      "failure_type": "PILLAR",
+      "failed_node_id": "STAIR",
+      "route": [
+        "BRIDGE",
+        "SPIDER_WEB",
+        "LOOP"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "PILLAR:SPIDER_WEB",
+      "failure_type": "PILLAR",
+      "failed_node_id": "SPIDER_WEB",
+      "route": [
+        "BRIDGE",
+        "STAIR",
+        "LOOP"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    },
+    {
+      "scenario_id": "PILLAR:LOOP",
+      "failure_type": "PILLAR",
+      "failed_node_id": "LOOP",
+      "route": [
+        "BRIDGE",
+        "STAIR",
+        "SPIDER_WEB"
+      ],
+      "recovery_action": "MARK_DEGRADED_AND_PRESERVE_HISTORY",
+      "resume_action": "HOLD_UNTIL_OWNER_GATE_PASSES"
+    }
+  ]
+}
