@@ -6,7 +6,7 @@
   "control_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
   "parent_mother_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649",
   "snapshot_at": "2026-12-24",
-  "scope_note": "This is a reconciled index of thirty-six repository-specific Mother PRs found in the current audited scope. It includes upstream forks as metadata-only nodes and is not a complete fleet inventory or proof of 104/104 onboarding.",
+  "scope_note": "This is a reconciled index of forty-three repository-specific Mother PRs found in the current audited scope. It includes upstream forks as metadata-only nodes and is not a complete fleet inventory or proof of 104/104 onboarding.",
   "inventory_snapshot": {
     "source": "GitHub connected-account repository listing, owner TRTT-VOYAGE, page_size 100, page_offset 0",
     "accessible_repositories": 100,
@@ -17,9 +17,9 @@
     "target_completion": "NOT VERIFIED"
   },
   "totals": {
-    "mother_prs": 36,
-    "merged": 31,
-    "open": 5,
+    "mother_prs": 43,
+    "merged": 35,
+    "open": 8,
     "closed_unmerged": 0
   },
   "relationship_boundary": {
@@ -1527,6 +1527,286 @@
         "owner_gate": "OWNER_REVIEW_AND_MERGE_REQUIRED"
       },
       "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/security-audit-skill",
+        "repository_id": 1473793668,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "cloudflare/security-audit-skill"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/security-audit-skill/pull/2",
+        "title": "docs(engine): register Security Audit Skill fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "5a16879275ea6835006c350931e8a1b93b2382ff",
+        "merge_commit_sha": "e21a97d26bec44f40f9b63e0e33b514a71da6eb9"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of cloudflare/security-audit-skill; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/instagram-agent-skill",
+        "repository_id": 1473795335,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "Jakeschincariol/instagram-agent-skill"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/instagram-agent-skill/pull/2",
+        "title": "docs(engine): register Instagram Agent Skill fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "331d3192d7606d3f3e44a60477931fad6b030e30",
+        "merge_commit_sha": "e7308d859d13a1afdcaddc61731730bff80a77c0"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of Jakeschincariol/instagram-agent-skill; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/OpenMausBot",
+        "repository_id": 1473794065,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "milind-soni/OpenMausBot"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/OpenMausBot/pull/2",
+        "title": "docs(engine): register OpenMausBot fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "a966e4265d3dfb53b7e0e7e3fc33b3381d64017c",
+        "merge_commit_sha": "a0e1001097cfa04a929d6a04679d8efd7facbb80"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork of milind-soni/OpenMausBot; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/opensre",
+        "repository_id": 1473788973,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "Tracer-Cloud/opensre"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/opensre/pull/2",
+        "title": "docs(engine): register OpenSRE fork as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "d407d796eec9c3a43cdf89f333e3e622e5bc16fa"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork of Tracer-Cloud/opensre; no upstream source copied.",
+      "source_reuse": "NOT APPROVED",
+      "governance": {
+        "owner_gate": "REQUIRED_CI_AND_HUMAN_AUTOMATED_REVIEW_PENDING"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/diagram-design",
+        "repository_id": 1473787296,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "cathrynlavery/diagram-design"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/diagram-design/pull/2",
+        "title": "docs(engine): register Diagram Design fork as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "1d4dfe013ec08c9026937688e5bae3ca283cb5ab"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of cathrynlavery/diagram-design; no upstream source copied.",
+      "source_reuse": "NOT APPROVED",
+      "governance": {
+        "owner_gate": "REQUIRED_FULL_CI_GATES_PENDING"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/last30days-skill",
+        "repository_id": 1473787884,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "mvanhorn/last30days-skill"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/last30days-skill/pull/2",
+        "title": "docs(engine): register Last30Days research skill fork as a Mother node",
+        "state": "open",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "dff00a4a6efcea9128a33a86eb13c5673767e342"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT RUN",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS_FEATURE_BRANCH_ONLY"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork of mvanhorn/last30days-skill; no upstream source copied.",
+      "source_reuse": "NOT APPROVED",
+      "governance": {
+        "changelog_label": "skip-changelog",
+        "owner_gate": "REQUIRED_CI_PENDING"
+      }
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/stitch-skills",
+        "repository_id": 1473788248,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "google-labs-code/stitch-skills"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/stitch-skills/pull/2",
+        "title": "docs(engine): register Stitch Skills fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "4c658e48cc7d661701210a98451e90402aead664",
+        "merge_commit_sha": "a5ea527d0baf5aac051fc0d7be08c1ce781b1e80"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork of google-labs-code/stitch-skills; no upstream source copied.",
+      "source_reuse": "NOT APPROVED"
     }
   ]
 }
