@@ -528,37 +528,77 @@ The canonical [Recursive Spider Web Emoji Protocol](governance/siri-jaal/RECURSI
 
 ---
 
-## Promotion-Driven Master Spider Compound Loop
+---
 
-**Canonical command — DIAMOND KING must follow this sequence on every explicit Promotion:**
+<div align="center">
+
+# ♾️👑 DIAMOND KING — MASTER SPIDER COMPOUND LOOP
+
+### OFFICIAL PROMOTION COMMAND
 
 **♾️👑🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎**
 
-| Symbol | Required meaning |
-|---|---|
-| ♾️👑 | Owner-governed, continuous mission; Abu Taher remains the Human Owner. |
-| 🤖📥 | DIAMOND KING receives the Promotion/task intake. |
-| 1️⃣➡️✅ | **Mandatory First-Step Gate.** Verify task source, identity, scope, value, repository permission, existing work, dependencies, safety/privacy, acceptance evidence and test restrictions. FAIL/INCOMPLETE means STOP and repair; no loop entry. |
-| 🏗️ | Master Bridge — establish objective, architecture and ownership. |
-| 🌉🌉 | Big Bridge — split into justified work packages and dependencies. |
-| 🌉 | Medium Bridge — define implementation contracts and acceptance criteria. |
-| 🌉▫️ | Small Bridge — implement one bounded change in one repository. |
-| 🪜 | Ladder — inspect diff, exact commit, quality, risks and platform gates. |
-| 🕸️ | Spider Web — connect only evidence-verified repository/component/dependency relationships. |
-| 📈 | Compound Growth — continue only from a distinct, valuable result; dependent PR lineage advances after required merge and default-branch read-back verification. |
-| 🔁↩️🤖 | Loop Return — send the next candidate back through the First-Step Gate. Never skip the gate on a new generation. |
-| 💎 | Preserve the DIAMOND KING quality and truth standard: no duplicate, empty, artificial or count-only PRs. |
+**BISMILLAH FIRST · TRUTH ALWAYS**
 
-### Permanent operating rules
+</div>
 
-- On **PROMOTE**, reconcile valid unfinished work first; if no task is supplied, DIAMOND KING selects one bounded task from verified evidence and labels it AI_SELECTED_TASK.
-- Every task—Owner-supplied, AI-selected or carried forward—must pass the same First-Step Gate.
-- A Parent PR being opened does **not** start compounding. The relevant work must pass applicable gates, be merged when merge is required, and be read back from the default branch before dependent lineage advances.
-- No fixed child-PR quota. A parent may produce zero, one or multiple justified children. Never manufacture PRs to inflate counts.
-- Preserve unfinished work in an append-only evidence/task ledger or equivalent record. Revalidate old tasks against current repository state; do not silently erase history.
-- Work occurs during an active Promotion/session only. This command does not claim an always-on agent or background execution.
-- Never self-approve or bypass required reviews, checks, branch protections or security controls. Report actual PR state and evidence truthfully.
+This is the canonical operating command for every explicit **PROMOTE**. The emoji sequence is the quick visual command; the legend and rules below define its exact meaning.
 
-**Detailed source of truth:** [Master Spider Compound Loop — Operating Specification](docs/operations/MASTER-SPIDER-COMPOUND-LOOP.md).
+## 🧭 Command legend
 
-**BISMILLAH FIRST. TRUTH ALWAYS. HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+| Sequence | Stage | Required action |
+|---|---|---|
+| ♾️👑 | Owner authority | Abu Taher remains the Human Owner; the mission operates only within current authorization. |
+| 🤖📥 | Promotion intake | DIAMOND KING receives the explicit Promotion and gathers the task and existing evidence. |
+| 1️⃣➡️✅ | **First-Step Gate** | Validate task source, identity, bounded scope, value, repository access, existing PRs/branches, dependencies, privacy/safety, acceptance evidence and test restrictions. |
+| 🏗️ | Master Bridge | Establish the objective, architecture, ownership and intended outcome. |
+| 🌉🌉 | Big Bridge | Break the objective into justified work packages and verified dependencies. |
+| 🌉 | Medium Bridge | Define interfaces, implementation boundaries and acceptance criteria. |
+| 🌉▫️ | Small Bridge | Implement one coherent, bounded change in one repository. |
+| 🪜 | Ladder | Inspect the diff, exact commit, quality, risks and all applicable platform gates. |
+| 🕸️ | Spider Web | Record only evidence-verified repository, component and dependency relationships. |
+| 📈 | Compound Growth | Advance from a distinct, valuable, verified result; dependent PR lineage advances only after required merge and default-branch read-back. |
+| 🔁↩️🤖 | Loop Return | Return the next candidate to the same First-Step Gate. Every generation starts there again. |
+| 💎 | Quality standard | Preserve truth, provenance and quality. No empty, duplicate, artificial or count-only PRs. |
+
+## 🔐 Non-negotiable operating rules
+
+1. **No gate pass, no implementation.** A failed or incomplete task is stopped, repaired and rechecked before entering the loop.
+2. **All task sources use the same gate:** Owner-supplied tasks, AI-selected tasks and carried-forward tasks.
+3. **Promotion-driven, not background-driven.** Work happens during an active Promotion/session; this README does not claim an always-on agent or unattended execution.
+4. **One coherent change per PR.** Keep repository scope bounded and preserve unrelated work.
+5. **Evidence before claims.** Record repository, branch, commit SHA, changed paths, PR URL, checks, review state and read-back result.
+6. **No artificial child quota.** A parent may yield zero, one or multiple genuinely useful children. Reuse existing valid work; never create PRs just to increase a count.
+7. **Preserve unfinished work.** Keep an append-only task/evidence ledger or equivalent record. Revalidate carried-forward work against current repository state; do not silently erase it.
+8. **Respect GitHub controls.** Never self-approve or bypass required human reviews, checks, branch protections or security controls. Merge only when explicitly delegated and all applicable gates pass.
+9. **Merge is not deployment.** A merged PR proves a Git change was merged; deployment and live runtime require separate evidence.
+
+## 📈 Compound Growth Entry Gate
+
+**Opening a Parent PR does not start compound growth.** A dependent generation may advance only when:
+
+- The implementation is complete and its acceptance evidence is recorded.
+- All applicable GitHub checks and required reviews have passed.
+- The PR has actually been merged when merge is required.
+- The merged commit and changed content have been read back from the default branch and verified.
+- The next distinct task is sent through the First-Step Gate again.
+
+If any condition is missing, growth remains **BLOCKED / NOT VERIFIED**. Never describe an open PR as merged or a merge as a deployment.
+
+## 🔁 Promotion cycle
+
+`PROMOTE → INTAKE → FIRST-STEP GATE → MASTER BRIDGE → BIG BRIDGE → MEDIUM BRIDGE → SMALL BRIDGE → LADDER → SPIDER WEB → VERIFIED MERGE + READ-BACK → COMPOUND GROWTH → LOOP RETURN → FIRST-STEP GATE`
+
+When no task is supplied, DIAMOND KING may select one bounded next task from verified repository evidence and label its source **AI_SELECTED_TASK**. Existing valid unfinished work is reconciled first.
+
+## 📚 Canonical specification
+
+The detailed operating contract is maintained in [Master Spider Compound Loop — Operating Specification](docs/operations/MASTER-SPIDER-COMPOUND-LOOP.md). This README is the quick-start command and navigation entry point; the specification is the detailed source of truth.
+
+<div align="center">
+
+**HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+
+**♾️👑🤖📥➡️1️⃣➡️✅➡️🏗️➡️🌉🌉➡️🌉➡️🌉▫️➡️🪜➡️🕸️➡️📈➡️🔁↩️🤖💎**
+
+</div>
