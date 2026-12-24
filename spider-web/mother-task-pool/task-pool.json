@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "registry_id": "DKLP-20261224-001",
-  "promotion_id": "T-19",
+  "promotion_id": "T-16",
   "mother_pr_policy": {
     "never_merge": true,
     "never_close": true,
@@ -280,6 +280,41 @@
       "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/684",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/683",
       "head_sha": "c2669449560df31b1bd04eea0ed242c67b379e55",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0008",
+      "title": "Run Batch 1 evidence-ledger intake across the six priority public repositories",
+      "mission_track": "SPIDER_WEB_104",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "status": "ACTIVE",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 1,
+      "depends_on": [
+        "DKLP-0001"
+      ],
+      "parent_task_id": "DKLP-0001",
+      "owner_brief": "Replace one-at-a-time Mother Task Pool bookkeeping with a bounded six-repository batch. Maintain a distinct evidence ledger for each repository, while registering the batch and its consolidated progress once in the permanent Mother Task Pool. CRM ledger PR #714 is the first existing evidence record; do not imply the other five repositories have been audited.",
+      "acceptance_criteria": [
+        "Batch 1 scope is exactly the six priority public repositories already listed in target_repositories: CRM, CORE, DISCOVERY, TheRules, Publishing Website and ABU-TAHER.",
+        "Each repository receives its own evidence record with source paths, blob SHAs, evidence status and verification limits.",
+        "CRM's existing ledger PR #714 is linked as the first record; its validation and merge state remain accurately labelled.",
+        "The other five repositories remain NOT_ASSESSED until their source evidence is inspected; portfolio_reference edges are never treated as technical connections.",
+        "Mother Task Pool receives one consolidated batch-level progress update rather than six repetitive bookkeeping updates.",
+        "Any implementation Child PR remains bounded to one coherent task in one repository; no artificial or count-only PRs are created.",
+        "No 104/104 technical connectivity claim is made until all 104 repositories have individual evidence."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/714",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/blob/feat/spider-web-connection-ledger-crm-20261224/evidence/spider-web-connection-ledger/TRTT-LOOP-BOSS-CRM.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+      ],
+      "next_action": "Use the six-repository batch as one audit wave. Continue from the existing CRM record, inspect the remaining five repositories one by one, and update this batch task with consolidated evidence only after each record is read back. Keep all technical connections NOT CONNECTED unless affirmative evidence proves otherwise.",
+      "pr_url": null,
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": null,
       "created_on": "2026-12-24",
       "updated_on": "2026-12-24"
     }
