@@ -7,13 +7,13 @@
 
 ## Purpose
 
-This index gives the central Engine one auditable, machine-readable pointer to thirty-five repository-specific Mother PRs. Each target repository retains its own source history and Mother record. The index does not copy source code or create runtime integrations.
+This index gives the central Engine one auditable, machine-readable pointer to thirty-six repository-specific Mother PRs. Each target repository retains its own source history and Mother record. The index does not copy source code or create runtime integrations.
 
 ## Current batch evidence
 
-- Mother PR records: 35
+- Mother PR records: 36
 - Merged and post-merge read-back verified: 31
-- Open: 4
+- Open: 5
 - Changed scope per Mother PR: one documentation file
 - Technical dependencies, API integrations, runtime integrations and deployments: NOT VERIFIED
 - Automated tests for the documentation-only Mother records: NOT TESTED unless a specific workflow result is listed in the JSON index.
@@ -58,10 +58,16 @@ This index gives the central Engine one auditable, machine-readable pointer to t
 | Business OS | [#6](https://github.com/TRTT-VOYAGE/TRTT-BUSINESS-OS/pull/6) | MERGED — Owner gate; tests NOT TESTED |
 | Motherbox Survival | [#7](https://github.com/TRTT-VOYAGE/trtt-motherbox-survival/pull/7) | MERGED — Owner gate; tests NOT TESTED |
 | Blogger Backup | [#10](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP/pull/10) | OPEN — Owner review/merge required; feature-branch read-back PASS |
+| Diamond Gift Studio | [#16](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO/pull/16) | OPEN — Owner review/merge; Vercel status PENDING |
 
 ## Merge-state reconciliation
 
 Five previously Owner-gated Mother PRs were re-queried on 2026-12-24 and now report `merged: true`. Their Mother records were read back from each repository's `main` branch. Two repositories returned successful post-merge workflows (ClientFlow CRM Persistence Tests and Graph Topology Contract); the other three returned no post-merge workflow runs.
+
+## Blocked repository candidates
+
+- `DK-IDEAS-GODOWN`: GitHub metadata currently reports the repository as public, while README and AGENTS.md require it to remain private. No Mother PR or public metadata record was added; BLOCKED pending Owner privacy/visibility reconciliation.
+- `TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-`: its AGENTS.md requires a live trigger card and explicit trigger approval before substantive work, and explicit Owner review before merge. No change was made in this batch.
 
 ## Additional reconciled Mother PRs
 
@@ -73,7 +79,7 @@ Seven public Owner-controlled forks were registered as metadata-only nodes. Thei
 
 ## Recursive PR lineage
 
-[Mother contract #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649) → [Child index #651](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/651) → [Grandchild validator #652](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/652) → [next-generation index extension #653](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/653) → [fork provenance guard #656](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/656).
+[Mother contract #649](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649) → [Child index #651](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/651) → [Grandchild validator #652](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/652) → [next-generation index extension #653](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/653) → [fork provenance guard #656](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/656) → [existing Mother reconciliation #657](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/657).
 
 The validator tests the canonical index in CI and preserves the distinction between portfolio membership and technical integration.
 
