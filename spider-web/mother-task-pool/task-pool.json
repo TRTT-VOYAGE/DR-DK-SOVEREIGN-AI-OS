@@ -4318,8 +4318,8 @@
       "title": "FORK_FORCE — verify parent/source and GitHub licence metadata for 332 forks",
       "mission_track": "FORK_FORCE_332",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
-      "status": "QUEUED",
-      "gate_status": "NOT_RUN",
+      "status": "ACTIVE",
+      "gate_status": "IN_REVIEW",
       "priority": "P1",
       "generation": 2,
       "depends_on": [
@@ -4337,12 +4337,47 @@
         "Keep provenance/authorship, commercial rights, security review and technical integration NOT_ASSESSED until separate gates pass."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/686",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/688",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/validation/validate_fork_inventory.py"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/689",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-parent-license-audit-20261224/spider-web/fork-force/evidence/parent-source-license-audit-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-parent-license-audit-20261224/spider-web/fork-force/validation/validate_fork_metadata_audit.py",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json"
       ],
-      "next_action": "Run a bounded read-only metadata audit in batches; produce a parent/source/licence evidence map and reconcile all 332 records. No fork/upstream writes or code reuse.",
+      "next_action": "Run exact-head offline validation, deterministic tests, independent review and owner-gated merger scenario for PR #689. Merge only if all required gates pass. No fork/upstream writes or source-code inspection.",
+      "pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/689",
+      "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "head_sha": "67c76bf4efc97f77fd82ce17679066bbdf0f8457",
+      "created_on": "2026-12-24",
+      "updated_on": "2026-12-24"
+    },
+    {
+      "task_id": "DKLP-0114",
+      "title": "FORK_FORCE — prepare a per-repository provenance and security review queue for 332 forks",
+      "mission_track": "FORK_FORCE_332",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "status": "QUEUED",
+      "gate_status": "NOT_RUN",
+      "priority": "P1",
+      "generation": 3,
+      "depends_on": [
+        "DKLP-0113"
+      ],
+      "parent_task_id": "DKLP-0113",
+      "owner_brief": "The 332-row read-only metadata audit records current fork, parent/source identities and GitHub licence metadata. Prepare a deterministic per-repository review queue so provenance/authorship, rights and security checks can proceed as separately gated work; metadata is not legal approval or integration evidence.",
+      "acceptance_criteria": [
+        "Create exactly 332 unique review-queue rows linked to the verified metadata evidence by repository name and stable ID.",
+        "Classify repository, parent and source licence metadata as METADATA_PRESENT, UNRESOLVED_NOASSERTION or PENDING without legal conclusions.",
+        "Keep provenance/authorship, commercial rights, security review and technical integration NOT_ASSESSED until individual repository-specific gates pass.",
+        "Prioritize rows with null or NOASSERTION licence metadata for explicit review while retaining every repository in the queue.",
+        "Record parent/source relationships and preserve source-inventory/audit provenance.",
+        "Do not inspect/copy source code, modify any fork or upstream, open PRs in forks, write default branches, or enable runtime in this queue-preparation task.",
+        "Keep permitted operations inspect/dry_run only."
+      ],
+      "evidence_refs": [
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/689",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/fork-force-parent-license-audit-20261224/spider-web/fork-force/evidence/parent-source-license-audit-2026-12-24.json",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/spider-web/fork-force/fork-inventory-2026-12-24.json"
+      ],
+      "next_action": "Build the 332-row deterministic review queue and offline coverage validator; keep all rights, provenance, security and integration conclusions NOT_ASSESSED.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
