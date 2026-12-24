@@ -115,10 +115,10 @@ def validate_audit(data: Any) -> list[str]:
     for key, value in expected.items():
         if counts.get(key) != value:
             errors.append(f"counts.{key} must equal {value}")
-    for field, status_field in (
-        ("repository_license", "repository_license_status"),
-        ("parent", "parent_license_status"),
-        ("source", "source_license_status"),
+    for field, status_field, count_key in (
+        ("repository_license", "repository_license_status", "repository_license"),
+        ("parent", "parent_license_status", "parent_license"),
+        ("source", "source_license_status", "source_license"),
     ):
         vals = []
         for row in fetched:
@@ -129,8 +129,8 @@ def validate_audit(data: Any) -> list[str]:
             "unresolved_noassertion": vals.count("UNRESOLVED_NOASSERTION"),
             "pending": vals.count("PENDING"),
         }
-        if counts.get(field) != expected_statuses:
-            errors.append(f"counts.{field} does not reconcile with rows")
+        if counts.get(count_key) != expected_statuses:
+            errors.append(f"counts.{count_key} does not reconcile with rows")
     boundary = data.get("safety_boundary")
     if not isinstance(boundary, dict):
         errors.append("safety_boundary must be an object")
