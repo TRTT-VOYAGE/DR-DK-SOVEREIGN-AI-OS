@@ -83,7 +83,20 @@ The historical control-hub Parent PR #616 is **MERGED** (merge commit `16d86684d
 - Each Child PR must record its own exact head, changed paths, checks, review state and merge outcome.
 - If the parent task is not completed or its required merge/read-back is unclear, stop and mark the dependent Child task BLOCKED / NOT VERIFIED.
 
-## 9. Completion definition
+
+## 9. Evidence-gated compounding generations
+
+The intended lineage shape is **1 Parent → up to 2 Children → up to 4 Grandchildren → up to 8 next-generation tasks**. It is a bounded planning pattern, not a quota.
+
+- A parent may fan out to at most two distinct child tasks only when each has independent scope, acceptance criteria and test evidence.
+- A descendant may start only after its parent Child PR is merged and the exact merge commit is read back from the target default branch.
+- Record one task ID, the parent task ID, the parent's PR URL, and a generation exactly one greater than the parent; include the parent in depends_on.
+- One PR remains one coherent task in one repository. Every descendant passes its own First-Step Gate and exact-head validation.
+- Fewer than two valid follow-ons means fewer PRs. No placeholders, duplicate scopes, count-only commits or forced fan-out.
+- Cross-repository tasks still require the target repository's own governance, privacy and permission gates.
+- No background scheduler, automatic PR generation, automatic merge, deployment or runtime activation is implied.
+
+## 10. Completion definition
 
 A Child PR is implementation-complete only when:
 - required files are present;

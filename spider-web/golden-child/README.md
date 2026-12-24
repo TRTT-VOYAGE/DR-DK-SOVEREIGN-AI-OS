@@ -32,7 +32,7 @@ Implementations must remain bounded by actual GitHub permissions, workflow contr
 - [Current Child manifests](./instances/) — task-linked manifest records for active Golden Child PRs.
 - [Evidence record](./evidence-record.md) — required result labels and evidence fields.
 - [Permanent Mother Task Pool](../mother-task-pool/README.md) — durable task IDs, dependencies, lineage and append-only event history.
-- [Lineage validator](./validate_lineage.py) and [regression tests](./test_validate_lineage.py) — fail-closed checks for Mother/task identity, parent lineage, default-branch ancestry, historical records and non-claims.
+- [Lineage validator](./validate_lineage.py) and [regression tests](./test_validate_lineage.py) — dynamically discover every current DKLP-####.json manifest and First-Step Gate sidecar, bind each gate to its Child PR, and preserve the historical baseline separately.
 - [First-Step Gate evidence](./instances/DKLP-0002.first-step-gate.json) and [schema](./first-step-gate.schema.json) — all ten preflight checks, evidence references and explicit no-merge/no-publish/no-deploy authority.
 
 ## Factory cycle
@@ -44,8 +44,22 @@ Implementations must remain bounded by actual GitHub permissions, workflow contr
 5. Record exact head SHA, changed paths, checks and results.
 6. Fix failures on the same branch and preserve the evidence trail.
 7. Keep historical Parent #616 as the merged control-hub baseline. Use the separate Mother Task Pool PR #682 as the permanent task/evidence index; it is OPEN and must NEVER be merged or closed. It is not a Git parent.
-8. Include the Mother PR URL, one task ID, generation and parent task/PR in each Child manifest. Keep Child PRs open for validation; do not merge without explicit Owner approval.
+8. Include the Mother PR URL, one task ID, generation and parent task/PR in each Child manifest. Keep Child PRs open for validation; merge only under the active Owner delegation after exact-head checks and all GitHub-enforced reviews, branch protections and platform gates pass. Never self-approve or bypass a gate.
 9. Update the Mother Task Pool branch with the Child PR URL and verified state, and update the Child's repository-local evidence record. Do not rely on editing a merged PR.
+
+
+
+## Evidence-gated compounding lineage
+
+The intended growth shape is **1 Parent → up to 2 Children → up to 4 Grandchildren → up to 8 next-generation tasks**. This is a bounded planning pattern, not a PR quota or an automatic generator.
+
+- A parent may produce up to two child tasks only when each has a distinct repository scope, acceptance criteria and independently testable outcome.
+- A merged Child may produce up to two Grandchildren only after its exact source head, merge commit and default-branch read-back are verified and recorded.
+- Each descendant records one task ID, its parent task ID, generation = parent generation + 1, and the parent in its dependency list.
+- Every Child PR remains one coherent task in one repository and passes its own First-Step Gate, exact-head CI and applicable repository policy.
+- If only one real follow-on task exists, create one; if none exists, stop. Never create placeholders, split duplicate work or inflate PR counts to fill a generation.
+- Cross-repository work must independently pass the target repository's governance and privacy gates. A lineage edge is not a technical/API/runtime dependency.
+- This contract does not create background workers, a scheduler, automatic PR fan-out, automatic merge, runtime activation or deployment.
 
 ## Current proof boundary
 
