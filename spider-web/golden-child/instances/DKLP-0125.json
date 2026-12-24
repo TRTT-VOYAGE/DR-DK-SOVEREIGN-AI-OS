@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.1.0",
+  "child_id": "TRTT-DKLP-0125-MERGED-MANIFEST-RECONCILIATION",
+  "owner": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "repository": {
+    "full_name": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "repository_id": 1475803227,
+    "default_branch": "main",
+    "visibility": "public"
+  },
+  "pull_request": {
+    "number": 698,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/698",
+    "base": "main",
+    "head_branch": "fix/dklp-0125-reconcile-merged-lineage-manifest-20261224",
+    "head_sha": null,
+    "state": "open",
+    "merge_commit_sha": null,
+    "merged_at": null
+  },
+  "scope": {
+    "summary": "Reconcile DKLP-0124's stale open-state lineage manifest with the verified merged metadata for Child PR #697.",
+    "changed_paths": [
+      "spider-web/golden-child/instances/DKLP-0124.json",
+      "spider-web/golden-child/instances/DKLP-0125.json",
+      "spider-web/golden-child/instances/DKLP-0125.first-step-gate.json"
+    ],
+    "dependency_edges": []
+  },
+  "evidence": {
+    "checks": [
+      {
+        "name": "Parent Child PR #697 exact merged metadata",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697"
+      },
+      {
+        "name": "Post-merge Auto-Pilot",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677494651"
+      },
+      {
+        "name": "Automatic Pages build/deployment",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677492186"
+      },
+      {
+        "name": "DKLP-0125 exact-head validation",
+        "status": "NOT TESTED",
+        "url": null
+      }
+    ],
+    "runtime": "NOT TESTED",
+    "deployment": "NOT TESTED"
+  },
+  "boundaries": {
+    "private_data_excluded": true,
+    "secrets_excluded": true,
+    "default_branch_write": false,
+    "force_push": false,
+    "production_activation": false
+  },
+  "task_lineage": {
+    "record_kind": "CURRENT",
+    "mother_task_pool_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+    "task_id": "DKLP-0125",
+    "parent_task_id": "DKLP-0124",
+    "generation": 9,
+    "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697"
+  }
+}

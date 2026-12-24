@@ -14,10 +14,10 @@
     "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697",
     "base": "main",
     "head_branch": "feat/dklp-0124-dynamic-golden-child-lineage-20261224",
-    "head_sha": null,
-    "state": "open",
-    "merge_commit_sha": null,
-    "merged_at": null
+    "head_sha": "1599f842c133941027d1b971a199117893ff3c4f",
+    "state": "merged",
+    "merge_commit_sha": "f77a5786986d9433908277f68fde8d6111cc40ef",
+    "merged_at": "2026-12-24T22:21:33Z"
   },
   "scope": {
     "summary": "Generalize Golden Child lineage validation to discover every current Child manifest and First-Step Gate, correct the merged DKLP-0118 read-back, and define bounded evidence-gated compounding generations.",
@@ -48,6 +48,21 @@
         "name": "Exact-head GitHub Actions checks",
         "status": "NOT TESTED",
         "url": null
+      },
+      {
+        "name": "Exact-head CI and independent review",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/697"
+      },
+      {
+        "name": "Post-merge read-only Auto-Pilot",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677494651"
+      },
+      {
+        "name": "Preconfigured GitHub Pages automatic build/deployment",
+        "status": "PASS",
+        "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/actions/runs/51677492186"
       }
     ],
     "runtime": "NOT TESTED",
