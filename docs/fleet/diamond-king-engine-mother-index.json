@@ -6,7 +6,7 @@
   "control_repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
   "parent_mother_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/649",
   "snapshot_at": "2026-12-24",
-  "scope_note": "This is a batch index of thirteen repository-specific Mother PRs, not a complete fleet inventory or proof of 104/104 onboarding.",
+  "scope_note": "This is a batch index of twenty repository-specific Mother PRs, including seven Owner-controlled upstream forks registered as metadata-only nodes. It is not a complete fleet inventory or proof of 104/104 onboarding.",
   "inventory_snapshot": {
     "source": "GitHub connected-account repository listing, owner TRTT-VOYAGE, page_size 100, page_offset 0",
     "accessible_repositories": 100,
@@ -17,8 +17,8 @@
     "target_completion": "NOT VERIFIED"
   },
   "totals": {
-    "mother_prs": 13,
-    "merged": 10,
+    "mother_prs": 20,
+    "merged": 17,
     "open": 3,
     "closed_unmerged": 0
   },
@@ -499,6 +499,272 @@
         "owner_gate": "OWNER_REVIEW_REQUIRED"
       },
       "licence": "NOT FOUND — source reuse BLOCKED"
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/Agent-Reach",
+        "repository_id": 1508509394,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "Panniantong/Agent-Reach"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/Agent-Reach/pull/1",
+        "title": "docs(engine): register Agent Reach fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "66fed6bde21e879b050f289fb97a1d3ff68403b0",
+        "merge_commit_sha": "3e4e891a0496e9dbdc542caa37b7cd5c72308305"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork; no upstream source copied."
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/app-store-compliance",
+        "repository_id": 1473788591,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "mjmirza/app-store-compliance"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/app-store-compliance/pull/2",
+        "title": "docs(engine): register App Store Compliance fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "23e022f98fad4eec95b7b8bc6aee5d1b8ced16c2",
+        "merge_commit_sha": "16d67c7bdf023b8e2e16a209237974e60fd18579"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "OpenRoots Agent License 2.3",
+      "provenance": "Owner-controlled fork; no upstream source copied."
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/aureuserp",
+        "repository_id": 1508513094,
+        "visibility": "public",
+        "default_branch": "master",
+        "fork": true,
+        "upstream_repository": "aureuserp/aureuserp"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/aureuserp/pull/1",
+        "title": "docs(engine): register AureusERP fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "980fb2d360aebab7e5813847988866ccdec83baf",
+        "merge_commit_sha": "8173ad95c17ea8a743427f9c9dcf0bda3825ea37"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork; README and agent-guidance framework versions conflict and are recorded as unresolved."
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/autoclip",
+        "repository_id": 1473790592,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "zhouxiaoka/autoclip"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/autoclip/pull/2",
+        "title": "docs(engine): register AutoClip fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "15946fd3fff71b6785c4419940095108193e421f",
+        "merge_commit_sha": "83d764e10e65cda39580c4cb25740698c91a7d9c"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "MIT",
+      "provenance": "Owner-controlled fork; no upstream source copied."
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/bengalgram-ai-automation",
+        "repository_id": 1475778015,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "zenjahid/bengalgram-ai-automation"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/bengalgram-ai-automation/pull/1",
+        "title": "docs(engine): register BengalGram fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "603b7b535ab99c317d0a29754782a889cd3ef942",
+        "merge_commit_sha": "a3322def1da506a6adbc71dc84849bdadd7d4feb"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "NOT FOUND — source reuse BLOCKED",
+      "provenance": "Owner-controlled fork; no upstream source copied."
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/crm",
+        "repository_id": 1508514306,
+        "visibility": "public",
+        "default_branch": "develop",
+        "fork": true,
+        "upstream_repository": "frappe/crm"
+      },
+      "mother_pr": {
+        "number": 1,
+        "url": "https://github.com/TRTT-VOYAGE/crm/pull/1",
+        "title": "docs(engine): register Frappe CRM fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "9ed23fe89528a5e2007f7aefcc7713789676344b",
+        "merge_commit_sha": "584f0c2a8e9d72feac549ad150e9b15c4c05a9d6"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "AGPL-3.0",
+      "provenance": "Owner-controlled fork; no upstream source or customer data copied."
+    },
+    {
+      "repository": {
+        "full_name": "TRTT-VOYAGE/DeepTutor",
+        "repository_id": 1473796982,
+        "visibility": "public",
+        "default_branch": "main",
+        "fork": true,
+        "upstream_repository": "HKUDS/DeepTutor"
+      },
+      "mother_pr": {
+        "number": 2,
+        "url": "https://github.com/TRTT-VOYAGE/DeepTutor/pull/2",
+        "title": "docs(engine): register DeepTutor fork as a Mother node",
+        "state": "merged",
+        "head_branch": "docs/diamond-king-engine-mother-record-20261224",
+        "head_sha": "97dc5ac3334c77adc449b9cf3821745ff9227a69",
+        "merge_commit_sha": "b4699b23be5af65145bdefdde80b07b59f3dd65b"
+      },
+      "scope": {
+        "changed_paths": [
+          "docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md"
+        ],
+        "relationship": "portfolio_metadata_only",
+        "technical_dependency": "NOT VERIFIED"
+      },
+      "evidence": {
+        "readme": "PASS",
+        "duplicate_search": "PASS",
+        "workflow_runs": [],
+        "commit_statuses": [],
+        "reviews": [],
+        "automated_tests": "NOT TESTED",
+        "branch_protection": "NOT VERIFIED",
+        "post_merge_readback": "PASS"
+      },
+      "licence": "Apache-2.0",
+      "provenance": "Owner-controlled fork; no upstream source or learner data copied."
     }
   ]
 }
