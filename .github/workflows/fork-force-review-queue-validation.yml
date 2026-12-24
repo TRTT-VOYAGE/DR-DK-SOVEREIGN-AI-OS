@@ -1,0 +1,28 @@
+name: FORK_FORCE Review Queue Validation
+on:
+  pull_request:
+    paths:
+      - "spider-web/fork-force/review-queue-2026-12-24.json"
+      - "spider-web/fork-force/validation/validate_review_queue.py"
+      - "spider-web/fork-force/tests/test_validate_review_queue.py"
+      - ".github/workflows/fork-force-review-queue-validation.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "spider-web/fork-force/review-queue-2026-12-24.json"
+      - "spider-web/fork-force/validation/validate_review_queue.py"
+      - "spider-web/fork-force/tests/test_validate_review_queue.py"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate 332-row review queue
+        run: python spider-web/fork-force/validation/validate_review_queue.py
+      - name: Run regression tests
+        run: python -m unittest discover -s spider-web/fork-force/tests -p "test_validate_review_queue.py" -v
