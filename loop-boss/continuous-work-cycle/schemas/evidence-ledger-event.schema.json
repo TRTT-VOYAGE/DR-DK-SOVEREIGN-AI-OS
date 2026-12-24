@@ -73,6 +73,7 @@
     "status": {
       "enum": [
         "PASS",
+        "IN_PROGRESS",
         "FAIL",
         "NOT TESTED",
         "NOT VERIFIED",
