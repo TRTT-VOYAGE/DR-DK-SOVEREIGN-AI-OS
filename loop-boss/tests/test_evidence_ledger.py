@@ -87,6 +87,15 @@ class EvidenceLedgerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "hash mismatch"):
                 read_ledger(path)
 
+    def test_malformed_event_id_is_reported_without_crashing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "ledger.jsonl"
+            append_event(path, self.payload())
+            events = read_ledger(path)
+            altered = dict(events[0])
+            altered["event_id"] = ["not", "hashable"]
+            self.assertTrue(any("event_id must be non-empty" in item for item in validate_events([altered])))
+
     def test_identity_change_and_duplicate_operation_are_detected(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "ledger.jsonl"
