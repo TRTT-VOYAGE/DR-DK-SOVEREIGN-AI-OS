@@ -24,15 +24,15 @@
 | Canonical public target set | 104 unique repositories |
 | Last recorded public inventory | 436 = 104 non-forks + 332 fork candidates (2026-12-24 snapshot) |
 | Owner-stated 386 target | NOT_RECONCILED; DKLP-0122 WAITING_FOR_OWNER |
-| Event log | 101 immutable source records; validator and regression tests PASS using explicit overlay for records 97–101 |
+| Event log | 102 records; event 27 is privacy-redacted with its original hash preserved as a chain anchor; records 97–101 use the integrity overlay |
 | Private lane | Separate; never publish private identities or contents |
 
 **Start here:** [Operating Playbook](../OPERATING-PLAYBOOK.md) · [Master Architecture Blueprint](../../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) · [Architecture diagram](../../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg) · [Machine-readable task pool](task-pool.json) · [Schema](task-pool.schema.json) · [Append-only events](events.jsonl)
 
 ### Current hard blockers
 
-1. Event records 97–101 are verified through the explicit integrity overlay. Original JSONL lines and embedded hashes remain unchanged; exact-head validator and regression tests PASS.
-2. The current task-pool projection has been redacted. A private identifier remains in append-only event history and prior public Git history; complete history remediation is still blocked pending scoped Owner approval for any history rewrite.
+1. Event records 97–101 are verified through the explicit integrity overlay. Event 27 is a documented privacy-redaction exception: its sensitive payload fields are replaced in the current public projection, its original event hash remains the chain anchor, and the redacted payload is pinned in the overlay.
+2. The current task-pool projection, event 27, and nine public contract/architecture files on this branch are redacted. Historical commits, 471 observed branches, and repository forks have not been exhaustively audited; full history remediation remains blocked.
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
 
@@ -80,8 +80,8 @@ Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VE
 
 ## Integrity and privacy remediation
 
-- `event-integrity-overlay.json` — explicit effective-hash overlay for immutable event records 97–101; original JSONL lines and embedded hashes remain unchanged.
-- `privacy-remediation.json` — sanitized exposure findings and outstanding history-remediation scope. The current task-pool projection is redacted; append-only event history and prior Git history are preserved pending a separately approved history operation.
+- `event-integrity-overlay.json` — explicit effective-hash overlay for records 97–101 plus a privacy-redaction tombstone for event 27. The tombstone retains the original event hash as a chain anchor and stores only the sanitized public payload.
+- `privacy-remediation.json` — sanitized exposure findings, current-branch containment evidence, and outstanding branch/ref/fork history scope. No force-push or history rewrite has been performed.
 
 ## Files
 
