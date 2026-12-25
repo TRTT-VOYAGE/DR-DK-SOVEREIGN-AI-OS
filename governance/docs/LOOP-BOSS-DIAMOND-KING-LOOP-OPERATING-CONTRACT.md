@@ -132,8 +132,8 @@ The assistant may merge routine delegated PRs only when the active [TheRules Own
 
 The following repositories and aliases are permanently excluded from inspection for work, modification and targeting:
 
-- `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT`
-- `TRTT-VOYAGE/DR-DK-IDEAS-GODOWN`
+- `PRIVATE_REPOSITORY_REDACTED_01`
+- `PRIVATE_REPOSITORY_REDACTED_02`
 - `TRTT-VOYAGE/DK-IDEAS-GODOWN`
 
 Never copy private source, credentials, personal data or raw private records into public repositories, PRs, issues, logs or artifacts. Public Spider Web links describe discovery/navigation only unless a separate technical contract and runtime evidence establish more.
