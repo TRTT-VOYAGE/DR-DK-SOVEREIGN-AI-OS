@@ -733,7 +733,7 @@ For each Fork, record:
 ### Required order
 
 1. Complete and verify the full Spider Web inventory and lineage for all Forks.
-2. Reconcile all LIVE / WAITING / BLOCKED states in this Mother v2 ledger and the Continuation ledger.
+2. Reconcile all LIVE / WAITING / BLOCKED states in this Mother v3 successor index (#703) and the Continuation ledger.
 3. Report completion to the Owner and wait.
 4. Begin Fork-care work only after the Owner gives the next instruction.
 
@@ -747,5 +747,5 @@ For each Fork, record:
 - Merge count for this workflow: **0**.
 - Count check: **90 LIVE + 229 WAITING + 13 BLOCKED = 332 total Forks**.
 
-The 30 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
+The 90 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
 
