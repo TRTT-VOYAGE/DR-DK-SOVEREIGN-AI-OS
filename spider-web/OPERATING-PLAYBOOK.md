@@ -145,8 +145,8 @@ The remaining count is calculated only from a freshly verified denominator and O
 
 ## 12. Current pre-promotion blockers — 2026-12-25
 
-1. **Mother event-chain validation FAIL.** The current `Permanent Mother Task Pool Validation` run `51693750178` failed because event lines 97–101 have SHA-256 event-hash mismatches. The regression-test step was skipped. Do not append events or begin cross-repository PR creation until this is repaired through a controlled, auditable process and the validator passes on the exact new head.
-2. **Public-ledger privacy review required.** A read-only audit found private repository identifiers in existing public task/event records. They are not repeated in this playbook. Do not copy them into new public material. Resolve with an Owner-approved, history-safe remediation plan; do not silently rewrite the append-only event log.
+1. **Mother event-chain validation — RESOLVED THROUGH EXPLICIT OVERLAY.** Records 97–101 are verified through `event-integrity-overlay.json`; the source event log and embedded hashes remain unchanged. Exact-head validator and regression tests passed on head `f95c8cf9f6a3a0cef58b3f8f9eb6961e7f75f67b`.
+2. **Public-ledger privacy review — BLOCKED.** The current task-pool projection is sanitized, but one private repository identifier remains in append-only `events.jsonl` line 27 and prior public Git history has not yet been exhaustively audited. No history rewrite or force-push has been performed. Keep Master Promote blocked pending a scoped, approved history-remediation operation.
 
 These blockers do not erase the useful architecture or task records; they mean the master promotion is **PREPARED BUT NOT CLEARED TO EXECUTE**.
 
