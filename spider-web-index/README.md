@@ -758,5 +758,5 @@ For each Fork, record:
 - Merge count for this workflow: **0**.
 - Count check: **91 LIVE + 228 WAITING + 13 BLOCKED = 332 total Forks**.
 
-The 90 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
+The 91 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
 
