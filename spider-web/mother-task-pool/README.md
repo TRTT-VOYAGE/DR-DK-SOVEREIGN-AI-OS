@@ -4,7 +4,39 @@
 **AI engineering partner:** DIAMOND KING ASSISTANT  
 **Repository:** TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE  
 **Registry ID:** `DKLP-20261224-001`  
-**Current promotion:** `T-16`
+**Current task-pool promotion marker:** `T-16` — do not increment without an Owner promotion command.
+
+## Current Operator Control Panel — 2026-12-25
+
+**Mode:** PREPARED — AWAITING OWNER MASTER PROMOTION  
+**Activation command:** `MASTER PROMOTE` (বাংলা alias: `মাস্টার প্রমোট`)  
+**Next finite cycle:** `CONTINUE`  
+**Execution status:** BLOCKED until the hard preflight blockers in [the Operating Playbook](../OPERATING-PLAYBOOK.md) are resolved and exact-head validation passes. No cross-repository PR work has started from this preparation update.
+
+| Control | Current rule / evidence |
+|---|---|
+| LOOP | Owner's four-step INSPECT → BUILD → RECORD → STOP |
+| Batch | Up to 15 verified eligible repositories; independent work may be parallel/interleaved |
+| PR lifecycle | OPENED → REVIEW → TEST → ELIGIBLE FOR OWNER APPROVAL → OWNER-ONLY MERGE |
+| Assistant limit | Stage 4; stop and wait |
+| Mother #682 | OPEN / NEVER MERGE / NEVER CLOSE |
+| Task records | 125; status counts: DONE=34, ACTIVE=2, QUEUED=86, BLOCKED=2, WAITING_FOR_OWNER=1 |
+| Canonical public target set | 104 unique repositories |
+| Last recorded public inventory | 436 = 104 non-forks + 332 fork candidates (2026-12-24 snapshot) |
+| Owner-stated 386 target | NOT_RECONCILED; DKLP-0122 WAITING_FOR_OWNER |
+| Event log | 101 records; validation FAIL on lines 97–101; do not append until repaired and validated |
+| Private lane | Separate; never publish private identities or contents |
+
+**Start here:** [Operating Playbook](../OPERATING-PLAYBOOK.md) · [Master Architecture Blueprint](../../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) · [Architecture diagram](../../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg) · [Machine-readable task pool](task-pool.json) · [Schema](task-pool.schema.json) · [Append-only events](events.jsonl)
+
+### Current hard blockers
+
+1. Permanent Mother Task Pool Validation failed on current head because event lines 97–101 have event-hash mismatches; the regression-test step was skipped.
+2. Existing public task/event history contains private repository identifiers. Do not repeat them in new public records; privacy remediation requires an Owner-approved, history-safe plan.
+
+The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
+
+---
 
 ## Purpose
 
