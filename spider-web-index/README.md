@@ -172,23 +172,23 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/CLI-Anything` — [PR #2](https://github.com/TRTT-VOYAGE/CLI-Anything/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/COMP3206MachineLearningLabs`
 - **FORK / WAITING** — `TRTT-VOYAGE/CS-Notes`
-- **FORK / WAITING** — `TRTT-VOYAGE/Casper`
+- **FORK / LIVE** — `TRTT-VOYAGE/Casper` — [PR #2](https://github.com/TRTT-VOYAGE/Casper/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/Claude-BugHunter`
 - **FORK / WAITING** — `TRTT-VOYAGE/Complete-Python-3-Bootcamp`
 - **FORK / WAITING** — `TRTT-VOYAGE/DO180-apps`
 - **FORK / WAITING** — `TRTT-VOYAGE/Decepticon`
 - **FORK / WAITING** — `TRTT-VOYAGE/DeepInfer`
 - **FORK / WAITING** — `TRTT-VOYAGE/DeepSelect`
-- **FORK / WAITING** — `TRTT-VOYAGE/DeepTutor`
+- **FORK / LIVE** — `TRTT-VOYAGE/DeepTutor` — [PR #3](https://github.com/TRTT-VOYAGE/DeepTutor/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/DefinitelyTyped`
 - **FORK / WAITING** — `TRTT-VOYAGE/DeskcommCRM`
-- **FORK / WAITING** — `TRTT-VOYAGE/DietPi`
+- **FORK / LIVE** — `TRTT-VOYAGE/DietPi` — [PR #2](https://github.com/TRTT-VOYAGE/DietPi/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/ECC`
 - **FORK / WAITING** — `TRTT-VOYAGE/ExData_Plotting1`
 - **FORK / WAITING** — `TRTT-VOYAGE/GNM`
 - **FORK / LIVE** — `TRTT-VOYAGE/Ghost-Downloader-3` — [PR #2](https://github.com/TRTT-VOYAGE/Ghost-Downloader-3/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/HTMLpaper`
-- **FORK / WAITING** — `TRTT-VOYAGE/IPSender`
+- **FORK / LIVE** — `TRTT-VOYAGE/IPSender` — [PR #2](https://github.com/TRTT-VOYAGE/IPSender/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/InvoicePlane`
 - **FORK / WAITING** — `TRTT-VOYAGE/JavaGuide`
 - **FORK / WAITING** — `TRTT-VOYAGE/JavaScript30`
@@ -196,7 +196,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/LibreTV`
 - **FORK / WAITING** — `TRTT-VOYAGE/MoonTV`
 - **FORK / WAITING** — `TRTT-VOYAGE/NextChat`
-- **FORK / WAITING** — `TRTT-VOYAGE/OpenMausBot`
+- **FORK / LIVE** — `TRTT-VOYAGE/OpenMausBot` — [PR #3](https://github.com/TRTT-VOYAGE/OpenMausBot/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/Premium-blogger-templates` — [PR #2](https://github.com/TRTT-VOYAGE/Premium-blogger-templates/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/ProgrammingAssignment2` — [PR #2](https://github.com/TRTT-VOYAGE/ProgrammingAssignment2/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/Python`
@@ -229,15 +229,15 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/agent_skills`
 - **FORK / WAITING** — `TRTT-VOYAGE/agentfinder-catalog`
 - **FORK / WAITING** — `TRTT-VOYAGE/akaunting`
-- **FORK / WAITING** — `TRTT-VOYAGE/analytics`
+- **FORK / LIVE** — `TRTT-VOYAGE/analytics` — [PR #2](https://github.com/TRTT-VOYAGE/analytics/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/angular`
 - **FORK / WAITING** — `TRTT-VOYAGE/ant-design`
-- **FORK / WAITING** — `TRTT-VOYAGE/app-store-compliance`
+- **FORK / LIVE** — `TRTT-VOYAGE/app-store-compliance` — [PR #3](https://github.com/TRTT-VOYAGE/app-store-compliance/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/assembly-and-c`
 - **FORK / WAITING** — `TRTT-VOYAGE/astro-paper`
 - **FORK / WAITING** — `TRTT-VOYAGE/aureuserp`
 - **FORK / WAITING** — `TRTT-VOYAGE/auto-registrar`
-- **FORK / WAITING** — `TRTT-VOYAGE/autoclip`
+- **FORK / LIVE** — `TRTT-VOYAGE/autoclip` — [PR #3](https://github.com/TRTT-VOYAGE/autoclip/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/avatar-service` — [PR #2](https://github.com/TRTT-VOYAGE/avatar-service/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/awesome`
 - **FORK / LIVE** — `TRTT-VOYAGE/awesome-cheatsheet` — [PR #2](https://github.com/TRTT-VOYAGE/awesome-cheatsheet/pull/2)
@@ -267,10 +267,10 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/claw-code`
 - **FORK / WAITING** — `TRTT-VOYAGE/cli`
 - **FORK / WAITING** — `TRTT-VOYAGE/closure-compiler`
-- **FORK / WAITING** — `TRTT-VOYAGE/cluster-api`
+- **FORK / LIVE** — `TRTT-VOYAGE/cluster-api` — [PR #2](https://github.com/TRTT-VOYAGE/cluster-api/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/code-catalog-python` — [PR #2](https://github.com/TRTT-VOYAGE/code-catalog-python/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/codex-autorunner`
-- **FORK / WAITING** — `TRTT-VOYAGE/coding-interview-university`
+- **FORK / LIVE** — `TRTT-VOYAGE/coding-interview-university` — [PR #2](https://github.com/TRTT-VOYAGE/coding-interview-university/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/computer-science-flash-cards` — [PR #2](https://github.com/TRTT-VOYAGE/computer-science-flash-cards/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/context-mode`
 - **FORK / WAITING** — `TRTT-VOYAGE/convert2mermaid`
@@ -282,7 +282,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/crm`
 - **FORK / WAITING** — `TRTT-VOYAGE/css-exercises`
 - **FORK / WAITING** — `TRTT-VOYAGE/daily_stock_analysis`
-- **FORK / WAITING** — `TRTT-VOYAGE/datasharing`
+- **FORK / LIVE** — `TRTT-VOYAGE/datasharing` — [PR #2](https://github.com/TRTT-VOYAGE/datasharing/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/deepseek-harness`
 - **FORK / WAITING** — `TRTT-VOYAGE/deepseek-recipe`
 - **FORK / WAITING** — `TRTT-VOYAGE/demand`
@@ -290,7 +290,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/deployment-tracker`
 - **FORK / WAITING** — `TRTT-VOYAGE/developer-roadmap`
 - **FORK / WAITING** — `TRTT-VOYAGE/device-infra`
-- **FORK / WAITING** — `TRTT-VOYAGE/diagram-design`
+- **FORK / LIVE** — `TRTT-VOYAGE/diagram-design` — [PR #3](https://github.com/TRTT-VOYAGE/diagram-design/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/dify`
 - **FORK / LIVE** — `TRTT-VOYAGE/digraph-degree-distribution` — [PR #2](https://github.com/TRTT-VOYAGE/digraph-degree-distribution/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/dio-lab-open-source`
@@ -305,10 +305,10 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/element-bend-libs`
 - **FORK / LIVE** — `TRTT-VOYAGE/employee-switching` — [PR #2](https://github.com/TRTT-VOYAGE/employee-switching/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/enums`
-- **FORK / WAITING** — `TRTT-VOYAGE/erp-api`
-- **FORK / WAITING** — `TRTT-VOYAGE/erp-cleaner`
+- **FORK / LIVE** — `TRTT-VOYAGE/erp-api` — [PR #3](https://github.com/TRTT-VOYAGE/erp-api/pull/3)
+- **FORK / LIVE** — `TRTT-VOYAGE/erp-cleaner` — [PR #3](https://github.com/TRTT-VOYAGE/erp-cleaner/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-pdf-invoice` — [PR #2](https://github.com/TRTT-VOYAGE/erp-pdf-invoice/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/erp-utils`
+- **FORK / LIVE** — `TRTT-VOYAGE/erp-utils` — [PR #3](https://github.com/TRTT-VOYAGE/erp-utils/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/erpnext`
 - **FORK / WAITING** — `TRTT-VOYAGE/espocrm`
 - **FORK / WAITING** — `TRTT-VOYAGE/eu-air-traffic`
@@ -322,11 +322,11 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/free-programming-books`
 - **FORK / WAITING** — `TRTT-VOYAGE/free-programming-books-zh_CN`
 - **FORK / WAITING** — `TRTT-VOYAGE/freeCodeCamp`
-- **FORK / WAITING** — `TRTT-VOYAGE/freeradius-server`
-- **FORK / WAITING** — `TRTT-VOYAGE/gatherpress`
+- **FORK / LIVE** — `TRTT-VOYAGE/freeradius-server` — [PR #2](https://github.com/TRTT-VOYAGE/freeradius-server/pull/2)
+- **FORK / LIVE** — `TRTT-VOYAGE/gatherpress` — [PR #2](https://github.com/TRTT-VOYAGE/gatherpress/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/gauzy`
 - **FORK / WAITING** — `TRTT-VOYAGE/generative-ai-for-beginners`
-- **FORK / WAITING** — `TRTT-VOYAGE/genomic-read-matching`
+- **FORK / LIVE** — `TRTT-VOYAGE/genomic-read-matching` — [PR #3](https://github.com/TRTT-VOYAGE/genomic-read-matching/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/gh-aw`
 - **FORK / WAITING** — `TRTT-VOYAGE/gh-aw-firewall`
 - **FORK / WAITING** — `TRTT-VOYAGE/gh-aw-mcpg`
@@ -339,7 +339,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/goonami-scanner`
 - **FORK / WAITING** — `TRTT-VOYAGE/gpui`
 - **FORK / WAITING** — `TRTT-VOYAGE/guava`
-- **FORK / WAITING** — `TRTT-VOYAGE/hallmark`
+- **FORK / LIVE** — `TRTT-VOYAGE/hallmark` — [PR #2](https://github.com/TRTT-VOYAGE/hallmark/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/herb`
 - **FORK / WAITING** — `TRTT-VOYAGE/hermes-agent`
 - **FORK / WAITING** — `TRTT-VOYAGE/horologist`
@@ -347,7 +347,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/immers`
 - **FORK / LIVE** — `TRTT-VOYAGE/impeccable` — [PR #2](https://github.com/TRTT-VOYAGE/impeccable/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/infisical`
-- **FORK / WAITING** — `TRTT-VOYAGE/instagram-agent-skill`
+- **FORK / LIVE** — `TRTT-VOYAGE/instagram-agent-skill` — [PR #3](https://github.com/TRTT-VOYAGE/instagram-agent-skill/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/intern-backend-practise`
 - **FORK / WAITING** — `TRTT-VOYAGE/ipaddr`
 - **FORK / WAITING** — `TRTT-VOYAGE/it-cert-automation-practice`
@@ -359,12 +359,12 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/kickstart.nvim`
 - **FORK / WAITING** — `TRTT-VOYAGE/ksp`
 - **FORK / WAITING** — `TRTT-VOYAGE/kubernetes`
-- **FORK / WAITING** — `TRTT-VOYAGE/kubevirt`
+- **FORK / LIVE** — `TRTT-VOYAGE/kubevirt` — [PR #2](https://github.com/TRTT-VOYAGE/kubevirt/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/langextract`
 - **FORK / WAITING** — `TRTT-VOYAGE/laravel-crm`
-- **FORK / WAITING** — `TRTT-VOYAGE/last30days-skill`
+- **FORK / LIVE** — `TRTT-VOYAGE/last30days-skill` — [PR #3](https://github.com/TRTT-VOYAGE/last30days-skill/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/lean-virtio`
-- **FORK / WAITING** — `TRTT-VOYAGE/lecture-reference`
+- **FORK / LIVE** — `TRTT-VOYAGE/lecture-reference` — [PR #2](https://github.com/TRTT-VOYAGE/lecture-reference/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/lightflow`
 - **FORK / WAITING** — `TRTT-VOYAGE/linkedom`
 - **FORK / WAITING** — `TRTT-VOYAGE/linux`
@@ -390,7 +390,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/nanoclaw`
 - **FORK / WAITING** — `TRTT-VOYAGE/newspaper-bot-tg`
 - **FORK / WAITING** — `TRTT-VOYAGE/next.js`
-- **FORK / WAITING** — `TRTT-VOYAGE/nginx`
+- **FORK / LIVE** — `TRTT-VOYAGE/nginx` — [PR #2](https://github.com/TRTT-VOYAGE/nginx/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/nocobase`
 - **FORK / WAITING** — `TRTT-VOYAGE/node`
 - **FORK / WAITING** — `TRTT-VOYAGE/octocat.github.io`
@@ -402,7 +402,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/opencode`
 - **FORK / WAITING** — `TRTT-VOYAGE/opencv`
 - **FORK / WAITING** — `TRTT-VOYAGE/opensre`
-- **FORK / WAITING** — `TRTT-VOYAGE/openvino`
+- **FORK / LIVE** — `TRTT-VOYAGE/openvino` — [PR #2](https://github.com/TRTT-VOYAGE/openvino/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/openworker`
 - **FORK / WAITING** — `TRTT-VOYAGE/or-tools`
 - **FORK / WAITING** — `TRTT-VOYAGE/orca`
@@ -439,8 +439,8 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/santa-tracker-web`
 - **FORK / WAITING** — `TRTT-VOYAGE/scientist`
 - **FORK / WAITING** — `TRTT-VOYAGE/scikit-learn`
-- **FORK / WAITING** — `TRTT-VOYAGE/security-audit-skill`
-- **FORK / WAITING** — `TRTT-VOYAGE/seeder`
+- **FORK / LIVE** — `TRTT-VOYAGE/security-audit-skill` — [PR #3](https://github.com/TRTT-VOYAGE/security-audit-skill/pull/3)
+- **FORK / LIVE** — `TRTT-VOYAGE/seeder` — [PR #3](https://github.com/TRTT-VOYAGE/seeder/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/sentiment-classifier-service` — [PR #2](https://github.com/TRTT-VOYAGE/sentiment-classifier-service/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/sherlock`
 - **FORK / WAITING** — `TRTT-VOYAGE/simple-java-maven-app`
@@ -453,7 +453,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/stable-diffusion-webui`
 - **FORK / WAITING** — `TRTT-VOYAGE/startbootstrap-agency`
 - **FORK / WAITING** — `TRTT-VOYAGE/stimulus`
-- **FORK / WAITING** — `TRTT-VOYAGE/stitch-skills`
+- **FORK / LIVE** — `TRTT-VOYAGE/stitch-skills` — [PR #3](https://github.com/TRTT-VOYAGE/stitch-skills/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/styleguide`
 - **FORK / LIVE** — `TRTT-VOYAGE/superpowers` — [PR #2](https://github.com/TRTT-VOYAGE/superpowers/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/swot`
@@ -479,7 +479,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/tunix`
 - **FORK / WAITING** — `TRTT-VOYAGE/tutorials`
 - **FORK / WAITING** — `TRTT-VOYAGE/twenty`
-- **FORK / WAITING** — `TRTT-VOYAGE/undici`
+- **FORK / LIVE** — `TRTT-VOYAGE/undici` — [PR #2](https://github.com/TRTT-VOYAGE/undici/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/unsloth`
 - **FORK / WAITING** — `TRTT-VOYAGE/varar`
 - **FORK / WAITING** — `TRTT-VOYAGE/vscode`
@@ -490,7 +490,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/websites`
 - **FORK / WAITING** — `TRTT-VOYAGE/works`
 - **FORK / WAITING** — `TRTT-VOYAGE/worldmonitor`
-- **FORK / WAITING** — `TRTT-VOYAGE/wp-erp`
+- **FORK / LIVE** — `TRTT-VOYAGE/wp-erp` — [PR #3](https://github.com/TRTT-VOYAGE/wp-erp/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/zx`
 
 ### Counts
@@ -557,6 +557,56 @@ Selection order: latest repository `updated_at` first; alphabetical name only as
 
 ---
 
+## Fork web — Batch 2 (30/332)
+
+All 30 child PRs were verified OPEN and unmerged in their own `TRTT-VOYAGE/<fork>` repositories. Existing valid OPEN PRs were reused where already present; two missing nodes were created. Every PR body links to successor Mother #703 and its direct parent. Each node is documentation-only; no code care, test, runtime integration, or deployment is claimed. No upstream PRs were opened.
+
+| Child repository | Child PR | Status | Direct parent |
+|---|---:|---|---|
+| [`instagram-agent-skill`](https://github.com/TRTT-VOYAGE/instagram-agent-skill) | [#3](https://github.com/TRTT-VOYAGE/instagram-agent-skill/pull/3) | OPEN / UNMERGED | [TRTT-VOYAGE-ALL-BACK-UP #14](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/pull/14) |
+| [`autoclip`](https://github.com/TRTT-VOYAGE/autoclip) | [#3](https://github.com/TRTT-VOYAGE/autoclip/pull/3) | OPEN / UNMERGED | [TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION #13](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION/pull/13) |
+| [`security-audit-skill`](https://github.com/TRTT-VOYAGE/security-audit-skill) | [#3](https://github.com/TRTT-VOYAGE/security-audit-skill/pull/3) | OPEN / UNMERGED | [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6- #385](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/385) |
+| [`diagram-design`](https://github.com/TRTT-VOYAGE/diagram-design) | [#3](https://github.com/TRTT-VOYAGE/diagram-design/pull/3) | OPEN / UNMERGED | [trtt-erp-crm-business-platform #7](https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/7) |
+| [`last30days-skill`](https://github.com/TRTT-VOYAGE/last30days-skill) | [#3](https://github.com/TRTT-VOYAGE/last30days-skill/pull/3) | OPEN / UNMERGED | [trtt-blogger-publishing-automation #6](https://github.com/TRTT-VOYAGE/trtt-blogger-publishing-automation/pull/6) |
+| [`stitch-skills`](https://github.com/TRTT-VOYAGE/stitch-skills) | [#3](https://github.com/TRTT-VOYAGE/stitch-skills/pull/3) | OPEN / UNMERGED | [trtt-proofdesk #6](https://github.com/TRTT-VOYAGE/trtt-proofdesk/pull/6) |
+| [`app-store-compliance`](https://github.com/TRTT-VOYAGE/app-store-compliance) | [#3](https://github.com/TRTT-VOYAGE/app-store-compliance/pull/3) | OPEN / UNMERGED | [TRTT-Spider-SEO-Portal #5](https://github.com/TRTT-VOYAGE/TRTT-Spider-SEO-Portal/pull/5) |
+| [`DeepTutor`](https://github.com/TRTT-VOYAGE/DeepTutor) | [#3](https://github.com/TRTT-VOYAGE/DeepTutor/pull/3) | OPEN / UNMERGED | [DR-DK-SAAS-NEW #43](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/43) |
+| [`OpenMausBot`](https://github.com/TRTT-VOYAGE/OpenMausBot) | [#3](https://github.com/TRTT-VOYAGE/OpenMausBot/pull/3) | OPEN / UNMERGED | [trtt-free-programming-learning-platform #6](https://github.com/TRTT-VOYAGE/trtt-free-programming-learning-platform/pull/6) |
+| [`wp-erp`](https://github.com/TRTT-VOYAGE/wp-erp) | [#3](https://github.com/TRTT-VOYAGE/wp-erp/pull/3) | OPEN / UNMERGED | [TheRules #277](https://github.com/TRTT-VOYAGE/TheRules/pull/277) |
+| [`erp-utils`](https://github.com/TRTT-VOYAGE/erp-utils) | [#3](https://github.com/TRTT-VOYAGE/erp-utils/pull/3) | OPEN / UNMERGED | [TRTT-AIOS-BLUEPRINT-ENGINE #32](https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE/pull/32) |
+| [`erp-api`](https://github.com/TRTT-VOYAGE/erp-api) | [#3](https://github.com/TRTT-VOYAGE/erp-api/pull/3) | OPEN / UNMERGED | [TRTT-ASHEN-TOKEN-PROOF #6](https://github.com/TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF/pull/6) |
+| [`seeder`](https://github.com/TRTT-VOYAGE/seeder) | [#3](https://github.com/TRTT-VOYAGE/seeder/pull/3) | OPEN / UNMERGED | [trtt-headless-content-publishing-pipeline #6](https://github.com/TRTT-VOYAGE/trtt-headless-content-publishing-pipeline/pull/6) |
+| [`erp-cleaner`](https://github.com/TRTT-VOYAGE/erp-cleaner) | [#3](https://github.com/TRTT-VOYAGE/erp-cleaner/pull/3) | OPEN / UNMERGED | [Affiliate-Offer-Truth-Verifier #8](https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/pull/8) |
+| [`lecture-reference`](https://github.com/TRTT-VOYAGE/lecture-reference) | [#2](https://github.com/TRTT-VOYAGE/lecture-reference/pull/2) | OPEN / UNMERGED | [trtt-nextjs-web-application-framework #6](https://github.com/TRTT-VOYAGE/trtt-nextjs-web-application-framework/pull/6) |
+| [`coding-interview-university`](https://github.com/TRTT-VOYAGE/coding-interview-university) | [#2](https://github.com/TRTT-VOYAGE/coding-interview-university/pull/2) | OPEN / UNMERGED | [trtt-react-ui-component-library #6](https://github.com/TRTT-VOYAGE/trtt-react-ui-component-library/pull/6) |
+| [`analytics`](https://github.com/TRTT-VOYAGE/analytics) | [#2](https://github.com/TRTT-VOYAGE/analytics/pull/2) | OPEN / UNMERGED | [TRTT-GitHub-Studio #11](https://github.com/TRTT-VOYAGE/TRTT-GitHub-Studio/pull/11) |
+| [`datasharing`](https://github.com/TRTT-VOYAGE/datasharing) | [#2](https://github.com/TRTT-VOYAGE/datasharing/pull/2) | OPEN / UNMERGED | [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING- #59](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/59) |
+| [`Casper`](https://github.com/TRTT-VOYAGE/Casper) | [#2](https://github.com/TRTT-VOYAGE/Casper/pull/2) | OPEN / UNMERGED | [TRTT-BANGLADESH-PAYMENT-HUB #5](https://github.com/TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB/pull/5) |
+| [`IPSender`](https://github.com/TRTT-VOYAGE/IPSender) | [#2](https://github.com/TRTT-VOYAGE/IPSender/pull/2) | OPEN / UNMERGED | [trtt-motherbox-survival #8](https://github.com/TRTT-VOYAGE/trtt-motherbox-survival/pull/8) |
+| [`genomic-read-matching`](https://github.com/TRTT-VOYAGE/genomic-read-matching) | [#3](https://github.com/TRTT-VOYAGE/genomic-read-matching/pull/3) | OPEN / UNMERGED | [TRTT-AIOS-GITOPS-ENGINE #11](https://github.com/TRTT-VOYAGE/TRTT-AIOS-GITOPS-ENGINE/pull/11) |
+| [`hallmark`](https://github.com/TRTT-VOYAGE/hallmark) | [#2](https://github.com/TRTT-VOYAGE/hallmark/pull/2) | OPEN / UNMERGED | [trtt-ai-web-crawler-data-extractor #6](https://github.com/TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor/pull/6) |
+| [`gatherpress`](https://github.com/TRTT-VOYAGE/gatherpress) | [#2](https://github.com/TRTT-VOYAGE/gatherpress/pull/2) | OPEN / UNMERGED | [TRTT-VOYAGE-urban-octo-lamp #6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp/pull/6) |
+| [`DietPi`](https://github.com/TRTT-VOYAGE/DietPi) | [#2](https://github.com/TRTT-VOYAGE/DietPi/pull/2) | OPEN / UNMERGED | [trtt-ai-model-framework #6](https://github.com/TRTT-VOYAGE/trtt-ai-model-framework/pull/6) |
+| [`undici`](https://github.com/TRTT-VOYAGE/undici) | [#2](https://github.com/TRTT-VOYAGE/undici/pull/2) | OPEN / UNMERGED | [TRTT-VOYAGE-CODE-BACK-UP #4](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-BACK-UP/pull/4) |
+| [`cluster-api`](https://github.com/TRTT-VOYAGE/cluster-api) | [#2](https://github.com/TRTT-VOYAGE/cluster-api/pull/2) | OPEN / UNMERGED | [trtt-travel-affiliate-link-manager #6](https://github.com/TRTT-VOYAGE/trtt-travel-affiliate-link-manager/pull/6) |
+| [`nginx`](https://github.com/TRTT-VOYAGE/nginx) | [#2](https://github.com/TRTT-VOYAGE/nginx/pull/2) | OPEN / UNMERGED | [trtt-python-django-backend-framework #6](https://github.com/TRTT-VOYAGE/trtt-python-django-backend-framework/pull/6) |
+| [`openvino`](https://github.com/TRTT-VOYAGE/openvino) | [#2](https://github.com/TRTT-VOYAGE/openvino/pull/2) | OPEN / UNMERGED | [news-automation #10](https://github.com/TRTT-VOYAGE/news-automation/pull/10) |
+| [`kubevirt`](https://github.com/TRTT-VOYAGE/kubevirt) | [#2](https://github.com/TRTT-VOYAGE/kubevirt/pull/2) | OPEN / UNMERGED | [TRTTcontributions #6](https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/6) |
+| [`freeradius-server`](https://github.com/TRTT-VOYAGE/freeradius-server) | [#2](https://github.com/TRTT-VOYAGE/freeradius-server/pull/2) | OPEN / UNMERGED | [TRTTcontributions #6](https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/6) |
+
+### Fork batch 2 counts
+
+- Previous LIVE Fork nodes: **30**
+- Batch 2 verified LIVE nodes: **30**
+- Total LIVE Fork nodes: **60**
+- WAITING Forks: **272**
+- BLOCKED: **0**
+- Fork inventory: **332**
+- Merged: **0**
+- Count check: **30 + 30 = 60 LIVE; 60 + 272 = 332 total.**
+
+---
+
 ## 📜 Fork Continuation Charter — governing rules
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
@@ -570,9 +620,9 @@ Selection order: latest repository `updated_at` first; alphabetical name only as
 - Continuation register: [TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
 - Continuation ledger: [docs/FORK-LEDGER.md](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/main/docs/FORK-LEDGER.md)
 - Continuation ledger PR: [PR #14 — merged](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/pull/14)
-- This Mother v2 ledger and its permanent index: [Mother PR #702](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/702)
+- This permanent successor index: [Mother v3 PR #703](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703). Historical predecessor: [Mother v2 PR #702](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/702)
 
-**Authority:** Mother v2 #702 is the authoritative Spider Web inventory, lineage, and LIVE / WAITING record. The Continuation ledger is the detailed care register. If their snapshots differ, reconcile against #702 and report the discrepancy; never silently overwrite evidence.
+**Authority:** This permanent successor index, Mother v3 PR #703, is the authoritative Spider Web inventory, lineage, and LIVE / WAITING record. Historical Mother v2 #702 is retained as predecessor evidence and is not deleted. The Continuation ledger is the detailed care register. If their snapshots differ, reconcile against #703 and report the discrepancy; never silently overwrite evidence.
 
 ### Respect and preservation
 
@@ -623,12 +673,12 @@ For each Fork, record:
 ### Current checkpoint — 2026-12-25
 
 - Fork inventory: **332**.
-- Spider Web Fork nodes recorded LIVE: **30** (Batch 1; documentation-only lineage PRs).
-- Forks still WAITING for Spider Web onboarding: **302**.
+- Spider Web Fork nodes recorded LIVE: **60** (Batch 1: 30; Batch 2: 30; documentation-only lineage PRs).
+- Forks still WAITING for Spider Web onboarding: **272**.
 - Fork-care tasks recorded DONE: **0**.
 - Fork-care tasks BLOCKED: **0 recorded**; this does not mean all licenses have been audited.
 - Merge count for this workflow: **0**.
-- Count check: **30 LIVE + 302 WAITING = 332 total Forks**.
+- Count check: **60 LIVE + 272 WAITING = 332 total Forks**.
 
 The 30 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
 
