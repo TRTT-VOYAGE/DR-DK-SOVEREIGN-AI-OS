@@ -64,6 +64,14 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         tampered = json.dumps(event) + "\n" + self.events.splitlines()[1] + "\n"
         self.assertTrue(any("event hash mismatch" in item for item in self.run_with(self.pool, tampered)))
 
+    def test_privacy_redaction_tombstone_rejects_restored_private_values(self):
+        lines = self.events.splitlines()
+        event = json.loads(lines[26])
+        event["private_repositories"][0] = "UNREDACTED_VALUE"
+        lines[26] = json.dumps(event, separators=(",", ":"))
+        errors = self.run_with(self.pool, "\\n".join(lines) + "\\n")
+        self.assertTrue(any("privacy redaction payload mismatch" in item for item in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
