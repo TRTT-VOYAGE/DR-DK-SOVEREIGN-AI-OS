@@ -45,6 +45,19 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         pool["mother_pr_policy"]["never_merge"] = False
         self.assertTrue(any("never_merge=true" in item for item in self.run_with(pool)))
 
+    def test_overlay_rejects_changed_source_payload(self):
+        lines = self.events.splitlines()
+        event = json.loads(lines[96])
+        event["status"] = "ALTERED"
+        lines[96] = json.dumps(event, separators=(",", ":"))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pool_path = root / "task-pool.json"
+            events_path = root / "events.jsonl"
+            pool_path.write_text(json.dumps(self.pool), encoding="utf-8")
+            events_path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+            self.assertTrue(any("immutable source payload differs" in item for item in validate(pool_path, events_path)))
+
     def test_tampered_event_is_rejected(self):
         event = json.loads(self.events.splitlines()[0])
         event["status"] = "DONE"
