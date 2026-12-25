@@ -69,7 +69,7 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
         event = json.loads(lines[26])
         event["private_repositories"][0] = "UNREDACTED_VALUE"
         lines[26] = json.dumps(event, separators=(",", ":"))
-        errors = self.run_with(self.pool, "\\n".join(lines) + "\\n")
+        errors = self.run_with(self.pool, "\n".join(lines) + "\n")
         self.assertTrue(any("privacy redaction payload mismatch" in item for item in errors))
 
 
