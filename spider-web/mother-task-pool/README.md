@@ -114,3 +114,28 @@ GPU STYLE means multi-repository parallel or interleaved work, not serial execut
 The five-step LOOP contract remains the outer manually promoted cycle. GPU STYLE changes the scheduling inside a batch: independent repository work may overlap or be interleaved. It does not bypass dependencies, permissions, reviews, branch protection, security gates or tests. No fake/empty/duplicate/count-only PRs; no merge without explicit Owner approval. Never exceed 15 repositories. The next batch/cycle starts only after the Owner sends CONTINUE.
 
 **Truth boundary:** GPU STYLE is a workflow policy. It does not imply GPU hardware use, guaranteed simultaneous API execution, an always-on worker, background scheduler or autonomous execution.
+
+
+## Owner's exact Bridge definition — bidirectional PR-to-Mother ledger link (2026-12-25)
+
+The Owner defines a **Bridge** as the connection between two shores:
+
+- **One shore:** permanent Mother Task Pool, [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+- **Other shore:** a distinct new repository that has not yet entered the Spider Web.
+- **The Bridge itself:** a real PR opened in that new repository, with the Mother #682 reference in its description, plus the reciprocal repository + PR link recorded in the Mother ledger.
+
+A bridge is **BRIDGE_COMPLETE only when both directions exist and are read-back verified**:
+
+1. Open a real PR in the new repository.
+2. Put `TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682` and the Mother PR URL in that PR's description.
+3. Record the exact repository identity, task ID, PR number and URL, generation, parent lineage, gates/checks and evidence in Mother #682.
+4. Verify the PR-to-Mother link and the Mother-to-repository-PR ledger link. A one-sided link is **not** a completed bridge.
+
+### Generation order — no skipping
+
+1. **PARENT PR:** the first bridge into an eligible new repository.
+2. **CHILD PR:** only after its direct Parent PR has been recorded in Mother #682; open in another distinct eligible repository and link both Mother and direct Parent.
+3. **GRANDCHILD PR:** only after its direct Child Parent is recorded in Mother #682; link both Mother and direct Parent.
+4. **Next generations:** repeat the same immediate-parent-first rule. Never jump a generation. A GitHub PR that is not yet recorded in Mother cannot serve as the next generation's parent.
+
+The repository PR description is the outward link; the Mother ledger's exact PR URL is the return link. Together they enable navigation both ways. This is a navigation/traceability bridge, not a Git branch, code/API dependency or proof of runtime integration. GitHub notifications remain subject to user settings.
