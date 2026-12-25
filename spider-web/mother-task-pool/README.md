@@ -101,3 +101,16 @@ When the verified eligible unonboarded repository count reaches zero, stop openi
 Every PR must contain real work; no duplicate repository within a cycle or against the ledger. Do not merge without explicit Owner approval. Mother #682 is permanent and must never be merged or closed.
 
 This contract defines a manually promoted workflow; it does not claim that a background scheduler or autonomous loop exists.
+
+## Owner GPU STYLE batch execution contract — 2026-12-25
+
+GPU STYLE means multi-repository parallel or interleaved work, not serial execution that waits for one repository to finish before starting the next.
+
+1. **Batch size:** include up to 15 verified eligible repositories in one batch.
+2. **Uniform work:** apply the same bounded scope and governance to each repository: verify its identity/permissions/gates, make one real reviewable change, open a PR with Mother #682 (and direct Parent reference for Child PRs), then record the evidence and lineage in the Mother ledger.
+3. **Failure isolation:** if one repository is blocked, mark that repository **BLOCKED** in Mother #682 with the reason and required resolution. Continue the other eligible repositories; one blocker must not stop the whole batch.
+4. **Batch report:** after the batch, report all repositories together, including completed, blocked, skipped and remaining counts, PR links, lineage, checks, evidence and blocker reasons.
+
+The five-step LOOP contract remains the outer manually promoted cycle. GPU STYLE changes the scheduling inside a batch: independent repository work may overlap or be interleaved. It does not bypass dependencies, permissions, reviews, branch protection, security gates or tests. No fake/empty/duplicate/count-only PRs; no merge without explicit Owner approval. Never exceed 15 repositories. The next batch/cycle starts only after the Owner sends CONTINUE.
+
+**Truth boundary:** GPU STYLE is a workflow policy. It does not imply GPU hardware use, guaranteed simultaneous API execution, an always-on worker, background scheduler or autonomous execution.
