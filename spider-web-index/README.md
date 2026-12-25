@@ -536,3 +536,81 @@ Selection order: latest repository `updated_at` first; alphabetical name only as
 - All 30 are documentation-only lineage records; runtime integration and deployment are not claimed.
 
 **Count check: 0 + 30 = 30.**
+
+---
+
+## 📜 Fork Continuation Charter — governing rules
+
+> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
+>
+> Read this section and reconcile the live ledger before starting work in any Fork during a new session. Do not start a Fork task without reading the current Mother v2 record.
+
+### Purpose and source of truth
+
+`TRTT-OPEN-SOURCE-CONTINUATION` is the care register for the Owner's Forked repositories. It records responsible continuation of work originally created by other owners.
+
+- Continuation register: [TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
+- Continuation ledger: [docs/FORK-LEDGER.md](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/main/docs/FORK-LEDGER.md)
+- Continuation ledger PR: [PR #14 — merged](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/pull/14)
+- This Mother v2 ledger and its permanent index: [Mother PR #702](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/702)
+
+**Authority:** Mother v2 #702 is the authoritative Spider Web inventory, lineage, and LIVE / WAITING record. The Continuation ledger is the detailed care register. If their snapshots differ, reconcile against #702 and report the discrepancy; never silently overwrite evidence.
+
+### Respect and preservation
+
+- Original owner attribution comes first; continuation contributor attribution comes after it.
+- Never remove, replace, or change an existing license.
+- Respect the original README. Add continuation notes in a clearly separate section or file; do not overwrite the original authors' content.
+- If a license is absent, unclear, or cannot be verified, mark the repository **BLOCKED**, do not change code, and report the reason to the Owner.
+- Preserve upstream provenance and do not imply that the Fork owns the original work.
+
+### Work boundary and care standards
+
+- Work only inside the Owner's `TRTT-VOYAGE/<fork>` repository.
+- Do not open a PR against the upstream/original repository unless the Owner explicitly authorizes that exact upstream action.
+- Care tasks may include small, meaningful improvements: fixing a defect, repairing a broken link, clarifying documentation, adding a useful test, or organizing the Fork for its intended use.
+- Every change must state exactly **what changed and why**. Record files, commit, PR, date, checks, and evidence.
+- Check for duplicate work, repository rules, license obligations, and ownership/attribution before changing anything.
+- Never claim tests, runtime integration, or deployment unless actually performed and verified.
+
+### Per-Fork care record
+
+For each Fork, record:
+
+- Original repository and canonical URL.
+- Verified original owner / maintainer.
+- Exact license identifier and evidence URL, or **BLOCKED — LICENSE UNVERIFIED**.
+- Owner's Fork URL.
+- What care/change was performed and why.
+- Actual work date (UTC).
+- Status: **DONE / WAITING / BLOCKED**.
+- Evidence: branch, commit, PR, checks, and review links.
+- Spider Web references: Mother v2 #702 and the direct Mother PR / lineage link.
+
+### Autonomy and approval boundary
+
+- Within this charter, the AI may inspect the ledger, select the next eligible Fork, identify a small safe care task, prepare a change, open a PR in the Owner's Fork, and update the evidence register.
+- The AI must report progress and blockers to the Owner.
+- Any action outside this charter, any unclear license or permission, and any material scope change requires the Owner's direction first.
+- **The Owner alone has merge authority. The AI must never merge.**
+- The current Owner instruction is: finish the Spider Web onboarding of all Forks first. After all Forks have been recorded in the Spider Web, stop and wait for the Owner to say what care work should happen next. Do not begin repository-care tasks before that instruction.
+
+### Required order
+
+1. Complete and verify the full Spider Web inventory and lineage for all Forks.
+2. Reconcile all LIVE / WAITING / BLOCKED states in this Mother v2 ledger and the Continuation ledger.
+3. Report completion to the Owner and wait.
+4. Begin Fork-care work only after the Owner gives the next instruction.
+
+### Current checkpoint — 2026-12-25
+
+- Fork inventory: **332**.
+- Spider Web Fork nodes recorded LIVE: **30** (Batch 1; documentation-only lineage PRs).
+- Forks still WAITING for Spider Web onboarding: **302**.
+- Fork-care tasks recorded DONE: **0**.
+- Fork-care tasks BLOCKED: **0 recorded**; this does not mean all licenses have been audited.
+- Merge count for this workflow: **0**.
+- Count check: **30 LIVE + 302 WAITING = 332 total Forks**.
+
+The 30 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
+
