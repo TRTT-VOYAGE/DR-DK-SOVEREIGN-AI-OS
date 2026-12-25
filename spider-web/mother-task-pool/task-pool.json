@@ -5161,78 +5161,6 @@
     "relation_to_loop_cycle": "The five-step LOOP remains the outer manually promoted cycle. GPU STYLE governs how eligible repository work inside a batch is scheduled: multiple repositories may progress concurrently/interleaved, with per-repository failure isolation. Complete the batch report and Mother ledger before stopping; do not start the next batch/cycle without Owner CONTINUE.",
     "truth_boundary": "GPU STYLE is an execution and batching policy for coordinated independent repository work. It does not create an always-on worker, scheduler, autonomous background process, guaranteed simultaneous execution or technical integration."
   },
-  "bridge_contract": {
-    "version": "1.0.0",
-    "owner_instruction_date": "2026-12-25",
-    "name": "Owner Bridge Definition — bidirectional PR-to-Mother ledger bridge",
-    "purpose": "A Bridge is a real PR in a new repository that links to Mother #682, plus a reciprocal Mother ledger entry linking back to that exact repository PR.",
-    "shores": {
-      "mother_shore": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682 — permanent Mother Task Pool.",
-      "repository_shore": "A distinct eligible repository not yet onboarded into the Spider Web."
-    },
-    "bridge_definition": "The bridge consists of (1) a real PR opened in the new repository, (2) the PR description containing TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682 and the Mother PR URL, and (3) the reciprocal Mother Task Pool ledger entry containing the exact repository identity, PR number and PR URL. It is complete only when both directions are present and read-back verified.",
-    "bridge_completion_rule": {
-      "pr_to_mother_link_required": true,
-      "mother_to_repository_pr_ledger_link_required": true,
-      "both_directions_must_be_verified": true,
-      "one_sided_link_is_complete": false,
-      "complete_status": "BRIDGE_COMPLETE"
-    },
-    "generation_sequence": [
-      {
-        "generation": "PARENT",
-        "position": 1,
-        "rule": "The first bridge into a new repository is the Parent PR; it links Mother #682 and is recorded in the Mother ledger before it can serve as a parent."
-      },
-      {
-        "generation": "CHILD",
-        "position": 2,
-        "rule": "A Child PR is opened in another distinct eligible repository only after its direct Parent PR is recorded in Mother; its description links both Mother #682 and that direct Parent PR."
-      },
-      {
-        "generation": "GRANDCHILD",
-        "position": 3,
-        "rule": "A Grandchild PR is opened only after its direct Child Parent PR is recorded in Mother; it links both Mother #682 and that direct Parent PR."
-      },
-      {
-        "generation": "NEXT_GENERATION",
-        "position": 4,
-        "rule": "Every later generation follows the same immediate-parent-first rule; no generation may be skipped."
-      }
-    ],
-    "sequence_gates": [
-      "Never skip a generation or open a Child/Grandchild before its direct Parent is recorded in Mother #682.",
-      "A GitHub PR that is not recorded in the Mother ledger cannot serve as the next generation's parent.",
-      "A Mother ledger row without a verified live PR link does not complete a bridge.",
-      "Use distinct eligible repositories; do not create duplicate or artificial PRs."
-    ],
-    "required_links": {
-      "repository_pr_description": [
-        "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
-      ],
-      "child_or_later_pr_additional_link": "The direct Parent PR reference in OWNER/REPOSITORY#NUMBER form and its URL.",
-      "mother_ledger": [
-        "Exact repository full name",
-        "Task ID",
-        "PR number",
-        "PR URL",
-        "Generation",
-        "Direct Parent task/PR link where applicable",
-        "Gate/check/evidence status"
-      ]
-    },
-    "bridge_states": [
-      "NOT_STARTED",
-      "PR_OPENED_MOTHER_LINK_MISSING",
-      "MOTHER_LEDGER_LINK_MISSING",
-      "WAITING_FOR_PARENT_LEDGER_RECORD",
-      "BLOCKED",
-      "BRIDGE_COMPLETE"
-    ],
-    "navigation_semantics": "The repository PR description is the outward repository-to-Mother link; the Mother ledger's exact PR URL is the return Mother-to-repository link. Together they enable navigation both ways. GitHub notifications are not guaranteed and depend on each user's settings.",
-    "truth_boundary": "This is a bidirectional navigation and traceability bridge only. It is not a Git branch bridge, code dependency, API connection, runtime integration, deployment, or guarantee of notifications."
-  },
   "pr_staircase_contract": {
     "version": "1.0.0",
     "owner_instruction_date": "2026-12-25",
@@ -5324,5 +5252,86 @@
       "owner_controls_stage_5": true
     },
     "truth_boundary": "This is a procedural review/test/approval lifecycle contract. It does not imply tests passed, reviews occurred, automatic approval or merge."
-  }
+  },
+  "unified_bridge_setu_contract": {
+    "version": "1.0.0",
+    "owner_instruction_date": "2026-12-25",
+    "name": "Unified Bridge+Setu — one cross-repository passage with structural integrity",
+    "purpose": "Bridge and Setu are one unified system: the Bridge is the passage from Mother #682 to a distinct repository and back; Setu is the structural form that makes that passage complete. Never create or track them as separate systems.",
+    "mother_pillar": {
+      "name": "Mother ledger anchor",
+      "reference": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682",
+      "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "required": true
+    },
+    "generation_steps": [
+      {
+        "generation": "PARENT",
+        "position": 1,
+        "rule": "First PR in a distinct eligible repository; link Mother #682 and record the exact PR in the Mother ledger before it can parent another PR."
+      },
+      {
+        "generation": "CHILD",
+        "position": 2,
+        "rule": "Open only after its direct Parent PR is recorded in Mother #682; link both Mother #682 and the direct Parent PR."
+      },
+      {
+        "generation": "GRANDCHILD",
+        "position": 3,
+        "rule": "Open only after its direct Child Parent PR is recorded in Mother #682; link both Mother #682 and the direct Parent PR."
+      },
+      {
+        "generation": "NEXT_GENERATION",
+        "position": 4,
+        "rule": "Repeat the same immediate-parent-first sequence; never skip a generation."
+      }
+    ],
+    "two_way_ends": {
+      "repository_to_mother": {
+        "required": true,
+        "description": "The new repository PR description links to Mother #682."
+      },
+      "mother_to_repository": {
+        "required": true,
+        "description": "The Mother ledger links back to the exact repository PR URL and number."
+      },
+      "both_directions_required": true
+    },
+    "completion_rule": {
+      "all_three_structural_elements_required": true,
+      "pillar_required": true,
+      "generation_step_required": true,
+      "two_way_ends_required": true,
+      "complete_status": "BRIDGE_SETU_COMPLETE",
+      "missing_element_status": "INCOMPLETE"
+    },
+    "missing_element_codes": [
+      "MOTHER_PILLAR_MISSING",
+      "GENERATION_STEP_OR_PARENT_LINEAGE_MISSING",
+      "REPOSITORY_TO_MOTHER_LINK_MISSING",
+      "MOTHER_TO_REPOSITORY_LINK_MISSING"
+    ],
+    "ledger_requirements": [
+      "repository full name",
+      "task ID",
+      "PR number and exact URL",
+      "generation",
+      "direct Parent task/PR URL",
+      "Mother #682 outward link verified",
+      "Mother ledger return link verified",
+      "current bridge/setu state",
+      "missing structural element(s), if any",
+      "review/test/evidence and PR staircase stage"
+    ],
+    "rules": [
+      "Bridge and Setu are one unified structure; do not create separate contracts, registries, statuses or duplicate systems.",
+      "A complete structure requires the Mother #682 pillar, valid sequential Parent→Child→Grandchild generation steps, and both link directions.",
+      "A one-sided link is incomplete.",
+      "A Child/Grandchild cannot open until its immediate Parent is recorded in Mother #682.",
+      "If any element is missing, mark INCOMPLETE and name the exact missing element; do not claim complete.",
+      "Use distinct eligible repositories and real reviewable work only; no duplicate, empty or artificial PRs."
+    ],
+    "truth_boundary": "This is a navigation, lineage and traceability structure. It does not create Git branch ancestry, code dependencies, API/runtime integration, deployment or guaranteed notifications."
+  },
+  "bridge_setu_contract_ref": "unified_bridge_setu_contract"
 }
