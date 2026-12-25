@@ -7,15 +7,15 @@
 > Permanent successor #703 (this PR): https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703
 >
 > This successor preserves the full Fork inventory and its recorded status snapshot. Reconciled status as of **2026-12-25 (UTC)**:
-> - LIVE: **101**
-> - WAITING: **218**
+> - LIVE: **113**
+> - WAITING: **206**
 > - BLOCKED: **13**
 > - Total: **332**
-> - Check: **101 + 218 + 13 = 332**
+> - Check: **113 + 206 + 13 = 332**
 >
 > **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
 >
-> Batch 1, Batch 2, Batch 3, Batch 4, and the first Batch 5 group of 10 verified nodes are recorded. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **101 LIVE + 218 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+> Batch 1, Batch 2, Batch 3, Batch 4, Batch 5 (10 nodes), and Batch 6 (12 verified nodes; 8 held WAITING for missing license evidence) are recorded. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **113 LIVE + 206 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
 >
 > Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
 
@@ -39,6 +39,45 @@ Selection followed the WAITING inventory order because a reliable `updated_at` o
 
 - Batch result: **10 LIVE; 0 remain WAITING within this selected batch; 0 newly BLOCKED**.
 - New checkpoint: **101 LIVE + 218 WAITING + 13 BLOCKED = 332**.
+- No merges; Mother #703 remains OPEN / UNMERGED.
+
+
+## Batch 6 — next 20 WAITING entries (2026-12-25)
+
+Selection followed the Mother #703 WAITING inventory order after Batch 5. All 20 Forks were checked for public/non-archived Fork status and upstream parent/source. License evidence was then inspected, followed by existing Spider Web node and OPEN PR checks for candidates with verifiable licenses.
+
+### Passed — 12 separate OPEN / UNMERGED lineage PRs
+
+| Fork | Verified license | Lineage PR | State |
+|---|---|---|---|
+| [`AutoGPT`](https://github.com/TRTT-VOYAGE/AutoGPT) | MIT outside `autogpt_platform/`; PolyForm Shield 1.0.0 inside `autogpt_platform/` | [#1](https://github.com/TRTT-VOYAGE/AutoGPT/pull/1) | OPEN / UNMERGED |
+| [`BPB-Worker-Panel`](https://github.com/TRTT-VOYAGE/BPB-Worker-Panel) | GPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/BPB-Worker-Panel/pull/1) | OPEN / UNMERGED |
+| [`C4-PlantUML`](https://github.com/TRTT-VOYAGE/C4-PlantUML) | MIT | [#1](https://github.com/TRTT-VOYAGE/C4-PlantUML/pull/1) | OPEN / UNMERGED |
+| [`Claude-BugHunter`](https://github.com/TRTT-VOYAGE/Claude-BugHunter) | MIT | [#1](https://github.com/TRTT-VOYAGE/Claude-BugHunter/pull/1) | OPEN / UNMERGED |
+| [`Decepticon`](https://github.com/TRTT-VOYAGE/Decepticon) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/Decepticon/pull/1) | OPEN / UNMERGED |
+| [`DeepInfer`](https://github.com/TRTT-VOYAGE/DeepInfer) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/DeepInfer/pull/1) | OPEN / UNMERGED |
+| [`DeepSelect`](https://github.com/TRTT-VOYAGE/DeepSelect) | MIT | [#1](https://github.com/TRTT-VOYAGE/DeepSelect/pull/1) | OPEN / UNMERGED |
+| [`DefinitelyTyped`](https://github.com/TRTT-VOYAGE/DefinitelyTyped) | MIT | [#1](https://github.com/TRTT-VOYAGE/DefinitelyTyped/pull/1) | OPEN / UNMERGED |
+| [`ECC`](https://github.com/TRTT-VOYAGE/ECC) | MIT | [#1](https://github.com/TRTT-VOYAGE/ECC/pull/1) | OPEN / UNMERGED |
+| [`GNM`](https://github.com/TRTT-VOYAGE/GNM) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/GNM/pull/1) | OPEN / UNMERGED |
+| [`JavaGuide`](https://github.com/TRTT-VOYAGE/JavaGuide) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/JavaGuide/pull/1) | OPEN / UNMERGED |
+| [`LangBot`](https://github.com/TRTT-VOYAGE/LangBot) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/LangBot/pull/1) | OPEN / UNMERGED |
+
+### Held WAITING — 8; no PR opened
+
+| Fork | Result | Reason |
+|---|---|---|
+| [`BeepAssignment`](https://github.com/TRTT-VOYAGE/BeepAssignment) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+| [`COMP3206MachineLearningLabs`](https://github.com/TRTT-VOYAGE/COMP3206MachineLearningLabs) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+| [`CS-Notes`](https://github.com/TRTT-VOYAGE/CS-Notes) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+| [`Complete-Python-3-Bootcamp`](https://github.com/TRTT-VOYAGE/Complete-Python-3-Bootcamp) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+| [`DO180-apps`](https://github.com/TRTT-VOYAGE/DO180-apps) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+| [`ExData_Plotting1`](https://github.com/TRTT-VOYAGE/ExData_Plotting1) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+| [`HTMLpaper`](https://github.com/TRTT-VOYAGE/HTMLpaper) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+| [`JavaScript30`](https://github.com/TRTT-VOYAGE/JavaScript30) | WAITING | No root LICENSE file found and GitHub license metadata is null; license remains unverified. |
+
+- Batch result: **12 LIVE; 8 remain WAITING; 0 newly BLOCKED**.
+- New checkpoint: **113 LIVE + 206 WAITING + 13 BLOCKED = 332**.
 - No merges; Mother #703 remains OPEN / UNMERGED.
 
 | Repository | PR | Parent / Child relation |
@@ -187,35 +226,35 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/ARTEX` — [PR #2](https://github.com/TRTT-VOYAGE/ARTEX/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/Agent-Reach` — [PR #2](https://github.com/TRTT-VOYAGE/Agent-Reach/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/AntennaPod` — [PR #2](https://github.com/TRTT-VOYAGE/AntennaPod/pull/2) — Parent: [TRTT-VOYAGE-ALL-BACK-UP #14](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/pull/14)
-- **FORK / WAITING** — `TRTT-VOYAGE/AutoGPT`
+- **FORK / LIVE** — `TRTT-VOYAGE/AutoGPT` — [PR #1](https://github.com/TRTT-VOYAGE/AutoGPT/pull/1) — License: MIT outside `autogpt_platform/`; PolyForm Shield 1.0.0 inside `autogpt_platform/`
 - **FORK / LIVE** — `TRTT-VOYAGE/AvaTax-Calc-REST-PHP` — [PR #2](https://github.com/TRTT-VOYAGE/AvaTax-Calc-REST-PHP/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/BPB-Worker-Panel`
-- **FORK / WAITING** — `TRTT-VOYAGE/BeepAssignment`
-- **FORK / WAITING** — `TRTT-VOYAGE/C4-PlantUML`
+- **FORK / LIVE** — `TRTT-VOYAGE/BPB-Worker-Panel` — [PR #1](https://github.com/TRTT-VOYAGE/BPB-Worker-Panel/pull/1) — License: GPL-3.0
+- **FORK / WAITING** — `TRTT-VOYAGE/BeepAssignment` — No root LICENSE file found and GitHub license metadata is null; license not verified.
+- **FORK / LIVE** — `TRTT-VOYAGE/C4-PlantUML` — [PR #1](https://github.com/TRTT-VOYAGE/C4-PlantUML/pull/1) — License: MIT
 - **FORK / LIVE** — `TRTT-VOYAGE/CLI-Anything` — [PR #2](https://github.com/TRTT-VOYAGE/CLI-Anything/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/COMP3206MachineLearningLabs`
-- **FORK / WAITING** — `TRTT-VOYAGE/CS-Notes`
+- **FORK / WAITING** — `TRTT-VOYAGE/COMP3206MachineLearningLabs` — No root LICENSE file found and GitHub license metadata is null; license not verified.
+- **FORK / WAITING** — `TRTT-VOYAGE/CS-Notes` — No root LICENSE file found and GitHub license metadata is null; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/Casper` — [PR #2](https://github.com/TRTT-VOYAGE/Casper/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/Claude-BugHunter`
-- **FORK / WAITING** — `TRTT-VOYAGE/Complete-Python-3-Bootcamp`
-- **FORK / WAITING** — `TRTT-VOYAGE/DO180-apps`
-- **FORK / WAITING** — `TRTT-VOYAGE/Decepticon`
-- **FORK / WAITING** — `TRTT-VOYAGE/DeepInfer`
-- **FORK / WAITING** — `TRTT-VOYAGE/DeepSelect`
+- **FORK / LIVE** — `TRTT-VOYAGE/Claude-BugHunter` — [PR #1](https://github.com/TRTT-VOYAGE/Claude-BugHunter/pull/1) — License: MIT
+- **FORK / WAITING** — `TRTT-VOYAGE/Complete-Python-3-Bootcamp` — No root LICENSE file found and GitHub license metadata is null; license not verified.
+- **FORK / WAITING** — `TRTT-VOYAGE/DO180-apps` — No root LICENSE file found and GitHub license metadata is null; license not verified.
+- **FORK / LIVE** — `TRTT-VOYAGE/Decepticon` — [PR #1](https://github.com/TRTT-VOYAGE/Decepticon/pull/1) — License: Apache-2.0
+- **FORK / LIVE** — `TRTT-VOYAGE/DeepInfer` — [PR #1](https://github.com/TRTT-VOYAGE/DeepInfer/pull/1) — License: Apache-2.0
+- **FORK / LIVE** — `TRTT-VOYAGE/DeepSelect` — [PR #1](https://github.com/TRTT-VOYAGE/DeepSelect/pull/1) — License: MIT
 - **FORK / LIVE** — `TRTT-VOYAGE/DeepTutor` — [PR #3](https://github.com/TRTT-VOYAGE/DeepTutor/pull/3)
-- **FORK / WAITING** — `TRTT-VOYAGE/DefinitelyTyped`
+- **FORK / LIVE** — `TRTT-VOYAGE/DefinitelyTyped` — [PR #1](https://github.com/TRTT-VOYAGE/DefinitelyTyped/pull/1) — License: MIT
 - **FORK / LIVE** — `TRTT-VOYAGE/DeskcommCRM` — [PR #1](https://github.com/TRTT-VOYAGE/DeskcommCRM/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/DietPi` — [PR #2](https://github.com/TRTT-VOYAGE/DietPi/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/ECC`
-- **FORK / WAITING** — `TRTT-VOYAGE/ExData_Plotting1`
-- **FORK / WAITING** — `TRTT-VOYAGE/GNM`
+- **FORK / LIVE** — `TRTT-VOYAGE/ECC` — [PR #1](https://github.com/TRTT-VOYAGE/ECC/pull/1) — License: MIT
+- **FORK / WAITING** — `TRTT-VOYAGE/ExData_Plotting1` — No root LICENSE file found and GitHub license metadata is null; license not verified.
+- **FORK / LIVE** — `TRTT-VOYAGE/GNM` — [PR #1](https://github.com/TRTT-VOYAGE/GNM/pull/1) — License: Apache-2.0
 - **FORK / LIVE** — `TRTT-VOYAGE/Ghost-Downloader-3` — [PR #2](https://github.com/TRTT-VOYAGE/Ghost-Downloader-3/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/HTMLpaper`
+- **FORK / WAITING** — `TRTT-VOYAGE/HTMLpaper` — No root LICENSE file found and GitHub license metadata is null; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/IPSender` — [PR #2](https://github.com/TRTT-VOYAGE/IPSender/pull/2)
 - **FORK / BLOCKED** — `TRTT-VOYAGE/InvoicePlane` — GitHub license metadata is NOASSERTION; license not verified.
-- **FORK / WAITING** — `TRTT-VOYAGE/JavaGuide`
-- **FORK / WAITING** — `TRTT-VOYAGE/JavaScript30`
-- **FORK / WAITING** — `TRTT-VOYAGE/LangBot`
+- **FORK / LIVE** — `TRTT-VOYAGE/JavaGuide` — [PR #1](https://github.com/TRTT-VOYAGE/JavaGuide/pull/1) — License: Apache-2.0
+- **FORK / WAITING** — `TRTT-VOYAGE/JavaScript30` — No root LICENSE file found and GitHub license metadata is null; license not verified.
+- **FORK / LIVE** — `TRTT-VOYAGE/LangBot` — [PR #1](https://github.com/TRTT-VOYAGE/LangBot/pull/1) — License: Apache-2.0
 - **FORK / WAITING** — `TRTT-VOYAGE/LibreTV`
 - **FORK / WAITING** — `TRTT-VOYAGE/MoonTV`
 - **FORK / WAITING** — `TRTT-VOYAGE/NextChat`
