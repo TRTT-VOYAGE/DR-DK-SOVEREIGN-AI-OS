@@ -678,175 +678,6 @@
         }
       }
     },
-    "bridge_contract": {
-      "type": "object",
-      "description": "Owner's bidirectional Spider Web bridge definition: repository PR links to Mother #682 and Mother ledger links back to that exact PR.",
-      "required": [
-        "version",
-        "owner_instruction_date",
-        "name",
-        "purpose",
-        "shores",
-        "bridge_definition",
-        "bridge_completion_rule",
-        "generation_sequence",
-        "sequence_gates",
-        "required_links",
-        "bridge_states",
-        "navigation_semantics",
-        "truth_boundary"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "version": {
-          "type": "string",
-          "minLength": 1
-        },
-        "owner_instruction_date": {
-          "type": "string",
-          "format": "date"
-        },
-        "name": {
-          "const": "Owner Bridge Definition — bidirectional PR-to-Mother ledger bridge"
-        },
-        "purpose": {
-          "type": "string",
-          "minLength": 1
-        },
-        "shores": {
-          "type": "object",
-          "required": [
-            "mother_shore",
-            "repository_shore"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "mother_shore": {
-              "type": "string",
-              "minLength": 1
-            },
-            "repository_shore": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
-        },
-        "bridge_definition": {
-          "type": "string",
-          "minLength": 1
-        },
-        "bridge_completion_rule": {
-          "type": "object",
-          "required": [
-            "pr_to_mother_link_required",
-            "mother_to_repository_pr_ledger_link_required",
-            "both_directions_must_be_verified",
-            "one_sided_link_is_complete",
-            "complete_status"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "pr_to_mother_link_required": {
-              "const": true
-            },
-            "mother_to_repository_pr_ledger_link_required": {
-              "const": true
-            },
-            "both_directions_must_be_verified": {
-              "const": true
-            },
-            "one_sided_link_is_complete": {
-              "const": false
-            },
-            "complete_status": {
-              "const": "BRIDGE_COMPLETE"
-            }
-          }
-        },
-        "generation_sequence": {
-          "type": "array",
-          "minItems": 4,
-          "items": {
-            "type": "object",
-            "required": [
-              "generation",
-              "position",
-              "rule"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "generation": {
-                "type": "string",
-                "minLength": 1
-              },
-              "position": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "rule": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          }
-        },
-        "sequence_gates": {
-          "type": "array",
-          "minItems": 4,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required_links": {
-          "type": "object",
-          "required": [
-            "repository_pr_description",
-            "child_or_later_pr_additional_link",
-            "mother_ledger"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "repository_pr_description": {
-              "type": "array",
-              "minItems": 2,
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "child_or_later_pr_additional_link": {
-              "type": "string",
-              "minLength": 1
-            },
-            "mother_ledger": {
-              "type": "array",
-              "minItems": 7,
-              "items": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          }
-        },
-        "bridge_states": {
-          "type": "array",
-          "minItems": 6,
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "navigation_semantics": {
-          "type": "string",
-          "minLength": 1
-        },
-        "truth_boundary": {
-          "type": "string",
-          "minLength": 1
-        }
-      }
-    },
     "pr_staircase_contract": {
       "type": "object",
       "description": "Owner's evidence-gated five-stage PR lifecycle. Stage 4 requires review and test PASS evidence; merge is Owner-only.",
@@ -1007,34 +838,37 @@
         }
       }
     },
-    "unified_bridge_setu_contract": {
+    "bridge_setu_contract_ref": {
+      "const": "spider_web_loop_contract"
+    },
+    "spider_web_loop_contract": {
       "type": "object",
-      "description": "One unified Bridge+Setu contract; requires Mother pillar, sequential generation steps and bidirectional links.",
+      "description": "Canonical integrated four-step Spider Web LOOP: Bridge, evidence-gated Staircase, bidirectional Web, and next-repository Loop.",
       "required": [
         "version",
         "owner_instruction_date",
         "name",
         "purpose",
         "mother_pillar",
-        "generation_steps",
-        "two_way_ends",
-        "completion_rule",
-        "missing_element_codes",
-        "ledger_requirements",
-        "rules",
+        "steps",
+        "completion",
+        "generation_order",
+        "mother_ledger_fields",
+        "batch_and_cycle_controls",
         "truth_boundary"
       ],
       "additionalProperties": false,
       "properties": {
         "version": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1
         },
         "owner_instruction_date": {
           "type": "string",
           "format": "date"
         },
         "name": {
-          "const": "Unified Bridge+Setu — one cross-repository passage with structural integrity"
+          "const": "Unified Spider Web LOOP — Bridge + Staircase + Web + Next-Repository Loop"
         },
         "purpose": {
           "type": "string",
@@ -1043,15 +877,19 @@
         "mother_pillar": {
           "type": "object",
           "required": [
-            "name",
+            "repository",
+            "pr_number",
             "reference",
             "url",
-            "required"
+            "policy"
           ],
           "additionalProperties": false,
           "properties": {
-            "name": {
-              "type": "string"
+            "repository": {
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+            },
+            "pr_number": {
+              "const": 682
             },
             "reference": {
               "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682"
@@ -1059,12 +897,59 @@
             "url": {
               "const": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
             },
-            "required": {
-              "const": true
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
             }
           }
         },
-        "generation_steps": {
+        "steps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "name",
+              "requirements"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "completion": {
+          "type": "object",
+          "required": [
+            "onboarded_status",
+            "onboarded_only_when",
+            "incomplete_status",
+            "blocked_status",
+            "rule"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "onboarded_status": {
+              "const": "ONBOARDED"
+            },
+            "onboarded_only_when": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "string"
+              }
+            },
+            "incomplete_status": {
+              "const": "INCOMPLETE"
+            },
+            "blocked_status": {
+              "const": "BLOCKED"
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "generation_order": {
           "type": "array",
           "minItems": 4,
           "maxItems": 4,
@@ -1072,7 +957,6 @@
             "type": "object",
             "required": [
               "generation",
-              "position",
               "rule"
             ],
             "additionalProperties": false,
@@ -1080,114 +964,53 @@
               "generation": {
                 "type": "string"
               },
-              "position": {
-                "type": "integer",
-                "minimum": 1
-              },
               "rule": {
-                "type": "string",
-                "minLength": 1
+                "type": "string"
               }
             }
           }
         },
-        "two_way_ends": {
+        "mother_ledger_fields": {
+          "type": "array",
+          "minItems": 15,
+          "items": {
+            "type": "string"
+          }
+        },
+        "batch_and_cycle_controls": {
           "type": "object",
           "required": [
-            "repository_to_mother",
-            "mother_to_repository",
-            "both_directions_required"
+            "max_repositories_per_batch",
+            "execution_model",
+            "blocked_repo_does_not_stop_independent_batch_work",
+            "report_once_after_batch",
+            "next_cycle_requires_owner_command",
+            "automatic_repeat",
+            "autonomous_infinite_execution"
           ],
           "additionalProperties": false,
           "properties": {
-            "repository_to_mother": {
-              "type": "object",
-              "required": [
-                "required",
-                "description"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "required": {
-                  "const": true
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
+            "max_repositories_per_batch": {
+              "const": 15
             },
-            "mother_to_repository": {
-              "type": "object",
-              "required": [
-                "required",
-                "description"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "required": {
-                  "const": true
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
+            "execution_model": {
+              "const": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK"
             },
-            "both_directions_required": {
+            "blocked_repo_does_not_stop_independent_batch_work": {
               "const": true
+            },
+            "report_once_after_batch": {
+              "const": true
+            },
+            "next_cycle_requires_owner_command": {
+              "const": "CONTINUE"
+            },
+            "automatic_repeat": {
+              "const": false
+            },
+            "autonomous_infinite_execution": {
+              "const": false
             }
-          }
-        },
-        "completion_rule": {
-          "type": "object",
-          "required": [
-            "all_three_structural_elements_required",
-            "pillar_required",
-            "generation_step_required",
-            "two_way_ends_required",
-            "complete_status",
-            "missing_element_status"
-          ],
-          "additionalProperties": false,
-          "properties": {
-            "all_three_structural_elements_required": {
-              "const": true
-            },
-            "pillar_required": {
-              "const": true
-            },
-            "generation_step_required": {
-              "const": true
-            },
-            "two_way_ends_required": {
-              "const": true
-            },
-            "complete_status": {
-              "const": "BRIDGE_SETU_COMPLETE"
-            },
-            "missing_element_status": {
-              "const": "INCOMPLETE"
-            }
-          }
-        },
-        "missing_element_codes": {
-          "type": "array",
-          "minItems": 4,
-          "items": {
-            "type": "string"
-          }
-        },
-        "ledger_requirements": {
-          "type": "array",
-          "minItems": 10,
-          "items": {
-            "type": "string"
-          }
-        },
-        "rules": {
-          "type": "array",
-          "minItems": 6,
-          "items": {
-            "type": "string"
           }
         },
         "truth_boundary": {
