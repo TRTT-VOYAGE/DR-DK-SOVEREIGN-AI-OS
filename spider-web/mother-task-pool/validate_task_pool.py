@@ -110,6 +110,7 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
     try:
         overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
         overlay_records = overlay.get("records", {})
+        privacy_redactions = overlay.get("privacy_redactions", {})
     except (OSError, json.JSONDecodeError) as exc:
         return errors + [f"cannot read event integrity overlay: {exc}"]
 
@@ -126,8 +127,26 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
         if event.get("previous_event_hash") != previous_source_hash:
             errors.append(f"event line {expected_sequence}: source previous hash mismatch")
 
+        privacy_redaction = privacy_redactions.get(str(expected_sequence))
         overlay_record = overlay_records.get(str(expected_sequence))
-        if overlay_record is not None:
+        if privacy_redaction is not None:
+            if event.get("event_id") != privacy_redaction.get("event_id"):
+                errors.append(f"event line {expected_sequence}: privacy redaction event_id mismatch")
+            if event.get("event_hash") != privacy_redaction.get("original_event_hash"):
+                errors.append(f"event line {expected_sequence}: privacy redaction source hash changed")
+            source_payload = {key: value for key, value in event.items() if key != "event_hash"}
+            if source_payload != privacy_redaction.get("redacted_payload"):
+                errors.append(f"event line {expected_sequence}: privacy redaction payload mismatch")
+            if event.get("event_type") != "PRIVATE_REPOSITORY_EVENT_REDACTED":
+                errors.append(f"event line {expected_sequence}: privacy redaction event type mismatch")
+            if event.get("private_repositories") != ["PRIVATE_REPOSITORY_REDACTED_01", "PRIVATE_REPOSITORY_REDACTED_02"]:
+                errors.append(f"event line {expected_sequence}: private repository fields are not redacted")
+            if event.get("private_task_ids") != ["PRIVATE_TASK_ID_REDACTED_01", "PRIVATE_TASK_ID_REDACTED_02"]:
+                errors.append(f"event line {expected_sequence}: private task fields are not redacted")
+            if event.get("note") != "Sensitive private repository and task identifiers redacted from public event projection.":
+                errors.append(f"event line {expected_sequence}: privacy redaction note mismatch")
+            effective_hash = event.get("event_hash")
+        elif overlay_record is not None:
             source_payload = {key: value for key, value in event.items() if key != "event_hash"}
             if event.get("event_id") != overlay_record.get("event_id"):
                 errors.append(f"event line {expected_sequence}: overlay event_id mismatch")
@@ -148,7 +167,7 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
         previous_source_hash = event.get("event_hash")
         previous_effective_hash = effective_hash
 
-    unknown_overlay_sequences = set(overlay_records) - {str(i) for i in range(1, len(lines) + 1)}
+    unknown_overlay_sequences = (set(overlay_records) | set(privacy_redactions)) - {str(i) for i in range(1, len(lines) + 1)}
     if unknown_overlay_sequences:
         errors.append("event integrity overlay contains unknown sequence entries")
     if not lines:
