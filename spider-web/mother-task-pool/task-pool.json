@@ -5457,7 +5457,7 @@
     "activation_gate": "ALL_HARD_PREFLIGHT_BLOCKERS_RESOLVED_AND_EXACT_HEAD_VALIDATION_PASS",
     "preflight_status": "BLOCKED",
     "preflight_blockers": [
-      "Current Mother branch content has been redacted in the task-pool projection, events.jsonl line 27, and nine identified public contract/architecture files. The original event hash remains the chain anchor through an explicit privacy-redaction tombstone. Full historical commit/ref/branch/fork audit and safe history-remediation disposition remain incomplete; 471 branches were observed and fork enumeration is unavailable through the current connector."
+      "Current Mother branch content has been redacted in the task-pool projection, events.jsonl line 27, and nine identified public contract/architecture files. The original event hash remains the chain anchor through an explicit privacy-redaction tombstone. Full historical commit/ref/branch/fork audit and safe history-remediation disposition remain incomplete; 471 branches were observed and fork enumeration is unavailable through the current connector. A dedicated current-head containment PR is open as #701 and awaits review/Owner merge; it does not remediate historical commits, refs or forks."
     ],
     "operating_manual_path": "spider-web/OPERATING-PLAYBOOK.md",
     "loop_model": "OWNER_FOUR_STEP_LOOP",
