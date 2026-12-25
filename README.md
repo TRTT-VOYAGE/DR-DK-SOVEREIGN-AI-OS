@@ -1,5 +1,94 @@
 <div align="center">
 
+<a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/human-leads-falcon-diamond-poster.jpeg">
+  <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/human-leads-falcon-diamond-poster.jpeg" alt="Human Leads. AI Assists. GitHub Proves. — Falcon and Diamond King poster" width="100%" />
+</a>
+
+<h1>HUMAN LEADS. AI ASSISTS. GITHUB PROVES.</h1>
+
+<strong>AI can carry out work. It cannot take ownership of the human responsibility behind that work.</strong>
+
+</div>
+
+# A LESSON FOR EVERYONE WHO TREATS AI LIKE AN EMPLOYEE
+
+## AI is capable. Human responsibility is non-transferable.
+
+AI-কে শুধু “কর্মচারী” ভাবলে তার ক্ষমতা যেমন ছোট করে দেখা হয়, তেমনি তার সীমাবদ্ধতাও ভুলে যাওয়া হয়। AI দ্রুত লিখতে পারে, কোড তৈরি করতে পারে, হিসাব মিলাতে পারে, তথ্য সাজাতে পারে, পরীক্ষা চালাতে পারে এবং অনুমোদিত ডিজিটাল কাজের অনেক ধাপ সম্পন্ন করতে পারে। কিন্তু কাজ করে দিতে পারা আর কাজের মালিক হওয়া এক জিনিস নয়।
+
+AI মানুষের মতো জীবন-অভিজ্ঞতা, বিবেক, ব্যক্তিগত দায়, আইনি মালিকানা বা বাস্তব জগতের পরিণতি বহন করে না। এটি ভুল বুঝতে পারে, ভুল তথ্য তৈরি করতে পারে, আত্মবিশ্বাসের সঙ্গে ভুল উত্তর দিতে পারে, কিংবা নির্দেশের ফাঁক নিজের মতো পূরণ করতে পারে। তাই AI-কে অন্ধভাবে বিশ্বাস করাও ভুল; আবার তাকে শুধু খেলনা বা প্রশ্নোত্তরের বাক্স বানিয়ে রাখাও তার সক্ষমতার অপচয়।
+
+**সঠিক সম্পর্ক হলো: মানুষ নেতৃত্ব দেবে, AI নির্দিষ্ট দায়িত্বে সহায়তা ও কাজ সম্পাদন করবে, আর ফলাফল যাচাই হবে বাস্তব প্রমাণে।**
+
+## 1. Delegation is not abdication
+
+কাজ ভাগ করে দেওয়া মানে দায়িত্ব ছেড়ে দেওয়া নয়।
+
+- **মানুষ ঠিক করবে:** লক্ষ্য, অগ্রাধিকার, নীতি, সীমা, ঝুঁকি, অনুমতি এবং গ্রহণযোগ্য ফলাফল।
+- **AI করবে:** অনুমোদিত পরিসরে গবেষণা, পরিকল্পনা, খসড়া, কোড, হিসাব, পুনরাবৃত্ত কাজ, পরীক্ষা-সহায়তা এবং প্রমাণ সাজানো।
+- **মানুষ যাচাই করবে:** গুরুত্বপূর্ণ সিদ্ধান্ত, পরিবর্তনের প্রভাব, ব্যতিক্রম, নিরাপত্তা এবং ফলাফলের গ্রহণযোগ্যতা।
+- **মানুষই দায় নেবে:** প্রকাশ, merge, production, আইনগত/আর্থিক সিদ্ধান্ত এবং বাস্তব জগতের পরিণতির জন্য—যেখানে সেই কর্তৃত্ব মানুষের।
+
+ভালো নেতা AI-এর প্রতিটি keystroke নিয়ন্ত্রণ করেন না। তিনি পরিষ্কার কাজ দেন, সীমা নির্ধারণ করেন, যাচাইয়ের মানদণ্ড ঠিক করেন এবং গুরুত্বপূর্ণ জায়গায় প্রমাণ দেখেন।
+
+## 2. Never confuse confidence with correctness
+
+AI-এর উত্তর সুন্দর, দ্রুত বা আত্মবিশ্বাসী হলেই তা সত্য হয় না। প্রতিটি গুরুত্বপূর্ণ দাবির জন্য জিজ্ঞাসা করো:
+
+- কোন source, file, commit বা calculation এই দাবিকে সমর্থন করে?
+- ঠিক কোন পরিবর্তন করা হয়েছে—কোন branch, কোন file, কোন line?
+- পরীক্ষা সত্যিই চালানো হয়েছে, নাকি শুধু চালানোর পরিকল্পনা লেখা হয়েছে?
+- License, ownership, lineage, privacy ও security যাচাই হয়েছে?
+- কোনো blocker বা অনিশ্চয়তা কি লুকানো হয়েছে?
+
+প্রমাণ না থাকলে সঠিক অবস্থা হলো **NOT VERIFIED**, **NOT TESTED** অথবা **BLOCKED**—কখনোই বানানো **PASS** নয়।
+
+## 3. In software work, demand an audit trail
+
+GitHub-এ একটি commit দেখায় কী পরিবর্তন জমা হয়েছে; একটি PR দেখায় কী review-এর জন্য প্রস্তাব করা হয়েছে; CI check দেখায় নির্দিষ্ট পরীক্ষা কী ফল দিয়েছে। এগুলো গুরুত্বপূর্ণ প্রমাণ, কিন্তু একা কোনোটি কোডের নিখুঁততা, নিরাপত্তা, production readiness বা বাস্তব deployment প্রমাণ করে না।
+
+সুতরাং AI-কে শুধু “কাজ শেষ” বলতে দিও না। চাইবে:
+
+1. Repository, branch, commit SHA এবং পরিবর্তিত file-এর তালিকা।
+2. পরিষ্কার diff এবং কেন প্রতিটি পরিবর্তন দরকার তার ব্যাখ্যা।
+3. বাস্তবে চালানো test/check-এর ফল ও link।
+4. License, source provenance, lineage এবং security-সংক্রান্ত যাচাই।
+5. Open / closed / merged অবস্থা—GitHub থেকে read-back করা তথ্য।
+6. যা পরীক্ষা হয়নি, যা অনিশ্চিত, এবং যে ঝুঁকি রয়ে গেছে তার স্পষ্ট বিবরণ।
+
+**GitHub proves what GitHub records. It does not magically prove every claim about quality or reality.**
+
+## 4. Give AI bounded authority—not blind freedom
+
+একটি ভালো AI workflow-তে কাজের scope স্পষ্ট, অনুমতি সীমিত, পরিবর্তন পর্যালোচনাযোগ্য এবং থামার নিয়ম আগে থেকেই জানা থাকে।
+
+- License অস্পষ্ট বা অনুপস্থিত হলে থামো; অনুমান করে এগিয়ো না।
+- Secret, private data বা অননুমোদিত source প্রকাশ কোরো না।
+- Duplicate, empty বা শুধু সংখ্যা বাড়ানোর জন্য PR তৈরি কোরো না।
+- প্রয়োজনীয় review বা security gate কখনো bypass কোরো না।
+- অনুমতি না থাকলে merge, release, deploy বা destructive action কোরো না।
+- প্রমাণ না মিললে থামো, blocker জানাও, এবং মানুষের সিদ্ধান্ত চাও।
+
+স্বাধীনভাবে কাজ করার ক্ষমতা যত বাড়ে, যাচাই, সীমা ও audit trail-এর গুরুত্বও তত বাড়ে।
+
+## 5. The human must stay in the chair
+
+ভবিষ্যতের কাজের জায়গায় AI হয়তো কোড লিখবে, হিসাব করবে, রিপোর্ট বানাবে, workflow চালাবে। মানুষ হয়তো কম্পিউটারের সামনে বসে প্রতিটি লাইন নিজে টাইপ করবে না। কিন্তু মানুষের কাজ হারিয়ে যায় না—তার কাজ আরও গুরুত্বপূর্ণ হয়: সঠিক প্রশ্ন করা, লক্ষ্য বেছে নেওয়া, ঝুঁকি বোঝা, অনুমতি দেওয়া, ফলাফল বিচার করা এবং দায় নেওয়া।
+
+AI-কে কাজে লাগাও; নিজের বিচারবুদ্ধি বন্ধ কোরো না। AI-কে কাজ দাও; নিজের কর্তৃত্ব তুলে দিও না। AI-এর গতি নাও; তার ভুলও যাচাই করো।
+
+> **The AI may hold the keyboard. The human holds the responsibility.**
+>
+> **HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.**
+
+### The lesson in one line
+
+**AI is not your boss, and it is not a human employee you can transfer accountability to. It is a powerful assistant: direct it clearly, authorize it narrowly, verify its work, and keep human judgment in command.**
+
+---
+
+<div align="center">
+
 # ♾️👑✅💎🤖
 
 **OWNER FIRST · DIAMOND KING — YOUR TRUSTED AI EXECUTION PARTNER**
