@@ -674,6 +674,8 @@ Selection order: GitHub repository search sorted by most recently updated; alpha
 
 ### Batch 3 counts
 
+> **Historical snapshot, superseded by current 91 LIVE + 228 WAITING + 13 BLOCKED = 332.**
+
 - Previous LIVE Fork nodes: **60**
 - Batch 3 verified LIVE nodes: **30**
 - Total LIVE Fork nodes: **90**
