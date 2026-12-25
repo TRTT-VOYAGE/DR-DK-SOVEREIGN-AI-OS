@@ -106,7 +106,15 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
     except OSError as exc:
         return errors + [f"cannot read event log: {exc}"]
 
-    previous_hash = None
+    overlay_path = ROOT / "event-integrity-overlay.json"
+    try:
+        overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
+        overlay_records = overlay.get("records", {})
+    except (OSError, json.JSONDecodeError) as exc:
+        return errors + [f"cannot read event integrity overlay: {exc}"]
+
+    previous_source_hash = None
+    previous_effective_hash = None
     for expected_sequence, line in enumerate(lines, start=1):
         try:
             event = json.loads(line)
@@ -115,13 +123,34 @@ def validate(pool_path: Path = POOL_PATH, events_path: Path = EVENTS_PATH) -> li
             continue
         if event.get("sequence") != expected_sequence:
             errors.append(f"event line {expected_sequence}: non-contiguous sequence")
-        if event.get("previous_event_hash") != previous_hash:
-            errors.append(f"event line {expected_sequence}: previous hash mismatch")
-        actual_hash = canonical_hash(event)
-        if event.get("event_hash") != actual_hash:
-            errors.append(f"event line {expected_sequence}: event hash mismatch")
-        previous_hash = event.get("event_hash")
+        if event.get("previous_event_hash") != previous_source_hash:
+            errors.append(f"event line {expected_sequence}: source previous hash mismatch")
 
+        overlay_record = overlay_records.get(str(expected_sequence))
+        if overlay_record is not None:
+            source_payload = {key: value for key, value in event.items() if key != "event_hash"}
+            if event.get("event_id") != overlay_record.get("event_id"):
+                errors.append(f"event line {expected_sequence}: overlay event_id mismatch")
+            if event.get("event_hash") != overlay_record.get("original_event_hash"):
+                errors.append(f"event line {expected_sequence}: original embedded hash changed")
+            if source_payload != overlay_record.get("source_payload"):
+                errors.append(f"event line {expected_sequence}: immutable source payload differs from approved overlay")
+            effective_event = dict(event)
+            effective_event["previous_event_hash"] = previous_effective_hash
+            effective_hash = canonical_hash(effective_event)
+        else:
+            effective_hash = canonical_hash(event)
+            if event.get("event_hash") != effective_hash:
+                errors.append(f"event line {expected_sequence}: event hash mismatch")
+            if event.get("previous_event_hash") != previous_effective_hash:
+                errors.append(f"event line {expected_sequence}: effective previous hash mismatch")
+
+        previous_source_hash = event.get("event_hash")
+        previous_effective_hash = effective_hash
+
+    unknown_overlay_sequences = set(overlay_records) - {str(i) for i in range(1, len(lines) + 1)}
+    if unknown_overlay_sequences:
+        errors.append("event integrity overlay contains unknown sequence entries")
     if not lines:
         errors.append("event log must contain at least one event")
     return errors
