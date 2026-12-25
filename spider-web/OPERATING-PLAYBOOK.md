@@ -146,7 +146,7 @@ The remaining count is calculated only from a freshly verified denominator and O
 ## 12. Current pre-promotion blockers — 2026-12-25
 
 1. **Mother event-chain validation — RESOLVED THROUGH EXPLICIT OVERLAY.** Records 97–101 are verified through `event-integrity-overlay.json`; the source event log and embedded hashes remain unchanged. Exact-head validator and regression tests passed on head `f95c8cf9f6a3a0cef58b3f8f9eb6961e7f75f67b`.
-2. **Public-ledger privacy review — BLOCKED.** The current task-pool projection is sanitized, but one private repository identifier remains in append-only `events.jsonl` line 27 and prior public Git history has not yet been exhaustively audited. No history rewrite or force-push has been performed. Keep Master Promote blocked pending a scoped, approved history-remediation operation.
+2. **Public-ledger privacy review — BLOCKED.** The current task-pool projection, event 27, and nine identified contract/architecture files on this branch have been redacted. Event 27 uses a documented privacy-redaction tombstone preserving its original hash as the chain anchor. The repository has 471 observed branches; historical commits, all refs and forks are not yet exhaustively audited. No history rewrite or force-push has been performed. Keep Master Promote blocked.
 
 These blockers do not erase the useful architecture or task records; they mean the master promotion is **PREPARED BUT NOT CLEARED TO EXECUTE**.
 
@@ -173,5 +173,5 @@ The Repository Spider Web, Trigger Spider Web/GUP namespace and 15-repository te
 ## Remediation update — 2026-12-25
 
 - Event records 97–101 are now verified through `spider-web/mother-task-pool/event-integrity-overlay.json`. The source `events.jsonl` and its embedded hashes were not edited. Exact-head validator and regression tests pass.
-- Private identifiers were removed from the current `task-pool.json` projection. One exposure remains in append-only event history (line 27); prior public Git history, refs, and forks require a scoped audit. No history rewrite or force-push has been performed.
-- Master Promote remains BLOCKED until the remaining privacy exposure has an approved, safe disposition.
+- Private identifiers were removed from the current `task-pool.json` projection, event 27, and nine public contract/architecture files on the Mother branch. Event 27 is protected by a redaction tombstone with the original hash retained as a chain anchor. Prior public Git history, 471 observed branches, and forks require further audit. No history rewrite or force-push has been performed.
+- Master Promote remains BLOCKED until all historical refs and forks are audited and any required history remediation has an approved, safe disposition.
