@@ -5054,63 +5054,61 @@
     "truth_boundary": "This contract defines the navigation and traceability design. It does not itself create automatic PR fan-out, Git dependencies, technical/API links, runtime integration, or background execution."
   },
   "loop_cycle_contract": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "owner_instruction_date": "2026-12-25",
-    "purpose": "Define LOOP as a finite five-step work cycle that advances only when the Owner explicitly says CONTINUE.",
+    "purpose": "The Owner's concise Spider Web LOOP: the Bridge is the road into a remaining repository; the Web is the Mother #682 map/ledger binding every road; the Loop is repeating the same four actions. One loop does work and records it. The next loop begins only on the Owner's explicit CONTINUE.",
     "center": {
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
       "mother_pr_number": 682,
       "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "policy": "OPEN / NEVER MERGE / NEVER CLOSE"
     },
-    "cycle_completion": "One cycle is complete only after all five steps have been performed and its records are written to the Mother Task Pool.",
+    "cycle_completion": "A loop cycle completes only after a real repository PR has been opened, both link directions have been verified, the exact PR and its current Staircase/evidence state have been written into Mother #682, and the verified remaining eligible repository count has been recalculated.",
     "steps": [
       {
         "step": 1,
-        "name": "READ_MOTHER_AND_REMAINING_REPOSITORIES",
-        "action": "Read Mother PR #682 and task pool; inspect the current eligible, unonboarded repository queue and previous cycle records."
+        "name": "🕸️ INSPECT_THE_WEB",
+        "action": "Read Mother PR #682 and the Mother Task Pool. Identify the remaining eligible, unonboarded repositories from the latest verified inventory and prior ledger entries. Do not select an already onboarded, private, archived, fork/duplicate or otherwise ineligible repository unless its eligibility is explicitly established."
       },
       {
         "step": 2,
-        "name": "OPEN_PARENT_SEED_PR",
-        "action": "Open a real, scoped Parent PR in one eligible repository not already onboarded; include Mother #682 cross-reference."
+        "name": "🌉 BUILD_THE_BRIDGE",
+        "action": "Choose a remaining eligible repository; make one bounded, real, reviewable change; open a PR in that repository's permitted base branch. Verify both ends: the repository PR description links to Mother #682, and Mother #682 links back to that exact repository PR. For Child/later generations, also verify the direct Parent PR link and recorded immediate-parent lineage."
       },
       {
         "step": 3,
-        "name": "OPEN_CHILD_PRS",
-        "action": "Open real Child PRs in distinct eligible, previously unonboarded repositories; each Child must include the Mother reference and direct Parent PR reference."
+        "name": "🕸️ BIND_AND_UPDATE_THE_MAP",
+        "action": "Write the repository, task ID, exact PR number/URL, generation, direct Parent, both link-verification results, Staircase stage, review/test evidence, blocker and next action into Mother #682. Reconcile the verified remaining eligible count against the inventory. Decrease the remaining count only when the repository meets the ONBOARDED gate; an opened PR with missing review/test evidence or missing links remains INCOMPLETE and does not count as completed onboarding."
       },
       {
         "step": 4,
-        "name": "CONNECT_SPIDER_WEB_THREADS",
-        "action": "Add verified cross-references between Mother, Parent and Child PR descriptions using OWNER/REPO#NUMBER and URLs; record navigation edges, not fictitious technical dependencies."
-      },
-      {
-        "step": 5,
-        "name": "WRITE_MOTHER_LEDGER_AND_REMAINING_COUNT",
-        "action": "Record repository names, task IDs, PR numbers/URLs, generation, parent-child lineage, gates, checks, evidence, onboarding state and remaining eligible repository count in Mother #682."
+        "name": "🔁 WAIT_FOR_OWNER_CONTINUE",
+        "action": "Stop after this one loop cycle. When and only when the Owner says CONTINUE, restart from Step 1 by rereading Mother #682 and the current remaining-repository inventory. Never auto-repeat or continue autonomously."
       }
     ],
     "promotion_control": {
       "next_cycle_requires_exact_owner_command": "CONTINUE",
       "automatic_repeat": false,
       "autonomous_infinite_execution": false,
-      "stop_after_step_5": true,
+      "stop_after_step_4": true,
       "resume_at_step": 1,
       "do_not_start_next_cycle_without_owner_command": true
     },
     "repository_rules": [
-      "Every new PR must be in a distinct eligible repository not previously onboarded.",
-      "Every PR must contain a real, reviewable change; no empty, duplicate, artificial or count-only PRs.",
-      "Do not repeat a repository within a cycle or against the onboarding ledger.",
+      "Each loop targets a distinct, verified eligible repository still remaining in the Mother ledger/inventory.",
+      "Every PR must contain a real, bounded, reviewable change; no empty, duplicate, artificial or count-only PRs.",
+      "Never open a new bridge without recording it in Mother #682; never merely inspect the map and stop when eligible work can proceed.",
+      "Both link directions are mandatory and must be verified, not assumed.",
+      "The PR Staircase remains mandatory: PR OPENED → REVIEW → TEST → ELIGIBLE FOR OWNER APPROVAL → OWNER-APPROVED MERGE. Assistant stops at Stage 4; only the Owner may merge at Stage 5.",
+      "A repository counts as ONBOARDED and reduces the remaining eligible count only after the real PR has completed review, applicable tests/checks have PASS evidence, both links and immediate Parent lineage are verified, and the Mother ledger records the evidence. Otherwise mark INCOMPLETE or BLOCKED and name the missing item.",
       "Cross-repository PR references are navigation/traceability only; each PR uses a permitted base branch in its own repository.",
-      "Do not merge any PR without explicit Owner approval; Mother #682 is never merged or closed."
+      "Mother #682 itself is never merged or closed."
     ],
     "exhaustion": {
-      "condition": "No eligible unonboarded repositories remain in the verified repository inventory.",
-      "action": "Stop opening new repository PRs; report LOOP COMPLETE with inventory evidence and final remaining count of zero. Continue only repair, audit, testing, evidence reconciliation and reporting if Owner asks."
+      "condition": "The verified remaining eligible unonboarded repository count is zero.",
+      "action": "Stop the loop and report LOOP COMPLETE with inventory evidence and final remaining count zero. Do not create additional PRs merely to grow counts."
     },
-    "truth_boundary": "This is a manually promoted workflow contract, not an always-on GitHub Loop feature, autonomous agent, scheduler or background process."
+    "truth_boundary": "This is a manually promoted workflow, not an always-on GitHub Loop feature, autonomous agent, scheduler or background process. The remaining count is an evidence-based inventory count, not a number reduced merely because a PR was opened."
   },
   "gpu_batch_contract": {
     "version": "1.0.0",
@@ -5258,7 +5256,7 @@
     "version": "1.0.0",
     "owner_instruction_date": "2026-12-25",
     "name": "Unified Spider Web LOOP — Bridge + Staircase + Web + Next-Repository Loop",
-    "purpose": "One integrated per-repository process: Bridge opens a real passage into a distinct eligible repository; Staircase matures its PR through review and test evidence; Web verifies both link directions and records the exact PR in Mother #682; Loop proceeds from that recorded repository to the next eligible repository. These are four required steps of one process, not separate projects or duplicate registries.",
+    "purpose": "One integrated per-repository process governed by the Owner's concise LOOP: inspect the Mother map, build a real Bridge with both link directions, bind the exact PR and evidence in the Mother ledger and update the verified remaining count, then wait for Owner CONTINUE. The PR Staircase remains an evidence gate inside each repository's onboarding.",
     "mother_pillar": {
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
       "pr_number": 682,
@@ -5333,12 +5331,12 @@
       },
       {
         "step": 4,
-        "name": "LOOP — CONTINUE FROM THE RECORDED REPOSITORY",
+        "name": "LOOP — WAIT FOR OWNER CONTINUE",
         "requirements": [
-          "Only after the current PR and immediate Parent lineage are recorded in Mother may the repository PR serve as Parent for a next-generation PR.",
-          "Open the next bridge in a distinct eligible repository; repeat all four steps. Never skip Parent → Child → Grandchild or any immediate-parent ledger record.",
-          "A manual cycle ends after the Mother ledger and remaining eligible count are updated. The next cycle starts only when Owner sends CONTINUE.",
-          "If no eligible unonboarded repositories remain, stop and report LOOP COMPLETE with inventory evidence."
+          "Complete one loop by recording the exact repository PR, both verified link directions, current Staircase stage/evidence, lineage and reconciled remaining eligible count in Mother #682.",
+          "Stop after one loop. Only when Owner says CONTINUE, restart at Step 1: reread Mother #682 and identify the current remaining eligible repositories.",
+          "The remaining count decreases only when a repository satisfies the ONBOARDED gate: real scoped PR, review complete, applicable tests/checks PASS, both links verified, and immediate Parent/generation lineage recorded. A PR merely opened is INCOMPLETE and does not reduce the count.",
+          "When verified remaining eligible repositories reach zero, stop and report LOOP COMPLETE with inventory evidence."
         ]
       }
     ],
@@ -5402,6 +5400,7 @@
       "automatic_repeat": false,
       "autonomous_infinite_execution": false
     },
-    "truth_boundary": "Cross-repository references are navigation and traceability only; they do not create Git branch ancestry, code/API/runtime dependencies, technical integration, deployment or guaranteed notifications. Parallel/interleaved is a scheduling policy, not guaranteed simultaneous API execution or GPU hardware. No background worker or autonomous infinite loop is implied."
+    "truth_boundary": "Cross-repository references are navigation and traceability only; they do not create Git branch ancestry, code/API/runtime dependencies, technical integration, deployment or guaranteed notifications. Parallel/interleaved is a scheduling policy, not guaranteed simultaneous API execution or GPU hardware. No background worker or autonomous infinite loop is implied.",
+    "loop_cycle_ref": "loop_cycle_contract"
   }
 }
