@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "status": "PARTIAL_CONTAINMENT_HISTORY_REMEDIATION_REQUIRED",
-  "policy": "Public current-state projection is sanitized. Original append-only event history and Git history are preserved pending an explicit, scoped Owner approval for any history rewrite.",
+  "status": "CURRENT_HEAD_CONTAINED_HISTORY_REMEDIATION_REQUIRED",
+  "policy": "Current public branch content has been redacted with a hash-anchored privacy tombstone. Historical commits, other refs and forks remain a separate unresolved exposure surface; no history rewrite or force-push has been performed.",
   "findings": [
     {
       "finding_id": "PRIV-001",
@@ -19,12 +19,35 @@
       "finding_id": "PRIV-003",
       "surface": "events.jsonl",
       "line": 27,
-      "status": "PRESERVED_APPEND_ONLY_SOURCE_REQUIRES_HISTORY_REMEDIATION"
+      "status": "REDACTED_IN_CURRENT_BRANCH_WITH_ORIGINAL_HASH_ANCHOR"
     },
     {
       "finding_id": "PRIV-004",
-      "surface": "public_git_history",
-      "status": "REQUIRES_FULL_REF_AND_FORK_AUDIT"
+      "surface": "public_contract_and_architecture_files",
+      "status": "CURRENT_BRANCH_REDACTED",
+      "files": [
+        "loop-boss/architecture/validate_six_hub_map.py",
+        "loop-boss/architecture/six-hub-responsibility-charter.md",
+        "governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md",
+        "loop-boss/gup/contract.json",
+        "loop-boss/manifest.json",
+        "loop-boss/loop/spider-loop/contract.json",
+        "loop-boss/gup/responsibility-allocation.json",
+        "loop-boss/architecture/six-hub-system-map.json",
+        "loop-boss/architecture/six-hub-responsibility-charter.json"
+      ]
+    },
+    {
+      "finding_id": "PRIV-005",
+      "surface": "public_git_refs",
+      "status": "INCOMPLETE_AUDIT",
+      "branch_count_observed": 471
+    },
+    {
+      "finding_id": "PRIV-006",
+      "surface": "repository_forks",
+      "status": "INCOMPLETE_AUDIT",
+      "note": "Fork collection endpoint was not available through the current GitHub connector."
     }
   ],
   "no_secret_value_copied": true,
