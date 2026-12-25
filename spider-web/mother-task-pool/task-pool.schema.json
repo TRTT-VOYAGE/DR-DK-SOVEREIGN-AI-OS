@@ -514,6 +514,169 @@
           "minLength": 1
         }
       }
+    },
+    "gpu_batch_contract": {
+      "type": "object",
+      "description": "Owner-defined GPU STYLE parallel repository batch execution policy with a maximum of 15 repositories and per-repository failure isolation.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "name",
+        "purpose",
+        "center",
+        "batch_limit",
+        "execution_model",
+        "uniform_work_package",
+        "failure_isolation",
+        "batch_reporting",
+        "safety_constraints",
+        "relation_to_loop_cycle",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "const": "GPU STYLE — parallel repository batch execution"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "center": {
+          "type": "object",
+          "required": [
+            "repository",
+            "mother_pr_number",
+            "mother_pr_url",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+            },
+            "mother_pr_number": {
+              "const": 682
+            },
+            "mother_pr_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
+            }
+          }
+        },
+        "batch_limit": {
+          "type": "object",
+          "required": [
+            "max_repositories",
+            "minimum_repositories",
+            "apply_only_to_verified_eligible_repositories"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_repositories": {
+              "const": 15
+            },
+            "minimum_repositories": {
+              "const": 1
+            },
+            "apply_only_to_verified_eligible_repositories": {
+              "const": true
+            }
+          }
+        },
+        "execution_model": {
+          "const": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK"
+        },
+        "uniform_work_package": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "failure_isolation": {
+          "type": "object",
+          "required": [
+            "blocked_repository_does_not_stop_batch",
+            "mark_blocked_in_mother_ledger",
+            "continue_other_eligible_repositories",
+            "preserve_blocker_reason_and_required_resolution",
+            "retry_only_after_blocker_resolution_or_owner_direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "blocked_repository_does_not_stop_batch": {
+              "const": true
+            },
+            "mark_blocked_in_mother_ledger": {
+              "const": true
+            },
+            "continue_other_eligible_repositories": {
+              "const": true
+            },
+            "preserve_blocker_reason_and_required_resolution": {
+              "const": true
+            },
+            "retry_only_after_blocker_resolution_or_owner_direction": {
+              "const": true
+            }
+          }
+        },
+        "batch_reporting": {
+          "type": "object",
+          "required": [
+            "report_once_after_batch",
+            "include_completed_blocked_skipped_and_remaining_counts",
+            "include_each_repository_and_pr_link",
+            "include_lineage_gates_checks_evidence_and_blocker_reasons"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "report_once_after_batch": {
+              "const": true
+            },
+            "include_completed_blocked_skipped_and_remaining_counts": {
+              "const": true
+            },
+            "include_each_repository_and_pr_link": {
+              "const": true
+            },
+            "include_lineage_gates_checks_evidence_and_blocker_reasons": {
+              "const": true
+            }
+          }
+        },
+        "safety_constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "relation_to_loop_cycle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
