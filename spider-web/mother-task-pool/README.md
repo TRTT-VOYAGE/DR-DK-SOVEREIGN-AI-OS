@@ -78,11 +78,16 @@ The dedicated Mother PR that introduces this registry is a **permanent, never-me
 
 Gate status is tracked separately: `NOT_RUN`, `PASS`, `FAIL`, `BLOCKED`, `NOT_VERIFIED`.
 
+## Integrity and privacy remediation
+
+- `event-integrity-overlay.json` — explicit effective-hash overlay for immutable event records 97–101; original JSONL lines and embedded hashes remain unchanged.
+- `privacy-remediation.json` — sanitized exposure findings and outstanding history-remediation scope. The current task-pool projection is redacted; append-only event history and prior Git history are preserved pending a separately approved history operation.
+
 ## Files
 
 - `task-pool.json` — current task-state projection and mission backlog.
 - `task-pool.schema.json` — machine-readable registry contract.
-- `events.jsonl` — append-only, SHA-256-linked task event history.
+- `events.jsonl` — append-only source task event history; records 97–101 are verified through the explicit integrity overlay.
 - `validate_task_pool.py` — standard-library validator for task identity, dependencies, cycles and event integrity.
 - `test_validate_task_pool.py` — regression tests for duplicate IDs, missing dependencies, cycles, Mother never-merge policy and event tampering.
 - Current latest Child task: `DKLP-0118` — manual recovery exercise evidence schema/validator; PR [#694](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/694), status `WAITING_FOR_MERGE`, First-Step Gate `PASS`, exact-head checks `8/8 PASS` (PR #694).
