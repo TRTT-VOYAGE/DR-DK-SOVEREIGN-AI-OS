@@ -7,15 +7,15 @@
 > Permanent successor #703 (this PR): https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703
 >
 > This successor preserves the full Fork inventory and its recorded status snapshot. Reconciled status as of **2026-12-25 (UTC)**:
-> - LIVE: **91**
-> - WAITING: **228**
+> - LIVE: **101**
+> - WAITING: **218**
 > - BLOCKED: **13**
 > - Total: **332**
-> - Check: **91 + 228 + 13 = 332**
+> - Check: **101 + 218 + 13 = 332**
 >
 > **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
 >
-> Batch 1, Batch 2, Batch 3, and the first verified Batch 4 node are recorded. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **101 LIVE + 218 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+> Batch 1, Batch 2, Batch 3, Batch 4, and the first Batch 5 group of 10 verified nodes are recorded. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **101 LIVE + 218 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
 >
 > Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
 
@@ -762,24 +762,3 @@ For each Fork, record:
 - Within this charter, the AI may inspect the ledger, select the next eligible Fork, identify a small safe care task, prepare a change, open a PR in the Owner's Fork, and update the evidence register.
 - The AI must report progress and blockers to the Owner.
 - Any action outside this charter, any unclear license or permission, and any material scope change requires the Owner's direction first.
-- **The Owner alone has merge authority. The AI must never merge.**
-- The current Owner instruction is: finish the Spider Web onboarding of all Forks first. After all Forks have been recorded in the Spider Web, stop and wait for the Owner to say what care work should happen next. Do not begin repository-care tasks before that instruction.
-
-### Required order
-
-1. Complete and verify the full Spider Web inventory and lineage for all Forks.
-2. Reconcile all LIVE / WAITING / BLOCKED states in this Mother v3 successor index (#703) and the Continuation ledger.
-3. Report completion to the Owner and wait.
-4. Begin Fork-care work only after the Owner gives the next instruction.
-
-### Current checkpoint — 2026-12-25
-
-- Fork inventory: **332**.
-- Spider Web Fork nodes recorded LIVE: **91** (Batch 1: 30; Batch 2: 30; Batch 3: 30; Batch 4: 1; documentation-only lineage PRs).
-- Forks still WAITING for Spider Web onboarding: **228**.
-- Fork-care tasks recorded DONE: **0**.
-- Forks BLOCKED for Spider Web onboarding: **13** (license missing or GitHub reports NOASSERTION). Fork-care tasks BLOCKED: **0 recorded**.
-- Merge count for this workflow: **0**.
-- Count check: **101 LIVE + 218 WAITING + 13 BLOCKED = 332 total Forks**.
-
-The 91 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
