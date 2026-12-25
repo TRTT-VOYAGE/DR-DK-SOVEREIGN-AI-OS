@@ -70,58 +70,62 @@ Every row below has an OPEN PR, a Mother #702 link, and a direct parent link. Te
 | news-automation | [news-automation#10](https://github.com/TRTT-VOYAGE/news-automation/pull/10) | OPEN / NEW | [DR-DK-CORE-KERNEL#8](https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/pull/8) |
 | TRTTcontributions | [TRTTcontributions#6](https://github.com/TRTT-VOYAGE/TRTTcontributions/pull/6) | OPEN / NEW | [TRTT-Spider-Repo-Standards#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-Repo-Standards/pull/5) |
 
-## WAITING — next 30 children
+## Batch 4 — promoted the 30 WAITING children
 
-These are unique public, non-fork, non-archived repositories reserved for the second child of each parent. No PR has been opened for them. Create them only after the Owner sends CONTINUE.
+The 30 previously WAITING repositories were checked again. All 30 are public, active, non-fork repositories with write permission. Five already had relevant OPEN PRs, which were reused and their direct-parent lineage updated to the Mother ledger assignment. Twenty-five new PRs were opened. All 30 PRs were verified OPEN and unmerged, and each PR body links to #702 and its direct parent. Review/test completion is not claimed.
 
-| Slot | Child repository | Status | Direct parent | Repository class |
-|---:|---|---|---|---|
-| 1 | trtt-free-programming-books-library | WAITING — no PR yet | [trtt-schema-markup-generator#7](https://github.com/TRTT-VOYAGE/trtt-schema-markup-generator/pull/7) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 2 | ABU-TAHER | WAITING — no PR yet | [trtt-github-gitops-pr-governance#7](https://github.com/TRTT-VOYAGE/trtt-github-gitops-pr-governance/pull/7) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 3 | Private-Algorithm-Free-Utility-Hub | WAITING — no PR yet | [TRTT-LOOP-BOSS-PROJECT-DIRECTORY#9](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/9) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 4 | trtt-free-api-directory | WAITING — no PR yet | [TRTT-VOYAGE-CRM#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM/pull/7) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 5 | TRTT-VOYAGE-CODE-CENTER | WAITING — no PR yet | [trtt-tailwind-css-design-framework#6](https://github.com/TRTT-VOYAGE/trtt-tailwind-css-design-framework/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 6 | TRTT-Voyage-Publishing-Website | WAITING — no PR yet | [trtt-telegram-bot-miniapp-platform#6](https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 7 | DK-IDEAS-GODOWN | WAITING — no PR yet | [TRTT-VOYAGE-Travelpayout#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout/pull/8) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 8 | AI-Hallucination-Fact-Check-Gatekeeper | WAITING — no PR yet | [TRTT-VOYAGE-Decision-Evidence-Logs#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/7) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 9 | trtt-google-search-console-insights | WAITING — no PR yet | [TRTT-AIOS-FACTORY-CONTROL-PLANE#7](https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE/pull/7) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 10 | trtt-seo-technical-audit-engine | WAITING — no PR yet | [TRTT-VOYAGE-AGENT-WORK#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/8) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 11 | Privacy-Ownership-Controls | WAITING — no PR yet | [trtt-local-ai-model-runner#6](https://github.com/TRTT-VOYAGE/trtt-local-ai-model-runner/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 12 | trtt-gitops-evidence-ledger | WAITING — no PR yet | [TRTT-LOOP-BOSS-DISCOVERY#720](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/720) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 13 | TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML | WAITING — no PR yet | [TRTT-LOOP-BOSS-CRM#71](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/71) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 14 | Zero-Trust-Secret-Backup-Guardian | WAITING — no PR yet | [TRTT-LOOP-BOSS-FRAMEWORK#10](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/10) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 15 | TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO | WAITING — no PR yet | [TRTT-LOOP-BOSS-GRAPH-ENGINE#10](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/10) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 16 | TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE | WAITING — no PR yet | [TRTT-LOOP-BOSS-GITHUB-INSIGHTS#10](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/10) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 17 | TRTT-VOYAGE-SOFTWEAR | WAITING — no PR yet | [TRTT-LOOP-BOSS-WORKFLOW-ENGINE#12](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/pull/12) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 18 | TRTT-VOYAGE-VOLT-OS | WAITING — no PR yet | [TRTT-LOOP-BOSS-AGENT-ENGINE#9](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/9) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 19 | DR-DK-MEMORY-VAULT | WAITING — no PR yet | [TRTT-AIOS-REPOSITORY-REGISTRY#7](https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY/pull/7) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 20 | TRTT-VOYAGE-APPS | WAITING — no PR yet | [TRTT-AIOS-QUALITY-GATES#7](https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES/pull/7) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 21 | TRTT-VOYAGE-BLOGGER-BACK-UP | WAITING — no PR yet | [DR-DK-CORE-KERNEL#8](https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/pull/8) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 22 | Immutable-Audit-Trail-Changelog-Vault | WAITING — no PR yet | [TRTT-Spider-Repo-Standards#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-Repo-Standards/pull/5) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 23 | TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE | WAITING — no PR yet | [TRTT-Spider-Knowledge-Library#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library/pull/5) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 24 | TRTT-VOYAGE-AFFILIATE-COMPASS | WAITING — no PR yet | [TRTT-Spider-Knowledge-Library#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library/pull/5) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 25 | TRTT-EvidenceLedger | WAITING — no PR yet | [TRTT-Spider-DOM-Parser#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser/pull/5) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 26 | TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR | WAITING — no PR yet | [TRTT-Spider-DOM-Parser#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser/pull/5) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 27 | TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER | WAITING — no PR yet | [trtt-text-to-diagram-flowchart-engine#6](https://github.com/TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 28 | potential-octo-computing-machine | WAITING — no PR yet | [trtt-text-to-diagram-flowchart-engine#6](https://github.com/TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 29 | DR-DK-AGENT-REGISTRY | WAITING — no PR yet | [trtt-website-sitemap-robots-manager#6](https://github.com/TRTT-VOYAGE/trtt-website-sitemap-robots-manager/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
-| 30 | trtt-legacy | WAITING — no PR yet | [trtt-website-sitemap-robots-manager#6](https://github.com/TRTT-VOYAGE/trtt-website-sitemap-robots-manager/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| Child repository | PR | Status | Direct parent |
+|---|---:|---|---|
+| trtt-free-programming-books-library | [trtt-free-programming-books-library#6](https://github.com/TRTT-VOYAGE/trtt-free-programming-books-library/pull/6) | OPEN / NEW | [trtt-schema-markup-generator#7](https://github.com/TRTT-VOYAGE/trtt-schema-markup-generator/pull/7) |
+| ABU-TAHER | [ABU-TAHER#59](https://github.com/TRTT-VOYAGE/ABU-TAHER/pull/59) | OPEN / REUSED | [trtt-github-gitops-pr-governance#7](https://github.com/TRTT-VOYAGE/trtt-github-gitops-pr-governance/pull/7) |
+| Private-Algorithm-Free-Utility-Hub | [Private-Algorithm-Free-Utility-Hub#13](https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/pull/13) | OPEN / NEW | [TRTT-LOOP-BOSS-PROJECT-DIRECTORY#9](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/9) |
+| trtt-free-api-directory | [trtt-free-api-directory#6](https://github.com/TRTT-VOYAGE/trtt-free-api-directory/pull/6) | OPEN / NEW | [TRTT-VOYAGE-CRM#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM/pull/7) |
+| TRTT-VOYAGE-CODE-CENTER | [TRTT-VOYAGE-CODE-CENTER#4](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-CENTER/pull/4) | OPEN / NEW | [trtt-tailwind-css-design-framework#6](https://github.com/TRTT-VOYAGE/trtt-tailwind-css-design-framework/pull/6) |
+| TRTT-Voyage-Publishing-Website | [TRTT-Voyage-Publishing-Website#264](https://github.com/TRTT-VOYAGE/TRTT-Voyage-Publishing-Website/pull/264) | OPEN / REUSED | [trtt-telegram-bot-miniapp-platform#6](https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform/pull/6) |
+| DK-IDEAS-GODOWN | [DK-IDEAS-GODOWN#95](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/95) | OPEN / NEW | [TRTT-VOYAGE-Travelpayout#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout/pull/8) |
+| AI-Hallucination-Fact-Check-Gatekeeper | [AI-Hallucination-Fact-Check-Gatekeeper#8](https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/pull/8) | OPEN / NEW | [TRTT-VOYAGE-Decision-Evidence-Logs#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/7) |
+| trtt-google-search-console-insights | [trtt-google-search-console-insights#6](https://github.com/TRTT-VOYAGE/trtt-google-search-console-insights/pull/6) | OPEN / NEW | [TRTT-AIOS-FACTORY-CONTROL-PLANE#7](https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE/pull/7) |
+| trtt-seo-technical-audit-engine | [trtt-seo-technical-audit-engine#6](https://github.com/TRTT-VOYAGE/trtt-seo-technical-audit-engine/pull/6) | OPEN / NEW | [TRTT-VOYAGE-AGENT-WORK#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/8) |
+| Privacy-Ownership-Controls | [Privacy-Ownership-Controls#6](https://github.com/TRTT-VOYAGE/Privacy-Ownership-Controls/pull/6) | OPEN / NEW | [trtt-local-ai-model-runner#6](https://github.com/TRTT-VOYAGE/trtt-local-ai-model-runner/pull/6) |
+| trtt-gitops-evidence-ledger | [trtt-gitops-evidence-ledger#6](https://github.com/TRTT-VOYAGE/trtt-gitops-evidence-ledger/pull/6) | OPEN / NEW | [TRTT-LOOP-BOSS-DISCOVERY#720](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/pull/720) |
+| TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML | [TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML#521](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING---TRTT-MAGIC-HTML/pull/521) | OPEN / REUSED | [TRTT-LOOP-BOSS-CRM#71](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM/pull/71) |
+| Zero-Trust-Secret-Backup-Guardian | [Zero-Trust-Secret-Backup-Guardian#8](https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/8) | OPEN / NEW | [TRTT-LOOP-BOSS-FRAMEWORK#10](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/10) |
+| TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO | [TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO/pull/6) | OPEN / NEW | [TRTT-LOOP-BOSS-GRAPH-ENGINE#10](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/10) |
+| TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE | [TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE#4](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE/pull/4) | OPEN / NEW | [TRTT-LOOP-BOSS-GITHUB-INSIGHTS#10](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/10) |
+| TRTT-VOYAGE-SOFTWEAR | [TRTT-VOYAGE-SOFTWEAR#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-SOFTWEAR/pull/6) | OPEN / NEW | [TRTT-LOOP-BOSS-WORKFLOW-ENGINE#12](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/pull/12) |
+| TRTT-VOYAGE-VOLT-OS | [TRTT-VOYAGE-VOLT-OS#9](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-VOLT-OS/pull/9) | OPEN / REUSED | [TRTT-LOOP-BOSS-AGENT-ENGINE#9](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/9) |
+| DR-DK-MEMORY-VAULT | [DR-DK-MEMORY-VAULT#7](https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/pull/7) | OPEN / NEW | [TRTT-AIOS-REPOSITORY-REGISTRY#7](https://github.com/TRTT-VOYAGE/TRTT-AIOS-REPOSITORY-REGISTRY/pull/7) |
+| TRTT-VOYAGE-APPS | [TRTT-VOYAGE-APPS#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-APPS/pull/6) | OPEN / NEW | [TRTT-AIOS-QUALITY-GATES#7](https://github.com/TRTT-VOYAGE/TRTT-AIOS-QUALITY-GATES/pull/7) |
+| TRTT-VOYAGE-BLOGGER-BACK-UP | [TRTT-VOYAGE-BLOGGER-BACK-UP#11](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-BLOGGER-BACK-UP/pull/11) | OPEN / NEW | [DR-DK-CORE-KERNEL#8](https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/pull/8) |
+| Immutable-Audit-Trail-Changelog-Vault | [Immutable-Audit-Trail-Changelog-Vault#7](https://github.com/TRTT-VOYAGE/Immutable-Audit-Trail-Changelog-Vault/pull/7) | OPEN / NEW | [TRTT-Spider-Repo-Standards#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-Repo-Standards/pull/5) |
+| TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE | [TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE#5](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-THREE/pull/5) | OPEN / NEW | [TRTT-Spider-Knowledge-Library#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library/pull/5) |
+| TRTT-VOYAGE-AFFILIATE-COMPASS | [TRTT-VOYAGE-AFFILIATE-COMPASS#13](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AFFILIATE-COMPASS/pull/13) | OPEN / REUSED | [TRTT-Spider-Knowledge-Library#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-Knowledge-Library/pull/5) |
+| TRTT-EvidenceLedger | [TRTT-EvidenceLedger#7](https://github.com/TRTT-VOYAGE/TRTT-EvidenceLedger/pull/7) | OPEN / NEW | [TRTT-Spider-DOM-Parser#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser/pull/5) |
+| TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR | [TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR#5](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FOUR/pull/5) | OPEN / NEW | [TRTT-Spider-DOM-Parser#5](https://github.com/TRTT-VOYAGE/TRTT-Spider-DOM-Parser/pull/5) |
+| TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER | [TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER#23](https://github.com/TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER/pull/23) | OPEN / NEW | [trtt-text-to-diagram-flowchart-engine#6](https://github.com/TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine/pull/6) |
+| potential-octo-computing-machine | [potential-octo-computing-machine#6](https://github.com/TRTT-VOYAGE/potential-octo-computing-machine/pull/6) | OPEN / NEW | [trtt-text-to-diagram-flowchart-engine#6](https://github.com/TRTT-VOYAGE/trtt-text-to-diagram-flowchart-engine/pull/6) |
+| DR-DK-AGENT-REGISTRY | [DR-DK-AGENT-REGISTRY#6](https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/pull/6) | OPEN / NEW | [trtt-website-sitemap-robots-manager#6](https://github.com/TRTT-VOYAGE/trtt-website-sitemap-robots-manager/pull/6) |
+| trtt-legacy | [trtt-legacy#8](https://github.com/TRTT-VOYAGE/trtt-legacy/pull/8) | OPEN / NEW | [trtt-website-sitemap-robots-manager#6](https://github.com/TRTT-VOYAGE/trtt-website-sitemap-robots-manager/pull/6) |
 
-## Remaining active non-fork repositories not yet assigned
+## WAITING — 13 remaining active repositories
 
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-MEMORY-DIARY`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/Mobile-GitHub-Trigger-Console`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-GIFT-STUDIO`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-VOYAGE-NEWS-BOT-BACKUP-787950`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-VoyageKit-`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-BUSINESS-OS`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-VOYAGE-WEBSITE`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-VOYAGE-AMAZON`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-DEALS-HUB`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/THINKING-ROOM---TRTT-VOYAGE`
-- **ACTIVE / NON-FORK / NON-ARCHIVED / UNASSIGNED** — `TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE`
+These 13 active, non-fork repositories are not yet in the web. Each is assigned a mother from the newly promoted batch. No PR has been opened; promote only after the Owner sends CONTINUE.
+
+| Slot | Child repository | Status | Assigned mother |
+|---:|---|---|---|
+| 1 | TRTT-VOYAGE-DIAMOND-MEMORY-DIARY | WAITING — no PR yet | [trtt-free-programming-books-library#6](https://github.com/TRTT-VOYAGE/trtt-free-programming-books-library/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 2 | Mobile-GitHub-Trigger-Console | WAITING — no PR yet | [Private-Algorithm-Free-Utility-Hub#13](https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/pull/13) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 3 | Personal-AI-Governance-Memory-Vault | WAITING — no PR yet | [trtt-free-api-directory#6](https://github.com/TRTT-VOYAGE/trtt-free-api-directory/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 4 | TRTT-VOYAGE-DIAMOND-GIFT-STUDIO | WAITING — no PR yet | [TRTT-VOYAGE-CODE-CENTER#4](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-CENTER/pull/4) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 5 | TRTT-VOYAGE-NEWS-BOT-BACKUP-787950 | WAITING — no PR yet | [DK-IDEAS-GODOWN#95](https://github.com/TRTT-VOYAGE/DK-IDEAS-GODOWN/pull/95) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 6 | TRTT-VoyageKit- | WAITING — no PR yet | [AI-Hallucination-Fact-Check-Gatekeeper#8](https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/pull/8) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 7 | TRTT-BUSINESS-OS | WAITING — no PR yet | [trtt-google-search-console-insights#6](https://github.com/TRTT-VOYAGE/trtt-google-search-console-insights/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 8 | TRTT-AI-TEAM-PLATFORM | WAITING — no PR yet | [trtt-seo-technical-audit-engine#6](https://github.com/TRTT-VOYAGE/trtt-seo-technical-audit-engine/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 9 | TRTT-VOYAGE-WEBSITE | WAITING — no PR yet | [Privacy-Ownership-Controls#6](https://github.com/TRTT-VOYAGE/Privacy-Ownership-Controls/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 10 | TRTT-VOYAGE-AMAZON | WAITING — no PR yet | [trtt-gitops-evidence-ledger#6](https://github.com/TRTT-VOYAGE/trtt-gitops-evidence-ledger/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 11 | TRTT-DEALS-HUB | WAITING — no PR yet | [Zero-Trust-Secret-Backup-Guardian#8](https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/8) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 12 | THINKING-ROOM---TRTT-VOYAGE | WAITING — no PR yet | [TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO#6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-TWO/pull/6) | PUBLIC / NON-FORK / NON-ARCHIVED |
+| 13 | TRTT-VOYAGE-GIT-ALL-BACK-UP-ONE | WAITING — no PR yet | [TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE#4](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-GIT-ALL-BACK-UP-FIVE/pull/4) | PUBLIC / NON-FORK / NON-ARCHIVED |
 
 ## Repository inventory classification (public GitHub search snapshot)
 
@@ -469,9 +473,9 @@ These are unique public, non-fork, non-archived repositories reserved for the se
 
 ### Counts
 - Mother/control repository: 1
-- Live spoke nodes with OPEN PRs: **60**
-- WAITING child slots: **30**
-- Remaining active non-fork repositories: **13 unassigned + 30 WAITING targets = 43**
+- Live spoke nodes with OPEN PRs: **90**
+- WAITING child slots: **13**
+- Remaining active non-fork repositories: **13**, all 13 assigned a mother and marked WAITING.
 - Fork repositories: **332**
 - Archived public repositories returned: **0**
 - Public repository search total: **436**
