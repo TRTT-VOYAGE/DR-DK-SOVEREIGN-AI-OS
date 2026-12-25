@@ -362,6 +362,158 @@
           "minLength": 1
         }
       }
+    },
+    "loop_cycle_contract": {
+      "type": "object",
+      "description": "Owner-governed finite five-step LOOP cycle with explicit CONTINUE gate and repository exhaustion stop condition.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "purpose",
+        "center",
+        "cycle_completion",
+        "steps",
+        "promotion_control",
+        "repository_rules",
+        "exhaustion",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "center": {
+          "type": "object",
+          "required": [
+            "repository",
+            "mother_pr_number",
+            "mother_pr_url",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+            },
+            "mother_pr_number": {
+              "const": 682
+            },
+            "mother_pr_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
+            }
+          }
+        },
+        "cycle_completion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "name",
+              "action"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "promotion_control": {
+          "type": "object",
+          "required": [
+            "next_cycle_requires_exact_owner_command",
+            "automatic_repeat",
+            "autonomous_infinite_execution",
+            "stop_after_step_5",
+            "resume_at_step",
+            "do_not_start_next_cycle_without_owner_command"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "next_cycle_requires_exact_owner_command": {
+              "const": "CONTINUE"
+            },
+            "automatic_repeat": {
+              "const": false
+            },
+            "autonomous_infinite_execution": {
+              "const": false
+            },
+            "stop_after_step_5": {
+              "const": true
+            },
+            "resume_at_step": {
+              "const": 1
+            },
+            "do_not_start_next_cycle_without_owner_command": {
+              "const": true
+            }
+          }
+        },
+        "repository_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "exhaustion": {
+          "type": "object",
+          "required": [
+            "condition",
+            "action"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
