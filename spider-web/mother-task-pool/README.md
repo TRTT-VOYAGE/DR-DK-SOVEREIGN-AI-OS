@@ -157,3 +157,22 @@ Every PR must advance through these five evidence-gated stages in order:
 - Review/test FAIL returns the PR for correction; after fixing, repeat review and tests before advancing.
 - The assistant stops at Stage 4. Stage 5 belongs exclusively to the Owner; no assistant merge.
 - This is a process contract, not evidence that any particular PR has passed review or tests.
+
+
+## Owner Unified Bridge+Setu contract — 2026-12-25
+
+**Bridge + Setu are ONE structure, not two separate systems.** Bridge means the passage from one repository to another and back; Setu means the structural design of that same passage.
+
+A complete **BRIDGE_SETU_COMPLETE** requires all three structural elements together:
+
+1. **Pillar / খুঁটি:** the permanent Mother ledger anchor, [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682).
+2. **Generation steps / ধাপ:** sequential PARENT → CHILD → GRANDCHILD PR lineage. Each immediate Parent must already be recorded in Mother #682 before the next generation begins; never skip a generation.
+3. **Two ends / দুই মুখ:** outward link from the new repository PR description to Mother #682, and the reciprocal Mother ledger link back to that exact repository PR.
+
+### Completion and incomplete-state rules
+- All three elements are mandatory; one-sided links are not complete.
+- If any element is missing, record **INCOMPLETE** in Mother #682 and name exactly what is missing: Mother pillar, generation/parent lineage, repository-to-Mother link, or Mother-to-repository return link.
+- Record repository, task ID, exact PR number/URL, generation, direct Parent, both link-verification states, bridge/setu state, missing element(s), and review/test evidence.
+- Do not create separate Bridge and Setu contracts, registries, statuses or duplicate systems. There is one passage and one structural record.
+
+This is a navigation, lineage and traceability structure only; it does not create Git branch ancestry, code/API/runtime integration, deployment or guaranteed notifications.
