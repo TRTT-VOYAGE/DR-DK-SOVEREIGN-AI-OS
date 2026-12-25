@@ -31,8 +31,8 @@
 
 ### Current hard blockers
 
-1. Permanent Mother Task Pool Validation failed on current head because event lines 97–101 have event-hash mismatches; the regression-test step was skipped.
-2. Existing public task/event history contains private repository identifiers. Do not repeat them in new public records; privacy remediation requires an Owner-approved, history-safe plan.
+1. Event records 97–101 now use an explicit integrity overlay; original JSONL lines and embedded hashes remain unchanged. Exact-head validator and regression-test PASS is still required.
+2. The current task-pool projection has been redacted. A private identifier remains in append-only event history and prior public Git history; complete history remediation is still blocked pending scoped Owner approval for any history rewrite.
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
 
