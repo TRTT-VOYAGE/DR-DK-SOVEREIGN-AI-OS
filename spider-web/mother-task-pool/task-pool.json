@@ -5443,5 +5443,54 @@
       "scope": "Importing the architecture document does not authorize new repositories, runtime dispatch, deployment, production activation, secret access or technical/API integrations."
     },
     "evidence_boundary": "The architecture source is approved and merged. The 1M logical namespace, 200/500 controller execution, runtime capacity, shard integrity, load/recovery and production readiness remain separate gates and must not be reported as implemented, tested or measured without evidence."
+  },
+  "execution_control": {
+    "mode": "PREPARED_AWAITING_OWNER_MASTER_PROMOTION",
+    "master_promotion_command": "MASTER PROMOTE",
+    "master_promotion_command_aliases": [
+      "মাস্টার প্রমোট"
+    ],
+    "next_cycle_command": "CONTINUE",
+    "promotion_started": false,
+    "current_promotion_marker": "T-16",
+    "do_not_increment_promotion_marker_without_owner_command": true,
+    "activation_gate": "ALL_HARD_PREFLIGHT_BLOCKERS_RESOLVED_AND_EXACT_HEAD_VALIDATION_PASS",
+    "preflight_status": "BLOCKED",
+    "preflight_blockers": [
+      "Permanent Mother Task Pool Validation run 51693750178 failed on head 1f6e5b5332bc674b7b417141bb29b6529fe25dfa: events.jsonl lines 97-101 have event hash mismatches; regression tests were skipped.",
+      "Existing public task/event records contain private repository identifiers. Do not copy them into new public material; privacy remediation requires an Owner-approved history-safe plan."
+    ],
+    "operating_manual_path": "spider-web/OPERATING-PLAYBOOK.md",
+    "loop_model": "OWNER_FOUR_STEP_LOOP",
+    "max_repositories_per_batch": 15,
+    "batch_execution_model": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK",
+    "one_combined_report_per_batch": true,
+    "mother_pr_never_merge_or_close": true,
+    "assistant_max_pr_staircase_stage": 4,
+    "stage_5_merge_owner_only": true,
+    "event_log_append_policy": "APPEND_ONLY; DO NOT APPEND UNTIL FULL EXISTING SHA-256 CHAIN VALIDATES",
+    "current_snapshot": {
+      "observed_date": "2026-12-25",
+      "task_records": 125,
+      "task_status_counts": {
+        "DONE": 34,
+        "ACTIVE": 2,
+        "QUEUED": 86,
+        "BLOCKED": 2,
+        "WAITING_FOR_OWNER": 1
+      },
+      "canonical_public_target_repositories": 104,
+      "last_recorded_public_inventory": {
+        "total": 436,
+        "non_fork": 104,
+        "fork_candidates": 332,
+        "observed_date": "2026-12-24"
+      },
+      "owner_stated_386_target_status": "NOT_RECONCILED — DKLP-0122 WAITING_FOR_OWNER",
+      "event_records": 101,
+      "event_chain_status": "FAIL — event lines 97-101 mismatch",
+      "private_lane_records": 2
+    },
+    "truth_boundary": "Prepared control-plane configuration only. No cross-repository promotion, new Child PR, merge, deployment, runtime activation or background worker is started by this record."
   }
 }
