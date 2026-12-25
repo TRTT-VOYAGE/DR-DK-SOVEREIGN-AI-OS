@@ -15,7 +15,37 @@
 >
 > **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
 >
-> Batch 1 through Batch 8 are recorded. Batch 8 checked 80 candidates, added 71 verified LIVE nodes, and retained 9 WAITING for missing, restricted, or scope-unclear license evidence. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **219 LIVE + 100 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+> Batch 1 through Batch 8 are recorded. Batch 8 checked 80 candidates, added 71 verified LIVE nodes, and retained 9 WAITING for missing, restricted, or scope-unclear license evidence. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **228 LIVE + 91 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+
+## Batch 9 — first 10 WAITING candidates (2026-12-25)
+
+Ten candidates were screened for public/non-archived fork status, parent lineage, license evidence, existing Spider Web node path, and existing PRs. Nine passed and received separate documentation-only lineage PRs; `octocat.github.io` remains WAITING because no root license evidence was found. No upstream PRs were opened and no PRs were merged.
+
+### Passed — 9 separate OPEN / UNMERGED lineage PRs
+
+| Fork | Verified license | Lineage PR | State |
+|---|---|---|---|
+| [`next.js`](https://github.com/TRTT-VOYAGE/next.js) | MIT | [#1](https://github.com/TRTT-VOYAGE/next.js/pull/1) | OPEN / UNMERGED |
+| [`node`](https://github.com/TRTT-VOYAGE/node) | Node.js core MIT-style license; bundled dependencies separately licensed | [#1](https://github.com/TRTT-VOYAGE/node/pull/1) | OPEN / UNMERGED |
+| [`odoo`](https://github.com/TRTT-VOYAGE/odoo) | LGPL-3.0; bundled external components may have separate licenses | [#1](https://github.com/TRTT-VOYAGE/odoo/pull/1) | OPEN / UNMERGED |
+| [`ollama`](https://github.com/TRTT-VOYAGE/ollama) | MIT | [#1](https://github.com/TRTT-VOYAGE/ollama/pull/1) | OPEN / UNMERGED |
+| [`open-design`](https://github.com/TRTT-VOYAGE/open-design) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/open-design/pull/1) | OPEN / UNMERGED |
+| [`openblocks`](https://github.com/TRTT-VOYAGE/openblocks) | AGPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/openblocks/pull/1) | OPEN / UNMERGED |
+| [`opencode`](https://github.com/TRTT-VOYAGE/opencode) | MIT | [#1](https://github.com/TRTT-VOYAGE/opencode/pull/1) | OPEN / UNMERGED |
+| [`opencv`](https://github.com/TRTT-VOYAGE/opencv) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/opencv/pull/1) | OPEN / UNMERGED |
+| [`openworker`](https://github.com/TRTT-VOYAGE/openworker) | MIT | [#1](https://github.com/TRTT-VOYAGE/openworker/pull/1) | OPEN / UNMERGED |
+
+### Held WAITING — 1; no PR opened
+
+| Fork | Result | Reason |
+|---|---|---|
+| [`octocat.github.io`](https://github.com/TRTT-VOYAGE/octocat.github.io) | WAITING | No root license file or GitHub license metadata was found; license remains unverified. |
+
+- Batch result: **9 LIVE; 1 remains WAITING; 0 newly BLOCKED**.
+- New checkpoint: **228 LIVE + 91 WAITING + 13 BLOCKED = 332**.
+- All 9 PRs were created OPEN and UNMERGED; each adds one documentation-only `spider-web-index/FORK-NODE.md` file. No runtime, test, or deployment claims.
+- Mother #703 remains OPEN / UNMERGED.
+
 >
 > Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
 
@@ -608,21 +638,21 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/n8n`
 - **FORK / LIVE** — `TRTT-VOYAGE/nanoclaw` — [PR #1](https://github.com/TRTT-VOYAGE/nanoclaw/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/newspaper-bot-tg` — [PR #1](https://github.com/TRTT-VOYAGE/newspaper-bot-tg/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/next.js`
+- **FORK / LIVE** — `TRTT-VOYAGE/next.js` — [PR #1](https://github.com/TRTT-VOYAGE/next.js/pull/1) — MIT
 - **FORK / LIVE** — `TRTT-VOYAGE/nginx` — [PR #2](https://github.com/TRTT-VOYAGE/nginx/pull/2)
 - **FORK / BLOCKED** — `TRTT-VOYAGE/nocobase` — GitHub license metadata is NOASSERTION; license not verified.
-- **FORK / WAITING** — `TRTT-VOYAGE/node`
+- **FORK / LIVE** — `TRTT-VOYAGE/node` — [PR #1](https://github.com/TRTT-VOYAGE/node/pull/1) — Node.js core MIT-style license; bundled dependencies separately licensed
 - **FORK / WAITING** — `TRTT-VOYAGE/octocat.github.io`
-- **FORK / WAITING** — `TRTT-VOYAGE/odoo`
-- **FORK / WAITING** — `TRTT-VOYAGE/ollama`
-- **FORK / WAITING** — `TRTT-VOYAGE/open-design`
-- **FORK / WAITING** — `TRTT-VOYAGE/openblocks`
+- **FORK / LIVE** — `TRTT-VOYAGE/odoo` — [PR #1](https://github.com/TRTT-VOYAGE/odoo/pull/1) — LGPL-3.0; bundled external components may have separate licenses
+- **FORK / LIVE** — `TRTT-VOYAGE/ollama` — [PR #1](https://github.com/TRTT-VOYAGE/ollama/pull/1) — MIT
+- **FORK / LIVE** — `TRTT-VOYAGE/open-design` — [PR #1](https://github.com/TRTT-VOYAGE/open-design/pull/1) — Apache-2.0
+- **FORK / LIVE** — `TRTT-VOYAGE/openblocks` — [PR #1](https://github.com/TRTT-VOYAGE/openblocks/pull/1) — AGPL-3.0
 - **FORK / LIVE** — `TRTT-VOYAGE/openclaw` — [PR #2](https://github.com/TRTT-VOYAGE/openclaw/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/opencode`
-- **FORK / WAITING** — `TRTT-VOYAGE/opencv`
+- **FORK / LIVE** — `TRTT-VOYAGE/opencode` — [PR #1](https://github.com/TRTT-VOYAGE/opencode/pull/1) — MIT
+- **FORK / LIVE** — `TRTT-VOYAGE/opencv` — [PR #1](https://github.com/TRTT-VOYAGE/opencv/pull/1) — Apache-2.0
 - **FORK / LIVE** — `TRTT-VOYAGE/opensre` — [PR #3](https://github.com/TRTT-VOYAGE/opensre/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/openvino` — [PR #2](https://github.com/TRTT-VOYAGE/openvino/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/openworker`
+- **FORK / LIVE** — `TRTT-VOYAGE/openworker` — [PR #1](https://github.com/TRTT-VOYAGE/openworker/pull/1) — MIT
 - **FORK / WAITING** — `TRTT-VOYAGE/or-tools`
 - **FORK / LIVE** — `TRTT-VOYAGE/orca` — [PR #1](https://github.com/TRTT-VOYAGE/orca/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/paperclip`
