@@ -1,20 +1,23 @@
 # SPIDER WEB INDEX — Mother v2
 
-Independent, minimal repository-link ledger.
+| Repository | PR | Parent / Child relation |
+|---|---:|---|
+| TRTT-Python-100 | [#10](https://github.com/TRTT-VOYAGE/TRTT-Python-100/pull/10) | PARENT (root) |
+| TRTTVOYAGE | [#12](https://github.com/TRTT-VOYAGE/TRTTVOYAGE/pull/12) | CHILD of TRTT-Python-100 #10 |
+| trtt-bootstrap-responsive-web-framework | [#7](https://github.com/TRTT-VOYAGE/trtt-bootstrap-responsive-web-framework/pull/7) | CHILD of TRTT-Python-100 #10 |
+| TRTT-Spider-API-Directory | [#7](https://github.com/TRTT-VOYAGE/TRTT-Spider-API-Directory/pull/7) | GRANDCHILD of TRTTVOYAGE #12 |
+| trtt-schema-markup-generator | [#7](https://github.com/TRTT-VOYAGE/trtt-schema-markup-generator/pull/7) | GRANDCHILD of TRTTVOYAGE #12 |
+| trtt-github-gitops-pr-governance | [#7](https://github.com/TRTT-VOYAGE/trtt-github-gitops-pr-governance/pull/7) | GRANDCHILD of trtt-bootstrap-responsive-web-framework #7 |
+| TRTT-LOOP-BOSS-PROJECT-DIRECTORY | [#9](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/9) | GRANDCHILD of trtt-bootstrap-responsive-web-framework #7 |
+| TRTT-VOYAGE-CRM | [#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CRM/pull/7) | CHILD of TRTT-Spider-API-Directory #7 |
+| trtt-tailwind-css-design-framework | [#6](https://github.com/TRTT-VOYAGE/trtt-tailwind-css-design-framework/pull/6) | CHILD of TRTT-Spider-API-Directory #7 |
+| trtt-telegram-bot-miniapp-platform | [#6](https://github.com/TRTT-VOYAGE/trtt-telegram-bot-miniapp-platform/pull/6) | CHILD of trtt-schema-markup-generator #7 |
+| TRTT-VOYAGE-Travelpayout | [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Travelpayout/pull/8) | CHILD of trtt-schema-markup-generator #7 |
+| TRTT-VOYAGE-Decision-Evidence-Logs | [#7](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-Decision-Evidence-Logs/pull/7) | CHILD of trtt-github-gitops-pr-governance #7 |
+| TRTT-AIOS-FACTORY-CONTROL-PLANE | [#7](https://github.com/TRTT-VOYAGE/TRTT-AIOS-FACTORY-CONTROL-PLANE/pull/7) | CHILD of trtt-github-gitops-pr-governance #7 |
+| TRTT-VOYAGE-AGENT-WORK | [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/8) | CHILD of TRTT-LOOP-BOSS-PROJECT-DIRECTORY #9 |
+| trtt-local-ai-model-runner | [#6](https://github.com/TRTT-VOYAGE/trtt-local-ai-model-runner/pull/6) | CHILD of TRTT-LOOP-BOSS-PROJECT-DIRECTORY #9 |
 
-Rules:
-- This pull request is permanent: do not merge or close it.
-- Record only repository name, PR number, parent/child relation, and remaining repository count.
-- Do not record secrets, credentials, personal data, private repository identities, or copied text from any earlier ledger.
-- Repository PRs link only to this index; this index links back to repository PRs.
+Remaining repositories: **89**
 
-## Index
-
-| Repository | PR | Parent | Child of |
-|---|---:|---|---|
-
-## Remaining
-
-- Remaining eligible repositories: NOT YET VERIFIED
-- Count basis: to be established from the current eligible public-repository inventory.
-
+Count basis: **104** public, non-fork, non-archived repositories in the current TRTT-VOYAGE inventory; **15** distinct repositories indexed here; 104 − 15 = 89.
