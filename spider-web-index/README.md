@@ -52,7 +52,7 @@ Ten candidates were screened for public/non-archived fork status, parent lineage
 
 ## Batch 9 — continuation screening of remaining 68 (2026-12-25)
 
-The 68 previously unexamined WAITING Forks were screened in inventory order. All 68 were confirmed as public, non-archived Forks with parent/source lineage. Existing pull requests and the target `spider-web-index/FORK-NODE.md` path were checked before creating changes. **58 passed** GitHub license metadata verification and received separate documentation-only lineage PRs; **10 remain WAITING** because license metadata is NOASSERTION or unavailable. No BLOCKED repository was touched. No upstream PRs were opened and no PRs were merged.
+The 68 previously unexamined WAITING Forks were screened in inventory order. All 68 were confirmed by GitHub repository metadata as Forks, non-archived, with parent/source lineage. Existing pull requests and the target `spider-web-index/FORK-NODE.md` path were checked before creating changes. **58 passed** GitHub license metadata verification and received separate documentation-only lineage PRs; **10 remain WAITING** because license metadata is NOASSERTION or unavailable. No BLOCKED repository was touched. No upstream PRs were opened and no PRs were merged.
 
 ### Passed — 58 separate OPEN / UNMERGED lineage PRs
 
