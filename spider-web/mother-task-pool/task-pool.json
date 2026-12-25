@@ -5402,5 +5402,46 @@
     },
     "truth_boundary": "Cross-repository references are navigation and traceability only; they do not create Git branch ancestry, code/API/runtime dependencies, technical integration, deployment or guaranteed notifications. Parallel/interleaved is a scheduling policy, not guaranteed simultaneous API execution or GPU hardware. No background worker or autonomous infinite loop is implied.",
     "loop_cycle_ref": "loop_cycle_contract"
+  },
+  "master_architecture_blueprint": {
+    "document_id": "TRTT-THE-RULES-MASTER-ARCH-001",
+    "title": "Master Architecture Blueprint — Owner-Governed Spider Web + GUP",
+    "status": "APPROVED — SOURCE MERGED IN TRTT-VOYAGE/TheRules PR #220",
+    "source": {
+      "repository": "TRTT-VOYAGE/TheRules",
+      "path": "docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md",
+      "url": "https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md",
+      "blob_sha": "6e312e1636f754d754d764259b52dea90155f89a",
+      "approval_pr": "https://github.com/TRTT-VOYAGE/TheRules/pull/220",
+      "approval_merge_sha": "b791aabc9733b4d1c96f54c5b9594a73a92600ed"
+    },
+    "mother_copy": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "path": "loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md",
+      "source_snapshot_sha": "6e312e1636f754d754d764259b52dea90155f89a",
+      "diagram_path": "loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg",
+      "diagram_source_blob_sha": "e1e990bb12b88230d36b6a1d50aa23a5b2e38d5c"
+    },
+    "purpose": "Bring the already-approved GitHub/Spider Web + GUP master architecture into the permanent Mother #682 design record without replacing the canonical source in TheRules.",
+    "architecture_layers": [
+      "Owner control plane",
+      "DIAMOND KING authorized AI coordination",
+      "GUP logical scheduler / Master Controller coordination",
+      "Spider Web logical Trigger registry graph",
+      "GitHub reviewed PR/evidence channel",
+      "GitOps + coordinated batch execution model",
+      "Evidence-backed validation and explicit stop/recovery gates"
+    ],
+    "critical_domain_separation": {
+      "repository_spider_web": "The repository network managed by Mother #682: public repository inventory nodes, repository PR links, Parent/Child lineage and evidence. This does not equal one million repositories.",
+      "trigger_spider_web_gup": "The approved logical Trigger registry and GUP namespace: 20 domains × 10 branches × 10 modules × 500 Trigger slots = 1,000,000 logical slots. Logical slots are not PRs, active workers, live executions or measured throughput.",
+      "fifteen_repository_topology": "The 15-repository engineering team topology is a bounded work-team design and is not the same as the 104-public-repository portfolio inventory."
+    },
+    "governance_overlay": {
+      "precedence": "The current Mother #682 Owner Unified Spider Web LOOP and PR Staircase contracts govern execution in this PR. If copied historical blueprint wording conflicts with the current Mother contract, the current Mother contract is stricter and prevails unless the Owner explicitly changes it.",
+      "merge_gate": "For this Mother PR's current workflow, Stage 5 merge remains Owner-only. No assistant merge or bypass of GitHub-required human reviews, checks, permissions or branch protections.",
+      "scope": "Importing the architecture document does not authorize new repositories, runtime dispatch, deployment, production activation, secret access or technical/API integrations."
+    },
+    "evidence_boundary": "The architecture source is approved and merged. The 1M logical namespace, 200/500 controller execution, runtime capacity, shard integrity, load/recovery and production readiness remain separate gates and must not be reported as implemented, tested or measured without evidence."
   }
 }
