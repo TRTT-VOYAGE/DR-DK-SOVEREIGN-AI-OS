@@ -1029,9 +1029,14 @@ Selection order: GitHub repository search sorted by most recently updated; alpha
 
 `TRTT-OPEN-SOURCE-CONTINUATION` is the care register for the Owner's Forked repositories. It records responsible continuation of work originally created by other owners.
 
-- Continuation register: [TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
-- Continuation ledger: [docs/FORK-LEDGER.md](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/main/docs/FORK-LEDGER.md)
-- Continuation ledger PR: [PR #14 — merged](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/pull/14)
+- Continuation register / Fork Registry Control Center: [TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
+- Current Registry design PR: [PR #16 — OPEN / UNMERGED](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/pull/16)
+- Current Registry CSV (PR #16 branch): [data/fork-registry.csv](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/docs/sync-fork-ledger-to-mother-v3-20261225/data/fork-registry.csv)
+- Current Registry ledger (PR #16 branch): [docs/FORK-LEDGER.md](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/docs/sync-fork-ledger-to-mother-v3-20261225/docs/FORK-LEDGER.md)
+- Registry architecture and exchange contract: [REGISTRY-ARCHITECTURE.md](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/docs/sync-fork-ledger-to-mother-v3-20261225/docs/REGISTRY-ARCHITECTURE.md) · [SYNC-CONTRACT.md](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/blob/docs/sync-fork-ledger-to-mother-v3-20261225/docs/SYNC-CONTRACT.md)
+- Historical ledger PR: [PR #14 — merged](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/pull/14)
+
+The Registry is a companion evidence system. Current exchange is versioned and PR-based; these links do not claim live API sync or automatic two-way data transport.
 - This permanent successor index: [Mother v3 PR #703](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703). Historical predecessor: [Mother v2 PR #702](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/702)
 
 **Authority:** This permanent successor index, Mother v3 PR #703, is the authoritative Spider Web inventory, lineage, and LIVE / WAITING record. Historical Mother v2 #702 is retained as predecessor evidence and is not deleted. The Continuation ledger is the detailed care register. If their snapshots differ, reconcile against #703 and report the discrepancy; never silently overwrite evidence.
