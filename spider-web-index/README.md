@@ -7,15 +7,15 @@
 > Permanent successor #703 (this PR): https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703
 >
 > This successor preserves the full Fork inventory and its recorded status snapshot. Reconciliation against the 332 unique Fork rows on the current default branch is exact:
-> - LIVE: **60**
-> - WAITING: **272**
-> - BLOCKED: **0**
+> - LIVE: **90**
+> - WAITING: **229**
+> - BLOCKED: **13**
 > - Total: **332**
-> - Check: **60 + 272 = 332**
+> - Check: **90 + 229 + 13 = 332**
 >
 > **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
 >
-> Batch 1 and Batch 2 are recorded. Current reconciled checkpoint before Batch 3: **60 LIVE + 272 WAITING + 0 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+> Batch 1, Batch 2, and Batch 3 are recorded. Current reconciled checkpoint after Batch 3: **90 LIVE + 229 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
 >
 > Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
 
@@ -161,9 +161,9 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 
 ### Fork inventory — each repository explicitly marked FORK
 
-- **FORK / WAITING** — `TRTT-VOYAGE/AFFiNE`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/AFFiNE` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/ARTEX` — [PR #2](https://github.com/TRTT-VOYAGE/ARTEX/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/Agent-Reach`
+- **FORK / LIVE** — `TRTT-VOYAGE/Agent-Reach` — [PR #2](https://github.com/TRTT-VOYAGE/Agent-Reach/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/AntennaPod`
 - **FORK / WAITING** — `TRTT-VOYAGE/AutoGPT`
 - **FORK / LIVE** — `TRTT-VOYAGE/AvaTax-Calc-REST-PHP` — [PR #2](https://github.com/TRTT-VOYAGE/AvaTax-Calc-REST-PHP/pull/2)
@@ -182,7 +182,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/DeepSelect`
 - **FORK / LIVE** — `TRTT-VOYAGE/DeepTutor` — [PR #3](https://github.com/TRTT-VOYAGE/DeepTutor/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/DefinitelyTyped`
-- **FORK / WAITING** — `TRTT-VOYAGE/DeskcommCRM`
+- **FORK / LIVE** — `TRTT-VOYAGE/DeskcommCRM` — [PR #1](https://github.com/TRTT-VOYAGE/DeskcommCRM/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/DietPi` — [PR #2](https://github.com/TRTT-VOYAGE/DietPi/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/ECC`
 - **FORK / WAITING** — `TRTT-VOYAGE/ExData_Plotting1`
@@ -190,7 +190,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/Ghost-Downloader-3` — [PR #2](https://github.com/TRTT-VOYAGE/Ghost-Downloader-3/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/HTMLpaper`
 - **FORK / LIVE** — `TRTT-VOYAGE/IPSender` — [PR #2](https://github.com/TRTT-VOYAGE/IPSender/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/InvoicePlane`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/InvoicePlane` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / WAITING** — `TRTT-VOYAGE/JavaGuide`
 - **FORK / WAITING** — `TRTT-VOYAGE/JavaScript30`
 - **FORK / WAITING** — `TRTT-VOYAGE/LangBot`
@@ -203,7 +203,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/Python`
 - **FORK / WAITING** — `TRTT-VOYAGE/Python-100-Days`
 - **FORK / WAITING** — `TRTT-VOYAGE/RepData_PeerAssessment1`
-- **FORK / WAITING** — `TRTT-VOYAGE/Scrapling`
+- **FORK / LIVE** — `TRTT-VOYAGE/Scrapling` — [PR #1](https://github.com/TRTT-VOYAGE/Scrapling/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/ScrewFast`
 - **FORK / WAITING** — `TRTT-VOYAGE/SmartThingsPublic`
 - **FORK / WAITING** — `TRTT-VOYAGE/SoulPlayer`
@@ -224,19 +224,19 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/adk-kotlin`
 - **FORK / WAITING** — `TRTT-VOYAGE/adk-recipes`
 - **FORK / WAITING** — `TRTT-VOYAGE/adk-web`
-- **FORK / WAITING** — `TRTT-VOYAGE/advisory-database`
+- **FORK / LIVE** — `TRTT-VOYAGE/advisory-database` — [PR #1](https://github.com/TRTT-VOYAGE/advisory-database/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/agency-agents`
 - **FORK / LIVE** — `TRTT-VOYAGE/agent-browser` — [PR #2](https://github.com/TRTT-VOYAGE/agent-browser/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/agent_skills`
-- **FORK / WAITING** — `TRTT-VOYAGE/agentfinder-catalog`
+- **FORK / LIVE** — `TRTT-VOYAGE/agentfinder-catalog` — [PR #1](https://github.com/TRTT-VOYAGE/agentfinder-catalog/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/akaunting`
 - **FORK / LIVE** — `TRTT-VOYAGE/analytics` — [PR #2](https://github.com/TRTT-VOYAGE/analytics/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/angular`
 - **FORK / WAITING** — `TRTT-VOYAGE/ant-design`
 - **FORK / LIVE** — `TRTT-VOYAGE/app-store-compliance` — [PR #3](https://github.com/TRTT-VOYAGE/app-store-compliance/pull/3)
-- **FORK / WAITING** — `TRTT-VOYAGE/assembly-and-c`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/assembly-and-c` — No license metadata returned; license missing/unverified.
 - **FORK / WAITING** — `TRTT-VOYAGE/astro-paper`
-- **FORK / WAITING** — `TRTT-VOYAGE/aureuserp`
+- **FORK / LIVE** — `TRTT-VOYAGE/aureuserp` — [PR #2](https://github.com/TRTT-VOYAGE/aureuserp/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/auto-registrar`
 - **FORK / LIVE** — `TRTT-VOYAGE/autoclip` — [PR #3](https://github.com/TRTT-VOYAGE/autoclip/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/avatar-service` — [PR #2](https://github.com/TRTT-VOYAGE/avatar-service/pull/2)
@@ -248,7 +248,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/barebones` — [PR #2](https://github.com/TRTT-VOYAGE/barebones/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/basalt`
 - **FORK / WAITING** — `TRTT-VOYAGE/bb-cli`
-- **FORK / WAITING** — `TRTT-VOYAGE/bengalgram-ai-automation`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/bengalgram-ai-automation` — No license metadata returned; license missing/unverified.
 - **FORK / WAITING** — `TRTT-VOYAGE/billboard.js`
 - **FORK / WAITING** — `TRTT-VOYAGE/bitcoin`
 - **FORK / WAITING** — `TRTT-VOYAGE/bkash`
@@ -263,9 +263,9 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/choosealicense.com`
 - **FORK / WAITING** — `TRTT-VOYAGE/claude-code-action`
 - **FORK / WAITING** — `TRTT-VOYAGE/claude-cookbooks`
-- **FORK / WAITING** — `TRTT-VOYAGE/claude-mem`
+- **FORK / LIVE** — `TRTT-VOYAGE/claude-mem` — [PR #2](https://github.com/TRTT-VOYAGE/claude-mem/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/claude-plugins-official`
-- **FORK / WAITING** — `TRTT-VOYAGE/claw-code`
+- **FORK / LIVE** — `TRTT-VOYAGE/claw-code` — [PR #2](https://github.com/TRTT-VOYAGE/claw-code/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/cli`
 - **FORK / WAITING** — `TRTT-VOYAGE/closure-compiler`
 - **FORK / LIVE** — `TRTT-VOYAGE/cluster-api` — [PR #2](https://github.com/TRTT-VOYAGE/cluster-api/pull/2)
@@ -278,9 +278,9 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/core`
 - **FORK / WAITING** — `TRTT-VOYAGE/courses`
 - **FORK / LIVE** — `TRTT-VOYAGE/cpp-experiments` — [PR #2](https://github.com/TRTT-VOYAGE/cpp-experiments/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/cpp-practice`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/cpp-practice` — No license metadata returned; license missing/unverified.
 - **FORK / WAITING** — `TRTT-VOYAGE/cpython`
-- **FORK / WAITING** — `TRTT-VOYAGE/crm`
+- **FORK / LIVE** — `TRTT-VOYAGE/crm` — [PR #2](https://github.com/TRTT-VOYAGE/crm/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/css-exercises`
 - **FORK / WAITING** — `TRTT-VOYAGE/daily_stock_analysis`
 - **FORK / LIVE** — `TRTT-VOYAGE/datasharing` — [PR #2](https://github.com/TRTT-VOYAGE/datasharing/pull/2)
@@ -288,20 +288,20 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/deepseek-recipe`
 - **FORK / WAITING** — `TRTT-VOYAGE/demand`
 - **FORK / WAITING** — `TRTT-VOYAGE/deno`
-- **FORK / WAITING** — `TRTT-VOYAGE/deployment-tracker`
+- **FORK / LIVE** — `TRTT-VOYAGE/deployment-tracker` — [PR #1](https://github.com/TRTT-VOYAGE/deployment-tracker/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/developer-roadmap`
 - **FORK / WAITING** — `TRTT-VOYAGE/device-infra`
 - **FORK / LIVE** — `TRTT-VOYAGE/diagram-design` — [PR #3](https://github.com/TRTT-VOYAGE/diagram-design/pull/3)
-- **FORK / WAITING** — `TRTT-VOYAGE/dify`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/dify` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/digraph-degree-distribution` — [PR #2](https://github.com/TRTT-VOYAGE/digraph-degree-distribution/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/dio-lab-open-source`
 - **FORK / WAITING** — `TRTT-VOYAGE/django`
 - **FORK / LIVE** — `TRTT-VOYAGE/docker-ghost-template` — [PR #2](https://github.com/TRTT-VOYAGE/docker-ghost-template/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/docker-nuke`
 - **FORK / WAITING** — `TRTT-VOYAGE/docs`
-- **FORK / WAITING** — `TRTT-VOYAGE/dolibarr`
+- **FORK / LIVE** — `TRTT-VOYAGE/dolibarr` — [PR #1](https://github.com/TRTT-VOYAGE/dolibarr/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/dotfiles`
-- **FORK / WAITING** — `TRTT-VOYAGE/dsh-our-free-model`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/dsh-our-free-model` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / WAITING** — `TRTT-VOYAGE/edgetunnel`
 - **FORK / WAITING** — `TRTT-VOYAGE/element-bend-libs`
 - **FORK / LIVE** — `TRTT-VOYAGE/employee-switching` — [PR #2](https://github.com/TRTT-VOYAGE/employee-switching/pull/2)
@@ -310,15 +310,15 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-cleaner` — [PR #3](https://github.com/TRTT-VOYAGE/erp-cleaner/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-pdf-invoice` — [PR #2](https://github.com/TRTT-VOYAGE/erp-pdf-invoice/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-utils` — [PR #3](https://github.com/TRTT-VOYAGE/erp-utils/pull/3)
-- **FORK / WAITING** — `TRTT-VOYAGE/erpnext`
-- **FORK / WAITING** — `TRTT-VOYAGE/espocrm`
+- **FORK / LIVE** — `TRTT-VOYAGE/erpnext` — [PR #1](https://github.com/TRTT-VOYAGE/erpnext/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/espocrm` — [PR #1](https://github.com/TRTT-VOYAGE/espocrm/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/eu-air-traffic`
 - **FORK / WAITING** — `TRTT-VOYAGE/financial-services`
-- **FORK / WAITING** — `TRTT-VOYAGE/firecrawl`
+- **FORK / LIVE** — `TRTT-VOYAGE/firecrawl` — [PR #2](https://github.com/TRTT-VOYAGE/firecrawl/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/flirextractor`
 - **FORK / WAITING** — `TRTT-VOYAGE/flutter`
 - **FORK / WAITING** — `TRTT-VOYAGE/flutter_login_ui`
-- **FORK / WAITING** — `TRTT-VOYAGE/framework`
+- **FORK / LIVE** — `TRTT-VOYAGE/framework` — [PR #2](https://github.com/TRTT-VOYAGE/framework/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/free-nextjs-admin-dashboard`
 - **FORK / WAITING** — `TRTT-VOYAGE/free-programming-books`
 - **FORK / WAITING** — `TRTT-VOYAGE/free-programming-books-zh_CN`
@@ -328,12 +328,12 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/gauzy`
 - **FORK / WAITING** — `TRTT-VOYAGE/generative-ai-for-beginners`
 - **FORK / LIVE** — `TRTT-VOYAGE/genomic-read-matching` — [PR #3](https://github.com/TRTT-VOYAGE/genomic-read-matching/pull/3)
-- **FORK / WAITING** — `TRTT-VOYAGE/gh-aw`
-- **FORK / WAITING** — `TRTT-VOYAGE/gh-aw-firewall`
-- **FORK / WAITING** — `TRTT-VOYAGE/gh-aw-mcpg`
-- **FORK / WAITING** — `TRTT-VOYAGE/gh-ost`
+- **FORK / LIVE** — `TRTT-VOYAGE/gh-aw` — [PR #1](https://github.com/TRTT-VOYAGE/gh-aw/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/gh-aw-firewall` — [PR #1](https://github.com/TRTT-VOYAGE/gh-aw-firewall/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/gh-aw-mcpg` — [PR #1](https://github.com/TRTT-VOYAGE/gh-aw-mcpg/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/gh-ost` — [PR #1](https://github.com/TRTT-VOYAGE/gh-ost/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/git`
-- **FORK / WAITING** — `TRTT-VOYAGE/github-mcp-server`
+- **FORK / LIVE** — `TRTT-VOYAGE/github-mcp-server` — [PR #1](https://github.com/TRTT-VOYAGE/github-mcp-server/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/github-readme-stats`
 - **FORK / WAITING** — `TRTT-VOYAGE/gitignore`
 - **FORK / WAITING** — `TRTT-VOYAGE/googletest`
@@ -343,7 +343,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/hallmark` — [PR #2](https://github.com/TRTT-VOYAGE/hallmark/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/herb`
 - **FORK / WAITING** — `TRTT-VOYAGE/hermes-agent`
-- **FORK / WAITING** — `TRTT-VOYAGE/horologist`
+- **FORK / LIVE** — `TRTT-VOYAGE/horologist` — [PR #1](https://github.com/TRTT-VOYAGE/horologist/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/idurar-erp-crm`
 - **FORK / WAITING** — `TRTT-VOYAGE/immers`
 - **FORK / LIVE** — `TRTT-VOYAGE/impeccable` — [PR #2](https://github.com/TRTT-VOYAGE/impeccable/pull/2)
@@ -371,10 +371,10 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/linux`
 - **FORK / WAITING** — `TRTT-VOYAGE/llm-usage-bar`
 - **FORK / WAITING** — `TRTT-VOYAGE/locally-uncensored`
-- **FORK / WAITING** — `TRTT-VOYAGE/lubanovic-python`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/lubanovic-python` — No license metadata returned; license missing/unverified.
 - **FORK / LIVE** — `TRTT-VOYAGE/machine-learning` — [PR #2](https://github.com/TRTT-VOYAGE/machine-learning/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/machine-learning-for-software-engineers`
-- **FORK / WAITING** — `TRTT-VOYAGE/macro`
+- **FORK / LIVE** — `TRTT-VOYAGE/machine-learning-for-software-engineers` — [PR #4](https://github.com/TRTT-VOYAGE/machine-learning-for-software-engineers/pull/4)
+- **FORK / LIVE** — `TRTT-VOYAGE/macro` — [PR #1](https://github.com/TRTT-VOYAGE/macro/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/magnitude`
 - **FORK / WAITING** — `TRTT-VOYAGE/magpie`
 - **FORK / WAITING** — `TRTT-VOYAGE/mall`
@@ -386,39 +386,39 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/minimind` — [PR #2](https://github.com/TRTT-VOYAGE/minimind/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/model-viewer`
 - **FORK / WAITING** — `TRTT-VOYAGE/models`
-- **FORK / WAITING** — `TRTT-VOYAGE/monica`
+- **FORK / LIVE** — `TRTT-VOYAGE/monica` — [PR #1](https://github.com/TRTT-VOYAGE/monica/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/n8n`
 - **FORK / WAITING** — `TRTT-VOYAGE/nanoclaw`
 - **FORK / WAITING** — `TRTT-VOYAGE/newspaper-bot-tg`
 - **FORK / WAITING** — `TRTT-VOYAGE/next.js`
 - **FORK / LIVE** — `TRTT-VOYAGE/nginx` — [PR #2](https://github.com/TRTT-VOYAGE/nginx/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/nocobase`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/nocobase` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / WAITING** — `TRTT-VOYAGE/node`
 - **FORK / WAITING** — `TRTT-VOYAGE/octocat.github.io`
 - **FORK / WAITING** — `TRTT-VOYAGE/odoo`
 - **FORK / WAITING** — `TRTT-VOYAGE/ollama`
 - **FORK / WAITING** — `TRTT-VOYAGE/open-design`
 - **FORK / WAITING** — `TRTT-VOYAGE/openblocks`
-- **FORK / WAITING** — `TRTT-VOYAGE/openclaw`
+- **FORK / LIVE** — `TRTT-VOYAGE/openclaw` — [PR #2](https://github.com/TRTT-VOYAGE/openclaw/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/opencode`
 - **FORK / WAITING** — `TRTT-VOYAGE/opencv`
-- **FORK / WAITING** — `TRTT-VOYAGE/opensre`
+- **FORK / LIVE** — `TRTT-VOYAGE/opensre` — [PR #3](https://github.com/TRTT-VOYAGE/opensre/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/openvino` — [PR #2](https://github.com/TRTT-VOYAGE/openvino/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/openworker`
 - **FORK / WAITING** — `TRTT-VOYAGE/or-tools`
-- **FORK / WAITING** — `TRTT-VOYAGE/orca`
+- **FORK / LIVE** — `TRTT-VOYAGE/orca` — [PR #1](https://github.com/TRTT-VOYAGE/orca/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/paperclip`
 - **FORK / WAITING** — `TRTT-VOYAGE/patchwork`
 - **FORK / WAITING** — `TRTT-VOYAGE/personal-management-system`
-- **FORK / WAITING** — `TRTT-VOYAGE/plannotator`
+- **FORK / LIVE** — `TRTT-VOYAGE/plannotator` — [PR #2](https://github.com/TRTT-VOYAGE/plannotator/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/platform`
 - **FORK / LIVE** — `TRTT-VOYAGE/plugins` — [PR #2](https://github.com/TRTT-VOYAGE/plugins/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/pm-slop`
-- **FORK / WAITING** — `TRTT-VOYAGE/posthog-js`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/posthog-js` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/practice-c` — [PR #2](https://github.com/TRTT-VOYAGE/practice-c/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/practice-cpp` — [PR #2](https://github.com/TRTT-VOYAGE/practice-cpp/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/practice-go` — [PR #2](https://github.com/TRTT-VOYAGE/practice-go/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/practice-python`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/practice-python` — No license metadata returned; license missing/unverified.
 - **FORK / WAITING** — `TRTT-VOYAGE/pretender`
 - **FORK / WAITING** — `TRTT-VOYAGE/prettier`
 - **FORK / WAITING** — `TRTT-VOYAGE/project-based-learning`
@@ -437,7 +437,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/remark-mermaid-dataurl`
 - **FORK / WAITING** — `TRTT-VOYAGE/roundhouse`
 - **FORK / WAITING** — `TRTT-VOYAGE/saas-starter`
-- **FORK / WAITING** — `TRTT-VOYAGE/santa-tracker-web`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/santa-tracker-web` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / WAITING** — `TRTT-VOYAGE/scientist`
 - **FORK / WAITING** — `TRTT-VOYAGE/scikit-learn`
 - **FORK / LIVE** — `TRTT-VOYAGE/security-audit-skill` — [PR #3](https://github.com/TRTT-VOYAGE/security-audit-skill/pull/3)
@@ -460,7 +460,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/swot`
 - **FORK / WAITING** — `TRTT-VOYAGE/system-design-primer`
 - **FORK / WAITING** — `TRTT-VOYAGE/system-prompts-and-models-of-ai-tools`
-- **FORK / WAITING** — `TRTT-VOYAGE/t3code`
+- **FORK / LIVE** — `TRTT-VOYAGE/t3code` — [PR #2](https://github.com/TRTT-VOYAGE/t3code/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/tailwind-nextjs-starter-blog`
 - **FORK / WAITING** — `TRTT-VOYAGE/tailwindcss`
 - **FORK / WAITING** — `TRTT-VOYAGE/tauri`
@@ -479,7 +479,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/transformers`
 - **FORK / WAITING** — `TRTT-VOYAGE/tunix`
 - **FORK / WAITING** — `TRTT-VOYAGE/tutorials`
-- **FORK / WAITING** — `TRTT-VOYAGE/twenty`
+- **FORK / BLOCKED** — `TRTT-VOYAGE/twenty` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/undici` — [PR #2](https://github.com/TRTT-VOYAGE/undici/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/unsloth`
 - **FORK / WAITING** — `TRTT-VOYAGE/varar`
@@ -489,7 +489,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/wacrm`
 - **FORK / WAITING** — `TRTT-VOYAGE/watchface`
 - **FORK / WAITING** — `TRTT-VOYAGE/websites`
-- **FORK / WAITING** — `TRTT-VOYAGE/works`
+- **FORK / LIVE** — `TRTT-VOYAGE/works` — [PR #1](https://github.com/TRTT-VOYAGE/works/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/worldmonitor`
 - **FORK / LIVE** — `TRTT-VOYAGE/wp-erp` — [PR #3](https://github.com/TRTT-VOYAGE/wp-erp/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/zx`
@@ -608,11 +608,77 @@ All 30 child PRs were verified OPEN and unmerged in their own `TRTT-VOYAGE/<fork
 
 ---
 
+## Fork web — Batch 3 (30 eligible / 332)
+
+Selection order: GitHub repository search sorted by most recently updated; alphabetical repository name is the tie-breaker. Candidates were checked as public, writable Forks, non-archived, with a verified license, no existing OPEN PR, and no existing `spider-web-index/FORK-NODE.md`. All 30 new PRs target the Owner's own `TRTT-VOYAGE/<fork>` repository and are OPEN / UNMERGED. The node records are documentation-only; no upstream PR was opened.
+
+| Fork | Node PR | Direct parent | Status |
+|---|---:|---|---|
+| [`framework`](https://github.com/TRTT-VOYAGE/framework) | [#2](https://github.com/TRTT-VOYAGE/framework/pull/2) | [TRTT-VOYAGE-ALL-BACK-UP #14](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/pull/14) | OPEN / UNMERGED |
+| [`claude-mem`](https://github.com/TRTT-VOYAGE/claude-mem) | [#2](https://github.com/TRTT-VOYAGE/claude-mem/pull/2) | [TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION #13](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-OPEN-SOURCE-CONTRIBUTION/pull/13) | OPEN / UNMERGED |
+| [`plannotator`](https://github.com/TRTT-VOYAGE/plannotator) | [#2](https://github.com/TRTT-VOYAGE/plannotator/pull/2) | [TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6- #385](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND--KING--COMMAND-CENTER-CHAT-GPT6-/pull/385) | OPEN / UNMERGED |
+| [`firecrawl`](https://github.com/TRTT-VOYAGE/firecrawl) | [#2](https://github.com/TRTT-VOYAGE/firecrawl/pull/2) | [trtt-erp-crm-business-platform #7](https://github.com/TRTT-VOYAGE/trtt-erp-crm-business-platform/pull/7) | OPEN / UNMERGED |
+| [`t3code`](https://github.com/TRTT-VOYAGE/t3code) | [#2](https://github.com/TRTT-VOYAGE/t3code/pull/2) | [trtt-blogger-publishing-automation #6](https://github.com/TRTT-VOYAGE/trtt-blogger-publishing-automation/pull/6) | OPEN / UNMERGED |
+| [`openclaw`](https://github.com/TRTT-VOYAGE/openclaw) | [#2](https://github.com/TRTT-VOYAGE/openclaw/pull/2) | [trtt-proofdesk #6](https://github.com/TRTT-VOYAGE/trtt-proofdesk/pull/6) | OPEN / UNMERGED |
+| [`machine-learning-for-software-engineers`](https://github.com/TRTT-VOYAGE/machine-learning-for-software-engineers) | [#4](https://github.com/TRTT-VOYAGE/machine-learning-for-software-engineers/pull/4) | [TRTT-Spider-SEO-Portal #5](https://github.com/TRTT-VOYAGE/TRTT-Spider-SEO-Portal/pull/5) | OPEN / UNMERGED |
+| [`claw-code`](https://github.com/TRTT-VOYAGE/claw-code) | [#2](https://github.com/TRTT-VOYAGE/claw-code/pull/2) | [DR-DK-SAAS-NEW #43](https://github.com/TRTT-VOYAGE/DR-DK-SAAS-NEW/pull/43) | OPEN / UNMERGED |
+| [`opensre`](https://github.com/TRTT-VOYAGE/opensre) | [#3](https://github.com/TRTT-VOYAGE/opensre/pull/3) | [trtt-free-programming-learning-platform #6](https://github.com/TRTT-VOYAGE/trtt-free-programming-learning-platform/pull/6) | OPEN / UNMERGED |
+| [`crm`](https://github.com/TRTT-VOYAGE/crm) | [#2](https://github.com/TRTT-VOYAGE/crm/pull/2) | [TheRules #277](https://github.com/TRTT-VOYAGE/TheRules/pull/277) | OPEN / UNMERGED |
+| [`aureuserp`](https://github.com/TRTT-VOYAGE/aureuserp) | [#2](https://github.com/TRTT-VOYAGE/aureuserp/pull/2) | [TRTT-AIOS-BLUEPRINT-ENGINE #32](https://github.com/TRTT-VOYAGE/TRTT-AIOS-BLUEPRINT-ENGINE/pull/32) | OPEN / UNMERGED |
+| [`Agent-Reach`](https://github.com/TRTT-VOYAGE/Agent-Reach) | [#2](https://github.com/TRTT-VOYAGE/Agent-Reach/pull/2) | [TRTT-ASHEN-TOKEN-PROOF #6](https://github.com/TRTT-VOYAGE/TRTT-ASHEN-TOKEN-PROOF/pull/6) | OPEN / UNMERGED |
+| [`orca`](https://github.com/TRTT-VOYAGE/orca) | [#1](https://github.com/TRTT-VOYAGE/orca/pull/1) | [trtt-headless-content-publishing-pipeline #6](https://github.com/TRTT-VOYAGE/trtt-headless-content-publishing-pipeline/pull/6) | OPEN / UNMERGED |
+| [`gh-aw`](https://github.com/TRTT-VOYAGE/gh-aw) | [#1](https://github.com/TRTT-VOYAGE/gh-aw/pull/1) | [Affiliate-Offer-Truth-Verifier #8](https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/pull/8) | OPEN / UNMERGED |
+| [`erpnext`](https://github.com/TRTT-VOYAGE/erpnext) | [#1](https://github.com/TRTT-VOYAGE/erpnext/pull/1) | [trtt-nextjs-web-application-framework #6](https://github.com/TRTT-VOYAGE/trtt-nextjs-web-application-framework/pull/6) | OPEN / UNMERGED |
+| [`espocrm`](https://github.com/TRTT-VOYAGE/espocrm) | [#1](https://github.com/TRTT-VOYAGE/espocrm/pull/1) | [trtt-react-ui-component-library #6](https://github.com/TRTT-VOYAGE/trtt-react-ui-component-library/pull/6) | OPEN / UNMERGED |
+| [`agentfinder-catalog`](https://github.com/TRTT-VOYAGE/agentfinder-catalog) | [#1](https://github.com/TRTT-VOYAGE/agentfinder-catalog/pull/1) | [TRTT-GitHub-Studio #11](https://github.com/TRTT-VOYAGE/TRTT-GitHub-Studio/pull/11) | OPEN / UNMERGED |
+| [`DeskcommCRM`](https://github.com/TRTT-VOYAGE/DeskcommCRM) | [#1](https://github.com/TRTT-VOYAGE/DeskcommCRM/pull/1) | [TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING- #59](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-LERLING-JOURNEY-FROM-DIAMOND-KING-/pull/59) | OPEN / UNMERGED |
+| [`advisory-database`](https://github.com/TRTT-VOYAGE/advisory-database) | [#1](https://github.com/TRTT-VOYAGE/advisory-database/pull/1) | [TRTT-BANGLADESH-PAYMENT-HUB #5](https://github.com/TRTT-VOYAGE/TRTT-BANGLADESH-PAYMENT-HUB/pull/5) | OPEN / UNMERGED |
+| [`Scrapling`](https://github.com/TRTT-VOYAGE/Scrapling) | [#1](https://github.com/TRTT-VOYAGE/Scrapling/pull/1) | [trtt-motherbox-survival #8](https://github.com/TRTT-VOYAGE/trtt-motherbox-survival/pull/8) | OPEN / UNMERGED |
+| [`dolibarr`](https://github.com/TRTT-VOYAGE/dolibarr) | [#1](https://github.com/TRTT-VOYAGE/dolibarr/pull/1) | [trtt-ai-web-crawler-data-extractor #6](https://github.com/TRTT-VOYAGE/trtt-ai-web-crawler-data-extractor/pull/6) | OPEN / UNMERGED |
+| [`github-mcp-server`](https://github.com/TRTT-VOYAGE/github-mcp-server) | [#1](https://github.com/TRTT-VOYAGE/github-mcp-server/pull/1) | [TRTT-VOYAGE-urban-octo-lamp #6](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-urban-octo-lamp/pull/6) | OPEN / UNMERGED |
+| [`gh-aw-firewall`](https://github.com/TRTT-VOYAGE/gh-aw-firewall) | [#1](https://github.com/TRTT-VOYAGE/gh-aw-firewall/pull/1) | [trtt-ai-model-framework #6](https://github.com/TRTT-VOYAGE/trtt-ai-model-framework/pull/6) | OPEN / UNMERGED |
+| [`deployment-tracker`](https://github.com/TRTT-VOYAGE/deployment-tracker) | [#1](https://github.com/TRTT-VOYAGE/deployment-tracker/pull/1) | [TRTT-VOYAGE-CODE-BACK-UP #4](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-CODE-BACK-UP/pull/4) | OPEN / UNMERGED |
+| [`gh-aw-mcpg`](https://github.com/TRTT-VOYAGE/gh-aw-mcpg) | [#1](https://github.com/TRTT-VOYAGE/gh-aw-mcpg/pull/1) | [trtt-travel-affiliate-link-manager #6](https://github.com/TRTT-VOYAGE/trtt-travel-affiliate-link-manager/pull/6) | OPEN / UNMERGED |
+| [`macro`](https://github.com/TRTT-VOYAGE/macro) | [#1](https://github.com/TRTT-VOYAGE/macro/pull/1) | [trtt-python-django-backend-framework #6](https://github.com/TRTT-VOYAGE/trtt-python-django-backend-framework/pull/6) | OPEN / UNMERGED |
+| [`gh-ost`](https://github.com/TRTT-VOYAGE/gh-ost) | [#1](https://github.com/TRTT-VOYAGE/gh-ost/pull/1) | [news-automation #10](https://github.com/TRTT-VOYAGE/news-automation/pull/10) | OPEN / UNMERGED |
+| [`monica`](https://github.com/TRTT-VOYAGE/monica) | [#1](https://github.com/TRTT-VOYAGE/monica/pull/1) | [TRTT-LOOP-BOSS-CORE #703](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703) | OPEN / UNMERGED |
+| [`works`](https://github.com/TRTT-VOYAGE/works) | [#1](https://github.com/TRTT-VOYAGE/works/pull/1) | [TRTT-LOOP-BOSS-CORE #703](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703) | OPEN / UNMERGED |
+| [`horologist`](https://github.com/TRTT-VOYAGE/horologist) | [#1](https://github.com/TRTT-VOYAGE/horologist/pull/1) | [TRTT-LOOP-BOSS-CORE #703](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703) | OPEN / UNMERGED |
+
+### Batch 3 blocked candidates — license verification
+
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/posthog-js`](https://github.com/TRTT-VOYAGE/posthog-js) — GitHub license metadata is NOASSERTION; license not verified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/AFFiNE`](https://github.com/TRTT-VOYAGE/AFFiNE) — GitHub license metadata is NOASSERTION; license not verified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/lubanovic-python`](https://github.com/TRTT-VOYAGE/lubanovic-python) — No license metadata returned; license missing/unverified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/practice-python`](https://github.com/TRTT-VOYAGE/practice-python) — No license metadata returned; license missing/unverified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/cpp-practice`](https://github.com/TRTT-VOYAGE/cpp-practice) — No license metadata returned; license missing/unverified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/assembly-and-c`](https://github.com/TRTT-VOYAGE/assembly-and-c) — No license metadata returned; license missing/unverified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/dsh-our-free-model`](https://github.com/TRTT-VOYAGE/dsh-our-free-model) — GitHub license metadata is NOASSERTION; license not verified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/bengalgram-ai-automation`](https://github.com/TRTT-VOYAGE/bengalgram-ai-automation) — No license metadata returned; license missing/unverified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/dify`](https://github.com/TRTT-VOYAGE/dify) — GitHub license metadata is NOASSERTION; license not verified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/nocobase`](https://github.com/TRTT-VOYAGE/nocobase) — GitHub license metadata is NOASSERTION; license not verified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/twenty`](https://github.com/TRTT-VOYAGE/twenty) — GitHub license metadata is NOASSERTION; license not verified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/InvoicePlane`](https://github.com/TRTT-VOYAGE/InvoicePlane) — GitHub license metadata is NOASSERTION; license not verified.
+- **FORK / BLOCKED** — [`TRTT-VOYAGE/santa-tracker-web`](https://github.com/TRTT-VOYAGE/santa-tracker-web) — GitHub license metadata is NOASSERTION; license not verified.
+
+### Batch 3 counts
+
+- Previous LIVE Fork nodes: **60**
+- Batch 3 verified LIVE nodes: **30**
+- Total LIVE Fork nodes: **90**
+- WAITING Forks: **229**
+- BLOCKED Forks: **13**
+- Fork inventory: **332**
+- Merged: **0**
+- Count check: **90 + 229 + 13 = 332**.
+
+---
+
 ## 📜 Fork Continuation Charter — governing rules
 
 > **HUMAN LEADS. AI ASSISTS. GITHUB PROVES.**
 >
-> Read this section and reconcile the live ledger before starting work in any Fork during a new session. Do not start a Fork task without reading the current Mother v2 record.
+> Read this section and reconcile the live ledger before starting work in any Fork during a new session. Do not start a Fork task without reading the current Mother v3 successor index (#703).
 
 ### Purpose and source of truth
 
@@ -674,12 +740,12 @@ For each Fork, record:
 ### Current checkpoint — 2026-12-25
 
 - Fork inventory: **332**.
-- Spider Web Fork nodes recorded LIVE: **60** (Batch 1: 30; Batch 2: 30; documentation-only lineage PRs).
-- Forks still WAITING for Spider Web onboarding: **272**.
+- Spider Web Fork nodes recorded LIVE: **90** (Batch 1: 30; Batch 2: 30; Batch 3: 30; documentation-only lineage PRs).
+- Forks still WAITING for Spider Web onboarding: **229**.
 - Fork-care tasks recorded DONE: **0**.
-- Fork-care tasks BLOCKED: **0 recorded**; this does not mean all licenses have been audited.
+- Forks BLOCKED for Spider Web onboarding: **13** (license missing or GitHub reports NOASSERTION). Fork-care tasks BLOCKED: **0 recorded**.
 - Merge count for this workflow: **0**.
-- Count check: **60 LIVE + 272 WAITING = 332 total Forks**.
+- Count check: **90 LIVE + 229 WAITING + 13 BLOCKED = 332 total Forks**.
 
 The 30 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
 
