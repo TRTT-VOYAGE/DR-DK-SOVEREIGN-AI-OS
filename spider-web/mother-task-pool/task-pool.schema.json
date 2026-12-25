@@ -1006,6 +1006,195 @@
           "minLength": 1
         }
       }
+    },
+    "unified_bridge_setu_contract": {
+      "type": "object",
+      "description": "One unified Bridge+Setu contract; requires Mother pillar, sequential generation steps and bidirectional links.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "name",
+        "purpose",
+        "mother_pillar",
+        "generation_steps",
+        "two_way_ends",
+        "completion_rule",
+        "missing_element_codes",
+        "ledger_requirements",
+        "rules",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "const": "Unified Bridge+Setu — one cross-repository passage with structural integrity"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mother_pillar": {
+          "type": "object",
+          "required": [
+            "name",
+            "reference",
+            "url",
+            "required"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "reference": {
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682"
+            },
+            "url": {
+              "const": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+            },
+            "required": {
+              "const": true
+            }
+          }
+        },
+        "generation_steps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "generation",
+              "position",
+              "rule"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "generation": {
+                "type": "string"
+              },
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "rule": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "two_way_ends": {
+          "type": "object",
+          "required": [
+            "repository_to_mother",
+            "mother_to_repository",
+            "both_directions_required"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository_to_mother": {
+              "type": "object",
+              "required": [
+                "required",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "required": {
+                  "const": true
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            },
+            "mother_to_repository": {
+              "type": "object",
+              "required": [
+                "required",
+                "description"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "required": {
+                  "const": true
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            },
+            "both_directions_required": {
+              "const": true
+            }
+          }
+        },
+        "completion_rule": {
+          "type": "object",
+          "required": [
+            "all_three_structural_elements_required",
+            "pillar_required",
+            "generation_step_required",
+            "two_way_ends_required",
+            "complete_status",
+            "missing_element_status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "all_three_structural_elements_required": {
+              "const": true
+            },
+            "pillar_required": {
+              "const": true
+            },
+            "generation_step_required": {
+              "const": true
+            },
+            "two_way_ends_required": {
+              "const": true
+            },
+            "complete_status": {
+              "const": "BRIDGE_SETU_COMPLETE"
+            },
+            "missing_element_status": {
+              "const": "INCOMPLETE"
+            }
+          }
+        },
+        "missing_element_codes": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "ledger_requirements": {
+          "type": "array",
+          "minItems": 10,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "string"
+          }
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
