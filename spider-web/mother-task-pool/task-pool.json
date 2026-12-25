@@ -5232,5 +5232,97 @@
     ],
     "navigation_semantics": "The repository PR description is the outward repository-to-Mother link; the Mother ledger's exact PR URL is the return Mother-to-repository link. Together they enable navigation both ways. GitHub notifications are not guaranteed and depend on each user's settings.",
     "truth_boundary": "This is a bidirectional navigation and traceability bridge only. It is not a Git branch bridge, code dependency, API connection, runtime integration, deployment, or guarantee of notifications."
+  },
+  "pr_staircase_contract": {
+    "version": "1.0.0",
+    "owner_instruction_date": "2026-12-25",
+    "name": "Owner PR Staircase — evidence-gated five-stage lifecycle",
+    "purpose": "Every PR must climb the five stages in order. Mother #682 records the current stage and evidence; no stage may be skipped.",
+    "stages": [
+      {
+        "stage": 1,
+        "status": "PR_OPENED",
+        "requirements": [
+          "A real, scoped PR exists and its URL is recorded."
+        ]
+      },
+      {
+        "stage": 2,
+        "status": "REVIEW",
+        "requirements": [
+          "Review the complete diff for correctness, scope, security, duplication and repository rules.",
+          "Record review findings and resolution."
+        ]
+      },
+      {
+        "stage": 3,
+        "status": "TEST",
+        "requirements": [
+          "Run applicable tests and required checks.",
+          "Record exact PASS/FAIL evidence, commit head and workflow/test references; if not run, mark NOT_TESTED."
+        ]
+      },
+      {
+        "stage": 4,
+        "status": "ELIGIBLE_FOR_OWNER_APPROVAL",
+        "requirements": [
+          "Allowed only after Stage 2 review is complete and Stage 3 tests/checks have PASS evidence.",
+          "Record evidence and stop for Owner decision."
+        ]
+      },
+      {
+        "stage": 5,
+        "status": "MERGED",
+        "requirements": [
+          "Only after explicit Owner approval; record merge commit and post-merge read-back."
+        ]
+      }
+    ],
+    "rules": [
+      "Never skip or reorder a stage.",
+      "Record each PR's current stage, status, evidence, blockers and next action in Mother #682.",
+      "No TEST evidence means the PR cannot be marked ELIGIBLE_FOR_OWNER_APPROVAL.",
+      "A FAIL at review or test returns the PR to the appropriate earlier correction stage; fix it, then repeat review and tests before advancing.",
+      "Stage 4 is a hard stop for the assistant: report ELIGIBLE FOR OWNER APPROVAL and wait.",
+      "Stage 5 is exclusively controlled by the human Owner; the assistant must not merge.",
+      "A successful file write, open PR, mergeable flag, queued workflow or unrun test is not PASS evidence."
+    ],
+    "failure_recovery": {
+      "review_fail": "RETURN_TO_STAGE_1_CORRECTION_THEN_REVIEW",
+      "test_fail": "RETURN_TO_STAGE_2_REVIEW_AFTER_FIX_THEN_RETEST",
+      "retest_required": true
+    },
+    "mother_ledger_fields": [
+      "repository",
+      "task_id",
+      "pr_number",
+      "pr_url",
+      "generation",
+      "parent_pr_url",
+      "current_stage",
+      "review_status",
+      "review_evidence",
+      "test_status",
+      "test_evidence",
+      "head_sha",
+      "blocker",
+      "next_action",
+      "owner_approval_status",
+      "merge_commit_sha"
+    ],
+    "eligibility_gate": {
+      "review_must_be_complete": true,
+      "tests_must_pass": true,
+      "evidence_required": true,
+      "not_tested_is_eligible": false,
+      "fail_is_eligible": false
+    },
+    "assistant_boundary": {
+      "maximum_stage": 4,
+      "stop_at_stage_4": true,
+      "may_merge": false,
+      "owner_controls_stage_5": true
+    },
+    "truth_boundary": "This is a procedural review/test/approval lifecycle contract. It does not imply tests passed, reviews occurred, automatic approval or merge."
   }
 }
