@@ -139,3 +139,21 @@ A bridge is **BRIDGE_COMPLETE only when both directions exist and are read-back 
 4. **Next generations:** repeat the same immediate-parent-first rule. Never jump a generation. A GitHub PR that is not yet recorded in Mother cannot serve as the next generation's parent.
 
 The repository PR description is the outward link; the Mother ledger's exact PR URL is the return link. Together they enable navigation both ways. This is a navigation/traceability bridge, not a Git branch, code/API dependency or proof of runtime integration. GitHub notifications remain subject to user settings.
+
+
+## Owner PR Staircase contract — 2026-12-25
+
+Every PR must advance through these five evidence-gated stages in order:
+
+1. **PR OPENED** — a real scoped PR exists; record its URL.
+2. **REVIEW** — inspect the complete diff for correctness, scope, security, duplication and repository rules; record findings and fixes.
+3. **TEST** — run applicable tests and required checks; record exact PASS/FAIL evidence, head SHA and workflow/test references. If not run, mark NOT_TESTED.
+4. **ELIGIBLE FOR OWNER APPROVAL** — allowed only after review is complete and tests/checks have PASS evidence. Record the evidence, then stop and wait for the Owner.
+5. **MERGE** — only the human Owner may approve and merge; record merge SHA and post-merge read-back.
+
+### Non-negotiable gates
+- Never skip or reorder a stage. Mother #682 records every PR's current stage, review/test status, evidence, blocker and next action.
+- No test evidence means **NOT ELIGIBLE**. A queued workflow, open/mergeable PR or successful file write is not a test PASS.
+- Review/test FAIL returns the PR for correction; after fixing, repeat review and tests before advancing.
+- The assistant stops at Stage 4. Stage 5 belongs exclusively to the Owner; no assistant merge.
+- This is a process contract, not evidence that any particular PR has passed review or tests.
