@@ -3,18 +3,19 @@
 > **PERMANENT SUCCESSOR INDEX — NEVER MERGE THIS PR.**
 >
 > This index succeeds the historical Mother v2 PR #702, which is retained for audit history and is not deleted or rewritten:
-> https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/702
+> Historical predecessor #702: https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/702
+> Permanent successor #703 (this PR): https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703
 >
 > This successor preserves the full Fork inventory and its recorded status snapshot. Reconciliation against the 332 unique Fork rows on the current default branch is exact:
-> - LIVE: **30**
-> - WAITING: **302**
+> - LIVE: **60**
+> - WAITING: **272**
 > - BLOCKED: **0**
 > - Total: **332**
-> - Check: **30 + 302 = 332**
+> - Check: **60 + 272 = 332**
 >
 > **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
 >
-> Batch 2 is authorized only after this baseline reconciliation. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+> Batch 1 and Batch 2 are recorded. Current reconciled checkpoint before Batch 3: **60 LIVE + 272 WAITING + 0 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
 >
 > Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
 
