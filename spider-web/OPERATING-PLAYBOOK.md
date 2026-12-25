@@ -168,3 +168,10 @@ The Repository Spider Web, Trigger Spider Web/GUP namespace and 15-repository te
 
 ---
 **Mother #682 remains the permanent control record. Master promotion starts only after Owner command AND all hard preflight gates pass.**
+
+
+## Remediation update — 2026-12-25
+
+- Event records 97–101 are now verified through `spider-web/mother-task-pool/event-integrity-overlay.json`. The source `events.jsonl` and its embedded hashes were not edited. Exact-head validator and regression tests pass.
+- Private identifiers were removed from the current `task-pool.json` projection. One exposure remains in append-only event history (line 27); prior public Git history, refs, and forks require a scoped audit. No history rewrite or force-push has been performed.
+- Master Promote remains BLOCKED until the remaining privacy exposure has an approved, safe disposition.
