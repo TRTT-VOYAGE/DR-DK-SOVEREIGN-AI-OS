@@ -5253,85 +5253,155 @@
     },
     "truth_boundary": "This is a procedural review/test/approval lifecycle contract. It does not imply tests passed, reviews occurred, automatic approval or merge."
   },
-  "unified_bridge_setu_contract": {
+  "bridge_setu_contract_ref": "spider_web_loop_contract",
+  "spider_web_loop_contract": {
     "version": "1.0.0",
     "owner_instruction_date": "2026-12-25",
-    "name": "Unified Bridge+Setu — one cross-repository passage with structural integrity",
-    "purpose": "Bridge and Setu are one unified system: the Bridge is the passage from Mother #682 to a distinct repository and back; Setu is the structural form that makes that passage complete. Never create or track them as separate systems.",
+    "name": "Unified Spider Web LOOP — Bridge + Staircase + Web + Next-Repository Loop",
+    "purpose": "One integrated per-repository process: Bridge opens a real passage into a distinct eligible repository; Staircase matures its PR through review and test evidence; Web verifies both link directions and records the exact PR in Mother #682; Loop proceeds from that recorded repository to the next eligible repository. These are four required steps of one process, not separate projects or duplicate registries.",
     "mother_pillar": {
-      "name": "Mother ledger anchor",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "pr_number": 682,
       "reference": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682",
       "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
-      "required": true
+      "policy": "OPEN / NEVER MERGE / NEVER CLOSE"
     },
-    "generation_steps": [
+    "steps": [
+      {
+        "step": 1,
+        "name": "BRIDGE — OPEN THE PASSAGE",
+        "requirements": [
+          "Choose a distinct eligible repository not yet onboarded; verify identity, visibility, permissions, instructions, licence, existing PRs/issues, scope and First-Step Gates.",
+          "Make one bounded, real, reviewable change and open a PR in that repository's permitted base branch.",
+          "The PR description links Mother #682; Child/later PRs also link the exact direct Parent PR.",
+          "Record exact PR URL and number; no empty, duplicate, artificial or count-only PRs."
+        ]
+      },
+      {
+        "step": 2,
+        "name": "STAIRCASE — MATURE THE PR",
+        "stages": [
+          {
+            "stage": 1,
+            "status": "PR_OPENED"
+          },
+          {
+            "stage": 2,
+            "status": "REVIEW",
+            "requirements": [
+              "Review the complete diff for correctness, scope, security, duplication and repository rules; record findings and fixes."
+            ]
+          },
+          {
+            "stage": 3,
+            "status": "TEST",
+            "requirements": [
+              "Run applicable tests/checks; record exact PASS/FAIL evidence, head SHA and workflow/test references. If not run, mark NOT_TESTED."
+            ]
+          },
+          {
+            "stage": 4,
+            "status": "ELIGIBLE_FOR_OWNER_APPROVAL",
+            "requirements": [
+              "Only after review is complete and all applicable tests/checks have PASS evidence; record proof and stop for Owner decision."
+            ]
+          },
+          {
+            "stage": 5,
+            "status": "OWNER_APPROVED_MERGE",
+            "requirements": [
+              "Only the human Owner may approve and merge; record merge SHA and post-merge read-back."
+            ]
+          }
+        ],
+        "rules": [
+          "Never skip or reorder stages.",
+          "Review/test FAIL returns to correction; fix and repeat review/test before advancing.",
+          "NOT_TESTED, queued workflows, mergeable status or successful file writes are not PASS evidence.",
+          "Assistant stops at Stage 4; Stage 5 is Owner-only."
+        ]
+      },
+      {
+        "step": 3,
+        "name": "WEB — TIE AND VERIFY BOTH ENDS",
+        "requirements": [
+          "Outward end: verify repository PR description links to Mother #682; Child/later PRs also link to direct Parent.",
+          "Return end: verify Mother #682 ledger links back to the exact repository PR number and URL.",
+          "Record repository, task ID, PR number/URL, generation, direct Parent, both link states, Staircase stage, review/test evidence, blocker and next action.",
+          "Both directions are mandatory; one-sided links are incomplete."
+        ]
+      },
+      {
+        "step": 4,
+        "name": "LOOP — CONTINUE FROM THE RECORDED REPOSITORY",
+        "requirements": [
+          "Only after the current PR and immediate Parent lineage are recorded in Mother may the repository PR serve as Parent for a next-generation PR.",
+          "Open the next bridge in a distinct eligible repository; repeat all four steps. Never skip Parent → Child → Grandchild or any immediate-parent ledger record.",
+          "A manual cycle ends after the Mother ledger and remaining eligible count are updated. The next cycle starts only when Owner sends CONTINUE.",
+          "If no eligible unonboarded repositories remain, stop and report LOOP COMPLETE with inventory evidence."
+        ]
+      }
+    ],
+    "completion": {
+      "onboarded_status": "ONBOARDED",
+      "onboarded_only_when": [
+        "A real scoped repository PR exists.",
+        "The PR has reached ELIGIBLE_FOR_OWNER_APPROVAL with completed review and PASS test/check evidence.",
+        "The PR-to-Mother outward link is verified.",
+        "The Mother-to-exact-PR return link is verified.",
+        "Required immediate Parent/generation lineage is recorded; for a root Parent, the Parent position is explicitly recorded.",
+        "All four integrated steps are recorded complete."
+      ],
+      "incomplete_status": "INCOMPLETE",
+      "blocked_status": "BLOCKED",
+      "rule": "If any required item is missing or fails, the repository is not ONBOARDED. Record INCOMPLETE or BLOCKED and list exact missing step, evidence, link, lineage or resolution. PR-open or link-only state is never onboarding completion."
+    },
+    "generation_order": [
       {
         "generation": "PARENT",
-        "position": 1,
-        "rule": "First PR in a distinct eligible repository; link Mother #682 and record the exact PR in the Mother ledger before it can parent another PR."
+        "rule": "First bridge in a distinct eligible repository; record in Mother before it can parent another PR."
       },
       {
         "generation": "CHILD",
-        "position": 2,
-        "rule": "Open only after its direct Parent PR is recorded in Mother #682; link both Mother #682 and the direct Parent PR."
+        "rule": "Only after its direct Parent PR is recorded in Mother; link Mother and direct Parent."
       },
       {
         "generation": "GRANDCHILD",
-        "position": 3,
-        "rule": "Open only after its direct Child Parent PR is recorded in Mother #682; link both Mother #682 and the direct Parent PR."
+        "rule": "Only after its direct Child Parent PR is recorded in Mother; link Mother and direct Parent."
       },
       {
         "generation": "NEXT_GENERATION",
-        "position": 4,
         "rule": "Repeat the same immediate-parent-first sequence; never skip a generation."
       }
     ],
-    "two_way_ends": {
-      "repository_to_mother": {
-        "required": true,
-        "description": "The new repository PR description links to Mother #682."
-      },
-      "mother_to_repository": {
-        "required": true,
-        "description": "The Mother ledger links back to the exact repository PR URL and number."
-      },
-      "both_directions_required": true
-    },
-    "completion_rule": {
-      "all_three_structural_elements_required": true,
-      "pillar_required": true,
-      "generation_step_required": true,
-      "two_way_ends_required": true,
-      "complete_status": "BRIDGE_SETU_COMPLETE",
-      "missing_element_status": "INCOMPLETE"
-    },
-    "missing_element_codes": [
-      "MOTHER_PILLAR_MISSING",
-      "GENERATION_STEP_OR_PARENT_LINEAGE_MISSING",
-      "REPOSITORY_TO_MOTHER_LINK_MISSING",
-      "MOTHER_TO_REPOSITORY_LINK_MISSING"
-    ],
-    "ledger_requirements": [
+    "mother_ledger_fields": [
       "repository full name",
       "task ID",
       "PR number and exact URL",
       "generation",
-      "direct Parent task/PR URL",
-      "Mother #682 outward link verified",
-      "Mother ledger return link verified",
-      "current bridge/setu state",
-      "missing structural element(s), if any",
-      "review/test/evidence and PR staircase stage"
+      "direct Parent task and PR URL",
+      "Bridge step status",
+      "Staircase stage",
+      "review status and evidence",
+      "test/check status and exact PASS/FAIL evidence",
+      "head SHA",
+      "repository-to-Mother link verification",
+      "Mother-to-repository-PR link verification",
+      "integrated loop status: ONBOARDED / INCOMPLETE / BLOCKED",
+      "exact missing step(s) or blocker and resolution",
+      "next action",
+      "Owner approval and merge status/SHA",
+      "remaining eligible unonboarded repository count"
     ],
-    "rules": [
-      "Bridge and Setu are one unified structure; do not create separate contracts, registries, statuses or duplicate systems.",
-      "A complete structure requires the Mother #682 pillar, valid sequential Parent→Child→Grandchild generation steps, and both link directions.",
-      "A one-sided link is incomplete.",
-      "A Child/Grandchild cannot open until its immediate Parent is recorded in Mother #682.",
-      "If any element is missing, mark INCOMPLETE and name the exact missing element; do not claim complete.",
-      "Use distinct eligible repositories and real reviewable work only; no duplicate, empty or artificial PRs."
-    ],
-    "truth_boundary": "This is a navigation, lineage and traceability structure. It does not create Git branch ancestry, code dependencies, API/runtime integration, deployment or guaranteed notifications."
-  },
-  "bridge_setu_contract_ref": "unified_bridge_setu_contract"
+    "batch_and_cycle_controls": {
+      "max_repositories_per_batch": 15,
+      "execution_model": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK",
+      "blocked_repo_does_not_stop_independent_batch_work": true,
+      "report_once_after_batch": true,
+      "next_cycle_requires_owner_command": "CONTINUE",
+      "automatic_repeat": false,
+      "autonomous_infinite_execution": false
+    },
+    "truth_boundary": "Cross-repository references are navigation and traceability only; they do not create Git branch ancestry, code/API/runtime dependencies, technical integration, deployment or guaranteed notifications. Parallel/interleaved is a scheduling policy, not guaranteed simultaneous API execution or GPU hardware. No background worker or autonomous infinite loop is implied."
+  }
 }
