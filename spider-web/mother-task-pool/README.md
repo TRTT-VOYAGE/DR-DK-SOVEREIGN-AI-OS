@@ -196,3 +196,26 @@ This is a navigation, lineage and traceability structure only; it does not creat
 - Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE. Merge of repository PRs is Owner-only. No automatic repeat, background worker or autonomous infinite loop is implied.
 
 **Truth boundary:** cross-repository PR references are navigation and traceability only; they do not create Git branch ancestry, code/API/runtime dependencies, technical integration, deployment or guaranteed notifications.
+
+
+## Owner concise Spider Web LOOP — updated 2026-12-25
+
+**🌉 Bridge = রাস্তা. 🕸️ Web = Mother #682-এর মানচিত্র. 🔁 Loop = একই ধাপ আবার চালানো.** This is the Owner's canonical concise loop definition; it replaces the previous five-step cycle description. Bridge, Web and Loop are one operating flow.
+
+### One loop = four actions
+
+1. **🕸️ জাল দেখো — INSPECT.** Read Mother PR #682 and the Mother Task Pool. Identify the remaining eligible, unonboarded repositories from the latest verified inventory and ledger.
+2. **🌉 ব্রীজ বানাও — BUILD.** In one remaining eligible repository, make a real bounded change and open a PR. Verify both ends: repository PR → Mother #682, and Mother #682 → that exact repository PR. Child/later generations must also link their direct Parent PR.
+3. **🕸️ জালে বাঁধো — RECORD.** Write the exact repository, task, PR number/URL, generation, direct Parent, both link checks, current Staircase stage, review/test evidence, blocker and next action into Mother #682. Reconcile the verified remaining-repository count.
+4. **🔁 CONTINUE — RESTART.** Stop after one loop. Only when Owner says `CONTINUE`, restart from Step 1 by rereading Mother #682 and the current remaining inventory.
+
+### Growth, count and stop rules
+
+- Every loop must add a real, recorded bridge to the Web; no road may be opened and left out of the map.
+- Do not inspect the map and sit idle when verified eligible work can proceed.
+- The remaining count decreases **only** when the repository meets the full **ONBOARDED** gate: real scoped PR, completed review, applicable tests/checks PASS evidence, both links verified, and immediate Parent/generation lineage recorded. An opened PR with missing gates is **INCOMPLETE** and does not reduce the count.
+- Keep the PR Staircase in order: PR OPENED → REVIEW → TEST → ELIGIBLE FOR OWNER APPROVAL → OWNER-APPROVED MERGE. The assistant stops at Stage 4; merge is Owner-only.
+- If no eligible unonboarded repositories remain (verified count = 0), stop and report **LOOP COMPLETE** with inventory evidence.
+- No automatic repeat: the next loop requires the Owner's exact command `CONTINUE`. Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE.
+
+**Truth boundary:** cross-repository PR links provide navigation/traceability, not Git branch ancestry, code/API/runtime integration, deployment or guaranteed notifications. The loop is manually promoted, not an autonomous background worker.
