@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "status": "BLOCKED_APPEND_ONLY_EVENT_EXPOSURE_CONFIRMED",
-  "policy": "The current public Mother branch still contains a private repository identity in events.jsonl line 27. Earlier containment status claiming that line was redacted was incorrect. No append-only source log edit or history rewrite has been performed. Resolve only through an Owner-approved, integrity-preserving redaction plan and a complete refs/forks/history audit.",
+  "status": "PARTIAL_CONTAINMENT_HISTORY_AUDIT_REQUIRED",
+  "policy": "Current-head containment is verified: task-pool.json, events.jsonl line 27, and nine identified public contract/architecture files contain redaction placeholders rather than the excluded private repository identities. Event 27 is represented by a sanitized tombstone; the original event hash is retained only as a chain anchor in the public integrity overlay, and the original private values are not copied into the overlay. Historical commits, all refs, and forks still require a complete audit. No history rewrite or force-push has been performed. Master promotion remains blocked until the remaining public-surface audit and any required remediation are complete.",
   "findings": [
     {
       "finding_id": "PRIV-001",
@@ -19,7 +19,9 @@
       "finding_id": "PRIV-003",
       "surface": "events.jsonl",
       "line": 27,
-      "status": "EXPOSED_IN_CURRENT_BRANCH; OWNER_APPROVAL_REQUIRED_FOR_APPEND_ONLY_REMEDIATION"
+      "status": "CURRENT_BRANCH_REDACTED; SANITIZED_TOMBSTONE_AND_ORIGINAL_HASH_ANCHOR_VERIFIED",
+      "original_hash_preserved_as": "chain anchor only",
+      "original_private_values_retained_in_public_overlay": false
     },
     {
       "finding_id": "PRIV-004",
