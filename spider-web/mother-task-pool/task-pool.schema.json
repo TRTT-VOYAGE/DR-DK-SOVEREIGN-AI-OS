@@ -365,7 +365,6 @@
     },
     "loop_cycle_contract": {
       "type": "object",
-      "description": "Owner-governed finite five-step LOOP cycle with explicit CONTINUE gate and repository exhaustion stop condition.",
       "required": [
         "version",
         "owner_instruction_date",
@@ -381,16 +380,14 @@
       "additionalProperties": false,
       "properties": {
         "version": {
-          "type": "string",
-          "minLength": 1
+          "type": "string"
         },
         "owner_instruction_date": {
           "type": "string",
           "format": "date"
         },
         "purpose": {
-          "type": "string",
-          "minLength": 1
+          "type": "string"
         },
         "center": {
           "type": "object",
@@ -403,15 +400,13 @@
           "additionalProperties": false,
           "properties": {
             "repository": {
-              "type": "string",
-              "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
             },
             "mother_pr_number": {
               "const": 682
             },
             "mother_pr_url": {
-              "type": "string",
-              "format": "uri"
+              "const": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
             },
             "policy": {
               "const": "OPEN / NEVER MERGE / NEVER CLOSE"
@@ -419,13 +414,12 @@
           }
         },
         "cycle_completion": {
-          "type": "string",
-          "minLength": 1
+          "type": "string"
         },
         "steps": {
           "type": "array",
-          "minItems": 5,
-          "maxItems": 5,
+          "minItems": 4,
+          "maxItems": 4,
           "items": {
             "type": "object",
             "required": [
@@ -438,15 +432,13 @@
               "step": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 5
+                "maximum": 4
               },
               "name": {
-                "type": "string",
-                "minLength": 1
+                "type": "string"
               },
               "action": {
-                "type": "string",
-                "minLength": 1
+                "type": "string"
               }
             }
           }
@@ -457,7 +449,7 @@
             "next_cycle_requires_exact_owner_command",
             "automatic_repeat",
             "autonomous_infinite_execution",
-            "stop_after_step_5",
+            "stop_after_step_4",
             "resume_at_step",
             "do_not_start_next_cycle_without_owner_command"
           ],
@@ -472,7 +464,7 @@
             "autonomous_infinite_execution": {
               "const": false
             },
-            "stop_after_step_5": {
+            "stop_after_step_4": {
               "const": true
             },
             "resume_at_step": {
@@ -485,10 +477,9 @@
         },
         "repository_rules": {
           "type": "array",
-          "minItems": 1,
+          "minItems": 8,
           "items": {
-            "type": "string",
-            "minLength": 1
+            "type": "string"
           }
         },
         "exhaustion": {
@@ -500,18 +491,15 @@
           "additionalProperties": false,
           "properties": {
             "condition": {
-              "type": "string",
-              "minLength": 1
+              "type": "string"
             },
             "action": {
-              "type": "string",
-              "minLength": 1
+              "type": "string"
             }
           }
         },
         "truth_boundary": {
-          "type": "string",
-          "minLength": 1
+          "type": "string"
         }
       }
     },
@@ -1016,6 +1004,9 @@
         "truth_boundary": {
           "type": "string",
           "minLength": 1
+        },
+        "loop_cycle_ref": {
+          "const": "loop_cycle_contract"
         }
       }
     }
