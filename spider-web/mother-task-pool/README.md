@@ -219,3 +219,36 @@ This is a navigation, lineage and traceability structure only; it does not creat
 - No automatic repeat: the next loop requires the Owner's exact command `CONTINUE`. Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE.
 
 **Truth boundary:** cross-repository PR links provide navigation/traceability, not Git branch ancestry, code/API/runtime integration, deployment or guaranteed notifications. The loop is manually promoted, not an autonomous background worker.
+
+
+## Master GitHub Architecture Blueprint — imported to Mother #682
+
+**Canonical architecture:** [TRTT-VOYAGE/TheRules — MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md](https://github.com/TRTT-VOYAGE/TheRules/blob/main/docs/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md)  
+**Approval record:** [TheRules PR #220](https://github.com/TRTT-VOYAGE/TheRules/pull/220) — merged; approval merge SHA `b791aabc9733b4d1c96f54c5b9594a73a92600ed).  
+**Mother #682 snapshot:** [local blueprint copy](../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) and [architecture diagram](../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg).
+
+The approved master blueprint is copied into this Mother PR as a reference snapshot. **TheRules remains the canonical source**; the Mother copy is for central orchestration and evidence traceability.
+
+### GitHub architecture layers
+
+1. **Owner control plane:** ABU TAHER owns goals, scope, authorization and final authority.
+2. **DIAMOND KING:** authorized AI engineering coordination—planning, routing, implementation assistance, validation and reporting.
+3. **GUP:** proposed logical scheduler / Master Controller coordination layer.
+4. **Spider Web Trigger Registry:** logical Trigger nodes and explicitly typed coordination/dependency edges, each with identity, owner, state and evidence.
+5. **GitHub evidence channel:** focused PRs, reviewed changes, exact-head checks, human reviews and auditable read-back.
+6. **GitOps + Coordinated Batch:** bounded work items, one focused task per repository PR, ordered gates, controlled promotion and recovery.
+7. **Evidence gates:** namespace integrity, controller coverage, determinism, distribution, failure behavior, idempotency, registry integrity, evidence, load/recovery and security.
+
+### Do not confuse the two Spider Web maps
+
+- **Repository Spider Web:** the public repository portfolio and its PR-reference/Parent–Child lineage graph, recorded in Mother #682. It is not a one-million-repository target.
+- **Trigger Spider Web + GUP:** the separate logical namespace `20 × 10 × 10 × 500 = 1,000,000` Trigger slots, coordinated by a proposed 200–500 Master Controller design. A logical slot is not a GitHub PR, active worker, live execution or measured throughput.
+- **15-repository team topology:** a separate bounded engineering work-team design; it is not the same count or scope as the 104-public-repository portfolio inventory.
+
+### Governance precedence for this Mother PR
+
+The current Mother #682 **four-step LOOP** and **PR Staircase** remain the active execution contract. If historical wording in the imported blueprint differs, the current Mother contract prevails unless the Owner explicitly changes it. In particular, this Mother PR's current Stage 5 merge rule remains **Owner-only**. Importing the blueprint does not authorize runtime dispatch, deployment, production activation, private-data disclosure or technical/API integration.
+
+### Evidence status
+
+The architecture document is **APPROVED / MERGED** in TheRules PR #220. This does **not** mean the GUP runtime, 1M logical namespace execution, 200/500 controller capacity, shard integrity, load/recovery or production readiness are implemented or tested. Those remain separate evidence gates; report them as NOT TESTED / BLOCKED / NOT VERIFIED until reproducible proof exists.
