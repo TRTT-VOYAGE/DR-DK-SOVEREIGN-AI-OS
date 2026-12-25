@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" role="img" aria-labelledby="title desc">
+<title id="title">Owner-Governed Spider Web and GUP Master Architecture</title>
+<desc id="desc">Abu Taher owns the control plane. Diamond King assists within authorization. GUP is a proposed scheduler coordinating 200 to 500 Master Controllers over a one-million logical Trigger ID namespace. Spider Web is the registry graph. Execution remains approval-gated and evidence is recorded through reviewed GitHub pull requests. Capacity is not measured.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11152D"/><stop offset="1" stop-color="#20284A"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6A542"/><stop offset="1" stop-color="#FFD700"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+<rect width="1440" height="980" rx="28" fill="url(#bg)"/>
+<g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+ <text x="720" y="58" fill="#FFD700" font-size="29" font-weight="800" letter-spacing="2">TRTT VOYAGE · THE RULES</text>
+ <text x="720" y="94" fill="#FFFFFF" font-size="18" opacity=".82">OWNER-GOVERNED SPIDER WEB + GUP MASTER ARCHITECTURE</text>
+ <rect x="440" y="126" width="560" height="104" rx="18" fill="#11152D" stroke="url(#gold)" stroke-width="3"/>
+ <text x="720" y="164" fill="#FFD700" font-size="23" font-weight="800">ABU TAHER · OWNER / SYSTEM BUILDER</text>
+ <text x="720" y="195" fill="#FFFFFF" font-size="16">Authority · Scope · Authorization · Review · Merge</text>
+ <path d="M720 230 V270" stroke="#FFD700" stroke-width="3" fill="none"/>
+ <rect x="470" y="270" width="500" height="88" rx="18" fill="#20284A" stroke="#E98BAF" stroke-width="2"/>
+ <text x="720" y="306" fill="#FFFFFF" font-size="22" font-weight="800">DIAMOND KING · AI COORDINATOR</text>
+ <text x="720" y="334" fill="#E98BAF" font-size="15">Authorized planning · routing · implementation help · validation</text>
+ <path d="M720 358 V398" stroke="#67E8F9" stroke-width="3" fill="none"/>
+ <rect x="410" y="398" width="620" height="96" rx="18" fill="#11152D" stroke="#67E8F9" stroke-width="2" filter="url(#soft)"/>
+ <text x="720" y="437" fill="#67E8F9" font-size="24" font-weight="800">GUP · SCHEDULER / MASTER CONTROLLER LAYER</text>
+ <text x="720" y="466" fill="#FFFFFF" font-size="15">Proposed coordination · shard assignment · deterministic routing to validate</text>
+ <path d="M720 494 V532 M720 532 H340 V566 M720 532 V566 M720 532 H1100 V566" stroke="#67E8F9" stroke-width="2.5" fill="none"/>
+ <rect x="95" y="566" width="490" height="130" rx="18" fill="#20284A" stroke="#E98BAF" stroke-width="2"/>
+ <text x="340" y="604" fill="#FFFFFF" font-size="22" font-weight="800">200 MASTER CONTROLLERS</text>
+ <text x="340" y="638" fill="#E98BAF" font-size="22" font-weight="700">5,000 logical IDs each</text>
+ <text x="340" y="670" fill="#FFFFFF" font-size="14">Arithmetic model · not measured capacity</text>
+ <rect x="855" y="566" width="490" height="130" rx="18" fill="#20284A" stroke="#E98BAF" stroke-width="2"/>
+ <text x="1100" y="604" fill="#FFFFFF" font-size="22" font-weight="800">500 MASTER CONTROLLERS</text>
+ <text x="1100" y="638" fill="#E98BAF" font-size="22" font-weight="700">2,000 logical IDs each</text>
+ <text x="1100" y="670" fill="#FFFFFF" font-size="14">Arithmetic model · not measured capacity</text>
+ <path d="M340 696 V735 H720 M1100 696 V735 H720 V760" stroke="#67E8F9" stroke-width="2.5" fill="none"/>
+ <rect x="350" y="760" width="740" height="92" rx="18" fill="#11152D" stroke="url(#gold)" stroke-width="2"/>
+ <text x="720" y="798" fill="#FFD700" font-size="25" font-weight="800">SPIDER WEB · 1,000,000 LOGICAL TRIGGER IDs</text>
+ <text x="720" y="827" fill="#FFFFFF" font-size="15">Registry graph: Trigger nodes · coordination edges · Owner · Shard · State · Proof Hash</text>
+ <rect x="70" y="882" width="395" height="66" rx="13" fill="#20284A" stroke="#E98BAF" stroke-width="1.5"/>
+ <text x="267" y="909" fill="#FFFFFF" font-size="16" font-weight="700">GPU = COORDINATION IDEAL</text>
+ <text x="267" y="932" fill="#E98BAF" font-size="12">No physical GPU claim</text>
+ <rect x="522" y="882" width="396" height="66" rx="13" fill="#20284A" stroke="#67E8F9" stroke-width="1.5"/>
+ <text x="720" y="909" fill="#FFFFFF" font-size="16" font-weight="700">GITHUB · REVIEWED EVIDENCE</text>
+ <text x="720" y="932" fill="#67E8F9" font-size="12">One focused task · one PR · one commit</text>
+ <rect x="975" y="882" width="395" height="66" rx="13" fill="#20284A" stroke="#D6A542" stroke-width="1.5"/>
+ <text x="1172" y="909" fill="#FFFFFF" font-size="16" font-weight="700">EXECUTION · APPROVAL-GATED</text>
+ <text x="1172" y="932" fill="#FFD700" font-size="12">Live capacity NOT TESTED</text>
+</g>
+</svg>
