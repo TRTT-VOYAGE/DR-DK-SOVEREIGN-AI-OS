@@ -1,4 +1,22 @@
-# SPIDER WEB INDEX — Mother v2
+# SPIDER WEB INDEX — Mother v3 (Successor to Mother v2)
+
+> **PERMANENT SUCCESSOR INDEX — NEVER MERGE THIS PR.**
+>
+> This index succeeds the historical Mother v2 PR #702, which is retained for audit history and is not deleted or rewritten:
+> https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/702
+>
+> This successor preserves the full Fork inventory and its recorded status snapshot. Reconciliation against the 332 unique Fork rows on the current default branch is exact:
+> - LIVE: **30**
+> - WAITING: **302**
+> - BLOCKED: **0**
+> - Total: **332**
+> - Check: **30 + 302 = 332**
+>
+> **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
+>
+> Batch 2 is authorized only after this baseline reconciliation. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+>
+> Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
 
 | Repository | PR | Parent / Child relation |
 |---|---:|---|
