@@ -1009,6 +1009,148 @@
           "const": "loop_cycle_contract"
         }
       }
+    },
+    "master_architecture_blueprint": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "title",
+        "status",
+        "source",
+        "mother_copy",
+        "purpose",
+        "architecture_layers",
+        "critical_domain_separation",
+        "governance_overlay",
+        "evidence_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "const": "TRTT-THE-RULES-MASTER-ARCH-001"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "repository",
+            "path",
+            "url",
+            "blob_sha",
+            "approval_pr",
+            "approval_merge_sha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "const": "TRTT-VOYAGE/TheRules"
+            },
+            "path": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "blob_sha": {
+              "type": "string"
+            },
+            "approval_pr": {
+              "type": "string",
+              "format": "uri"
+            },
+            "approval_merge_sha": {
+              "type": "string"
+            }
+          }
+        },
+        "mother_copy": {
+          "type": "object",
+          "required": [
+            "repository",
+            "path",
+            "source_snapshot_sha",
+            "diagram_path",
+            "diagram_source_blob_sha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+            },
+            "path": {
+              "type": "string"
+            },
+            "source_snapshot_sha": {
+              "type": "string"
+            },
+            "diagram_path": {
+              "type": "string"
+            },
+            "diagram_source_blob_sha": {
+              "type": "string"
+            }
+          }
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "architecture_layers": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "string"
+          }
+        },
+        "critical_domain_separation": {
+          "type": "object",
+          "required": [
+            "repository_spider_web",
+            "trigger_spider_web_gup",
+            "fifteen_repository_topology"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository_spider_web": {
+              "type": "string"
+            },
+            "trigger_spider_web_gup": {
+              "type": "string"
+            },
+            "fifteen_repository_topology": {
+              "type": "string"
+            }
+          }
+        },
+        "governance_overlay": {
+          "type": "object",
+          "required": [
+            "precedence",
+            "merge_gate",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "precedence": {
+              "type": "string"
+            },
+            "merge_gate": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          }
+        },
+        "evidence_boundary": {
+          "type": "string"
+        }
+      }
     }
   }
 }
