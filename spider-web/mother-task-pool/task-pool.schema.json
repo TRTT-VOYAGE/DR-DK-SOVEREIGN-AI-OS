@@ -846,6 +846,166 @@
           "minLength": 1
         }
       }
+    },
+    "pr_staircase_contract": {
+      "type": "object",
+      "description": "Owner's evidence-gated five-stage PR lifecycle. Stage 4 requires review and test PASS evidence; merge is Owner-only.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "name",
+        "purpose",
+        "stages",
+        "rules",
+        "failure_recovery",
+        "mother_ledger_fields",
+        "eligibility_gate",
+        "assistant_boundary",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "const": "Owner PR Staircase — evidence-gated five-stage lifecycle"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "stage",
+              "status",
+              "requirements"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "stage": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirements": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "failure_recovery": {
+          "type": "object",
+          "required": [
+            "review_fail",
+            "test_fail",
+            "retest_required"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "review_fail": {
+              "type": "string"
+            },
+            "test_fail": {
+              "type": "string"
+            },
+            "retest_required": {
+              "const": true
+            }
+          }
+        },
+        "mother_ledger_fields": {
+          "type": "array",
+          "minItems": 15,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "eligibility_gate": {
+          "type": "object",
+          "required": [
+            "review_must_be_complete",
+            "tests_must_pass",
+            "evidence_required",
+            "not_tested_is_eligible",
+            "fail_is_eligible"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "review_must_be_complete": {
+              "const": true
+            },
+            "tests_must_pass": {
+              "const": true
+            },
+            "evidence_required": {
+              "const": true
+            },
+            "not_tested_is_eligible": {
+              "const": false
+            },
+            "fail_is_eligible": {
+              "const": false
+            }
+          }
+        },
+        "assistant_boundary": {
+          "type": "object",
+          "required": [
+            "maximum_stage",
+            "stop_at_stage_4",
+            "may_merge",
+            "owner_controls_stage_5"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "maximum_stage": {
+              "const": 4
+            },
+            "stop_at_stage_4": {
+              "const": true
+            },
+            "may_merge": {
+              "const": false
+            },
+            "owner_controls_stage_5": {
+              "const": true
+            }
+          }
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
