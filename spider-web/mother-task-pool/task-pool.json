@@ -5022,5 +5022,64 @@
     "notification_semantics": "GitHub renders recognized issue/PR references as cross-links. Notifications depend on GitHub subscription, participation, and notification settings; a reference alone is not a guaranteed direct notification to every person.",
     "registry_requirements": "The Mother PR is the central index: it must maintain the repository-to-PR directory and the Parent-to-Child lineage so navigation can go from Mother to each repository PR and back from each PR to Mother.",
     "truth_boundary": "This contract defines the navigation and traceability design. It does not itself create automatic PR fan-out, Git dependencies, technical/API links, runtime integration, or background execution."
+  },
+  "loop_cycle_contract": {
+    "version": "1.0.0",
+    "owner_instruction_date": "2026-12-25",
+    "purpose": "Define LOOP as a finite five-step work cycle that advances only when the Owner explicitly says CONTINUE.",
+    "center": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "mother_pr_number": 682,
+      "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "policy": "OPEN / NEVER MERGE / NEVER CLOSE"
+    },
+    "cycle_completion": "One cycle is complete only after all five steps have been performed and its records are written to the Mother Task Pool.",
+    "steps": [
+      {
+        "step": 1,
+        "name": "READ_MOTHER_AND_REMAINING_REPOSITORIES",
+        "action": "Read Mother PR #682 and task pool; inspect the current eligible, unonboarded repository queue and previous cycle records."
+      },
+      {
+        "step": 2,
+        "name": "OPEN_PARENT_SEED_PR",
+        "action": "Open a real, scoped Parent PR in one eligible repository not already onboarded; include Mother #682 cross-reference."
+      },
+      {
+        "step": 3,
+        "name": "OPEN_CHILD_PRS",
+        "action": "Open real Child PRs in distinct eligible, previously unonboarded repositories; each Child must include the Mother reference and direct Parent PR reference."
+      },
+      {
+        "step": 4,
+        "name": "CONNECT_SPIDER_WEB_THREADS",
+        "action": "Add verified cross-references between Mother, Parent and Child PR descriptions using OWNER/REPO#NUMBER and URLs; record navigation edges, not fictitious technical dependencies."
+      },
+      {
+        "step": 5,
+        "name": "WRITE_MOTHER_LEDGER_AND_REMAINING_COUNT",
+        "action": "Record repository names, task IDs, PR numbers/URLs, generation, parent-child lineage, gates, checks, evidence, onboarding state and remaining eligible repository count in Mother #682."
+      }
+    ],
+    "promotion_control": {
+      "next_cycle_requires_exact_owner_command": "CONTINUE",
+      "automatic_repeat": false,
+      "autonomous_infinite_execution": false,
+      "stop_after_step_5": true,
+      "resume_at_step": 1,
+      "do_not_start_next_cycle_without_owner_command": true
+    },
+    "repository_rules": [
+      "Every new PR must be in a distinct eligible repository not previously onboarded.",
+      "Every PR must contain a real, reviewable change; no empty, duplicate, artificial or count-only PRs.",
+      "Do not repeat a repository within a cycle or against the onboarding ledger.",
+      "Cross-repository PR references are navigation/traceability only; each PR uses a permitted base branch in its own repository.",
+      "Do not merge any PR without explicit Owner approval; Mother #682 is never merged or closed."
+    ],
+    "exhaustion": {
+      "condition": "No eligible unonboarded repositories remain in the verified repository inventory.",
+      "action": "Stop opening new repository PRs; report LOOP COMPLETE with inventory evidence and final remaining count of zero. Continue only repair, audit, testing, evidence reconciliation and reporting if Owner asks."
+    },
+    "truth_boundary": "This is a manually promoted workflow contract, not an always-on GitHub Loop feature, autonomous agent, scheduler or background process."
   }
 }
