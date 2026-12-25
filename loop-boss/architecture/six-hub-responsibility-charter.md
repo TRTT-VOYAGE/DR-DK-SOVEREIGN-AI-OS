@@ -112,8 +112,8 @@ A result returned to Factory must include repository, branch, exact head SHA, PR
 ## 7. Boundaries and readiness
 
 Permanently excluded repositories remain outside this charter:
-- `TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT`
-- `TRTT-VOYAGE/DR-DK-IDEAS-GODOWN`
+- `PRIVATE_REPOSITORY_REDACTED_01`
+- `PRIVATE_REPOSITORY_REDACTED_02`
 - `TRTT-VOYAGE/DK-IDEAS-GODOWN`
 
 Named hub maintainers: **NOT ASSIGNED**. Runtime enforcement and cross-hub transport: **NOT IMPLEMENTED**. Discovery identity: **RESOLVED**; task routing remains gated by task-specific authorization, GUP preflight and LOOP BOSS acceptance. Production readiness and deployment authority: **NOT CLAIMED / NOT GRANTED**.
