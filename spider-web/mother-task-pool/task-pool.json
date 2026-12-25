@@ -5457,7 +5457,7 @@
     "activation_gate": "ALL_HARD_PREFLIGHT_BLOCKERS_RESOLVED_AND_EXACT_HEAD_VALIDATION_PASS",
     "preflight_status": "BLOCKED",
     "preflight_blockers": [
-      "Public append-only events.jsonl line 27 still contains a private repository identifier; prior public Git history and all published refs/forks require a complete scoped exposure audit and Owner-approved history-remediation disposition."
+      "Current Mother branch content has been redacted in the task-pool projection, events.jsonl line 27, and nine identified public contract/architecture files. The original event hash remains the chain anchor through an explicit privacy-redaction tombstone. Full historical commit/ref/branch/fork audit and safe history-remediation disposition remain incomplete; 471 branches were observed and fork enumeration is unavailable through the current connector."
     ],
     "operating_manual_path": "spider-web/OPERATING-PLAYBOOK.md",
     "loop_model": "OWNER_FOUR_STEP_LOOP",
@@ -5486,8 +5486,8 @@
         "observed_date": "2026-12-24"
       },
       "owner_stated_386_target_status": "NOT_RECONCILED — DKLP-0122 WAITING_FOR_OWNER",
-      "event_records": 101,
-      "event_chain_status": "PASS VIA EXPLICIT INTEGRITY OVERLAY; source lines 97-101 and original embedded hashes remain unchanged",
+      "event_records": 102,
+      "event_chain_status": "REDACTION TOMBSTONE FOR EVENT 27 PRESERVES ORIGINAL HASH AS CHAIN ANCHOR; RECORDS 97-101 USE EXPLICIT INTEGRITY OVERLAY; EXACT-HEAD VALIDATION PENDING",
       "private_lane_records": 2
     },
     "truth_boundary": "Prepared control-plane configuration only. No cross-repository promotion, new Child PR, merge, deployment, runtime activation or background worker is started by this record.",
