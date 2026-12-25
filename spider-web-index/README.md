@@ -7,15 +7,15 @@
 > Permanent successor #703 (this PR): https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/703
 >
 > This successor preserves the full Fork inventory and its recorded status snapshot. Reconciled status as of **2026-12-25 (UTC)**:
-> - LIVE: **148**
-> - WAITING: **171**
+> - LIVE: **219**
+> - WAITING: **100**
 > - BLOCKED: **13**
 > - Total: **332**
-> - Check: **148 + 171 + 13 = 332**
+> - Check: **219 + 100 + 13 = 332**
 >
 > **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
 >
-> Batch 1 through Batch 7 are recorded. Batch 7 added 35 verified LIVE nodes and retained 5 WAITING for missing license evidence. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **148 LIVE + 171 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+> Batch 1 through Batch 8 are recorded. Batch 8 checked 80 candidates, added 71 verified LIVE nodes, and retained 9 WAITING for missing, restricted, or scope-unclear license evidence. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **219 LIVE + 100 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
 >
 > Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
 
@@ -138,6 +138,104 @@ Selection followed the Mother #703 WAITING inventory order after the eight Batch
 - New checkpoint: **148 LIVE + 171 WAITING + 13 BLOCKED = 332**.
 - No PRs merged; no upstream PRs opened. Mother #703 remains OPEN / UNMERGED.
 
+
+## Batch 8 — next 80 WAITING entries (2026-12-25)
+
+Selection followed the Mother #703 WAITING inventory order after skipping the previously evaluated WAITING candidates from Batches 6 and 7. All 80 candidates were checked for public, non-archived Fork status, upstream parent/source lineage, repository-root license evidence, existing Spider Web node path, and existing OPEN PRs. Seventy-one passed the license and lineage checks and received one separate documentation-only lineage PR each. Nine remain WAITING. No PRs were merged and no upstream PRs were opened.
+
+### Passed — 71 separate OPEN / UNMERGED lineage PRs
+
+| Fork | Verified license | Lineage PR | State |
+|---|---|---|---|
+| [`claude-plugins-official`](https://github.com/TRTT-VOYAGE/claude-plugins-official) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/claude-plugins-official/pull/1) | OPEN / UNMERGED |
+| [`cli`](https://github.com/TRTT-VOYAGE/cli) | MIT | [#1](https://github.com/TRTT-VOYAGE/cli/pull/1) | OPEN / UNMERGED |
+| [`closure-compiler`](https://github.com/TRTT-VOYAGE/closure-compiler) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/closure-compiler/pull/1) | OPEN / UNMERGED |
+| [`codex-autorunner`](https://github.com/TRTT-VOYAGE/codex-autorunner) | MIT | [#1](https://github.com/TRTT-VOYAGE/codex-autorunner/pull/1) | OPEN / UNMERGED |
+| [`context-mode`](https://github.com/TRTT-VOYAGE/context-mode) | Elastic License 2.0 (ELv2) | [#1](https://github.com/TRTT-VOYAGE/context-mode/pull/1) | OPEN / UNMERGED |
+| [`convert2mermaid`](https://github.com/TRTT-VOYAGE/convert2mermaid) | MIT | [#1](https://github.com/TRTT-VOYAGE/convert2mermaid/pull/1) | OPEN / UNMERGED |
+| [`core`](https://github.com/TRTT-VOYAGE/core) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/core/pull/1) | OPEN / UNMERGED |
+| [`cpython`](https://github.com/TRTT-VOYAGE/cpython) | Python Software Foundation License v2 | [#1](https://github.com/TRTT-VOYAGE/cpython/pull/1) | OPEN / UNMERGED |
+| [`css-exercises`](https://github.com/TRTT-VOYAGE/css-exercises) | MIT | [#1](https://github.com/TRTT-VOYAGE/css-exercises/pull/1) | OPEN / UNMERGED |
+| [`daily_stock_analysis`](https://github.com/TRTT-VOYAGE/daily_stock_analysis) | MIT | [#1](https://github.com/TRTT-VOYAGE/daily_stock_analysis/pull/1) | OPEN / UNMERGED |
+| [`deepseek-harness`](https://github.com/TRTT-VOYAGE/deepseek-harness) | MIT | [#1](https://github.com/TRTT-VOYAGE/deepseek-harness/pull/1) | OPEN / UNMERGED |
+| [`deepseek-recipe`](https://github.com/TRTT-VOYAGE/deepseek-recipe) | MIT | [#1](https://github.com/TRTT-VOYAGE/deepseek-recipe/pull/1) | OPEN / UNMERGED |
+| [`demand`](https://github.com/TRTT-VOYAGE/demand) | AGPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/demand/pull/1) | OPEN / UNMERGED |
+| [`deno`](https://github.com/TRTT-VOYAGE/deno) | MIT | [#1](https://github.com/TRTT-VOYAGE/deno/pull/1) | OPEN / UNMERGED |
+| [`device-infra`](https://github.com/TRTT-VOYAGE/device-infra) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/device-infra/pull/1) | OPEN / UNMERGED |
+| [`django`](https://github.com/TRTT-VOYAGE/django) | BSD-3-Clause | [#1](https://github.com/TRTT-VOYAGE/django/pull/1) | OPEN / UNMERGED |
+| [`docs`](https://github.com/TRTT-VOYAGE/docs) | CC-BY-4.0 | [#1](https://github.com/TRTT-VOYAGE/docs/pull/1) | OPEN / UNMERGED |
+| [`dotfiles`](https://github.com/TRTT-VOYAGE/dotfiles) | MIT | [#1](https://github.com/TRTT-VOYAGE/dotfiles/pull/1) | OPEN / UNMERGED |
+| [`edgetunnel`](https://github.com/TRTT-VOYAGE/edgetunnel) | GPL-2.0 | [#1](https://github.com/TRTT-VOYAGE/edgetunnel/pull/1) | OPEN / UNMERGED |
+| [`element-bend-libs`](https://github.com/TRTT-VOYAGE/element-bend-libs) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/element-bend-libs/pull/1) | OPEN / UNMERGED |
+| [`enums`](https://github.com/TRTT-VOYAGE/enums) | MIT | [#1](https://github.com/TRTT-VOYAGE/enums/pull/1) | OPEN / UNMERGED |
+| [`eu-air-traffic`](https://github.com/TRTT-VOYAGE/eu-air-traffic) | MIT | [#1](https://github.com/TRTT-VOYAGE/eu-air-traffic/pull/1) | OPEN / UNMERGED |
+| [`financial-services`](https://github.com/TRTT-VOYAGE/financial-services) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/financial-services/pull/1) | OPEN / UNMERGED |
+| [`flirextractor`](https://github.com/TRTT-VOYAGE/flirextractor) | GPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/flirextractor/pull/1) | OPEN / UNMERGED |
+| [`flutter`](https://github.com/TRTT-VOYAGE/flutter) | BSD-3-Clause | [#1](https://github.com/TRTT-VOYAGE/flutter/pull/1) | OPEN / UNMERGED |
+| [`free-nextjs-admin-dashboard`](https://github.com/TRTT-VOYAGE/free-nextjs-admin-dashboard) | MIT | [#1](https://github.com/TRTT-VOYAGE/free-nextjs-admin-dashboard/pull/1) | OPEN / UNMERGED |
+| [`free-programming-books`](https://github.com/TRTT-VOYAGE/free-programming-books) | CC-BY-4.0 | [#1](https://github.com/TRTT-VOYAGE/free-programming-books/pull/1) | OPEN / UNMERGED |
+| [`free-programming-books-zh_CN`](https://github.com/TRTT-VOYAGE/free-programming-books-zh_CN) | GPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/free-programming-books-zh_CN/pull/1) | OPEN / UNMERGED |
+| [`freeCodeCamp`](https://github.com/TRTT-VOYAGE/freeCodeCamp) | BSD-3-Clause | [#1](https://github.com/TRTT-VOYAGE/freeCodeCamp/pull/1) | OPEN / UNMERGED |
+| [`gauzy`](https://github.com/TRTT-VOYAGE/gauzy) | AGPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/gauzy/pull/1) | OPEN / UNMERGED |
+| [`generative-ai-for-beginners`](https://github.com/TRTT-VOYAGE/generative-ai-for-beginners) | MIT | [#1](https://github.com/TRTT-VOYAGE/generative-ai-for-beginners/pull/1) | OPEN / UNMERGED |
+| [`git`](https://github.com/TRTT-VOYAGE/git) | GPL-2.0-only | [#1](https://github.com/TRTT-VOYAGE/git/pull/1) | OPEN / UNMERGED |
+| [`github-readme-stats`](https://github.com/TRTT-VOYAGE/github-readme-stats) | MIT | [#1](https://github.com/TRTT-VOYAGE/github-readme-stats/pull/1) | OPEN / UNMERGED |
+| [`gitignore`](https://github.com/TRTT-VOYAGE/gitignore) | CC0-1.0 | [#1](https://github.com/TRTT-VOYAGE/gitignore/pull/1) | OPEN / UNMERGED |
+| [`googletest`](https://github.com/TRTT-VOYAGE/googletest) | BSD-3-Clause | [#1](https://github.com/TRTT-VOYAGE/googletest/pull/1) | OPEN / UNMERGED |
+| [`goonami-scanner`](https://github.com/TRTT-VOYAGE/goonami-scanner) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/goonami-scanner/pull/1) | OPEN / UNMERGED |
+| [`gpui`](https://github.com/TRTT-VOYAGE/gpui) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/gpui/pull/1) | OPEN / UNMERGED |
+| [`guava`](https://github.com/TRTT-VOYAGE/guava) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/guava/pull/1) | OPEN / UNMERGED |
+| [`herb`](https://github.com/TRTT-VOYAGE/herb) | MIT | [#1](https://github.com/TRTT-VOYAGE/herb/pull/1) | OPEN / UNMERGED |
+| [`hermes-agent`](https://github.com/TRTT-VOYAGE/hermes-agent) | MIT | [#1](https://github.com/TRTT-VOYAGE/hermes-agent/pull/1) | OPEN / UNMERGED |
+| [`idurar-erp-crm`](https://github.com/TRTT-VOYAGE/idurar-erp-crm) | AGPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/idurar-erp-crm/pull/1) | OPEN / UNMERGED |
+| [`immers`](https://github.com/TRTT-VOYAGE/immers) | AGPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/immers/pull/1) | OPEN / UNMERGED |
+| [`infisical`](https://github.com/TRTT-VOYAGE/infisical) | MIT (non-EE; ee/ separately licensed) | [#1](https://github.com/TRTT-VOYAGE/infisical/pull/1) | OPEN / UNMERGED |
+| [`ipaddr`](https://github.com/TRTT-VOYAGE/ipaddr) | BSD-2-Clause | [#1](https://github.com/TRTT-VOYAGE/ipaddr/pull/1) | OPEN / UNMERGED |
+| [`it-cert-automation-practice`](https://github.com/TRTT-VOYAGE/it-cert-automation-practice) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/it-cert-automation-practice/pull/1) | OPEN / UNMERGED |
+| [`j2cl`](https://github.com/TRTT-VOYAGE/j2cl) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/j2cl/pull/1) | OPEN / UNMERGED |
+| [`javascript-algorithms`](https://github.com/TRTT-VOYAGE/javascript-algorithms) | MIT | [#1](https://github.com/TRTT-VOYAGE/javascript-algorithms/pull/1) | OPEN / UNMERGED |
+| [`javascript-exercises`](https://github.com/TRTT-VOYAGE/javascript-exercises) | MIT | [#1](https://github.com/TRTT-VOYAGE/javascript-exercises/pull/1) | OPEN / UNMERGED |
+| [`jbbmo-Introduction-to-Git-and-GitHub`](https://github.com/TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub/pull/1) | OPEN / UNMERGED |
+| [`jekyll-now`](https://github.com/TRTT-VOYAGE/jekyll-now) | MIT | [#1](https://github.com/TRTT-VOYAGE/jekyll-now/pull/1) | OPEN / UNMERGED |
+| [`kickstart.nvim`](https://github.com/TRTT-VOYAGE/kickstart.nvim) | MIT | [#1](https://github.com/TRTT-VOYAGE/kickstart.nvim/pull/1) | OPEN / UNMERGED |
+| [`ksp`](https://github.com/TRTT-VOYAGE/ksp) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/ksp/pull/1) | OPEN / UNMERGED |
+| [`kubernetes`](https://github.com/TRTT-VOYAGE/kubernetes) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/kubernetes/pull/1) | OPEN / UNMERGED |
+| [`langextract`](https://github.com/TRTT-VOYAGE/langextract) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/langextract/pull/1) | OPEN / UNMERGED |
+| [`laravel-crm`](https://github.com/TRTT-VOYAGE/laravel-crm) | MIT | [#1](https://github.com/TRTT-VOYAGE/laravel-crm/pull/1) | OPEN / UNMERGED |
+| [`lean-virtio`](https://github.com/TRTT-VOYAGE/lean-virtio) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/lean-virtio/pull/1) | OPEN / UNMERGED |
+| [`lightflow`](https://github.com/TRTT-VOYAGE/lightflow) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/lightflow/pull/1) | OPEN / UNMERGED |
+| [`linkedom`](https://github.com/TRTT-VOYAGE/linkedom) | ISC | [#1](https://github.com/TRTT-VOYAGE/linkedom/pull/1) | OPEN / UNMERGED |
+| [`linux`](https://github.com/TRTT-VOYAGE/linux) | GPL-2.0 WITH Linux-syscall-note | [#1](https://github.com/TRTT-VOYAGE/linux/pull/1) | OPEN / UNMERGED |
+| [`llm-usage-bar`](https://github.com/TRTT-VOYAGE/llm-usage-bar) | MIT | [#1](https://github.com/TRTT-VOYAGE/llm-usage-bar/pull/1) | OPEN / UNMERGED |
+| [`locally-uncensored`](https://github.com/TRTT-VOYAGE/locally-uncensored) | AGPL-3.0 | [#1](https://github.com/TRTT-VOYAGE/locally-uncensored/pull/1) | OPEN / UNMERGED |
+| [`magnitude`](https://github.com/TRTT-VOYAGE/magnitude) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/magnitude/pull/1) | OPEN / UNMERGED |
+| [`magpie`](https://github.com/TRTT-VOYAGE/magpie) | MIT | [#1](https://github.com/TRTT-VOYAGE/magpie/pull/1) | OPEN / UNMERGED |
+| [`mall`](https://github.com/TRTT-VOYAGE/mall) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/mall/pull/1) | OPEN / UNMERGED |
+| [`material-design-icons`](https://github.com/TRTT-VOYAGE/material-design-icons) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/material-design-icons/pull/1) | OPEN / UNMERGED |
+| [`material-ui`](https://github.com/TRTT-VOYAGE/material-ui) | MIT | [#1](https://github.com/TRTT-VOYAGE/material-ui/pull/1) | OPEN / UNMERGED |
+| [`mermaid`](https://github.com/TRTT-VOYAGE/mermaid) | MIT | [#1](https://github.com/TRTT-VOYAGE/mermaid/pull/1) | OPEN / UNMERGED |
+| [`mermaid-v13`](https://github.com/TRTT-VOYAGE/mermaid-v13) | MIT | [#1](https://github.com/TRTT-VOYAGE/mermaid-v13/pull/1) | OPEN / UNMERGED |
+| [`model-viewer`](https://github.com/TRTT-VOYAGE/model-viewer) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/model-viewer/pull/1) | OPEN / UNMERGED |
+| [`nanoclaw`](https://github.com/TRTT-VOYAGE/nanoclaw) | MIT | [#1](https://github.com/TRTT-VOYAGE/nanoclaw/pull/1) | OPEN / UNMERGED |
+| [`newspaper-bot-tg`](https://github.com/TRTT-VOYAGE/newspaper-bot-tg) | MIT | [#1](https://github.com/TRTT-VOYAGE/newspaper-bot-tg/pull/1) | OPEN / UNMERGED |
+
+### Held WAITING — 9; no PR opened
+
+| Fork | Result | Reason |
+|---|---|---|
+| [`courses`](https://github.com/TRTT-VOYAGE/courses) | WAITING | No root LICENSE file and no GitHub license metadata; license remains unverified. |
+| [`developer-roadmap`](https://github.com/TRTT-VOYAGE/developer-roadmap) | WAITING | Root license text restricts use to personal purposes and includes a narrow contribution-only fork exception; scope for this documentation node is not clear enough to proceed. |
+| [`dio-lab-open-source`](https://github.com/TRTT-VOYAGE/dio-lab-open-source) | WAITING | No root LICENSE file and no GitHub license metadata; license remains unverified. |
+| [`docker-nuke`](https://github.com/TRTT-VOYAGE/docker-nuke) | WAITING | No root LICENSE file and no GitHub license metadata; license remains unverified. |
+| [`flutter_login_ui`](https://github.com/TRTT-VOYAGE/flutter_login_ui) | WAITING | No root LICENSE file and no GitHub license metadata; license remains unverified. |
+| [`intern-backend-practise`](https://github.com/TRTT-VOYAGE/intern-backend-practise) | WAITING | No root LICENSE file and no GitHub license metadata; license remains unverified. |
+| [`markdown-core`](https://github.com/TRTT-VOYAGE/markdown-core) | WAITING | No root LICENSE file and no GitHub license metadata; license remains unverified. |
+| [`models`](https://github.com/TRTT-VOYAGE/models) | WAITING | GitHub license metadata is NOASSERTION; root LICENSE scopes Apache-2.0 to named subdirectories, so repository-wide/root-node coverage is not established. |
+| [`n8n`](https://github.com/TRTT-VOYAGE/n8n) | WAITING | GitHub license metadata is NOASSERTION; root LICENSE.md defines Sustainable Use License 1.0 with restrictions. Held for Owner review before proceeding. |
+
+- Batch result: **71 LIVE; 9 remain WAITING; 0 newly BLOCKED**.
+- New checkpoint: **219 LIVE + 100 WAITING + 13 BLOCKED = 332**.
+- All 71 lineage PRs are OPEN / UNMERGED and change one file only. No PRs merged; no upstream PRs opened. Mother #703 remains OPEN / UNMERGED.
 
 | Repository | PR | Parent / Child relation |
 |---|---:|---|
@@ -384,132 +482,132 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / LIVE** — `TRTT-VOYAGE/claude-code-action` — License: MIT; lineage PR: https://github.com/TRTT-VOYAGE/claude-code-action/pull/1.
 - **FORK / LIVE** — `TRTT-VOYAGE/claude-cookbooks` — License: MIT; lineage PR: https://github.com/TRTT-VOYAGE/claude-cookbooks/pull/1.
 - **FORK / LIVE** — `TRTT-VOYAGE/claude-mem` — [PR #2](https://github.com/TRTT-VOYAGE/claude-mem/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/claude-plugins-official`
+- **FORK / LIVE** — `TRTT-VOYAGE/claude-plugins-official` — [PR #1](https://github.com/TRTT-VOYAGE/claude-plugins-official/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/claw-code` — [PR #2](https://github.com/TRTT-VOYAGE/claw-code/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/cli`
-- **FORK / WAITING** — `TRTT-VOYAGE/closure-compiler`
+- **FORK / LIVE** — `TRTT-VOYAGE/cli` — [PR #1](https://github.com/TRTT-VOYAGE/cli/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/closure-compiler` — [PR #1](https://github.com/TRTT-VOYAGE/closure-compiler/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/cluster-api` — [PR #2](https://github.com/TRTT-VOYAGE/cluster-api/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/code-catalog-python` — [PR #2](https://github.com/TRTT-VOYAGE/code-catalog-python/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/codex-autorunner`
+- **FORK / LIVE** — `TRTT-VOYAGE/codex-autorunner` — [PR #1](https://github.com/TRTT-VOYAGE/codex-autorunner/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/coding-interview-university` — [PR #2](https://github.com/TRTT-VOYAGE/coding-interview-university/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/computer-science-flash-cards` — [PR #2](https://github.com/TRTT-VOYAGE/computer-science-flash-cards/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/context-mode`
-- **FORK / WAITING** — `TRTT-VOYAGE/convert2mermaid`
-- **FORK / WAITING** — `TRTT-VOYAGE/core`
+- **FORK / LIVE** — `TRTT-VOYAGE/context-mode` — [PR #1](https://github.com/TRTT-VOYAGE/context-mode/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/convert2mermaid` — [PR #1](https://github.com/TRTT-VOYAGE/convert2mermaid/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/core` — [PR #1](https://github.com/TRTT-VOYAGE/core/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/courses`
 - **FORK / LIVE** — `TRTT-VOYAGE/cpp-experiments` — [PR #2](https://github.com/TRTT-VOYAGE/cpp-experiments/pull/2)
 - **FORK / BLOCKED** — `TRTT-VOYAGE/cpp-practice` — No license metadata returned; license missing/unverified.
-- **FORK / WAITING** — `TRTT-VOYAGE/cpython`
+- **FORK / LIVE** — `TRTT-VOYAGE/cpython` — [PR #1](https://github.com/TRTT-VOYAGE/cpython/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/crm` — [PR #2](https://github.com/TRTT-VOYAGE/crm/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/css-exercises`
-- **FORK / WAITING** — `TRTT-VOYAGE/daily_stock_analysis`
+- **FORK / LIVE** — `TRTT-VOYAGE/css-exercises` — [PR #1](https://github.com/TRTT-VOYAGE/css-exercises/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/daily_stock_analysis` — [PR #1](https://github.com/TRTT-VOYAGE/daily_stock_analysis/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/datasharing` — [PR #2](https://github.com/TRTT-VOYAGE/datasharing/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/deepseek-harness`
-- **FORK / WAITING** — `TRTT-VOYAGE/deepseek-recipe`
-- **FORK / WAITING** — `TRTT-VOYAGE/demand`
-- **FORK / WAITING** — `TRTT-VOYAGE/deno`
+- **FORK / LIVE** — `TRTT-VOYAGE/deepseek-harness` — [PR #1](https://github.com/TRTT-VOYAGE/deepseek-harness/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/deepseek-recipe` — [PR #1](https://github.com/TRTT-VOYAGE/deepseek-recipe/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/demand` — [PR #1](https://github.com/TRTT-VOYAGE/demand/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/deno` — [PR #1](https://github.com/TRTT-VOYAGE/deno/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/deployment-tracker` — [PR #1](https://github.com/TRTT-VOYAGE/deployment-tracker/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/developer-roadmap`
-- **FORK / WAITING** — `TRTT-VOYAGE/device-infra`
+- **FORK / LIVE** — `TRTT-VOYAGE/device-infra` — [PR #1](https://github.com/TRTT-VOYAGE/device-infra/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/diagram-design` — [PR #3](https://github.com/TRTT-VOYAGE/diagram-design/pull/3)
 - **FORK / BLOCKED** — `TRTT-VOYAGE/dify` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/digraph-degree-distribution` — [PR #2](https://github.com/TRTT-VOYAGE/digraph-degree-distribution/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/dio-lab-open-source`
-- **FORK / WAITING** — `TRTT-VOYAGE/django`
+- **FORK / LIVE** — `TRTT-VOYAGE/django` — [PR #1](https://github.com/TRTT-VOYAGE/django/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/docker-ghost-template` — [PR #2](https://github.com/TRTT-VOYAGE/docker-ghost-template/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/docker-nuke`
-- **FORK / WAITING** — `TRTT-VOYAGE/docs`
+- **FORK / LIVE** — `TRTT-VOYAGE/docs` — [PR #1](https://github.com/TRTT-VOYAGE/docs/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/dolibarr` — [PR #1](https://github.com/TRTT-VOYAGE/dolibarr/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/dotfiles`
+- **FORK / LIVE** — `TRTT-VOYAGE/dotfiles` — [PR #1](https://github.com/TRTT-VOYAGE/dotfiles/pull/1)
 - **FORK / BLOCKED** — `TRTT-VOYAGE/dsh-our-free-model` — GitHub license metadata is NOASSERTION; license not verified.
-- **FORK / WAITING** — `TRTT-VOYAGE/edgetunnel`
-- **FORK / WAITING** — `TRTT-VOYAGE/element-bend-libs`
+- **FORK / LIVE** — `TRTT-VOYAGE/edgetunnel` — [PR #1](https://github.com/TRTT-VOYAGE/edgetunnel/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/element-bend-libs` — [PR #1](https://github.com/TRTT-VOYAGE/element-bend-libs/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/employee-switching` — [PR #2](https://github.com/TRTT-VOYAGE/employee-switching/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/enums`
+- **FORK / LIVE** — `TRTT-VOYAGE/enums` — [PR #1](https://github.com/TRTT-VOYAGE/enums/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-api` — [PR #3](https://github.com/TRTT-VOYAGE/erp-api/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-cleaner` — [PR #3](https://github.com/TRTT-VOYAGE/erp-cleaner/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-pdf-invoice` — [PR #2](https://github.com/TRTT-VOYAGE/erp-pdf-invoice/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/erp-utils` — [PR #3](https://github.com/TRTT-VOYAGE/erp-utils/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/erpnext` — [PR #1](https://github.com/TRTT-VOYAGE/erpnext/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/espocrm` — [PR #1](https://github.com/TRTT-VOYAGE/espocrm/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/eu-air-traffic`
-- **FORK / WAITING** — `TRTT-VOYAGE/financial-services`
+- **FORK / LIVE** — `TRTT-VOYAGE/eu-air-traffic` — [PR #1](https://github.com/TRTT-VOYAGE/eu-air-traffic/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/financial-services` — [PR #1](https://github.com/TRTT-VOYAGE/financial-services/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/firecrawl` — [PR #2](https://github.com/TRTT-VOYAGE/firecrawl/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/flirextractor`
-- **FORK / WAITING** — `TRTT-VOYAGE/flutter`
+- **FORK / LIVE** — `TRTT-VOYAGE/flirextractor` — [PR #1](https://github.com/TRTT-VOYAGE/flirextractor/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/flutter` — [PR #1](https://github.com/TRTT-VOYAGE/flutter/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/flutter_login_ui`
 - **FORK / LIVE** — `TRTT-VOYAGE/framework` — [PR #2](https://github.com/TRTT-VOYAGE/framework/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/free-nextjs-admin-dashboard`
-- **FORK / WAITING** — `TRTT-VOYAGE/free-programming-books`
-- **FORK / WAITING** — `TRTT-VOYAGE/free-programming-books-zh_CN`
-- **FORK / WAITING** — `TRTT-VOYAGE/freeCodeCamp`
+- **FORK / LIVE** — `TRTT-VOYAGE/free-nextjs-admin-dashboard` — [PR #1](https://github.com/TRTT-VOYAGE/free-nextjs-admin-dashboard/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/free-programming-books` — [PR #1](https://github.com/TRTT-VOYAGE/free-programming-books/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/free-programming-books-zh_CN` — [PR #1](https://github.com/TRTT-VOYAGE/free-programming-books-zh_CN/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/freeCodeCamp` — [PR #1](https://github.com/TRTT-VOYAGE/freeCodeCamp/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/freeradius-server` — [PR #2](https://github.com/TRTT-VOYAGE/freeradius-server/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/gatherpress` — [PR #2](https://github.com/TRTT-VOYAGE/gatherpress/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/gauzy`
-- **FORK / WAITING** — `TRTT-VOYAGE/generative-ai-for-beginners`
+- **FORK / LIVE** — `TRTT-VOYAGE/gauzy` — [PR #1](https://github.com/TRTT-VOYAGE/gauzy/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/generative-ai-for-beginners` — [PR #1](https://github.com/TRTT-VOYAGE/generative-ai-for-beginners/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/genomic-read-matching` — [PR #3](https://github.com/TRTT-VOYAGE/genomic-read-matching/pull/3)
 - **FORK / LIVE** — `TRTT-VOYAGE/gh-aw` — [PR #1](https://github.com/TRTT-VOYAGE/gh-aw/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/gh-aw-firewall` — [PR #1](https://github.com/TRTT-VOYAGE/gh-aw-firewall/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/gh-aw-mcpg` — [PR #1](https://github.com/TRTT-VOYAGE/gh-aw-mcpg/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/gh-ost` — [PR #1](https://github.com/TRTT-VOYAGE/gh-ost/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/git`
+- **FORK / LIVE** — `TRTT-VOYAGE/git` — [PR #1](https://github.com/TRTT-VOYAGE/git/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/github-mcp-server` — [PR #1](https://github.com/TRTT-VOYAGE/github-mcp-server/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/github-readme-stats`
-- **FORK / WAITING** — `TRTT-VOYAGE/gitignore`
-- **FORK / WAITING** — `TRTT-VOYAGE/googletest`
-- **FORK / WAITING** — `TRTT-VOYAGE/goonami-scanner`
-- **FORK / WAITING** — `TRTT-VOYAGE/gpui`
-- **FORK / WAITING** — `TRTT-VOYAGE/guava`
+- **FORK / LIVE** — `TRTT-VOYAGE/github-readme-stats` — [PR #1](https://github.com/TRTT-VOYAGE/github-readme-stats/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/gitignore` — [PR #1](https://github.com/TRTT-VOYAGE/gitignore/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/googletest` — [PR #1](https://github.com/TRTT-VOYAGE/googletest/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/goonami-scanner` — [PR #1](https://github.com/TRTT-VOYAGE/goonami-scanner/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/gpui` — [PR #1](https://github.com/TRTT-VOYAGE/gpui/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/guava` — [PR #1](https://github.com/TRTT-VOYAGE/guava/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/hallmark` — [PR #2](https://github.com/TRTT-VOYAGE/hallmark/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/herb`
-- **FORK / WAITING** — `TRTT-VOYAGE/hermes-agent`
+- **FORK / LIVE** — `TRTT-VOYAGE/herb` — [PR #1](https://github.com/TRTT-VOYAGE/herb/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/hermes-agent` — [PR #1](https://github.com/TRTT-VOYAGE/hermes-agent/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/horologist` — [PR #1](https://github.com/TRTT-VOYAGE/horologist/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/idurar-erp-crm`
-- **FORK / WAITING** — `TRTT-VOYAGE/immers`
+- **FORK / LIVE** — `TRTT-VOYAGE/idurar-erp-crm` — [PR #1](https://github.com/TRTT-VOYAGE/idurar-erp-crm/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/immers` — [PR #1](https://github.com/TRTT-VOYAGE/immers/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/impeccable` — [PR #2](https://github.com/TRTT-VOYAGE/impeccable/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/infisical`
+- **FORK / LIVE** — `TRTT-VOYAGE/infisical` — [PR #1](https://github.com/TRTT-VOYAGE/infisical/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/instagram-agent-skill` — [PR #3](https://github.com/TRTT-VOYAGE/instagram-agent-skill/pull/3)
 - **FORK / WAITING** — `TRTT-VOYAGE/intern-backend-practise`
-- **FORK / WAITING** — `TRTT-VOYAGE/ipaddr`
-- **FORK / WAITING** — `TRTT-VOYAGE/it-cert-automation-practice`
-- **FORK / WAITING** — `TRTT-VOYAGE/j2cl`
-- **FORK / WAITING** — `TRTT-VOYAGE/javascript-algorithms`
-- **FORK / WAITING** — `TRTT-VOYAGE/javascript-exercises`
-- **FORK / WAITING** — `TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub`
-- **FORK / WAITING** — `TRTT-VOYAGE/jekyll-now`
-- **FORK / WAITING** — `TRTT-VOYAGE/kickstart.nvim`
-- **FORK / WAITING** — `TRTT-VOYAGE/ksp`
-- **FORK / WAITING** — `TRTT-VOYAGE/kubernetes`
+- **FORK / LIVE** — `TRTT-VOYAGE/ipaddr` — [PR #1](https://github.com/TRTT-VOYAGE/ipaddr/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/it-cert-automation-practice` — [PR #1](https://github.com/TRTT-VOYAGE/it-cert-automation-practice/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/j2cl` — [PR #1](https://github.com/TRTT-VOYAGE/j2cl/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/javascript-algorithms` — [PR #1](https://github.com/TRTT-VOYAGE/javascript-algorithms/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/javascript-exercises` — [PR #1](https://github.com/TRTT-VOYAGE/javascript-exercises/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub` — [PR #1](https://github.com/TRTT-VOYAGE/jbbmo-Introduction-to-Git-and-GitHub/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/jekyll-now` — [PR #1](https://github.com/TRTT-VOYAGE/jekyll-now/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/kickstart.nvim` — [PR #1](https://github.com/TRTT-VOYAGE/kickstart.nvim/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/ksp` — [PR #1](https://github.com/TRTT-VOYAGE/ksp/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/kubernetes` — [PR #1](https://github.com/TRTT-VOYAGE/kubernetes/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/kubevirt` — [PR #2](https://github.com/TRTT-VOYAGE/kubevirt/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/langextract`
-- **FORK / WAITING** — `TRTT-VOYAGE/laravel-crm`
+- **FORK / LIVE** — `TRTT-VOYAGE/langextract` — [PR #1](https://github.com/TRTT-VOYAGE/langextract/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/laravel-crm` — [PR #1](https://github.com/TRTT-VOYAGE/laravel-crm/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/last30days-skill` — [PR #3](https://github.com/TRTT-VOYAGE/last30days-skill/pull/3)
-- **FORK / WAITING** — `TRTT-VOYAGE/lean-virtio`
+- **FORK / LIVE** — `TRTT-VOYAGE/lean-virtio` — [PR #1](https://github.com/TRTT-VOYAGE/lean-virtio/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/lecture-reference` — [PR #2](https://github.com/TRTT-VOYAGE/lecture-reference/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/lightflow`
-- **FORK / WAITING** — `TRTT-VOYAGE/linkedom`
-- **FORK / WAITING** — `TRTT-VOYAGE/linux`
-- **FORK / WAITING** — `TRTT-VOYAGE/llm-usage-bar`
-- **FORK / WAITING** — `TRTT-VOYAGE/locally-uncensored`
+- **FORK / LIVE** — `TRTT-VOYAGE/lightflow` — [PR #1](https://github.com/TRTT-VOYAGE/lightflow/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/linkedom` — [PR #1](https://github.com/TRTT-VOYAGE/linkedom/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/linux` — [PR #1](https://github.com/TRTT-VOYAGE/linux/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/llm-usage-bar` — [PR #1](https://github.com/TRTT-VOYAGE/llm-usage-bar/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/locally-uncensored` — [PR #1](https://github.com/TRTT-VOYAGE/locally-uncensored/pull/1)
 - **FORK / BLOCKED** — `TRTT-VOYAGE/lubanovic-python` — No license metadata returned; license missing/unverified.
 - **FORK / LIVE** — `TRTT-VOYAGE/machine-learning` — [PR #2](https://github.com/TRTT-VOYAGE/machine-learning/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/machine-learning-for-software-engineers` — [PR #4](https://github.com/TRTT-VOYAGE/machine-learning-for-software-engineers/pull/4)
 - **FORK / LIVE** — `TRTT-VOYAGE/macro` — [PR #1](https://github.com/TRTT-VOYAGE/macro/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/magnitude`
-- **FORK / WAITING** — `TRTT-VOYAGE/magpie`
-- **FORK / WAITING** — `TRTT-VOYAGE/mall`
+- **FORK / LIVE** — `TRTT-VOYAGE/magnitude` — [PR #1](https://github.com/TRTT-VOYAGE/magnitude/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/magpie` — [PR #1](https://github.com/TRTT-VOYAGE/magpie/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/mall` — [PR #1](https://github.com/TRTT-VOYAGE/mall/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/markdown-core`
-- **FORK / WAITING** — `TRTT-VOYAGE/material-design-icons`
-- **FORK / WAITING** — `TRTT-VOYAGE/material-ui`
-- **FORK / WAITING** — `TRTT-VOYAGE/mermaid`
-- **FORK / WAITING** — `TRTT-VOYAGE/mermaid-v13`
+- **FORK / LIVE** — `TRTT-VOYAGE/material-design-icons` — [PR #1](https://github.com/TRTT-VOYAGE/material-design-icons/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/material-ui` — [PR #1](https://github.com/TRTT-VOYAGE/material-ui/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/mermaid` — [PR #1](https://github.com/TRTT-VOYAGE/mermaid/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/mermaid-v13` — [PR #1](https://github.com/TRTT-VOYAGE/mermaid-v13/pull/1)
 - **FORK / LIVE** — `TRTT-VOYAGE/minimind` — [PR #2](https://github.com/TRTT-VOYAGE/minimind/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/model-viewer`
+- **FORK / LIVE** — `TRTT-VOYAGE/model-viewer` — [PR #1](https://github.com/TRTT-VOYAGE/model-viewer/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/models`
 - **FORK / LIVE** — `TRTT-VOYAGE/monica` — [PR #1](https://github.com/TRTT-VOYAGE/monica/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/n8n`
-- **FORK / WAITING** — `TRTT-VOYAGE/nanoclaw`
-- **FORK / WAITING** — `TRTT-VOYAGE/newspaper-bot-tg`
+- **FORK / LIVE** — `TRTT-VOYAGE/nanoclaw` — [PR #1](https://github.com/TRTT-VOYAGE/nanoclaw/pull/1)
+- **FORK / LIVE** — `TRTT-VOYAGE/newspaper-bot-tg` — [PR #1](https://github.com/TRTT-VOYAGE/newspaper-bot-tg/pull/1)
 - **FORK / WAITING** — `TRTT-VOYAGE/next.js`
 - **FORK / LIVE** — `TRTT-VOYAGE/nginx` — [PR #2](https://github.com/TRTT-VOYAGE/nginx/pull/2)
 - **FORK / BLOCKED** — `TRTT-VOYAGE/nocobase` — GitHub license metadata is NOASSERTION; license not verified.
