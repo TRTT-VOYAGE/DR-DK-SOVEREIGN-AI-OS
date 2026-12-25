@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "status": "PARTIAL_CONTAINMENT_HISTORY_REMEDIATION_REQUIRED",
+  "policy": "Public current-state projection is sanitized. Original append-only event history and Git history are preserved pending an explicit, scoped Owner approval for any history rewrite.",
+  "findings": [
+    {
+      "finding_id": "PRIV-001",
+      "surface": "task-pool.json",
+      "redaction": "PRIVATE_REPOSITORY_REDACTED",
+      "occurrences": 3
+    },
+    {
+      "finding_id": "PRIV-002",
+      "surface": "task-pool.json",
+      "redaction": "PRIVATE_REPOSITORY_REDACTED",
+      "occurrences": 3
+    },
+    {
+      "finding_id": "PRIV-003",
+      "surface": "events.jsonl",
+      "line": 27,
+      "status": "PRESERVED_APPEND_ONLY_SOURCE_REQUIRES_HISTORY_REMEDIATION"
+    },
+    {
+      "finding_id": "PRIV-004",
+      "surface": "public_git_history",
+      "status": "REQUIRES_FULL_REF_AND_FORK_AUDIT"
+    }
+  ],
+  "no_secret_value_copied": true,
+  "force_push_performed": false,
+  "master_promotion_blocked": true
+}
