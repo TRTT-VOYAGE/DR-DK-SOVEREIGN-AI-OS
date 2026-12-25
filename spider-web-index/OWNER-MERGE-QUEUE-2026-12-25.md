@@ -22,6 +22,16 @@
 - `HOLD` / `BLOCKED` restrictions and the permanent Mother exclusions remain in force.
 - Only the human owner may approve or merge. This ledger authorizes no bulk merge.
 
+## Owner merge execution rule — fixed batches of 10
+
+- **No compounding-growth claim:** PR count does not automatically grow or become merge-ready. Progress is measured only by verified review outcomes and actual owner-performed merges.
+- Audit the full 345-entry queue as one complete inventory; do not make the owner repeat the same work in 50-PR presentation batches.
+- After audit, prepare merge candidates in **fixed batches of at most 10 PRs**. A batch may contain fewer than 10 if fewer pass all gates; never pad a batch with unreviewed, blocked, conflicting, failing, or otherwise ineligible PRs.
+- Each batch requires per-PR evidence: current OPEN state, non-draft status, diff/file review, review outcome, required checks, mergeability/conflicts, license/scope obligations, and owner decision.
+- The human owner performs every merge. The assistant does not merge PRs, approve on the owner's behalf, or claim a batch merged before GitHub confirms the owner's action.
+- After each owner-completed batch, refresh the remaining queue from GitHub before preparing the next batch. Do not assume the original snapshot is still current.
+- Permanent Mother PRs #682, #703, and #17 remain excluded and NEVER MERGE / NEVER CLOSE. PR #708 is this ledger and remains outside its own source queue.
+
 ## PR inventory
 
 | # | Repository | PR | Title | Draft | Review / checks | Owner status |
