@@ -83,3 +83,21 @@ TRTT-VOYAGE/REPOSITORY-NAME#123
 ```
 
 Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE.
+
+## Owner LOOP cycle contract — 2026-12-25
+
+LOOP is the Owner's finite, manually promoted five-step work cycle, not a GitHub feature or always-on process.
+
+1. **Read:** read Mother PR #682, the task pool, previous cycle records and the remaining eligible repositories.
+2. **Plant Parent:** open a real Parent PR in one eligible, not-yet-onboarded repository; link Mother #682.
+3. **Open Children:** open real Child PRs in distinct new eligible repositories; link both Mother #682 and each direct Parent PR.
+4. **Tie Spider Web threads:** add verified `OWNER/REPOSITORY#NUMBER` cross-references and URLs to PR descriptions.
+5. **Write Mother ledger:** record repositories, tasks, PR numbers/URLs, lineage, gates, checks, evidence, onboarding state and remaining eligible repository count.
+
+**One completed five-step sequence equals one LOOP cycle.** Stop after step 5. Start again at step 1 only when the Owner explicitly sends `CONTINUE`. No automatic repetition or autonomous infinite execution.
+
+When the verified eligible unonboarded repository count reaches zero, stop opening new repository PRs and report **LOOP COMPLETE** with the final inventory evidence. Repair, audit, tests, evidence reconciliation and reporting may continue only when requested.
+
+Every PR must contain real work; no duplicate repository within a cycle or against the ledger. Do not merge without explicit Owner approval. Mother #682 is permanent and must never be merged or closed.
+
+This contract defines a manually promoted workflow; it does not claim that a background scheduler or autonomous loop exists.
