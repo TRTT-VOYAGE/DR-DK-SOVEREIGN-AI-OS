@@ -55,7 +55,7 @@ class MotherTaskPoolValidatorTests(unittest.TestCase):
             pool_path = root / "task-pool.json"
             events_path = root / "events.jsonl"
             pool_path.write_text(json.dumps(self.pool), encoding="utf-8")
-            events_path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+            events_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
             self.assertTrue(any("immutable source payload differs" in item for item in validate(pool_path, events_path)))
 
     def test_tampered_event_is_rejected(self):
