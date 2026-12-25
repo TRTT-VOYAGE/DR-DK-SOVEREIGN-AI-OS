@@ -24,14 +24,14 @@
 | Canonical public target set | 104 unique repositories |
 | Last recorded public inventory | 436 = 104 non-forks + 332 fork candidates (2026-12-24 snapshot) |
 | Owner-stated 386 target | NOT_RECONCILED; DKLP-0122 WAITING_FOR_OWNER |
-| Event log | 101 records; validation FAIL on lines 97–101; do not append until repaired and validated |
+| Event log | 101 immutable source records; validator and regression tests PASS using explicit overlay for records 97–101 |
 | Private lane | Separate; never publish private identities or contents |
 
 **Start here:** [Operating Playbook](../OPERATING-PLAYBOOK.md) · [Master Architecture Blueprint](../../loop-boss/architecture/MASTER-SPIDER-WEB-GUP-GITOPS-BLUEPRINT.md) · [Architecture diagram](../../loop-boss/architecture/assets/master-spider-web-gup-blueprint.svg) · [Machine-readable task pool](task-pool.json) · [Schema](task-pool.schema.json) · [Append-only events](events.jsonl)
 
 ### Current hard blockers
 
-1. Event records 97–101 now use an explicit integrity overlay; original JSONL lines and embedded hashes remain unchanged. Exact-head validator and regression-test PASS is still required.
+1. Event records 97–101 are verified through the explicit integrity overlay. Original JSONL lines and embedded hashes remain unchanged; exact-head validator and regression tests PASS.
 2. The current task-pool projection has been redacted. A private identifier remains in append-only event history and prior public Git history; complete history remediation is still blocked pending scoped Owner approval for any history rewrite.
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
