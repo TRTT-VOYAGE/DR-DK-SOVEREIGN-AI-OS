@@ -377,8 +377,8 @@
     "unknown_status_rule": "Unknown is NOT VERIFIED, never PASS."
   },
   "permanent_exclusions": [
-    "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
-    "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+    "PRIVATE_REPOSITORY_REDACTED_01",
+    "PRIVATE_REPOSITORY_REDACTED_02",
     "TRTT-VOYAGE/DK-IDEAS-GODOWN"
   ],
   "not_assigned_yet": [
