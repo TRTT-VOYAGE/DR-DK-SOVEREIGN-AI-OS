@@ -164,7 +164,7 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / BLOCKED** — `TRTT-VOYAGE/AFFiNE` — GitHub license metadata is NOASSERTION; license not verified.
 - **FORK / LIVE** — `TRTT-VOYAGE/ARTEX` — [PR #2](https://github.com/TRTT-VOYAGE/ARTEX/pull/2)
 - **FORK / LIVE** — `TRTT-VOYAGE/Agent-Reach` — [PR #2](https://github.com/TRTT-VOYAGE/Agent-Reach/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/AntennaPod`
+- **FORK / LIVE** — `TRTT-VOYAGE/AntennaPod` — [PR #2](https://github.com/TRTT-VOYAGE/AntennaPod/pull/2) — Parent: [TRTT-VOYAGE-ALL-BACK-UP #14](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/pull/14)
 - **FORK / WAITING** — `TRTT-VOYAGE/AutoGPT`
 - **FORK / LIVE** — `TRTT-VOYAGE/AvaTax-Calc-REST-PHP` — [PR #2](https://github.com/TRTT-VOYAGE/AvaTax-Calc-REST-PHP/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/BPB-Worker-Panel`
@@ -608,6 +608,17 @@ All 30 child PRs were verified OPEN and unmerged in their own `TRTT-VOYAGE/<fork
 
 ---
 
+## Fork web — Batch 4 (in progress)
+
+| Fork | Node PR | Direct parent | Status |
+|---|---:|---|---|
+| [`AntennaPod`](https://github.com/TRTT-VOYAGE/AntennaPod) | [#2](https://github.com/TRTT-VOYAGE/AntennaPod/pull/2) | [TRTT-VOYAGE-ALL-BACK-UP #14](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-ALL-BACK-UP/pull/14) | OPEN / UNMERGED |
+
+- Verified: public Fork, writable, non-archived, GPL-3.0 metadata, no existing OPEN PR, no existing Fork node file.
+- Node file: `spider-web-index/FORK-NODE.md`; documentation-only lineage record.
+- Upstream PR: NOT OPENED. No merge performed.
+- Batch 4 is in progress; this is one verified promotion, not a completed batch.
+
 ## Fork web — Batch 3 (30 eligible / 332)
 
 Selection order: GitHub repository search sorted by most recently updated; alphabetical repository name is the tie-breaker. Candidates were checked as public, writable Forks, non-archived, with a verified license, no existing OPEN PR, and no existing `spider-web-index/FORK-NODE.md`. All 30 new PRs target the Owner's own `TRTT-VOYAGE/<fork>` repository and are OPEN / UNMERGED. The node records are documentation-only; no upstream PR was opened.
@@ -740,12 +751,12 @@ For each Fork, record:
 ### Current checkpoint — 2026-12-25
 
 - Fork inventory: **332**.
-- Spider Web Fork nodes recorded LIVE: **90** (Batch 1: 30; Batch 2: 30; Batch 3: 30; documentation-only lineage PRs).
-- Forks still WAITING for Spider Web onboarding: **229**.
+- Spider Web Fork nodes recorded LIVE: **91** (Batch 1: 30; Batch 2: 30; Batch 3: 30; Batch 4: 1; documentation-only lineage PRs).
+- Forks still WAITING for Spider Web onboarding: **228**.
 - Fork-care tasks recorded DONE: **0**.
 - Forks BLOCKED for Spider Web onboarding: **13** (license missing or GitHub reports NOASSERTION). Fork-care tasks BLOCKED: **0 recorded**.
 - Merge count for this workflow: **0**.
-- Count check: **90 LIVE + 229 WAITING + 13 BLOCKED = 332 total Forks**.
+- Count check: **91 LIVE + 228 WAITING + 13 BLOCKED = 332 total Forks**.
 
 The 90 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
 
