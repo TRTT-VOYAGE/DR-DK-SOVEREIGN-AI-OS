@@ -52,5 +52,13 @@
   ],
   "no_secret_value_copied": true,
   "force_push_performed": false,
-  "master_promotion_blocked": true
+  "master_promotion_blocked": true,
+  "current_containment_pr": {
+    "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+    "number": 701,
+    "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/701",
+    "state": "OPEN_UNMERGED",
+    "scope": "Nine public contract and architecture files; current-head containment only."
+  },
+  "related_mother_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
 }
