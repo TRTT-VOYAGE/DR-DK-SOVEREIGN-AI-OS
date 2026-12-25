@@ -18,6 +18,6 @@
 | TRTT-VOYAGE-AGENT-WORK | [#8](https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-AGENT-WORK/pull/8) | NEXT B3 — child of TRTT-LOOP-BOSS-PROJECT-DIRECTORY #9 |
 | trtt-local-ai-model-runner | [#6](https://github.com/TRTT-VOYAGE/trtt-local-ai-model-runner/pull/6) | NEXT B4 — child of TRTT-LOOP-BOSS-PROJECT-DIRECTORY #9 |
 
-Remaining repositories: **89**
+Remaining repositories: **88**
 
-Count basis: **104** public, non-fork, non-archived repositories in the current TRTT-VOYAGE inventory; **15** distinct repositories indexed here; 104 − 15 = 89.
+Count basis: **104** public, non-fork, non-archived repositories in the current TRTT-VOYAGE inventory; **1** is the Mother/control repository; **15** distinct spoke repositories are indexed here; 104 − 1 − 15 = 88.
