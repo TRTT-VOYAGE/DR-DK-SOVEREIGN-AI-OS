@@ -5081,5 +5081,54 @@
       "action": "Stop opening new repository PRs; report LOOP COMPLETE with inventory evidence and final remaining count of zero. Continue only repair, audit, testing, evidence reconciliation and reporting if Owner asks."
     },
     "truth_boundary": "This is a manually promoted workflow contract, not an always-on GitHub Loop feature, autonomous agent, scheduler or background process."
+  },
+  "gpu_batch_contract": {
+    "version": "1.0.0",
+    "owner_instruction_date": "2026-12-25",
+    "name": "GPU STYLE — parallel repository batch execution",
+    "purpose": "Execute one uniform bounded work package across multiple independent eligible repositories in a batch instead of serially waiting for each repository to finish.",
+    "center": {
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "mother_pr_number": 682,
+      "mother_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+      "policy": "OPEN / NEVER MERGE / NEVER CLOSE"
+    },
+    "batch_limit": {
+      "max_repositories": 15,
+      "minimum_repositories": 1,
+      "apply_only_to_verified_eligible_repositories": true
+    },
+    "execution_model": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK",
+    "uniform_work_package": [
+      "Verify repository identity, visibility, permissions, existing work, scope and repository-specific First-Step Gates.",
+      "Make one bounded, real, reviewable change of comparable scope under the same governance rules.",
+      "Open a PR from that repository's permitted base branch; include Mother #682 and, for Child PRs, the direct Parent PR cross-reference.",
+      "Record repository, task, PR URL/number, lineage, gate/check results, evidence and onboarding state in Mother #682."
+    ],
+    "failure_isolation": {
+      "blocked_repository_does_not_stop_batch": true,
+      "mark_blocked_in_mother_ledger": true,
+      "continue_other_eligible_repositories": true,
+      "preserve_blocker_reason_and_required_resolution": true,
+      "retry_only_after_blocker_resolution_or_owner_direction": true
+    },
+    "batch_reporting": {
+      "report_once_after_batch": true,
+      "include_completed_blocked_skipped_and_remaining_counts": true,
+      "include_each_repository_and_pr_link": true,
+      "include_lineage_gates_checks_evidence_and_blocker_reasons": true
+    },
+    "safety_constraints": [
+      "Never exceed 15 repositories in one batch.",
+      "Do not wait for one independent repository to finish before beginning work in other eligible repositories.",
+      "Do not bypass dependencies, repository permissions, branch protection, required reviews, security controls or tests.",
+      "No empty, duplicate, artificial or count-only PRs; every PR must contain real reviewable work.",
+      "Do not silently skip blocked repositories; record BLOCKED and the reason in the Mother ledger.",
+      "Do not merge any PR without explicit Owner approval.",
+      "Parallel/interleaved execution is a workflow policy, not a guarantee of simultaneous API execution or GPU hardware use.",
+      "The next batch/cycle requires the Owner's explicit CONTINUE command."
+    ],
+    "relation_to_loop_cycle": "The five-step LOOP remains the outer manually promoted cycle. GPU STYLE governs how eligible repository work inside a batch is scheduled: multiple repositories may progress concurrently/interleaved, with per-repository failure isolation. Complete the batch report and Mother ledger before stopping; do not start the next batch/cycle without Owner CONTINUE.",
+    "truth_boundary": "GPU STYLE is an execution and batching policy for coordinated independent repository work. It does not create an always-on worker, scheduler, autonomous background process, guaranteed simultaneous execution or technical integration."
   }
 }
