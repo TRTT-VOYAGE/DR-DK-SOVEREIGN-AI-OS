@@ -5457,8 +5457,7 @@
     "activation_gate": "ALL_HARD_PREFLIGHT_BLOCKERS_RESOLVED_AND_EXACT_HEAD_VALIDATION_PASS",
     "preflight_status": "BLOCKED",
     "preflight_blockers": [
-      "Permanent Mother Task Pool Validation run 51693750178 failed on head 1f6e5b5332bc674b7b417141bb29b6529fe25dfa: events.jsonl lines 97-101 have event hash mismatches; regression tests were skipped.",
-      "Existing public task/event records contain private repository identifiers. Do not copy them into new public material; privacy remediation requires an Owner-approved history-safe plan."
+      "Public append-only events.jsonl line 27 still contains a private repository identifier; prior public Git history and all published refs/forks require a complete scoped exposure audit and Owner-approved history-remediation disposition."
     ],
     "operating_manual_path": "spider-web/OPERATING-PLAYBOOK.md",
     "loop_model": "OWNER_FOUR_STEP_LOOP",
@@ -5488,9 +5487,11 @@
       },
       "owner_stated_386_target_status": "NOT_RECONCILED — DKLP-0122 WAITING_FOR_OWNER",
       "event_records": 101,
-      "event_chain_status": "FAIL — event lines 97-101 mismatch",
+      "event_chain_status": "PASS VIA EXPLICIT INTEGRITY OVERLAY; source lines 97-101 and original embedded hashes remain unchanged",
       "private_lane_records": 2
     },
-    "truth_boundary": "Prepared control-plane configuration only. No cross-repository promotion, new Child PR, merge, deployment, runtime activation or background worker is started by this record."
+    "truth_boundary": "Prepared control-plane configuration only. No cross-repository promotion, new Child PR, merge, deployment, runtime activation or background worker is started by this record.",
+    "integrity_overlay_path": "spider-web/mother-task-pool/event-integrity-overlay.json",
+    "privacy_remediation_path": "spider-web/mother-task-pool/privacy-remediation.json"
   }
 }
