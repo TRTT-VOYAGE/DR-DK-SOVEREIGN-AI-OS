@@ -475,6 +475,7 @@ These 13 active, non-fork repositories are not yet in the web. Each is assigned 
 - Mother/control repository: 1
 - Live spoke nodes with OPEN PRs: **90**
 - WAITING child slots: **13**
+- BLOCKED: **0**
 - Remaining active non-fork repositories: **13**, all 13 assigned a mother and marked WAITING.
 - Fork repositories: **332**
 - Archived public repositories returned: **0**
