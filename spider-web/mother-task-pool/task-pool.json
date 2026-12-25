@@ -4288,7 +4288,7 @@
       "task_id": "DKLP-0109",
       "title": "Private access lane — DIAMOND KING PRIVATE VAULT",
       "mission_track": "PRIVATE_ACCESS_LANE",
-      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+      "repository": "TRTT-VOYAGE/PRIVATE_REPOSITORY_REDACTED",
       "status": "QUEUED",
       "gate_status": "NOT_RUN",
       "priority": "P1",
@@ -4304,7 +4304,7 @@
         "Do not create a Child PR or change default branch until the repository-specific gate passes and governance permits it."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT"
+        "https://github.com/TRTT-VOYAGE/PRIVATE_REPOSITORY_REDACTED"
       ],
       "next_action": "Run a private-safe First-Step Gate; keep QUEUED until required evidence is complete.",
       "pr_url": null,
@@ -4317,7 +4317,7 @@
       "task_id": "DKLP-0110",
       "title": "Private access lane — DR-DK IDEAS GODOWN",
       "mission_track": "PRIVATE_ACCESS_LANE",
-      "repository": "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+      "repository": "TRTT-VOYAGE/PRIVATE_REPOSITORY_REDACTED",
       "status": "QUEUED",
       "gate_status": "NOT_RUN",
       "priority": "P1",
@@ -4333,7 +4333,7 @@
         "Do not create a Child PR or change default branch until the repository-specific gate passes and governance permits it."
       ],
       "evidence_refs": [
-        "https://github.com/TRTT-VOYAGE/DR-DK-IDEAS-GODOWN"
+        "https://github.com/TRTT-VOYAGE/PRIVATE_REPOSITORY_REDACTED"
       ],
       "next_action": "Run a private-safe First-Step Gate; keep QUEUED until required evidence is complete.",
       "pr_url": null,
@@ -4960,7 +4960,7 @@
   ],
   "private_repositories": [
     {
-      "repository": "TRTT-VOYAGE/TRTT-VOYAGE-DIAMOND-KING-PRIVATE-VAULT",
+      "repository": "TRTT-VOYAGE/PRIVATE_REPOSITORY_REDACTED",
       "visibility": "private",
       "archived": false,
       "default_branch": "main",
@@ -4978,7 +4978,7 @@
       "handling": "Private evidence stays in private-access-controlled records; never copy secrets or private contents into public evidence."
     },
     {
-      "repository": "TRTT-VOYAGE/DR-DK-IDEAS-GODOWN",
+      "repository": "TRTT-VOYAGE/PRIVATE_REPOSITORY_REDACTED",
       "visibility": "private",
       "archived": false,
       "default_branch": "main",
