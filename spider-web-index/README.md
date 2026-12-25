@@ -15,9 +15,31 @@
 >
 > **Owner alone merges. AI must never merge.** No upstream PRs. Work only in `TRTT-VOYAGE/<fork>`. Documentation-only Spider Web nodes do not claim code-care completion, tests, runtime integration, or deployment.
 >
-> Batch 1, Batch 2, Batch 3, and the first verified Batch 4 node are recorded. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **91 LIVE + 228 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
+> Batch 1, Batch 2, Batch 3, and the first verified Batch 4 node are recorded. Current reconciled checkpoint as of **2026-12-25 (UTC)**: **101 LIVE + 218 WAITING + 13 BLOCKED = 332**. Keep this successor PR OPEN / UNMERGED permanently; update this branch's ledger for verified promotions only.
 >
 > Historical predecessor: Mother v2 #702 (merged; retained, not deleted).
+
+
+## Batch 5 — first 10 WAITING entries (2026-12-25)
+
+Selection followed the WAITING inventory order because a reliable `updated_at` ordering was unavailable. All ten Forks were checked for public/non-archived Fork status, upstream parent/source, an existing license text, an existing Spider Web node, and existing OPEN PRs. All ten passed. Each new PR adds only `spider-web-index/FORK-NODE.md`; no upstream PR was opened and no PR was merged.
+
+| Fork | Verified license | Lineage PR | State |
+|---|---|---|---|
+| [`XNNPACK`](https://github.com/TRTT-VOYAGE/XNNPACK) | BSD-3-Clause | [#1](https://github.com/TRTT-VOYAGE/XNNPACK/pull/1) | OPEN / UNMERGED |
+| [`You-Dont-Know-JS`](https://github.com/TRTT-VOYAGE/You-Dont-Know-JS) | CC-BY-NC-ND-4.0 | [#1](https://github.com/TRTT-VOYAGE/You-Dont-Know-JS/pull/1) | OPEN / UNMERGED |
+| [`adk-go`](https://github.com/TRTT-VOYAGE/adk-go) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/adk-go/pull/1) | OPEN / UNMERGED |
+| [`adk-js`](https://github.com/TRTT-VOYAGE/adk-js) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/adk-js/pull/1) | OPEN / UNMERGED |
+| [`adk-kotlin`](https://github.com/TRTT-VOYAGE/adk-kotlin) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/adk-kotlin/pull/1) | OPEN / UNMERGED |
+| [`adk-recipes`](https://github.com/TRTT-VOYAGE/adk-recipes) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/adk-recipes/pull/1) | OPEN / UNMERGED |
+| [`adk-web`](https://github.com/TRTT-VOYAGE/adk-web) | Apache-2.0 | [#1](https://github.com/TRTT-VOYAGE/adk-web/pull/1) | OPEN / UNMERGED |
+| [`agency-agents`](https://github.com/TRTT-VOYAGE/agency-agents) | MIT | [#1](https://github.com/TRTT-VOYAGE/agency-agents/pull/1) | OPEN / UNMERGED |
+| [`agent_skills`](https://github.com/TRTT-VOYAGE/agent_skills) | MIT | [#1](https://github.com/TRTT-VOYAGE/agent_skills/pull/1) | OPEN / UNMERGED |
+| [`akaunting`](https://github.com/TRTT-VOYAGE/akaunting) | BUSL-1.1 | [#1](https://github.com/TRTT-VOYAGE/akaunting/pull/1) | OPEN / UNMERGED |
+
+- Batch result: **10 LIVE; 0 remain WAITING within this selected batch; 0 newly BLOCKED**.
+- New checkpoint: **101 LIVE + 218 WAITING + 13 BLOCKED = 332**.
+- No merges; Mother #703 remains OPEN / UNMERGED.
 
 | Repository | PR | Parent / Child relation |
 |---|---:|---|
@@ -217,19 +239,19 @@ All 13 previously WAITING active repositories now have an OPEN child PR and an a
 - **FORK / WAITING** — `TRTT-VOYAGE/TRTT-README`
 - **FORK / WAITING** — `TRTT-VOYAGE/TileKernels`
 - **FORK / WAITING** — `TRTT-VOYAGE/Trtt-frok-from-skill`
-- **FORK / WAITING** — `TRTT-VOYAGE/XNNPACK`
-- **FORK / WAITING** — `TRTT-VOYAGE/You-Dont-Know-JS`
-- **FORK / WAITING** — `TRTT-VOYAGE/adk-go`
-- **FORK / WAITING** — `TRTT-VOYAGE/adk-js`
-- **FORK / WAITING** — `TRTT-VOYAGE/adk-kotlin`
-- **FORK / WAITING** — `TRTT-VOYAGE/adk-recipes`
-- **FORK / WAITING** — `TRTT-VOYAGE/adk-web`
+- **FORK / LIVE** — `TRTT-VOYAGE/XNNPACK` — [PR #1](https://github.com/TRTT-VOYAGE/XNNPACK/pull/1) — License: BSD-3-Clause
+- **FORK / LIVE** — `TRTT-VOYAGE/You-Dont-Know-JS` — [PR #1](https://github.com/TRTT-VOYAGE/You-Dont-Know-JS/pull/1) — License: CC-BY-NC-ND-4.0
+- **FORK / LIVE** — `TRTT-VOYAGE/adk-go` — [PR #1](https://github.com/TRTT-VOYAGE/adk-go/pull/1) — License: Apache-2.0
+- **FORK / LIVE** — `TRTT-VOYAGE/adk-js` — [PR #1](https://github.com/TRTT-VOYAGE/adk-js/pull/1) — License: Apache-2.0
+- **FORK / LIVE** — `TRTT-VOYAGE/adk-kotlin` — [PR #1](https://github.com/TRTT-VOYAGE/adk-kotlin/pull/1) — License: Apache-2.0
+- **FORK / LIVE** — `TRTT-VOYAGE/adk-recipes` — [PR #1](https://github.com/TRTT-VOYAGE/adk-recipes/pull/1) — License: Apache-2.0
+- **FORK / LIVE** — `TRTT-VOYAGE/adk-web` — [PR #1](https://github.com/TRTT-VOYAGE/adk-web/pull/1) — License: Apache-2.0
 - **FORK / LIVE** — `TRTT-VOYAGE/advisory-database` — [PR #1](https://github.com/TRTT-VOYAGE/advisory-database/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/agency-agents`
+- **FORK / LIVE** — `TRTT-VOYAGE/agency-agents` — [PR #1](https://github.com/TRTT-VOYAGE/agency-agents/pull/1) — License: MIT
 - **FORK / LIVE** — `TRTT-VOYAGE/agent-browser` — [PR #2](https://github.com/TRTT-VOYAGE/agent-browser/pull/2)
-- **FORK / WAITING** — `TRTT-VOYAGE/agent_skills`
+- **FORK / LIVE** — `TRTT-VOYAGE/agent_skills` — [PR #1](https://github.com/TRTT-VOYAGE/agent_skills/pull/1) — License: MIT
 - **FORK / LIVE** — `TRTT-VOYAGE/agentfinder-catalog` — [PR #1](https://github.com/TRTT-VOYAGE/agentfinder-catalog/pull/1)
-- **FORK / WAITING** — `TRTT-VOYAGE/akaunting`
+- **FORK / LIVE** — `TRTT-VOYAGE/akaunting` — [PR #1](https://github.com/TRTT-VOYAGE/akaunting/pull/1) — License: BUSL-1.1
 - **FORK / LIVE** — `TRTT-VOYAGE/analytics` — [PR #2](https://github.com/TRTT-VOYAGE/analytics/pull/2)
 - **FORK / WAITING** — `TRTT-VOYAGE/angular`
 - **FORK / WAITING** — `TRTT-VOYAGE/ant-design`
@@ -674,7 +696,7 @@ Selection order: GitHub repository search sorted by most recently updated; alpha
 
 ### Batch 3 counts
 
-> **Historical snapshot, superseded by current 91 LIVE + 228 WAITING + 13 BLOCKED = 332.**
+> **Historical snapshot, superseded by current 101 LIVE + 218 WAITING + 13 BLOCKED = 332.**
 
 - Previous LIVE Fork nodes: **60**
 - Batch 3 verified LIVE nodes: **30**
@@ -758,7 +780,6 @@ For each Fork, record:
 - Fork-care tasks recorded DONE: **0**.
 - Forks BLOCKED for Spider Web onboarding: **13** (license missing or GitHub reports NOASSERTION). Fork-care tasks BLOCKED: **0 recorded**.
 - Merge count for this workflow: **0**.
-- Count check: **91 LIVE + 228 WAITING + 13 BLOCKED = 332 total Forks**.
+- Count check: **101 LIVE + 218 WAITING + 13 BLOCKED = 332 total Forks**.
 
 The 91 LIVE entries indicate an OPEN lineage-record PR was created in each Owner Fork. They do not mean code care is complete, tests passed, or deployment occurred.
-
