@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "status": "PARTIAL_CONTAINMENT_HISTORY_AUDIT_REQUIRED",
-  "policy": "Current-head containment is verified: task-pool.json, events.jsonl line 27, and nine identified public contract/architecture files contain redaction placeholders rather than the excluded private repository identities. Event 27 is represented by a sanitized tombstone; the original event hash is retained only as a chain anchor in the public integrity overlay, and the original private values are not copied into the overlay. Historical commits, all refs, and forks still require a complete audit. No history rewrite or force-push has been performed. Master promotion remains blocked until the remaining public-surface audit and any required remediation are complete.",
+  "policy": "Current-head containment is verified for the known affected files. All 572 current head refs have now been enumerated, but their historical commit/tree/blob contents have not been exhaustively scanned. Fork inventory and fork content audit remain incomplete because the current GitHub connector rejects the forks endpoint. No history rewrite or force-push has been performed. Master promotion remains blocked until complete public-surface auditing and any required remediation are complete.",
   "findings": [
     {
       "finding_id": "PRIV-001",
@@ -42,14 +42,15 @@
     {
       "finding_id": "PRIV-005",
       "surface": "public_git_refs",
-      "status": "INCOMPLETE_AUDIT",
-      "branch_count_observed": 471
+      "status": "REF_INVENTORY_ENUMERATED_572; CONTENT_AUDIT_INCOMPLETE",
+      "branch_count_observed": 572,
+      "note": "All 572 current head refs were enumerated through the Git refs endpoint. This is inventory coverage only; historical commit/tree/blob contents have not been exhaustively scanned."
     },
     {
       "finding_id": "PRIV-006",
       "surface": "repository_forks",
       "status": "INCOMPLETE_AUDIT",
-      "note": "Fork collection endpoint was not available through the current GitHub connector."
+      "note": "Fork listing endpoint was rejected by the current GitHub connector allowlist; fork inventory and content audit remain incomplete."
     }
   ],
   "no_secret_value_copied": true,
