@@ -1151,6 +1151,174 @@
           "type": "string"
         }
       }
+    },
+    "execution_control": {
+      "type": "object",
+      "required": [
+        "mode",
+        "master_promotion_command",
+        "master_promotion_command_aliases",
+        "next_cycle_command",
+        "promotion_started",
+        "current_promotion_marker",
+        "activation_gate",
+        "preflight_status",
+        "preflight_blockers",
+        "operating_manual_path",
+        "loop_model",
+        "max_repositories_per_batch",
+        "batch_execution_model",
+        "one_combined_report_per_batch",
+        "mother_pr_never_merge_or_close",
+        "assistant_max_pr_staircase_stage",
+        "stage_5_merge_owner_only",
+        "event_log_append_policy",
+        "current_snapshot",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "PREPARED_AWAITING_OWNER_MASTER_PROMOTION"
+        },
+        "master_promotion_command": {
+          "const": "MASTER PROMOTE"
+        },
+        "master_promotion_command_aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_cycle_command": {
+          "const": "CONTINUE"
+        },
+        "promotion_started": {
+          "const": false
+        },
+        "current_promotion_marker": {
+          "type": "string"
+        },
+        "do_not_increment_promotion_marker_without_owner_command": {
+          "const": true
+        },
+        "activation_gate": {
+          "type": "string"
+        },
+        "preflight_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED"
+          ]
+        },
+        "preflight_blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operating_manual_path": {
+          "type": "string"
+        },
+        "loop_model": {
+          "const": "OWNER_FOUR_STEP_LOOP"
+        },
+        "max_repositories_per_batch": {
+          "const": 15
+        },
+        "batch_execution_model": {
+          "const": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK"
+        },
+        "one_combined_report_per_batch": {
+          "const": true
+        },
+        "mother_pr_never_merge_or_close": {
+          "const": true
+        },
+        "assistant_max_pr_staircase_stage": {
+          "const": 4
+        },
+        "stage_5_merge_owner_only": {
+          "const": true
+        },
+        "event_log_append_policy": {
+          "type": "string"
+        },
+        "current_snapshot": {
+          "type": "object",
+          "required": [
+            "observed_date",
+            "task_records",
+            "task_status_counts",
+            "canonical_public_target_repositories",
+            "last_recorded_public_inventory",
+            "owner_stated_386_target_status",
+            "event_records",
+            "event_chain_status",
+            "private_lane_records"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observed_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "task_records": {
+              "type": "integer"
+            },
+            "task_status_counts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "canonical_public_target_repositories": {
+              "type": "integer"
+            },
+            "last_recorded_public_inventory": {
+              "type": "object",
+              "required": [
+                "total",
+                "non_fork",
+                "fork_candidates",
+                "observed_date"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "total": {
+                  "type": "integer"
+                },
+                "non_fork": {
+                  "type": "integer"
+                },
+                "fork_candidates": {
+                  "type": "integer"
+                },
+                "observed_date": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            },
+            "owner_stated_386_target_status": {
+              "type": "string"
+            },
+            "event_records": {
+              "type": "integer"
+            },
+            "event_chain_status": {
+              "type": "string"
+            },
+            "private_lane_records": {
+              "type": "integer"
+            }
+          }
+        },
+        "truth_boundary": {
+          "type": "string"
+        }
+      }
     }
   }
 }
