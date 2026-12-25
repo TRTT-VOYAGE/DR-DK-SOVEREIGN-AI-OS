@@ -176,3 +176,23 @@ A complete **BRIDGE_SETU_COMPLETE** requires all three structural elements toget
 - Do not create separate Bridge and Setu contracts, registries, statuses or duplicate systems. There is one passage and one structural record.
 
 This is a navigation, lineage and traceability structure only; it does not create Git branch ancestry, code/API/runtime integration, deployment or guaranteed notifications.
+
+## Owner Unified Spider Web LOOP contract — 2026-12-25
+
+**Bridge + Staircase + Web + Loop are one integrated process, not four unrelated projects and not separate Bridge/Setu systems.** Every new repository must pass all four steps. PR creation or links alone do not complete onboarding.
+
+1. **🌉 BRIDGE — open the passage.** Select a distinct eligible repository after checking identity, visibility, permissions, instructions, licence, existing work and First-Step Gates. Make one bounded, real, reviewable change and open a PR in that repository's permitted base branch. The PR links Mother #682; Child/later PRs also link their direct Parent PR.
+2. **🪜 STAIRCASE — mature the PR.** Advance in order: PR OPENED → REVIEW → TEST → ELIGIBLE FOR OWNER APPROVAL → OWNER-APPROVED MERGE. Review the complete diff and record findings. Run applicable tests/checks and record exact PASS/FAIL evidence, head SHA and workflow/test references. Only completed review plus PASS evidence permits Stage 4. NOT_TESTED is not PASS. A failure returns to correction and repeat review/test. Stop at Stage 4; Stage 5 merge is Owner-only.
+3. **🕸️ WEB — tie both ends.** Verify the outward link from the repository PR to Mother #682 and the return link from Mother #682 to that exact repository PR. Record repository, task, PR number/URL, generation, direct Parent, both link checks, Staircase stage, review/test evidence, blocker and next action in Mother. One-sided links are incomplete.
+4. **🔁 LOOP — proceed from the recorded repository.** Only a repository whose exact PR and immediate Parent lineage are recorded in Mother can serve as the next generation's Parent. Continue into a distinct eligible repository and repeat all four steps. Never skip Parent → Child → Grandchild. Finish the manual cycle after the Mother ledger and remaining eligible count are recorded; start another cycle only when Owner says `CONTINUE`. Stop and report LOOP COMPLETE when no eligible unonboarded repositories remain.
+
+### Onboarding gate and incomplete states
+
+- **ONBOARDED** only when a real scoped PR exists, it has reached **ELIGIBLE FOR OWNER APPROVAL** with review complete and tests/checks PASS evidence, both link directions are verified, and required immediate Parent/generation lineage is recorded.
+- If any requirement is missing, mark **INCOMPLETE** and name the exact missing step, link, lineage or evidence. If a repository is blocked, mark **BLOCKED**, state the reason and resolution required, and continue independent eligible repositories in the batch.
+- PR OPENED alone, a link-only change, queued workflow, mergeable flag or NOT_TESTED evidence never qualifies as ONBOARDED.
+- Every PR must contain real work; no empty, duplicate, artificial or count-only PRs.
+- GPU STYLE remains the batch scheduling policy: up to 15 verified eligible repositories, independent work may be parallel/interleaved, blockers are isolated, and one combined batch report is produced. This does not guarantee simultaneous API execution or GPU hardware use.
+- Mother PR #682 remains OPEN / NEVER MERGE / NEVER CLOSE. Merge of repository PRs is Owner-only. No automatic repeat, background worker or autonomous infinite loop is implied.
+
+**Truth boundary:** cross-repository PR references are navigation and traceability only; they do not create Git branch ancestry, code/API/runtime dependencies, technical integration, deployment or guaranteed notifications.
