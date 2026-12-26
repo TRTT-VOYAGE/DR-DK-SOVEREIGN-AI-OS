@@ -8,6 +8,14 @@
 
 <div align="center">
 
+<a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/Diamond%20AI%E0%A5%A4%20%20%F0%9F%A4%96%F0%9F%92%8E.jpeg">
+  <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/Diamond%20AI%E0%A5%A4%20%20%F0%9F%A4%96%F0%9F%92%8E.jpeg" alt="Diamond AI — 🤖💎" width="100%" />
+</a>
+
+</div>
+
+<div align="center">
+
 <a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/human-leads-falcon-diamond-poster.jpeg">
   <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/human-leads-falcon-diamond-poster.jpeg" alt="Human Leads. AI Assists. GitHub Proves. — Falcon and Diamond King poster" width="100%" />
 </a>
