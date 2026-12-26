@@ -1,5 +1,13 @@
 <div align="center">
 
+<a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/diamond-king-web-1-trillion%20%F0%9F%94%A5%F0%9F%A6%85%F0%9F%A4%B4%F0%9F%91%91%F0%9F%92%8E%F0%9F%A4%96%F0%9F%A6%85%F0%9F%94%A5.jpeg">
+  <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/diamond-king-web-1-trillion%20%F0%9F%94%A5%F0%9F%A6%85%F0%9F%A4%B4%F0%9F%91%91%F0%9F%92%8E%F0%9F%A4%96%F0%9F%A6%85%F0%9F%94%A5.jpeg" alt="Diamond King Web — 1 Trillion" width="100%" />
+</a>
+
+</div>
+
+<div align="center">
+
 <a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/human-leads-falcon-diamond-poster.jpeg">
   <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/human-leads-falcon-diamond-poster.jpeg" alt="Human Leads. AI Assists. GitHub Proves. — Falcon and Diamond King poster" width="100%" />
 </a>
