@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1800" viewBox="0 0 2400 1800" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">LOOP BOSS — DIAMOND KING: Six-Hub, Fifteen-Team Blueprint</title>
+  <desc id="svgDesc">A plan-only architecture blueprint showing LOOP BOSS and DIAMOND KING, six operating hubs, fifteen repository-backed work teams arranged in six loops, ten governance and delivery layers, Green and Red Zones, Second Boatman, Loop Brake, Metrics Ledger, and an Owner review gate. It explicitly states DRAFT — NOT TESTED and does not claim live automation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08142b"/><stop offset="1" stop-color="#172b50"/></linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#243f75"/><stop offset="1" stop-color="#315f91"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#103f3b"/><stop offset="1" stop-color="#17614f"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#542a3c"/><stop offset="1" stop-color="#7b3445"/></linearGradient>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#f4f7ff}
+      .eyebrow{font-size:20px;font-weight:700;letter-spacing:4px;fill:#9db7df}
+      .main{font-size:58px;font-weight:800;letter-spacing:2px}
+      .sub{font-size:27px;font-weight:600;fill:#c5d5ef}
+      .section{font-size:26px;font-weight:800;letter-spacing:2px;fill:#dce9ff}
+      .hub{font-size:23px;font-weight:800}
+      .repo{font-size:17px;font-weight:600;fill:#d6e2f5}
+      .repoSmall{font-size:12px;font-weight:700;fill:#d6e2f5}
+      .small{font-size:18px;fill:#b8c9e5}
+      .tiny{font-size:15px;fill:#aebfda}
+      .layernum{font-size:18px;font-weight:800;fill:#77d7e8}
+      .layername{font-size:18px;font-weight:800}
+      .layerdesc{font-size:14px;fill:#c0cfe7}
+      .safetyhead{font-size:21px;font-weight:800}
+      .safetytext{font-size:16px;fill:#d1def2}
+      .zonehead{font-size:23px;font-weight:900;letter-spacing:1px}
+      .zonebody{font-size:17px;fill:#edf5ff}
+      .pill{font-size:18px;font-weight:900;letter-spacing:1px}
+      .line{stroke:#5f8fc7;stroke-width:3;fill:none}
+      .dash{stroke:#82a8d7;stroke-width:2.5;stroke-dasharray:10 9;fill:none}
+      .card{fill:#122443;stroke:#3d5d88;stroke-width:2}
+      .hubcard{fill:#172e52;stroke:#5378aa;stroke-width:2}
+      .teamcard{fill:#132746;stroke:#34557f;stroke-width:1.5}
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#77c8e8" stroke-width="2"/></marker>
+  </defs>
+  <rect width="2400" height="1800" fill="url(#bg)"/>
+  <path d="M50 52 H2350" stroke="#34547f" stroke-width="2"/>
+  <text x="90" y="95" class="eyebrow">TRTT-VOYAGE · OWNER-LED OPERATING BLUEPRINT</text>
+  <text x="90" y="170" class="main">LOOP BOSS</text>
+  <text x="90" y="218" class="sub">DIAMOND KING · SIX-HUB GOVERNANCE · FIFTEEN-TEAM WORK MAP</text>
+  <rect x="1870" y="85" width="420" height="92" rx="18" fill="#573e25" stroke="#e6b45e" stroke-width="2"/>
+  <text x="2080" y="123" text-anchor="middle" class="pill" fill="#ffe2a6">DRAFT — NOT TESTED</text>
+  <text x="2080" y="151" text-anchor="middle" class="tiny">DESIGN ONLY · NO LIVE MACHINE CLAIM</text>
+
+  <rect x="90" y="255" width="2220" height="125" rx="24" fill="url(#hero)" stroke="#6b94c5" stroke-width="2"/>
+  <text x="1200" y="305" text-anchor="middle" class="section">HUMAN OWNER → DIAMOND KING → LOOP BOSS → REVIEWABLE REPOSITORY WORK</text>
+  <text x="1200" y="345" text-anchor="middle" class="sub">ABU TAHER LEADS · DIAMOND KING ASSISTS · GITHUB RECORDS EVIDENCE</text>
+
+  <text x="90" y="430" class="section">SIX OPERATING HUBS</text>
+  <text x="2310" y="430" text-anchor="end" class="tiny">PRODUCT / DOMAIN RESPONSIBILITY MAP — NOT A RUNTIME CLAIM</text>
+  <g>
+    <rect x="90" y="455" width="350" height="135" rx="18" class="hubcard"/>
+    <text x="115" y="495" class="hub">FACTORY / LOOP BOSS</text><text x="115" y="530" class="repo">TRTT-LOOP-BOSS-CORE</text><text x="115" y="560" class="tiny">Control plane · scope · evidence</text>
+    <rect x="465" y="455" width="350" height="135" rx="18" class="hubcard"/>
+    <text x="490" y="495" class="hub">GOVERNANCE</text><text x="490" y="530" class="repo">TheRules</text><text x="490" y="560" class="tiny">Policy · privacy · authority</text>
+    <rect x="840" y="455" width="350" height="135" rx="18" class="hubcard"/>
+    <text x="865" y="495" class="hub">CRM PRODUCT</text><text x="865" y="530" class="repo">TRTT-LOOP-BOSS-CRM</text><text x="865" y="560" class="tiny">Customer workflow domain</text>
+    <rect x="1215" y="455" width="350" height="135" rx="18" class="hubcard"/>
+    <text x="1240" y="495" class="hub">DISCOVERY / SPIDER WEB</text><text x="1240" y="530" class="repo">TRTT-LOOP-BOSS-DISCOVERY</text><text x="1240" y="560" class="tiny">Public discovery · provenance</text>
+    <rect x="1590" y="455" width="350" height="135" rx="18" class="hubcard"/>
+    <text x="1615" y="495" class="hub">PUBLISHING</text><text x="1615" y="530" class="repo">TRTT-Voyage-Publishing-Website</text><text x="1615" y="560" class="tiny">Editorial · website · releases</text>
+    <rect x="1965" y="455" width="345" height="135" rx="18" class="hubcard"/>
+    <text x="1990" y="495" class="hub">PRESENTATION</text><text x="1990" y="526" class="repoSmall">TRTT-VOYAG-BLOG-THEME-</text><text x="1990" y="547" class="repoSmall">DESIGH-TEST-AND-DAILY-UPDATE-CENTER</text><text x="1990" y="575" class="tiny">Separate six-hub charter slot</text>
+  </g>
+  <text x="90" y="620" class="tiny">Scope note: Presentation is listed in the six-hub Master Blueprint; it is not one of the exact 15 repositories in the approved 15-team manifest.</text>
+
+  <text x="90" y="680" class="section">FIFTEEN REPOSITORY-BACKED TEAM CELLS · SIX WORK LOOPS</text>
+  <text x="2310" y="680" text-anchor="end" class="tiny">REPOSITORY ASSIGNMENT ≠ LIVE INTEGRATION</text>
+
+  <g>
+    <rect x="90" y="710" width="710" height="205" rx="18" class="card"/>
+    <text x="120" y="750" class="hub">SPIDER WEB · DISCOVERY &amp; CATALOGUE</text>
+    <rect x="120" y="775" width="650" height="34" rx="8" class="teamcard"/><text x="140" y="799" class="repo">01 · TRTT-LOOP-BOSS-DISCOVERY</text>
+    <rect x="120" y="817" width="650" height="34" rx="8" class="teamcard"/><text x="140" y="841" class="repo">02 · TRTT-LOOP-BOSS-GRAPH-ENGINE</text>
+    <rect x="120" y="859" width="650" height="34" rx="8" class="teamcard"/><text x="140" y="883" class="repo">03 · TRTT-LOOP-BOSS-PROJECT-DIRECTORY</text>
+
+    <rect x="845" y="710" width="710" height="205" rx="18" class="card"/>
+    <text x="875" y="750" class="hub">GUP · POLICY &amp; ACCEPTANCE</text>
+    <rect x="875" y="775" width="650" height="34" rx="8" class="teamcard"/><text x="895" y="799" class="repo">04 · TRTT-AI-TEAM-PLATFORM</text>
+    <rect x="875" y="817" width="650" height="34" rx="8" class="teamcard"/><text x="895" y="841" class="repo">05 · TheRules</text>
+    <rect x="875" y="859" width="650" height="34" rx="8" class="teamcard"/><text x="895" y="883" class="repo">06 · TRTT-LOOP-BOSS-FRAMEWORK</text>
+
+    <rect x="1600" y="710" width="710" height="205" rx="18" class="card"/>
+    <text x="1630" y="750" class="hub">TRTT VOYAGE · PUBLISHING</text>
+    <rect x="1630" y="775" width="650" height="34" rx="8" class="teamcard"/><text x="1650" y="799" class="repo">07 · TRTT-Voyage-Publishing-Website</text>
+    <rect x="1630" y="817" width="650" height="34" rx="8" class="teamcard"/><text x="1650" y="841" class="repo">08 · TRTT-LOOP-BOSS-WORKFLOW-ENGINE</text>
+    <text x="1630" y="887" class="tiny">Workflow support · not live dispatch</text>
+
+    <rect x="90" y="940" width="710" height="165" rx="18" class="card"/>
+    <text x="120" y="980" class="hub">DIAMOND KING · MEMORY &amp; RESILIENCE</text>
+    <rect x="120" y="1005" width="650" height="34" rx="8" class="teamcard"/><text x="140" y="1029" class="repo">09 · Personal-AI-Governance-Memory-Vault</text>
+    <rect x="120" y="1047" width="650" height="34" rx="8" class="teamcard"/><text x="140" y="1071" class="repo">10 · Zero-Trust-Secret-Backup-Guardian</text>
+
+    <rect x="845" y="940" width="710" height="165" rx="18" class="card"/>
+    <text x="875" y="980" class="hub">ONE MAN ARMY · BUSINESS DOMAINS</text>
+    <rect x="875" y="1005" width="650" height="34" rx="8" class="teamcard"/><text x="895" y="1029" class="repo">11 · TRTT-LOOP-BOSS-CRM</text>
+    <rect x="875" y="1047" width="650" height="34" rx="8" class="teamcard"/><text x="895" y="1071" class="repo">12 · Private-Algorithm-Free-Utility-Hub</text>
+
+    <rect x="1600" y="940" width="710" height="165" rx="18" class="card"/>
+    <text x="1630" y="980" class="hub">LOOP BOSS · CONTROL &amp; EVIDENCE</text>
+    <rect x="1630" y="1005" width="650" height="34" rx="8" class="teamcard"/><text x="1650" y="1029" class="repo">13 · TRTT-LOOP-BOSS-AGENT-ENGINE</text>
+    <rect x="1630" y="1047" width="650" height="34" rx="8" class="teamcard"/><text x="1650" y="1071" class="repo">14 · TRTT-LOOP-BOSS-CORE</text>
+  </g>
+  <rect x="845" y="1125" width="710" height="70" rx="16" fill="#1a355b" stroke="#6c8fb8" stroke-width="2"/>
+  <text x="875" y="1168" class="repo">15 · TRTT-LOOP-BOSS-GITHUB-INSIGHTS — Evidence &amp; Owner Decision Gate</text>
+  <text x="90" y="1225" class="tiny">Two supplemental support repositories (Workflow Engine and AI Team Platform) are included in the exact 15-team manifest; the 15-slot Master Blueprint has its own slot structure.</text>
+
+  <text x="90" y="1280" class="section">TEN GOVERNANCE &amp; DELIVERY LAYERS</text>
+  <g>
+    <rect x="90" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="112" y="1337" class="layernum">I</text><text x="158" y="1337" class="layername">GIANT BRIDGE</text><text x="158" y="1359" class="layerdesc">THE RULES · policy and authority</text>
+    <rect x="550" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="572" y="1337" class="layernum">II</text><text x="618" y="1337" class="layername">THREE MOTHER BRIDGES</text><text x="618" y="1359" class="layerdesc">Protected coordination anchors</text>
+    <rect x="1010" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="1032" y="1337" class="layernum">III</text><text x="1078" y="1337" class="layername">MEDIUM BRIDGE</text><text x="1078" y="1359" class="layerdesc">CORE + Queue · coordination</text>
+    <rect x="1470" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="1492" y="1337" class="layernum">IV</text><text x="1538" y="1337" class="layername">SMALL BRIDGES</text><text x="1538" y="1359" class="layerdesc">Focused Child PRs</text>
+    <rect x="1930" y="1310" width="380" height="66" rx="12" class="teamcard"/><text x="1952" y="1337" class="layernum">V</text><text x="1998" y="1337" class="layername">GHAT</text><text x="1998" y="1359" class="layerdesc">Owner decision gate</text>
+    <rect x="90" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="112" y="1417" class="layernum">VI</text><text x="158" y="1417" class="layername">ROAD</text><text x="158" y="1439" class="layerdesc">Approved change path</text>
+    <rect x="550" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="572" y="1417" class="layernum">VII</text><text x="618" y="1417" class="layername">VEHICLE</text><text x="618" y="1439" class="layerdesc">Code and tools</text>
+    <rect x="1010" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="1032" y="1417" class="layernum">VIII</text><text x="1078" y="1417" class="layername">HOUSE</text><text x="1078" y="1439" class="layerdesc">Repository source of truth</text>
+    <rect x="1470" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="1492" y="1417" class="layernum">IX</text><text x="1538" y="1417" class="layername">STAIRS</text><text x="1538" y="1439" class="layerdesc">Step-by-step internal layers</text>
+    <rect x="1930" y="1390" width="380" height="66" rx="12" class="teamcard"/><text x="1952" y="1417" class="layernum">X</text><text x="1998" y="1417" class="layername">SPIDER WEB</text><text x="1998" y="1439" class="layerdesc">Verified reference links</text>
+  </g>
+
+  <g>
+    <rect x="90" y="1490" width="700" height="155" rx="18" fill="url(#green)" stroke="#49c6a4" stroke-width="2"/>
+    <text x="125" y="1532" class="zonehead">GREEN ZONE · PREPARE</text>
+    <text x="125" y="1570" class="zonebody">Drafts · docs · diagrams · scoped tests · evidence</text>
+    <text x="125" y="1605" class="zonebody">Non-destructive work within approved repository scope</text>
+    <rect x="850" y="1490" width="700" height="155" rx="18" fill="url(#red)" stroke="#ef8292" stroke-width="2"/>
+    <text x="885" y="1532" class="zonehead">RED ZONE · OWNER ONLY</text>
+    <text x="885" y="1570" class="zonebody">Merge · licence change · name / attribution removal</text>
+    <text x="885" y="1605" class="zonebody">Spending · secrets / private data · protected settings</text>
+    <rect x="1610" y="1490" width="700" height="155" rx="18" class="card"/>
+    <text x="1645" y="1532" class="safetyhead">SECOND BOATMAN</text><text x="1645" y="1558" class="safetytext">Continuity and support — never inherits authority.</text>
+    <text x="1645" y="1590" class="safetyhead">LOOP BRAKE</text><text x="1645" y="1616" class="safetytext">Stop / hold on Red Zone, unsafe scope or repeated failure.</text>
+  </g>
+  <rect x="90" y="1670" width="2220" height="78" rx="16" fill="#1b2e4d" stroke="#607da6" stroke-width="2"/>
+  <text x="120" y="1702" class="safetyhead">METRICS LEDGER</text>
+  <text x="380" y="1702" class="safetytext">Record proposed / draft / reviewed / merged / verified separately; never turn missing evidence into PASS.</text>
+  <text x="1200" y="1730" text-anchor="middle" class="pill">HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.</text>
+</svg>
