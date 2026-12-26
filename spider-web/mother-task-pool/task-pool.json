@@ -240,7 +240,7 @@
       "title": "Reconcile TheRules Master Blueprint with current LOOP BOSS contracts",
       "mission_track": "MASTER_BLUEPRINT",
       "repository": "TRTT-VOYAGE/TheRules",
-      "status": "ACTIVE",
+      "status": "DONE",
       "gate_status": "PASS",
       "priority": "P1",
       "generation": 1,
@@ -264,12 +264,12 @@
         "https://github.com/TRTT-VOYAGE/TheRules/actions/runs/51610563654",
         "https://github.com/TRTT-VOYAGE/TheRules/actions/runs/51610563690"
       ],
-      "next_action": "PR #274 exact-head validation PASS: Repository Quality run #51610563654 and Next.js Hero QA run #51610563690 both succeeded. PR remains OPEN and unmerged; review threads/reviews are empty. Wait for any platform-required review/merge gates; no runtime, capacity or deployment claim.",
+      "next_action": "PR #274 is CLOSED + MERGED by Owner; exact-head Repository Quality and Next.js Hero QA runs had succeeded. Governance reconciliation task complete. Runtime/API/deployment remains NOT_TESTED.",
       "pr_url": "https://github.com/TRTT-VOYAGE/TheRules/pull/274",
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": "69d0a112eed156a6a83c2c22dc7d94797e3f59d5",
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-24"
+      "updated_on": "2026-12-26"
     },
     {
       "task_id": "DKLP-0004",
@@ -462,7 +462,7 @@
       "title": "Batch 2 — coordinate preflight for 15 repositories",
       "mission_track": "SPIDER_WEB_104",
       "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
-      "status": "ACTIVE",
+      "status": "DONE",
       "gate_status": "PASS",
       "priority": "P1",
       "generation": 1,
@@ -481,14 +481,29 @@
       "evidence_refs": [
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/evidence/spider-web-15-repo/pilot-manifest.json",
         "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/feat/diamond-king-loop-mother-task-pool-20261224/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md",
-        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE/pull/8",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE/pull/9",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS/pull/9",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK/pull/9",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY/pull/8",
+        "https://github.com/TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian/pull/7",
+        "https://github.com/TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault/pull/9",
+        "https://github.com/TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub/pull/12",
+        "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE/pull/11",
+        "https://github.com/TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM/pull/5",
+        "https://github.com/TRTT-VOYAGE/Affiliate-Offer-Truth-Verifier/pull/7",
+        "https://github.com/TRTT-VOYAGE/AI-Hallucination-Fact-Check-Gatekeeper/pull/7",
+        "https://github.com/TRTT-VOYAGE/DR-DK-AGENT-REGISTRY/pull/5",
+        "https://github.com/TRTT-VOYAGE/DR-DK-CORE-KERNEL/pull/7",
+        "https://github.com/TRTT-VOYAGE/DR-DK-MEMORY-VAULT/pull/6"
       ],
-      "next_action": "Batch 2 execution: all 15 unique repository PRs are open and registered across generations 1/2/3/4. Await Owner review/merge; no PR has been merged. Cross-repository lineage is logical registry traceability; each PR targets its own main branch.",
+      "next_action": "DONE: all 15 unique Batch 2 repository Child PRs have been live-verified CLOSED + MERGED by Owner. Each targets its own repository main branch. This records documentation/evidence-gate onboarding only; no cross-repository runtime or technical integration is implied.",
       "pr_url": null,
       "parent_pr_url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682",
       "head_sha": null,
       "created_on": "2026-12-24",
-      "updated_on": "2026-12-25"
+      "updated_on": "2026-12-26"
     },
     {
       "task_id": "DKLP-0010",
