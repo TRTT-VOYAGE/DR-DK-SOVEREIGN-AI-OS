@@ -1,0 +1,309 @@
+{
+  "plan_id": "TRTT-LOOP-BOSS-DRAFT-ONLY-COMPLETION-001",
+  "owner": "ABU TAHER",
+  "assistant": "DIAMOND KING ASSISTANT",
+  "control_plane": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+  "status": "DRAFT_PLAN_NO_MERGE",
+  "lifecycle": {
+    "new_prs": "DRAFT_ONLY",
+    "existing_in_scope_open_prs": "KEEP_OR_CONVERT_TO_DRAFT",
+    "merge": "PROHIBITED_UNDER_THIS_PLAN",
+    "auto_merge": false,
+    "ready_for_review": false,
+    "deployment": "NOT_AUTHORIZED",
+    "live_publication": "NOT_AUTHORIZED",
+    "merge_order_authority": "OWNER_ONLY"
+  },
+  "inventory_snapshots": {
+    "public_nonfork": {
+      "count": 104,
+      "observed": "2026-12-20",
+      "source": "loop-boss/architecture/repository-inventory-audit.md"
+    },
+    "supplemental_support": [
+      {
+        "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+        "repository_id": 1504804121
+      },
+      {
+        "repository": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+        "repository_id": 1504763916
+      }
+    ],
+    "provisional_104_plus_2_total": "106 arithmetic only; not a verified current unique total",
+    "fork_mother_v3": {
+      "count": 332,
+      "observed": "2026-12-25",
+      "status": {
+        "live": 286,
+        "waiting": 33,
+        "blocked": 13
+      },
+      "source": "TRTT-LOOP-BOSS-CORE#703"
+    },
+    "fork_registry_older": {
+      "count": 352,
+      "observed": "2026-12-15",
+      "source": "governance/registry/repositories.json",
+      "discrepancy_vs_332": 20,
+      "reconciliation": "REQUIRED_BEFORE_FORK_CARE; do not treat the net 20-row delta as only 20 changed identities",
+      "comparison": {
+        "shared_repository_names": 263,
+        "only_in_older_352_registry": 89,
+        "only_in_later_332_csv": 69,
+        "total_membership_difference": 158,
+        "row_count_delta": 20,
+        "comparison_key": "repo_full_name",
+        "later_csv_source": "TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/data/fork-registry.csv",
+        "status": "IDENTITY_LEVEL_RECONCILIATION_REQUIRED"
+      }
+    },
+    "discovery_registry_sync": {
+      "rules_public_graph": {
+        "observed": "2026-12-22",
+        "nodes": 104,
+        "edges": 771,
+        "source": "TRTT-VOYAGE/TheRules/registry/public-spider-web-graph.json"
+      },
+      "discovery_local_fleet": {
+        "observed": "2026-12-18",
+        "nodes": 89,
+        "source": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/config/public_repository_fleet.json"
+      },
+      "discovery_gup_operating_model": {
+        "observed": "2026-12-18",
+        "public_non_fork_count": 89,
+        "source": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/config/gup_104_repository_operating_model.json"
+      },
+      "status": "STALE_MIRROR_RECONCILIATION_REQUIRED",
+      "next_gate": "Review Discovery pull_request workflow triggers/permissions/side effects before creating its mirror-refresh Draft PR"
+    }
+  },
+  "hubs": [
+    {
+      "name": "Factory / LOOP BOSS",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "repository_id": 1475803227
+    },
+    {
+      "name": "Governance",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "repository_id": 1487013965
+    },
+    {
+      "name": "CRM Product",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "repository_id": 1491620746
+    },
+    {
+      "name": "Discovery / Spider Web",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "repository_id": 1491147427
+    },
+    {
+      "name": "Publishing",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "repository_id": 1397728099
+    },
+    {
+      "name": "Presentation",
+      "repository": "TRTT-VOYAGE/TRTTVOYAG-BLOG-THEME-DESIGH-TEST-AND-DAILY-UPDATE-CENTER",
+      "repository_id": 1475148501
+    }
+  ],
+  "work_teams": [
+    {
+      "loop": "SPIDER WEB",
+      "team": "Repository Discovery & Radar",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY",
+      "repository_id": 1491147427
+    },
+    {
+      "loop": "SPIDER WEB",
+      "team": "Graph Integrity & Relationship Audit",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GRAPH-ENGINE",
+      "repository_id": 1492814947
+    },
+    {
+      "loop": "SPIDER WEB",
+      "team": "Public Registry & Repository Catalogue",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-PROJECT-DIRECTORY",
+      "repository_id": 1492818842
+    },
+    {
+      "loop": "GUP",
+      "team": "Task Planning & Team Assignment",
+      "repository": "TRTT-VOYAGE/TRTT-AI-TEAM-PLATFORM",
+      "repository_id": 1504763916
+    },
+    {
+      "loop": "GUP",
+      "team": "Repository Preflight & Policy Check",
+      "repository": "TRTT-VOYAGE/TheRules",
+      "repository_id": 1487013965
+    },
+    {
+      "loop": "GUP",
+      "team": "Child PR Contract & Acceptance",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-FRAMEWORK",
+      "repository_id": 1492813588
+    },
+    {
+      "loop": "TRTT-VOYAGE",
+      "team": "Website, Blog & Publishing",
+      "repository": "TRTT-VOYAGE/TRTT-Voyage-Publishing-Website",
+      "repository_id": 1397728099
+    },
+    {
+      "loop": "TRTT-VOYAGE",
+      "team": "Publishing Workflow & Public Reach",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-WORKFLOW-ENGINE",
+      "repository_id": 1504804121
+    },
+    {
+      "loop": "DIAMOND KING",
+      "team": "Feedback Listening & Decision Memory",
+      "repository": "TRTT-VOYAGE/Personal-AI-Governance-Memory-Vault",
+      "repository_id": 1478688388
+    },
+    {
+      "loop": "DIAMOND KING",
+      "team": "Quality, Trust & Resilience Improvement",
+      "repository": "TRTT-VOYAGE/Zero-Trust-Secret-Backup-Guardian",
+      "repository_id": 1478701901
+    },
+    {
+      "loop": "ONE MAN ARMY",
+      "team": "CRM & Customer Workflow",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM",
+      "repository_id": 1491620746
+    },
+    {
+      "loop": "ONE MAN ARMY",
+      "team": "EPM / ERP & Business Utility Workflow",
+      "repository": "TRTT-VOYAGE/Private-Algorithm-Free-Utility-Hub",
+      "repository_id": 1478704611
+    },
+    {
+      "loop": "ONE MAN ARMY",
+      "team": "Bounded Business Automation & Product QA",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-AGENT-ENGINE",
+      "repository_id": 1492811942
+    },
+    {
+      "loop": "LOOP BOSS",
+      "team": "Central Scheduler & Task Controller",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
+      "repository_id": 1475803227
+    },
+    {
+      "loop": "LOOP BOSS",
+      "team": "Evidence & Owner Decision Gate",
+      "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-GITHUB-INSIGHTS",
+      "repository_id": 1492815704
+    }
+  ],
+  "phases": [
+    {
+      "id": 0,
+      "name": "Inventory reconciliation",
+      "exit": "Dated population ledgers reconciled; 352-vs-332 fork discrepancy dispositioned"
+    },
+    {
+      "id": 1,
+      "name": "CORE control plane",
+      "exit": "Draft-only lifecycle, task envelope, queue, evidence schema and validators pass"
+    },
+    {
+      "id": 2,
+      "name": "Spider Web",
+      "exit": "Canonical public inventory and typed provenance graph validated"
+    },
+    {
+      "id": 3,
+      "name": "Six hubs",
+      "exit": "Responsibility and hand-off contracts complete"
+    },
+    {
+      "id": 4,
+      "name": "Fifteen teams",
+      "exit": "15/15 routing map and role boundaries validated"
+    },
+    {
+      "id": 5,
+      "name": "CRM",
+      "exit": "Existing tests pass on exact Draft head; local-data boundary preserved"
+    },
+    {
+      "id": 6,
+      "name": "Publishing and Presentation",
+      "exit": "Theme/package tests pass; no live Blogger write"
+    },
+    {
+      "id": 7,
+      "name": "Supporting engines",
+      "exit": "Per-repository source, licence and test evidence complete"
+    },
+    {
+      "id": 8,
+      "name": "Public non-fork portfolio",
+      "exit": "Every target has exact identity, instructions, meaningful task and test plan"
+    },
+    {
+      "id": 9,
+      "name": "Fork portfolio",
+      "exit": "Reconciled fork ledger; own-fork-only work with licence/provenance checks"
+    },
+    {
+      "id": 10,
+      "name": "System verification",
+      "exit": "Offline end-to-end contract tests and Owner evidence handoff complete"
+    }
+  ],
+  "test_policy": {
+    "preferred": [
+      "offline unit tests",
+      "schema validation",
+      "documentation build",
+      "static analysis",
+      "mocked contract tests"
+    ],
+    "forbidden_under_this_plan": [
+      "live crawler/network crawl",
+      "production database",
+      "real customer data",
+      "Blogger publish",
+      "Telegram send",
+      "GitLab sync",
+      "paid API",
+      "secret use",
+      "deployment",
+      "production write"
+    ],
+    "skipped_or_missing": "NOT TESTED / NOT VERIFIED; never PASS",
+    "exact_head_required": true
+  },
+  "privacy": {
+    "public_repo_content": "public-safe project metadata and Owner-approved design only",
+    "never_publish": [
+      "credentials",
+      "tokens",
+      "cookies",
+      "recovery codes",
+      "private repository identities",
+      "private memory",
+      "personal diary drafts",
+      "private customer records",
+      "raw personal data"
+    ]
+  },
+  "protected_anchors": [
+    "CORE#616",
+    "CORE#682",
+    "CORE#703",
+    "CORE#708"
+  ],
+  "no_quota_or_filler_prs": true,
+  "runtime_status": "NOT VERIFIED",
+  "live_integration_status": "NOT IMPLEMENTED_OR_NOT_VERIFIED"
+}
