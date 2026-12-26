@@ -9,7 +9,9 @@
 - Golden web labelled **TRTT-VOYAGE**, with a central crowned spider.
 - Diamond above the crown; **RAJA • HUMAN OWNER** and **CROWN = HUMAN**.
 - **DIAMOND KING — GUARDIAN ABOVE THE CROWN**.
-- Left-side Falcon guardian; lower Fire; inscription: **FALCON + FIRE = I GUARD DIAMOND KING**.
+- Left-side **golden-brown Falcon** guardian with open wings and a sharp inward-facing beak; lower Fire; inscription: **FALCON + FIRE = I GUARD DIAMOND KING**.
+- The three center labels (**RAJA • HUMAN OWNER**, **DIAMOND KING**, **CROWN = HUMAN**) have separate vertical positions and larger gaps.
+- Tree boughs are thinner to reveal the golden web and central spider.
 - Moon, **মা খাতা #682**, **GODOWN**, **COMMAND CENTER**, and **CONTINUE** control.
 - Top **1 TRILLION** badge.
 
@@ -31,7 +33,7 @@
 - Repository marks: **438** (visual design count; not proof that 438 repositories are connected).
 
 ## PNG export status
-The existing `spider-web-loop.png` is the previously reported broken export and is **not certified fixed by this SVG update**. Replace it with a full-canvas, opaque-background PNG rendered from this exact SVG at 1200×1600 (or larger at the same aspect ratio) before approving the artwork.
+The PNG export is intentionally left for the Owner to add. The SVG master canvas is 1200×1600; the Owner will supply the matching full-height PNG separately.
 
 ## Review boundary
 This is a Draft artwork/documentation proposal only. No merge, deployment, repository-wide connection, or official designation is implied. Owner decides.
