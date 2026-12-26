@@ -1,0 +1,161 @@
+name: LOOP BOSS — Owner-Gated Draft PR Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      head_branch:
+        description: "Existing prepared feature branch for the first PENDING queue job"
+        required: false
+        type: string
+      task_prompt:
+        description: "Short task prompt to record in the PR report (not an AI execution prompt)"
+        required: false
+        type: string
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: loop-boss-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  draft-pr:
+    name: Process one queued PR hand-off
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enforce human Owner dispatch gate
+        env:
+          ACTOR: ${{ github.actor }}
+          OWNER_LOGIN: ${{ vars.LOOP_BOSS_OWNER_LOGIN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$OWNER_LOGIN" || "$ACTOR" != "$OWNER_LOGIN" ]]; then
+            echo "BLOCKED: manual run requires repository variable LOOP_BOSS_OWNER_LOGIN to match the dispatch actor."
+            exit 1
+          fi
+      - name: Checkout the selected trusted ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+
+      - name: Inspect the task queue
+        id: queue
+        env:
+          INPUT_HEAD_BRANCH: ${{ inputs.head_branch }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re
+          from pathlib import Path
+          path = Path("docs/architecture/TASK-QUEUE.md")
+          if not path.is_file():
+              raise SystemExit("FAIL: TASK-QUEUE.md is missing.")
+          pattern = re.compile(r"^\|\s*(\d{3})\s*\|\s*(.*?)\s*\|\s*(PENDING|DONE|FAIL|NOT TESTED)\s*\|\s*\x60([^\x60]+)\x60\s*\|", re.M)
+          rows = [{"id": m.group(1), "title": m.group(2).strip(), "status": m.group(3), "branch": m.group(4).strip()} for m in pattern.finditer(path.read_text(encoding="utf-8"))]
+          pending = [row for row in rows if row["status"] == "PENDING"]
+          print(f"pending_count={len(pending)}")
+          if not pending:
+              print("no_work=true")
+              print("job_id=")
+              print("job_title=")
+              print("head_branch=")
+          else:
+              row = pending[0]
+              branch = os.environ.get("INPUT_HEAD_BRANCH", "").strip() or row["branch"]
+              if branch in ("-", "TBD", "dispatch-input"):
+                  branch = ""
+              if branch and not re.fullmatch(r"[A-Za-z0-9._/-]+", branch):
+                  raise SystemExit("FAIL: candidate branch contains unsupported characters.")
+              print("no_work=false")
+              print(f"job_id={row['id']}")
+              print("job_title=" + row["title"].replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))
+              print(f"head_branch={branch}")
+          PY
+
+      - name: Report NO WORK and exit
+        if: steps.queue.outputs.no_work == 'true'
+        run: |
+          {
+            echo "## LOOP BOSS report"
+            echo "**NO WORK** — TASK-QUEUE.md contains zero PENDING jobs."
+            echo "No PR was created. Exited without waiting."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Require a prepared branch for the queued job
+        if: steps.queue.outputs.no_work != 'true'
+        env:
+          HEAD_BRANCH: ${{ steps.queue.outputs.head_branch }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$HEAD_BRANCH" ]]; then
+            echo "BLOCKED: a PENDING job exists but no prepared candidate branch was supplied."
+            echo "Provide head_branch during the Owner-initiated manual dispatch, or record the prepared branch in TASK-QUEUE.md."
+            exit 1
+          fi
+
+      - name: Create or reuse exactly one Draft PR and post read-back report
+        if: steps.queue.outputs.no_work != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ steps.queue.outputs.head_branch }}
+          JOB_ID: ${{ steps.queue.outputs.job_id }}
+          JOB_TITLE: ${{ steps.queue.outputs.job_title }}
+          TASK_PROMPT: ${{ inputs.task_prompt }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git ls-remote --exit-code origin "refs/heads/$HEAD_BRANCH" >/dev/null
+          existing="$(gh pr list --repo "$GH_REPO" --head "$HEAD_BRANCH" --base main --state open --json number,url,isDraft)"
+          pr_number="$(jq -r '.[0].number // empty' <<< "$existing")"
+          if [[ -n "$pr_number" ]]; then
+            is_draft="$(jq -r '.[0].isDraft' <<< "$existing")"
+            if [[ "$is_draft" != "true" ]]; then
+              echo "BLOCKED: an open non-Draft PR already exists for $HEAD_BRANCH; refusing to alter its review state."
+              exit 1
+            fi
+          else
+            body="$(printf '%s\n\n%s\n\n%s\n' \
+              "## LOOP BOSS queued hand-off" \
+              "- Queue item: $JOB_ID — $JOB_TITLE" \
+              "- Candidate branch: $HEAD_BRANCH" \
+              "- Task prompt: ${TASK_PROMPT:-Not supplied}" \
+              "- Automation boundary: this runner opens/reuses a Draft PR for an already-prepared branch. It does not generate code or merge." \
+              "- Owner authority: merge remains outside this workflow.")"
+            gh pr create --repo "$GH_REPO" --base main --head "$HEAD_BRANCH" --draft \
+              --title "[LOOP BOSS] $JOB_ID — $JOB_TITLE" --body "$body"
+            existing="$(gh pr list --repo "$GH_REPO" --head "$HEAD_BRANCH" --base main --state open --json number,url,isDraft)"
+            pr_number="$(jq -r '.[0].number // empty' <<< "$existing")"
+            [[ -n "$pr_number" ]]
+          fi
+          readback="$(gh pr view "$pr_number" --repo "$GH_REPO" --json number,url,isDraft,headRefName,headRefOid,changedFiles,additions,deletions,commits)"
+          [[ "$(jq -r '.isDraft' <<< "$readback")" == "true" ]]
+          url="$(jq -r '.url' <<< "$readback")"
+          head_sha="$(jq -r '.headRefOid' <<< "$readback")"
+          changed_files="$(jq -r '.changedFiles' <<< "$readback")"
+          additions="$(jq -r '.additions' <<< "$readback")"
+          deletions="$(jq -r '.deletions' <<< "$readback")"
+          commits="$(jq -r '.commits' <<< "$readback")"
+          report="$(printf '%s\n' \
+            "## LOOP BOSS run report" \
+            "- Run: $RUN_URL" \
+            "- Queue item: $JOB_ID — $JOB_TITLE" \
+            "- Draft PR: $url" \
+            "- Head branch: $HEAD_BRANCH" \
+            "- Read-back head SHA: $head_sha" \
+            "- Read-back counts: $changed_files changed files; $additions additions; $deletions deletions; $commits commits" \
+            "- Draft state: PASS (read back from GitHub)" \
+            "- Task prompt: ${TASK_PROMPT:-Not supplied}" \
+            "- Merge: NOT PERFORMED; this workflow has no contents-write or merge permission." \
+            "- Execution boundary: prepared-branch PR orchestration only; no AI code-generation service is configured by this workflow.")"
+          gh pr comment "$pr_number" --repo "$GH_REPO" --body "$report"
+          {
+            echo "## LOOP BOSS report"
+            echo "- Draft PR: $url"
+            echo "- Read-back head SHA: $head_sha"
+            echo "- Counts: $changed_files files / $additions additions / $deletions deletions / $commits commits"
+            echo "- Report comment: posted"
+          } >> "$GITHUB_STEP_SUMMARY"
