@@ -23,7 +23,6 @@ jobs:
           script: |
             const pr = context.payload.pull_request;
             const summary = core.summary;
-            const addRow = (label, value) => summary.addTable([[{data: label, header: true}, String(value)]]);
             summary.addHeading('Mobile PR Triage', 2);
             summary.addRaw('**Report-only:** this workflow does not approve, reject, label, comment on, or block the pull request. Human Owner review remains authoritative.').addEOL();
 
@@ -77,16 +76,14 @@ jobs:
                 ['Base → head', (pr.base && pr.base.ref || 'unknown') + ' → ' + (pr.head && pr.head.ref || 'unknown')]
               ]);
               summary.addHeading('Why this classification', 3);
-              for (const reason of reasons) summary.addListItem(reason);
+              summary.addBulletList(reasons);
               if (highPaths.length) {
                 summary.addHeading('High-risk paths detected', 3);
-                for (const path of highPaths.slice(0, 20)) summary.addListItem('`' + path + '`');
+                summary.addBulletList(highPaths.slice(0, 20).map(path => '`' + path + '`'));
                 if (highPaths.length > 20) summary.addRaw('…and ' + (highPaths.length - 20) + ' more.').addEOL();
               }
               summary.addHeading('Changed files (first 30)', 3);
-              for (const file of files.slice(0, 30)) {
-                summary.addListItem('`' + file.filename + '` — +' + file.additions + ' / -' + file.deletions + (file.status === 'removed' ? ' (deleted)' : ''));
-              }
+              summary.addBulletList(files.slice(0, 30).map(file => '`' + file.filename + '` — +' + file.additions + ' / -' + file.deletions + (file.status === 'removed' ? ' (deleted)' : '')));
               if (files.length > 30) summary.addRaw('…and ' + (files.length - 30) + ' more files.').addEOL();
               summary.addRaw('**Decision boundary:** this is a triage signal, not an approval or security verdict. LOW does not mean safe; HIGH does not mean rejected. No label is treated as Owner approval.').addEOL();
               await summary.write();
