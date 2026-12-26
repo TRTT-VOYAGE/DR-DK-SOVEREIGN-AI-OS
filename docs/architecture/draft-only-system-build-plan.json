@@ -46,7 +46,17 @@
       "observed": "2026-12-15",
       "source": "governance/registry/repositories.json",
       "discrepancy_vs_332": 20,
-      "reconciliation": "REQUIRED_BEFORE_FORK_CARE"
+      "reconciliation": "REQUIRED_BEFORE_FORK_CARE; do not treat the net 20-row delta as only 20 changed identities",
+      "comparison": {
+        "shared_repository_names": 263,
+        "only_in_older_352_registry": 89,
+        "only_in_later_332_csv": 69,
+        "total_membership_difference": 158,
+        "row_count_delta": 20,
+        "comparison_key": "repo_full_name",
+        "later_csv_source": "TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/data/fork-registry.csv",
+        "status": "IDENTITY_LEVEL_RECONCILIATION_REQUIRED"
+      }
     }
   },
   "hubs": [
