@@ -63,8 +63,8 @@
   <path d="M600 332 C790 332 930 475 955 650" fill="none" stroke="#D4AF37" stroke-width="4" marker-end="url(#goldArrow)" filter="url(#softGlow)"/>
   <path d="M955 1030 C930 1215 790 1340 600 1340" fill="none" stroke="#35D3E8" stroke-width="3" marker-end="url(#cyanArrow)"/>
   <text x="600" y="314" text-anchor="middle" class="gold" font-size="18" font-weight="800" letter-spacing="3">CONTINUOUS LOOP</text>
-  <path d="M928 1235 C958 1300 963 1332 963 1370 L963 380 C963 350 940 350 918 380" fill="none" stroke="#35D3E8" stroke-width="2.5" stroke-dasharray="5 9" marker-end="url(#cyanArrow)" opacity=".9"/>
-  <text x="974" y="820" transform="rotate(90 974 820)" text-anchor="middle" class="cyan small">DOTTED SUPPORT THREADS</text>
+  <path d="M928 1235 C938 1300 940 1332 940 1370 L940 380 C940 350 932 350 918 380" fill="none" stroke="#35D3E8" stroke-width="2.5" stroke-dasharray="5 9" marker-end="url(#cyanArrow)" opacity=".9"/>
+  <text x="947" y="820" transform="rotate(90 947 820)" text-anchor="middle" class="cyan small">DOTTED SUPPORT THREADS</text>
 
   <!-- Left Factory Supply Lane -->
   <rect x="34" y="420" width="210" height="820" rx="16" class="panel"/>
@@ -82,8 +82,7 @@
   <text x="139" y="894" text-anchor="middle" class="white" font-size="16">license,</text>
   <text x="139" y="928" text-anchor="middle" class="white" font-size="16">name removal.</text>
   <path d="M139 964V1007" stroke="#FF7D86" stroke-width="2" stroke-dasharray="4 5"/>
-  <text x="139" y="1102" text-anchor="middle" class="white" font-size="15" font-weight="700">Fork owners</text>
-  <text x="139" y="1128" text-anchor="middle" class="white" font-size="15" font-weight="700">respected.</text>
+  <text x="139" y="1115" text-anchor="middle" class="white" font-size="14" font-weight="700">Fork owners respected.</text>
   <path d="M62 1170H216" stroke="#D4AF37" stroke-width="1.5" opacity=".7"/>
   <text x="139" y="1202" text-anchor="middle" class="gold small">OWNER BOUNDARY</text>
 
@@ -94,19 +93,16 @@
   <g>
     <rect x="978" y="515" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
     <path d="M996 546h28m-14-14v28" class="iconCyan"/>
-    <text x="1068" y="552" text-anchor="middle" class="white" font-size="15" font-weight="700">SECOND</text>
-    <text x="1068" y="575" text-anchor="middle" class="white" font-size="15" font-weight="700">BOATMAN</text>
+    <text x="1061" y="565" text-anchor="middle" class="white" font-size="14" font-weight="700">SECOND BOATMAN</text>
     <rect x="978" y="635" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
     <path d="M996 682l12-24 12 24z" class="iconCyan"/>
     <text x="1076" y="688" text-anchor="middle" class="white" font-size="16" font-weight="700">LOOP BRAKE</text>
     <rect x="978" y="755" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
     <path d="M994 812v-27h30v27m-25-20h20m-20 8h20" class="iconCyan"/>
-    <text x="1082" y="800" text-anchor="middle" class="white" font-size="14" font-weight="700">METRICS</text>
-    <text x="1082" y="820" text-anchor="middle" class="white" font-size="14" font-weight="700">LEDGER</text>
+    <text x="1061" y="808" text-anchor="middle" class="white" font-size="13" font-weight="700">METRICS LEDGER</text>
     <rect x="978" y="875" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
     <path d="M994 940l15-40 15 40m-23-12h16" class="iconCyan"/>
-    <text x="1080" y="924" text-anchor="middle" class="white" font-size="14" font-weight="700">BLUEPRINT</text>
-    <text x="1080" y="944" text-anchor="middle" class="white" font-size="14" font-weight="700">MAP</text>
+    <text x="1061" y="932" text-anchor="middle" class="white" font-size="13" font-weight="700">BLUEPRINT MAP</text>
   </g>
   <rect x="977" y="1010" width="168" height="105" rx="12" fill="#9E1D2B" stroke="#FF6B73" stroke-width="3" filter="url(#softGlow)"/>
   <circle cx="1061" cy="1044" r="12" fill="#FF737B" stroke="#FFD7D9" stroke-width="2"/>
@@ -201,5 +197,5 @@
 
   <rect x="150" y="1372" width="900" height="76" rx="14" fill="#172B43" stroke="#D4AF37" stroke-width="3" filter="url(#softGlow)"/>
   <text x="600" y="1420" text-anchor="middle" class="gold" font-size="24" font-weight="900" letter-spacing="1.5">ONE BREAKS, ANOTHER SUPPORTS. NOBODY LEAVES ANYBODY.</text>
-  <text x="600" y="1500" text-anchor="middle" class="white" font-size="16" letter-spacing="1.5">DWG NO TRTT-BLD-001 - STATUS: DRAFT - NOT TESTED.</text>
+  <text x="60" y="1500" text-anchor="start" class="white" font-size="16" letter-spacing="1.5">DWG NO TRTT-BLD-001 - STATUS: DRAFT - NOT TESTED.</text>
 </svg>
