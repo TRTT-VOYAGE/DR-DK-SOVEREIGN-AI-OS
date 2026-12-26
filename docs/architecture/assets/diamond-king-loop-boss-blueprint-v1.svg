@@ -15,6 +15,7 @@
       .section{font-size:26px;font-weight:800;letter-spacing:2px;fill:#dce9ff}
       .hub{font-size:23px;font-weight:800}
       .repo{font-size:17px;font-weight:600;fill:#d6e2f5}
+      .repoSmall{font-size:12px;font-weight:700;fill:#d6e2f5}
       .small{font-size:18px;fill:#b8c9e5}
       .tiny{font-size:15px;fill:#aebfda}
       .layernum{font-size:18px;font-weight:800;fill:#77d7e8}
@@ -60,7 +61,7 @@
     <rect x="1590" y="455" width="350" height="135" rx="18" class="hubcard"/>
     <text x="1615" y="495" class="hub">PUBLISHING</text><text x="1615" y="530" class="repo">TRTT-Voyage-Publishing-Website</text><text x="1615" y="560" class="tiny">Editorial · website · releases</text>
     <rect x="1965" y="455" width="345" height="135" rx="18" class="hubcard"/>
-    <text x="1990" y="495" class="hub">PRESENTATION</text><text x="1990" y="530" class="repo">Blogger theme / visual hub</text><text x="1990" y="560" class="tiny">Separate six-hub charter slot</text>
+    <text x="1990" y="495" class="hub">PRESENTATION</text><text x="1990" y="526" class="repoSmall">TRTT-VOYAG-BLOG-THEME-</text><text x="1990" y="547" class="repoSmall">DESIGH-TEST-AND-DAILY-UPDATE-CENTER</text><text x="1990" y="575" class="tiny">Separate six-hub charter slot</text>
   </g>
   <text x="90" y="620" class="tiny">Scope note: Presentation is listed in the six-hub Master Blueprint; it is not one of the exact 15 repositories in the approved 15-team manifest.</text>
 
