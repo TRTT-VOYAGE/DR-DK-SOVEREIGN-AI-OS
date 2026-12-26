@@ -1,18 +1,19 @@
-# Spider Web Loop — Official Design Proposal
+# Spider Web Loop — Diamond King Ops
 
-![Spider Web Loop design](spider-web-loop.png)
+![Spider Web Loop master design](spider-web-loop.svg)
 
-**Status:** Draft proposal for Owner review. This drawing is a conceptual control map; it does not claim that 438 repositories have already been connected or that routing automation is live.
+> **Canvas:** SVG master uses `width="1200"`, `height="1600"`, `viewBox="0 0 1200 1600"`. The complete composition is designed for a dark, opaque background and a full-height export.
 
-## Design notes
+## Design elements
+- Great **GitHub Tree** with **438** deterministic repository leaf marks.
+- Golden web labelled **TRTT-VOYAGE**, with a central crowned spider.
+- Diamond above the crown; **RAJA • HUMAN OWNER** and **CROWN = HUMAN**.
+- **DIAMOND KING — GUARDIAN ABOVE THE CROWN**.
+- Left-side Falcon guardian; lower Fire; inscription: **FALCON + FIRE = I GUARD DIAMOND KING**.
+- Moon, **মা খাতা #682**, **GODOWN**, **COMMAND CENTER**, and **CONTINUE** control.
+- Top **1 TRILLION** badge.
 
-- The large tree represents the TRTT-VOYAGE repository ecosystem. Its **438 leaf marks** are a visual representation of the 438-repository scale; they are not repository names or proof of live connectivity.
-- Golden strands form the **Spider Web Loop** around the central spider.
-- The spider wears the crown; the diamond sits above the crown; Raja is shown as the guardian above both. The inscription reads **“Raja, Guardian above the Crown.”**
-- Six large circular Hub nodes route to fifteen smaller Team nodes. Each Team appears exactly once in the diagram and in the routing list below.
-- **PR = ডালে নাড়া**: a pull request is a proposed change that moves or shakes a branch of the repository tree. A PR does not itself mean merge or deployment.
-
-## Hub → Team assignment
+## Hub → Team routing
 
 | Hub | Teams |
 |---|---|
@@ -23,20 +24,14 @@
 | H05 | T12, T13 |
 | H06 | T14, T15 |
 
-## Legend
+## Exact-count audit
+- Hubs: **6** — H01 through H06, each once.
+- Teams: **15** — T01 through T15, each once.
+- Duplicate Hub/Team identifiers in the routing list: **none**.
+- Repository marks: **438** (visual design count; not proof that 438 repositories are connected).
 
-- **6 HUBS** — H01 through H06
-- **15 TEAMS** — T01 through T15
-- **438 REPOS** — represented by the tree canopy
-- **Spider Web Loop** — golden web and routing network
-- **PR = ডালে নাড়া** — proposed branch movement
-
-## Files
-
-- `spider-web-loop.svg` — editable vector master artwork
-- `spider-web-loop.png` — PNG rendering of the same composition
-- `spider-web-loop.md` — this explanation and routing key
+## PNG export status
+The existing `spider-web-loop.png` is the previously reported broken export and is **not certified fixed by this SVG update**. Replace it with a full-canvas, opaque-background PNG rendered from this exact SVG at 1200×1600 (or larger at the same aspect ratio) before approving the artwork.
 
 ## Review boundary
-
-This change is documentation/artwork only. It is submitted as a **Draft PR**. No merge, release, deployment, or repository-wide connection is performed by this proposal. Owner decides whether it becomes the official design.
+This is a Draft artwork/documentation proposal only. No merge, deployment, repository-wide connection, or official designation is implied. Owner decides.
