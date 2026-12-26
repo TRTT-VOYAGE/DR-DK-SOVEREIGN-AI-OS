@@ -109,6 +109,11 @@ jobs:
               core.info("PASS: " + testCase.name + " -> " + result.nextBase);
             }
 
+            if (/^Lineage-Mode:\s*maintenance\s*$/im.test(body)) {
+              core.info("Maintenance PR: regression tests passed; not added to the product lineage.");
+              return;
+            }
+
             let chain = [];
             let myLoop = "001";
 
