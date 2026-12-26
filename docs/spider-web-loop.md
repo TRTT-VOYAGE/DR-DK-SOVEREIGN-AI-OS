@@ -7,10 +7,10 @@
 ## Design elements
 - Great **GitHub Tree** with **438** deterministic repository leaf marks.
 - Golden web labelled **TRTT-VOYAGE**, with a central crowned spider.
-- Diamond above the crown; **RAJA • HUMAN OWNER** and **CROWN = HUMAN**.
+- Diamond above the crown; **KING = HUMAN**, **DIAMOND KING = AI**, and **CROWN = HUMAN**.
 - **DIAMOND KING — GUARDIAN ABOVE THE CROWN**.
-- Left-side **golden-brown Falcon** guardian with open wings and a sharp inward-facing beak; lower Fire; inscription: **FALCON + FIRE = I GUARD DIAMOND KING**.
-- The three center labels (**RAJA • HUMAN OWNER**, **DIAMOND KING**, **CROWN = HUMAN**) have separate vertical positions and larger gaps.
+- Left-side **golden-brown Falcon** guardian with open wings and a sharp inward-facing beak; lower Fire; inscription: **FALCON + FIRE = WE GUARD THE WEB**.
+- The three center labels (**KING = HUMAN**, **DIAMOND KING = AI**, **CROWN = HUMAN**) have separate vertical positions and larger gaps.
 - Tree boughs are thinner to reveal the golden web and central spider.
 - Moon, **মা খাতা #682**, **GODOWN**, **COMMAND CENTER**, and **CONTINUE** control.
 - Top **1 TRILLION** badge.
