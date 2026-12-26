@@ -41,7 +41,7 @@ jobs:
                 { ...context.repo, state: "all", per_page: 100 }
               );
               return prs
-                .filter(p => new RegExp(\`Parent-Loop:\\\\s*#\${parentNum}\\\\b\`, "i").test(p.body || ""))
+                .filter(p => new RegExp(`Parent-Loop:\\s*#${parentNum}\\b`, "i").test(p.body || ""))
                 .sort((a, b) => a.number - b.number)
                 .map(p => p.number);
             }
@@ -61,7 +61,7 @@ jobs:
               const base = String(depth).padStart(3, "0");
               const parentSuffix = parentLoop.includes("-") ? parentLoop.split("-")[1] : "";
               myLoop = sibs.length > 1 || parentSuffix
-                ? \`\${base}-\${parentSuffix}\${letter}\`
+                ? `${base}-${parentSuffix}${letter}`
                 : base;
             }
 
@@ -72,18 +72,18 @@ jobs:
             }
 
             const rows = chain.map(e =>
-              \`| \${e.loop} | #\${e.pr} | \${e.pr === pr.number ? "এই pull" : ""} |\`
+              `| ${e.loop} | #${e.pr} | ${e.pr === pr.number ? "এই pull" : ""} |`
             ).join("\n");
 
-            const text = \`\${marker}
-            <!-- lineage-json: \${JSON.stringify(chain)} -->
+            const text = `${marker}
+            <!-- lineage-json: ${JSON.stringify(chain)} -->
             ## Loop Lineage
             | Loop | Pull | Note |
             | --- | --- | --- |
-            \${rows}
+            ${rows}
 
-            Parent: \${parent ? "#" + parent : "none"}
-            Chain: \${chain.map(e => e.loop + " (#" + e.pr + ")").join(" -> ")}\`;
+            Parent: ${parent ? "#" + parent : "none"}
+            Chain: ${chain.map(e => e.loop + " (#" + e.pr + ")").join(" -> ")}`;
 
             for (const e of chain) {
               const old = await getData(e.pr);
