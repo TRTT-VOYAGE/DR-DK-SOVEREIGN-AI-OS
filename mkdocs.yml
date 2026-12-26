@@ -10,3 +10,5 @@ theme:
 nav:
   - Home: README.md
   - Contributor onboarding: ONBOARDING.md
+  - LOOP BOSS Runbook: LOOP-BOSS-RUNBOOK.md
+  - LOOP BOSS Task Queue: TASK-QUEUE.md
