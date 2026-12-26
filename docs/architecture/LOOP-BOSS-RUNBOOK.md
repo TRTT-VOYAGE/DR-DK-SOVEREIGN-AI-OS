@@ -42,7 +42,9 @@ Allowed statuses:
 - `FAIL` — an attempted task failed; include the run/comment evidence.
 - `NOT TESTED` — not executed or not verified.
 
-The initial queue is deliberately inactive: every job starts NOT TESTED, so the first push to main reports NO WORK rather than attempting an unprepared branch. Move a job to PENDING only when its prepared feature branch exists and is ready for PR hand-off.\n\nA task status is not automatically changed by this workflow: the token has no contents-write permission. Update queue status through a separate reviewed PR after evidence exists. Do not mark a task DONE because a Draft PR was merely opened.
+The initial queue is deliberately inactive: every job starts NOT TESTED, so the first push to main reports NO WORK rather than attempting an unprepared branch. Move a job to PENDING only when its prepared feature branch exists and is ready for PR hand-off.
+
+A task status is not automatically changed by this workflow: the token has no contents-write permission. Update queue status through a separate reviewed PR after evidence exists. Do not mark a task DONE because a Draft PR was merely opened.
 
 ## 4. Run window and stop conditions
 
