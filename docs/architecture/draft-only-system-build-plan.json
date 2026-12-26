@@ -57,6 +57,26 @@
         "later_csv_source": "TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION/data/fork-registry.csv",
         "status": "IDENTITY_LEVEL_RECONCILIATION_REQUIRED"
       }
+    },
+    "discovery_registry_sync": {
+      "rules_public_graph": {
+        "observed": "2026-12-22",
+        "nodes": 104,
+        "edges": 771,
+        "source": "TRTT-VOYAGE/TheRules/registry/public-spider-web-graph.json"
+      },
+      "discovery_local_fleet": {
+        "observed": "2026-12-18",
+        "nodes": 89,
+        "source": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/config/public_repository_fleet.json"
+      },
+      "discovery_gup_operating_model": {
+        "observed": "2026-12-18",
+        "public_non_fork_count": 89,
+        "source": "TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY/config/gup_104_repository_operating_model.json"
+      },
+      "status": "STALE_MIRROR_RECONCILIATION_REQUIRED",
+      "next_gate": "Review Discovery pull_request workflow triggers/permissions/side effects before creating its mirror-refresh Draft PR"
     }
   },
   "hubs": [
