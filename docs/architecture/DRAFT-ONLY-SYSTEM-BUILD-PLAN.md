@@ -31,9 +31,9 @@ The repository counts below describe different dated snapshots and different pop
 | 104 public non-fork repositories | Master Blueprint / identity audit, observed 2026-12-20 | Public owner-account non-fork census at that snapshot; not proof all are connected to LOOP BOSS |
 | 2 supplemental support repositories | Workflow Engine and AI Team Platform, separately registered | Additional support members; 106 is only provisional arithmetic (104 + 2), not a newly verified current unique-repository total |
 | 332 Fork lineage records | CORE Mother v3 #703, reconciled 2026-12-25 | 286 LIVE + 33 WAITING + 13 BLOCKED; separate fork-ledger population |
-| 352 fork:true registry records | CORE governance/registry/repositories.json, reconciled 2026-12-15 | Older inventory snapshot; discrepancy of 20 against the later 332-row Mother v3 ledger must be reconciled before further fork-care batches |
+| 352 fork:true registry records | CORE governance/registry/repositories.json, reconciled 2026-12-15 | Older inventory snapshot. Exact repo_full_name comparison with the 332-row CSV gives 263 shared names, 89 only in the older 352 registry, and 69 only in the 332-row CSV. The net row-count difference is 20, but the membership difference is 158 records; reconcile identities and inclusion reasons before further fork-care batches. |
 
-**Inventory HOLD:** Do not call 106 the verified total of all repositories. Do not mix the 104 non-fork census with fork records. Reconcile the 352-versus-332 fork snapshots by repository ID and explicit inclusion/exclusion reason before claiming a single current total or starting new fork-care work.
+**Inventory HOLD:** Do not call 106 the verified total of all repositories. Do not mix the 104 non-fork census with fork records. The 352-row and 332-row fork sources share 263 repository names; 89 names occur only in the older registry and 69 only in the later CSV. This is a 20-row net difference but a 158-name membership reconciliation. Reconcile each identity, repository ID, upstream, visibility, archive/fork state and inclusion/exclusion reason before claiming a single current total or starting new fork-care work.
 
 Private repositories, private source, credentials, customer records, private memory, personal diary material, and excluded repositories are not included in public inventories or public PR content.
 
