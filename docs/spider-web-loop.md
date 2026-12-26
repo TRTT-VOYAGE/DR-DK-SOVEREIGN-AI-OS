@@ -36,4 +36,4 @@
 The PNG export is intentionally left for the Owner to add. The SVG master canvas is 1200×1600; the Owner will supply the matching full-height PNG separately.
 
 ## Review boundary
-This is a Draft artwork/documentation proposal only. No merge, deployment, repository-wide connection, or official designation is implied. Owner decides.
+This is an artwork/documentation change only. The Owner authorized merging this PR. The PNG export and README placement remain Owner-managed follow-up work. No deployment, repository-wide connection, or official designation is implied.
