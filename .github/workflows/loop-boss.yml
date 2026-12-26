@@ -23,7 +23,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: loop-boss-\${{ github.repository }}
+  group: loop-boss-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
@@ -34,9 +34,9 @@ jobs:
     steps:
       - name: Enforce manual Owner gate
         env:
-          EVENT_NAME: \${{ github.event_name }}
-          ACTOR: \${{ github.actor }}
-          OWNER_LOGIN: \${{ vars.LOOP_BOSS_OWNER_LOGIN }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          OWNER_LOGIN: ${{ vars.LOOP_BOSS_OWNER_LOGIN }}
         run: |
           set -euo pipefail
           if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
@@ -49,13 +49,13 @@ jobs:
       - name: Checkout the selected trusted ref
         uses: actions/checkout@v4
         with:
-          ref: \${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
           persist-credentials: false
 
       - name: Inspect the task queue
         id: queue
         env:
-          INPUT_HEAD_BRANCH: \${{ inputs.head_branch }}
+          INPUT_HEAD_BRANCH: ${{ inputs.head_branch }}
         run: |
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import os, re
@@ -97,7 +97,7 @@ jobs:
       - name: Require a prepared branch for the queued job
         if: steps.queue.outputs.no_work != 'true'
         env:
-          HEAD_BRANCH: \${{ steps.queue.outputs.head_branch }}
+          HEAD_BRANCH: ${{ steps.queue.outputs.head_branch }}
         run: |
           set -euo pipefail
           if [[ -z "$HEAD_BRANCH" ]]; then
@@ -109,13 +109,13 @@ jobs:
       - name: Create or reuse exactly one Draft PR and post read-back report
         if: steps.queue.outputs.no_work != 'true'
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
-          HEAD_BRANCH: \${{ steps.queue.outputs.head_branch }}
-          JOB_ID: \${{ steps.queue.outputs.job_id }}
-          JOB_TITLE: \${{ steps.queue.outputs.job_title }}
-          TASK_PROMPT: \${{ inputs.task_prompt }}
-          RUN_URL: \${{ github.server_url }}/\${{ github.repository }}/actions/runs/\${{ github.run_id }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ steps.queue.outputs.head_branch }}
+          JOB_ID: ${{ steps.queue.outputs.job_id }}
+          JOB_TITLE: ${{ steps.queue.outputs.job_title }}
+          TASK_PROMPT: ${{ inputs.task_prompt }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           git ls-remote --exit-code origin "refs/heads/$HEAD_BRANCH" >/dev/null
@@ -132,7 +132,7 @@ jobs:
               "## LOOP BOSS queued hand-off" \
               "- Queue item: $JOB_ID — $JOB_TITLE" \
               "- Candidate branch: $HEAD_BRANCH" \
-              "- Task prompt: \${TASK_PROMPT:-Not supplied}" \
+              "- Task prompt: ${TASK_PROMPT:-Not supplied}" \
               "- Automation boundary: this runner opens/reuses a Draft PR for an already-prepared branch. It does not generate code or merge." \
               "- Owner authority: merge remains outside this workflow.")"
             gh pr create --repo "$GH_REPO" --base main --head "$HEAD_BRANCH" --draft \
@@ -158,7 +158,7 @@ jobs:
             "- Read-back head SHA: $head_sha" \
             "- Read-back counts: $changed_files changed files; $additions additions; $deletions deletions; $commits commits" \
             "- Draft state: PASS (read back from GitHub)" \
-            "- Task prompt: \${TASK_PROMPT:-Not supplied}" \
+            "- Task prompt: ${TASK_PROMPT:-Not supplied}" \
             "- Merge: NOT PERFORMED; this workflow has no contents-write or merge permission." \
             "- Execution boundary: prepared-branch PR orchestration only; no AI code-generation service is configured by this workflow.")"
           gh pr comment "$pr_number" --repo "$GH_REPO" --body "$report"
