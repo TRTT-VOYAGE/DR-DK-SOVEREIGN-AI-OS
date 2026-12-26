@@ -65,6 +65,26 @@ jobs:
               };
             }
 
+            function resolveSiblingLoop(nextBase, parentSuffix, siblingPrs, currentPr) {
+              const ordered = [...siblingPrs].sort((a, b) => a - b);
+              const idx = ordered.indexOf(currentPr);
+              const letter = String.fromCharCode(65 + Math.max(idx, 0));
+              return ordered.length > 1 || parentSuffix
+                ? nextBase + "-" + parentSuffix + letter
+                : nextBase;
+            }
+
+            function upsertLineageEntry(chain, prNumber, loopNumber) {
+              if (!chain.some(entry => Number(entry.pr) === Number(prNumber))) {
+                return [...chain, { pr: prNumber, loop: loopNumber }];
+              }
+              return chain.map(entry =>
+                Number(entry.pr) === Number(prNumber)
+                  ? { ...entry, loop: loopNumber }
+                  : entry
+              );
+            }
+
             // Regression tests: numbering must follow the actual parent entry,
             // not the length or final entry of a chain containing descendants.
             const regressionCases = [
@@ -91,6 +111,34 @@ jobs:
                 expected: "003"
               }
             ];
+
+            // Sibling regressions: two children of parent 002 must receive
+            // distinct, stable suffixes while sharing the same numeric base.
+            const siblingPrs = [810, 811];
+            const siblingA = resolveSiblingLoop("003", "", siblingPrs, 810);
+            const siblingB = resolveSiblingLoop("003", "", siblingPrs, 811);
+            if (siblingA !== "003-A" || siblingB !== "003-B" || siblingA === siblingB) {
+              throw new Error(
+                "Lineage regression failed: siblings must be 003-A and 003-B without collision"
+              );
+            }
+            core.info("PASS: two children of parent 002 receive 003-A and 003-B without collision");
+
+            // Idempotency regression: processing the same PR twice updates its
+            // existing lineage row instead of appending a duplicate.
+            const once = upsertLineageEntry(
+              [{ pr: 726, loop: "001" }, { pr: 728, loop: "002" }],
+              810,
+              siblingA
+            );
+            const twice = upsertLineageEntry(once, 810, siblingA);
+            if (
+              twice.filter(entry => Number(entry.pr) === 810).length !== 1 ||
+              JSON.stringify(twice) !== JSON.stringify(once)
+            ) {
+              throw new Error("Lineage regression failed: rerun created a duplicate entry");
+            }
+            core.info("PASS: re-running workflow keeps one lineage entry; no duplicate");
 
             for (const testCase of regressionCases) {
               const result = resolveParentChain(testCase.chain, testCase.parent);
@@ -122,20 +170,15 @@ jobs:
               const resolved = resolveParentChain(p.chain, parent);
               chain = resolved.ancestors;
               const sibs = await siblings(parent);
-              const idx = sibs.indexOf(pr.number);
-              const letter = String.fromCharCode(65 + Math.max(idx, 0));
-              const base = resolved.nextBase;
-              const parentSuffix = resolved.parentSuffix;
-              myLoop = sibs.length > 1 || parentSuffix
-                ? base + "-" + parentSuffix + letter
-                : base;
+              myLoop = resolveSiblingLoop(
+                resolved.nextBase,
+                resolved.parentSuffix,
+                sibs,
+                pr.number
+              );
             }
 
-            if (!chain.some(e => e.pr === pr.number)) {
-              chain.push({ pr: pr.number, loop: myLoop });
-            } else {
-              chain = chain.map(e => e.pr === pr.number ? { ...e, loop: myLoop } : e);
-            }
+            chain = upsertLineageEntry(chain, pr.number, myLoop);
 
             const rows = chain.map(e =>
               "| " + e.loop + " | #" + e.pr + " | " + (e.pr === pr.number ? "এই pull" : "") + " |"
