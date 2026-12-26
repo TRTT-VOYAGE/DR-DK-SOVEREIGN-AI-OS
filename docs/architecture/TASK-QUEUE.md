@@ -8,8 +8,8 @@
 |---|---|---|---|---|
 | 001 | First operational hand-off: prepare one scoped change on a feature branch, then open/reuse its Draft PR and post the read-back report | NOT TESTED | `dispatch-input` | [Runbook](LOOP-BOSS-RUNBOOK.md) · [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/workflows/loop-boss.yml) |
 | 002 | Verify scheduled execution after this workflow is merged to the default branch | NOT TESTED | `-` | [Runbook](LOOP-BOSS-RUNBOOK.md) |
-| 003 | Verify the manual Owner gate with LOOP_BOSS_OWNER_LOGIN configured | NOT TESTED | `-` | [Workflow](../../.github/workflows/loop-boss.yml) |
-| 004 | Verify that a fork-originated pull request does not trigger this workflow | NOT TESTED | `-` | [Workflow](../../.github/workflows/loop-boss.yml) |
+| 003 | Verify the manual Owner gate with LOOP_BOSS_OWNER_LOGIN configured | NOT TESTED | `-` | [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/workflows/loop-boss.yml) |
+| 004 | Verify that a fork-originated pull request does not trigger this workflow | NOT TESTED | `-` | [Workflow](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/.github/workflows/loop-boss.yml) |
 | 005 | Verify NO WORK exits when no PENDING jobs remain | NOT TESTED | `-` | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 | 006 | Verify one report comment's counts against GitHub PR read-back | NOT TESTED | `-` | [Runbook](LOOP-BOSS-RUNBOOK.md) |
 
