@@ -35,6 +35,8 @@ The repository counts below describe different dated snapshots and different pop
 
 **Inventory HOLD:** Do not call 106 the verified total of all repositories. Do not mix the 104 non-fork census with fork records. The 352-row and 332-row fork sources share 263 repository names; 89 names occur only in the older registry and 69 only in the later CSV. This is a 20-row net difference but a 158-name membership reconciliation. Reconcile each identity, repository ID, upstream, visibility, archive/fork state and inclusion/exclusion reason before claiming a single current total or starting new fork-care work.
 
+**Discovery mirror HOLD:** TheRules public Spider Web graph contains 104 nodes and 771 edges (observed 2026-12-22), consistent with the 104 public non-fork census. Discovery's local config/public_repository_fleet.json and config/gup_104_repository_operating_model.json still record 89 nodes/targets (observed 2026-12-18), and the README showcase is also dated 89. TheRules graph is the newer source snapshot; Discovery's local mirror is stale and must be reconciled in its own Draft PR after its pull_request workflows are reviewed for side effects. Do not claim mirror parity or a complete 104-node Discovery build yet.
+
 Private repositories, private source, credentials, customer records, private memory, personal diary material, and excluded repositories are not included in public inventories or public PR content.
 
 ## 3. Canonical six operating hubs
