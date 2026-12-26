@@ -46,6 +46,28 @@ This is the cohort growth rhythm *inside each stage*. It does not mean creating 
 7. Test the exact head SHA; record PASS, FAIL, SKIPPED and NOT TESTED separately.
 8. Verify both lineage directions and update the evidence ledger before the next cohort.
 
+## Scope crosswalk — keep the different counts separate
+
+These numbers describe different layers and must not be added together or substituted for one another:
+
+| Count / artefact | Meaning | Evidence boundary |
+|---|---|---|
+| **6 hubs** | Six operating/accountability domains: Factory, Governance, CRM, Discovery, Publishing, Presentation. | Six-hub system map records 6 unique hub IDs and 8 documented edges; cross-hub runtime is NOT IMPLEMENTED. |
+| **15 teams** | The 15-team / 15-primary-repository organizational work-team mapping, grouped into five lanes: 2 Command & Governance, 3 Discovery & Planning, 4 Execution & Automation, 1 Evidence & Observability, 5 Product & Domain Pods. | The 2026-12-23 snapshot records 15 unique repository names and 15 unique repository IDs. It is an organizational mapping, not 15 running agents or live integrations. |
+| **15-slot Master Blueprint** | A separate logical topology: 6 hubs, 5 supporting engines and 4 domain/portfolio slots; 14 repository-backed endpoints plus one reserved ALL-LIVE logical module. | It is explicitly distinct from the 15-repository team manifest. |
+| **104 + 2** | Owner-declared target group: 104 public non-fork repositories plus two supplemental support repositories (Workflow Engine and AI Team Platform). | 106 is provisional arithmetic until a current identity-level inventory confirms unique repository IDs and scope. The 104 + 2 census is not the 15-team count. |
+| **Fork ledger** | Fork candidates handled only in P04 through TRTT-OPEN-SOURCE-CONTINUATION. | The later 332-row ledger and older 352-row registry remain unreconciled: 263 shared, 89 older-only, 69 later-only. No full coverage claim. |
+
+**Important cohort distinction:** a separate historical “Batch 2 — 15 repositories” preflight is not the 15-team manifest. That preflight itself records PARTIAL_PREFLIGHT_RECORDED, no base SHAs captured, licence review incomplete, full source review incomplete, tests not run and gate decision NOT VERIFIED. Do not reuse it as proof that the 15 teams or 104 + 2 group are fully onboarded.
+
+### Source records for the pool gates
+
+- Six-hub topology and charter: loop-boss/architecture/six-hub-system-map.json and six-hub-responsibility-charter.md on Mother #682's Draft branch.
+- 15-team map: loop-boss/architecture/diamond-king-15-repository-team.json, DIAMOND-KING-15-TEAM-REPOSITORY-MAPPING.md, and DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md.
+- 104 + 2 and inventory blockers: Mother #682 and its 2026-12-24 inventory evidence; current 436-record snapshot is not a full current-state or historical-content audit.
+- Fork reconciliation: CORE #719 and Open Source Continuation Mother #17/#19; identity-level and licence/provenance checks remain separate gates.
+- Serial evidence: CORE #682 register and S19–S24 loop evidence PRs.
+
 ## Five named Draft PR pools — visible from Trigger 6
 
 The bridge metaphor is the naming system for real, bounded work PRs. Pool names are stable labels; they are not separate repositories, autonomous workers, or permission to merge.
