@@ -107,16 +107,16 @@
 
   <text x="90" y="1280" class="section">TEN GOVERNANCE &amp; DELIVERY LAYERS</text>
   <g>
-    <rect x="90" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="112" y="1337" class="layernum">01</text><text x="158" y="1337" class="layername">GIANT BRIDGE</text><text x="158" y="1359" class="layerdesc">THE RULES · policy and authority</text>
-    <rect x="550" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="572" y="1337" class="layernum">02</text><text x="618" y="1337" class="layername">THREE MOTHER BRIDGES</text><text x="618" y="1359" class="layerdesc">Protected coordination anchors</text>
-    <rect x="1010" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="1032" y="1337" class="layernum">03</text><text x="1078" y="1337" class="layername">MEDIUM BRIDGE</text><text x="1078" y="1359" class="layerdesc">CORE + Queue · coordination</text>
-    <rect x="1470" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="1492" y="1337" class="layernum">04</text><text x="1538" y="1337" class="layername">SMALL BRIDGES</text><text x="1538" y="1359" class="layerdesc">Focused Child PRs</text>
-    <rect x="1930" y="1310" width="380" height="66" rx="12" class="teamcard"/><text x="1952" y="1337" class="layernum">05</text><text x="1998" y="1337" class="layername">GHAT</text><text x="1998" y="1359" class="layerdesc">Owner decision gate</text>
-    <rect x="90" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="112" y="1417" class="layernum">06</text><text x="158" y="1417" class="layername">ROAD</text><text x="158" y="1439" class="layerdesc">Approved change path</text>
-    <rect x="550" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="572" y="1417" class="layernum">07</text><text x="618" y="1417" class="layername">VEHICLE</text><text x="618" y="1439" class="layerdesc">Code and tools</text>
-    <rect x="1010" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="1032" y="1417" class="layernum">08</text><text x="1078" y="1417" class="layername">HOUSE</text><text x="1078" y="1439" class="layerdesc">Repository source of truth</text>
-    <rect x="1470" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="1492" y="1417" class="layernum">09</text><text x="1538" y="1417" class="layername">STAIRS</text><text x="1538" y="1439" class="layerdesc">Step-by-step internal layers</text>
-    <rect x="1930" y="1390" width="380" height="66" rx="12" class="teamcard"/><text x="1952" y="1417" class="layernum">10</text><text x="1998" y="1417" class="layername">SPIDER WEB</text><text x="1998" y="1439" class="layerdesc">Verified reference links</text>
+    <rect x="90" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="112" y="1337" class="layernum">I</text><text x="158" y="1337" class="layername">GIANT BRIDGE</text><text x="158" y="1359" class="layerdesc">THE RULES · policy and authority</text>
+    <rect x="550" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="572" y="1337" class="layernum">II</text><text x="618" y="1337" class="layername">THREE MOTHER BRIDGES</text><text x="618" y="1359" class="layerdesc">Protected coordination anchors</text>
+    <rect x="1010" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="1032" y="1337" class="layernum">III</text><text x="1078" y="1337" class="layername">MEDIUM BRIDGE</text><text x="1078" y="1359" class="layerdesc">CORE + Queue · coordination</text>
+    <rect x="1470" y="1310" width="430" height="66" rx="12" class="teamcard"/><text x="1492" y="1337" class="layernum">IV</text><text x="1538" y="1337" class="layername">SMALL BRIDGES</text><text x="1538" y="1359" class="layerdesc">Focused Child PRs</text>
+    <rect x="1930" y="1310" width="380" height="66" rx="12" class="teamcard"/><text x="1952" y="1337" class="layernum">V</text><text x="1998" y="1337" class="layername">GHAT</text><text x="1998" y="1359" class="layerdesc">Owner decision gate</text>
+    <rect x="90" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="112" y="1417" class="layernum">VI</text><text x="158" y="1417" class="layername">ROAD</text><text x="158" y="1439" class="layerdesc">Approved change path</text>
+    <rect x="550" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="572" y="1417" class="layernum">VII</text><text x="618" y="1417" class="layername">VEHICLE</text><text x="618" y="1439" class="layerdesc">Code and tools</text>
+    <rect x="1010" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="1032" y="1417" class="layernum">VIII</text><text x="1078" y="1417" class="layername">HOUSE</text><text x="1078" y="1439" class="layerdesc">Repository source of truth</text>
+    <rect x="1470" y="1390" width="430" height="66" rx="12" class="teamcard"/><text x="1492" y="1417" class="layernum">IX</text><text x="1538" y="1417" class="layername">STAIRS</text><text x="1538" y="1439" class="layerdesc">Step-by-step internal layers</text>
+    <rect x="1930" y="1390" width="380" height="66" rx="12" class="teamcard"/><text x="1952" y="1417" class="layernum">X</text><text x="1998" y="1417" class="layername">SPIDER WEB</text><text x="1998" y="1439" class="layerdesc">Verified reference links</text>
   </g>
 
   <g>
