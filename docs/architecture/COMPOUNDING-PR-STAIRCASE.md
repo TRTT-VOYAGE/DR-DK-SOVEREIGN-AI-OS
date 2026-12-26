@@ -2,14 +2,9 @@
 
 **DRAFT DESIGN ONLY — NO MERGE — NO LIVE / DEPLOYMENT CHANGE**
 
-This diagram contains exactly **21 responsibility slots**: 6 Hub slots (H01–H06) and 15 Team slots (T01–T15). A repository may appear in both layers because those are separate responsibilities, not duplicate slots.
+Exactly **21 responsibility slots**: 6 Hub slots (H01–H06) and 15 Team slots (T01–T15). A repository may appear in both layers because those are separate responsibilities, not duplicate slots.
 
-<table>
-<tr>
-<td align="center"><strong>PNG preview</strong><br><img src="COMPOUNDING-PR-STAIRCASE.png" alt="21 Repo-side slot map PNG" width="100%"></td>
-<td align="center"><strong>SVG source</strong><br><img src="COMPOUNDING-PR-STAIRCASE.svg" alt="21 Repo-side slot map SVG" width="100%"></td>
-</tr>
-</table>
+![21 Repo-side slot map](COMPOUNDING-PR-STAIRCASE.svg)
 
 ## Five shared-repository responsibility links
 
