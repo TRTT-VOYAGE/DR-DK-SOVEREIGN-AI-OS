@@ -49,7 +49,7 @@
 <text x="112" y="773" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T01</text>
 <text x="112" y="810" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Repository Discovery &amp; Radar</text>
 <text x="112" y="851" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="500" fill="#b7c5d8" text-anchor="start">TRTT-LOOP-BOSS-DISCOVERY</text>
-<text x="112" y="938" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H04</text>
+<text x="112" y="938" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H04</text>
 <g filter="url(#shadow)"><rect x="640" y="735" width="500" height="215" rx="20" fill="#132d49" stroke="#71d7e8" stroke-width="3"/></g>
 <text x="662" y="773" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T02</text>
 <text x="662" y="810" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Graph Integrity &amp; Relationship Audit</text>
@@ -67,7 +67,7 @@
 <text x="662" y="1043" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T05</text>
 <text x="662" y="1080" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Repository Preflight &amp; Policy Check</text>
 <text x="662" y="1121" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="500" fill="#b7c5d8" text-anchor="start">TheRules</text>
-<text x="662" y="1208" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H02</text>
+<text x="662" y="1208" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H02</text>
 <g filter="url(#shadow)"><rect x="1190" y="1005" width="500" height="215" rx="20" fill="#132d49" stroke="#71d7e8" stroke-width="3"/></g>
 <text x="1212" y="1043" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T06</text>
 <text x="1212" y="1080" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Child PR Contract &amp; Acceptance</text>
@@ -76,7 +76,7 @@
 <text x="112" y="1313" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T07</text>
 <text x="112" y="1350" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Website, Blog &amp; Publishing</text>
 <text x="112" y="1391" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="500" fill="#b7c5d8" text-anchor="start">TRTT-Voyage-Publishing-Website</text>
-<text x="112" y="1478" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H05</text>
+<text x="112" y="1478" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H05</text>
 <g filter="url(#shadow)"><rect x="640" y="1275" width="500" height="215" rx="20" fill="#132d49" stroke="#71d7e8" stroke-width="3"/></g>
 <text x="662" y="1313" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T08</text>
 <text x="662" y="1350" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Publishing Workflow &amp; Public Reach</text>
@@ -95,7 +95,7 @@
 <text x="662" y="1583" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T11</text>
 <text x="662" y="1620" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">CRM &amp; Customer Workflow</text>
 <text x="662" y="1661" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="500" fill="#b7c5d8" text-anchor="start">TRTT-LOOP-BOSS-CRM</text>
-<text x="662" y="1748" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H03</text>
+<text x="662" y="1748" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H03</text>
 <g filter="url(#shadow)"><rect x="1190" y="1545" width="500" height="215" rx="20" fill="#132d49" stroke="#71d7e8" stroke-width="3"/></g>
 <text x="1212" y="1583" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T12</text>
 <text x="1212" y="1620" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">EPM / ERP &amp; Business Utility Workflow</text>
@@ -109,7 +109,7 @@
 <text x="662" y="1853" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T14</text>
 <text x="662" y="1890" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Central Scheduler &amp; Task Controller</text>
 <text x="662" y="1931" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="500" fill="#b7c5d8" text-anchor="start">TRTT-LOOP-BOSS-CORE</text>
-<text x="662" y="2018" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H01</text>
+<text x="662" y="2018" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#f4c76a" text-anchor="start">Shared Hub role: H01</text>
 <g filter="url(#shadow)"><rect x="1190" y="1815" width="500" height="215" rx="20" fill="#132d49" stroke="#71d7e8" stroke-width="3"/></g>
 <text x="1212" y="1853" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="#71d7e8" text-anchor="start">T15</text>
 <text x="1212" y="1890" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f6fb" text-anchor="start">Evidence &amp; Owner Decision Gate</text>
