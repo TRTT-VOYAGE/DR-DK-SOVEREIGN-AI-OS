@@ -1,0 +1,98 @@
+name: Mobile Triage Report (Report Only)
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: mobile-triage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    name: Classify PR risk for mobile review
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build mobile triage summary
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const summary = core.summary;
+            const addRow = (label, value) => summary.addTable([[{data: label, header: true}, String(value)]]);
+            summary.addHeading('Mobile PR Triage', 2);
+            summary.addRaw('**Report-only:** this workflow does not approve, reject, label, comment on, or block the pull request. Human Owner review remains authoritative.').addEOL();
+
+            if (!pr || !pr.number) {
+              summary.addRaw('PR metadata unavailable; risk classification not produced.').addEOL();
+              await summary.write();
+              core.warning('PR metadata unavailable; report-only triage skipped.');
+              return;
+            }
+
+            try {
+              const files = await github.paginate(
+                github.rest.pulls.listFiles,
+                { owner: context.repo.owner, repo: context.repo.repo, pull_number: pr.number, per_page: 100 }
+              );
+
+              const additions = files.reduce((n, f) => n + (f.additions || 0), 0);
+              const deletions = files.reduce((n, f) => n + (f.deletions || 0), 0);
+              const changedLines = additions + deletions;
+              const paths = files.map(f => f.filename);
+              const protectedPath = p =>
+                /^\.github\/(workflows|actions)\//i.test(p) ||
+                /(^|\/)(\.env(?:\..*)?|secrets?[^/]*|.*(?:credential|private[-_]?key|token)[^/]*)$/i.test(p) ||
+                /(^|\/)(package\.json|package-lock\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|requirements[^/]*\.txt|pyproject\.toml|poetry\.lock|pipfile(?:\.lock)?|cargo\.(?:toml|lock)|go\.mod|go\.sum)$/i.test(p) ||
+                /(^|\/)(auth|security|permissions)(\/|$)/i.test(p);
+
+              const highPaths = paths.filter(protectedPath);
+              let risk = 'LOW';
+              let reasons = ['No high-risk path or size threshold detected.'];
+
+              if (highPaths.length) {
+                risk = 'HIGH';
+                reasons = ['Sensitive workflow, security, credential, or dependency-related paths changed.'];
+              } else if (changedLines >= 300 || files.length >= 15 || deletions >= 100) {
+                risk = 'MEDIUM';
+                reasons = ['Large or broad change; inspect the full diff and deletions carefully.'];
+              }
+
+              const riskLabel = risk === 'HIGH' ? 'HIGH — careful Owner review' :
+                risk === 'MEDIUM' ? 'MEDIUM — expanded review recommended' :
+                'LOW — routine review still required';
+
+              summary.addTable([
+                [{data: 'Field', header: true}, {data: 'Result', header: true}],
+                ['PR', '#' + pr.number],
+                ['Risk', riskLabel],
+                ['Files changed', files.length],
+                ['Additions', additions],
+                ['Deletions', deletions],
+                ['Changed lines (additions + deletions)', changedLines],
+                ['Base → head', (pr.base && pr.base.ref || 'unknown') + ' → ' + (pr.head && pr.head.ref || 'unknown')]
+              ]);
+              summary.addHeading('Why this classification', 3);
+              for (const reason of reasons) summary.addListItem(reason);
+              if (highPaths.length) {
+                summary.addHeading('High-risk paths detected', 3);
+                for (const path of highPaths.slice(0, 20)) summary.addListItem('`' + path + '`');
+                if (highPaths.length > 20) summary.addRaw('…and ' + (highPaths.length - 20) + ' more.').addEOL();
+              }
+              summary.addHeading('Changed files (first 30)', 3);
+              for (const file of files.slice(0, 30)) {
+                summary.addListItem('`' + file.filename + '` — +' + file.additions + ' / -' + file.deletions + (file.status === 'removed' ? ' (deleted)' : ''));
+              }
+              if (files.length > 30) summary.addRaw('…and ' + (files.length - 30) + ' more files.').addEOL();
+              summary.addRaw('**Decision boundary:** this is a triage signal, not an approval or security verdict. LOW does not mean safe; HIGH does not mean rejected. No label is treated as Owner approval.').addEOL();
+              await summary.write();
+            } catch (error) {
+              summary.addHeading('Triage unavailable', 3);
+              summary.addRaw('GitHub changed-file evidence could not be retrieved. No risk level is asserted; review the PR manually.').addEOL();
+              await summary.write();
+              core.warning('Mobile triage could not retrieve changed-file evidence: ' + error.message);
+            }
