@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1180" viewBox="0 0 1440 1180" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1440" viewBox="0 0 1440 1440" role="img" aria-labelledby="title desc">
 <title id="title">DIAMOND KING — Six Hubs, Fifteen Teams, 104 plus 2, Fork Loop</title>
 <desc id="desc">The ordered draft-only architecture: first establish six operating hub diagrams, then assign fifteen teams, then onboard the 104 public non-fork repositories plus two supplemental support repositories, and finally route the reconciled fork population through TRTT Open Source Continuation into LOOP BOSS CORE. Every stage is gated by fresh inventory, permissions, repository instructions, Draft PR evidence and exact-head tests. Fork inventory reconciliation and privacy audit remain explicit gates.</desc>
 <defs>
@@ -44,9 +44,25 @@
 <text x="180" y="905" class="body">→ Draft evidence + lineage → LOOP BOSS CORE task routing and controlled loop.</text>
 <text x="180" y="935" class="small">Do not mix fork counts with 104 + 2; reconcile the 332 and older 352 records before declaring full coverage.</text>
 
-<rect x="70" y="1000" width="1300" height="115" rx="18" fill="#10263a" stroke="#42d5e8" stroke-width="2"/>
-<text x="100" y="1040" class="head">EVERY STAGE RESTARTS FROM ZERO</text>
-<text x="100" y="1075" class="body">Inventory → identity &amp; permissions → repo rules → First-Step Gate → Draft PR → exact-SHA tests → two-way lineage read-back</text>
-<text x="100" y="1100" class="small">1 → 2 → 4 → 8 → 16 → 32 is the compounding cohort rhythm inside each approved stage — not a completion claim.</text>
-<text x="1370" y="1155" text-anchor="end" class="small">DRAFT ONLY • OWNER-ONLY MERGE • NO LIVE ACTIVATION</text>
+<text x="70" y="1015" class="head">FIVE NAMED DRAFT PR POOLS — GITHUB TITLES FOLLOW THESE NAMES</text>
+<rect x="70" y="1040" width="244" height="190" rx="14" class="panel"/>
+<text x="88" y="1080" class="head">P01 · BRIDGE</text>
+<text x="88" y="1120" class="body">Six hubs</text><text x="88" y="1150" class="small">Six diagrams</text><text x="88" y="1180" class="small">Foundation &amp; rules</text>
+<rect x="332" y="1040" width="244" height="190" rx="14" class="panel"/>
+<text x="350" y="1080" class="head">P02 · SPAN</text>
+<text x="350" y="1120" class="body">15 teams</text><text x="350" y="1150" class="small">Handoffs &amp; owners</text><text x="350" y="1180" class="small">Responsibility map</text>
+<rect x="594" y="1040" width="244" height="190" rx="14" class="panel"/>
+<text x="612" y="1080" class="head">P03 · STAIR</text>
+<text x="612" y="1120" class="body">104 + 2 repos</text><text x="612" y="1150" class="small">Verified cohorts</text><text x="612" y="1180" class="small">Staged onboarding</text>
+<rect x="856" y="1040" width="244" height="190" rx="14" class="panel"/>
+<text x="874" y="1080" class="head">P04 · SPIDER WEB</text>
+<text x="874" y="1120" class="body">Fork intake</text><text x="874" y="1150" class="small">Upstream &amp; licence</text><text x="874" y="1180" class="small">Privacy &amp; lineage</text>
+<rect x="1118" y="1040" width="252" height="190" rx="14" class="panel"/>
+<text x="1136" y="1080" class="head">P05 · LOOP</text>
+<text x="1136" y="1120" class="body">S01-first checks</text><text x="1136" y="1150" class="small">Exact-SHA evidence</text><text x="1136" y="1180" class="small">Checkpoint &amp; repair</text>
+<rect x="70" y="1260" width="1300" height="120" rx="18" fill="#10263a" stroke="#42d5e8" stroke-width="2"/>
+<text x="100" y="1300" class="head">EVERY STAGE RESTARTS FROM ZERO</text>
+<text x="100" y="1335" class="body">Inventory → identity &amp; permissions → repo rules → First-Step Gate → Draft PR → exact-SHA tests → two-way lineage read-back</text>
+<text x="100" y="1360" class="small">1 → 2 → 4 → 8 → 16 → 32 is a verified-work rhythm, never a quota. Trigger 6 begins pool-labelled child PRs only when useful tasks pass their gates.</text>
+<text x="1370" y="1420" text-anchor="end" class="small">DRAFT ONLY • OWNER-ONLY MERGE • NO LIVE ACTIVATION</text>
 </svg>
