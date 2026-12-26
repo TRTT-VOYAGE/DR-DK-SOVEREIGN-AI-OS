@@ -1,0 +1,105 @@
+name: Loop Lineage
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+jobs:
+  lineage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const body = pr.body || "";
+            const match = body.match(/Parent-Loop:\s*#(\d+)/i);
+            const parent = match ? Number(match[1]) : null;
+            const marker = "<!-- loop-lineage -->";
+
+            async function getData(num) {
+              const comments = await github.paginate(
+                github.rest.issues.listComments,
+                { ...context.repo, issue_number: num }
+              );
+              const found = comments.find(c => c.body.includes(marker));
+              if (!found) return { chain: [], commentId: null };
+              const json = found.body.match(/<!-- lineage-json: (.*) -->/);
+              return {
+                chain: json ? JSON.parse(json[1]) : [],
+                commentId: found.id
+              };
+            }
+
+            async function siblings(parentNum) {
+              const prs = await github.paginate(
+                github.rest.pulls.list,
+                { ...context.repo, state: "all", per_page: 100 }
+              );
+              return prs
+                .filter(p => new RegExp(`Parent-Loop:\\s*#${parentNum}\\b`, "i").test(p.body || ""))
+                .sort((a, b) => a.number - b.number)
+                .map(p => p.number);
+            }
+
+            let chain = [];
+            let myLoop = "001";
+
+            if (parent) {
+              const p = await getData(parent);
+              chain = p.chain;
+              if (!chain.length) chain = [{ pr: parent, loop: "001" }];
+              const parentLoop = chain.length ? chain[chain.length - 1].loop : "001";
+              const depth = chain.length + 1;
+              const sibs = await siblings(parent);
+              const idx = sibs.indexOf(pr.number);
+              const letter = String.fromCharCode(65 + Math.max(idx, 0));
+              const base = String(depth).padStart(3, "0");
+              const parentSuffix = parentLoop.includes("-") ? parentLoop.split("-")[1] : "";
+              myLoop = sibs.length > 1 || parentSuffix
+                ? `${base}-${parentSuffix}${letter}`
+                : base;
+            }
+
+            if (!chain.some(e => e.pr === pr.number)) {
+              chain.push({ pr: pr.number, loop: myLoop });
+            } else {
+              chain = chain.map(e => e.pr === pr.number ? { ...e, loop: myLoop } : e);
+            }
+
+            const rows = chain.map(e =>
+              `| ${e.loop} | #${e.pr} | ${e.pr === pr.number ? "এই pull" : ""} |`
+            ).join("\n");
+
+            const text = `${marker}
+            <!-- lineage-json: ${JSON.stringify(chain)} -->
+            ## Loop Lineage
+            | Loop | Pull | Note |
+            | --- | --- | --- |
+            ${rows}
+
+            Parent: ${parent ? "#" + parent : "none"}
+            Chain: ${chain.map(e => e.loop + " (#" + e.pr + ")").join(" -> ")}`;
+
+            for (const e of chain) {
+              const old = await getData(e.pr);
+              if (old.commentId) {
+                await github.rest.issues.updateComment({
+                  ...context.repo, comment_id: old.commentId, body: text
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  ...context.repo, issue_number: e.pr, body: text
+                });
+              }
+            }
+
+            await github.rest.issues.addLabels({
+              ...context.repo,
+              issue_number: pr.number,
+              labels: ["loop-" + myLoop]
+            }).catch(() => {});
