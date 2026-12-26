@@ -10,6 +10,23 @@
 
 </div>
 
+
+## 🕸️ TRTT-VOYAGE — Spider Web Loop Master Map
+
+<div align="center">
+
+<a href="docs/spider-web-loop.svg">
+  <img src="docs/spider-web-loop.svg" alt="TRTT-VOYAGE Spider Web Loop master map — 438 repository leaves, six hubs, fifteen teams, and human-owner governance" width="88%" />
+</a>
+
+**438 REPOSITORY LEAVES · SIX HUBS · FIFTEEN TEAMS**
+
+*Architecture and operating concept. Diagram counts do not independently verify repository connectivity or live automation.*
+
+[Open the full-size Spider Web Loop SVG](docs/spider-web-loop.svg) · [Read the design and governance notes](docs/spider-web-loop.md)
+
+</div>
+
 # A LESSON FOR EVERYONE WHO TREATS AI LIKE AN EMPLOYEE
 
 ## AI is capable. Human responsibility is non-transferable.
