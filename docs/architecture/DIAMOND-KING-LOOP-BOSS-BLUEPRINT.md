@@ -1,4 +1,4 @@
-![LOOP BOSS and DIAMOND KING blueprint: six operating hubs; fifteen repository-backed team cells arranged across six work loops; the ten layers—Giant Bridge, Three Mother Bridges, Medium Bridge, Small Bridges, Ghat, Road, Vehicle, House, Stairs, and Spider Web; Green Zone and Red Zone; Second Boatman, Loop Brake, and Metrics Ledger. Status: DRAFT — NOT TESTED.](../assets/diamond-king-loop-boss-blueprint-v1.svg)
+![LOOP BOSS and DIAMOND KING blueprint: six operating hubs; fifteen repository-backed team cells arranged across six work loops; the ten layers—Giant Bridge, Three Mother Bridges, Medium Bridge, Small Bridges, Ghat, Road, Vehicle, House, Stairs, and Spider Web; Green Zone and Red Zone; Second Boatman, Loop Brake, and Metrics Ledger. Status: DRAFT — NOT TESTED.](assets/diamond-king-loop-boss-blueprint-v1.svg)
 
 # LOOP BOSS — DIAMOND KING
 ## Six-Hub Governance and Fifteen-Team Blueprint
@@ -120,10 +120,10 @@ The SVG is a design, not proof of live automation. The hub and team maps establi
 
 ## Source records
 
-- [Six-hub / fifteen-slot Master Blueprint](../../loop-boss/architecture/MASTER-BLUEPRINT-100-PERCENT.md)
-- [Owner-approved fifteen-team repository mapping](../../loop-boss/architecture/DIAMOND-KING-15-TEAM-REPOSITORY-MAPPING.md)
-- [Fifteen-team topology and operating lanes](../../loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md)
-- [Owner-approved public fifteen-repository manifest](../../evidence/spider-web-15-repo/pilot-manifest.json)
-- [LOOP BOSS operating contract](../../governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md)
+- [Six-hub / fifteen-slot Master Blueprint](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/architecture/MASTER-BLUEPRINT-100-PERCENT.md)
+- [Owner-approved fifteen-team repository mapping](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/architecture/DIAMOND-KING-15-TEAM-REPOSITORY-MAPPING.md)
+- [Fifteen-team topology and operating lanes](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md)
+- [Owner-approved public fifteen-repository manifest](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/evidence/spider-web-15-repo/pilot-manifest.json)
+- [LOOP BOSS operating contract](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md)
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.**
