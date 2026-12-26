@@ -1,0 +1,31 @@
+name: Permanent Mother Task Pool Validation
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "spider-web/mother-task-pool/**"
+      - ".github/workflows/mother-task-pool-validation.yml"
+  push:
+    branches: ["feat/**"]
+    paths:
+      - "spider-web/mother-task-pool/**"
+      - ".github/workflows/mother-task-pool-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mother-task-pool-validation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-mother-task-pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate task registry and append-only event chain
+        run: python spider-web/mother-task-pool/validate_task_pool.py
+      - name: Run Mother Task Pool regression tests
+        run: python -m unittest discover -s spider-web/mother-task-pool -p "test_*.py" -v

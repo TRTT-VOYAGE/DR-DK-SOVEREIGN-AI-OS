@@ -1,0 +1,1324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trttvoyage.com/schemas/diamond-king-loop-mother-task-pool.schema.json",
+  "title": "DIAMOND KING LOOP Permanent Mother Task Pool",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "promotion_id",
+    "mother_pr_policy",
+    "target_repositories",
+    "mission_tracks",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "promotion_id": {
+      "type": "string",
+      "pattern": "^T-[0-9]{1,2}$"
+    },
+    "mother_pr_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "never_merge",
+        "never_close",
+        "branch_is_permanent",
+        "children_branch_from_default"
+      ],
+      "properties": {
+        "never_merge": {
+          "const": true
+        },
+        "never_close": {
+          "const": true
+        },
+        "branch_is_permanent": {
+          "const": true
+        },
+        "children_branch_from_default": {
+          "const": true
+        },
+        "mother_pr_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      }
+    },
+    "target_repositories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+      }
+    },
+    "mission_tracks": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "track_id",
+          "title",
+          "goal",
+          "status"
+        ],
+        "properties": {
+          "track_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "goal": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "QUEUED",
+              "ACTIVE",
+              "BLOCKED",
+              "DONE"
+            ]
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "title",
+          "mission_track",
+          "repository",
+          "status",
+          "gate_status",
+          "priority",
+          "generation",
+          "depends_on",
+          "owner_brief",
+          "acceptance_criteria",
+          "evidence_refs",
+          "next_action",
+          "pr_url",
+          "head_sha"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^DKLP-[0-9]{4}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "mission_track": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+          },
+          "status": {
+            "enum": [
+              "QUEUED",
+              "ACTIVE",
+              "BLOCKED",
+              "WAITING_FOR_OWNER",
+              "WAITING_FOR_MERGE",
+              "DONE",
+              "CANCELLED"
+            ]
+          },
+          "gate_status": {
+            "enum": [
+              "NOT_RUN",
+              "PASS",
+              "FAIL",
+              "BLOCKED",
+              "NOT_VERIFIED"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^DKLP-[0-9]{4}$"
+            }
+          },
+          "parent_task_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^DKLP-[0-9]{4}$"
+          },
+          "owner_brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pr_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "parent_pr_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "head_sha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "created_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "updated_on": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "inventory_boundary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compounding_pr_rules": {
+      "type": "object",
+      "description": "Owner-governed compounding PR generation policy.",
+      "additionalProperties": true
+    },
+    "spider_web_linking_contract": {
+      "type": "object",
+      "description": "Owner-defined Spider Web navigation and cross-repository PR-reference contract centered on Mother PR #682.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "purpose",
+        "center",
+        "node_definition",
+        "edge_definition",
+        "rules",
+        "reference_format",
+        "notification_semantics",
+        "registry_requirements",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "center": {
+          "type": "object",
+          "required": [
+            "repository",
+            "mother_pr_number",
+            "mother_pr_url",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+            },
+            "mother_pr_number": {
+              "const": 682
+            },
+            "mother_pr_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
+            }
+          }
+        },
+        "node_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "edge_definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "reference_format": {
+          "type": "object",
+          "required": [
+            "mother",
+            "parent",
+            "child"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mother": {
+              "type": "string",
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682"
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "child": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "notification_semantics": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registry_requirements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "loop_cycle_contract": {
+      "type": "object",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "purpose",
+        "center",
+        "cycle_completion",
+        "steps",
+        "promotion_control",
+        "repository_rules",
+        "exhaustion",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "center": {
+          "type": "object",
+          "required": [
+            "repository",
+            "mother_pr_number",
+            "mother_pr_url",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+            },
+            "mother_pr_number": {
+              "const": 682
+            },
+            "mother_pr_url": {
+              "const": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+            },
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
+            }
+          }
+        },
+        "cycle_completion": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "name",
+              "action"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "name": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "promotion_control": {
+          "type": "object",
+          "required": [
+            "next_cycle_requires_exact_owner_command",
+            "automatic_repeat",
+            "autonomous_infinite_execution",
+            "stop_after_step_4",
+            "resume_at_step",
+            "do_not_start_next_cycle_without_owner_command"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "next_cycle_requires_exact_owner_command": {
+              "const": "CONTINUE"
+            },
+            "automatic_repeat": {
+              "const": false
+            },
+            "autonomous_infinite_execution": {
+              "const": false
+            },
+            "stop_after_step_4": {
+              "const": true
+            },
+            "resume_at_step": {
+              "const": 1
+            },
+            "do_not_start_next_cycle_without_owner_command": {
+              "const": true
+            }
+          }
+        },
+        "repository_rules": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "string"
+          }
+        },
+        "exhaustion": {
+          "type": "object",
+          "required": [
+            "condition",
+            "action"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "condition": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            }
+          }
+        },
+        "truth_boundary": {
+          "type": "string"
+        }
+      }
+    },
+    "gpu_batch_contract": {
+      "type": "object",
+      "description": "Owner-defined GPU STYLE parallel repository batch execution policy with a maximum of 15 repositories and per-repository failure isolation.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "name",
+        "purpose",
+        "center",
+        "batch_limit",
+        "execution_model",
+        "uniform_work_package",
+        "failure_isolation",
+        "batch_reporting",
+        "safety_constraints",
+        "relation_to_loop_cycle",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "const": "GPU STYLE — parallel repository batch execution"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "center": {
+          "type": "object",
+          "required": [
+            "repository",
+            "mother_pr_number",
+            "mother_pr_url",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^TRTT-VOYAGE/[A-Za-z0-9_.-]+$"
+            },
+            "mother_pr_number": {
+              "const": 682
+            },
+            "mother_pr_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
+            }
+          }
+        },
+        "batch_limit": {
+          "type": "object",
+          "required": [
+            "max_repositories",
+            "minimum_repositories",
+            "apply_only_to_verified_eligible_repositories"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_repositories": {
+              "const": 15
+            },
+            "minimum_repositories": {
+              "const": 1
+            },
+            "apply_only_to_verified_eligible_repositories": {
+              "const": true
+            }
+          }
+        },
+        "execution_model": {
+          "const": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK"
+        },
+        "uniform_work_package": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "failure_isolation": {
+          "type": "object",
+          "required": [
+            "blocked_repository_does_not_stop_batch",
+            "mark_blocked_in_mother_ledger",
+            "continue_other_eligible_repositories",
+            "preserve_blocker_reason_and_required_resolution",
+            "retry_only_after_blocker_resolution_or_owner_direction"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "blocked_repository_does_not_stop_batch": {
+              "const": true
+            },
+            "mark_blocked_in_mother_ledger": {
+              "const": true
+            },
+            "continue_other_eligible_repositories": {
+              "const": true
+            },
+            "preserve_blocker_reason_and_required_resolution": {
+              "const": true
+            },
+            "retry_only_after_blocker_resolution_or_owner_direction": {
+              "const": true
+            }
+          }
+        },
+        "batch_reporting": {
+          "type": "object",
+          "required": [
+            "report_once_after_batch",
+            "include_completed_blocked_skipped_and_remaining_counts",
+            "include_each_repository_and_pr_link",
+            "include_lineage_gates_checks_evidence_and_blocker_reasons"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "report_once_after_batch": {
+              "const": true
+            },
+            "include_completed_blocked_skipped_and_remaining_counts": {
+              "const": true
+            },
+            "include_each_repository_and_pr_link": {
+              "const": true
+            },
+            "include_lineage_gates_checks_evidence_and_blocker_reasons": {
+              "const": true
+            }
+          }
+        },
+        "safety_constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "relation_to_loop_cycle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pr_staircase_contract": {
+      "type": "object",
+      "description": "Owner's evidence-gated five-stage PR lifecycle. Stage 4 requires review and test PASS evidence; merge is Owner-only.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "name",
+        "purpose",
+        "stages",
+        "rules",
+        "failure_recovery",
+        "mother_ledger_fields",
+        "eligibility_gate",
+        "assistant_boundary",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "const": "Owner PR Staircase — evidence-gated five-stage lifecycle"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": [
+              "stage",
+              "status",
+              "requirements"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "stage": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirements": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "failure_recovery": {
+          "type": "object",
+          "required": [
+            "review_fail",
+            "test_fail",
+            "retest_required"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "review_fail": {
+              "type": "string"
+            },
+            "test_fail": {
+              "type": "string"
+            },
+            "retest_required": {
+              "const": true
+            }
+          }
+        },
+        "mother_ledger_fields": {
+          "type": "array",
+          "minItems": 15,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "eligibility_gate": {
+          "type": "object",
+          "required": [
+            "review_must_be_complete",
+            "tests_must_pass",
+            "evidence_required",
+            "not_tested_is_eligible",
+            "fail_is_eligible"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "review_must_be_complete": {
+              "const": true
+            },
+            "tests_must_pass": {
+              "const": true
+            },
+            "evidence_required": {
+              "const": true
+            },
+            "not_tested_is_eligible": {
+              "const": false
+            },
+            "fail_is_eligible": {
+              "const": false
+            }
+          }
+        },
+        "assistant_boundary": {
+          "type": "object",
+          "required": [
+            "maximum_stage",
+            "stop_at_stage_4",
+            "may_merge",
+            "owner_controls_stage_5"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "maximum_stage": {
+              "const": 4
+            },
+            "stop_at_stage_4": {
+              "const": true
+            },
+            "may_merge": {
+              "const": false
+            },
+            "owner_controls_stage_5": {
+              "const": true
+            }
+          }
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "bridge_setu_contract_ref": {
+      "const": "spider_web_loop_contract"
+    },
+    "spider_web_loop_contract": {
+      "type": "object",
+      "description": "Canonical integrated four-step Spider Web LOOP: Bridge, evidence-gated Staircase, bidirectional Web, and next-repository Loop.",
+      "required": [
+        "version",
+        "owner_instruction_date",
+        "name",
+        "purpose",
+        "mother_pillar",
+        "steps",
+        "completion",
+        "generation_order",
+        "mother_ledger_fields",
+        "batch_and_cycle_controls",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner_instruction_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "const": "Unified Spider Web LOOP — Bridge + Staircase + Web + Next-Repository Loop"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mother_pillar": {
+          "type": "object",
+          "required": [
+            "repository",
+            "pr_number",
+            "reference",
+            "url",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+            },
+            "pr_number": {
+              "const": 682
+            },
+            "reference": {
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE#682"
+            },
+            "url": {
+              "const": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
+            },
+            "policy": {
+              "const": "OPEN / NEVER MERGE / NEVER CLOSE"
+            }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "name",
+              "requirements"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "completion": {
+          "type": "object",
+          "required": [
+            "onboarded_status",
+            "onboarded_only_when",
+            "incomplete_status",
+            "blocked_status",
+            "rule"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "onboarded_status": {
+              "const": "ONBOARDED"
+            },
+            "onboarded_only_when": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "string"
+              }
+            },
+            "incomplete_status": {
+              "const": "INCOMPLETE"
+            },
+            "blocked_status": {
+              "const": "BLOCKED"
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "generation_order": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "generation",
+              "rule"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "generation": {
+                "type": "string"
+              },
+              "rule": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "mother_ledger_fields": {
+          "type": "array",
+          "minItems": 15,
+          "items": {
+            "type": "string"
+          }
+        },
+        "batch_and_cycle_controls": {
+          "type": "object",
+          "required": [
+            "max_repositories_per_batch",
+            "execution_model",
+            "blocked_repo_does_not_stop_independent_batch_work",
+            "report_once_after_batch",
+            "next_cycle_requires_owner_command",
+            "automatic_repeat",
+            "autonomous_infinite_execution"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "max_repositories_per_batch": {
+              "const": 15
+            },
+            "execution_model": {
+              "const": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK"
+            },
+            "blocked_repo_does_not_stop_independent_batch_work": {
+              "const": true
+            },
+            "report_once_after_batch": {
+              "const": true
+            },
+            "next_cycle_requires_owner_command": {
+              "const": "CONTINUE"
+            },
+            "automatic_repeat": {
+              "const": false
+            },
+            "autonomous_infinite_execution": {
+              "const": false
+            }
+          }
+        },
+        "truth_boundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loop_cycle_ref": {
+          "const": "loop_cycle_contract"
+        }
+      }
+    },
+    "master_architecture_blueprint": {
+      "type": "object",
+      "required": [
+        "document_id",
+        "title",
+        "status",
+        "source",
+        "mother_copy",
+        "purpose",
+        "architecture_layers",
+        "critical_domain_separation",
+        "governance_overlay",
+        "evidence_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "const": "TRTT-THE-RULES-MASTER-ARCH-001"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "repository",
+            "path",
+            "url",
+            "blob_sha",
+            "approval_pr",
+            "approval_merge_sha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "const": "TRTT-VOYAGE/TheRules"
+            },
+            "path": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "blob_sha": {
+              "type": "string"
+            },
+            "approval_pr": {
+              "type": "string",
+              "format": "uri"
+            },
+            "approval_merge_sha": {
+              "type": "string"
+            }
+          }
+        },
+        "mother_copy": {
+          "type": "object",
+          "required": [
+            "repository",
+            "path",
+            "source_snapshot_sha",
+            "diagram_path",
+            "diagram_source_blob_sha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository": {
+              "const": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE"
+            },
+            "path": {
+              "type": "string"
+            },
+            "source_snapshot_sha": {
+              "type": "string"
+            },
+            "diagram_path": {
+              "type": "string"
+            },
+            "diagram_source_blob_sha": {
+              "type": "string"
+            }
+          }
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "architecture_layers": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "string"
+          }
+        },
+        "critical_domain_separation": {
+          "type": "object",
+          "required": [
+            "repository_spider_web",
+            "trigger_spider_web_gup",
+            "fifteen_repository_topology"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "repository_spider_web": {
+              "type": "string"
+            },
+            "trigger_spider_web_gup": {
+              "type": "string"
+            },
+            "fifteen_repository_topology": {
+              "type": "string"
+            }
+          }
+        },
+        "governance_overlay": {
+          "type": "object",
+          "required": [
+            "precedence",
+            "merge_gate",
+            "scope"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "precedence": {
+              "type": "string"
+            },
+            "merge_gate": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            }
+          }
+        },
+        "evidence_boundary": {
+          "type": "string"
+        }
+      }
+    },
+    "execution_control": {
+      "type": "object",
+      "required": [
+        "mode",
+        "master_promotion_command",
+        "master_promotion_command_aliases",
+        "next_cycle_command",
+        "promotion_started",
+        "current_promotion_marker",
+        "activation_gate",
+        "preflight_status",
+        "preflight_blockers",
+        "operating_manual_path",
+        "loop_model",
+        "max_repositories_per_batch",
+        "batch_execution_model",
+        "one_combined_report_per_batch",
+        "mother_pr_never_merge_or_close",
+        "assistant_max_pr_staircase_stage",
+        "stage_5_merge_owner_only",
+        "event_log_append_policy",
+        "current_snapshot",
+        "truth_boundary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "const": "PREPARED_AWAITING_OWNER_MASTER_PROMOTION"
+        },
+        "master_promotion_command": {
+          "const": "MASTER PROMOTE"
+        },
+        "master_promotion_command_aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_cycle_command": {
+          "const": "CONTINUE"
+        },
+        "promotion_started": {
+          "const": false
+        },
+        "current_promotion_marker": {
+          "type": "string"
+        },
+        "do_not_increment_promotion_marker_without_owner_command": {
+          "const": true
+        },
+        "activation_gate": {
+          "type": "string"
+        },
+        "preflight_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED"
+          ]
+        },
+        "preflight_blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operating_manual_path": {
+          "type": "string"
+        },
+        "loop_model": {
+          "const": "OWNER_FOUR_STEP_LOOP"
+        },
+        "max_repositories_per_batch": {
+          "const": 15
+        },
+        "batch_execution_model": {
+          "const": "PARALLEL_OR_INTERLEAVED_INDEPENDENT_REPOSITORY_WORK"
+        },
+        "one_combined_report_per_batch": {
+          "const": true
+        },
+        "mother_pr_never_merge_or_close": {
+          "const": true
+        },
+        "assistant_max_pr_staircase_stage": {
+          "const": 4
+        },
+        "stage_5_merge_owner_only": {
+          "const": true
+        },
+        "event_log_append_policy": {
+          "type": "string"
+        },
+        "current_snapshot": {
+          "type": "object",
+          "required": [
+            "observed_date",
+            "task_records",
+            "task_status_counts",
+            "canonical_public_target_repositories",
+            "last_recorded_public_inventory",
+            "owner_stated_386_target_status",
+            "event_records",
+            "event_chain_status",
+            "private_lane_records"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observed_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "task_records": {
+              "type": "integer"
+            },
+            "task_status_counts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "canonical_public_target_repositories": {
+              "type": "integer"
+            },
+            "last_recorded_public_inventory": {
+              "type": "object",
+              "required": [
+                "total",
+                "non_fork",
+                "fork_candidates",
+                "observed_date"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "total": {
+                  "type": "integer"
+                },
+                "non_fork": {
+                  "type": "integer"
+                },
+                "fork_candidates": {
+                  "type": "integer"
+                },
+                "observed_date": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            },
+            "owner_stated_386_target_status": {
+              "type": "string"
+            },
+            "event_records": {
+              "type": "integer"
+            },
+            "event_chain_status": {
+              "type": "string"
+            },
+            "private_lane_records": {
+              "type": "integer"
+            }
+          }
+        },
+        "truth_boundary": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
