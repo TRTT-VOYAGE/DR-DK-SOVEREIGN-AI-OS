@@ -46,9 +46,33 @@ This is the cohort growth rhythm *inside each stage*. It does not mean creating 
 7. Test the exact head SHA; record PASS, FAIL, SKIPPED and NOT TESTED separately.
 8. Verify both lineage directions and update the evidence ledger before the next cohort.
 
+## Five named Draft PR pools — visible from Trigger 6
+
+The bridge metaphor is the naming system for real, bounded work PRs. Pool names are stable labels; they are not separate repositories, autonomous workers, or permission to merge.
+
+| Pool ID | GitHub-visible pool name | Owns | Entry rule |
+|---|---|---|---|
+| P01 | **BRIDGE POOL** | Six operating hubs and their six diagrams; shared foundation and governance boundaries. | Hub scope, owner, source-of-truth repo and diagram evidence are identified. |
+| P02 | **SPAN POOL** | The 15-team map; cross-hub handoffs, primary repository, bounded responsibility and evidence owner. | Each team has one accountable home and explicit handoff contract. |
+| P03 | **STAIR POOL** | The 104 + 2 repository group; verified repository cohorts and staged onboarding. | Stable repository identity, ownership, visibility, default branch, permissions and workflow side effects are checked. |
+| P04 | **SPIDER-WEB POOL** | Fork intake through TRTT-OPEN-SOURCE-CONTINUATION; upstream, licence, privacy, provenance and lineage. | Fork status and upstream identity are verified; uncertain licence/privacy cases remain WAITING or BLOCKED. |
+| P05 | **LOOP POOL** | S01-first serial reviews, checkpoints, exact-head tests, two-way lineage and evidence repair. | Every claim is tied to an exact SHA and GitHub read-back; missing checks remain NOT TESTED. |
+
+### GitHub naming contract
+
+- PR title: `[P01-BRIDGE] <bounded task>`, `[P02-SPAN] <bounded task>`, `[P03-STAIR] <bounded task>`, `[P04-SPIDER-WEB] <bounded task>`, or `[P05-LOOP] <bounded task>`.
+- Branch prefix: `pool/p01-bridge/`, `pool/p02-span/`, `pool/p03-stair/`, `pool/p04-spider-web/`, or `pool/p05-loop/`.
+- Child work IDs: `P01-BRIDGE-001`, `P02-SPAN-001`, etc.; the GitHub PR number remains GitHub-assigned and is never renumbered.
+- The pool ID, parent PR, direct dependency and exact head SHA must be recorded in the PR body and evidence ledger.
+- The compounding rhythm `1 → 2 → 4 → 8 → 16 → 32` applies to verified, independent, bounded work items within a pool. It is a capacity pattern, not a quota. Never pad with empty, duplicate or unsafe PRs.
+- Fork work stays in P04 and must not be mixed into the 104 + 2 P03 cohort.
+- P05 is the cross-cutting verification loop; it does not bypass the entry gates of P01–P04.
+
+**Trigger boundary:** the five preparation triggers establish and validate this architecture. The first pool-labelled child PR cohort is intended to become visible from Trigger 6, after its work items pass the entry gates. If a pool has no safe, useful task, it stays queued rather than receiving an empty PR.
+
 ## Authority and truth boundary
 
-All work stays in Draft PRs. No merge, ready-for-review transition, auto-merge, deployment, live publication, production write or hidden background execution. Merge remains Owner-only.
+Owner's current decision (2026-12-26): all work stays in Draft PRs. No merge, ready-for-review transition, auto-merge, deployment, live publication, production write or hidden background execution. Only the human Owner may merge, and only after an explicit Owner order. Older repository-memory or AGENTS.md text describing delegated AI merges is superseded for this active project phase.
 
 The Mother playbook currently records a historical public-ledger privacy audit blocker and unresolved inventory differences. Those gates must be cleared through evidence before claiming 100% completion. Diagram and plan updates do not themselves implement runtime loops or technical integrations.
 
