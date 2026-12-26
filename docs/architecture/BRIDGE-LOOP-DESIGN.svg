@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1600" viewBox="0 0 1200 1600" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">BRIDGE LOOP DESIGN - 10/10</title>
+  <desc id="svgDesc">A hand-written portrait SVG blueprint showing the governed Bridge Loop design, its ten layers, factory supply lane, support systems, owner gate and truth boundary.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7D91AC" stroke-width="0.7" opacity="0.12"/>
+      <circle cx="0" cy="0" r="1.2" fill="#7D91AC" opacity="0.16"/>
+    </pattern>
+    <linearGradient id="goldGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF0A6"/><stop offset="0.48" stop-color="#D4AF37"/><stop offset="1" stop-color="#8D6B1F"/>
+    </linearGradient>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#35D3E8"/><stop offset="1" stop-color="#A3F4FF"/>
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="goldArrow" markerWidth="12" markerHeight="12" refX="8" refY="6" orient="auto">
+      <path d="M0 0L10 6L0 12Z" fill="#D4AF37"/>
+    </marker>
+    <marker id="cyanArrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+      <path d="M0 0L8 5L0 10Z" fill="#35D3E8"/>
+    </marker>
+    <style>
+      .white{fill:#FFFFFF;font-family:Arial,Helvetica,sans-serif}
+      .gold{fill:#D4AF37;font-family:Arial,Helvetica,sans-serif}
+      .cyan{fill:#35D3E8;font-family:Arial,Helvetica,sans-serif}
+      .small{font-size:13px;letter-spacing:1.2px}
+      .panel{fill:#0E2038;stroke:#D4AF37;stroke-width:2}
+      .card{fill:#10243D;stroke:#35D3E8;stroke-width:1.8}
+      .cardGold{fill:#14263D;stroke:#D4AF37;stroke-width:2}
+      .label{font-size:19px;font-weight:700;letter-spacing:.6px}
+      .sub{font-size:14px;fill:#DCE8F5}
+      .iconLine{fill:none;stroke:#D4AF37;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+      .iconCyan{fill:none;stroke:#35D3E8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <g id="webCorner" fill="none" stroke="#35D3E8" stroke-width="1.5" opacity=".7">
+      <path d="M0 0L90 0M0 0L0 90M0 0L90 90M0 0L45 90M0 0L90 45"/>
+      <path d="M0 22Q22 22 22 0M0 44Q44 44 44 0M0 66Q66 66 66 0M22 0Q22 22 0 22M44 0Q44 44 0 44M66 0Q66 66 0 66"/>
+      <circle cx="0" cy="0" r="4" fill="#D4AF37"/>
+      <path d="M56 31l7 7m-7 0l7-7" stroke="#D4AF37"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="1600" fill="#0A1628"/>
+  <rect width="1200" height="1600" fill="url(#grid)"/>
+  <path d="M28 285H1172M28 1350H1172" stroke="#D4AF37" stroke-width="1.5" opacity=".55"/>
+  <use xlink:href="#webCorner" x="30" y="28"/>
+  <use xlink:href="#webCorner" transform="translate(1170 28) scale(-1 1)"/>
+  <use xlink:href="#webCorner" transform="translate(30 1570) scale(1 -1)"/>
+  <use xlink:href="#webCorner" transform="translate(1170 1570) scale(-1 -1)"/>
+
+  <text x="600" y="118" text-anchor="middle" class="gold" font-size="39" font-weight="800" letter-spacing="2">BRIDGE LOOP DESIGN - 10/10</text>
+  <text x="600" y="168" text-anchor="middle" class="white" font-size="23" font-weight="700" letter-spacing="2">TRTT VOYAGE - OWNER ABU TAHER</text>
+  <text x="600" y="211" text-anchor="middle" class="cyan" font-size="17">THE RULES - One breaks, another supports. Nobody leaves anybody.</text>
+  <path d="M300 246H900" stroke="#35D3E8" stroke-width="2" opacity=".7"/>
+  <circle cx="300" cy="246" r="4" fill="#D4AF37"/><circle cx="900" cy="246" r="4" fill="#D4AF37"/>
+
+  <!-- Continuous loop and support return path -->
+  <ellipse cx="600" cy="837" rx="365" ry="505" fill="none" stroke="#D4AF37" stroke-width="4" opacity=".68" filter="url(#softGlow)"/>
+  <path d="M600 332 C790 332 930 475 955 650" fill="none" stroke="#D4AF37" stroke-width="4" marker-end="url(#goldArrow)" filter="url(#softGlow)"/>
+  <path d="M955 1030 C930 1215 790 1340 600 1340" fill="none" stroke="#35D3E8" stroke-width="3" marker-end="url(#cyanArrow)"/>
+  <text x="600" y="314" text-anchor="middle" class="gold" font-size="18" font-weight="800" letter-spacing="3">CONTINUOUS LOOP</text>
+  <path d="M928 1235 C958 1300 963 1332 963 1370 L963 380 C963 350 940 350 918 380" fill="none" stroke="#35D3E8" stroke-width="2.5" stroke-dasharray="5 9" marker-end="url(#cyanArrow)" opacity=".9"/>
+  <text x="974" y="820" transform="rotate(90 974 820)" text-anchor="middle" class="cyan small">DOTTED SUPPORT THREADS</text>
+
+  <!-- Left Factory Supply Lane -->
+  <rect x="34" y="420" width="210" height="820" rx="16" class="panel"/>
+  <path d="M48 472H230" stroke="#D4AF37" stroke-width="2"/>
+  <text x="139" y="455" text-anchor="middle" class="gold" font-size="15" font-weight="800">FACTORY SUPPLY LANE</text>
+  <rect x="51" y="500" width="176" height="250" rx="10" fill="#123B34" stroke="#35D3A0" stroke-width="1.8"/>
+  <text x="139" y="535" text-anchor="middle" fill="#76F0B7" font-family="Arial" font-size="17" font-weight="800">GREEN ZONE:</text>
+  <text x="139" y="580" text-anchor="middle" class="white" font-size="17">draft,</text>
+  <text x="139" y="612" text-anchor="middle" class="white" font-size="17">docs,</text>
+  <text x="139" y="644" text-anchor="middle" class="white" font-size="17">diagram.</text>
+  <path d="M139 672V710" stroke="#76F0B7" stroke-width="2" stroke-dasharray="4 5"/>
+  <rect x="51" y="775" width="176" height="275" rx="10" fill="#3C202A" stroke="#E45B66" stroke-width="1.8"/>
+  <text x="139" y="812" text-anchor="middle" fill="#FF7D86" font-family="Arial" font-size="17" font-weight="800">RED ZONE:</text>
+  <text x="139" y="860" text-anchor="middle" class="white" font-size="16">merge,</text>
+  <text x="139" y="894" text-anchor="middle" class="white" font-size="16">license,</text>
+  <text x="139" y="928" text-anchor="middle" class="white" font-size="16">name removal.</text>
+  <path d="M139 964V1007" stroke="#FF7D86" stroke-width="2" stroke-dasharray="4 5"/>
+  <text x="139" y="1102" text-anchor="middle" class="white" font-size="15" font-weight="700">Fork owners</text>
+  <text x="139" y="1128" text-anchor="middle" class="white" font-size="15" font-weight="700">respected.</text>
+  <path d="M62 1170H216" stroke="#D4AF37" stroke-width="1.5" opacity=".7"/>
+  <text x="139" y="1202" text-anchor="middle" class="gold small">OWNER BOUNDARY</text>
+
+  <!-- Right support systems -->
+  <rect x="956" y="420" width="210" height="820" rx="16" class="panel"/>
+  <path d="M970 472H1152" stroke="#D4AF37" stroke-width="2"/>
+  <text x="1061" y="455" text-anchor="middle" class="gold" font-size="16" font-weight="800">SUPPORT SYSTEMS</text>
+  <g>
+    <rect x="978" y="515" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
+    <path d="M996 546h28m-14-14v28" class="iconCyan"/>
+    <text x="1068" y="552" text-anchor="middle" class="white" font-size="15" font-weight="700">SECOND</text>
+    <text x="1068" y="575" text-anchor="middle" class="white" font-size="15" font-weight="700">BOATMAN</text>
+    <rect x="978" y="635" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
+    <path d="M996 682l12-24 12 24z" class="iconCyan"/>
+    <text x="1076" y="688" text-anchor="middle" class="white" font-size="16" font-weight="700">LOOP BRAKE</text>
+    <rect x="978" y="755" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
+    <path d="M994 812v-27h30v27m-25-20h20m-20 8h20" class="iconCyan"/>
+    <text x="1082" y="800" text-anchor="middle" class="white" font-size="14" font-weight="700">METRICS</text>
+    <text x="1082" y="820" text-anchor="middle" class="white" font-size="14" font-weight="700">LEDGER</text>
+    <rect x="978" y="875" width="166" height="92" rx="10" fill="#102B43" stroke="#35D3E8" stroke-width="1.7"/>
+    <path d="M994 940l15-40 15 40m-23-12h16" class="iconCyan"/>
+    <text x="1080" y="924" text-anchor="middle" class="white" font-size="14" font-weight="700">BLUEPRINT</text>
+    <text x="1080" y="944" text-anchor="middle" class="white" font-size="14" font-weight="700">MAP</text>
+  </g>
+  <rect x="977" y="1010" width="168" height="105" rx="12" fill="#9E1D2B" stroke="#FF6B73" stroke-width="3" filter="url(#softGlow)"/>
+  <circle cx="1061" cy="1044" r="12" fill="#FF737B" stroke="#FFD7D9" stroke-width="2"/>
+  <text x="1061" y="1080" text-anchor="middle" class="white" font-size="15" font-weight="900">BRAKE /</text>
+  <text x="1061" y="1102" text-anchor="middle" class="white" font-size="15" font-weight="900">KILL SWITCH</text>
+  <text x="1061" y="1170" text-anchor="middle" class="cyan small">STOP ON RED ZONE</text>
+
+  <!-- Ten connected bridge layers -->
+  <g id="bridgeLayers">
+    <g transform="translate(275 385)">
+      <rect width="650" height="78" rx="12" class="cardGold"/>
+      <circle cx="34" cy="39" r="22" fill="#D4AF37"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">1</text>
+      <text x="72" y="31" class="white label">GIANT BRIDGE</text>
+      <text x="72" y="54" class="sub">THE RULES - HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.</text>
+      <path d="M560 53V32Q575 5 590 32V53M552 53H598M560 32L552 53M590 32L598 53M575 12V53" class="iconLine"/>
+    </g>
+    <g transform="translate(275 470)">
+      <rect width="650" height="78" rx="12" class="card"/>
+      <circle cx="34" cy="39" r="22" fill="#35D3E8"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">2</text>
+      <text x="72" y="31" class="white label">MOTHER BRIDGES</text>
+      <text x="72" y="54" class="sub">682 Work, 703 Web, 17 Outside World</text>
+      <path d="M558 53V35Q575 10 592 35V53M550 53H600M575 15V53M558 35L550 53M592 35L600 53" class="iconCyan"/>
+    </g>
+    <g transform="translate(275 555)">
+      <rect width="650" height="78" rx="12" class="card"/>
+      <circle cx="34" cy="39" r="22" fill="#35D3E8"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">3</text>
+      <text x="72" y="31" class="white label">MEDIUM BRIDGE</text>
+      <text x="72" y="54" class="sub">Queue 708</text>
+      <path d="M555 18H598M555 39H598M555 60H598M562 18V60M591 18V60" class="iconLine"/>
+    </g>
+    <g transform="translate(275 640)">
+      <rect width="650" height="78" rx="12" class="card"/>
+      <circle cx="34" cy="39" r="22" fill="#35D3E8"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">4</text>
+      <text x="72" y="31" class="white label">SMALL BRIDGES</text>
+      <text x="72" y="54" class="sub">Repo PRs</text>
+      <path d="M552 20L600 58M552 58L600 20M552 39H600M576 18V60" class="iconCyan"/>
+    </g>
+    <g transform="translate(275 725)">
+      <rect width="650" height="78" rx="12" class="cardGold"/>
+      <circle cx="34" cy="39" r="22" fill="#D4AF37"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">5</text>
+      <text x="72" y="31" class="white label">GATE</text>
+      <text x="72" y="54" class="sub">Owner Decision, owner-only merge</text>
+      <path d="M558 16V62M590 16V62M558 23H590M558 55H590M574 23V55" class="iconLine"/>
+    </g>
+    <g transform="translate(275 810)">
+      <rect width="650" height="78" rx="12" class="card"/>
+      <circle cx="34" cy="39" r="22" fill="#35D3E8"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">6</text>
+      <text x="72" y="31" class="white label">ROAD</text>
+      <text x="72" y="54" class="sub">Merge Path</text>
+      <path d="M552 18H600V60H552ZM576 20V28M576 36V44M576 52V58" class="iconCyan"/>
+    </g>
+    <g transform="translate(275 895)">
+      <rect width="650" height="78" rx="12" class="card"/>
+      <circle cx="34" cy="39" r="22" fill="#35D3E8"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">7</text>
+      <text x="72" y="31" class="white label">CAR</text>
+      <text x="72" y="54" class="sub">Code</text>
+      <path d="M550 48L558 32H589L600 48V57H550ZM562 32L568 22H584L590 32M560 57a6 6 0 1 0 12 0m16 0a6 6 0 1 0 12 0" class="iconLine"/>
+    </g>
+    <g transform="translate(275 980)">
+      <rect width="650" height="78" rx="12" class="card"/>
+      <circle cx="34" cy="39" r="22" fill="#35D3E8"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">8</text>
+      <text x="72" y="31" class="white label">HOUSE</text>
+      <text x="72" y="54" class="sub">Repository</text>
+      <path d="M550 39L575 18L600 39V61H550ZM568 61V45H582V61M558 39H592" class="iconCyan"/>
+    </g>
+    <g transform="translate(275 1065)">
+      <rect width="650" height="78" rx="12" class="card"/>
+      <circle cx="34" cy="39" r="22" fill="#35D3E8"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">9</text>
+      <text x="72" y="31" class="white label">STAIRS</text>
+      <text x="72" y="54" class="sub">Inside Steps</text>
+      <path d="M550 60H562V49H574V38H586V27H600M550 60V49H562V38H574V27H586V16" class="iconLine"/>
+    </g>
+    <g transform="translate(275 1150)">
+      <rect width="650" height="78" rx="12" class="cardGold"/>
+      <circle cx="34" cy="39" r="22" fill="#D4AF37"/><text x="34" y="46" text-anchor="middle" fill="#0A1628" font-family="Arial" font-size="20" font-weight="900">10</text>
+      <text x="72" y="31" class="white label">WEB</text>
+      <text x="72" y="54" class="sub">All Houses Connected</text>
+      <circle cx="575" cy="39" r="20" class="iconCyan"/><circle cx="575" cy="39" r="8" class="iconLine"/>
+      <path d="M575 19V59M555 39H595M561 25L589 53M589 25L561 53" class="iconCyan"/>
+    </g>
+  </g>
+
+  <!-- Small bridge links between layers -->
+  <g stroke="#D4AF37" stroke-width="2" opacity=".8">
+    <path d="M600 463V470M600 548V555M600 633V640M600 718V725M600 803V810M600 888V895M600 973V980M600 1058V1065M600 1143V1150"/>
+  </g>
+  <g fill="#35D3E8">
+    <circle cx="600" cy="466" r="3"/><circle cx="600" cy="551" r="3"/><circle cx="600" cy="636" r="3"/>
+    <circle cx="600" cy="721" r="3"/><circle cx="600" cy="806" r="3"/><circle cx="600" cy="891" r="3"/>
+    <circle cx="600" cy="976" r="3"/><circle cx="600" cy="1061" r="3"/><circle cx="600" cy="1146" r="3"/>
+  </g>
+
+  <rect x="150" y="1372" width="900" height="76" rx="14" fill="#172B43" stroke="#D4AF37" stroke-width="3" filter="url(#softGlow)"/>
+  <text x="600" y="1420" text-anchor="middle" class="gold" font-size="24" font-weight="900" letter-spacing="1.5">ONE BREAKS, ANOTHER SUPPORTS. NOBODY LEAVES ANYBODY.</text>
+  <text x="600" y="1500" text-anchor="middle" class="white" font-size="16" letter-spacing="1.5">DWG NO TRTT-BLD-001 - STATUS: DRAFT - NOT TESTED.</text>
+</svg>
