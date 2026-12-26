@@ -76,14 +76,14 @@ jobs:
                 ['Base → head', (pr.base && pr.base.ref || 'unknown') + ' → ' + (pr.head && pr.head.ref || 'unknown')]
               ]);
               summary.addHeading('Why this classification', 3);
-              summary.addBulletList(reasons);
+              summary.addRaw(reasons.map(item => '- ' + item).join('\n') + '\n').addEOL();
               if (highPaths.length) {
                 summary.addHeading('High-risk paths detected', 3);
-                summary.addBulletList(highPaths.slice(0, 20).map(path => '`' + path + '`'));
+                summary.addRaw(highPaths.slice(0, 20).map(path => '- `' + path + '`').join('\n') + '\n').addEOL();
                 if (highPaths.length > 20) summary.addRaw('…and ' + (highPaths.length - 20) + ' more.').addEOL();
               }
               summary.addHeading('Changed files (first 30)', 3);
-              summary.addBulletList(files.slice(0, 30).map(file => '`' + file.filename + '` — +' + file.additions + ' / -' + file.deletions + (file.status === 'removed' ? ' (deleted)' : '')));
+              summary.addRaw(files.slice(0, 30).map(file => '- `' + file.filename + '` — +' + file.additions + ' / -' + file.deletions + (file.status === 'removed' ? ' (deleted)' : '')).join('\n') + '\n').addEOL();
               if (files.length > 30) summary.addRaw('…and ' + (files.length - 30) + ' more files.').addEOL();
               summary.addRaw('**Decision boundary:** this is a triage signal, not an approval or security verdict. LOW does not mean safe; HIGH does not mean rejected. No label is treated as Owner approval.').addEOL();
               await summary.write();
