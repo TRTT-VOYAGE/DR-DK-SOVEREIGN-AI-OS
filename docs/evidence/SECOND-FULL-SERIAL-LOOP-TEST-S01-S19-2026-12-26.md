@@ -79,3 +79,9 @@ The original CI run 51914101335 had a failure conclusion while two macOS matrix 
 Next cycle restarts at S01 and includes this S20 evidence PR after S19.
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.**
+
+
+## S20 evidence-PR self-check
+
+- Initial evidence commit `7a65869ea5ca47db82703f66222d49b3274bcaa2`: no `pull_request` workflow run was returned at first read-back — **NOT TESTED**.
+- This evidence document does not claim its own CI passed. Recheck the latest S20 head SHA after this note is committed; missing runs remain NOT TESTED.
