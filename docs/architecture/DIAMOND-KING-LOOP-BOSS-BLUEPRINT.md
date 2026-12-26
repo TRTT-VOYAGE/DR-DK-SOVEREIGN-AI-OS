@@ -120,10 +120,10 @@ The SVG is a design, not proof of live automation. The hub and team maps establi
 
 ## Source records
 
-- [Six-hub / fifteen-slot Master Blueprint](./MASTER-BLUEPRINT-100-PERCENT.md)
-- [Owner-approved fifteen-team repository mapping](../loop-boss/architecture/DIAMOND-KING-15-TEAM-REPOSITORY-MAPPING.md)
-- [Fifteen-team topology and operating lanes](../loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md)
-- [Owner-approved public fifteen-repository manifest](../evidence/spider-web-15-repo/pilot-manifest.json)
+- [Six-hub / fifteen-slot Master Blueprint](../../loop-boss/architecture/MASTER-BLUEPRINT-100-PERCENT.md)
+- [Owner-approved fifteen-team repository mapping](../../loop-boss/architecture/DIAMOND-KING-15-TEAM-REPOSITORY-MAPPING.md)
+- [Fifteen-team topology and operating lanes](../../loop-boss/architecture/DIAMOND-KING-15-REPOSITORY-TEAM-TOPOLOGY.md)
+- [Owner-approved public fifteen-repository manifest](../../evidence/spider-web-15-repo/pilot-manifest.json)
 - [LOOP BOSS operating contract](../../governance/docs/LOOP-BOSS-DIAMOND-KING-LOOP-OPERATING-CONTRACT.md)
 
 **HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.**
