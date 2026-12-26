@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "status": "PARTIAL_CONTAINMENT_HISTORY_AUDIT_REQUIRED",
-  "policy": "Current-head containment is verified for the known affected files. All 572 current head refs have now been enumerated, but their historical commit/tree/blob contents have not been exhaustively scanned. Fork inventory and fork content audit remain incomplete because the current GitHub connector rejects the forks endpoint. No history rewrite or force-push has been performed. Master promotion remains blocked until complete public-surface auditing and any required remediation are complete.",
+  "policy": "Current-head containment is verified for the known affected files. All 573 current head refs have now been enumerated, but their historical commit/tree/blob contents have not been exhaustively scanned. Fork inventory and fork content audit remain incomplete because the current GitHub connector rejects the forks endpoint. No history rewrite or force-push has been performed. Master promotion remains blocked until complete public-surface auditing and any required remediation are complete.",
   "findings": [
     {
       "finding_id": "PRIV-001",
@@ -42,9 +42,9 @@
     {
       "finding_id": "PRIV-005",
       "surface": "public_git_refs",
-      "status": "REF_INVENTORY_ENUMERATED_572; CONTENT_AUDIT_INCOMPLETE",
-      "branch_count_observed": 572,
-      "note": "All 572 current head refs were enumerated through the Git refs endpoint. This is inventory coverage only; historical commit/tree/blob contents have not been exhaustively scanned."
+      "status": "REF_INVENTORY_ENUMERATED_573; CONTENT_AUDIT_INCOMPLETE",
+      "branch_count_observed": 573,
+      "note": "All 573 current head refs were enumerated through the Git refs endpoint. This is inventory coverage only; historical commit/tree/blob contents have not been exhaustively scanned."
     },
     {
       "finding_id": "PRIV-006",
@@ -60,8 +60,8 @@
     "repository": "TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE",
     "number": 701,
     "url": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/701",
-    "state": "OPEN_UNMERGED",
-    "scope": "Nine public contract and architecture files; current-head containment only."
+    "state": "MERGED",
+    "scope": "Nine public contract and architecture files; current-head containment only. Merged by Owner on 2026-12-25T17:50:54Z; historical commits, refs and forks remain unaudited."
   },
   "related_mother_pr": "https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/pull/682"
 }
