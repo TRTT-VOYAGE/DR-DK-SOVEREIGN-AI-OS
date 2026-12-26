@@ -52,6 +52,7 @@ jobs:
             if (parent) {
               const p = await getData(parent);
               chain = p.chain;
+              if (!chain.length) chain = [{ pr: parent, loop: "001" }];
               const parentLoop = chain.length ? chain[chain.length - 1].loop : "001";
               const depth = chain.length + 1;
               const sibs = await siblings(parent);
