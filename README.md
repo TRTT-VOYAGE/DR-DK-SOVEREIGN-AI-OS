@@ -1,21 +1,5 @@
 <div align="center">
 
-# 🕸️ TRTT-VOYAGE — SPIDER WEB LOOP MAP
-
-<a href="docs/spider-web-loop.svg">
-  <img src="docs/spider-web-loop.svg" alt="TRTT-VOYAGE Spider Web Loop master map — 438 repository marks, six hubs, fifteen teams, central spider and Falcon Watch / Guard" width="100%" />
-</a>
-
-<sub>Canonical SVG design · Owner-rated 9/10 · Design locked for this PR; no changes to the map artwork.</sub>
-
-**README FIRST = MAP FIRST**
-
-</div>
-
----
-
-<div align="center">
-
 <a href="https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/blob/main/human-leads-falcon-diamond-poster.jpeg">
   <img src="https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/main/human-leads-falcon-diamond-poster.jpeg" alt="Human Leads. AI Assists. GitHub Proves. — Falcon and Diamond King poster" width="100%" />
 </a>
