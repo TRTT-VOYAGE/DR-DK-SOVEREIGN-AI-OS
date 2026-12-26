@@ -8,7 +8,7 @@
 
 > HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING.
 
-## 1. One prompt starts one run
+## 1. The human Owner starts each run
 
 1. Prepare a scoped change on an existing feature branch.
 2. Open **Actions → LOOP BOSS — Owner-Gated Draft PR Runner → Run workflow**.
@@ -16,7 +16,7 @@
 4. Enter the candidate `head_branch` and a short `task_prompt`.
 5. Press **Run workflow**.
 
-Manual dispatch is fail-closed. Set the repository Actions variable `LOOP_BOSS_OWNER_LOGIN` to the exact GitHub login authorized to press the button. Until that variable is configured, manual dispatch stops. Do not put a token or credential in that variable or in any file.
+Manual dispatch is the only trigger. There is no schedule, cron trigger, push trigger, background polling, or hidden auto-run. Set the repository Actions variable `LOOP_BOSS_OWNER_LOGIN` to the exact GitHub login authorized to press the button. Until that variable is configured, manual dispatch stops. Do not put a token or credential in that variable or in any file.
 
 ## 2. What the machine actually does
 
@@ -46,9 +46,10 @@ The initial queue is deliberately inactive: every job starts NOT TESTED, so the 
 
 A task status is not automatically changed by this workflow: the token has no contents-write permission. Update queue status through a separate reviewed PR after evidence exists. Do not mark a task DONE because a Draft PR was merely opened.
 
-## 4. Run window and stop conditions
+## 4. Human-controlled run window and stop conditions
 
-- `timeout-minutes: 30` is the hard maximum for one Actions job.
+- `timeout-minutes: 30` is the hard maximum for one Owner-started Actions job.
+- GitHub Actions does not wake this runner on a timer or on a push. The human Owner is the cron and explicitly starts each run.
 - The runner does not ask follow-up questions. Missing candidate branch, missing Owner variable, unavailable branch, non-Draft existing PR or API failure causes a fail-closed stop and a visible workflow error.
 - Stop on Red Zone, the same failure three times, or the 30-minute job timeout.
 - The workflow uses a single concurrency group with `cancel-in-progress: false`; queued runs wait instead of cancelling an active run.
@@ -56,7 +57,7 @@ A task status is not automatically changed by this workflow: the token has no co
 
 ## 5. Public-repository safety guards
 
-- Triggers are schedule, manual dispatch and pushes to `main` only. There is no `pull_request` or `pull_request_target` trigger; fork PRs do not start this workflow.
+- The only trigger is `workflow_dispatch`. There is no schedule, cron, push, `pull_request` or `pull_request_target` trigger. Nothing runs until the human Owner explicitly starts it.
 - Manual dispatch is gated by `LOOP_BOSS_OWNER_LOGIN`.
 - Token permissions are exactly `contents: read`, `pull-requests: write`, `issues: write`. There is no merge permission and no contents-write permission.
 - No credential, token value, API key or secret is stored in this repository. GitHub's short-lived `github.token` is supplied to the running job by the platform and is not written to a file or log.
@@ -65,9 +66,9 @@ A task status is not automatically changed by this workflow: the token has no co
 
 ## 6. Truth boundary — clock is not live
 
-**Until the Owner merges this PR, the clock is not live.**
+**The Owner is the cron. There is no autonomous clock.**
 
-Even after merge, the schedule is only active if GitHub Actions is enabled and the workflow is present on the default branch. A workflow file in a Draft PR is not a running schedule. A successful Actions run proves only the steps that actually ran; it does not prove autonomous AI coding, cross-repository dispatch, production automation or deployment.
+A workflow file in a Draft PR does not run by itself. After any future Owner-authorized merge, the runner still requires an explicit Owner manual dispatch and a matching `LOOP_BOSS_OWNER_LOGIN` variable. A successful Actions run proves only the steps that actually ran; it does not prove autonomous AI coding, cross-repository dispatch, production automation or deployment.
 
 ## 7. Recovery
 
