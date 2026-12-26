@@ -41,9 +41,125 @@ jobs:
                 { ...context.repo, state: "all", per_page: 100 }
               );
               return prs
-                .filter(p => new RegExp(`Parent-Loop:\\s*#${parentNum}\\b`, "i").test(p.body || ""))
+                .filter(p => new RegExp("Parent-Loop:\\s*#" + parentNum + "\\b", "i").test(p.body || ""))
                 .sort((a, b) => a.number - b.number)
                 .map(p => p.number);
+            }
+
+            function resolveParentChain(parentChain, parentPr) {
+              const parentIndex = parentChain.findIndex(
+                entry => Number(entry.pr) === Number(parentPr)
+              );
+              const ancestors = parentIndex < 0
+                ? [{ pr: parentPr, loop: "001" }]
+                : parentChain.slice(0, parentIndex + 1);
+              const parentLoop = String(ancestors[ancestors.length - 1].loop);
+              const parsed = parentLoop.match(/^(\d+)(?:-(.*))?$/);
+              if (!parsed) {
+                throw new Error("Invalid parent loop number: " + parentLoop);
+              }
+              return {
+                ancestors,
+                nextBase: String(Number(parsed[1]) + 1).padStart(3, "0"),
+                parentSuffix: parsed[2] || ""
+              };
+            }
+
+            function resolveSiblingLoop(nextBase, parentSuffix, siblingPrs, currentPr) {
+              const ordered = [...siblingPrs].sort((a, b) => a - b);
+              const idx = ordered.indexOf(currentPr);
+              const letter = String.fromCharCode(65 + Math.max(idx, 0));
+              return ordered.length > 1 || parentSuffix
+                ? nextBase + "-" + parentSuffix + letter
+                : nextBase;
+            }
+
+            function upsertLineageEntry(chain, prNumber, loopNumber) {
+              if (!chain.some(entry => Number(entry.pr) === Number(prNumber))) {
+                return [...chain, { pr: prNumber, loop: loopNumber }];
+              }
+              return chain.map(entry =>
+                Number(entry.pr) === Number(prNumber)
+                  ? { ...entry, loop: loopNumber }
+                  : entry
+              );
+            }
+
+            // Regression tests: numbering must follow the actual parent entry,
+            // not the length or final entry of a chain containing descendants.
+            const regressionCases = [
+              {
+                name: "root 001 produces child 002",
+                chain: [{ pr: 726, loop: "001" }],
+                parent: 726,
+                expected: "002"
+              },
+              {
+                name: "parent 002 produces child 003",
+                chain: [{ pr: 726, loop: "001" }, { pr: 728, loop: "002" }],
+                parent: 728,
+                expected: "003"
+              },
+              {
+                name: "stale descendant 004 does not skip parent 002",
+                chain: [
+                  { pr: 726, loop: "001" },
+                  { pr: 728, loop: "002" },
+                  { pr: 731, loop: "004" }
+                ],
+                parent: 728,
+                expected: "003"
+              }
+            ];
+
+            // Sibling regressions: two children of parent 002 must receive
+            // distinct, stable suffixes while sharing the same numeric base.
+            const siblingPrs = [810, 811];
+            const siblingA = resolveSiblingLoop("003", "", siblingPrs, 810);
+            const siblingB = resolveSiblingLoop("003", "", siblingPrs, 811);
+            if (siblingA !== "003-A" || siblingB !== "003-B" || siblingA === siblingB) {
+              throw new Error(
+                "Lineage regression failed: siblings must be 003-A and 003-B without collision"
+              );
+            }
+            core.info("PASS: two children of parent 002 receive 003-A and 003-B without collision");
+
+            // Idempotency regression: processing the same PR twice updates its
+            // existing lineage row instead of appending a duplicate.
+            const once = upsertLineageEntry(
+              [{ pr: 726, loop: "001" }, { pr: 728, loop: "002" }],
+              810,
+              siblingA
+            );
+            const twice = upsertLineageEntry(once, 810, siblingA);
+            if (
+              twice.filter(entry => Number(entry.pr) === 810).length !== 1 ||
+              JSON.stringify(twice) !== JSON.stringify(once)
+            ) {
+              throw new Error("Lineage regression failed: rerun created a duplicate entry");
+            }
+            core.info("PASS: re-running workflow keeps one lineage entry; no duplicate");
+
+            for (const testCase of regressionCases) {
+              const result = resolveParentChain(testCase.chain, testCase.parent);
+              if (result.nextBase !== testCase.expected) {
+                throw new Error(
+                  "Lineage regression failed: " + testCase.name +
+                  "; expected " + testCase.expected + ", got " + result.nextBase
+                );
+              }
+              if (
+                testCase.name.includes("stale descendant") &&
+                result.ancestors.map(entry => entry.pr).join(",") !== "726,728"
+              ) {
+                throw new Error("Lineage regression failed: descendants were not trimmed");
+              }
+              core.info("PASS: " + testCase.name + " -> " + result.nextBase);
+            }
+
+            if (/^Lineage-Mode:\s*maintenance\s*$/im.test(body)) {
+              core.info("Maintenance PR: regression tests passed; not added to the product lineage.");
+              return;
             }
 
             let chain = [];
@@ -51,39 +167,31 @@ jobs:
 
             if (parent) {
               const p = await getData(parent);
-              chain = p.chain;
-              if (!chain.length) chain = [{ pr: parent, loop: "001" }];
-              const parentLoop = chain.length ? chain[chain.length - 1].loop : "001";
-              const depth = chain.length + 1;
+              const resolved = resolveParentChain(p.chain, parent);
+              chain = resolved.ancestors;
               const sibs = await siblings(parent);
-              const idx = sibs.indexOf(pr.number);
-              const letter = String.fromCharCode(65 + Math.max(idx, 0));
-              const base = String(depth).padStart(3, "0");
-              const parentSuffix = parentLoop.includes("-") ? parentLoop.split("-")[1] : "";
-              myLoop = sibs.length > 1 || parentSuffix
-                ? `${base}-${parentSuffix}${letter}`
-                : base;
+              myLoop = resolveSiblingLoop(
+                resolved.nextBase,
+                resolved.parentSuffix,
+                sibs,
+                pr.number
+              );
             }
 
-            if (!chain.some(e => e.pr === pr.number)) {
-              chain.push({ pr: pr.number, loop: myLoop });
-            } else {
-              chain = chain.map(e => e.pr === pr.number ? { ...e, loop: myLoop } : e);
-            }
+            chain = upsertLineageEntry(chain, pr.number, myLoop);
 
             const rows = chain.map(e =>
-              `| ${e.loop} | #${e.pr} | ${e.pr === pr.number ? "এই pull" : ""} |`
+              "| " + e.loop + " | #" + e.pr + " | " + (e.pr === pr.number ? "এই pull" : "") + " |"
             ).join("\n");
 
-            const text = `${marker}
-            <!-- lineage-json: ${JSON.stringify(chain)} -->
-            ## Loop Lineage
-            | Loop | Pull | Note |
-            | --- | --- | --- |
-            ${rows}
-
-            Parent: ${parent ? "#" + parent : "none"}
-            Chain: ${chain.map(e => e.loop + " (#" + e.pr + ")").join(" -> ")}`;
+            const text = marker + "\n" +
+              "<!-- lineage-json: " + JSON.stringify(chain) + " -->\n" +
+              "## Loop Lineage\n" +
+              "| Loop | Pull | Note |\n" +
+              "| --- | --- | --- |\n" +
+              rows + "\n\n" +
+              "Parent: " + (parent ? "#" + parent : "none") + "\n" +
+              "Chain: " + chain.map(e => e.loop + " (#" + e.pr + ")").join(" -> ");
 
             for (const e of chain) {
               const old = await getData(e.pr);
