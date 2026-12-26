@@ -32,7 +32,7 @@
 ### Current hard blockers
 
 1. Event records 97–101 are verified through the explicit integrity overlay. Event 27 is a documented privacy-redaction exception: its sensitive payload fields are replaced in the current public projection, its original event hash remains the chain anchor, and the redacted payload is pinned in the overlay.
-2. The current task-pool projection, event 27, and nine public contract/architecture files on this branch are redacted. Historical commits, 471 observed branches, and repository forks have not been exhaustively audited; full history remediation remains blocked.
+2. The current task-pool projection, event 27, and nine public contract/architecture files on this branch are redacted. Historical commits and tree/blob contents across 573 enumerated head refs, plus repository fork inventory/content, have not been exhaustively audited; full history remediation remains blocked. Current-head containment PR #701 was merged by Owner on 2026-12-25T17:50:54Z.
 
 The current four-step LOOP and PR Staircase in the machine-readable contracts are authoritative. Older five-step cycle descriptions below are retained as historical context only; they do not override the current four-step LOOP.
 
