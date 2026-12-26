@@ -23,17 +23,30 @@
 <text x="600" y="160" text-anchor="middle" class="sub">TRTT-VOYAGE • SPIDER WEB LOOP</text>
 <!-- Moon and side guardian -->
 <circle cx="1020" cy="220" r="58" fill="#d7e4f1" opacity=".95"/><circle cx="1044" cy="198" r="58" fill="#101c30"/><text x="1020" y="302" text-anchor="middle" class="small">MOON</text>
-<g transform="translate(28 292)" filter="url(#glow)">
- <!-- Left-side guardian: a golden-brown falcon facing inward, wings fully spread -->
- <path d="M122 91 C88 62 70 27 27 8 C42 43 47 63 8 55 C37 83 52 99 24 112 C65 118 88 111 111 105 Z" fill="#9a5b24" stroke="#f0c36b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M130 88 C155 54 183 30 220 23 C205 51 203 67 238 68 C211 91 190 103 151 111 Z" fill="#b87932" stroke="#f0c36b" stroke-width="4" stroke-linejoin="round"/>
- <path d="M112 92 C83 76 63 57 42 34 M112 98 C77 92 55 83 30 68 M151 96 C177 76 197 57 220 39" fill="none" stroke="#6f3e1b" stroke-width="5" stroke-linecap="round"/>
- <path d="M105 83 C120 60 150 51 174 61 C190 68 194 88 180 101 C160 121 126 119 105 101 Z" fill="#c58a43" stroke="#f5d27b" stroke-width="4"/>
- <path d="M164 65 C184 47 205 49 218 60 L239 70 L216 78 C205 91 188 91 175 82 Z" fill="#d39a4e" stroke="#f5d27b" stroke-width="3"/>
- <path d="M215 68 L244 74 L218 82 L225 75 Z" fill="#302016" stroke="#f5d27b" stroke-width="2"/>
- <path d="M183 78 Q178 91 166 94" fill="none" stroke="#6a3518" stroke-width="4" stroke-linecap="round"/>
- <circle cx="190" cy="65" r="5.5" fill="#101c30" stroke="#ffe8a6" stroke-width="2"/>
- <path d="M120 111 L109 139 L128 126 L139 143 L145 113" fill="#8a4d20" stroke="#e9b85e" stroke-width="3"/>
+<g transform="translate(8 286) scale(.88)" filter="url(#glow)">
+ <!-- Realistic side-profile falcon facing inward toward the tree -->
+ <path d="M119 91 C91 73 66 43 12 12 C24 44 39 69 22 69 C48 89 65 103 83 119 Z" fill="#8b5428" stroke="#e8bd70" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M20 17 C49 39 69 64 91 91 M31 40 L61 86 M43 52 L75 98 M56 64 L87 108 M69 76 L98 115" fill="none" stroke="#4b3021" stroke-width="3" stroke-linecap="round"/>
+ <path d="M120 91 C91 69 62 47 5 38 C28 61 39 78 24 83 C55 99 75 113 99 126 Z" fill="#b77b3c" stroke="#f0cb80" stroke-width="3.5" stroke-linejoin="round"/>
+ <g fill="#75502f" stroke="#3b2b22" stroke-width="2">
+  <path d="M15 42 Q55 57 99 106 Q61 86 15 42Z"/><path d="M27 58 Q63 69 105 112 Q68 97 27 58Z"/><path d="M39 72 Q72 82 111 119 Q78 108 39 72Z"/><path d="M53 84 Q82 93 116 125 Q87 117 53 84Z"/><path d="M68 95 Q91 104 121 132 Q96 125 68 95Z"/>
+ </g>
+ <path d="M102 124 C77 146 55 174 38 205 C69 188 92 166 119 139 Z" fill="#a96c35" stroke="#e9bd72" stroke-width="3"/>
+ <path d="M106 128 L50 202 M111 132 L69 195 M116 136 L88 181" fill="none" stroke="#493124" stroke-width="3" stroke-linecap="round"/>
+ <path d="M83 100 C101 82 137 77 165 88 C185 97 194 117 179 134 C159 151 119 150 91 132 C79 124 75 111 83 100Z" fill="#b87936" stroke="#f3cf83" stroke-width="3.5"/>
+ <path d="M94 111 Q126 97 170 111 M101 123 Q135 112 173 124 M113 135 Q144 126 165 134" fill="none" stroke="#744522" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M145 99 C150 76 157 52 176 43 C194 36 211 47 214 63 C217 80 201 93 182 94 L169 111Z" fill="#c58a43" stroke="#f4d18a" stroke-width="3.5"/>
+ <path d="M165 52 C178 37 199 39 211 54 C197 49 184 51 174 65Z" fill="#8d552b" opacity=".9"/>
+ <path d="M187 58 Q199 49 208 58 Q198 65 188 63Z" fill="#f3d37d" stroke="#4a2d1c" stroke-width="2"/>
+ <circle cx="199" cy="58" r="4.4" fill="#17191a"/><circle cx="200.5" cy="56.5" r="1.2" fill="#fff5d5"/>
+ <path d="M184 52 Q198 44 211 53" fill="none" stroke="#3b271b" stroke-width="4" stroke-linecap="round"/>
+ <path d="M207 64 L239 70 L222 80 Q218 89 211 88 L215 77 L205 74Z" fill="#d9a64e" stroke="#4a2c1a" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M239 70 Q238 82 223 85 Q229 77 222 80Z" fill="#30231b" stroke="#e0b96f" stroke-width="2"/>
+ <circle cx="214" cy="69" r="2" fill="#2d241d"/>
+ <path d="M121 91 Q139 80 158 89 M126 102 Q147 94 166 103" fill="none" stroke="#f1ce83" stroke-width="3" stroke-linecap="round"/>
+ <path d="M143 142 L143 164 M163 142 L168 163" fill="none" stroke="#d7a24e" stroke-width="6" stroke-linecap="round"/>
+ <g fill="none" stroke="#e6b45e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M143 162 L132 173 L120 171 M143 162 L146 175 L158 178 M143 162 L138 178"/><path d="M168 161 L158 174 L147 172 M168 161 L173 175 L185 177 M168 161 L165 179"/></g>
+ <g fill="none" stroke="#3b281b" stroke-width="2.5" stroke-linecap="round"><path d="M120 171 L115 177 M158 178 L163 184 M138 178 L135 184 M147 172 L143 178 M185 177 L190 183 M173 175 L177 181"/></g>
 </g>
 <text x="145" y="485" text-anchor="middle" class="label">FALCON</text>
 <text x="145" y="514" text-anchor="middle" class="small">WATCH / GUARD</text>
