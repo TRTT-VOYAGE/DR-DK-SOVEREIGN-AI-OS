@@ -80,6 +80,18 @@ The bridge metaphor is the naming system for real, bounded work PRs. Pool names 
 | P04 | **SPIDER-WEB POOL** | Fork intake through TRTT-OPEN-SOURCE-CONTINUATION; upstream, licence, privacy, provenance and lineage. | Fork status and upstream identity are verified; uncertain licence/privacy cases remain WAITING or BLOCKED. |
 | P05 | **LOOP POOL** | S01-first serial reviews, checkpoints, exact-head tests, two-way lineage and evidence repair. | Every claim is tied to an exact SHA and GitHub read-back; missing checks remain NOT TESTED. |
 
+## Preparation readiness before the first pool-labelled child PR
+
+| Pool | Verified now | Still required before child PR fan-out | State |
+|---|---|---|---|
+| P01 BRIDGE | Six-hub JSON parses; 6 unique hub IDs and 8 documented edges. Six-hub charter names the six canonical responsibilities. | Six individual hub diagrams and current repository/ownership read-back. The existing master diagram is a blueprint, not six live systems. | PARTIAL |
+| P02 SPAN | 15-team JSON parses; 15 unique repository names and IDs; lane counts reconcile to 2 + 3 + 4 + 1 + 5 = 15. | Refresh the 2026-12-23 identity snapshot and confirm the team-to-hub hand-offs; no named maintainers or live agents are inferred. | PARTIAL |
+| P03 STAIR | Owner-declared scope and historical 104 + 2 model are recorded. Mother #682 contains a 436-record public snapshot: 104 non-forks + 332 fork candidates. | Revalidate all current identities and permissions; resolve the separate 386-vs-436 target discrepancy. The two support repositories are not added to the 104 count until identity-level deduplication confirms the total. | BLOCKED for completion claims |
+| P04 SPIDER-WEB | Fork continuation mother and later 332-row ledger are identified. | Reconcile the older 352-row registry against the 332-row ledger by repository ID, upstream, fork/visibility/archive state, licence and privacy; 263 shared, 89 older-only, 69 later-only. | BLOCKED for full coverage |
+| P05 LOOP | S01–S24 lifecycle, changed-file lists/patch responses and exact-head PR workflow lookups were re-read. | Keep repeating the S01-first loop; resolve missing/failed/pending checks. Align stale wording in green-merger.yml with the current 2026-12-26 Owner-only merge decision before treating its policy message as current. | PARTIAL |
+
+**Policy note:** the current green-merger workflow has read-only permissions and explicitly says it never approves, enables auto-merge or merges. Its message about an older “active Owner portfolio delegation” is stale against the Owner's current Draft-only / Owner-only merge decision. The separate auto-pilot.yml workflow is push-triggered and has contents: read; its visible steps are tests/validators, not a merge action. This source inspection does not prove every workflow in the repository is safe; the full workflow inventory still requires a trigger/permission/side-effect audit.
+
 ### GitHub naming contract
 
 - PR title: `[P01-BRIDGE] <bounded task>`, `[P02-SPAN] <bounded task>`, `[P03-STAIR] <bounded task>`, `[P04-SPIDER-WEB] <bounded task>`, or `[P05-LOOP] <bounded task>`.
