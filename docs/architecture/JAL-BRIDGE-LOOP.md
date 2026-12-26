@@ -10,7 +10,7 @@
 > **SUPPORT ≠ COMMAND.**  
 > **LINK ≠ LIVE INTEGRATION.**
 
-![JAL Bridge Loop Blueprint v1](../../jal-bridge-loop-blueprint-v1.jpeg)
+![JAL Bridge Loop Blueprint v1](https://raw.githubusercontent.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE/425cf2d642710b71421b7316245b97468220215a/jal-bridge-loop-blueprint-v1.jpeg)
 
 *Accessible description: A ten-layer governance blueprint. The Giant Bridge carries THE RULES; Mother PRs and CORE/Queue coordinate work; Child PRs hold focused repository changes; the Owner Gate protects decisions; Road, Vehicle, House and Stairs describe the delivery path; Spider Web represents individually verified repository links back to THE RULES. Safety controls surround the flow.*
 
