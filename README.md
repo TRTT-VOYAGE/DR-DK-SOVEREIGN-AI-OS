@@ -811,3 +811,16 @@ Do not create a second competing ledger when an authoritative repository record 
 </div>
 
 **Detailed operating contract:** [Master Spider Compound Loop — Operating Specification](docs/operations/MASTER-SPIDER-COMPOUND-LOOP.md).
+
+## TRTT VOYAGE — Governance & Operations Directory
+
+This directory connects the Owner profile, governance source, orchestration core, CRM product, repository discovery, and open-source continuation workspaces. Links are navigation references only; they do not imply a live integration, deployment, or automatic authority.
+
+- **Owner profile & operations entry point:** [TRTT-VOYAGE/ABU-TAHER](https://github.com/TRTT-VOYAGE/ABU-TAHER)
+- **Governance source of truth:** [TRTT-VOYAGE/TheRules](https://github.com/TRTT-VOYAGE/TheRules)
+- **Orchestration and GitOps core:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CORE)
+- **CRM product workspace:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-CRM)
+- **Repository discovery and Spider Web:** [TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY](https://github.com/TRTT-VOYAGE/TRTT-LOOP-BOSS-DISCOVERY)
+- **Open-source continuation and independent builds:** [TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION](https://github.com/TRTT-VOYAGE/TRTT-OPEN-SOURCE-CONTINUATION)
+
+**Operating boundary:** HUMAN LEADS. AI ASSISTS. GITHUB PROVES. NO CHEATING. Draft-only work; every test result must be evidenced. Untested checks stay NOT TESTED. Only the human Owner may merge.
